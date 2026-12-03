@@ -281,3 +281,25 @@ button { font: inherit; }
 .shop-grid .product-card:nth-child(4){animation-delay:.21s}.shop-grid .product-card:nth-child(5){animation-delay:.28s}.shop-grid .product-card:nth-child(6){animation-delay:.35s}
 @media(max-width:760px){.store-toast{right:12px;bottom:14px;left:12px;max-width:none;padding:14px}.store-toast-caption{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){.store-toast,.product-card,.product-image-wrap img{transition:none!important}}
+
+/* Clearer AURELLE wordmark and more readable type */
+body{font-size:15px}
+.brand-lockup span{font-size:36px;font-weight:500;letter-spacing:.17em;-webkit-text-stroke:.45px currentColor}
+.footer-brand{font-size:31px;font-weight:500;letter-spacing:.16em;-webkit-text-stroke:.35px currentColor}
+.nav-links a,.header-actions .bag-link,.header-actions .account-link{font-size:11px}
+.announcement{font-size:10px}
+.hero-copy,.manifesto-copy p,.editorial-copy p,.shop-intro p,.detail-description,.empty-state p,.checkout-success>p,.account-page>p{font-size:13px}
+.product-meta{font-size:12px}
+.product-note,.result-count,.breadcrumbs,.back-shop,.product-actions a,.product-actions button,.text-link{font-size:10px}
+.category-tabs button,.shop-tools input,.shop-tools select,.detail-add,.checkout-button{font-size:10px}
+.detail-description{line-height:1.95}
+.newsletter p,.newsletter-form input{font-size:12px}
+.footer-links{font-size:10px}
+@media(max-width:760px){
+ .brand-lockup span{font-size:27px;letter-spacing:.14em;-webkit-text-stroke:.4px currentColor}
+ .footer-brand{font-size:29px}
+ .product-meta{font-size:11px}
+ .product-note,.product-actions a,.product-actions button,.category-tabs button{font-size:9px}
+ .shop-intro p,.detail-description,.manifesto-copy p,.editorial-copy p{font-size:13px}
+ .breadcrumbs{font-size:9px}
+}
