@@ -13,6 +13,6 @@ export default function SiteHeader(){
    <Link className="wordmark" href="/">AURELLE</Link>
    <div className="header-actions"><Link className="account-link" href="/account">Account</Link><Link className="bag-link" href="/cart" aria-label={`Shopping bag, ${count} items`}><ShoppingBag size={15}/> Bag <span className="bag-count">{count}</span></Link></div>
   </header>
-  {open&&<nav className="mobile-menu-panel" aria-label="Mobile navigation"><Link href="/shop" onClick={()=>setOpen(false)}>Shop collection</Link><a href="/#story" onClick={()=>setOpen(false)}>Our story</Link><a href="/#journal" onClick={()=>setOpen(false)}>Journal</Link><Link href="/account" onClick={()=>setOpen(false)}>Account</Link></nav>}
+  {open&&<nav className="mobile-menu-panel" aria-label="Mobile navigation"><Link href="/shop" onClick={()=>setOpen(false)}>Shop collection</Link><Link href="/#story" onClick={()=>setOpen(false)}>Our story</Link><Link href="/#journal" onClick={()=>setOpen(false)}>Journal</Link><Link href="/account" onClick={()=>setOpen(false)}>Account</Link></nav>}
  </>
 }
