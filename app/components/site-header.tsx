@@ -1,0 +1,18 @@
+"use client";
+import Link from "next/link";
+import { Menu, X, ShoppingBag } from "lucide-react";
+import { useState } from "react";
+import { useStore } from "./store-provider";
+export default function SiteHeader(){
+ const {count}=useStore();const [open,setOpen]=useState(false);
+ return <>
+  <div className="announcement">Complimentary shipping on orders over ₹10,000</div>
+  <header className="header">
+   <nav className="nav-links" aria-label="Main navigation"><Link href="/shop">Shop</Link><a href="/#story">Our story</a><a href="/#journal">Journal</a></nav>
+   <button className="mobile-menu" aria-label={open?"Close menu":"Open menu"} onClick={()=>setOpen(!open)}>{open?<X size={19}/>:<Menu size={19}/>}</button>
+   <Link className="wordmark" href="/">AURELLE</Link>
+   <div className="header-actions"><Link className="account-link" href="/account">Account</Link><Link className="bag-link" href="/cart" aria-label={`Shopping bag, ${count} items`}><ShoppingBag size={15}/> Bag <span className="bag-count">{count}</span></Link></div>
+  </header>
+  {open&&<nav className="mobile-menu-panel" aria-label="Mobile navigation"><Link href="/shop" onClick={()=>setOpen(false)}>Shop collection</Link><a href="/#story" onClick={()=>setOpen(false)}>Our story</a><a href="/#journal" onClick={()=>setOpen(false)}>Journal</a><Link href="/account" onClick={()=>setOpen(false)}>Account</Link></nav>}
+ </>
+}
