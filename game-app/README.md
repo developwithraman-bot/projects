@@ -1,6 +1,6 @@
 # EMBERFALL — Motocross
 
-A standalone 2D side-view motocross time-attack racer built with Canvas 2D and vanilla JavaScript. No framework, game engine, build step, API, or paid assets required.
+A standalone 2D side-view head-to-head motocross racer built with Canvas 2D and vanilla JavaScript. No framework, game engine, build step, API, or paid assets required.
 
 ## Deploy to its own Cloudflare Worker
 
@@ -30,11 +30,12 @@ The included wrangler.jsonc names the Worker emberfall-game. The expected addres
 
 ## Gameplay
 
-- Side-scrolling off-road course with rolling hills and a responsive camera
+- Side-scrolling off-road course with rolling hills, raised jump sections, and a responsive camera
+- AI rival rider with live first/second-place tracking
 - Bike and rider drawn with Canvas shapes, rotating wheels, and lean physics
 - Arcade motocross physics: throttle, brake, air rotation, manual hop, landing checks, and checkpoint crash recovery
 - Raised dirt jumps, log/rock hazards, coin lines, and a checkered finish gate
-- Coins, distance, race timer, checkpoints, trick scoring, and a finish line
+- Coins, distance, race timer, checkpoints, trick scoring, rival results, and a finish line
 - Mobile touch controls use press-and-hold input, multi-touch lean/throttle, and pointer capture
 - Procedural engine tone, pickup tones, and crash effects (toggleable)
 - Best distance and score saved locally in the current browser
