@@ -9,14 +9,14 @@ export const metadata: Metadata = {
   title: { default: "AURELLE — The Art of Becoming", template: "%s | AURELLE" },
   description: "A considered wardrobe for the modern muse. Discover timeless silhouettes, tactile textures, and quietly distinctive pieces by AURELLE.",
   applicationName: "AURELLE",
-  metadataBase: new URL("https://projects.aurelle.workers.dev"),
+  metadataBase: new URL("https://aurelle.ramans.workers.dev"),
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
   openGraph: {
     title: "AURELLE — The Art of Becoming",
     description: "A considered wardrobe for the modern muse.",
     type: "website",
-    url: "https://projects.aurelle.workers.dev/",
+    url: "https://aurelle.ramans.workers.dev/",
     siteName: "AURELLE",
     locale: "en_IN"
   },
