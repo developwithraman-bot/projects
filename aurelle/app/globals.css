@@ -551,36 +551,6 @@ body{font-size:15px}
 @keyframes aurelle-scrim-in { from { opacity: 0; } to { opacity: 1; } }
 .mobile-menu { position: relative; z-index: 1150; }
 .header { z-index: 1151; }
-.hero { isolation: isolate; overflow: hidden; }
-.hero-image { animation: aurelle-hero-drift 22s ease-in-out infinite alternate; will-change: transform; }
-.hero::before {
-  position: absolute; inset: 0; z-index: 0; pointer-events: none; content: "";
-  background: linear-gradient(112deg, rgba(20,18,15,.38), transparent 54%, rgba(20,18,15,.10));
-}
-.hero::after {
-  position: absolute; inset: -35% -15%; z-index: 0; pointer-events: none; content: "";
-  background: linear-gradient(112deg, transparent 34%, rgba(255,255,255,.10) 48%, transparent 61%);
-  transform: translateX(-65%) rotate(-8deg);
-  animation: aurelle-light-sweep 12s ease-in-out infinite;
-}
-.hero-content, .hero-index { z-index: 1; }
-@keyframes aurelle-hero-drift {
-  from { transform: scale(1.015) translate3d(-.4%,0,0); }
-  to { transform: scale(1.09) translate3d(.8%,-.5%,0); }
-}
-@keyframes aurelle-light-sweep {
-  0%, 25% { transform: translateX(-65%) rotate(-8deg); opacity: 0; }
-  42% { opacity: 1; }
-  68%, 100% { transform: translateX(65%) rotate(-8deg); opacity: 0; }
-}
-.hero h1, .section h2, .manifesto-copy h2, .editorial-copy h2, .newsletter h2 {
-  text-wrap: balance;
-}
-.hero h1 { animation: aurelle-title-arrive 1.1s var(--ease-luxury) both; }
-@keyframes aurelle-title-arrive {
-  from { opacity: 0; transform: translateY(28px); letter-spacing: .015em; }
-  to { opacity: 1; transform: translateY(0); letter-spacing: -.035em; }
-}
 .nav-links a, .header-actions .account-link, .footer-links a, .text-link,
 .product-actions a, .product-actions button, .newsletter-form button {
   position: relative;
@@ -616,17 +586,13 @@ body{font-size:15px}
 }
 .manifesto:has(.motion-reveal.is-in)::after, .editorial:has(.motion-reveal.is-in)::after { transform: scaleY(1); }
 @media (min-width: 761px) {
-  .hero { min-height: min(860px, calc(100svh - 30px)); }
   .manifesto { min-height: min(760px, 85svh); }
   .manifesto-image { min-height: 100%; }
 }
 @media (max-width: 760px) {
   .mobile-menu-panel { top: 100px; }
-  .hero-image { animation-duration: 28s; }
-  .hero::after { animation-duration: 16s; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-image, .hero::after, .hero h1 { animation: none !important; }
   .mobile-menu-panel, .mobile-menu-panel a { transition: none !important; }
 }
 
