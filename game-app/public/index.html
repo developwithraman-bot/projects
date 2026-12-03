@@ -2,67 +2,84 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <meta name="theme-color" content="#101a25">
-  <meta name="description" content="EMBERFALL: The Shattered Wilds — a tiny open-world pixel adventure.">
-  <title>EMBERFALL — The Shattered Wilds</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#111b1b">
+  <meta name="description" content="EMBERFALL Motocross — ride the wild course, master the hills and chase your best time.">
+  <title>EMBERFALL — Motocross</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <main id="game-shell">
-    <canvas id="game" aria-label="EMBERFALL game world"></canvas>
-    <div class="vignette"></div>
-    <header class="topbar">
-      <a class="wordmark" href="#" aria-label="Emberfall home"><span class="brand-mark">✦</span> EMBERFALL</a>
-      <div class="top-actions">
-        <span class="chapter">PROLOGUE · THE QUIET BEFORE</span>
-        <button id="sound-btn" class="icon-btn" aria-label="Toggle sound" title="Toggle sound">♫</button>
-        <button id="pause-btn" class="icon-btn" aria-label="Pause game" title="Pause">Ⅱ</button>
-      </div>
-    </header>
-    <section class="hud" aria-live="polite">
-      <div class="hud-left">
-        <div class="player-card">
-          <div class="avatar">✧</div>
-          <div><strong>WANDERER</strong><small>LV. 01 · WAYFARER</small></div>
-        </div>
-        <div class="vitals"><div class="hearts" id="hearts">♥ ♥ ♥ ♥ ♥</div><div class="stamina"><i></i><i></i><i></i><i></i><i></i></div></div>
-      </div>
-      <div class="quest-card"><span class="eyebrow">YOUR FIRST THREAD</span><strong id="quest-title">A light in the dark</strong><small id="quest-copy">Find the old shrine beyond the hills.</small></div>
-      <div class="world-card"><span class="eyebrow">THE WILDS</span><strong id="clock">DAY 01 · 08:00</strong><small id="weather">A soft wind stirs</small></div>
-    </section>
-    <div class="toast" id="toast" role="status"></div>
-    <section class="start-screen" id="start-screen">
-      <div class="start-card">
-        <div class="crest">✦</div>
-        <p class="eyebrow">A SMALL WORLD, A BIG STORY</p>
-        <h1>EMBER<span>FALL</span></h1>
-        <p class="subtitle">THE SHATTERED WILDS</p>
-        <p class="intro">When the Heartstar broke, the wilds forgot the sun. Follow its scattered light, and discover what woke beneath the roots.</p>
-        <button id="start-btn" class="primary-btn">BEGIN YOUR JOURNEY <span>→</span></button>
-        <p class="save-note">A quiet adventure · Autosaves in this browser</p>
-      </div>
-      <div class="start-footer">MOVE AT YOUR OWN PACE <span>✦</span> EXPLORE THE UNKNOWN</div>
-    </section>
-    <section class="pause-screen hidden" id="pause-screen">
-      <div class="pause-card"><p class="eyebrow">TAKE A BREATH</p><h2>Journey paused</h2><p>Your world is safe. The wilds will wait.</p><button id="resume-btn" class="primary-btn">RETURN TO THE WILDS →</button><button id="reset-btn" class="text-btn">Start a new journey</button></div>
-    </section>
-    <div class="interaction-hint" id="hint">✦ A forgotten shrine lies somewhere to the east</div>
-    <div class="hotbar" id="hotbar">
-      <div class="slot selected"><b>1</b><span class="item-pick">⚔</span><small>Blade</small></div>
-      <div class="slot"><b>2</b><span class="item-pick">⛏</span><small>Pick</small></div>
-      <div class="slot"><b>3</b><span class="item-pick">✧</span><small>Shard <em id="shard-count">0</em></small></div>
-      <div class="slot"><b>4</b><span class="item-pick">▧</span><small>Block</small></div>
-      <div class="slot"><b>5</b><span class="item-pick">♧</span><small>Herb</small></div>
+<main id="game-shell">
+  <canvas id="game" aria-label="EMBERFALL 2D motocross racing game"></canvas>
+  <div class="scene-vignette" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="wordmark" href="#" aria-label="Emberfall home"><span class="brand-mark">E</span><span>EMBERFALL</span><i>MOTO CLUB</i></a>
+    <div class="topbar-right">
+      <span class="track-label"><span class="live-dot"></span> WILDSIDE CIRCUIT</span>
+      <button id="sound-btn" class="icon-btn" type="button" aria-label="Toggle sound" title="Toggle sound">♫</button>
+      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause race" title="Pause">Ⅱ</button>
     </div>
-    <div class="desktop-help">A / D MOVE <span>·</span> SPACE JUMP <span>·</span> J ATTACK <span>·</span> CLICK MINE <span>·</span> E INTERACT</div>
-    <div class="mobile-controls" aria-label="Touch controls">
-      <div class="move-pad"><button data-key="a" aria-label="Move left">◀</button><button data-key="d" aria-label="Move right">▶</button></div>
-      <div class="action-pad"><button data-key="j" aria-label="Attack">⚔</button><button data-key=" " aria-label="Jump">↑</button></div>
+  </header>
+  <section class="race-hud" aria-live="polite">
+    <div class="hud-main">
+      <div class="speed-panel"><span class="hud-label">SPEED</span><div class="speed-line"><strong id="speed">0</strong><small>KM/H</small></div><div class="speed-meter"><i id="speed-fill"></i></div></div>
+      <div class="hud-stat"><span class="hud-label">DISTANCE</span><strong id="distance">0.00 <small>KM</small></strong></div>
+      <div class="hud-stat"><span class="hud-label">SCORE</span><strong id="score">000000</strong></div>
     </div>
-    <div class="dialogue hidden" id="dialogue"><span class="dialogue-name">THE OLD KEEPER</span><p id="dialogue-text"></p><button id="dialogue-next">CONTINUE →</button></div>
-  </main>
-  <script src="/game.js"></script>
+    <div class="race-meta">
+      <div class="meta-chip"><span class="meta-icon">✦</span><span><small>COINS</small><b id="coins">0</b></span></div>
+      <div class="meta-chip"><span class="meta-icon">◷</span><span><small>TIME</small><b id="time">00:00.00</b></span></div>
+      <div class="meta-chip"><span class="meta-icon">BEST</span><span><small>RECORD</small><b id="best">0.00 KM</b></span></div>
+    </div>
+  </section>
+  <div class="course-progress"><span id="progress-fill"></span><i class="progress-marker" id="progress-marker"></i></div>
+  <div class="checkpoint-toast" id="toast" role="status"></div>
+  <section class="intro-screen" id="start-screen">
+    <div class="intro-card">
+      <div class="intro-kicker"><span></span> THE WILDSIDE SERIES · ROUND 01</div>
+      <div class="intro-title">EMBER<span>FALL</span></div>
+      <div class="intro-subtitle">MOTOCROSS / OFF-ROAD RACING</div>
+      <p class="intro-copy">Find your rhythm. Read the terrain. Stay light over the ridges and keep the throttle open.</p>
+      <div class="intro-details">
+        <div><small>THE COURSE</small><b>Wildside Circuit</b></div>
+        <div><small>RACE LENGTH</small><b>1.6 KM</b></div>
+        <div><small>RIDE STYLE</small><b>Time attack</b></div>
+      </div>
+      <button id="start-btn" class="start-button" type="button">START YOUR RUN <span>↗</span></button>
+      <div class="best-note">YOUR BEST <b id="start-best">—</b></div>
+    </div>
+    <div class="intro-bottom"><span>01 / 01</span><span>DIRT · DUST · DAYLIGHT</span><span>NO SHORTCUTS</span></div>
+  </section>
+  <section class="modal-screen hidden" id="pause-screen">
+    <div class="modal-card">
+      <div class="modal-kicker">RACE CONTROL</div><h2>Take five.</h2>
+      <p>Your bike is waiting right where you left it.</p>
+      <button id="resume-btn" class="start-button" type="button">BACK TO THE TRACK <span>↗</span></button>
+      <button id="restart-btn" class="text-button" type="button">Restart run</button>
+    </div>
+  </section>
+  <section class="modal-screen hidden" id="finish-screen">
+    <div class="modal-card">
+      <div class="modal-kicker" id="finish-kicker">FINISH LINE CROSSED</div><h2 id="finish-title">Clean run.</h2>
+      <p id="finish-copy">The wilds are yours.</p>
+      <div class="finish-stats"><div><small>FINAL SCORE</small><b id="finish-score">0</b></div><div><small>COINS</small><b id="finish-coins">0</b></div><div><small>TIME</small><b id="finish-time">00:00</b></div></div>
+      <button id="again-btn" class="start-button" type="button">RIDE AGAIN <span>↗</span></button>
+    </div>
+  </section>
+  <div class="control-hint" id="control-hint"><b>W / ↑</b> THROTTLE <span>·</span> <b>S / ↓</b> BRAKE <span>·</span> <b>A / ←</b> LEAN BACK <span>·</span> <b>D / →</b> LEAN FORWARD <span>·</span> <b>SPACE</b> HOP</div>
+  <section class="touch-controls" aria-label="Touch racing controls">
+    <div class="touch-group">
+      <button class="touch-button lean" data-control="leanBack" type="button" aria-label="Lean back"><span>↶</span><small>LEAN</small></button>
+      <button class="touch-button lean" data-control="leanForward" type="button" aria-label="Lean forward"><span>↷</span><small>LEAN</small></button>
+    </div>
+    <div class="touch-group right-group">
+      <button class="touch-button brake" data-control="brake" type="button" aria-label="Brake"><span>−</span><small>BRAKE</small></button>
+      <button class="touch-button throttle" data-control="throttle" type="button" aria-label="Accelerate"><span>＋</span><small>GAS</small></button>
+    </div>
+  </section>
+  <div class="bottom-brand"><span>EF</span> BUILT FOR THE LONG WAY ROUND</div>
+</main>
+<script src="/game.js"></script>
 </body>
 </html>
