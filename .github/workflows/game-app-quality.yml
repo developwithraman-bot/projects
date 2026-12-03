@@ -1,0 +1,33 @@
+name: Game app quality gate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "game-app/**"
+      - ".github/workflows/game-app-quality.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "game-app/**"
+      - ".github/workflows/game-app-quality.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  game-check:
+    name: Validate EMBERFALL browser game
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: game-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check game JavaScript syntax
+        run: node --check public/game.js
+      - name: Check required game files
+        run: test -s public/index.html && test -s public/style.css && test -s wrangler.jsonc
