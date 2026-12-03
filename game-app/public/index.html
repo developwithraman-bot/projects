@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#101a25">
+  <meta name="description" content="EMBERFALL: The Shattered Wilds — a tiny open-world pixel adventure.">
+  <title>EMBERFALL — The Shattered Wilds</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game" aria-label="EMBERFALL game world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Emberfall home"><span class="brand-mark">✦</span> EMBERFALL</a>
+      <div class="top-actions">
+        <span class="chapter">PROLOGUE · THE QUIET BEFORE</span>
+        <button id="sound-btn" class="icon-btn" aria-label="Toggle sound" title="Toggle sound">♫</button>
+        <button id="pause-btn" class="icon-btn" aria-label="Pause game" title="Pause">Ⅱ</button>
+      </div>
+    </header>
+    <section class="hud" aria-live="polite">
+      <div class="hud-left">
+        <div class="player-card">
+          <div class="avatar">✧</div>
+          <div><strong>WANDERER</strong><small>LV. 01 · WAYFARER</small></div>
+        </div>
+        <div class="vitals"><div class="hearts" id="hearts">♥ ♥ ♥ ♥ ♥</div><div class="stamina"><i></i><i></i><i></i><i></i><i></i></div></div>
+      </div>
+      <div class="quest-card"><span class="eyebrow">YOUR FIRST THREAD</span><strong id="quest-title">A light in the dark</strong><small id="quest-copy">Find the old shrine beyond the hills.</small></div>
+      <div class="world-card"><span class="eyebrow">THE WILDS</span><strong id="clock">DAY 01 · 08:00</strong><small id="weather">A soft wind stirs</small></div>
+    </section>
+    <div class="toast" id="toast" role="status"></div>
+    <section class="start-screen" id="start-screen">
+      <div class="start-card">
+        <div class="crest">✦</div>
+        <p class="eyebrow">A SMALL WORLD, A BIG STORY</p>
+        <h1>EMBER<span>FALL</span></h1>
+        <p class="subtitle">THE SHATTERED WILDS</p>
+        <p class="intro">When the Heartstar broke, the wilds forgot the sun. Follow its scattered light, and discover what woke beneath the roots.</p>
+        <button id="start-btn" class="primary-btn">BEGIN YOUR JOURNEY <span>→</span></button>
+        <p class="save-note">A quiet adventure · Autosaves in this browser</p>
+      </div>
+      <div class="start-footer">MOVE AT YOUR OWN PACE <span>✦</span> EXPLORE THE UNKNOWN</div>
+    </section>
+    <section class="pause-screen hidden" id="pause-screen">
+      <div class="pause-card"><p class="eyebrow">TAKE A BREATH</p><h2>Journey paused</h2><p>Your world is safe. The wilds will wait.</p><button id="resume-btn" class="primary-btn">RETURN TO THE WILDS →</button><button id="reset-btn" class="text-btn">Start a new journey</button></div>
+    </section>
+    <div class="interaction-hint" id="hint">✦ A forgotten shrine lies somewhere to the east</div>
+    <div class="hotbar" id="hotbar">
+      <div class="slot selected"><b>1</b><span class="item-pick">⚔</span><small>Blade</small></div>
+      <div class="slot"><b>2</b><span class="item-pick">⛏</span><small>Pick</small></div>
+      <div class="slot"><b>3</b><span class="item-pick">✧</span><small>Shard <em id="shard-count">0</em></small></div>
+      <div class="slot"><b>4</b><span class="item-pick">▧</span><small>Block</small></div>
+      <div class="slot"><b>5</b><span class="item-pick">♧</span><small>Herb</small></div>
+    </div>
+    <div class="desktop-help">A / D MOVE <span>·</span> SPACE JUMP <span>·</span> J ATTACK <span>·</span> CLICK MINE <span>·</span> E INTERACT</div>
+    <div class="mobile-controls" aria-label="Touch controls">
+      <div class="move-pad"><button data-key="a" aria-label="Move left">◀</button><button data-key="d" aria-label="Move right">▶</button></div>
+      <div class="action-pad"><button data-key="j" aria-label="Attack">⚔</button><button data-key=" " aria-label="Jump">↑</button></div>
+    </div>
+    <div class="dialogue hidden" id="dialogue"><span class="dialogue-name">THE OLD KEEPER</span><p id="dialogue-text"></p><button id="dialogue-next">CONTINUE →</button></div>
+  </main>
+  <script src="/game.js"></script>
+</body>
+</html>
