@@ -12,7 +12,6 @@ export function useCatalog() {
   useEffect(() => {
     if (!SUPABASE_URL || !SUPABASE_KEY) return;
     const controller = new AbortController();
-
     async function load() {
       try {
         const response = await fetch(
@@ -25,11 +24,15 @@ export function useCatalog() {
           description: string | null; details: string[] | null; image: string | null; tag: string | null;
         }>;
         if (rows.length) {
-          setProducts(rows.map(row => ({
-            slug: row.slug, name: row.name, category: row.category, price: Number(row.price),
-            color: row.color, description: row.description ?? "", details: row.details ?? [],
-            image: row.image ?? "", ...(row.tag ? { tag: row.tag } : {})
-          })));
+          setProducts(rows.map(row => {
+            const fallback = fallbackProducts.find(item => item.slug === row.slug) ?? fallbackProducts[0];
+            return {
+              slug: row.slug, name: row.name, category: row.category, price: Number(row.price),
+              color: row.color, description: row.description ?? "", details: row.details ?? [],
+              image: row.image?.trim() || fallback.image,
+              ...(row.tag ? { tag: row.tag } : {})
+            };
+          }));
           setIsLive(true);
         }
       } catch (error) {
@@ -39,6 +42,5 @@ export function useCatalog() {
     void load();
     return () => controller.abort();
   }, []);
-
   return { products, isLive };
 }
