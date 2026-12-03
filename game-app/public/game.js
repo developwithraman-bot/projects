@@ -12,7 +12,7 @@ let mode = 'menu', muted = true, audio = null, engineOsc = null, engineGain = nu
 let coins = 0, score = 0, flips = 0, checkpoint = 0, bestDistance = 0, bestScore = 0, lastCheckpointX = 120;
 let particles = [], coinItems = [], hazards = [];
 const bike = { x:130, y:0, vx:0, vy:0, angle:0, angularVelocity:0, grounded:true, airStartAngle:0, airTime:0, throttle:0 };
-const rival = { x:360, vx:405 };
+const rival = { x:360, vx:360 };
 const clamp = (v,min,max) => Math.max(min,Math.min(max,v));
 const lerp = (a,b,t) => a+(b-a)*t;
 function groundY(x) {
@@ -112,7 +112,7 @@ function resetBike(x) {
   bike.x=x;bike.y=groundY(x)-WHEEL_RADIUS-12;bike.vx=0;bike.vy=0;bike.angle=slopeAt(x);bike.angularVelocity=0;bike.grounded=true;bike.airTime=0;bike.throttle=0;
 }
 function resetRun() {
-  coins=0;score=0;flips=0;checkpoint=0;lastCheckpointX=120;raceTime=0;particles=[];rival.x=360;rival.vx=405;makeCoins();resetBike(130);
+  coins=0;score=0;flips=0;checkpoint=0;lastCheckpointX=120;raceTime=0;particles=[];rival.x=360;rival.vx=360;makeCoins();resetBike(130);
   cameraX=0;cameraY=0;mode='racing';updateEngineAudio();$('start-screen').classList.add('hidden');$('pause-screen').classList.add('hidden');$('finish-screen').classList.add('hidden');
   $('pause-btn').textContent='Ⅱ';updateHud();showToast('GO RIDE');playTone(520,.13,'triangle');
 }
@@ -243,7 +243,7 @@ function updateBike(dt) {
 function update(dt) {
   if(mode!=='racing')return;
   raceTime+=dt;
-  rival.vx=405+Math.sin(raceTime*.34)*18;
+  rival.vx=360+Math.sin(raceTime*.34)*15;
   rival.x=Math.min(COURSE_LENGTH+120,rival.x+rival.vx*dt);
   updateBike(dt);
   if(mode!=='racing')return;
