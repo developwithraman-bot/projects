@@ -131,7 +131,8 @@ export default function WardrobeReel({ products, onAdd }: WardrobeReelProps) {
   }, [activeProduct]);
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (!event.isPrimary || event.button !== 0) return;
+    if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
+    suppressClickRef.current = false;
     dragRef.current = {
       pointerId: event.pointerId,
       lastX: event.clientX,
