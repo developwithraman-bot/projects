@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";import Link from "next/link";import {useMemo,useState} from "react";import {ArrowRight,SlidersHorizontal} from "lucide-react";
-import {products,formatPrice} from "../lib/catalog";import SiteHeader from "../components/site-header";import {useStore} from "../components/store-provider";
+import {formatPrice} from "../lib/catalog";import {useCatalog} from "../lib/use-catalog";import SiteHeader from "../components/site-header";import {useStore} from "../components/store-provider";
 const categories=["All pieces","Tailoring","Knitwear","Essentials","Dresses","Objects"];
 export default function ShopPage(){const [category,setCategory]=useState("All pieces");const [query,setQuery]=useState("");const [sort,setSort]=useState("featured");const {add}=useStore();
 const visible=useMemo(()=>{let list=products.filter(p=>(category==="All pieces"||p.category===category)&&(`${p.name} ${p.category} ${p.color}`.toLowerCase().includes(query.toLowerCase())));if(sort==="low")list=[...list].sort((a,b)=>a.price-b.price);if(sort==="high")list=[...list].sort((a,b)=>b.price-a.price);return list},[category,query,sort]);
