@@ -448,3 +448,9 @@ body{font-size:15px}
  .wardrobe-caption-top{font-size:7px;letter-spacing:.16em}
  .wardrobe-caption-hint{font-size:7px}
 }
+
+
+/* Uniform product photography across the shop grid */
+.shop-grid .product-image-wrap{display:block;position:relative;width:100%;aspect-ratio:3/4;height:auto;overflow:hidden;background:var(--cream)}
+.shop-grid .product-image-wrap img{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center center}
+.shop-grid .product-card{min-width:0}
