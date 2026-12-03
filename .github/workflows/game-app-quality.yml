@@ -31,3 +31,5 @@ jobs:
         run: node --check public/game.js
       - name: Check required game files
         run: test -s public/index.html && test -s public/style.css && test -s wrangler.jsonc
+      - name: Smoke test gameplay controls
+        run: node tests/smoke.cjs
