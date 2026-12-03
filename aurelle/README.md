@@ -33,11 +33,17 @@ The repository is configured for the existing Worker named aurelle in wrangler.j
 | --- | --- |
 | Git repository | developwithraman-bot/projects |
 | Production branch | main |
-| Root directory | / |
-| Build command | npx @opennextjs/cloudflare build |
-| Deploy command | npx @opennextjs/cloudflare deploy |
+| Root directory | `aurelle` |
+| Build command | `npx @opennextjs/cloudflare build` |
+| Deploy command | `npx @opennextjs/cloudflare deploy` |
 
-The Worker name in Cloudflare must remain aurelle to match wrangler.jsonc. The current preview URL is https://aurelle.ramans.workers.dev. Update metadataBase, sitemap and canonical URLs if a custom production domain is connected.
+The Worker name in Cloudflare must remain `aurelle` to match `wrangler.jsonc`. The current preview URL is https://aurelle.ramans.workers.dev.
+
+Because this is a monorepo, configure **Build watch paths** in Cloudflare Workers > aurelle > Settings > Build so AURELLE commits trigger builds:
+- Include paths: `aurelle/*`
+- Exclude paths: leave empty (or exclude `game-app/*` only if needed)
+
+Cloudflare stores the Git connection, watch paths, root directory and build/deploy commands in Workers Builds settings; these are not controlled by `wrangler.jsonc`.
 
 ### Build variables
 
