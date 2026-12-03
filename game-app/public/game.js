@@ -8,7 +8,7 @@ const WHEELBASE = 72;
 const WHEEL_RADIUS = 22;
 const keys = new Set();
 let width = innerWidth, height = innerHeight, dpr = 1, cameraX = 0, cameraY = 0;
-let mode = 'menu', muted = true, audio = null, previousTime = 0, raceTime = 0, hudClock = 0, toastTimer = 0;
+let mode = 'menu', muted = true, audio = null, engineOsc = null, engineGain = null, engineFilter = null, previousTime = 0, raceTime = 0, hudClock = 0, toastTimer = 0;
 let coins = 0, score = 0, flips = 0, checkpoint = 0, bestDistance = 0, bestScore = 0, lastCheckpointX = 120;
 let particles = [], coinItems = [], hazards = [];
 const bike = { x:130, y:0, vx:0, vy:0, angle:0, angularVelocity:0, grounded:true, airStartAngle:0, airTime:0, throttle:0 };
@@ -64,10 +64,29 @@ function updateHud() {
   $('progress-fill').style.width=(clamp(bike.x/COURSE_LENGTH,0,1)*100)+'%';
   $('progress-marker').style.left=(clamp(bike.x/COURSE_LENGTH,0,1)*100)+'%';
 }
+function ensureAudio() {
+  try {
+    audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+    if(audio.state==='suspended')audio.resume();
+    if(!engineOsc) {
+      engineOsc=audio.createOscillator();engineGain=audio.createGain();engineFilter=audio.createBiquadFilter();
+      engineOsc.type='sawtooth';engineFilter.type='lowpass';engineFilter.frequency.value=260;
+      engineGain.gain.value=0;engineOsc.connect(engineFilter);engineFilter.connect(engineGain);engineGain.connect(audio.destination);engineOsc.start();
+    }
+  } catch {}
+}
+function updateEngineAudio() {
+  if(!audio||!engineOsc||!engineGain)return;
+  const active=mode==='racing'&&!muted;
+  const speed=bike.vx/510;
+  engineOsc.frequency.setTargetAtTime(48+speed*105,audio.currentTime,.08);
+  engineFilter.frequency.setTargetAtTime(170+speed*520,audio.currentTime,.1);
+  engineGain.gain.setTargetAtTime(active?(bike.throttle?.025:.009):0,audio.currentTime,.12);
+}
 function playTone(freq,duration,type) {
   if(muted)return;
   try {
-    audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+    ensureAudio();
     const osc=audio.createOscillator(),gain=audio.createGain();
     osc.type=type||'sine';osc.frequency.setValueAtTime(freq,audio.currentTime);
     gain.gain.setValueAtTime(.035,audio.currentTime);
@@ -109,6 +128,8 @@ function crash(reason) {
   setTimeout(()=>{
     if(mode!=='crashed')return;
     resetBike(lastCheckpointX);
+    cameraX=clamp(bike.x-width*.31,0,Math.max(0,COURSE_LENGTH-width*.75));
+    cameraY=0;
     mode='racing';
     showToast('BACK ON THE BIKE · CHECKPOINT');
   },1450);
@@ -199,15 +220,15 @@ function updateBike(dt) {
     showToast('CHECKPOINT '+String(checkpoint).padStart(2,'0')+' · SAVED');
     playTone(640,.15,'triangle');
   }
-  hazards.forEach(h=>{
-    if(h.hit)return;
+  for(const h of hazards) {
+    if(h.hit)continue;
     const close=Math.abs(h.x-bike.x)<h.width/2+28;
     if(close&&bike.grounded) {
       h.hit=true;
       if(bike.vx>155){crash('TRACK HAZARD · TRY A HOP');return;}
       bike.vx*=.62;showToast('ROUGH PATCH · SPEED LOST');addDust(bike.x,groundY(bike.x),10,'#b58a5b');
     }
-  });
+  }
   coinItems.forEach(c=>{
     if(c.taken)return;
     const dx=c.x-bike.x,dy=c.y-(bike.y+5);
@@ -225,6 +246,7 @@ function update(dt) {
   cameraY=lerp(cameraY,targetY,Math.min(1,dt*2.8));
   score=currentScore();
   hudClock+=dt;if(hudClock>.08){hudClock=0;updateHud();}
+  updateEngineAudio();
 }
 function worldToScreenX(x){return x-cameraX;}
 function worldToScreenY(y){return y+offsetY()-cameraY;}
@@ -388,13 +410,13 @@ function frame(time) {
   const dt=Math.min((time-previousTime)/1000||0,.033);previousTime=time;
   update(dt);render(time,dt);requestAnimationFrame(frame);
 }
-function start() { readRecords();resetRun(); }
+function start() { readRecords();ensureAudio();resetRun(); }
 $('start-btn').addEventListener('click',start);
 $('again-btn').addEventListener('click',start);
 $('restart-btn').addEventListener('click',start);
 $('resume-btn').addEventListener('click',()=>setPause(false));
 $('pause-btn').addEventListener('click',()=>setPause(mode==='racing'));
-$('sound-btn').addEventListener('click',()=>{muted=!muted;$('sound-btn').textContent=muted?'♫':'♪';if(!muted)playTone(560,.1);showToast(muted?'SOUND OFF':'SOUND ON');});
+$('sound-btn').addEventListener('click',()=>{muted=!muted;$('sound-btn').textContent=muted?'♫':'♪';if(!muted){ensureAudio();playTone(560,.1);}updateEngineAudio();showToast(muted?'SOUND OFF':'SOUND ON');});
 window.addEventListener('keydown',e=>{
   const k=e.key.toLowerCase();
   if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();
