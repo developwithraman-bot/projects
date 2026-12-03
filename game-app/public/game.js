@@ -130,6 +130,12 @@ for(let x=620;x<WORLD-300;x+=520)spawnEnemy(x);
 function playTone(freq=440,duration=.08){
   if(muted)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=freq;o.type='sine';g.gain.setValueAtTime(.045,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration);}catch{}
 }
+function useSelected(){
+  if(selectedSlot===1){mine();return;}
+  if(selectedSlot===4){if(player.herbs>0&&player.hp<player.maxHp){player.herbs--;player.hp++;updateHud();toast('A wild herb restored one heart');playTone(520,.12);save();}else toast(player.herbs?'Your hearts are already full':'You have no herbs');return;}
+  if(selectedSlot===2||selectedSlot===3){toast('That resource is stored in your pack');return;}
+  attack();
+}
 function attack(){
   if(!started||paused||dialogueOpen||player.attackCooldown>0)return;
   player.attack=.22;player.attackCooldown=.34;playTone(210,.07);
@@ -212,11 +218,11 @@ addEventListener('keydown',e=>{
   const k=e.key.toLowerCase();if([' ','arrowleft','arrowright','arrowup'].includes(k))e.preventDefault();
   if(k==='escape'){if(dialogueOpen)closeDialogue();else if(started)setPaused(!paused);return;}
   if(k==='enter'&&dialogueOpen){closeDialogue();return;}
-  keys.add(k);if(k==='j')attack();if(k==='e')interact();if(k==='x')mine();
+  keys.add(k);if(k==='j')attack();if(k==='e')interact();if(k==='x')mine();if(k==='f')useSelected();
   if(k>='1'&&k<='5'){selectedSlot=Number(k)-1;updateHud();}
 });
 addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
-canvas.addEventListener('pointerdown',e=>{if(!started||paused||dialogueOpen)return;if(e.button===2)mine();else attack();});
+canvas.addEventListener('pointerdown',e=>{if(!started||paused||dialogueOpen)return;if(e.button===2||selectedSlot===1)mine();else if(selectedSlot===4)useSelected();else attack();});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 document.querySelectorAll('.mobile-controls button').forEach(button=>{
   const k=button.dataset.key;
