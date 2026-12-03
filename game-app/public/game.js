@@ -163,13 +163,14 @@ function updateBike(dt) {
       const targetY=contactPoints.reduce((a,b)=>a+b,0)/contactPoints.length;
       bike.y=Math.min(bike.y,targetY);bike.vy=0;bike.grounded=true;
       if(rearTouch&&frontTouch) {
+        const completedRotation=Math.abs(bike.angle-bike.airStartAngle);
         const angleError=Math.atan2(Math.sin(bike.angle-targetAngle),Math.cos(bike.angle-targetAngle));
         if(!wasGrounded&&bike.vx>175&&Math.abs(angleError)>1.02){crash('BAD LANDING · WATCH YOUR ANGLE');return;}
         bike.angle=lerp(bike.angle,targetAngle+lean*.12,Math.min(1,dt*13));
         bike.angularVelocity*=.35;
       } else bike.angle=lerp(bike.angle,targetAngle,Math.min(1,dt*4));
       if(!wasGrounded) {
-        if(bike.airTime>.32&&Math.abs(bike.angle-bike.airStartAngle)>Math.PI*1.8) {
+        if(bike.airTime>.32&&completedRotation>Math.PI*1.8) {
           flips++;score+=250;showToast('360° BACKFLIP · +250');playTone(820,.16,'triangle');
         } else if(bike.airTime>.28)showToast('CLEAN LANDING');
         addDust(bike.x,groundY(bike.x),7);
