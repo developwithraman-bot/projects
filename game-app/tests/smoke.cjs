@@ -123,7 +123,7 @@ sandbox.fireWindow("keydown", { key: "w" });
 step(100);
 const accelerated = Number(elements.speed.textContent);
 assert(accelerated > 20, "W should accelerate the bike");
-step(205);
+step(120);
 assert.equal(elements.position.textContent, "1ST", "Sustained throttle should let the player overtake the rival");
 sandbox.fireWindow("keyup", { key: "w" });
 elements["start-btn"].fire("click");
