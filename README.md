@@ -1,98 +1,87 @@
 # AURELLE
 
-AURELLE is an editorial fashion storefront built with Next.js 15, React 19, TypeScript, and OpenNext for Cloudflare Workers.
+A premium editorial fashion storefront built with Next.js 15, React 19, TypeScript and the OpenNext Cloudflare adapter.
 
-## Current storefront
+## Deployment status
 
-- Responsive editorial homepage and mobile navigation
-- Curated 12-piece FW26 edit, product detail pages, and quick-view modal
-- Continuous wardrobe reel with native touch scrolling and reduced-motion support
-- Search, category filters, featured sorting, and price sorting
-- Size selection, persistent browser shopping bag, quantity controls, and toast feedback
-- Checkout preview with client-side field validation and clearly disclosed demo-only behavior
-- Supabase catalogue read with a local catalogue fallback
+The frontend preview is ready for a Cloudflare Workers deployment. The catalogue, product pages, responsive navigation, quick view, local shopping bag, search, category filters, price sorting and editorial motion are implemented.
 
-## Important launch status
+This is not yet a live transactional shop:
+- Checkout is a preview only. It does not create orders or collect payment.
+- No payment provider, tax calculation, shipping label or inventory reservation is connected.
+- Customer account screens are placeholders; Supabase Auth is not wired into the UI.
+- The shopping bag is saved in the visitor's browser, not synced to a customer account.
+- Product photos and prices are catalogue/demo content. Replace reference imagery with AURELLE-owned or properly licensed product photography and confirm prices, stock, sizes, delivery and returns before accepting orders.
 
-This repository currently ships a **frontend storefront preview**, not a complete transactional e-commerce service.
+Do not advertise checkout as live until the order API, payment provider, server-side price/stock validation, fulfilment and customer notifications are implemented and tested.
 
-- Checkout does not create an order, store delivery details, or collect payment.
-- No payment provider is connected.
-- Customer accounts are placeholders; authentication is not enabled.
-- Newsletter signup is not connected to an email service.
-- Shipping charges, delivery timelines, taxes, and return policy must be confirmed as business rules before orders open.
-- Product photography and product data must be checked against actual inventory and usage rights before public sale.
+## Stack and data
 
-Do not advertise checkout as live until order creation, server-side validation, stock reservation, payment confirmation, order emails, refunds, and operational handling are implemented and tested.
+- Next.js 15 / React 19 / TypeScript
+- @opennextjs/cloudflare deployed to Cloudflare Workers
+- Supabase Data API for reading active product rows
+- A local curated catalogue fallback so the storefront remains visible if Supabase is not configured or unavailable
+- Browser localStorage for the current preview shopping bag
 
-## Local setup
+The Supabase products policy permits public reads only where active = true. Profile and wishlist policies are scoped to the authenticated owner. The storefront does not use a service-role key.
 
-Requirements: Node.js 20 or 22 and npm.
+## Cloudflare Workers Builds
 
-```bash
+The repository is configured for the existing Worker named projects in wrangler.jsonc.
+
+| Setting | Value |
+| --- | --- |
+| Git repository | developwithraman-bot/projects |
+| Production branch | main |
+| Root directory | / |
+| Build command | npx @opennextjs/cloudflare build |
+| Deploy command | npx @opennextjs/cloudflare deploy |
+
+The Worker name in Cloudflare must remain projects to match wrangler.jsonc. The current preview URL is https://projects.aurelle.workers.dev. Update metadataBase, sitemap and canonical URLs if a custom production domain is connected.
+
+### Build variables
+
+In Cloudflare, open Workers & Pages > projects > Settings > Builds > Build variables and secrets and set:
+- NEXT_PUBLIC_SUPABASE_URL
+- NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+
+These NEXT_PUBLIC_ values are embedded into the client bundle during the build. The publishable key is designed for browser use and must be protected by Supabase RLS policies. Never add a Supabase service-role or secret key to this project or to any NEXT_PUBLIC_ variable.
+
+For local development, copy .env.example to .env.local.
+
+## Local checks
+
+Use Node.js 22 (see .nvmrc).
+
+~~~bash
 npm install
 cp .env.example .env.local
 npm run dev
-```
+~~~
 
-Open http://localhost:3000.
+Before deploying:
 
-## Environment variables
-
-Set these in `.env.local` for local work and in **Cloudflare Workers Builds → Settings → Variables and Secrets** for production builds:
-
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
-
-These are public client-side Supabase values. Never put a Supabase service-role key or other server secret in a `NEXT_PUBLIC_*` variable or commit it to Git.
-
-If either variable is missing or the catalogue request fails, the storefront falls back to the local catalogue in `app/lib/catalog.ts`.
-
-## Cloudflare deployment
-
-The repository is configured for the existing Worker named `projects` in `wrangler.jsonc`.
-
-Cloudflare Workers Builds should use:
-
-- Repository: `developwithraman-bot/projects`
-- Branch: `main`
-- Root directory: `/`
-- Build command: `npx @opennextjs/cloudflare build`
-- Deploy command: `npx @opennextjs/cloudflare deploy`
-
-For a manual deployment from a configured local environment:
-
-```bash
-npm install
+~~~bash
 npm run check
-npm run deploy:cloudflare
-```
+npm run cf:build
+npm run preview
+~~~
 
-Do not change the Worker name or compatibility settings without checking the existing Cloudflare Worker configuration first.
+A GitHub Actions workflow runs lint, TypeScript and the OpenNext Cloudflare build on pushes to main and pull requests.
 
-## Quality checks
+## Final launch checklist
 
-```bash
-npm run typecheck
-npm run lint
-npm run check
-npm run build:cloudflare
-```
+1. Confirm business identity, contact email, custom domain, currency, prices, product photos and usage rights.
+2. Confirm stock and size availability for every product; enforce it on the server.
+3. Choose a payment provider and implement server-side order creation, payment verification, refunds and webhooks.
+4. Implement Supabase Auth if customer accounts are required, plus account-specific data access.
+5. Finalize shipping zones, delivery charges, tax treatment, returns, privacy and terms pages for the launch market.
+6. Test the production build, mobile devices, accessibility, checkout and payment flows, and a real order end to end.
 
-The Cloudflare build is the deployment build. A successful GitHub commit alone does not mean the Worker deployed; confirm the corresponding **Workers Builds** check is completed successfully and then smoke-test the live URL.
+## Scripts
 
-## Pre-launch checklist
-
-- [ ] Confirm all product names, prices, sizes, stock, descriptions, and photos against real inventory.
-- [ ] Confirm rights to use every product and editorial image.
-- [ ] Configure the Supabase production environment and verify public read policies for the catalogue.
-- [ ] Confirm shipping, tax, delivery, and returns rules.
-- [ ] Connect and test order creation, payment provider, payment webhooks, refunds, and transactional email before accepting real orders.
-- [ ] Implement customer authentication before presenting account features as available.
-- [ ] Connect newsletter signup to a consent-aware email service or keep it marked as coming soon.
-- [ ] Test desktop, iOS Safari, and Android Chrome, including product images, touch carousel, cart persistence, and all routes.
-- [ ] Verify the latest Cloudflare build and production smoke tests.
-
-## Design principles
-
-Editorial restraint, accessible interactions, responsive layouts, motion that respects reduced-motion preferences, and no secrets committed to source control.
+- npm run dev — local Next.js development
+- npm run check — ESLint and TypeScript checks
+- npm run cf:build — OpenNext Cloudflare build
+- npm run preview — run the built Worker locally
+- npm run deploy — build and deploy with Wrangler/OpenNext

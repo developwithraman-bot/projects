@@ -10,7 +10,21 @@ export const metadata: Metadata = {
   description: "A considered wardrobe for the modern muse. Discover timeless silhouettes, tactile textures, and quietly distinctive pieces by AURELLE.",
   applicationName: "AURELLE",
   metadataBase: new URL("https://projects.aurelle.workers.dev"),
-  openGraph: { title: "AURELLE — The Art of Becoming", description: "A considered wardrobe for the modern muse.", type: "website", url: "https://projects.aurelle.workers.dev" }
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
+  openGraph: {
+    title: "AURELLE — The Art of Becoming",
+    description: "A considered wardrobe for the modern muse.",
+    type: "website",
+    url: "https://projects.aurelle.workers.dev/",
+    siteName: "AURELLE",
+    locale: "en_IN"
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AURELLE — The Art of Becoming",
+    description: "A considered wardrobe for the modern muse."
+  }
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
