@@ -26,8 +26,8 @@ export function useCatalog() {
         }>;
 
         if (rows.length) {
-          const localBySlug = new Map(fallbackProducts.map(item => [item.slug, item]));
-          const remoteBySlug = new Map(rows.map(row => [row.slug, row]));
+          const localBySlug = new Map<string, Product>(fallbackProducts.map(item => [item.slug, item] as const));
+          const remoteBySlug = new Map<string, (typeof rows)[number]>(rows.map(row => [row.slug, row] as const));
           const merged: Product[] = fallbackProducts.map(local => {
             const row = remoteBySlug.get(local.slug);
             if (!row) return local;
