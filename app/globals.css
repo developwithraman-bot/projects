@@ -107,7 +107,7 @@ button { font: inherit; }
   .section { padding: 76px 6%; }
   .section-heading { align-items: start; flex-direction: column; margin-bottom: 28px; }
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 12px; }
-  .product-grid .product-card:last-child { display: none; }
+  
   .product-meta { font-size: 10px; }
   .manifesto { grid-template-columns: 1fr; }
   .manifesto-image { min-height: 420px; max-height: 520px; }
@@ -236,3 +236,13 @@ button { font: inherit; }
  .hero-index{right:7%;bottom:20px}.shop-intro{padding:68px 6% 55px}.shop-content{padding:32px 6% 76px}.category-tabs{gap:3px}.category-tabs button{padding:8px 9px;font-size:8px}.shop-tools input{width:48%}.shop-tools select{max-width:125px}.shop-grid{row-gap:30px}.product-detail{grid-template-columns:1fr;padding:8px 0 65px;gap:25px}.breadcrumbs{padding:18px 6%;font-size:8px}.detail-image{min-height:0;aspect-ratio:4/5}.detail-info{padding:0 6%}.detail-info h1{font-size:48px}.related-section{padding:60px 6%}.cart-page{padding:60px 6% 80px}.cart-layout{grid-template-columns:1fr;gap:32px}.cart-line{grid-template-columns:86px 1fr auto;gap:13px}.cart-product-name{font-size:18px}.cart-line-end{font-size:10px}.order-summary{padding:24px}.checkout-top{padding:20px 6%;font-size:8px}.checkout-layout{grid-template-columns:1fr;padding:42px 6% 75px;gap:35px}.checkout-summary{grid-row:1}.checkout-form h1{font-size:46px}.form-grid{gap:14px 10px}.checkout-success,.account-page{min-height:65vh}.account-actions{flex-direction:column;gap:18px}
 }
 @media(max-width:420px){.cart-line{grid-template-columns:74px 1fr auto;gap:10px}.cart-product-name{font-size:16px}.cart-line-info>span{font-size:9px}.quantity-control{gap:9px}.cart-line-end strong{font-size:9px}.checkout-item{grid-template-columns:50px 1fr auto}.checkout-item-image{width:50px}}
+
+/* Subtle editorial motion */
+@keyframes aurelle-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.hero-content{animation:aurelle-rise .9s cubic-bezier(.2,.7,.2,1) both}
+.product-card{animation:aurelle-rise .65s cubic-bezier(.2,.7,.2,1) both}
+.product-card:nth-child(2){animation-delay:.07s}.product-card:nth-child(3){animation-delay:.14s}
+.button-light,.button-dark,.detail-add,.checkout-button{transition:background .25s,color .25s,transform .25s}
+.button-light:hover,.button-dark:hover,.detail-add:hover,.checkout-button:hover{transform:translateY(-2px)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.hero-content,.product-card{animation:none!important}.button-light,.button-dark,.detail-add,.checkout-button{transition:none!important}}
