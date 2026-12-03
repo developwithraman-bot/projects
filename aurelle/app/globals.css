@@ -23,7 +23,7 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 ::selection { background: #c9b99f; color: var(--ink); }
 
-.site-shell { overflow-x: clip; overflow-y: visible; }
+.site-shell { overflow: hidden; }
 .announcement {
   min-height: 30px; display: flex; align-items: center; justify-content: center;
   padding: 6px 16px; background: var(--ink); color: #f5f2ec;
@@ -319,7 +319,7 @@ body{font-size:15px}
 
 /* AURELLE — cinematic interaction system */
 :root{--ease-luxury:cubic-bezier(.22,1,.36,1)}
-.site-shell{overflow-x:clip;overflow-y:visible}
+.site-shell{overflow-x:clip}
 .page-transition{min-height:100vh;overflow-x:clip;transform-origin:top center}
 .header{position:sticky;top:0;z-index:100;background:rgba(245,242,236,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:background .35s ease,box-shadow .35s ease}
 .nav-links a,.header-actions a,.footer-links a{position:relative}
@@ -454,155 +454,21 @@ body{font-size:15px}
 .shop-grid .product-card{min-width:0}
 
 
-/* Permanent AURELLE frosted header — keep sticky scrolling unblocked */
-.site-shell {
-  overflow-x: clip;
-  overflow-y: visible;
-}
-.page-transition {
-  overflow-x: clip;
-  overflow-y: visible;
-}
+/* Permanent AURELLE frosted header — no scroll-state toggling */
 .header {
-  position: -webkit-sticky;
   position: sticky;
   top: 0;
-  z-index: 1000;
+  z-index: 100;
   isolation: isolate;
-  background: rgba(245, 242, 236, .78) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
-  backdrop-filter: blur(20px) saturate(160%) !important;
-  box-shadow: 0 1px 0 rgba(37, 35, 31, .10);
+  background: rgba(245, 242, 236, .84) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+  backdrop-filter: blur(18px) saturate(145%) !important;
+  box-shadow: 0 1px 0 rgba(37, 35, 31, .09);
 }
 @media (max-width: 760px) {
   .header {
-    background: rgba(245, 242, 236, .78) !important;
-    -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
-    backdrop-filter: blur(18px) saturate(160%) !important;
-  }
-}
-
-
-/* AURELLE — top-return mobile drawer + immersive motion layers */
-.mobile-menu-panel {
-  position: fixed;
-  top: 112px;
-  left: 0;
-  right: 0;
-  z-index: 1100;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  max-height: min(72svh, 560px);
-  overflow-y: auto;
-  padding: 12px 7% 28px;
-  border: 0;
-  border-bottom: 1px solid rgba(37,35,31,.16);
-  background: rgba(245,242,236,.94);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  backdrop-filter: blur(24px) saturate(160%);
-  box-shadow: 0 24px 55px rgba(37,35,31,.13);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateY(-16px);
-  transition: opacity .38s var(--ease-luxury), transform .5s var(--ease-luxury), visibility .38s;
-}
-.mobile-menu-panel.is-open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translateY(0);
-}
-.mobile-menu-kicker {
-  padding: 12px 0 18px;
-  color: var(--muted);
-  font-size: 8px;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-}
-.mobile-menu-panel a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 17px 0;
-  border-top: 1px solid rgba(37,35,31,.12);
-  font-family: "Italiana", serif;
-  font-size: clamp(25px, 7vw, 36px);
-  letter-spacing: .015em;
-  transition: padding .35s var(--ease-luxury), color .3s ease;
-}
-.mobile-menu-panel a span {
-  color: var(--accent);
-  font-family: "DM Sans", sans-serif;
-  font-size: 9px;
-  letter-spacing: .15em;
-}
-.mobile-menu-panel a:hover { padding-left: 9px; color: var(--accent); }
-.mobile-menu-scrim {
-  position: fixed;
-  inset: 0;
-  z-index: 1050;
-  border: 0;
-  background: rgba(26,23,19,.18);
-  animation: aurelle-scrim-in .35s ease both;
-}
-@keyframes aurelle-scrim-in { from { opacity: 0; } to { opacity: 1; } }
-.mobile-menu { position: relative; z-index: 1150; }
-.header { z-index: 1151; }
-.nav-links a, .header-actions .account-link, .footer-links a, .text-link,
-.product-actions a, .product-actions button, .newsletter-form button {
-  position: relative;
-}
-.nav-links a::before, .header-actions .account-link::before, .footer-links a::before,
-.text-link::before, .product-actions a::before, .product-actions button::before {
-  position: absolute; right: 0; bottom: -4px; left: 0; height: 1px;
-  content: ""; background: currentColor; transform: scaleX(0); transform-origin: right;
-  transition: transform .45s var(--ease-luxury);
-}
-.nav-links a:hover::before, .header-actions .account-link:hover::before,
-.footer-links a:hover::before, .text-link:hover::before,
-.product-actions a:hover::before, .product-actions button:hover::before {
-  transform: scaleX(1); transform-origin: left;
-}
-.button-light, .button-dark, .detail-add, .checkout-button {
-  position: relative; overflow: hidden; isolation: isolate;
-}
-.button-light::after, .button-dark::after, .detail-add::after, .checkout-button::after {
-  position: absolute; inset: 0; z-index: -1; content: "";
-  background: rgba(255,255,255,.16); transform: translateX(-105%);
-  transition: transform .55s var(--ease-luxury);
-}
-.button-light:hover::after, .button-dark:hover::after, .detail-add:hover::after, .checkout-button:hover::after {
-  transform: translateX(0);
-}
-.manifesto, .editorial, .newsletter { position: relative; }
-.manifesto { overflow: hidden; }
-.manifesto::after, .editorial::after {
-  position: absolute; top: 0; bottom: 0; left: 50%; width: 1px;
-  content: ""; background: rgba(255,255,255,.24); pointer-events: none;
-  transform: scaleY(.0); transform-origin: top; transition: transform 1.2s var(--ease-luxury);
-}
-.manifesto:has(.motion-reveal.is-in)::after, .editorial:has(.motion-reveal.is-in)::after { transform: scaleY(1); }
-@media (min-width: 761px) {
-  .manifesto { min-height: min(760px, 85svh); }
-  .manifesto-image { min-height: 100%; }
-}
-@media (max-width: 760px) {
-  .mobile-menu-panel { top: 100px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .mobile-menu-panel, .mobile-menu-panel a { transition: none !important; }
-}
-
-
-/* Desktop: remove the frosted-glass treatment while keeping the sticky header */
-@media (min-width: 761px) {
-  .header {
-    background: transparent !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-    box-shadow: none !important;
+    background: rgba(245, 242, 236, .84) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(145%) !important;
+    backdrop-filter: blur(16px) saturate(145%) !important;
   }
 }
