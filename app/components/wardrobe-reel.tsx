@@ -58,7 +58,6 @@ export default function WardrobeReel({ products, onAdd }: WardrobeReelProps) {
     let halfWidth = 0;
     let frame = 0;
     let previousTime = 0;
-    let isVisible = false;
 
     const syncPosition = () => {
       if (halfWidth > 1 && viewport.scrollLeft >= halfWidth) {
@@ -87,7 +86,7 @@ export default function WardrobeReel({ products, onAdd }: WardrobeReelProps) {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const animate = (time: number) => {
       const touchSettled = !touchActiveRef.current && time >= resumeAtRef.current;
-      if (previousTime && isVisible && halfWidth > 1 && !document.hidden && !reducedMotion.matches && touchSettled) {
+      if (previousTime && halfWidth > 1 && !document.hidden && !reducedMotion.matches && touchSettled) {
         const elapsed = Math.min(time - previousTime, 40);
         viewport.scrollLeft += elapsed * 0.032;
         if (viewport.scrollLeft >= halfWidth) viewport.scrollLeft -= halfWidth;
@@ -102,12 +101,6 @@ export default function WardrobeReel({ products, onAdd }: WardrobeReelProps) {
     viewport.addEventListener("touchend", handleTouchEnd, { passive: true });
     viewport.addEventListener("touchcancel", handleTouchEnd, { passive: true });
 
-    const visibilityObserver = new IntersectionObserver(entries => {
-      isVisible = entries.some(entry => entry.isIntersecting);
-      previousTime = 0;
-    }, { threshold: 0.12 });
-    visibilityObserver.observe(viewport);
-
     const resizeObserver = new ResizeObserver(measure);
     resizeObserver.observe(viewport);
     resizeObserver.observe(track);
@@ -121,7 +114,6 @@ export default function WardrobeReel({ products, onAdd }: WardrobeReelProps) {
       viewport.removeEventListener("touchend", handleTouchEnd);
       viewport.removeEventListener("touchcancel", handleTouchEnd);
       resizeObserver.disconnect();
-      visibilityObserver.disconnect();
     };
   }, [products]);
 
