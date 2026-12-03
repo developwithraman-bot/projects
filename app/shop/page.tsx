@@ -8,13 +8,13 @@ import { useCatalog } from "../lib/use-catalog";
 import SiteHeader from "../components/site-header";
 import { useStore } from "../components/store-provider";
 
-const categories = ["All pieces", "Tailoring", "Knitwear", "Essentials", "Dresses", "Objects"];
+const categories = ["All pieces", "Tailoring", "Knitwear", "Essentials", "Dresses"];
 
 export default function ShopPage() {
   const [category, setCategory] = useState("All pieces");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("featured");
-  const { add, notify } = useStore();
+  const { notify } = useStore();
   const { products } = useCatalog();
   const visible = useMemo(() => {
     let list = products.filter(p => p.trending).sort((a, b) => (a.trendRank ?? 999) - (b.trendRank ?? 999)).filter(p =>
@@ -63,7 +63,7 @@ export default function ShopPage() {
           <div className="product-note">{p.category} · {p.color}</div>
           <div className="product-actions">
             <Link href={`/products/${p.slug}`}>View piece <ArrowRight size={13} /></Link>
-            <button onClick={() => add(p.slug)}>Quick add +</button>
+            <Link href={`/products/${p.slug}`}>Choose size +</Link>
           </div>
         </article>)}
       </div>
