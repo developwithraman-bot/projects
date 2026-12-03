@@ -698,3 +698,15 @@ body{font-size:15px}
   .story-visual .story-image,.story-tabs button { transition: none; }
   .story-heading { animation: none; }
 }
+
+
+/* Product pre-launch note */
+.product-preview-note {
+  margin: 0 0 18px;
+  padding: 11px 13px;
+  border-left: 2px solid var(--accent);
+  background: rgba(232,225,215,.52);
+  color: #655e54;
+  font-size: 10px;
+  line-height: 1.7;
+}
