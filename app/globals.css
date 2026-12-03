@@ -38,7 +38,10 @@ button { font: inherit; }
   border: 0; background: none; padding: 8px 0; color: var(--ink);
   font-size: 10px; letter-spacing: .14em; text-transform: uppercase; cursor: pointer;
 }
-.wordmark { font-family: "Italiana", serif; font-size: 34px; letter-spacing: .19em; line-height: 1; }
+.brand-lockup { display: inline-flex; align-items: center; justify-content: center; gap: 10px; color: var(--ink); white-space: nowrap; }
+.brand-lockup svg { flex: 0 0 auto; color: var(--accent); transition: transform .35s ease; }
+.brand-lockup:hover svg { transform: rotate(-8deg); }
+.brand-lockup span { font-family: "Italiana", serif; font-size: 31px; letter-spacing: .19em; line-height: 1; }
 .header-actions { display: flex; justify-content: flex-end; align-items: center; gap: 24px; }
 .bag-count { display: inline-flex; justify-content: center; align-items: center; margin-left: 5px; width: 18px; height: 18px; border: 1px solid var(--line); border-radius: 50%; font-size: 9px; }
 .hero { min-height: min(760px, 78vw); position: relative; display: flex; align-items: flex-end; color: white; background: #665d52; }
@@ -86,7 +89,8 @@ button { font: inherit; }
 .newsletter-form input { flex: 1; min-width: 0; padding: 14px 4px; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 11px; }
 .newsletter-form button { border: 0; background: transparent; font-size: 9px; letter-spacing: .15em; text-transform: uppercase; cursor: pointer; }
 .footer { display: flex; justify-content: space-between; gap: 30px; padding: 42px 5.2%; background: var(--ink); color: var(--paper); }
-.footer-brand { font-family: "Italiana", serif; font-size: 30px; letter-spacing: .18em; }
+.footer-brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 12px; font-family: "Italiana", serif; font-size: 27px; letter-spacing: .18em; }
+.footer-brand svg { color: #c2ad8d; flex: 0 0 auto; }
 .footer small { color: #bdb5a9; font-size: 9px; letter-spacing: .1em; }
 .footer-links { display: flex; gap: 22px; align-items: center; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
 .mobile-menu { display: none; }
@@ -98,7 +102,9 @@ button { font: inherit; }
   .nav-links { display: none; }
   .mobile-menu { display: inline-flex; align-items: center; justify-content: flex-start; border: 0; padding: 8px 0; background: none; color: var(--ink); cursor: pointer; }
   .mobile-menu-panel { display: flex; flex-direction: column; gap: 18px; padding: 22px 6%; border-bottom: 1px solid var(--line); background: var(--paper); font-size: 11px; letter-spacing: .13em; text-transform: uppercase; }
-  .wordmark { font-size: 27px; }
+  .brand-lockup { gap: 7px; }
+  .brand-lockup svg { width: 31px; height: 31px; }
+  .brand-lockup span { font-size: 23px; letter-spacing: .16em; }
   .header-actions { gap: 12px; }
   .header-actions .account-link { display: none; }
   .hero { min-height: 690px; min-height: 82svh; }
