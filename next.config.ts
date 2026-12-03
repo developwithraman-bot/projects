@@ -16,10 +16,7 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
-      { protocol: "https", hostname: "shopattersee.com" },
-      { protocol: "https", hostname: "www.dresshireau.com.au" },
-      { protocol: "https", hostname: "cdn.bsl.com.tr" },
-      { protocol: "https", hostname: "www.elahe.in" }
+      { protocol: "https", hostname: "shopattersee.com" }
     ]
   }
 };
