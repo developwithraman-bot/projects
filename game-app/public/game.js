@@ -12,6 +12,7 @@ let mode = 'menu', muted = true, audio = null, engineOsc = null, engineGain = nu
 let coins = 0, score = 0, flips = 0, checkpoint = 0, bestDistance = 0, bestScore = 0, lastCheckpointX = 120;
 let particles = [], coinItems = [], hazards = [];
 const bike = { x:130, y:0, vx:0, vy:0, angle:0, angularVelocity:0, grounded:true, airStartAngle:0, airTime:0, throttle:0 };
+const rival = { x:360, vx:405 };
 const clamp = (v,min,max) => Math.max(min,Math.min(max,v));
 const lerp = (a,b,t) => a+(b-a)*t;
 function groundY(x) {
@@ -59,6 +60,7 @@ function updateHud() {
   $('distance').innerHTML=(currentDistance()/1000).toFixed(2)+' <small>KM</small>';
   $('score').textContent=String(score).padStart(6,'0');
   $('coins').textContent=coins;
+  $('position').textContent=bike.x>=rival.x?'1ST':'2ND';
   $('time').textContent=formatTime(raceTime);
   $('best').textContent=(bestDistance/1000).toFixed(2)+' KM';
   $('progress-fill').style.width=(clamp(bike.x/COURSE_LENGTH,0,1)*100)+'%';
@@ -110,7 +112,7 @@ function resetBike(x) {
   bike.x=x;bike.y=groundY(x)-WHEEL_RADIUS-12;bike.vx=0;bike.vy=0;bike.angle=slopeAt(x);bike.angularVelocity=0;bike.grounded=true;bike.airTime=0;bike.throttle=0;
 }
 function resetRun() {
-  coins=0;score=0;flips=0;checkpoint=0;lastCheckpointX=120;raceTime=0;particles=[];makeCoins();resetBike(130);
+  coins=0;score=0;flips=0;checkpoint=0;lastCheckpointX=120;raceTime=0;particles=[];rival.x=360;rival.vx=405;makeCoins();resetBike(130);
   cameraX=0;cameraY=0;mode='racing';updateEngineAudio();$('start-screen').classList.add('hidden');$('pause-screen').classList.add('hidden');$('finish-screen').classList.add('hidden');
   $('pause-btn').textContent='Ⅱ';updateHud();showToast('GO RIDE');playTone(520,.13,'triangle');
 }
@@ -140,9 +142,10 @@ function finishRace() {
   score=currentScore();
   const distance=currentDistance(),newRecord=distance>bestDistance;
   bestDistance=Math.max(bestDistance,distance);bestScore=Math.max(bestScore,score);storeRecords();updateHud();
-  $('finish-kicker').textContent=newRecord?'NEW DISTANCE RECORD':'FINISH LINE CROSSED';
-  $('finish-title').textContent=newRecord?'Personal best.':'Clean run.';
-  $('finish-copy').textContent='You took on the Wildside Circuit. Ride it again and beat your line.';
+  const won=bike.x>=rival.x;
+  $('finish-kicker').textContent=won?'RIVAL BEATEN':'RACE COMPLETE';
+  $('finish-title').textContent=won?'You took 1st.':'You finished 2nd.';
+  $('finish-copy').textContent=won?'A clean ride. The Wildside Circuit is yours.':'The rival got there first. Tune your line and take the win next run.';
   $('finish-score').textContent=String(score).padStart(6,'0');
   $('finish-coins').textContent=coins;
   $('finish-time').textContent=formatTime(raceTime);
@@ -239,7 +242,10 @@ function updateBike(dt) {
 }
 function update(dt) {
   if(mode!=='racing')return;
-  raceTime+=dt;updateBike(dt);
+  raceTime+=dt;
+  rival.vx=405+Math.sin(raceTime*.34)*18;
+  rival.x=Math.min(COURSE_LENGTH+120,rival.x+rival.vx*dt);
+  updateBike(dt);
   if(mode!=='racing')return;
   const targetCamera=bike.x-width*.31;
   cameraX=lerp(cameraX,clamp(targetCamera,0,COURSE_LENGTH-width*.75),Math.min(1,dt*5));
@@ -332,6 +338,25 @@ function drawHazards() {
     ctx.fillStyle='rgba(12,20,17,.58)';ctx.font='8px "DM Mono",monospace';ctx.textAlign='center';ctx.fillText('HOP',x,y-35);
   });
 }
+function drawRival(time) {
+  const angle=slopeAt(rival.x),c=Math.cos(angle),s=Math.sin(angle);
+  const sx=worldToScreenX(rival.x),sy=worldToScreenY(groundY(rival.x)-34);
+  if(sx<-140||sx>width+140)return;
+  const wheel=(lx,ly)=>({x:rival.x+lx*c-ly*s,y:groundY(rival.x)-34+lx*s+ly*c+11});
+  const rear=wheel(-WHEELBASE/2,0),front=wheel(WHEELBASE/2,0);
+  const rotation=time*.012*(rival.vx/120);
+  drawWheel(worldToScreenX(rear.x),worldToScreenY(rear.y),rotation);
+  drawWheel(worldToScreenX(front.x),worldToScreenY(front.y),rotation);
+  ctx.save();ctx.translate(sx,sy);ctx.rotate(angle);ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.strokeStyle='#80b7d5';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-35,10);ctx.lineTo(-7,-10);ctx.lineTo(35,10);ctx.lineTo(7,12);ctx.closePath();ctx.stroke();
+  ctx.strokeStyle='#e5e8dd';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-7,-10);ctx.lineTo(8,-24);ctx.lineTo(35,10);ctx.moveTo(-35,10);ctx.lineTo(-15,-20);ctx.lineTo(8,-24);ctx.stroke();
+  ctx.fillStyle='#80b7d5';ctx.beginPath();ctx.moveTo(-11,-25);ctx.lineTo(15,-25);ctx.lineTo(23,-13);ctx.lineTo(2,-10);ctx.lineTo(-15,-15);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#25343a';ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(-7,-29);ctx.lineTo(7,-44);ctx.lineTo(23,-34);ctx.stroke();
+  ctx.fillStyle='#ead7b9';ctx.beginPath();ctx.arc(10,-55,10,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#263b48';ctx.beginPath();ctx.arc(9,-58,12,Math.PI,Math.PI*2);ctx.lineTo(22,-53);ctx.lineTo(8,-49);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#f2f0e8';ctx.font='8px "DM Mono",monospace';ctx.textAlign='center';ctx.fillText('07',0,-73);
+  ctx.restore();
+}
 function drawCoins(time) {
   coinItems.forEach(c=>{
     if(c.taken)return;
@@ -400,7 +425,7 @@ function drawParticles(dt) {
 }
 function render(time,dt) {
   ctx.clearRect(0,0,width,height);
-  drawBackground(time);drawPines();drawTerrain();drawFlags();drawHazards();drawCoins(time);drawBike(time);drawParticles(dt);
+  drawBackground(time);drawPines();drawTerrain();drawFlags();drawHazards();drawCoins(time);drawRival(time);drawBike(time);drawParticles(dt);
   if(mode==='crashed') {
     ctx.fillStyle='rgba(13,20,17,.45)';ctx.fillRect(0,0,width,height);
     ctx.textAlign='center';ctx.fillStyle='#fff0df';ctx.font='900 54px "Barlow Condensed",sans-serif';ctx.fillText('WIPEOUT',width/2,height*.44);
