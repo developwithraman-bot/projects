@@ -13,21 +13,7 @@ const revealTargets = [
 export default function MotionSystem() {
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const root = document.documentElement;
-    const updateProgress = () => {
-      const range = root.scrollHeight - window.innerHeight;
-      root.style.setProperty("--page-progress", String(range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0));
-    };
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    window.addEventListener("resize", updateProgress);
-    updateProgress();
-
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      return () => {
-        window.removeEventListener("scroll", updateProgress);
-        window.removeEventListener("resize", updateProgress);
-      };
-    }
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
 
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -61,10 +47,8 @@ export default function MotionSystem() {
     return () => {
       mutations.disconnect();
       observer.disconnect();
-      window.removeEventListener("scroll", updateProgress);
-      window.removeEventListener("resize", updateProgress);
     };
   }, []);
 
-  return <div className="scroll-progress" aria-hidden="true"/>;
+  return null;
 }
