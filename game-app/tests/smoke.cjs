@@ -132,9 +132,30 @@ sandbox.fireWindow("keyup", { key: "s" });
 
 const gasButton = controls.find(button => button.dataset.control === "throttle");
 gasButton.fire("pointerdown");
+assert(gasButton.classList.contains("is-pressed"), "Mobile GAS should show its pressed state");
 step(45);
 assert(Number(elements.speed.textContent) > braked, "Mobile GAS button should accelerate the bike");
 gasButton.fire("pointerup");
+assert(!gasButton.classList.contains("is-pressed"), "Mobile GAS should release cleanly");
+
+const brakeButton = controls.find(button => button.dataset.control === "brake");
+brakeButton.fire("pointerdown");
+step(25);
+assert(Number(elements.speed.textContent) < 150, "Mobile BRAKE button should slow the bike");
+brakeButton.fire("pointerup");
+
+const hopButton = controls.find(button => button.dataset.control === "hop");
+hopButton.fire("pointerdown");
+assert(hopButton.classList.contains("is-pressed"), "Mobile HOP should register a press");
+step(2);
+hopButton.fire("pointerup");
+assert(!hopButton.classList.contains("is-pressed"), "Mobile HOP should release cleanly");
+
+const leanButton = controls.find(button => button.dataset.control === "leanBack");
+leanButton.fire("pointerdown");
+assert(leanButton.classList.contains("is-pressed"), "Mobile lean should register a press");
+leanButton.fire("pointerup");
+assert(!leanButton.classList.contains("is-pressed"), "Mobile lean should release cleanly");
 assert(!sandbox.localStorage.getItem("unused"), "Local storage mock should remain usable");
 
 sandbox.fireWindow("keydown", { key: "p" });
