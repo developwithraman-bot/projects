@@ -28,7 +28,7 @@ export default function ShopPage() {
 
   function selectCategory(value: string) {
     setCategory(value);
-    notify(value === "All pieces" ? "Showing the full collection" : `Showing ${value}`);
+    notify(value === "All pieces" ? "Showing the trending edit" : `Showing ${value}`);
     if (typeof navigator !== "undefined") navigator.vibrate?.(8);
   }
 
@@ -63,7 +63,7 @@ export default function ShopPage() {
           <div className="product-note">{p.category} · {p.color}</div>
           <div className="product-actions">
             <Link href={`/products/${p.slug}`}>View piece <ArrowRight size={13} /></Link>
-            <button onClick={() => add(p.slug)}>Quick view +</button>
+            <button onClick={() => add(p.slug)}>Quick add +</button>
           </div>
         </article>)}
       </div>
