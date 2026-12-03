@@ -49,6 +49,7 @@ export default function WardrobeReel({ products, onAdd }: WardrobeReelProps) {
     const pause = () => {
       if (pausedRef.current) return;
       pausedRef.current = true;
+      window.cancelAnimationFrame(frame);
       setPaused(true);
     };
     const measure = () => {
