@@ -37,19 +37,19 @@ export default function ShopPage() {
     <section className="shop-intro">
       <span className="kicker">The AURELLE collection · FW26</span>
       <h1>The trending edit.<br /><em>Chosen for now.</em></h1>
-      <p>Ten trend-led additions, selected for their shape, texture and staying power.</p>
+      <p>A considered edit, selected for shape, texture and staying power.</p>
     </section>
     <section className="shop-content">
       <div className="shop-toolbar">
         <div className="category-tabs">
-          {categories.map(c => <button key={c} className={category === c ? "active" : ""} onClick={() => selectCategory(c)}>{c}</button>)}
+          {categories.map(c => <button key={c} className={category === c ? "active" : ""} aria-pressed={category === c} onClick={() => selectCategory(c)}>{c}</button>)}
         </div>
         <div className="shop-tools">
           <input aria-label="Search products" placeholder="Search the collection" value={query} onChange={e => setQuery(e.target.value)} />
           <label><SlidersHorizontal size={14} /><select aria-label="Sort products" value={sort} onChange={e => { setSort(e.target.value); notify("Collection sorted"); }}><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
         </div>
       </div>
-      <p className="result-count" aria-live="polite">{visible.length} pieces in the trending edit</p>
+      <p className="result-count" aria-live="polite">{visible.length} {visible.length === 1 ? "piece" : "pieces"} in the AURELLE edit</p>
       <div className="product-grid shop-grid">
         {visible.map(p => <article className="product-card" key={p.slug}>
           <Link href={`/products/${p.slug}`} className="product-image-wrap">
