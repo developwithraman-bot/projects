@@ -27,7 +27,7 @@ The Supabase products policy permits public reads only where active = true. Prof
 
 ## Cloudflare Workers Builds
 
-The repository is configured for the existing Worker named projects in wrangler.jsonc.
+The repository is configured for the existing Worker named aurelle in wrangler.jsonc.
 
 | Setting | Value |
 | --- | --- |
@@ -37,11 +37,11 @@ The repository is configured for the existing Worker named projects in wrangler.
 | Build command | npx @opennextjs/cloudflare build |
 | Deploy command | npx @opennextjs/cloudflare deploy |
 
-The Worker name in Cloudflare must remain projects to match wrangler.jsonc. The current preview URL is https://projects.aurelle.workers.dev. Update metadataBase, sitemap and canonical URLs if a custom production domain is connected.
+The Worker name in Cloudflare must remain aurelle to match wrangler.jsonc. The current preview URL is https://aurelle.ramans.workers.dev. Update metadataBase, sitemap and canonical URLs if a custom production domain is connected.
 
 ### Build variables
 
-In Cloudflare, open Workers & Pages > projects > Settings > Builds > Build variables and secrets and set:
+In Cloudflare, open Workers & Pages > aurelle > Settings > Builds > Build variables and secrets and set:
 - NEXT_PUBLIC_SUPABASE_URL
 - NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 
