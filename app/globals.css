@@ -431,20 +431,7 @@ body{font-size:15px}
 /* Mobile-first touch handling for the continuous wardrobe rail */
 .wardrobe-viewport{touch-action:pan-y pinch-zoom;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 .wardrobe-viewport.is-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
-.wardrobe-controls{display:flex;align-items:center;gap:7px;margin-left:auto}
-.wardrobe-controls button{display:grid;width:32px;height:32px;place-items:center;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .25s}
-.wardrobe-controls button:hover{border-color:var(--ink);background:var(--ink);color:var(--paper)}
-.wardrobe-controls button:active{transform:scale(.94)}
-.wardrobe-instruction{flex:1}
-.wardrobe-count{white-space:nowrap}
-@media(max-width:760px){
- .wardrobe-viewport{touch-action:pan-y pinch-zoom}
- .wardrobe-caption{gap:8px}
- .wardrobe-instruction{font-size:7px;letter-spacing:.1em}
- .wardrobe-count{font-size:7px;letter-spacing:.1em}
- .wardrobe-controls{gap:5px}
- .wardrobe-controls button{width:30px;height:30px}
-}
+
 
 
 /* Minimal editorial rail controls — no oversized carousel arrows */
