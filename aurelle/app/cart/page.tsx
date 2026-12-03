@@ -47,9 +47,9 @@ export default function CartPage() {
         <aside className="order-summary">
           <span className="kicker">Your selection</span>
           <h2>Bag summary</h2>
-          <div><span>Items subtotal</span><strong>{formatPrice(subtotal)}</strong></div>
+          <div><span>Subtotal</span><strong>{formatPrice(subtotal)}</strong></div>
           <div><span>Delivery</span><strong>Confirmed before launch</strong></div>
-          <div className="summary-total"><span>Items subtotal</span><strong>{formatPrice(subtotal)}</strong></div>
+          <div className="summary-total"><span>Subtotal so far</span><strong>{formatPrice(subtotal)}</strong></div>
           <Link className="checkout-button" href="/checkout">Review your selection <ArrowRight size={15} /></Link>
           <p className="secure-note">Orders are not open yet. Your bag is saved in this browser only; no order or payment is created.</p>
         </aside>
