@@ -1,6 +1,49 @@
 "use client";
-import Link from "next/link";import Image from "next/image";import {useState,type FormEvent} from "react";import {ArrowLeft,ArrowRight,Check} from "lucide-react";import SiteHeader from "../components/site-header";import {useStore} from "../components/store-provider";import {formatPrice} from "../lib/catalog";
-export default function CheckoutPage(){const {lines,subtotal,clear,productFor}=useStore();const [done,setDone]=useState(false);const [form,setForm]=useState({name:"",email:"",phone:"",address:"",city:"",state:"",pin:""});const [delivery,setDelivery]=useState("standard");const shipping=subtotal>=10000?0:450;function submit(e:FormEvent){e.preventDefault();setDone(true)}
-if(done)return <main className="site-shell"><SiteHeader/><section className="checkout-success"><div className="success-mark"><Check size={25}/></div><span className="kicker">Frontend preview complete</span><h1>Your preview<br/><em>is complete.</em></h1><p>This is a local checkout preview. No order was placed, no payment was collected, and your delivery details were not saved. Live checkout will be enabled after order and payment services are connected.</p><Link className="button-dark" href="/shop" onClick={()=>clear()}>Return to the collection <ArrowRight size={14}/></Link></section></main>;
-if(!lines.length)return <main className="site-shell"><SiteHeader/><section className="empty-state"><h1>Your bag is empty.</h1><Link className="button-dark" href="/shop">Explore the collection</Link></section></main>;
-return <main className="site-shell"><SiteHeader/><div className="checkout-top"><Link href="/cart"><ArrowLeft size={14}/> Back to bag</Link><span className="kicker">AURELLE · Checkout preview</span></div><section className="checkout-layout"><form className="checkout-form" onSubmit={submit}><span className="kicker">01 · Your details</span><h1>Delivery information</h1><div className="form-grid"><label className="wide">Full name<input required value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="Your full name"/></label><label>Email address<input type="email" required value={form.email} onChange={e=>setForm({...form,email:e.target.value})} placeholder="you@example.com"/></label><label>Phone number<input type="tel" required value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})} placeholder="+91"/></label><label className="wide">Street address<input required value={form.address} onChange={e=>setForm({...form,address:e.target.value})} placeholder="House number, street, area"/></label><label>City<input required value={form.city} onChange={e=>setForm({...form,city:e.target.value})}/></label><label>State<input required value={form.state} onChange={e=>setForm({...form,state:e.target.value})}/></label><label>PIN code<input required inputMode="numeric" pattern="[0-9]{6}" value={form.pin} onChange={e=>setForm({...form,pin:e.target.value})} placeholder="6-digit PIN"/></label></div><div className="checkout-divider"/><span className="kicker">02 · Delivery preference</span><h2>Choose your delivery</h2><label className="delivery-choice"><input type="radio" name="delivery" checked={delivery==="standard"} onChange={()=>setDelivery("standard")}/><span><strong>Standard delivery</strong><small>3–6 business days</small></span><b>{shipping===0?"Complimentary":formatPrice(shipping)}</b></label><div className="checkout-divider"/><span className="kicker">03 · Payment</span><div className="payment-placeholder"><span>Payment will be available in a future update.</span><small>No payment gateway or payment request is connected in this preview.</small></div><button className="checkout-button" type="submit">Review preview order <ArrowRight size={15}/></button><p className="secure-note">Demo only · Submitting does not create an order or charge a payment method.</p></form><aside className="checkout-summary"><span className="kicker">Your selection</span><h2>Order summary</h2>{lines.map(l=>{const p=productFor(l.slug);if(!p)return null;return <div className="checkout-item" key={l.slug+l.size}><div className="checkout-item-image"><Image src={p.image} alt={p.name} fill sizes="72px"/></div><div><strong>{p.name}</strong><small>Size {l.size} · Qty {l.quantity}</small></div><b>{formatPrice(p.price*l.quantity)}</b></div>})}<div className="summary-total"><span>Subtotal</span><strong>{formatPrice(subtotal)}</strong></div><div className="summary-total"><span>Shipping</span><strong>{shipping===0?"Complimentary":formatPrice(shipping)}</strong></div><div className="summary-total grand-total"><span>Estimated total</span><strong>{formatPrice(subtotal+shipping)}</strong></div></aside></section></main>}
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import SiteHeader from "../components/site-header";
+import { useStore } from "../components/store-provider";
+import { formatPrice } from "../lib/catalog";
+
+export default function CheckoutPage() {
+  const { lines, subtotal, productFor } = useStore();
+  if (!lines.length) return <main className="site-shell">
+    <SiteHeader />
+    <section className="empty-state"><h1>Your bag is empty.</h1><Link className="button-dark" href="/shop">Explore the collection</Link></section>
+  </main>;
+
+  return <main className="site-shell">
+    <SiteHeader />
+    <div className="checkout-top"><Link href="/cart"><ArrowLeft size={14} /> Back to bag</Link><span className="kicker">AURELLE · Order preview</span></div>
+    <section className="checkout-layout prelaunch-checkout">
+      <div className="checkout-form">
+        <span className="kicker">A little longer</span>
+        <h1>Orders are<br /><em>opening soon.</em></h1>
+        <p className="prelaunch-copy">We’re preparing the final details for a smooth AURELLE experience. Checkout is not active yet, so no personal or delivery details are collected and no payment can be made here.</p>
+        <div className="prelaunch-note">
+          <strong>Before orders open</strong>
+          <p>Product photography, size availability, delivery charges, returns information and secure payment will be confirmed first.</p>
+        </div>
+        <div className="prelaunch-actions">
+          <Link className="button-dark" href="/cart">Return to your bag <ArrowRight size={14} /></Link>
+          <Link className="text-link" href="/shop">Continue exploring</Link>
+        </div>
+      </div>
+      <aside className="checkout-summary">
+        <span className="kicker">Your selection</span><h2>Bag summary</h2>
+        {lines.map(line => {
+          const product = productFor(line.slug);
+          if (!product) return null;
+          return <div className="checkout-item" key={line.slug + line.size}>
+            <div className="checkout-item-image"><Image src={product.image} alt={product.name} fill sizes="72px" /></div>
+            <div><strong>{product.name}</strong><small>Size {line.size} · Qty {line.quantity}</small></div>
+            <b>{formatPrice(product.price * line.quantity)}</b>
+          </div>;
+        })}
+        <div className="summary-total grand-total"><span>Items subtotal</span><strong>{formatPrice(subtotal)}</strong></div>
+        <p className="secure-note">Delivery and final order total will be shown once shipping terms are confirmed.</p>
+      </aside>
+    </section>
+  </main>;
+}
