@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type MouseEvent as ReactMouseEvent } from "react";
 import { createPortal } from "react-dom";
-import { ArrowRight, Check, X } from "lucide-react";
+import { ArrowRight, Check, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { formatPrice, type Product } from "../lib/catalog";
 
 type WardrobeReelProps = { products: Product[]; onAdd: (slug: string, size?: string) => void };
@@ -41,6 +41,8 @@ export default function WardrobeReel({ products, onAdd }: WardrobeReelProps) {
   const dialogRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const dragRef = useRef<{ pointerId: number; lastX: number; startX: number; startY: number; dragging: boolean } | null>(null);
+  const suppressClickRef = useRef(false);
   const [activeProduct, setActiveProduct] = useState<Product | null>(null);
   const [selectedSize, setSelectedSize] = useState("");
   const [sizeError, setSizeError] = useState(false);
@@ -128,6 +130,65 @@ export default function WardrobeReel({ products, onAdd }: WardrobeReelProps) {
     };
   }, [activeProduct]);
 
+  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    dragRef.current = {
+      pointerId: event.pointerId,
+      lastX: event.clientX,
+      startX: event.clientX,
+      startY: event.clientY,
+      dragging: false
+    };
+  };
+
+  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    const viewport = viewportRef.current;
+    if (!drag || !viewport || drag.pointerId !== event.pointerId) return;
+    const totalX = event.clientX - drag.startX;
+    const totalY = event.clientY - drag.startY;
+
+    if (!drag.dragging) {
+      if (Math.abs(totalY) > 9 && Math.abs(totalY) > Math.abs(totalX)) {
+        dragRef.current = null;
+        return;
+      }
+      if (Math.abs(totalX) < 7 || Math.abs(totalX) < Math.abs(totalY)) return;
+      drag.dragging = true;
+      suppressClickRef.current = true;
+      viewport.classList.add("is-dragging");
+      viewport.setPointerCapture(event.pointerId);
+    }
+
+    event.preventDefault();
+    viewport.scrollLeft -= event.clientX - drag.lastX;
+    drag.lastX = event.clientX;
+  };
+
+  const finishPointer = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    if (drag.dragging) {
+      const viewport = viewportRef.current;
+      viewport?.classList.remove("is-dragging");
+      if (viewport?.hasPointerCapture(event.pointerId)) viewport.releasePointerCapture(event.pointerId);
+    }
+    dragRef.current = null;
+  };
+
+  const handleRailClick = (event: ReactMouseEvent<HTMLDivElement>) => {
+    if (!suppressClickRef.current) return;
+    event.preventDefault();
+    event.stopPropagation();
+    suppressClickRef.current = false;
+  };
+
+  const moveRail = (direction: -1 | 1) => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    viewport.scrollBy({ left: direction * Math.max(220, viewport.clientWidth * 0.8), behavior: "smooth" });
+  };
+
   const openQuickView = (product: Product, trigger: HTMLButtonElement) => {
     triggerRef.current = trigger;
     setSelectedSize("");
@@ -154,15 +215,22 @@ export default function WardrobeReel({ products, onAdd }: WardrobeReelProps) {
     <>
       <div className="wardrobe-viewport" ref={viewportRef} role="region"
         aria-roledescription="carousel"
-        aria-label="Featured AURELLE pieces. The collection moves continuously.">
+        aria-label="Featured AURELLE pieces. The collection moves continuously."
+        onPointerDown={handlePointerDown} onPointerMove={handlePointerMove}
+        onPointerUp={finishPointer} onPointerCancel={finishPointer}
+        onClickCapture={handleRailClick}>
         <div className="wardrobe-track" ref={trackRef}>
           {products.map(product => <WardrobeCard key={product.slug} product={product} onQuickView={openQuickView}/>)}
           {products.map(product => <WardrobeCard key={product.slug + "-loop"} product={product} onQuickView={openQuickView} duplicate/>)}
         </div>
       </div>
       <div className="wardrobe-caption">
-        <span>In constant motion · discover a piece</span>
-        <span>{String(products.length).padStart(2, "0")} PIECES</span>
+        <span className="wardrobe-instruction">Swipe to explore · always in motion</span>
+        <span className="wardrobe-count">{String(products.length).padStart(2, "0")} PIECES</span>
+        <div className="wardrobe-controls" aria-label="Carousel controls">
+          <button type="button" aria-label="Previous pieces" onClick={() => moveRail(-1)}><ChevronLeft size={15}/></button>
+          <button type="button" aria-label="Next pieces" onClick={() => moveRail(1)}><ChevronRight size={15}/></button>
+        </div>
       </div>
 
       {activeProduct && typeof document !== "undefined" && createPortal((<div className="quick-view-backdrop" onMouseDown={event => {
