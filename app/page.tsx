@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";import Link from "next/link";import {useState,type FormEvent} from "react";import {ArrowRight,Check} from "lucide-react";
-import SiteHeader from "./components/site-header";import {products,formatPrice} from "./lib/catalog";import {useStore} from "./components/store-provider";
-export default function HomePage(){const {add}=useStore();const [email,setEmail]=useState("");const [subscribed,setSubscribed]=useState(false);
+import SiteHeader from "./components/site-header";import {formatPrice} from "./lib/catalog";import {useCatalog} from "./lib/use-catalog";import {useStore} from "./components/store-provider";
+export default function HomePage(){const {products}=useCatalog();const {add}=useStore();const [email,setEmail]=useState("");const [subscribed,setSubscribed]=useState(false);
 function subscribe(e:FormEvent<HTMLFormElement>){e.preventDefault();if(email.trim())setSubscribed(true)}
 return <main className="site-shell"><SiteHeader/>
 <section className="hero"><Image className="hero-image" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2200&q=90" alt="Editorial fashion portrait in warm natural light" fill priority sizes="100vw"/><div className="hero-content"><span className="eyebrow">A study in quiet confidence · Collection 01</span><h1>The art of<br/>becoming.</h1><p className="hero-copy">Considered forms. Tactile details. Pieces that move with you, and stay with you.</p><Link className="button-light" href="/shop">Discover the collection <ArrowRight size={14}/></Link></div><span className="hero-index">AURELLE — 001</span></section>
