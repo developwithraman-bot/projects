@@ -33,7 +33,7 @@ The repository is configured for the existing Worker named aurelle in wrangler.j
 | --- | --- |
 | Git repository | developwithraman-bot/projects |
 | Production branch | main |
-| Root directory | `aurelle` |
+| Root directory | `/aurelle/` |
 | Build command | `npx @opennextjs/cloudflare build` |
 | Deploy command | `npx @opennextjs/cloudflare deploy` |
 
