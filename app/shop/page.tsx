@@ -17,7 +17,7 @@ export default function ShopPage() {
   const { add, notify } = useStore();
   const { products } = useCatalog();
   const visible = useMemo(() => {
-    let list = products.filter(p =>
+    let list = products.filter(p => p.trending).sort((a, b) => (a.trendRank ?? 999) - (b.trendRank ?? 999)).filter(p =>
       (category === "All pieces" || p.category === category) &&
       (`${p.name} ${p.category} ${p.color}`.toLowerCase().includes(query.toLowerCase()))
     );
@@ -35,9 +35,9 @@ export default function ShopPage() {
   return <main className="site-shell">
     <SiteHeader />
     <section className="shop-intro">
-      <span className="kicker">The AURELLE collection</span>
-      <h1>Considered pieces.<br /><em>Enduring presence.</em></h1>
-      <p>A thoughtful edit of silhouettes, textures, and everyday signatures.</p>
+      <span className="kicker">The AURELLE collection · FW26</span>
+      <h1>The trending edit.<br /><em>Chosen for now.</em></h1>
+      <p>Ten trend-led additions, selected for their shape, texture and staying power.</p>
     </section>
     <section className="shop-content">
       <div className="shop-toolbar">
@@ -49,7 +49,7 @@ export default function ShopPage() {
           <label><SlidersHorizontal size={14} /><select aria-label="Sort products" value={sort} onChange={e => { setSort(e.target.value); notify("Collection sorted"); }}><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
         </div>
       </div>
-      <p className="result-count" aria-live="polite">{visible.length} considered {visible.length === 1 ? "piece" : "pieces"}</p>
+      <p className="result-count" aria-live="polite">{visible.length} pieces in the trending edit</p>
       <div className="product-grid shop-grid">
         {visible.map(p => <article className="product-card" key={p.slug}>
           <Link href={`/products/${p.slug}`} className="product-image-wrap">
@@ -63,7 +63,7 @@ export default function ShopPage() {
           <div className="product-note">{p.category} · {p.color}</div>
           <div className="product-actions">
             <Link href={`/products/${p.slug}`}>View piece <ArrowRight size={13} /></Link>
-            <button onClick={() => add(p.slug)}>Quick add +</button>
+            <button onClick={() => add(p.slug)}>Quick view +</button>
           </div>
         </article>)}
       </div>
