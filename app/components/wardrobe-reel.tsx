@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { ArrowRight, Check, X } from "lucide-react";
 import { formatPrice, type Product } from "../lib/catalog";
 
@@ -123,7 +124,7 @@ export default function WardrobeReel({ products, onAdd }: WardrobeReelProps) {
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
-      triggerRef.current?.focus();
+      triggerRef.current?.focus({ preventScroll: true });
     };
   }, [activeProduct]);
 
@@ -164,8 +165,7 @@ export default function WardrobeReel({ products, onAdd }: WardrobeReelProps) {
         <span>{String(products.length).padStart(2, "0")} PIECES</span>
       </div>
 
-      {activeProduct && (
-        <div className="quick-view-backdrop" onMouseDown={event => {
+      {activeProduct && typeof document !== "undefined" && createPortal((<div className="quick-view-backdrop" onMouseDown={event => {
           if (event.target === event.currentTarget) closeQuickView();
         }}>
           <section className="quick-view-panel" role="dialog" aria-modal="true"
@@ -206,8 +206,7 @@ export default function WardrobeReel({ products, onAdd }: WardrobeReelProps) {
               <p className="quick-view-footnote"><Check size={13}/> Complimentary shipping on orders over ₹10,000</p>
             </div>
           </section>
-        </div>
-      )}
+        </div>), document.body)}
     </>
   );
 }
