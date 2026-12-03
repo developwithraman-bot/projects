@@ -12,6 +12,7 @@ export function useCatalog() {
   useEffect(() => {
     if (!SUPABASE_URL || !SUPABASE_KEY) return;
     const controller = new AbortController();
+
     async function load() {
       try {
         const response = await fetch(
@@ -23,24 +24,58 @@ export function useCatalog() {
           slug: string; name: string; category: string; price: number; color: string;
           description: string | null; details: string[] | null; image: string | null; tag: string | null;
         }>;
+
         if (rows.length) {
-          setProducts(rows.map(row => {
-            const fallback = fallbackProducts.find(item => item.slug === row.slug) ?? fallbackProducts[0];
+          const localBySlug = new Map(fallbackProducts.map(item => [item.slug, item]));
+          const remoteBySlug = new Map(rows.map(row => [row.slug, row]));
+          const merged: Product[] = fallbackProducts.map(local => {
+            const row = remoteBySlug.get(local.slug);
+            if (!row) return local;
             return {
-              slug: row.slug, name: row.name, category: row.category, price: Number(row.price),
-              color: row.color, description: row.description ?? "", details: row.details ?? [],
-              image: row.slug === "column-trouser" ? fallback.image : (row.image?.trim() || fallback.image),
-              ...(row.tag ? { tag: row.tag } : {})
+              ...local,
+              name: row.name || local.name,
+              category: row.category || local.category,
+              price: Number.isFinite(Number(row.price)) ? Number(row.price) : local.price,
+              color: row.color || local.color,
+              description: row.description ?? local.description,
+              details: row.details?.length ? row.details : local.details,
+              // Keep the curated editorial images for the trending assortment.
+              image: local.trending ? local.image : (row.image?.trim() || local.image),
+              tag: local.tag || row.tag || undefined
             };
-          }));
+          });
+
+          rows.forEach(row => {
+            if (localBySlug.has(row.slug)) return;
+            merged.push({
+              slug: row.slug,
+              name: row.name,
+              category: row.category,
+              price: Number(row.price),
+              color: row.color,
+              description: row.description ?? "",
+              details: row.details ?? [],
+              image: row.image?.trim() || fallbackProducts[0].image,
+              ...(row.tag ? { tag: row.tag } : {})
+            });
+          });
+
+          merged.sort((a, b) => {
+            const rankA = a.trending ? (a.trendRank ?? 999) : 1000;
+            const rankB = b.trending ? (b.trendRank ?? 999) : 1000;
+            return rankA - rankB;
+          });
+          setProducts(merged);
           setIsLive(true);
         }
       } catch (error) {
         if (error instanceof Error && error.name !== "AbortError") console.error(error);
       }
     }
+
     void load();
     return () => controller.abort();
   }, []);
+
   return { products, isLive };
 }
