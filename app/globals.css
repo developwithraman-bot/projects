@@ -252,3 +252,15 @@ button { font: inherit; }
 .button-light:hover,.button-dark:hover,.detail-add:hover,.checkout-button:hover{transform:translateY(-2px)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.hero-content,.product-card{animation:none!important}.button-light,.button-dark,.detail-add,.checkout-button{transition:none!important}}
+
+/* Keep product labels clear and product names visible on every screen */
+.product-image-wrap{display:block;width:100%}
+.product-tag{max-width:calc(100% - 28px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.product-meta{align-items:flex-start}
+.product-name{flex:1;min-width:0;line-height:1.45;overflow-wrap:anywhere}
+.product-price{flex:0 0 auto}
+@media(max-width:760px){
+  .product-meta{gap:7px;padding-top:12px;font-size:10px}
+  .product-name{display:block;overflow-wrap:break-word}
+  .product-price{font-size:9px}
+}
