@@ -10,7 +10,6 @@ export const metadata: Metadata = {
   description: "A considered wardrobe for the modern muse. Discover timeless silhouettes, tactile textures, and quietly distinctive pieces by AURELLE.",
   applicationName: "AURELLE",
   metadataBase: new URL("https://projects.aurelle.workers.dev"),
-  alternates: { canonical: "/" },
   openGraph: { title: "AURELLE — The Art of Becoming", description: "A considered wardrobe for the modern muse.", type: "website", url: "https://projects.aurelle.workers.dev" }
 };
 
