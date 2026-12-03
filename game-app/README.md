@@ -24,7 +24,7 @@ The included wrangler.jsonc names the Worker emberfall-game. The expected addres
 | Brake | S / Arrow Down | BRAKE |
 | Lean back | A / Arrow Left | Left lean button |
 | Lean forward | D / Arrow Right | Right lean button |
-| Hop | Space | — |
+| Hop | Space | HOP button |
 | Pause / resume | Esc or P | Pause button in header |
 | Restart after a crash / finish | R | Ride again button |
 
