@@ -13,8 +13,9 @@ Create a separate Worker in Cloudflare Workers Builds connected to this same Git
 | Root directory | /game-app |
 | Build command | leave blank |
 | Deploy command | npx wrangler deploy |
+| Worker name | emberfall |
 
-The included wrangler.jsonc names the Worker emberfall-game. The expected address is https://emberfall-game.<your-subdomain>.workers.dev.
+The included wrangler.jsonc names the Worker `emberfall`. The production address is https://emberfall.ramans.workers.dev/.
 
 ## Controls
 
