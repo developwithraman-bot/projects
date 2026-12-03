@@ -29,7 +29,7 @@ export function useCatalog() {
             return {
               slug: row.slug, name: row.name, category: row.category, price: Number(row.price),
               color: row.color, description: row.description ?? "", details: row.details ?? [],
-              image: row.image?.trim() || fallback.image,
+              image: row.slug === "column-trouser" ? fallback.image : (row.image?.trim() || fallback.image),
               ...(row.tag ? { tag: row.tag } : {})
             };
           }));
