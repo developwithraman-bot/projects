@@ -472,3 +472,26 @@ body{font-size:15px}
     backdrop-filter: blur(16px) saturate(145%) !important;
   }
 }
+
+/* Mobile drawer anchored to the sticky top bar */
+@media (max-width: 760px) {
+  .header { position: sticky; }
+  .mobile-menu-panel {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    z-index: 120;
+    max-height: calc(100svh - 70px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 22px 6% 26px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: rgba(245, 242, 236, .97);
+    box-shadow: 0 18px 34px rgba(37, 35, 31, .12);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    animation: menu-drop .32s var(--ease-luxury) both;
+  }
+}
