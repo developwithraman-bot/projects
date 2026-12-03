@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { StoreProvider } from "./components/store-provider";
 import MotionSystem from "./components/motion-system";
+import { CatalogProvider } from "./lib/use-catalog";
 import RouteTransition from "./components/route-transition";
 
 export const metadata: Metadata = {
@@ -13,5 +14,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><StoreProvider><RouteTransition>{children}</RouteTransition><MotionSystem/></StoreProvider></body></html>;
+  return <html lang="en"><body><CatalogProvider><StoreProvider><RouteTransition>{children}</RouteTransition><MotionSystem/></StoreProvider></CatalogProvider></body></html>;
 }
