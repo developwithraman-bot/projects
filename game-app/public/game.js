@@ -81,7 +81,7 @@ function updateEngineAudio() {
   const speed=bike.vx/510;
   engineOsc.frequency.setTargetAtTime(48+speed*105,audio.currentTime,.08);
   engineFilter.frequency.setTargetAtTime(170+speed*520,audio.currentTime,.1);
-  engineGain.gain.setTargetAtTime(active?(bike.throttle?.025:.009):0,audio.currentTime,.12);
+  engineGain.gain.setTargetAtTime(active ? (bike.throttle ? .025 : .009) : 0,audio.currentTime,.12);
 }
 function playTone(freq,duration,type) {
   if(muted)return;
@@ -111,19 +111,20 @@ function resetBike(x) {
 }
 function resetRun() {
   coins=0;score=0;flips=0;checkpoint=0;lastCheckpointX=120;raceTime=0;particles=[];makeCoins();resetBike(130);
-  cameraX=0;cameraY=0;mode='racing';$('start-screen').classList.add('hidden');$('pause-screen').classList.add('hidden');$('finish-screen').classList.add('hidden');
+  cameraX=0;cameraY=0;mode='racing';updateEngineAudio();$('start-screen').classList.add('hidden');$('pause-screen').classList.add('hidden');$('finish-screen').classList.add('hidden');
   $('pause-btn').textContent='Ⅱ';updateHud();showToast('GO RIDE');playTone(520,.13,'triangle');
 }
 function setPause(pause) {
   if(mode!=='racing'&&mode!=='paused')return;
   mode=pause?'paused':'racing';
+  updateEngineAudio();
   $('pause-screen').classList.toggle('hidden',!pause);
   $('pause-btn').textContent=pause?'▶':'Ⅱ';
   if(pause)keys.clear();
 }
 function crash(reason) {
   if(mode!=='racing')return;
-  mode='crashed';keys.clear();showToast(reason||'WIPEOUT');
+  mode='crashed';keys.clear();updateEngineAudio();showToast(reason||'WIPEOUT');
   playTone(95,.28,'sawtooth');
   setTimeout(()=>{
     if(mode!=='crashed')return;
@@ -135,7 +136,7 @@ function crash(reason) {
   },1450);
 }
 function finishRace() {
-  mode='finished';keys.clear();
+  mode='finished';keys.clear();updateEngineAudio();
   score=currentScore();
   const distance=currentDistance(),newRecord=distance>bestDistance;
   bestDistance=Math.max(bestDistance,distance);bestScore=Math.max(bestScore,score);storeRecords();updateHud();
