@@ -62,7 +62,7 @@ export default function WardrobeReel({ products, onAdd }: WardrobeReelProps) {
 
     const syncPosition = () => {
       if (halfWidth > 1 && viewport.scrollLeft >= halfWidth) {
-        viewport.scrollLeft -= halfWidth;
+        viewport.scrollLeft %= halfWidth;
       }
       const progress = halfWidth > 1 ? (viewport.scrollLeft % halfWidth) / halfWidth : 0;
       progressRef.current?.style.setProperty("transform", `scaleX(${Math.min(1, Math.max(0, progress))})`);
