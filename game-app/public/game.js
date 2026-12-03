@@ -442,6 +442,9 @@ document.querySelectorAll('[data-control]').forEach(button=>{
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden){keys.clear();if(mode==='racing')setPause(true);}});
 readRecords();
+resetBike(130);
+// Frame the rider in the open space beside the title on the start screen.
+cameraX=-Math.min(390,width*.32);
 $('start-best').textContent=bestDistance?(bestDistance/1000).toFixed(2)+' KM':'—';
 updateHud();
 requestAnimationFrame(frame);
