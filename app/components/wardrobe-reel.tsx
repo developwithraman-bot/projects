@@ -45,20 +45,22 @@ export default function WardrobeReel({ products, onAdd }: WardrobeReelProps) {
     let halfWidth = 0;
     let frame = 0;
     let previousTime = 0;
+    let isVisible = false;
     const pause = () => {
       if (pausedRef.current) return;
       pausedRef.current = true;
       setPaused(true);
     };
     const measure = () => {
-      halfWidth = track.scrollWidth / 2;
+      const gap = Number.parseFloat(getComputedStyle(track).columnGap || "0") || 0;
+      halfWidth = (track.scrollWidth - gap) / 2 + gap;
       if (halfWidth > 0 && viewport.scrollLeft >= halfWidth) viewport.scrollLeft %= halfWidth;
     };
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reducedMotion.matches) pause();
 
     const animate = (time: number) => {
-      if (previousTime && !pausedRef.current && halfWidth > 1 && !document.hidden) {
+      if (previousTime && isVisible && !pausedRef.current && halfWidth > 1 && !document.hidden) {
         const elapsed = Math.min(time - previousTime, 40);
         viewport.scrollLeft += elapsed * 0.027;
         if (viewport.scrollLeft >= halfWidth) viewport.scrollLeft -= halfWidth;
@@ -69,6 +71,11 @@ export default function WardrobeReel({ products, onAdd }: WardrobeReelProps) {
 
     const events = ["pointerenter", "pointerdown", "touchstart", "wheel", "focusin", "keydown"] as const;
     events.forEach(event => viewport.addEventListener(event, pause, { passive: true }));
+    const visibilityObserver = new IntersectionObserver(entries => {
+      isVisible = entries.some(entry => entry.isIntersecting);
+      previousTime = 0;
+    }, { threshold: 0.12 });
+    visibilityObserver.observe(viewport);
     const resizeObserver = new ResizeObserver(measure);
     resizeObserver.observe(viewport);
     resizeObserver.observe(track);
@@ -78,6 +85,7 @@ export default function WardrobeReel({ products, onAdd }: WardrobeReelProps) {
     return () => {
       window.cancelAnimationFrame(frame);
       resizeObserver.disconnect();
+      visibilityObserver.disconnect();
       events.forEach(event => viewport.removeEventListener(event, pause));
     };
   }, [products]);
