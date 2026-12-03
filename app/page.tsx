@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";import Link from "next/link";import {useState,type FormEvent} from "react";import {ArrowRight,Check} from "lucide-react";
-import SiteHeader from "./components/site-header";import WardrobeReel from "./components/wardrobe-reel";import AurelleMark from "./components/aurelle-mark";import {formatPrice} from "./lib/catalog";import {useCatalog} from "./lib/use-catalog";import {useStore} from "./components/store-provider";
+import SiteHeader from "./components/site-header";import WardrobeReel from "./components/wardrobe-reel";import AurelleMark from "./components/aurelle-mark";import {useCatalog} from "./lib/use-catalog";import {useStore} from "./components/store-provider";
 export default function HomePage(){const {products}=useCatalog();const {add}=useStore();const [email,setEmail]=useState("");const [subscribed,setSubscribed]=useState(false);
 function subscribe(e:FormEvent<HTMLFormElement>){e.preventDefault();if(email.trim())setSubscribed(true)}
 return <main className="site-shell"><SiteHeader/>
