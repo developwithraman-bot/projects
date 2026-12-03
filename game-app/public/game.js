@@ -10,17 +10,22 @@ const keys = new Set();
 let width = innerWidth, height = innerHeight, dpr = 1, cameraX = 0, cameraY = 0;
 let mode = 'menu', muted = true, audio = null, previousTime = 0, raceTime = 0, hudClock = 0, toastTimer = 0;
 let coins = 0, score = 0, flips = 0, checkpoint = 0, bestDistance = 0, bestScore = 0, lastCheckpointX = 120;
-let particles = [], coinItems = [];
+let particles = [], coinItems = [], hazards = [];
 const bike = { x:130, y:0, vx:0, vy:0, angle:0, angularVelocity:0, grounded:true, airStartAngle:0, airTime:0, throttle:0 };
 const clamp = (v,min,max) => Math.max(min,Math.min(max,v));
 const lerp = (a,b,t) => a+(b-a)*t;
 function groundY(x) {
-  return 478
+  const roll = 478
     + Math.sin(x*.00115)*43
     + Math.sin(x*.00315+1.3)*21
     + Math.sin(x*.00038+.7)*36
     + Math.sin(x*.0082+2.1)*7
     - Math.max(0,Math.sin(x*.00062-1.1))*10;
+  const ramp = (start,length,peak) => {
+    const t=(x-start)/length;
+    return t>0&&t<1 ? Math.sin(Math.PI*t)*peak : 0;
+  };
+  return roll - ramp(1850,520,62) - ramp(5350,650,82) - ramp(9350,540,70) - ramp(12800,620,92);
 }
 function slopeAt(x) { return Math.atan2(groundY(x+WHEELBASE/2)-groundY(x-WHEELBASE/2),WHEELBASE); }
 function offsetY() { return height*.57-478; }
@@ -76,6 +81,10 @@ function makeCoins() {
     const wave=Math.sin(x*.014)*16;
     coinItems.push({x,y:groundY(x)-92-wave,taken:false,phase:(x%97)*.07});
     if((Math.floor(x/390)%3)===1)coinItems.push({x:x+42,y:groundY(x+42)-132-wave,taken:false,phase:(x%73)*.09});
+  }
+  hazards=[];
+  for(let x=2750,i=0;x<COURSE_LENGTH-500;x+=1850,i++) {
+    hazards.push({x:x+(i%2)*210,width:i%3===0?68:48,type:i%3===0?'log':'rock',hit:false});
   }
 }
 function resetBike(x) {
@@ -143,9 +152,10 @@ function updateBike(dt) {
   if(input.brake)bike.vx-=650*dt;
   bike.vx=clamp(bike.vx,0,510);
   if(!bike.grounded)bike.vx*=1-.055*dt;
-  if(input.hop&&bike.grounded){bike.vy=-375;bike.grounded=false;bike.airStartAngle=bike.angle;bike.airTime=0;keys.delete(' ');keys.delete('hop');playTone(370,.08,'triangle');}
+  if(input.hop&&bike.grounded){bike.vy=-500;bike.grounded=false;bike.airStartAngle=bike.angle;bike.airTime=0;keys.delete(' ');keys.delete('hop');playTone(370,.08,'triangle');}
   bike.x=clamp(bike.x+bike.vx*dt,0,COURSE_LENGTH+120);
-  bike.angularVelocity+=lean*(bike.grounded?2.2:4.7)*dt;
+  // Air control is deliberately stronger than ground steering so a held lean can complete a backflip.
+  bike.angularVelocity+=lean*(bike.grounded?2.2:15)*dt;
   bike.angularVelocity*=Math.pow(bike.grounded?.15:.992,dt*60);
   bike.angle+=bike.angularVelocity*dt;
   bike.vy+=920*dt;
@@ -189,6 +199,15 @@ function updateBike(dt) {
     showToast('CHECKPOINT '+String(checkpoint).padStart(2,'0')+' · SAVED');
     playTone(640,.15,'triangle');
   }
+  hazards.forEach(h=>{
+    if(h.hit)return;
+    const close=Math.abs(h.x-bike.x)<h.width/2+28;
+    if(close&&bike.grounded) {
+      h.hit=true;
+      if(bike.vx>155){crash('TRACK HAZARD · TRY A HOP');return;}
+      bike.vx*=.62;showToast('ROUGH PATCH · SPEED LOST');addDust(bike.x,groundY(bike.x),10,'#b58a5b');
+    }
+  });
   coinItems.forEach(c=>{
     if(c.taken)return;
     const dx=c.x-bike.x,dy=c.y-(bike.y+5);
@@ -272,6 +291,24 @@ function drawPines() {
     ctx.beginPath();ctx.moveTo(x,ground-size*1.18);ctx.lineTo(x-size*.7,ground-size*.08);ctx.lineTo(x+size*.7,ground-size*.08);ctx.closePath();ctx.fill();
   }
 }
+function drawHazards() {
+  hazards.forEach(h=>{
+    if(h.hit)return;
+    const x=worldToScreenX(h.x),y=worldToScreenY(groundY(h.x));
+    if(x<-100||x>width+100)return;
+    if(h.type==='log') {
+      ctx.save();ctx.translate(x,y-9);ctx.rotate(-.08);
+      ctx.fillStyle='#6d4930';ctx.fillRect(-h.width/2,-9,h.width,18);
+      ctx.strokeStyle='#b88956';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-h.width/2+8,-3);ctx.lineTo(h.width/2-8,-3);ctx.moveTo(-h.width/2+12,5);ctx.lineTo(h.width/2-5,5);ctx.stroke();
+      ctx.fillStyle='#c49a67';ctx.beginPath();ctx.ellipse(h.width/2-2,0,5,8,0,0,Math.PI*2);ctx.fill();
+      ctx.restore();
+    } else {
+      ctx.fillStyle='#5b5f50';ctx.beginPath();ctx.moveTo(x-h.width/2,y);ctx.lineTo(x-h.width/3,y-20);ctx.lineTo(x+5,y-26);ctx.lineTo(x+h.width/2,y-4);ctx.closePath();ctx.fill();
+      ctx.fillStyle='rgba(228,220,189,.4)';ctx.fillRect(x-4,y-18,8,3);
+    }
+    ctx.fillStyle='rgba(12,20,17,.58)';ctx.font='8px "DM Mono",monospace';ctx.textAlign='center';ctx.fillText('HOP',x,y-35);
+  });
+}
 function drawCoins(time) {
   coinItems.forEach(c=>{
     if(c.taken)return;
@@ -340,7 +377,7 @@ function drawParticles(dt) {
 }
 function render(time,dt) {
   ctx.clearRect(0,0,width,height);
-  drawBackground(time);drawPines();drawTerrain();drawFlags();drawCoins(time);drawBike(time);drawParticles(dt);
+  drawBackground(time);drawPines();drawTerrain();drawFlags();drawHazards();drawCoins(time);drawBike(time);drawParticles(dt);
   if(mode==='crashed') {
     ctx.fillStyle='rgba(13,20,17,.45)';ctx.fillRect(0,0,width,height);
     ctx.textAlign='center';ctx.fillStyle='#fff0df';ctx.font='900 54px "Barlow Condensed",sans-serif';ctx.fillText('WIPEOUT',width/2,height*.44);
@@ -362,15 +399,19 @@ window.addEventListener('keydown',e=>{
   const k=e.key.toLowerCase();
   if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();
   if(k==='escape'||k==='p'){if(mode==='racing')setPause(true);else if(mode==='paused')setPause(false);return;}
-  if(k==='r'&&(mode==='crashed'||mode==='finished')){start();return;}
+  if(k==='r'&&(mode==='crashed'||mode==='finished'||mode==='paused')){start();return;}
   if(k==='enter'&&mode==='menu'){start();return;}
+  if(mode!=='racing')return;
   keys.add(k);
 });
 window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+window.addEventListener('keydown',e=>{
+  if(e.key===' '&&mode==='racing')e.preventDefault();
+},{passive:false});
 window.addEventListener('blur',()=>{keys.clear();if(mode==='racing')setPause(true);});
 document.querySelectorAll('[data-control]').forEach(button=>{
   const control=button.dataset.control;
-  const down=e=>{e.preventDefault();button.classList.add('is-pressed');keys.add(control);try{button.setPointerCapture(e.pointerId);}catch{}};
+  const down=e=>{e.preventDefault();if(mode!=='racing')return;button.classList.add('is-pressed');keys.add(control);try{button.setPointerCapture(e.pointerId);}catch{}};
   const up=e=>{if(e)e.preventDefault();button.classList.remove('is-pressed');keys.delete(control);};
   button.addEventListener('pointerdown',down);button.addEventListener('pointerup',up);
   button.addEventListener('pointercancel',up);button.addEventListener('lostpointercapture',up);
