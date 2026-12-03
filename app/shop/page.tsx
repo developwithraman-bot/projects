@@ -53,7 +53,7 @@ export default function ShopPage() {
       <div className="product-grid shop-grid">
         {visible.map(p => <article className="product-card" key={p.slug}>
           <Link href={`/products/${p.slug}`} className="product-image-wrap">
-            <Image src={p.image} alt={p.name} fill sizes="(max-width:760px) 50vw, 25vw" />
+            <Image src={p.image} alt={p.name} fill className="product-image" sizes="(max-width:760px) 50vw, 25vw" />
             {p.tag && <span className="product-tag">{p.tag}</span>}
           </Link>
           <div className="product-meta">
