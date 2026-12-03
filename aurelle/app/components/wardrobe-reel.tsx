@@ -235,7 +235,7 @@ export default function WardrobeReel({ products, onAdd }: WardrobeReelProps) {
               <Link className="quick-view-full-link" href={`/products/${activeProduct.slug}`} onClick={closeQuickView}>
                 View full details <ArrowRight size={13}/>
               </Link>
-              <p className="quick-view-footnote"><Check size={13}/> Complimentary shipping on orders over ₹10,000</p>
+              <p className="quick-view-footnote"><Check size={13}/> Thoughtfully selected for the AURELLE wardrobe.</p>
             </div>
           </section>
         </div>), document.body)}
