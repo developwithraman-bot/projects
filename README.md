@@ -63,7 +63,7 @@ Cloudflare Workers Builds should use:
 For a manual deployment from a configured local environment:
 
 ```bash
-npm ci
+npm install
 npm run check
 npm run deploy:cloudflare
 ```
