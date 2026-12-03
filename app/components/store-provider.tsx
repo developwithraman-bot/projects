@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Product } from "../lib/catalog";
 import { useCatalog } from "../lib/use-catalog";
 
@@ -49,7 +49,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       }
     } catch (error) {
       console.warn("Could not restore the saved AURELLE bag.", error);
-      localStorage.removeItem("aurelle-bag");
+      try { localStorage.removeItem("aurelle-bag"); } catch { /* Storage may be unavailable in private browsing. */ }
     }
     setReady(true);
   }, []);
@@ -67,11 +67,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     if (noticeTimer.current) clearTimeout(noticeTimer.current);
   }, []);
 
-  const announce = (message: string) => {
+  const announce = useCallback((message: string) => {
     setNotice(message);
     if (noticeTimer.current) clearTimeout(noticeTimer.current);
     noticeTimer.current = setTimeout(() => setNotice(""), 2600);
-  };
+  }, []);
 
   const value = useMemo<StoreContextValue>(() => {
     const productFor = (slug: string) => products.find(product => product.slug === slug);
@@ -109,7 +109,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       notify: announce,
       productFor
     };
-  }, [lines, products]);
+  }, [lines, products, announce]);
 
   return (
     <StoreContext.Provider value={value}>
