@@ -32,9 +32,11 @@ The included wrangler.jsonc names the Worker emberfall-game. The expected addres
 
 - Side-scrolling off-road course with rolling hills and a responsive camera
 - Bike and rider drawn with Canvas shapes, rotating wheels, and lean physics
-- Throttle, brake, air rotation, manual hop, landing checks, and crash recovery
+- Arcade motocross physics: throttle, brake, air rotation, manual hop, landing checks, and checkpoint crash recovery
+- Raised dirt jumps, log/rock hazards, coin lines, and a checkered finish gate
 - Coins, distance, race timer, checkpoints, trick scoring, and a finish line
-- Mobile touch controls use press-and-hold input and pointer capture
+- Mobile touch controls use press-and-hold input, multi-touch lean/throttle, and pointer capture
+- Procedural engine tone, pickup tones, and crash effects (toggleable)
 - Best distance and score saved locally in the current browser
 
-No external game runtime or backend is needed. This is a self-contained time-attack racer; records are stored locally per browser/device.
+No external game runtime or backend is needed. This is a self-contained time-attack racer; records are stored locally per browser/device. GitHub Actions checks JavaScript syntax, required assets, and a simulated keyboard/touch-control smoke test.
