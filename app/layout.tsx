@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { StoreProvider } from "./components/store-provider";
 import MotionSystem from "./components/motion-system";
+import RouteTransition from "./components/route-transition";
 
 export const metadata: Metadata = {
   title: { default: "AURELLE — The Art of Becoming", template: "%s | AURELLE" },
@@ -12,5 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><StoreProvider>{children}<MotionSystem/></StoreProvider></body></html>;
+  return <html lang="en"><body><StoreProvider><RouteTransition>{children}</RouteTransition><MotionSystem/></StoreProvider></body></html>;
 }
