@@ -172,7 +172,13 @@ export default function App() {
   return (
     <main id="top" className="mythos">
       <header className="museum-header">
-        <div className="museum-brand"><span className="brand-mark">✳</span><span>MYTHOS</span></div>
+        <div className="museum-brand" aria-label="Mythos Museum">
+          <svg className="brand-symbol" viewBox="0 0 42 42" aria-hidden="true">
+            <path d="M5 34V8l16 18L37 8v26M5 8h7l9 11L30 8h7" />
+            <path d="M3 38h36" />
+          </svg>
+          <span className="brand-word">MYTHOS</span>
+        </div>
         <div className="museum-progress"><span ref={indexRef}>01</span><i><b ref={progressRef} /></i><span>04</span></div>
       </header>
 
@@ -185,7 +191,7 @@ export default function App() {
               <article className={`gallery-scene ${scene.id} ${scene.copy} ${i === 0 ? "is-active" : ""}`} key={scene.id}>
                 <div className="painting-field" aria-hidden="true">
                   {scene.paintings.map((painting) => (
-                    <div className={`painting painting-${painting.role}`} key={painting.role}>
+                    <div className={`painting painting-${painting.role} ${painting.role === "main" ? "painting-card" : ""}`} key={painting.role}>
                       <img
                         src={painting.src}
                         alt={painting.alt}
