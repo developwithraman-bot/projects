@@ -380,7 +380,6 @@ export default function App() {
                 </div>
               </div>
             </div>
-          </div>
             {index === 1 && (
               <div className="ink-bloom-layer" aria-hidden="true">
                 <div className="ink-wash" />
