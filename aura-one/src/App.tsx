@@ -86,36 +86,95 @@ export default function App() {
       return;
     }
 
+    const liquidProfiles = [
+      { x: -3, y: 7, rotate: -.18, zoom: 1.075, strength: 72, frequency: ".009 .016", detail: ".018 .028", seed: 3 },
+      { x: 4, y: 6, rotate: .24, zoom: 1.09, strength: 82, frequency: ".008 .014", detail: ".022 .032", seed: 11 },
+      { x: -5, y: 5, rotate: -.3, zoom: 1.08, strength: 76, frequency: ".01 .013", detail: ".025 .02", seed: 19 },
+      { x: 3, y: 8, rotate: .16, zoom: 1.085, strength: 86, frequency: ".007 .015", detail: ".02 .03", seed: 27 }
+    ];
+    const svgNS = "http://www.w3.org/2000/svg";
+    const filterHost = document.createElementNS(svgNS, "svg");
+    filterHost.setAttribute("aria-hidden", "true");
+    filterHost.setAttribute("focusable", "false");
+    filterHost.setAttribute("width", "0");
+    filterHost.setAttribute("height", "0");
+    filterHost.style.position = "absolute";
+    filterHost.style.width = "0";
+    filterHost.style.height = "0";
+    filterHost.style.overflow = "hidden";
+    filterHost.style.pointerEvents = "none";
+    const liquidNodes = liquidProfiles.map((profile, index) => {
+      const filter = document.createElementNS(svgNS, "filter");
+      filter.setAttribute("id", `mythos-liquid-${index}`);
+      filter.setAttribute("x", "-18%");
+      filter.setAttribute("y", "-18%");
+      filter.setAttribute("width", "136%");
+      filter.setAttribute("height", "136%");
+      filter.setAttribute("color-interpolation-filters", "sRGB");
+      const turbulence = document.createElementNS(svgNS, "feTurbulence");
+      turbulence.setAttribute("type", "fractalNoise");
+      turbulence.setAttribute("baseFrequency", profile.frequency);
+      turbulence.setAttribute("numOctaves", "2");
+      turbulence.setAttribute("seed", String(profile.seed));
+      turbulence.setAttribute("stitchTiles", "stitch");
+      turbulence.setAttribute("result", "liquidNoise");
+      const displacement = document.createElementNS(svgNS, "feDisplacementMap");
+      displacement.setAttribute("in", "SourceGraphic");
+      displacement.setAttribute("in2", "liquidNoise");
+      displacement.setAttribute("scale", index === 0 ? "0" : String(profile.strength));
+      displacement.setAttribute("xChannelSelector", "R");
+      displacement.setAttribute("yChannelSelector", "G");
+      filter.append(turbulence, displacement);
+      filterHost.appendChild(filter);
+      return { turbulence, displacement };
+    });
+    root.appendChild(filterHost);
+
     const ctx = gsap.context(() => {
-      const profiles = [
-        { from: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)", x: 0, y: 8, rotate: 0, zoom: 1.08 },
-        { from: "polygon(0 0, 100% 0, 100% 0, 0 100%)", x: 4, y: 5, rotate: -.35, zoom: 1.1 },
-        { from: "polygon(0 0, 0 0, 100% 100%, 0 100%)", x: -4, y: 4, rotate: .28, zoom: 1.075 },
-        { from: "polygon(100% 0, 100% 100%, 100% 100%, 0 100%)", x: 3, y: 7, rotate: -.2, zoom: 1.09 }
-      ];
       scenes.forEach((scene, index) => {
         const visual = scene.querySelector<HTMLElement>(".scene-visual");
         const image = scene.querySelector<HTMLElement>(".scene-image");
         const copy = scene.querySelector<HTMLElement>(".chapter-copy");
-        const profile = profiles[index];
+        const profile = liquidProfiles[index];
+        const nodes = liquidNodes[index];
         if (!visual || !image || !copy) return;
-        gsap.set(visual, { clipPath: profile.from, yPercent: profile.y, xPercent: profile.x, rotation: profile.rotate, scale: profile.zoom, filter: "blur(13px) brightness(.7)" });
-        gsap.set(image, { scale: 1.08, yPercent: 2 });
-        gsap.set(copy, { autoAlpha: 0, y: 32, filter: "blur(8px)" });
-        gsap.timeline({
+        visual.style.filter = `url(#mythos-liquid-${index})`;
+        gsap.set(visual, {
+          xPercent: profile.x, yPercent: profile.y, rotation: profile.rotate,
+          scale: profile.zoom, transformOrigin: "50% 50%"
+        });
+        gsap.set(image, { scale: 1.1, xPercent: profile.x * -.35, yPercent: 3 });
+        gsap.set(copy, { autoAlpha: 0, y: 30, filter: "blur(7px)" });
+        if (index === 0) {
+          gsap.set(visual, { clearProps: "transform" });
+          gsap.set(image, { scale: 1, xPercent: 0, yPercent: 0 });
+          gsap.set(copy, { autoAlpha: 1, y: 0, filter: "blur(0px)" });
+        }
+
+        const timeline = gsap.timeline({
           scrollTrigger: {
-            trigger: scene, start: "top 88%", end: "top 12%", scrub: 1.1,
+            trigger: scene, start: "top 96%", end: "top 8%", scrub: 1.05,
             onUpdate: (self) => {
               if (self.progress > .52) setActive(index, (index + self.progress) / gallery.length);
               else if (index === 0) setActive(0, self.progress / gallery.length);
             }
           }
-        })
-          .to(visual, { clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)", yPercent: 0, xPercent: 0, rotation: 0, scale: 1, filter: "blur(0px) brightness(1)", ease: "power2.out", duration: .72 }, 0)
-          .to(image, { scale: 1, yPercent: 0, ease: "none", duration: 1 }, 0)
-          .to(copy, { autoAlpha: 1, y: 0, filter: "blur(0px)", ease: "power2.out", duration: .34 }, .48);
+        });
+        if (index > 0) {
+          timeline
+            .to(nodes.displacement, { attr: { scale: profile.strength }, duration: .08, ease: "none" }, 0)
+            .to(nodes.turbulence, { attr: { baseFrequency: profile.detail }, duration: .22, ease: "none" }, 0)
+            .to(visual, {
+              xPercent: 0, yPercent: 0, rotation: 0, scale: 1,
+              duration: .82, ease: "power2.out"
+            }, .08)
+            .to(image, { scale: 1, xPercent: 0, yPercent: 0, duration: .82, ease: "power2.out" }, .08)
+            .to(nodes.displacement, { attr: { scale: 0 }, duration: .62, ease: "power2.inOut" }, .3)
+            .to(nodes.turbulence, { attr: { baseFrequency: profile.frequency }, duration: .75, ease: "none" }, .25)
+            .to(copy, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: .38, ease: "power2.out" }, .52);
+        }
         gsap.to(image, {
-          yPercent: -5, scale: 1.06, ease: "none",
+          yPercent: -4.5, scale: 1.045, ease: "none",
           scrollTrigger: { trigger: scene, start: "top top", end: "bottom top", scrub: true }
         });
       });
@@ -149,6 +208,7 @@ export default function App() {
       window.removeEventListener("keydown", onEscape);
       window.removeEventListener("load", refresh);
       ctx.revert();
+      filterHost.remove();
     };
   }, []);
 
