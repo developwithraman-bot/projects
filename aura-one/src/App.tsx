@@ -1,3 +1,4 @@
+// MYTHOS restored to the Reel Flux scene treatment; archival paper stacks are not included.
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
