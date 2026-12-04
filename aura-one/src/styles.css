@@ -1417,3 +1417,68 @@ html { scroll-behavior: smooth; }
 .scene-visual { transform-origin: 50% 50%; backface-visibility: hidden; will-change: clip-path, transform, filter; }
 .scene-paper-sheet { backface-visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .museum-outro { box-shadow: none; } }
+
+
+/* Interactive folios: equal top/bottom breathing room, responsive parallax and a tactile turn. */
+.scene-artwork-plane {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+  transition: transform .42s cubic-bezier(.2,.72,.2,1);
+  will-change: transform;
+}
+.scene-visual.is-hovering .scene-artwork-plane {
+  transform: perspective(1500px) rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg));
+}
+.scene-visual.is-selected .scene-artwork-plane {
+  animation: mythos-folio-turn .95s cubic-bezier(.2,.76,.22,1) both;
+}
+@keyframes mythos-folio-turn {
+  0% { transform: perspective(1500px) rotateY(0deg) rotateX(0deg) scale(1); }
+  38% { transform: perspective(1500px) rotateY(-17deg) rotateX(2deg) scale(.975); }
+  68% { transform: perspective(1500px) rotateY(8deg) rotateX(-1deg) scale(1.012); }
+  100% { transform: perspective(1500px) rotateY(0deg) rotateX(0deg) scale(1); }
+}
+.artwork-interaction {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+.artwork-interaction:focus-visible {
+  outline: 1px solid rgba(231,201,149,.9);
+  outline-offset: -12px;
+}
+.scene-visual.is-selected .artwork-interaction { cursor: zoom-out; }
+/* The artwork itself sits inside a calm, deliberate top and bottom mat. */
+.scene-image,
+.scene-edge-warp {
+  inset: 9.5% 9% !important;
+  width: 82% !important;
+  height: 81% !important;
+}
+.scene-paper-stack { inset: 0; }
+@media (max-width: 760px) {
+  .scene-image,
+  .scene-edge-warp {
+    inset: 12% 5% !important;
+    width: 90% !important;
+    height: 74% !important;
+  }
+  .scene-visual.is-hovering .scene-artwork-plane { transform: none; }
+  .artwork-interaction { cursor: pointer; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-artwork-plane,
+  .scene-visual.is-selected .scene-artwork-plane { animation: none !important; transition: none !important; transform: none !important; }
+  .artwork-interaction { cursor: pointer; }
+}
