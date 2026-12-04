@@ -1,15 +1,17 @@
-# The Spark of Creation
+# AURA ONE — The Spark of Creation
 
-A full-bleed, scroll-led portfolio experience built around Michelangelo's *Creation of Adam*.
+A full-bleed, scroll-led digital art experience built around classical mythology and Renaissance painting.
 
 ## Experience
 
-- One monumental artwork fills the browser viewport.
-- Native scrolling drives a slow, continuous zoom toward the fingertips.
-- Four short editorial passages appear and disappear at deliberate scroll thresholds.
-- Minimal studio signature and live progress indicator; no section menu, project-card grid or button-heavy interface.
-- GSAP ScrollTrigger uses scrubbed, reversible motion without taking over native scroll.
-- Responsive crop and typography for phones, plus reduced-motion support.
+- One persistent, full-viewport visual stage; the artwork is the page, not a card gallery.
+- Four full-bleed painting states (Creation of Adam, Galatea, Apollo and Daphne, and Birth of Venus) transition inside the same canvas using scroll-linked horizontal mask reveals.
+- The opening painting holds as the visitor enters; the camera then moves through each visual chapter with slow zoom and parallax.
+- Two companion artwork fragments float at the edges of the main composition as atmospheric layers, never as a gallery or card grid.
+- Four short editorial passages fade and reveal in sequence, with small typography positioned away from the focal area.
+- Native vertical scroll and trackpad movement drive the cinematic timeline. Horizontal touch swipes and arrow keys move to the previous or next chapter.
+- GSAP ScrollTrigger scrubs the motion in both directions without hijacking native scroll.
+- Responsive image crops, touch handling and reduced-motion support.
 
 ## Stack
 
@@ -31,20 +33,20 @@ npm run build
 npm run preview
 ~~~
 
-## Main artwork
+## Artwork
 
-The hero image is a Wikimedia Commons reproduction of Michelangelo's *Creation of Adam*, circa 1511:
-https://commons.wikimedia.org/wiki/File:Michelangelo,_Creation_of_Adam_01.jpg
+The main artwork is Michelangelo's *Creation of Adam*, held in the Sistine Chapel. The other visual chapters use public-domain or public-domain-mark reproductions of classical paintings hosted on Wikimedia Commons:
 
-The Commons file page identifies the reproduction as a faithful image of a public-domain two-dimensional artwork. Check local reuse rules if redistributing the image separately.
+- Michelangelo — *The Creation of Adam*: https://commons.wikimedia.org/wiki/File:Creaci%C3%B3n_de_Ad%C3%A1n.jpg
+- Raphael — *The Triumph of Galatea*: https://commons.wikimedia.org/wiki/File:Raphael%27s_Triumph_of_Galatea_01.jpg
+- Nicolas Poussin — *Apollo and Daphne*: https://commons.wikimedia.org/wiki/File:Poussin_Apollo_and_Daphne.jpg
+- Sandro Botticelli — *The Birth of Venus*: https://commons.wikimedia.org/wiki/File:Botticelli_Venus.jpg
 
-## Optional cinematic development notes
-
-docs/CREATION-PIPELINE.md preserves the earlier modular video concept and FFmpeg commands as a separate future direction. The current website does not load video or image-sequence assets; its interaction is a single-image scroll zoom.
+Check each Commons file page for jurisdiction-specific reuse terms if redistributing the images separately.
 
 ## Deployment
 
 Standalone project in the projects monorepo:
 https://aura-one.ramans.workers.dev/
 
-The existing GitHub Actions deployment uses the DEVELOPWITHRAMAN and CLOUDFLARE_ACCOUNT_ID repository secrets. AURELLE and EMBERFALL are separate projects and are not changed by this app.
+The existing GitHub Actions deployment workflow is `.github/workflows/aura-one-deploy.yml`. It builds the app and deploys the `aura-one` Worker on pushes to `main` that touch this folder. AURELLE and EMBERFALL are separate projects.
