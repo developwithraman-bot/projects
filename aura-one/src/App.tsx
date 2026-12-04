@@ -213,7 +213,6 @@ export default function App() {
       });
     });
     const onEscape = (event: globalThis.KeyboardEvent) => { if (event.key === "Escape") setNotesOpen(false); };
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("keydown", onEscape);
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener("load", refresh, { once: true });
