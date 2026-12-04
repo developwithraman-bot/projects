@@ -902,7 +902,7 @@ button { font: inherit; }
 
 /* Full-bleed liquid displacement: noise distorts the entire scene, not an image inset. */
 .scene-visual {
-  clip-path: none !important;
+  clip-path: inset(0);
   filter: none;
   transform-origin: 50% 50%;
   will-change: transform, filter;
@@ -1275,4 +1275,125 @@ html { scroll-behavior: smooth; }
 }
 @media (prefers-reduced-motion: reduce) {
   .chapter-scene { height: 100svh !important; margin-bottom: 0; }
+}
+
+/* MYTHOS final pass: opaque canvases, generous chapter intervals, expressive ending. */
+.scene-edge-warp { display: none !important; }
+.scene-image { opacity: 1 !important; mix-blend-mode: normal !important; }
+.chapter-scene {
+  height: 150svh !important;
+  min-height: 980px;
+  margin-bottom: -2svh !important;
+}
+.chapter-scene:last-child { margin-bottom: 0 !important; }
+.scene-visual {
+  clip-path: inset(0);
+  overflow: hidden !important;
+  background: #080705;
+}
+@media (max-width: 900px) {
+  .chapter-scene { height: 140svh !important; min-height: 900px; margin-bottom: -1svh !important; }
+}
+@media (max-width: 760px) {
+  .chapter-scene { height: 132svh !important; min-height: 840px; margin-bottom: 0 !important; }
+}
+@media (max-width: 560px) {
+  .chapter-scene { height: 126svh !important; min-height: 800px; }
+}
+.museum-outro {
+  min-height: 100svh !important;
+  padding: clamp(110px, 15vh, 190px) clamp(7vw, 13vw, 220px) clamp(100px, 13vh, 170px) !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 78% 48%, rgba(143,105,57,.16), transparent 44%), linear-gradient(135deg, #100d09, #080705 68%);
+  border-top: 1px solid rgba(224,196,148,.2);
+}
+.museum-outro::before {
+  content: "✳";
+  position: absolute;
+  z-index: -1;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(219,187,132,.075);
+  font: 400 clamp(260px, 43vw, 680px)/1 var(--serif);
+  pointer-events: none;
+}
+.outro-kicker {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: rgba(231,201,149,.8);
+  font: 8px var(--display);
+  letter-spacing: .24em;
+}
+.outro-kicker i { color: var(--gold-bright); font-style: normal; font-size: 15px; }
+.museum-outro h2 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  margin: clamp(34px, 6vh, 74px) 0 0;
+  font: 500 clamp(76px, 14.5vw, 218px)/.76 var(--display);
+  letter-spacing: -.075em;
+}
+.museum-outro h2 span { color: rgba(242,231,211,.92); font-size: .48em; line-height: 1.1; letter-spacing: -.035em; }
+.museum-outro h2 em {
+  margin-left: .48em;
+  color: var(--gold-bright);
+  font: italic 500 1em/.9 var(--serif);
+  letter-spacing: -.06em;
+}
+.museum-outro h2 strong {
+  margin-left: 1.5em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(231,201,149,.78);
+  font: 500 .9em/.88 var(--display);
+  letter-spacing: -.08em;
+}
+.museum-outro p {
+  max-width: 460px;
+  margin: clamp(38px, 7vh, 76px) 0 0;
+  color: rgba(238,228,208,.68);
+  font: 18px/1.65 var(--serif);
+}
+.revisit-link {
+  width: fit-content;
+  align-items: center;
+  gap: 28px;
+  margin-top: 42px;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(228,201,159,.55);
+  font-size: 8px;
+  letter-spacing: .22em;
+}
+.revisit-link b {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(228,201,159,.45);
+  border-radius: 50%;
+  color: var(--gold-bright);
+  font-size: 15px;
+  font-weight: 400;
+  transition: transform .35s ease, background .35s ease;
+}
+.revisit-link:hover b { transform: rotate(45deg); background: rgba(228,201,159,.1); }
+@media (max-width: 760px) {
+  .museum-outro { min-height: 82svh !important; padding: 100px 8vw 120px !important; }
+  .outro-kicker { gap: 10px; font-size: 6px; letter-spacing: .15em; }
+  .museum-outro h2 { margin-top: 48px; font-size: clamp(74px, 17vw, 132px); }
+  .museum-outro h2 span { font-size: .42em; }
+  .museum-outro h2 em { margin-left: .18em; }
+  .museum-outro h2 strong { margin-left: .72em; }
+  .museum-outro p { max-width: 330px; margin-top: 48px; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-edge-warp { display: none !important; }
+  .chapter-scene { height: 100svh !important; margin-bottom: 0 !important; }
 }
