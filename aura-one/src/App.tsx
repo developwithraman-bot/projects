@@ -81,6 +81,7 @@ export default function App() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [notesOpen, setNotesOpen] = useState(false);
   const activeArtwork = gallery[activeIndex];
+  const nextArtwork = gallery[(activeIndex + 1) % gallery.length];
 
   useEffect(() => {
     const root = rootRef.current;
@@ -89,6 +90,8 @@ export default function App() {
 
     const layers = gsap.utils.toArray<HTMLElement>(".art-layer", stage);
     const copies = gsap.utils.toArray<HTMLElement>(".chapter-copy", stage);
+    const pageSheets = gsap.utils.toArray<HTMLElement>(".page-turn-sheet", stage);
+    const haze = stage.querySelector<HTMLElement>(".transition-haze");
     const glow = stage.querySelector<HTMLElement>(".museum-glow");
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -104,12 +107,20 @@ export default function App() {
     }
 
     const context = gsap.context(() => {
-      gsap.set(layers, { autoAlpha: 1, scale: 1.08, xPercent: 0 });
-      gsap.set(layers.slice(1), {
-        clipPath: "inset(0 100% 0 0)",
-        scale: 1.13,
-        xPercent: 2
+      gsap.set(layers, {
+        autoAlpha: 0,
+        scale: 1.02,
+        xPercent: 0,
+        filter: "blur(0px) brightness(1)"
       });
+      gsap.set(layers[0], { autoAlpha: 1, scale: 1.08 });
+      gsap.set(pageSheets, {
+        autoAlpha: 0,
+        rotateY: 0,
+        transformPerspective: 1800,
+        transformOrigin: "left center"
+      });
+      if (haze) gsap.set(haze, { autoAlpha: 0 });
       gsap.set(copies, { autoAlpha: 0, y: 22 });
       gsap.set(copies[0], { autoAlpha: 1, y: 0 });
 
@@ -151,19 +162,55 @@ export default function App() {
         const chapter = index + 1;
         const at = chapter;
 
-        timeline.to(layers[chapter], {
-          clipPath: "inset(0 0% 0 0)",
-          scale: 1.035,
-          xPercent: 0,
-          duration: 1
-        }, at);
+        // The incoming painting resolves from a soft-focus image as its predecessor turns away.
+        timeline.fromTo(layers[chapter],
+          {
+            autoAlpha: 1,
+            scale: 1.105,
+            xPercent: 1.5,
+            filter: "blur(17px) brightness(.68) saturate(.78)"
+          },
+          {
+            autoAlpha: 1,
+            scale: 1.015,
+            xPercent: 0,
+            filter: "blur(0px) brightness(1) saturate(1)",
+            duration: 1,
+            ease: "power2.out",
+            immediateRender: false
+          },
+          at
+        );
 
-        timeline.to(layers[chapter - 1], {
-          scale: 1.16,
-          xPercent: -2.2,
-          yPercent: -1,
-          duration: 1
-        }, at);
+        // Each outgoing canvas becomes a full-bleed sheet hinged on the left edge.
+        timeline.fromTo(pageSheets[index],
+          {
+            autoAlpha: 1,
+            rotateY: 0,
+            filter: "brightness(1) blur(0px)"
+          },
+          {
+            autoAlpha: 0,
+            rotateY: -108,
+            filter: "brightness(.72) blur(1.2px)",
+            duration: 1,
+            ease: "power2.inOut",
+            immediateRender: false
+          },
+          at
+        );
+
+        if (haze) {
+          timeline.fromTo(haze,
+            { autoAlpha: 0 },
+            { autoAlpha: .72, duration: .34, ease: "power2.in", immediateRender: false },
+            at + .18
+          );
+          timeline.to(haze,
+            { autoAlpha: 0, duration: .42, ease: "power2.out" },
+            at + .56
+          );
+        }
 
         timeline.to(copies[chapter - 1], {
           autoAlpha: 0,
@@ -316,6 +363,16 @@ export default function App() {
             ))}
           </div>
 
+          <div className="page-turn-stack" aria-hidden="true">
+            {gallery.slice(1).map((scene, index) => (
+              <div
+                className={`page-turn-sheet page-turn-sheet-${scene.id}`}
+                key={`turn-${scene.id}`}
+                style={{ backgroundImage: `url("${gallery[index].image}")` }}
+              />
+            ))}
+          </div>
+          <div className="transition-haze" aria-hidden="true" />
           <div className="museum-glow" aria-hidden="true" />
           <div className="gallery-vignette" aria-hidden="true" />
           <div className="gallery-grain" aria-hidden="true" />
@@ -345,26 +402,49 @@ export default function App() {
             ))}
           </div>
 
-          <nav className="chapter-nav" aria-label="Jump to a myth">
-            {gallery.map((scene, index) => (
-              <button
-                key={scene.id}
-                type="button"
-                className={activeIndex === index ? "chapter-nav-item is-active" : "chapter-nav-item"}
-                aria-current={activeIndex === index ? "step" : undefined}
-                aria-label={`Go to ${scene.artworkTitle}`}
-                onClick={() => goToChapterIndex(index)}
-              >
-                <span className="chapter-nav-number">0{index + 1}</span>
-                <span className="chapter-nav-name">{scene.nav}</span>
-                <span className="chapter-nav-rule"><i /></span>
-              </button>
-            ))}
-          </nav>
+          <div className="journey-dock" aria-label="Collection navigation and artwork details">
+            <div className="journey-dock-progress" aria-hidden="true">
+              <span className="journey-dock-progress-fill" />
+              <i className="journey-dock-progress-marker" />
+            </div>
 
-          <div className="stage-footer">
-            <span className="scroll-cue">{activeIndex === 0 ? "SCROLL TO ENTER" : "SCROLL TO CONTINUE"}</span>
-            <span className="stage-caption">A CONTINUOUS STUDY OF MYTH & FORM</span>
+            <div className="dock-current">
+              <span className="dock-eyebrow">CURRENT FOLIO <i>·</i> 0{activeIndex + 1} / 0{gallery.length}</span>
+              <strong key={activeArtwork.id} className="dock-current-title">{activeArtwork.artworkTitle}</strong>
+              <span className="dock-current-meta">{activeArtwork.artist} <i>·</i> {activeArtwork.date} <i>·</i> {activeArtwork.medium}</span>
+            </div>
+
+            <nav className="chapter-nav" aria-label="Jump to a myth">
+              {gallery.map((scene, index) => (
+                <button
+                  key={scene.id}
+                  type="button"
+                  className={`chapter-nav-item${activeIndex === index ? " is-active" : activeIndex > index ? " is-complete" : ""}`}
+                  aria-current={activeIndex === index ? "step" : undefined}
+                  aria-label={`Go to ${scene.artworkTitle}`}
+                  onClick={() => goToChapterIndex(index)}
+                >
+                  <span className="chapter-nav-number">0{index + 1}</span>
+                  <span className="chapter-nav-copy">
+                    <strong className="chapter-nav-name">{scene.nav}</strong>
+                    <small>{scene.artist}</small>
+                  </span>
+                  <span className="chapter-nav-rule"><i /></span>
+                </button>
+              ))}
+            </nav>
+
+            <button
+              type="button"
+              className="dock-next"
+              onClick={() => goToChapterIndex(activeIndex === gallery.length - 1 ? 0 : activeIndex + 1)}
+              aria-label={activeIndex === gallery.length - 1 ? "Return to the first artwork" : `Continue to ${nextArtwork.artworkTitle}`}
+            >
+              <span className="dock-next-label">{activeIndex === gallery.length - 1 ? "REPLAY JOURNEY" : "NEXT WORK"}</span>
+              <strong>{nextArtwork.artworkTitle}</strong>
+              <small>{nextArtwork.artist}</small>
+              <i aria-hidden="true">{activeIndex === gallery.length - 1 ? "↻" : "↗"}</i>
+            </button>
           </div>
 
           <button
