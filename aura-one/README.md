@@ -42,21 +42,20 @@ npm run preview
 
 The local development URL is printed by Vite (normally `http://localhost:5173`).
 
-## Deploy as its own Cloudflare Worker
+## Cloudflare deployment
 
-Create a **new** Cloudflare Workers Builds project for this app. Do not reuse AURELLE's existing Worker.
+AURA One is configured to deploy to the existing **projects** Worker at:
 
-| Setting | Value |
-| --- | --- |
-| Git repository | `developwithraman-bot/projects` |
-| Branch | `main` |
-| Root directory | `/aura-one` |
-| Build command | `npm install --no-audit --no-fund && npm run build` |
-| Deploy command | `npx wrangler deploy` |
-| Worker name | `aura-one` |
-| Watch paths | `aura-one/*` |
+**https://projects.ramans.workers.dev**
 
-The app's `wrangler.jsonc` publishes the generated `dist/` directory as static assets. The included GitHub Actions workflow runs the TypeScript check and production build when files under `aura-one/` change. It is a quality check, not a deployment. Configure Cloudflare to create the actual deployment.
+The GitHub Actions workflow `.github/workflows/aura-one-deploy.yml` builds this app and runs `npx wrangler deploy` whenever `aura-one/` changes on `main`.
+
+Required GitHub repository Actions secrets:
+
+- `CLOUDFLARE_API_TOKEN` — a Cloudflare API token with permission to edit Workers.
+- `CLOUDFLARE_ACCOUNT_ID` — the Cloudflare account ID for the `ramans` Workers subdomain.
+
+**Important:** this deploy targets the Worker named `projects` and replaces the content served at the root of `projects.ramans.workers.dev`. It does not change the separately named `aurelle` or `emberfall` Workers.
 
 ## Add the production 3D model
 
