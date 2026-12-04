@@ -1503,8 +1503,8 @@ html { scroll-behavior: smooth; }
   transform: perspective(2200px) rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg)) translateZ(0);
 }
 .scene-visual.is-selected .scene-flip-card {
-  transform: perspective(2200px) rotateY(180deg) scale(.985);
-  filter: drop-shadow(0 35px 60px rgba(0,0,0,.4));
+  transform: perspective(2200px) rotateX(1deg) rotateY(180deg) rotateZ(-.25deg) translateZ(12px) scale(.985);
+  box-shadow: 0 35px 60px rgba(0,0,0,.4);
 }
 .folio-face {
   position: absolute;
@@ -1701,4 +1701,6 @@ html { scroll-behavior: smooth; }
   .scene-visual.is-selected .scene-flip-card { transform: none !important; }
   .folio-face { -webkit-backface-visibility: visible; backface-visibility: visible; }
   .folio-back { display: none; }
+  .scene-visual.is-selected .folio-front { display: none; }
+  .scene-visual.is-selected .folio-back { display: flex; transform: none; }
 }
