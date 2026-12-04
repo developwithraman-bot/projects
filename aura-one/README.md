@@ -1,28 +1,29 @@
-# AURA One — cinematic headphone experience
+# The Shape of Elsewhere
 
-A full-bleed, scroll-driven product film for a fictional flagship wireless headphone. This is a separate app inside the `projects` monorepo and does not import, build, or modify AURELLE or EMBERFALL.
+A full-bleed, interactive digital-art journey about a living sculptural form that changes through touch and travels across five surreal environments. This is a standalone application inside the `projects` monorepo. It does not import or modify AURELLE or EMBERFALL.
 
-## Experience
+## The five-chapter story
 
-The page is structured as seven chapters. On desktop, each chapter pins to the viewport while its copy, the product camera, and supporting elements respond to scroll progress.
+1. **The First Disturbance** — a tactile, organic sculpture appears in a mineral-ivory world. The visitor can bend its surface with a pointer or touch.
+2. **Pressure** — the form elongates and stretches as the environment warms into terracotta.
+3. **The Crossing** — the sculpture folds into a portal and the camera passes through it into cobalt blue.
+4. **The New World** — fragments drift through a botanical environment with monumental abstract architecture.
+5. **Return** — the fragments gather and the central sculpture reforms in a warm daylight world.
 
-1. **Reveal** — dark product reveal, oversized split headline, orbital lighting, and scroll cue.
-2. **Craft** — component separation, material callouts, and close-up product language.
-3. **Technology** — adaptive-noise story, signal lines, and animated data readout.
-4. **In Motion** — scroll-scrubbed lifestyle video slot with an atmospheric fallback.
-5. **Details** — horizontally translated detail gallery with CSS material studies and hover glints.
-6. **Specs** — count-up figures and precise typographic data layout.
-7. **Finale** — full product return and one understated early-access CTA.
+The persistent Three.js scene is the visual spine of the experience. The page never uses a prerecorded video as a substitute for its primary mouse interaction.
 
-## Stack
+## Interaction and rendering
 
-- Vite + React + TypeScript
-- Three.js for the persistent 3D product, PBR materials, cinematic lighting, floating particles, custom GLSL film grain, and restrained desktop bloom
-- Optional GLB loading through Three.js GLTFLoader, with a procedural headphone model as the no-asset fallback
-- GSAP + ScrollTrigger for pinning, camera/story progress, count-ups, and horizontal gallery motion
-- Lenis for desktop smooth scrolling
-- Responsive native touch scrolling on smaller screens
-- Reduced-motion fallback, keyboard-focus styling, semantic sections, and a skip link
+- Three.js persistent full-viewport WebGL scene with a physically lit sculptural mesh.
+- Custom `MeshPhysicalMaterial.onBeforeCompile` vertex shader deformation driven by pointer location, pointer velocity, a decaying click impulse, and scroll progress.
+- A spherical organic form morphs into a toroidal passage, separates into fragments and reforms.
+- Pointer deformation is a GPU shader displacement field with spring-like recovery and a damped pointer impulse; it is not a full finite-element soft-body solver.
+- Scroll progress drives the world palette, camera path, surface morph, portal visibility, fragment dispersion and reassembly.
+- Three.js directional shadows, PBR material response, fog and environmental forms.
+- GSAP ScrollTrigger for pinned desktop chapters and reversible scrubbed motion.
+- Lenis desktop wheel smoothing, synchronized to ScrollTrigger.
+- Native mobile scrolling with touch interaction, simplified geometry and lower pixel ratio.
+- Reduced-motion support and a CSS fallback if WebGL cannot initialize.
 
 ## Run locally
 
@@ -32,7 +33,7 @@ npm install
 npm run dev
 ```
 
-Run checks and a production build:
+Run validation and build:
 
 ```bash
 npm run check
@@ -40,61 +41,50 @@ npm run build
 npm run preview
 ```
 
-The local development URL is printed by Vite (normally `http://localhost:5173`).
+Vite normally serves the local project at `http://localhost:5173`.
 
-## Cloudflare deployment
+## Production deployment
 
-AURA One deploys to its own dedicated Worker:
+The application is deployed as its own Cloudflare Worker:
 
 **https://aura-one.ramans.workers.dev**
 
-The Wrangler configuration names this Worker `aura-one`. The GitHub Actions workflow `.github/workflows/aura-one-deploy.yml` builds this app and runs `npx wrangler deploy` whenever `aura-one/` changes on `main`.
+The Worker name is `aura-one` in `wrangler.jsonc`. The GitHub Actions workflow `.github/workflows/aura-one-deploy.yml` builds the Vite application and runs `npx wrangler deploy` when `aura-one/` changes on `main`.
 
-Required GitHub repository Actions secrets:
+Repository Actions secrets used by the workflow:
 
-- `DEVELOPWITHRAMAN` — a Cloudflare API token with permission to create and edit Workers in the target account. The deploy workflow maps this repository secret to Wrangler's `CLOUDFLARE_API_TOKEN` environment variable.
-- `CLOUDFLARE_ACCOUNT_ID` — the Cloudflare account ID for the `ramans` Workers subdomain.
+- `DEVELOPWITHRAMAN` — Cloudflare API token. The workflow maps this secret to Wrangler's required `CLOUDFLARE_API_TOKEN` environment variable.
+- `CLOUDFLARE_ACCOUNT_ID` — target Cloudflare account ID.
 
-This deployment only updates the `aura-one` Worker. It does not replace the shared `projects`, `aurelle`, or `emberfall` Workers.
+This only deploys the `aura-one` Worker. It does not replace `projects`, `aurelle` or `emberfall`.
 
-## Add the production 3D model
+## Art direction
 
-The scene works without external 3D assets. To replace the procedural stand-in, add:
+The experience uses a changing mineral palette rather than a permanently dark interface:
 
-`public/models/aura-one.glb`
+- Mineral ivory
+- Terracotta and burnt vermilion
+- Cobalt blue
+- Botanical green
+- Muted saffron and warm stone
 
-The GLB should be authored at a real-world scale with the front faces of the earcups facing +Z, centered between the cups, and an overall height of about 3.4 Three.js world units. Use separate named nodes with pivots:
+No neon, cyberpunk styling or generic purple-blue gradients.
 
-- `Headband`
-- `Cup_L`
-- `Cup_R`
+## Optional production assets
 
-The loader uses those names to separate the cups during the Craft chapter. If those names are missing, the model still renders and rotates, but the exploded-view offsets are skipped.
+The experience runs without external models or videos. It currently uses generated Three.js geometry and procedural environments so the central sculpture stays interactive.
 
-Suggested delivery: glTF 2.0 binary (.glb), 80k–180k triangles, 2K PBR textures, packed ORM maps, tangent-space normal map, no embedded animation, target under 8 MB. Apply transforms, use clean weighted normals, keep material count under 8, and place pivots at the hinges. The current procedural headphone remains the fallback if the file is absent or cannot be loaded.
+For a higher-detail authored sculpture, see [docs/ASSET-GUIDE.md](docs/ASSET-GUIDE.md). A future GLB should retain clean, dense topology and a centered origin. Do not replace the interactive sculpture with a baked video; the mouse-driven deformation must remain live.
 
-## Add the scroll-scrubbed film
+## Performance notes
 
-Place the web encode at:
+- Desktop geometry uses a denser icosahedral mesh; mobile uses a lower subdivision level.
+- Renderer pixel ratio is capped per device class.
+- Fragment and architecture groups are only visible during the relevant part of the journey.
+- The render loop pauses while the document is hidden.
+- No post-processing bloom pass is required; surface quality comes from PBR material, lighting and shadow response.
+- Validate with Chrome Performance and GPU tooling on mid-range hardware and a real mobile device before final public release.
 
-- `public/media/aura-motion.mp4` — 1920×1080, 16:9, 24 fps, 8–10 seconds, H.264 MP4, silent, fast-start/moov atom at the beginning, keyframe every 12–24 frames, target 8–14 Mbps.
-- `public/media/aura-motion-poster.jpg` — 3840×2160, high-quality JPEG poster.
+## Further refinement
 
-The clip should be one continuous camera move with no hard cuts. The page assigns `video.currentTime` from the Motion chapter's ScrollTrigger progress. A CSS-generated atmosphere remains visible when the video is missing or cannot decode.
-
-## Visual asset specifications and generation prompts
-
-See [docs/ASSET-GUIDE.md](docs/ASSET-GUIDE.md) for exact prompts and export settings for the GLB, motion film, poster, and detail stills.
-
-## Content that must be validated before a real product launch
-
-AURA One is a concept product. The current values shown on the page — 48-hour battery life, 42 dB noise reduction, 5-minute quick charge, and 280 g weight — are placeholders for visual storytelling, not tested specifications. Replace them with verified engineering and regulatory data before presenting the page as a real product. Replace the `hello@auraone.example` mailto address with a real contact or early-access endpoint before publishing.
-
-## Timing and design tuning
-
-- Chapter pin length is controlled by the `end: "+=105%"` ScrollTrigger values in `src/App.tsx`. Increase the percentage to let a scene breathe longer.
-- The global scroll-to-product animation mapping lives in the `aura:scroll` event payload and the render loop in `src/HeadphoneScene.tsx`.
-- Exploded-view distance is controlled by the `explode` offsets in `HeadphoneScene.tsx`.
-- Color, typography, spacing, and responsive cutovers live in `src/styles.css`.
-- The desktop bloom strength and threshold are set near the EffectComposer setup in `HeadphoneScene.tsx`.
-- To reduce motion, test with the operating system's `prefers-reduced-motion` setting. The mobile layout deliberately uses native scrolling instead of pinned scenes.
+The current deformation is shader-based and spring-damped. It is intentionally not described as a full finite-element or cloth simulation. If later scenes require physical collisions between deformable ribbons, evaluate a dedicated GPU simulation or a CPU position-based solver for the specific scene rather than applying rigid-body physics to the sculpture.
