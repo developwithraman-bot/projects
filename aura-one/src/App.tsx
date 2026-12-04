@@ -56,7 +56,7 @@ export default function App() {
       const panels = gsap.utils.toArray<HTMLElement>(".chapter");
       panels.forEach((panel, index) => {
         const copy = panel.querySelector<HTMLElement>(".chapter-copy");
-        const triggerOptions: ScrollTrigger.Vars = {
+        const triggerOptions = {
           trigger: panel,
           start: "top top",
           end: "+=105%",
