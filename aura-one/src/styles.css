@@ -1134,3 +1134,21 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   .scene-edge-warp { display: none !important; }
 }
+
+
+/* Scroll-cinematic transitions: the frame masks reveal; the artwork counter-zooms. */
+.scene-visual {
+  clip-path: inset(0% 0% 0% 0%);
+  will-change: transform, clip-path;
+}
+.scene-image {
+  transform-origin: 50% 50%;
+  will-change: transform, filter;
+}
+.scene-edge-warp {
+  transition: opacity .35s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-visual { clip-path: none !important; }
+  .scene-image { filter: saturate(.9) contrast(1.05) brightness(.84) !important; }
+}
