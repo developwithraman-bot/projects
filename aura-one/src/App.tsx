@@ -6,6 +6,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 const ARTWORK =
   "https://upload.wikimedia.org/wikipedia/commons/a/a1/Michelangelo%2C_Creation_of_Adam_01.jpg";
+const HERO_VIDEO =
+  "https://videos.pexels.com/video-files/6719225/6719225-hd_1920_1080_25fps.mp4";
 
 const moments = [
   {
@@ -36,7 +38,7 @@ const moments = [
 
 export default function App() {
   const storyRef = useRef<HTMLElement>(null);
-  const imageRef = useRef<HTMLImageElement>(null);
+  const imageRef = useRef<HTMLVideoElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
   const percentageRef = useRef<HTMLSpanElement>(null);
   const chapterRef = useRef<HTMLSpanElement>(null);
@@ -158,15 +160,15 @@ export default function App() {
       }
     }, story);
 
-    const onImageLoad = () => ScrollTrigger.refresh();
-    if (image.complete) {
+    const onVideoReady = () => ScrollTrigger.refresh();
+    if (image.readyState >= 1) {
       ScrollTrigger.refresh();
     } else {
-      image.addEventListener("load", onImageLoad, { once: true });
+      image.addEventListener("loadedmetadata", onVideoReady, { once: true });
     }
 
     return () => {
-      image.removeEventListener("load", onImageLoad);
+      image.removeEventListener("loadedmetadata", onVideoReady);
       context.revert();
     };
   }, []);
@@ -190,14 +192,19 @@ export default function App() {
         <section className="scroll-story" id="top" ref={storyRef} aria-label="The Spark of Creation">
           <div className="cinema">
             <div className="artwork">
-              <img
+              <video
                 ref={imageRef}
                 className="creation-image"
-                src={ARTWORK}
-                alt="Michelangelo's Creation of Adam: Adam and God reach toward one another, their fingertips almost touching"
-                fetchPriority="high"
-                decoding="async"
-              />
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster={ARTWORK}
+                aria-label="Cinematic close-up of a classical marble sculpture in natural light"
+              >
+                <source src={HERO_VIDEO} type="video/mp4" />
+              </video>
             </div>
             <div className="cinema-shade" aria-hidden="true" />
             <div className="cinema-grain" aria-hidden="true" />
@@ -244,6 +251,9 @@ export default function App() {
           <span>MICHELANGELO · THE CREATION OF ADAM · C. 1511</span>
           <a href="https://commons.wikimedia.org/wiki/File:Michelangelo,_Creation_of_Adam_01.jpg" target="_blank" rel="noreferrer">
             ARTWORK / WIKIMEDIA COMMONS
+          </a>
+          <a href="https://www.pexels.com/video/close-up-footage-of-a-sculpture-6719225/" target="_blank" rel="noreferrer">
+            MOTION FOOTAGE / PEXELS
           </a>
           <span>STUDIO / FORM & FUTURE</span>
         </footer>
