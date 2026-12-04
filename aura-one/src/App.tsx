@@ -258,6 +258,17 @@ export default function App() {
         {gallery.map((scene, index) => (
           <section className={`chapter-scene ${scene.motion}`} key={scene.id} ref={(el) => { sceneRefs.current[index] = el; }} aria-label={scene.artworkTitle}>
             <div className="scene-visual">
+              <div className="scene-paper-stack" aria-hidden="true">
+                {[1, 2, 3].map((offset) => {
+                  const artwork = gallery[(index + offset) % gallery.length];
+                  return (
+                    <div className={`scene-paper-sheet scene-paper-sheet-${offset}`} key={artwork.id}>
+                      <img src={artwork.image} alt="" loading="lazy" decoding="async" draggable="false" />
+                      <span>{artwork.artworkTitle} · {artwork.artist}</span>
+                    </div>
+                  );
+                })}
+              </div>
               <img className="scene-image" src={scene.image} alt="" loading={index === 0 ? "eager" : "lazy"} decoding="async" style={{ objectPosition: scene.position }} draggable="false" />
               <img className="scene-edge-warp" src={scene.image} alt="" aria-hidden="true" loading={index === 0 ? "eager" : "lazy"} decoding="async" style={{ objectPosition: scene.position }} draggable="false" />
               <div className="scene-atmosphere" />
