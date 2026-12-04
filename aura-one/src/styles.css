@@ -1465,7 +1465,7 @@ html { scroll-behavior: smooth; }
     width: 90% !important;
     height: 74% !important;
   }
-  
+}
 @media (prefers-reduced-motion: reduce) {
   .scene-artwork-plane,
   .scene-visual.is-selected .scene-artwork-plane { animation: none !important; transition: none !important; transform: none !important; }
