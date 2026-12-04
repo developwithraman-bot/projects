@@ -1246,3 +1246,33 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   .scene-paper-sheet { transform: none; }
 }
+
+
+/* Give every folio a longer breath, with a tighter overlap only at the hand-off. */
+.chapter-scene {
+  height: 132svh !important;
+  min-height: 820px;
+  margin-bottom: -7svh;
+}
+.chapter-scene:last-child { margin-bottom: 0; }
+.scene-visual { overflow: hidden !important; }
+.scene-paper-stack { overflow: visible; }
+.scene-paper-sheet {
+  transition: box-shadow .5s ease, border-color .5s ease;
+  box-shadow: 0 46px 110px rgba(0,0,0,.66), 0 0 0 1px rgba(25,19,12,.75);
+}
+.scene-paper-sheet-1 { transform: translate(-2.5%, 2%) rotate(-2.8deg) scale(.98); }
+.scene-paper-sheet-2 { transform: translate(2.4%, -1.8%) rotate(2.2deg) scale(.955); }
+.scene-paper-sheet-3 { transform: translate(.4%, 2.7%) rotate(.8deg) scale(.93); }
+@media (max-width: 900px) {
+  .chapter-scene { height: 124svh !important; min-height: 760px; margin-bottom: -5svh; }
+}
+@media (max-width: 760px) {
+  .chapter-scene { height: 112svh !important; min-height: 700px; margin-bottom: -3svh; }
+}
+@media (max-width: 560px) {
+  .chapter-scene { height: 108svh !important; min-height: 680px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapter-scene { height: 100svh !important; margin-bottom: 0; }
+}
