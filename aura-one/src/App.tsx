@@ -81,9 +81,47 @@ export default function App() {
       if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`;
     };
 
+    const filterHost = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    filterHost.setAttribute("aria-hidden", "true");
+    filterHost.setAttribute("width", "0");
+    filterHost.setAttribute("height", "0");
+    filterHost.style.cssText = "position:absolute;width:0;height:0;overflow:hidden;pointer-events:none";
+    const displacements: SVGElement[] = [];
+    scenes.forEach((scene, index) => {
+      const id = `mythos-reelflux-${index}`;
+      const filter = document.createElementNS("http://www.w3.org/2000/svg", "filter");
+      filter.setAttribute("id", id);
+      filter.setAttribute("x", "-22%");
+      filter.setAttribute("y", "-22%");
+      filter.setAttribute("width", "144%");
+      filter.setAttribute("height", "144%");
+      filter.setAttribute("color-interpolation-filters", "sRGB");
+      const turbulence = document.createElementNS("http://www.w3.org/2000/svg", "feTurbulence");
+      turbulence.setAttribute("type", "fractalNoise");
+      turbulence.setAttribute("baseFrequency", index % 2 ? ".009 .026" : ".012 .021");
+      turbulence.setAttribute("numOctaves", "2");
+      turbulence.setAttribute("seed", String(17 + index * 13));
+      turbulence.setAttribute("result", "reelNoise");
+      const displacement = document.createElementNS("http://www.w3.org/2000/svg", "feDisplacementMap");
+      displacement.setAttribute("in", "SourceGraphic");
+      displacement.setAttribute("in2", "reelNoise");
+      displacement.setAttribute("scale", "5");
+      displacement.setAttribute("xChannelSelector", "R");
+      displacement.setAttribute("yChannelSelector", "G");
+      filter.append(turbulence, displacement);
+      filterHost.appendChild(filter);
+      const edgeImage = scene.querySelector<HTMLElement>(".scene-edge-warp");
+      if (edgeImage) edgeImage.style.filter = `url(#${id})`;
+      displacements.push(displacement);
+    });
+    root.appendChild(filterHost);
+
     if (reduced) {
-      scenes.forEach((scene) => scene.querySelector(".scene-visual")?.classList.add("motion-ready"));
-      return;
+      scenes.forEach((scene) => {
+        const edge = scene.querySelector<HTMLElement>(".scene-edge-warp");
+        if (edge) edge.style.display = "none";
+      });
+      return () => filterHost.remove();
     }
 
     const ctx = gsap.context(() => {
@@ -91,7 +129,8 @@ export default function App() {
         const visual = scene.querySelector<HTMLElement>(".scene-visual");
         const image = scene.querySelector<HTMLElement>(".scene-image");
         const copy = scene.querySelector<HTMLElement>(".chapter-copy");
-        if (!visual || !image || !copy) return;
+        const displacement = displacements[index];
+        if (!visual || !image || !copy || !displacement) return;
 
         const direction = index % 2 === 0 ? 1 : -1;
         gsap.fromTo(visual,
@@ -102,7 +141,14 @@ export default function App() {
             scrollTrigger: {
               trigger: scene, start: "top bottom", end: "bottom top", scrub: 1.15,
               onEnter: () => setActive(index, index / gallery.length),
-              onEnterBack: () => setActive(index, index / gallery.length)
+              onEnterBack: () => setActive(index, index / gallery.length),
+              onUpdate: (self) => {
+                const velocity = Math.abs(self.getVelocity());
+                const wave = Math.min(46, 6 + velocity * .014 + Math.sin(self.progress * Math.PI) * 9);
+                gsap.to(displacement, { attr: { scale: wave }, duration: .24, ease: "power2.out", overwrite: true });
+              },
+              onLeave: () => gsap.to(displacement, { attr: { scale: 5 }, duration: .55, ease: "power2.out" }),
+              onLeaveBack: () => gsap.to(displacement, { attr: { scale: 5 }, duration: .55, ease: "power2.out" })
             }
           }
         );
@@ -153,6 +199,7 @@ export default function App() {
       window.removeEventListener("keydown", onEscape);
       window.removeEventListener("load", refresh);
       ctx.revert();
+      filterHost.remove();
     };
   }, []);
 
@@ -188,6 +235,7 @@ export default function App() {
           <section className={`chapter-scene ${scene.motion}`} key={scene.id} ref={(el) => { sceneRefs.current[index] = el; }} aria-label={scene.artworkTitle}>
             <div className="scene-visual">
               <img className="scene-image" src={scene.image} alt="" loading={index === 0 ? "eager" : "lazy"} decoding="async" style={{ objectPosition: scene.position }} draggable="false" />
+              <img className="scene-edge-warp" src={scene.image} alt="" aria-hidden="true" loading={index === 0 ? "eager" : "lazy"} decoding="async" style={{ objectPosition: scene.position }} draggable="false" />
               <div className="scene-atmosphere" />
               <div className="scene-grain" />
               <div className="scene-light" />
