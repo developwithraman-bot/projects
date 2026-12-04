@@ -1,4 +1,4 @@
-name: Deploy AURA One to aura-one.ramans.workers.dev
+name: Deploy MYTHOS to mythos.ramans.workers.dev
 
 on:
   push:
@@ -12,12 +12,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: aura-one-worker
+  group: mythos-worker
   cancel-in-progress: true
 
 jobs:
   deploy:
-    name: Build and deploy AURA One
+    name: Build and deploy MYTHOS
     runs-on: ubuntu-latest
     defaults:
       run:
