@@ -902,7 +902,7 @@ button { font: inherit; }
 
 /* Full-bleed liquid displacement: noise distorts the entire scene, not an image inset. */
 .scene-visual {
-  clip-path: none !important;
+  clip-path: none;
   filter: none;
   transform-origin: 50% 50%;
   will-change: transform, filter;
