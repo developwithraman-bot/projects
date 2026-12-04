@@ -1,9 +1,9 @@
 // MYTHOS — cinematic vertical archive with layered folio artwork.
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-
-const ModelViewer = "model-viewer" as any;
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+const ModelViewer = "model-viewer" as any;
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -453,8 +453,8 @@ export default function App() {
               camera-controls auto-rotate={sculptureAutoRotate} auto-rotate-delay="1200"
               rotation-per-second="12deg" interaction-prompt="auto" touch-action="pan-y"
               shadow-intensity="1.15" shadow-softness="0.9" exposure="1.05"
-              environment-image="neutral" camera-orbit="0deg 74deg 1.55m"
-              camera-target="0m 0.31m 0m" field-of-view="25deg"
+              environment-image="neutral" camera-orbit="0deg 78deg 0.88m"
+              camera-target="0m 0.39m 0m" field-of-view="24deg"
               min-field-of-view="14deg" max-field-of-view="48deg"
               loading="eager" reveal="auto" />
             <div className="sculpture-crosshair" aria-hidden="true"><i /><b /></div>
@@ -465,9 +465,9 @@ export default function App() {
             <button type="button" onClick={() => {
               const viewer = sculptureRef.current as (HTMLElement & { cameraOrbit?: string; cameraTarget?: string; fieldOfView?: string; jumpCameraToGoal?: () => void }) | null;
               if (viewer) {
-                viewer.cameraOrbit = "0deg 74deg 1.55m";
-                viewer.cameraTarget = "0m 0.31m 0m";
-                viewer.fieldOfView = "25deg";
+                viewer.cameraOrbit = "0deg 78deg 0.88m";
+                viewer.cameraTarget = "0m 0.39m 0m";
+                viewer.fieldOfView = "24deg";
                 viewer.jumpCameraToGoal?.();
               }
               setSculptureAutoRotate(true);
