@@ -1,20 +1,22 @@
 # The Spark of Creation
 
-A motion-static creative portfolio built around Michelangelo's Creation of Adam and monumental Roman Neo-Classical architecture.
+A full-bleed, scroll-led portfolio experience built around Michelangelo's *Creation of Adam*.
 
 ## Experience
-- 550vh native-scroll journey with a 100svh sticky cinematic viewport.
-- Four synchronized acts: The Spark, The Pantheon Colonnade, The Oculus, and The Celestial Forum.
-- Canvas-based WebP frame scrubbing with a bounded decoded-bitmap LRU cache (six frames on mobile, twelve on desktop).
-- All-I-frame MP4 fallback, then a graceful poster mode while the generated footage is pending.
-- GSAP ScrollTrigger with native browser scrolling and reversible scrub progress.
-- Accessible HTML overlays, project links, magnetic CTA, subtle project-card tilt and Roman-numeral progress.
-- Responsive layout and prefers-reduced-motion support.
+
+- One monumental artwork fills the browser viewport.
+- Native scrolling drives a slow, continuous zoom toward the fingertips.
+- Four short editorial passages appear and disappear at deliberate scroll thresholds.
+- Minimal studio signature and live progress indicator; no section menu, project-card grid or button-heavy interface.
+- GSAP ScrollTrigger uses scrubbed, reversible motion without taking over native scroll.
+- Responsive crop and typography for phones, plus reduced-motion support.
 
 ## Stack
-React 19, TypeScript, Vite, GSAP 3, ScrollTrigger, HTML5 Canvas/Video and FFmpeg/libwebp.
+
+React 19, TypeScript, Vite, GSAP 3 and ScrollTrigger.
 
 ## Run locally
+
 ~~~bash
 cd aura-one
 npm install
@@ -22,46 +24,27 @@ npm run dev
 ~~~
 
 Build:
+
 ~~~bash
 npm run check
 npm run build
 npm run preview
 ~~~
 
-## Media
-The site is viewable before the AI footage is generated. It uses a still artwork reference and CSS-built architectural fallback scenes until a valid WebP frame manifest or fallback video exists.
+## Main artwork
 
-Read:
-- docs/CREATION-PIPELINE.md
-- docs/ASSET-GUIDE.md
-- public/media/README.md
+The hero image is a Wikimedia Commons reproduction of Michelangelo's *Creation of Adam*, circa 1511:
+https://commons.wikimedia.org/wiki/File:Michelangelo,_Creation_of_Adam_01.jpg
 
-Expected layout:
-~~~text
-public/media/
-  sequence-all-i.mp4
-  frames/
-    manifest.json
-    frame_0001.webp
-    ...
-    frame_0360.webp
-~~~
+The Commons file page identifies the reproduction as a faithful image of a public-domain two-dimensional artwork. Check local reuse rules if redistributing the image separately.
 
-The manifest must declare ready=true and count=360 before the canvas engine downloads the frame sequence. If the manifest is absent or not ready, the app attempts the MP4 fallback and then uses poster mode.
+## Optional cinematic development notes
 
-For remote hosting, set VITE_MEDIA_BASE_URL to the media origin at build time. That origin must serve the same /frames/manifest.json and /frames/frame_0001.webp path structure with CORS headers for the website.
-
-## Contact placeholder
-Replace CONTACT_EMAIL in src/App.tsx with the intended contact address. It is currently hello@example.com.
+docs/CREATION-PIPELINE.md preserves the earlier modular video concept and FFmpeg commands as a separate future direction. The current website does not load video or image-sequence assets; its interaction is a single-image scroll zoom.
 
 ## Deployment
-This remains the standalone aura-one project in the projects monorepo:
+
+Standalone project in the projects monorepo:
 https://aura-one.ramans.workers.dev/
 
-The existing GitHub Actions deployment uses DEVELOPWITHRAMAN and CLOUDFLARE_ACCOUNT_ID. No changes are made to AURELLE or EMBERFALL.
-
-## Reference
-The static fallback references a Wikimedia Commons reproduction of Michelangelo's Creation of Adam:
-https://commons.wikimedia.org/wiki/File:Creation_of_Adam_Michelangelo.jpg
-
-The Commons file page labels the reproduction public domain. The AI shots are creative reinterpretations, not documentary footage or a reconstruction of the Sistine Chapel.
+The existing GitHub Actions deployment uses the DEVELOPWITHRAMAN and CLOUDFLARE_ACCOUNT_ID repository secrets. AURELLE and EMBERFALL are separate projects and are not changed by this app.
