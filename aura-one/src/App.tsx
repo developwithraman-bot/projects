@@ -58,8 +58,8 @@ export default function App() {
         const copy = panel.querySelector<HTMLElement>(".chapter-copy");
         const triggerOptions = {
           trigger: panel,
-          start: "top top",
-          end: "+=105%",
+          start: desktop && !reducedMotion ? "top top" : "top bottom",
+          end: desktop && !reducedMotion ? "+=105%" : "bottom center",
           pin: desktop && !reducedMotion,
           pinSpacing: true,
           anticipatePin: 1,
