@@ -300,6 +300,11 @@ export default function SculptureScene() {
     const currentBackground = palette.backgrounds[0].clone();
     const currentSculptureColor = palette.sculpture[0].clone();
     const currentTouchColor = palette.touch[0].clone();
+    const groundTint = new THREE.Color(0x5b5449);
+    const warmLight = new THREE.Color(0xffe4cb);
+    const blueLight = new THREE.Color(0xd6e3ff);
+    const botanicalFill = new THREE.Color(0xb7c7a0);
+    const neutralFill = new THREE.Color(0x9caed5);
     const cameraWaypoints = [
       new THREE.Vector3(0, 0.08, 6.6),
       new THREE.Vector3(0.2, 0.12, 5.95),
@@ -319,6 +324,9 @@ export default function SculptureScene() {
       raycaster.setFromCamera(pointer, camera);
       const hit = raycaster.intersectObject(sculpture, false)[0];
       if (!hit) {
+        if (pointerActiveTarget > 0) {
+          window.dispatchEvent(new CustomEvent("elsewhere:hover", { detail: { active: false } }));
+        }
         pointerActiveTarget = 0;
         pointerKnown = false;
         return;
@@ -381,7 +389,7 @@ export default function SculptureScene() {
       samplePalette(palette.touch, uniforms.uProgress.value, currentTouchColor);
       scene.background = currentBackground;
       (scene.fog as THREE.Fog).color.copy(currentBackground);
-      groundMaterial.color.copy(currentBackground).lerp(new THREE.Color(0x5b5449), 0.19);
+      groundMaterial.color.copy(currentBackground).lerp(groundTint, 0.19);
       sculptureMaterial.color.copy(currentSculptureColor);
       uniforms.uTouchColor.value.copy(currentTouchColor);
       sculptureMaterial.roughness = 0.24 + 0.13 * Math.sin(uniforms.uProgress.value * Math.PI);
@@ -417,7 +425,7 @@ export default function SculptureScene() {
         fragment.mesh.position.lerp(target, Math.min(1, delta * 2.7));
         fragment.mesh.rotation.x += reducedMotion ? 0 : delta * (0.13 + index * 0.002);
         fragment.mesh.rotation.y -= reducedMotion ? 0 : delta * (0.11 + index * 0.002);
-        fragment.mesh.scale.setScalar(fragment.size * (0.001 + fragmentOpacity * 0.98));
+        fragment.mesh.scale.setScalar(0.001 + fragmentOpacity * 0.98);
         (fragment.mesh.material as THREE.MeshPhysicalMaterial).opacity = fragmentOpacity;
       });
 
@@ -427,15 +435,11 @@ export default function SculptureScene() {
         material.opacity = architectureOpacity * (0.82 - index * 0.08);
       });
 
-      keyLight.color.lerpColors(new THREE.Color(0xffe4cb), new THREE.Color(0xd6e3ff), smoothstep(0.34, 0.52, uniforms.uProgress.value));
+      keyLight.color.lerpColors(warmLight, blueLight, smoothstep(0.34, 0.52, uniforms.uProgress.value));
       fillLight.intensity = 0.8 + smoothstep(0.36, 0.55, uniforms.uProgress.value) * 1.2;
-      fillLight.color.copy(uniforms.uProgress.value > 0.58 && uniforms.uProgress.value < 0.86 ? new THREE.Color(0xb7c7a0) : new THREE.Color(0x9caed5));
+      fillLight.color.copy(uniforms.uProgress.value > 0.58 && uniforms.uProgress.value < 0.86 ? botanicalFill : neutralFill);
 
-      if (renderer.info.render.frame % 2 === 0) {
-        renderer.render(scene, camera);
-      } else {
-        renderer.render(scene, camera);
-      }
+      renderer.render(scene, camera);
     });
 
     return () => {
