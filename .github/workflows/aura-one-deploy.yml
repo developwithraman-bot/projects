@@ -1,4 +1,4 @@
-name: Deploy AURA One to projects.ramans.workers.dev
+name: Deploy AURA One to aura-one.ramans.workers.dev
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: aura-one-projects-worker
+  group: aura-one-worker
   cancel-in-progress: true
 
 jobs:
