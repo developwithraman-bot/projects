@@ -144,13 +144,13 @@ export default function App() {
         const fullFrame = "inset(0% 0% 0% 0%)";
         const revealFrom = [
           fullFrame,
-          "polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)",
+          "circle(0% at 72% 46%)",
           "circle(0% at 50% 50%)",
           "polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%)"
         ][index];
         const revealTo = [
           fullFrame,
-          "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
+          "circle(165% at 72% 46%)",
           "circle(78% at 50% 50%)",
           "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)"
         ][index];
@@ -290,7 +290,7 @@ export default function App() {
     <main id="top" className="mythos">
       <header className="museum-header">
         <a className="museum-brand" href="#top" aria-label="MYTHOS — back to the beginning">
-          <svg className="brand-symbol" viewBox="0 0 42 42" aria-hidden="true"><path d="M5 34V8l16 18L37 8v26M5 8h7l9 11L30 8h7" /><path d="M3 38h36" /></svg>
+          <span className="brand-symbol" aria-hidden="true">✳</span>
           <span className="brand-word">MYTHOS</span>
         </a>
         <div className="museum-progress" aria-label={`Chapter ${activeIndex + 1} of ${gallery.length}`}>
