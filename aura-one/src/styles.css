@@ -1134,3 +1134,39 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   .scene-edge-warp { display: none !important; }
 }
+
+
+/* Seamless folio hand-off: incoming paintings overlap and reveal over the previous scene. */
+.gallery-scroll { isolation: isolate; }
+.chapter-scene {
+  margin-bottom: -14svh;
+  z-index: 1;
+}
+.chapter-scene:last-child { margin-bottom: 0; }
+.chapter-scene:nth-child(1) { z-index: 1; }
+.chapter-scene:nth-child(2) { z-index: 2; }
+.chapter-scene:nth-child(3) { z-index: 3; }
+.chapter-scene:nth-child(4) { z-index: 4; }
+.scene-visual {
+  clip-path: inset(0% 0% 0% 0%);
+  will-change: clip-path, transform;
+}
+.scene-image {
+  translate: var(--image-pointer-x, 0px) var(--image-pointer-y, 0px);
+  transition: translate .28s cubic-bezier(.2,.7,.2,1);
+}
+.scene-edge-warp {
+  translate: var(--edge-pointer-x, 0px) var(--edge-pointer-y, 0px);
+  transition: translate .34s cubic-bezier(.2,.7,.2,1);
+}
+.scene-light {
+  transition: left .18s ease-out, top .18s ease-out;
+}
+@media (max-width: 760px) {
+  .chapter-scene { margin-bottom: -8svh; }
+  .scene-image,.scene-edge-warp { transition-duration: .35s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapter-scene { margin-bottom: 0; }
+  .scene-image,.scene-edge-warp,.scene-light { translate: none; transition: none; }
+}
