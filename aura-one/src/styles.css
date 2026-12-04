@@ -1980,3 +1980,77 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   .sculpture-stage { transform: none !important; transition: none !important; }
 }
+
+
+/* Unified motion language: every chapter resolves on the same scroll cadence. */
+.chapter-scene { scroll-margin-top: 0; }
+.scene-visual,
+.scene-image,
+.scene-edge-warp,
+.scene-paper-sheet,
+.chapter-copy {
+  backface-visibility: hidden;
+}
+.scene-visual { transform-origin: 50% 50%; }
+.chapter-copy { will-change: transform, opacity, filter; }
+.museum-header {
+  background: linear-gradient(180deg, rgba(9,8,7,.82), rgba(9,8,7,.28) 76%, transparent);
+  transition: background .5s ease;
+}
+.museum-progress i { overflow: hidden; border-radius: 99px; background: rgba(238,228,208,.2); }
+.museum-progress b { border-radius: 99px; box-shadow: 0 0 12px rgba(228,201,159,.42); }
+.notes-toggle { transition: border-color .55s cubic-bezier(.2,.8,.2,1), background .55s cubic-bezier(.2,.8,.2,1), color .55s cubic-bezier(.2,.8,.2,1), transform .55s cubic-bezier(.2,.8,.2,1); }
+.notes-toggle:active { transform: scale(.97); }
+.journey-dock { transition: background .55s ease, border-color .55s ease; }
+.chapter-nav-item,
+.chapter-nav-number,
+.chapter-nav-rule i,
+.dock-next > i { transition-duration: .7s; }
+.dock-current-title { animation-duration: .72s; }
+.dock-next:focus-visible,
+.chapter-nav-item:focus-visible,
+.sculpture-controls button:focus-visible,
+.sculpture-credit:focus-visible { outline: 1px solid var(--gold-bright); outline-offset: 5px; }
+.sculpture-stage { contain: layout paint; }
+.roman-sculpture-model {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto;
+  --poster-color: #17130e;
+  --progress-bar-color: #e4c99f;
+  --progress-bar-height: 2px;
+}
+.roman-sculpture-model::part(default-progress-bar) { background: #e4c99f; }
+.sculpture-fallback {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #100e0b;
+}
+.sculpture-fallback iframe { flex: 1; width: 100%; min-height: 0; border: 0; background: #100e0b; }
+.sculpture-fallback a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 42px;
+  color: var(--gold-bright);
+  background: rgba(9,8,7,.94);
+  font: 8px var(--display);
+  letter-spacing: .16em;
+  text-decoration: none;
+}
+.sculpture-fallback a i { font-style: normal; }
+.sculpture-caption { z-index: 9; }
+@media (max-width: 760px) {
+  .museum-header { background: linear-gradient(180deg, rgba(9,8,7,.88), rgba(9,8,7,.34) 82%, transparent); }
+  .journey-dock { padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+  .sculpture-stage { touch-action: pan-y; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .museum-header, .notes-toggle, .journey-dock, .chapter-nav-item,
+  .chapter-nav-number, .chapter-nav-rule i, .dock-next > i { transition: none !important; }
+}
