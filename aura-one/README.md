@@ -1,29 +1,26 @@
-# The Shape of Elsewhere
+# Bibliotheca Romana
 
-A full-bleed, interactive digital-art journey about a living sculptural form that changes through touch and travels across five surreal environments. This is a standalone application inside the `projects` monorepo. It does not import or modify AURELLE or EMBERFALL.
+A static, motion-led digital antiquarium devoted to Roman portrait sculpture. The visual direction draws on the atmosphere of a private classical library: mineral paper, oxblood, bronze, arch forms, catalogue typography and museum photography.
 
-## The five-chapter story
+This is a standalone project within the `projects` monorepo. It does not modify AURELLE or EMBERFALL.
 
-1. **The First Disturbance** — a tactile, organic sculpture appears in a mineral-ivory world. The visitor can bend its surface with a pointer or touch.
-2. **Pressure** — the form elongates and stretches as the environment warms into terracotta.
-3. **The Crossing** — the sculpture folds into a portal and the camera passes through it into cobalt blue.
-4. **The New World** — fragments drift through a botanical environment with monumental abstract architecture.
-5. **Return** — the fragments gather and the central sculpture reforms in a warm daylight world.
+## Experience
 
-The persistent Three.js scene is the visual spine of the experience. The page never uses a prerecorded video as a substitute for its primary mouse interaction.
+- A monumental library-inspired title page with a Roman marble portrait.
+- An editorial essay on portraiture, likeness and memory.
+- A three-object collection drawn from The Metropolitan Museum of Art's Public Domain Open Access records.
+- A typographic interlude and a simple index through portrait, ideal and emperor.
+- Restrained scroll reveals, portrait parallax, cursor response and a progress rule.
+- No backend, account, database or video dependency.
 
-## Interaction and rendering
+## Stack
 
-- Three.js persistent full-viewport WebGL scene with a physically lit sculptural mesh.
-- Custom `MeshPhysicalMaterial.onBeforeCompile` vertex shader deformation driven by pointer location, pointer velocity, a decaying click impulse, and scroll progress.
-- A spherical organic form morphs into a toroidal passage, separates into fragments and reforms.
-- Pointer deformation is a GPU shader displacement field with spring-like recovery and a damped pointer impulse; it is not a full finite-element soft-body solver.
-- Scroll progress drives the world palette, camera path, surface morph, portal visibility, fragment dispersion and reassembly.
-- Three.js directional shadows, PBR material response, fog and environmental forms.
-- GSAP ScrollTrigger for pinned desktop chapters and reversible scrubbed motion.
-- Lenis desktop wheel smoothing, synchronized to ScrollTrigger.
-- Native mobile scrolling with touch interaction, simplified geometry and lower pixel ratio.
-- Reduced-motion support and a CSS fallback if WebGL cannot initialize.
+- React + TypeScript + Vite
+- GSAP ScrollTrigger for reversible, native-scroll-based animation
+- Static markup and remote public-domain collection photography
+- Responsive CSS with reduced-motion support
+
+No WebGL or physics engine is used in this direction: the page is designed to feel like an exquisite printed archive brought to life, not a 3D game.
 
 ## Run locally
 
@@ -33,7 +30,7 @@ npm install
 npm run dev
 ```
 
-Run validation and build:
+Build and type-check:
 
 ```bash
 npm run check
@@ -41,50 +38,31 @@ npm run build
 npm run preview
 ```
 
-Vite normally serves the local project at `http://localhost:5173`.
+## Deployment
 
-## Production deployment
+Production URL: **https://aura-one.ramans.workers.dev**
 
-The application is deployed as its own Cloudflare Worker:
+The Cloudflare Worker is named `aura-one`. GitHub Actions builds this Vite app and deploys it through `npx wrangler deploy` whenever `aura-one/` changes on `main`.
 
-**https://aura-one.ramans.workers.dev**
-
-The Worker name is `aura-one` in `wrangler.jsonc`. The GitHub Actions workflow `.github/workflows/aura-one-deploy.yml` builds the Vite application and runs `npx wrangler deploy` when `aura-one/` changes on `main`.
-
-Repository Actions secrets used by the workflow:
-
-- `DEVELOPWITHRAMAN` — Cloudflare API token. The workflow maps this secret to Wrangler's required `CLOUDFLARE_API_TOKEN` environment variable.
+Repository Actions secrets:
+- `DEVELOPWITHRAMAN` — Cloudflare API token, passed to Wrangler as `CLOUDFLARE_API_TOKEN`.
 - `CLOUDFLARE_ACCOUNT_ID` — target Cloudflare account ID.
 
-This only deploys the `aura-one` Worker. It does not replace `projects`, `aurelle` or `emberfall`.
+## Image credits
 
-## Art direction
+The three collection images and editorial Roman portrait are from The Metropolitan Museum of Art's Open Access collection. The object pages mark these works as Public Domain and link to the museum records:
 
-The experience uses a changing mineral palette rather than a permanently dark interface:
+- [Marble portrait bust of a man, mid-1st century CE, 26.60.3](https://www.metmuseum.org/art/collection/search/252470)
+- [Marble portrait bust of a man, mid-3rd century CE, 08.258.46](https://www.metmuseum.org/art/collection/search/248118)
+- [Marble portrait bust of Antoninus Pius, 2nd century CE, 03.12.1](https://www.metmuseum.org/art/collection/search/246984)
+- [Marble head of a woman, 1st–2nd century CE, 30.11.13](https://www.metmuseum.org/art/collection/search/253057)
 
-- Mineral ivory
-- Terracotta and burnt vermilion
-- Cobalt blue
-- Botanical green
-- Muted saffron and warm stone
+The artworks remain attributed to the museum with accession numbers and links in the interface.
 
-No neon, cyberpunk styling or generic purple-blue gradients.
+## Visual rules
 
-## Optional production assets
-
-The experience runs without external models or videos. It currently uses generated Three.js geometry and procedural environments so the central sculpture stays interactive.
-
-For a higher-detail authored sculpture, see [docs/ASSET-GUIDE.md](docs/ASSET-GUIDE.md). A future GLB should retain clean, dense topology and a centered origin. Do not replace the interactive sculpture with a baked video; the mouse-driven deformation must remain live.
-
-## Performance notes
-
-- Desktop geometry uses a denser icosahedral mesh; mobile uses a lower subdivision level.
-- Renderer pixel ratio is capped per device class.
-- Fragment and architecture groups are only visible during the relevant part of the journey.
-- The render loop pauses while the document is hidden.
-- No post-processing bloom pass is required; surface quality comes from PBR material, lighting and shadow response.
-- Validate with Chrome Performance and GPU tooling on mid-range hardware and a real mobile device before final public release.
-
-## Further refinement
-
-The current deformation is shader-based and spring-damped. It is intentionally not described as a full finite-element or cloth simulation. If later scenes require physical collisions between deformable ribbons, evaluate a dedicated GPU simulation or a CPU position-based solver for the specific scene rather than applying rigid-body physics to the sculpture.
+- Mineral parchment, dark oxblood, warm bronze and charcoal.
+- Cinzel and Cormorant Garamond for classical/editorial typography.
+- Thin rules, arch geometry, catalogue markers and restrained grain.
+- Motion should reveal and frame the art rather than compete with it.
+- No neon colours, purple gradients, generic cards, fake 3D objects or excessive cursor tricks.
