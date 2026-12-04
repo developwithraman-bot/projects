@@ -52,7 +52,7 @@ The Wrangler configuration names this Worker `aura-one`. The GitHub Actions work
 
 Required GitHub repository Actions secrets:
 
-- `CLOUDFLARE_API_TOKEN` — a Cloudflare API token with permission to create and edit Workers in the target account.
+- `DEVELOPWITHRAMAN` — a Cloudflare API token with permission to create and edit Workers in the target account. The deploy workflow maps this repository secret to Wrangler's `CLOUDFLARE_API_TOKEN` environment variable.
 - `CLOUDFLARE_ACCOUNT_ID` — the Cloudflare account ID for the `ramans` Workers subdomain.
 
 This deployment only updates the `aura-one` Worker. It does not replace the shared `projects`, `aurelle`, or `emberfall` Workers.
