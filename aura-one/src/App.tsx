@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -100,7 +100,7 @@ export default function App() {
       gsap.set(copies[0], { autoAlpha: 1, y: 0 });
 
       const setProgress = (progress: number) => {
-        const active = Math.min(gallery.length - 1, Math.floor(progress * gallery.length));
+        const active = Math.min(gallery.length - 1, Math.floor(progress * (gallery.length - 1) + 0.22));
         if (progressRef.current) {
           progressRef.current.style.transform = `scaleX(${progress})`;
         }
@@ -225,7 +225,7 @@ export default function App() {
     window.scrollTo({ top: target, behavior: "smooth" });
   };
 
-  const onTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+  const onTouchStart = (event: TouchEvent<HTMLDivElement>) => {
     const touch = event.touches[0];
     touchStartRef.current = { x: touch.clientX, y: touch.clientY };
   };
@@ -242,7 +242,7 @@ export default function App() {
     }
   };
 
-  const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "ArrowRight" || event.key === "ArrowDown") {
       event.preventDefault();
       goToChapter(1);
