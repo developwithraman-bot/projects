@@ -4,12 +4,12 @@ The site is designed to look complete with its procedural Three.js headphone and
 
 ## 1. Hero / master 3D headphone
 
-**Filename:** \`public/models/aura-one.glb\`  
+**Filename:** `public/models/aura-one.glb`  
 **Format:** glTF 2.0 binary (.glb)  
 **Suggested limits:** 80k–180k triangles, under 8 MB, up to 8 materials  
 **Textures:** 2K base-color, roughness, metallic, normal, and packed AO/roughness/metalness maps; use KTX2/Basis only if the export pipeline is configured for it  
 **Scale/orientation:** about 3.4 world units tall, headband at the top, left/right cup fronts facing +Z, symmetry around X=0  
-**Required named nodes:** \`Headband\`, \`Cup_L\`, \`Cup_R\`; place each cup pivot at its hinge  
+**Required named nodes:** `Headband`, `Cup_L`, `Cup_R`; place each cup pivot at its hinge  
 **Look:** anodised graphite titanium, satin-machined aluminium, dense black memory-foam cushions, restrained electric-lime micro accents, physically plausible seams and perforations.
 
 **3D-generation prompt**
@@ -20,7 +20,7 @@ Use a 3D asset generator that can export a mesh/GLB, then inspect the pivots and
 
 ## 2. Motion chapter film
 
-**Filename:** \`public/media/aura-motion.mp4\`  
+**Filename:** `public/media/aura-motion.mp4`  
 **Web encode:** 1920×1080, 16:9, 24 fps, 8–10 seconds, H.264 MP4, no audio, 8–14 Mbps, fast-start metadata, keyframe interval 12–24 frames  
 **Master:** 3840×2160 ProRes 422 HQ or equivalent mezzanine file  
 **Composition:** leave the left 40% relatively dark and low-detail for white story text; keep the headphone wearer or hero product in the center/right third.
@@ -29,11 +29,11 @@ Use a 3D asset generator that can export a mesh/GLB, then inspect the pivots and
 
 > A premium 8-second cinematic campaign film for a fictional graphite over-ear headphone. A single uninterrupted camera move: begin in a dark architectural corridor just before dawn, glide past a person wearing the headphones in profile, then move into a wide empty rooftop where wind moves their coat and distant city lights softly bloom. Keep the headphones clearly visible, sculptural, and consistent in every frame. Near-black palette, cold graphite, muted steel, subtle electric-lime practical light, real-world reflections, shallow depth of field, restrained anamorphic highlights, tactile realism, expensive commercial cinematography. Slow deliberate movement, no cuts, no readable text, no logos, no watermark, no exaggerated neon, no rapid action. Compose important subject matter center/right with low-detail shadow space in the left 40%. 16:9, 24 fps, 8 seconds.
 
-The current implementation scrubs \`currentTime\` from scroll progress. Avoid whip pans or fast cuts because random-access seeking makes those feel abrupt.
+The current implementation scrubs `currentTime` from scroll progress. Avoid whip pans or fast cuts because random-access seeking makes those feel abrupt.
 
 ## 3. Motion film poster
 
-**Filename:** \`public/media/aura-motion-poster.jpg\`  
+**Filename:** `public/media/aura-motion-poster.jpg`  
 **Dimensions:** 3840×2160, 16:9, JPEG quality 88–92  
 **Prompt**
 
@@ -43,10 +43,10 @@ The current implementation scrubs \`currentTime\` from scroll progress. Avoid wh
 
 Export four individual 2048×2048 JPEGs or WebP at quality 88–92:
 
-- \`public/media/detail-shell.webp\` — macro of the machined graphite outer cup and lime trim.
-- \`public/media/detail-cushion.webp\` — macro of black memory foam, fabric grain, and the ear seal.
-- \`public/media/detail-hinge.webp\` — precision titanium hinge and yoke at a three-quarter angle.
-- \`public/media/detail-control.webp\` — tactile haptic dial and tiny status light.
+- `public/media/detail-shell.webp` — macro of the machined graphite outer cup and lime trim.
+- `public/media/detail-cushion.webp` — macro of black memory foam, fabric grain, and the ear seal.
+- `public/media/detail-hinge.webp` — precision titanium hinge and yoke at a three-quarter angle.
+- `public/media/detail-control.webp` — tactile haptic dial and tiny status light.
 
 **Shared prompt**
 
@@ -56,4 +56,4 @@ Keep the subject centered with breathing room; the site crops card media to fit 
 
 ## 5. Colour / finish reference
 
-Use near-black \`#090A0B\`, off-white \`#EEF0E9\`, and electric lime \`#C8FF00\`. Keep the accent under 5% of the visible frame. Avoid colorful RGB lighting or generic cyberpunk gradients; the materials should do most of the visual work.
+Use near-black `#090A0B`, off-white `#EEF0E9`, and electric lime `#C8FF00`. Keep the accent under 5% of the visible frame. Avoid colorful RGB lighting or generic cyberpunk gradients; the materials should do most of the visual work.

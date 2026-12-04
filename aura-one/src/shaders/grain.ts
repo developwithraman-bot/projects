@@ -1,12 +1,12 @@
-export const grainVertexShader = /* glsl */ \`
+export const grainVertexShader = /* glsl */ `
   varying vec2 vUv;
   void main() {
     vUv = uv;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
   }
-\`;
+`;
 
-export const grainFragmentShader = /* glsl */ \`
+export const grainFragmentShader = /* glsl */ `
   uniform float uTime;
   uniform float uOpacity;
   varying vec2 vUv;
@@ -19,4 +19,4 @@ export const grainFragmentShader = /* glsl */ \`
     float grain = randomNoise(vUv * vec2(1500.0, 900.0));
     gl_FragColor = vec4(vec3(grain), uOpacity);
   }
-\`;
+`;
