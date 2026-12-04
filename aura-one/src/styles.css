@@ -897,3 +897,60 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .ink-transition { display: none; }
 }
+
+
+/* MYTHOS — full-scene vertical cinematic sequence (replaces the pinned iris stage). */
+.gallery-scroll { position: relative; height: auto; background: #090806; }
+.chapter-scene { position: relative; display: block; height: 100svh; min-height: 650px; overflow: hidden; isolation: isolate; background: #0b0a08; }
+.scene-visual { position: absolute; inset: 0; overflow: hidden; isolation: isolate; transform-origin: 50% 50%; will-change: transform, clip-path, filter; background: #0b0a08; }
+.scene-image { position: absolute; inset: -2%; width: 104%; height: 104%; object-fit: cover; display: block; user-select: none; pointer-events: none; will-change: transform; filter: saturate(.88) contrast(1.06) brightness(.82); }
+.scene-atmosphere { position: absolute; z-index: 2; inset: 0; pointer-events: none; background: linear-gradient(90deg,rgba(5,4,3,.52),transparent 68%),linear-gradient(0deg,rgba(5,4,3,.74),rgba(5,4,3,.08) 30%,transparent 62%),radial-gradient(ellipse at 52% 44%,transparent 42%,rgba(5,4,3,.32) 100%); }
+.scene-grain { position:absolute; z-index:4; inset:-25%; opacity:.13; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E"); background-size:180px 180px; animation:grain-drift 2s steps(2) infinite; }
+.scene-light { position:absolute; z-index:3; width:70vw; height:70vw; left:var(--pointer-x,68%); top:var(--pointer-y,48%); transform:translate(-50%,-50%); pointer-events:none; background:radial-gradient(circle,rgba(210,169,111,.2),rgba(133,96,53,.06) 40%,transparent 70%); filter:blur(24px); mix-blend-mode:screen; }
+.chapter-copy { position:absolute; z-index:5; display:flex; flex-direction:column; width:min(370px,36vw); max-width:390px; left:clamp(34px,7.2vw,108px); bottom:clamp(150px,21vh,220px); opacity:0; color:#fff; text-shadow:0 2px 22px rgba(0,0,0,.9); will-change:transform,opacity,filter; }
+.chapter-copy.scene-copy-right { left:auto; right:clamp(34px,7.2vw,108px); }
+.chapter-copy.scene-copy-high { top:clamp(120px,19vh,195px); bottom:auto; }
+.chapter-copy.scene-copy-low { bottom:clamp(150px,21vh,220px); }
+.chapter-index,.chapter-kicker { display:block; font:8px/1.6 var(--display); letter-spacing:.19em; text-transform:uppercase; }
+.chapter-index { margin-bottom:17px; color:rgba(238,228,208,.82); }
+.chapter-index i { color:var(--gold); font-style:normal; }
+.chapter-kicker { margin-bottom:10px; color:var(--gold-bright); font-size:7px; letter-spacing:.16em; }
+.chapter-kicker i { margin-left:8px; color:rgba(255,255,255,.72); font-style:normal; }
+.chapter-copy h1 { margin:0; color:#fff; font:500 clamp(28px,3.3vw,50px)/.98 var(--display); letter-spacing:.015em; text-wrap:balance; }
+.chapter-copy h1 em { color:#e7c995; font:italic 500 1.12em/.95 var(--serif); letter-spacing:0; }
+.chapter-copy p { max-width:310px; margin:14px 0 0; color:rgba(255,255,255,.94); font:500 clamp(13px,1vw,16px)/1.48 var(--serif); }
+.scene-edge-mark { position:absolute; z-index:6; right:5.4vw; top:50%; writing-mode:vertical-rl; transform:translateY(-50%); color:rgba(238,228,208,.58); font:8px var(--display); letter-spacing:.22em; }
+.scene-edge-mark i { color:var(--gold); font-style:normal; }
+.scene-scroll-cue { position:absolute; z-index:6; left:5.4vw; bottom:34px; color:rgba(238,228,208,.64); font:7px var(--display); letter-spacing:.2em; }
+.scene-scroll-cue i { margin-left:9px; color:var(--gold-bright); font-style:normal; }
+.museum-header { position:fixed; }
+.journey-dock { position:fixed; z-index:25; }
+.notes-scrim { position:fixed; z-index:40; }
+.artwork-notes { position:fixed; z-index:41; }
+.museum-outro { position:relative; z-index:1; min-height:76vh; }
+@media (max-width:900px) {
+  .chapter-copy,.chapter-copy.scene-copy-right { left:6vw; right:auto; width:min(360px,48vw); max-width:50vw; }
+}
+@media (max-width:760px) {
+  .chapter-scene { min-height:100svh; }
+  .scene-image { object-position:center center !important; }
+  .scene-atmosphere { background:linear-gradient(90deg,rgba(5,4,3,.25),transparent 82%),linear-gradient(0deg,rgba(5,4,3,.8),rgba(5,4,3,.08) 42%,transparent 72%),radial-gradient(ellipse at 52% 44%,transparent 34%,rgba(5,4,3,.3) 100%); }
+  .chapter-copy,.chapter-copy.scene-copy-right,.chapter-copy.scene-copy-high,.chapter-copy.scene-copy-low { left:7%; right:auto; top:auto; bottom:clamp(190px,27vh,245px); width:min(320px,80vw); max-width:82vw; }
+  .chapter-copy h1 { font-size:clamp(27px,8vw,38px); }
+  .chapter-copy p { max-width:285px; font-size:13px; }
+  .scene-edge-mark { right:5%; top:23%; font-size:6px; }
+  .scene-scroll-cue { left:7%; bottom:160px; font-size:6px; }
+  .scene-light { width:120vw; height:120vw; }
+}
+@media (max-width:560px) {
+  .museum-header { height:65px; padding:0 17px; }
+  .museum-progress { gap:8px; }
+  .museum-progress i { width:37px; }
+  .notes-toggle { min-height:32px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .scene-visual { clip-path:none !important; transform:none !important; filter:none !important; }
+  .scene-image { transform:none !important; }
+  .chapter-copy { opacity:1 !important; filter:none !important; transform:none !important; }
+  .scene-grain { animation:none; }
+}
