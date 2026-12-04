@@ -1704,3 +1704,60 @@ html { scroll-behavior: smooth; }
   .scene-visual.is-selected .folio-front { display: none; }
   .scene-visual.is-selected .folio-back { display: flex; transform: none; }
 }
+
+
+/* MYTHOS folio correction — one clean turn, with the artwork clipped inside a real mat. */
+.scene-visual {
+  perspective: 2200px;
+  perspective-origin: 50% 46%;
+}
+.scene-flip-card {
+  transform: rotateY(0deg);
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  transition: transform .92s cubic-bezier(.22,.68,.18,1);
+  will-change: transform;
+  box-shadow: 0 18px 38px rgba(0,0,0,.2);
+}
+.scene-visual.is-hovering:not(.is-selected) .scene-flip-card {
+  transform: rotateY(0deg);
+}
+.scene-visual.is-selected .scene-flip-card {
+  transform: rotateY(180deg);
+  box-shadow: 0 28px 54px rgba(0,0,0,.32);
+}
+.scene-art-window {
+  position: absolute;
+  z-index: 1;
+  inset: 9.5% 9%;
+  overflow: hidden;
+  background: #17120d;
+  isolation: isolate;
+}
+.scene-art-window .scene-image,
+.scene-art-window .scene-edge-warp {
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none;
+  max-height: none;
+}
+.scene-art-window .scene-image {
+  z-index: 1;
+}
+.scene-art-window .scene-edge-warp {
+  z-index: 2;
+}
+.folio-front::before {
+  top: 9.5%;
+  left: 9%;
+  right: 9%;
+}
+.folio-front::after {
+  inset: 9.5% 9%;
+}
+@media (max-width: 760px) {
+  .scene-art-window { inset: 12% 5%; }
+  .folio-front::before { top: 12%; left: 5%; right: 5%; }
+  .folio-front::after { inset: 12% 5%; }
+}
