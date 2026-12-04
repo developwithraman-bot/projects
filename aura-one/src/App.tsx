@@ -95,47 +95,12 @@ export default function App() {
       if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`;
     };
 
-    const filterHost = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    filterHost.setAttribute("aria-hidden", "true");
-    filterHost.setAttribute("width", "0");
-    filterHost.setAttribute("height", "0");
-    filterHost.style.cssText = "position:absolute;width:0;height:0;overflow:hidden;pointer-events:none";
-    const displacements: SVGElement[] = [];
-    scenes.forEach((scene, index) => {
-      const id = `mythos-reelflux-${index}`;
-      const filter = document.createElementNS("http://www.w3.org/2000/svg", "filter");
-      filter.setAttribute("id", id);
-      filter.setAttribute("x", "-22%");
-      filter.setAttribute("y", "-22%");
-      filter.setAttribute("width", "144%");
-      filter.setAttribute("height", "144%");
-      filter.setAttribute("color-interpolation-filters", "sRGB");
-      const turbulence = document.createElementNS("http://www.w3.org/2000/svg", "feTurbulence");
-      turbulence.setAttribute("type", "fractalNoise");
-      turbulence.setAttribute("baseFrequency", index % 2 ? ".009 .026" : ".012 .021");
-      turbulence.setAttribute("numOctaves", "2");
-      turbulence.setAttribute("seed", String(17 + index * 13));
-      turbulence.setAttribute("result", "reelNoise");
-      const displacement = document.createElementNS("http://www.w3.org/2000/svg", "feDisplacementMap");
-      displacement.setAttribute("in", "SourceGraphic");
-      displacement.setAttribute("in2", "reelNoise");
-      displacement.setAttribute("scale", "5");
-      displacement.setAttribute("xChannelSelector", "R");
-      displacement.setAttribute("yChannelSelector", "G");
-      filter.append(turbulence, displacement);
-      filterHost.appendChild(filter);
-      const edgeImage = scene.querySelector<HTMLElement>(".scene-edge-warp");
-      if (edgeImage) edgeImage.style.filter = `url(#${id})`;
-      displacements.push(displacement);
-    });
-    root.appendChild(filterHost);
-
     if (reduced) {
       scenes.forEach((scene) => {
-        const edge = scene.querySelector<HTMLElement>(".scene-edge-warp");
-        if (edge) edge.style.display = "none";
+        const copy = scene.querySelector<HTMLElement>(".chapter-copy");
+        if (copy) copy.style.opacity = "1";
       });
-      return () => filterHost.remove();
+      return;
     }
 
     const ctx = gsap.context(() => {
@@ -150,39 +115,36 @@ export default function App() {
         const fullFrame = "inset(0% 0% 0% 0%)";
         const radialOrigins = ["50% 50%", "72% 46%", "50% 50%", "32% 48%"];
         const radialOrigin = radialOrigins[index];
-        const revealFrom = index === 0 ? fullFrame : `circle(7% at ${radialOrigin})`;
-        const revealTo = index === 0 ? fullFrame : `circle(155% at ${radialOrigin})`;
+        const revealFrom = index === 0 ? fullFrame : (index % 2 ? "inset(0% 100% 0% 0%)" : "inset(100% 0% 0% 0%)");
+        const revealTo = fullFrame;
         const revealStart = "top 96%";
         gsap.fromTo(visual,
           {
             yPercent: index % 2 === 0 ? 4 : -4,
             xPercent: index % 2 === 0 ? -3 : 3,
-            scale: 1.12,
-            rotation: index % 2 === 0 ? -1.25 : 1.25,
-            skewX: index % 2 === 0 ? .5 : -.5,
+            scale: 1.055,
             clipPath: revealFrom,
-            filter: index === 0 ? "blur(0px)" : "blur(10px) saturate(.72) contrast(1.06)"
+            
           },
           {
-            yPercent: 0, xPercent: 0, scale: 1, rotation: 0, skewX: 0,
-            clipPath: revealTo, filter: "blur(0px) saturate(1) contrast(1)",
+            yPercent: 0, xPercent: 0, scale: 1,
+            clipPath: revealTo,
             ease: "none",
             scrollTrigger: {
-              trigger: scene, start: revealStart, end: "top 8%", scrub: 1.6, invalidateOnRefresh: true
+              trigger: scene, start: revealStart, end: "top 8%", scrub: 0.75, invalidateOnRefresh: true
             }
           }
         );
         gsap.fromTo(image,
           {
-            scale: 1.2,
-            xPercent: -direction * 7,
-            yPercent: index % 2 === 0 ? 8 : -7,
-            rotation: direction * -2
+            scale: 1.09,
+            xPercent: -direction * 3,
+            yPercent: index % 2 === 0 ? 4 : -4
           },
           {
-            scale: 1, xPercent: direction * 5,
-            yPercent: index % 2 === 0 ? -6 : 6, rotation: 0, ease: "none",
-            scrollTrigger: { trigger: scene, start: "top bottom", end: "bottom top", scrub: 1.25, invalidateOnRefresh: true }
+            scale: 1, xPercent: direction * 2,
+            yPercent: index % 2 === 0 ? -3 : 3, ease: "none",
+            scrollTrigger: { trigger: scene, start: "top bottom", end: "bottom top", scrub: 0.8, invalidateOnRefresh: true }
           }
         );
         const paperLayers = [1, 2, 3].map((layer) => scene.querySelector<HTMLElement>(`.scene-paper-sheet-${layer}`)).filter(Boolean) as HTMLElement[];
@@ -195,26 +157,10 @@ export default function App() {
           );
         });
         gsap.fromTo(copy,
-          { autoAlpha: 0, y: 54, filter: "blur(9px)" },
-          { autoAlpha: 1, y: 0, filter: "blur(0px)", ease: "power2.out",
+          { autoAlpha: 0, y: 30 },
+          { autoAlpha: 1, y: 0, ease: "power2.out",
             scrollTrigger: { trigger: scene, start: "top 76%", end: "top 22%", scrub: 1.25, invalidateOnRefresh: true } }
         );
-        const radialLayer = scene.querySelector<HTMLElement>(".radial-engraving-layer");
-        const radialSvg = radialLayer?.querySelector<SVGElement>(".radial-sunburst");
-        const radialRays = radialLayer?.querySelector<SVGGElement>(".radial-rays");
-        const radialCore = radialLayer?.querySelector<HTMLElement>(".radial-sun-core");
-        const radialWash = radialLayer?.querySelector<HTMLElement>(".radial-light-well");
-        if (radialLayer && radialSvg && radialRays && radialCore && radialWash) {
-          const radialTl = gsap.timeline({
-            scrollTrigger: { trigger: scene, start: "top 98%", end: "top 4%", scrub: 1.6, invalidateOnRefresh: true }
-          });
-          radialTl.fromTo(radialLayer, { autoAlpha: 0 }, { autoAlpha: 1, duration: .16, ease: "none" }, 0);
-          radialTl.fromTo(radialSvg, { scale: .62, rotation: -24 }, { scale: 1.08, rotation: 22, duration: 1, ease: "none" }, 0);
-          radialTl.fromTo(radialRays, { autoAlpha: .08, strokeDashoffset: 44 }, { autoAlpha: .62, strokeDashoffset: 0, duration: .9, ease: "none" }, .04);
-          radialTl.fromTo(radialWash, { scale: .55, autoAlpha: .08 }, { scale: 1.28, autoAlpha: .56, duration: .62, ease: "none" }, .08);
-          radialTl.fromTo(radialCore, { scale: .35, rotation: -40, autoAlpha: 0 }, { scale: 1, rotation: 0, autoAlpha: .84, duration: .52, ease: "none" }, .2);
-          radialTl.to(radialLayer, { autoAlpha: .34, duration: .2, ease: "none" }, .82);
-        }
         if (index === 1) {
           const bloom = scene.querySelector<HTMLElement>(".ink-bloom-layer");
           const wash = bloom?.querySelector<HTMLElement>(".ink-wash");
@@ -233,7 +179,7 @@ export default function App() {
           }
         }
         gsap.to(copy, {
-          autoAlpha: 0, y: -32, filter: "blur(5px)", ease: "power1.in",
+          autoAlpha: 0, y: -22, ease: "power1.in",
           scrollTrigger: { trigger: scene, start: "bottom 72%", end: "bottom 18%", scrub: 1.25, invalidateOnRefresh: true }
         });
       });
@@ -261,8 +207,6 @@ export default function App() {
         visual.style.setProperty("--pointer-y", `${(ny + .5) * 100}%`);
         visual.style.setProperty("--image-pointer-x", `${nx * -15}px`);
         visual.style.setProperty("--image-pointer-y", `${ny * -11}px`);
-        visual.style.setProperty("--edge-pointer-x", `${nx * -21}px`);
-        visual.style.setProperty("--edge-pointer-y", `${ny * -16}px`);
         visual.style.setProperty("--tilt-x", `${nx * 3.2}deg`);
         visual.style.setProperty("--tilt-y", `${ny * -2.4}deg`);
         visual.classList.add("is-hovering");
@@ -273,8 +217,6 @@ export default function App() {
         visual.style.setProperty("--pointer-y", "48%");
         visual.style.setProperty("--image-pointer-x", "0px");
         visual.style.setProperty("--image-pointer-y", "0px");
-        visual.style.setProperty("--edge-pointer-x", "0px");
-        visual.style.setProperty("--edge-pointer-y", "0px");
         visual.style.setProperty("--tilt-x", "0deg");
         visual.style.setProperty("--tilt-y", "0deg");
       };
@@ -351,7 +293,6 @@ export default function App() {
               </div>
               <div className="scene-art-window">
                 <img className="scene-image" src={scene.image} alt="" loading={index === 0 ? "eager" : "lazy"} decoding="async" style={{ objectPosition: scene.position }} draggable="false" />
-                <img className="scene-edge-warp" src={scene.image} alt="" aria-hidden="true" loading={index === 0 ? "eager" : "lazy"} decoding="async" style={{ objectPosition: scene.position }} draggable="false" />
               </div>
               <div className="scene-atmosphere" />
               <div className="scene-grain" />
@@ -388,28 +329,6 @@ export default function App() {
                   </div>
                 </div>
               </div>
-            </div>
-            <div className="radial-engraving-layer" aria-hidden="true">
-              <div className="radial-light-well" />
-              <svg className="radial-sunburst" viewBox="0 0 900 900" focusable="false">
-                <g className="radial-rays">
-                  {Array.from({ length: 48 }, (_, ray) => (
-                    <line key={ray} x1="450" y1="450" x2="450" y2="54" transform={`rotate(${ray * 7.5} 450 450)`} />
-                  ))}
-                </g>
-                <g className="radial-orbits">
-                  <circle cx="450" cy="450" r="138" />
-                  <circle cx="450" cy="450" r="188" />
-                  <circle cx="450" cy="450" r="266" />
-                  <circle cx="450" cy="450" r="342" />
-                  <circle cx="450" cy="450" r="366" />
-                </g>
-                <g className="radial-crossings">
-                  <path d="M450 36V864M36 450H864M157 157L743 743M743 157L157 743" />
-                  <circle cx="450" cy="450" r="18" />
-                </g>
-              </svg>
-              <span className="radial-sun-core">✳</span>
             </div>
             {index === 1 && (
               <div className="ink-bloom-layer" aria-hidden="true">
