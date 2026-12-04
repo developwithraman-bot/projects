@@ -228,6 +228,15 @@ export default function HeadphoneScene() {
       const elapsed = clock.getElapsedTime();
       const mobile = window.innerWidth < 720;
       const desiredX = mobile ? 0.08 : targetChapter === 0 ? 1.3 : targetChapter === 6 ? 1.0 : 1.05;
+      const cameraZ = targetChapter === 1 ? 7.05 : targetChapter === 4 ? 8.15 : targetChapter === 6 ? 7.35 : 7.8;
+      const cameraX = targetChapter === 2 ? -0.18 : targetChapter === 3 ? 0.12 : 0;
+      const cameraY = targetChapter === 5 ? 0.14 : targetChapter === 1 ? -0.08 : 0;
+      camera.position.z += (cameraZ - camera.position.z) * 0.035;
+      camera.position.x += (cameraX - camera.position.x) * 0.035;
+      camera.position.y += (cameraY - camera.position.y) * 0.035;
+      camera.lookAt(0, 0, 0);
+      rim.position.x += ((targetChapter === 2 ? -3.5 : 3.5) - rim.position.x) * 0.025;
+      rim.intensity += ((targetChapter === 2 ? 10 : targetChapter === 3 ? 5 : 8) - rim.intensity) * 0.025;
       const explode = targetChapter === 1 ? Math.sin(Math.max(0, Math.min(1, targetLocal)) * Math.PI) : 0;
       if (customModel) {
         customModel.position.x += (desiredX - customModel.position.x) * 0.035;
