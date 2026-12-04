@@ -134,22 +134,24 @@ export default function App() {
         if (!visual || !image || !copy || !displacement) return;
 
         const direction = index % 2 === 0 ? 1 : -1;
+        const revealFrom = index === 0 ? "inset(0% 0% 0% 0%)" :
+          (index % 2 ? "inset(0% 100% 0% 0%)" : "inset(100% 0% 0% 0%)");
         gsap.fromTo(visual,
-          { yPercent: 15 * direction, scale: .92, rotation: .65 * direction },
+          { yPercent: 0, scale: 1.025, clipPath: revealFrom },
           {
-            yPercent: -15 * direction, scale: 1.055, rotation: -.45 * direction,
+            yPercent: 0, scale: 1, clipPath: "inset(0% 0% 0% 0%)",
             ease: "none",
             scrollTrigger: {
-              trigger: scene, start: "top bottom", end: "bottom top", scrub: 1.15,
+              trigger: scene, start: index === 0 ? "top bottom" : "top 88%", end: "top 22%", scrub: 1.25,
               onEnter: () => setActive(index, index / gallery.length),
               onEnterBack: () => setActive(index, index / gallery.length),
               onUpdate: (self) => {
                 const velocity = Math.abs(self.getVelocity());
-                const wave = Math.min(46, 6 + velocity * .014 + Math.sin(self.progress * Math.PI) * 9);
-                gsap.to(displacement, { attr: { scale: wave }, duration: .24, ease: "power2.out", overwrite: true });
+                const wave = Math.min(30, 4 + velocity * .009 + Math.sin(self.progress * Math.PI) * 5);
+                gsap.to(displacement, { attr: { scale: wave }, duration: .32, ease: "power2.out", overwrite: true });
               },
-              onLeave: () => gsap.to(displacement, { attr: { scale: 5 }, duration: .55, ease: "power2.out" }),
-              onLeaveBack: () => gsap.to(displacement, { attr: { scale: 5 }, duration: .55, ease: "power2.out" })
+              onLeave: () => gsap.to(displacement, { attr: { scale: 4 }, duration: .65, ease: "power2.out" }),
+              onLeaveBack: () => gsap.to(displacement, { attr: { scale: 4 }, duration: .65, ease: "power2.out" })
             }
           }
         );
@@ -179,15 +181,37 @@ export default function App() {
       });
     }, root);
 
-    const onPointerMove = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
-      const x = event.clientX / window.innerWidth - .5;
-      const y = event.clientY / window.innerHeight - .5;
-      root.style.setProperty("--pointer-x", `${event.clientX}px`);
-      root.style.setProperty("--pointer-y", `${event.clientY}px`);
-      root.style.setProperty("--pointer-shift-x", `${x * 12}px`);
-      root.style.setProperty("--pointer-shift-y", `${y * 9}px`);
-    };
+    const pointerCleanups: Array<() => void> = [];
+    scenes.forEach((scene) => {
+      const visual = scene.querySelector<HTMLElement>(".scene-visual");
+      if (!visual) return;
+      const move = (event: PointerEvent) => {
+        if (event.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const rect = visual.getBoundingClientRect();
+        const nx = (event.clientX - rect.left) / rect.width - .5;
+        const ny = (event.clientY - rect.top) / rect.height - .5;
+        visual.style.setProperty("--pointer-x", `${(nx + .5) * 100}%`);
+        visual.style.setProperty("--pointer-y", `${(ny + .5) * 100}%`);
+        visual.style.setProperty("--image-pointer-x", `${nx * -15}px`);
+        visual.style.setProperty("--image-pointer-y", `${ny * -11}px`);
+        visual.style.setProperty("--edge-pointer-x", `${nx * -21}px`);
+        visual.style.setProperty("--edge-pointer-y", `${ny * -16}px`);
+      };
+      const leave = () => {
+        visual.style.setProperty("--pointer-x", "68%");
+        visual.style.setProperty("--pointer-y", "48%");
+        visual.style.setProperty("--image-pointer-x", "0px");
+        visual.style.setProperty("--image-pointer-y", "0px");
+        visual.style.setProperty("--edge-pointer-x", "0px");
+        visual.style.setProperty("--edge-pointer-y", "0px");
+      };
+      visual.addEventListener("pointermove", move, { passive: true });
+      visual.addEventListener("pointerleave", leave);
+      pointerCleanups.push(() => {
+        visual.removeEventListener("pointermove", move);
+        visual.removeEventListener("pointerleave", leave);
+      });
+    });
     const onEscape = (event: globalThis.KeyboardEvent) => { if (event.key === "Escape") setNotesOpen(false); };
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("keydown", onEscape);
@@ -196,7 +220,7 @@ export default function App() {
     document.fonts?.ready.then(refresh);
     requestAnimationFrame(refresh);
     return () => {
-      window.removeEventListener("pointermove", onPointerMove);
+      pointerCleanups.forEach((cleanup) => cleanup());
       window.removeEventListener("keydown", onEscape);
       window.removeEventListener("load", refresh);
       ctx.revert();
