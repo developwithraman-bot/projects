@@ -66,7 +66,7 @@ export default function App() {
           invalidateOnRefresh: true,
           onEnter: () => setActiveChapter(index),
           onEnterBack: () => setActiveChapter(index),
-          onUpdate: (self) => {
+          onUpdate: (self: { progress: number }) => {
             window.dispatchEvent(new CustomEvent("elsewhere:scroll", {
               detail: {
                 progress: (index + self.progress) / panels.length,
