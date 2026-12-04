@@ -7,53 +7,69 @@ gsap.registerPlugin(ScrollTrigger);
 const gallery = [
   {
     id: "creation",
+    nav: "Creation",
     title: <>THE FIRST<br /><em>BREATH.</em></>,
+    artworkTitle: "The Creation of Adam",
     story: "At the beginning, there was only silence. Then a hand reached across the infinite, and the world became possible.",
-    artist: "Michelangelo · The Creation of Adam",
+    artist: "Michelangelo",
     date: "c. 1511",
-    copy: "copy-left",
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Creaci%C3%B3n_de_Ad%C3%A1n.jpg/1280px-Creaci%C3%B3n_de_Ad%C3%A1n.jpg"
+    medium: "Fresco",
+    location: "Sistine Chapel · Vatican City",
+    context: "Michelangelo turns the instant of creation into a held breath: two hands, almost touching, carrying all the tension of a beginning.",
+    lookFor: "Notice the small interval between the fingertips. The space itself becomes the centre of the composition.",
+    source: "https://commons.wikimedia.org/wiki/File:Creaci%C3%B3n_de_Ad%C3%A1n.jpg",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Creaci%C3%B3n_de_Ad%C3%A1n.jpg/1280px-Creaci%C3%B3n_de_Ad%C3%A1n.jpg",
+    copy: "copy-left"
   },
   {
     id: "galatea",
+    nav: "Galatea",
     title: <>THE SEA<br /><em>REMEMBERS.</em></>,
+    artworkTitle: "The Triumph of Galatea",
     story: "A goddess rides the pulse of the ocean. Around her, the sea gathers its creatures and carries a story older than memory.",
-    artist: "Raphael · The Triumph of Galatea",
-    date: "1511",
-    copy: "copy-right",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Raphael%27s_Triumph_of_Galatea_01.jpg?width=1600"
+    artist: "Raphael",
+    date: "1511–12",
+    medium: "Fresco",
+    location: "Villa Farnesina · Rome",
+    context: "Raphael transforms a classical sea myth into a composition of movement and balance, holding a sense of impossible calm inside the surrounding motion.",
+    lookFor: "Follow the rhythm of the surrounding figures. Their movement directs the eye back toward Galatea.",
+    source: "https://commons.wikimedia.org/wiki/File:Raphael%27s_Triumph_of_Galatea_01.jpg",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Raphael%27s_Triumph_of_Galatea_01.jpg?width=1600",
+    copy: "copy-right"
   },
   {
     id: "daphne",
+    nav: "Daphne",
     title: <>BECOMING<br /><em>WILD.</em></>,
+    artworkTitle: "Apollo and Daphne",
     story: "When escape becomes transformation, a mortal body turns to laurel. Even the gods must learn that beauty cannot be possessed.",
-    artist: "Nicolas Poussin · Apollo and Daphne",
+    artist: "Nicolas Poussin",
     date: "c. 1627",
-    copy: "copy-left",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Poussin_Apollo_and_Daphne.jpg?width=1600"
+    medium: "Oil on canvas",
+    location: "A story from Ovid's Metamorphoses",
+    context: "Ovid's story catches a moment of change: pursuit gives way to transformation, and a human form becomes a laurel tree.",
+    lookFor: "Look closely at Daphne's hands and hair as they become branches and leaves.",
+    source: "https://commons.wikimedia.org/wiki/File:Poussin_Apollo_and_Daphne.jpg",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Poussin_Apollo_and_Daphne.jpg?width=1600",
+    copy: "copy-left"
   },
   {
     id: "venus",
+    nav: "Venus",
     title: <>BORN<br /><em>OF FOAM.</em></>,
+    artworkTitle: "The Birth of Venus",
     story: "From the living water, Venus rises into the light. A myth of beauty, renewal and the strange power of beginnings.",
-    artist: "Sandro Botticelli · The Birth of Venus",
+    artist: "Sandro Botticelli",
     date: "c. 1485",
-    copy: "copy-right",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Botticelli_Venus.jpg?width=1600"
+    medium: "Tempera on canvas",
+    location: "Uffizi Gallery · Florence",
+    context: "Venus arrives on shore as Zephyrus and Aura carry her across the water — an image of arrival, renewal and ideal beauty.",
+    lookFor: "Follow the wind across the water toward Venus, then trace the shoreline that welcomes her.",
+    source: "https://commons.wikimedia.org/wiki/File:Botticelli_Venus.jpg",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Botticelli_Venus.jpg?width=1600",
+    copy: "copy-right"
   }
 ];
-
-const floatingArt = {
-  left: {
-    src: "https://commons.wikimedia.org/wiki/Special:FilePath/Raphael%27s_Triumph_of_Galatea_01.jpg?width=900",
-    alt: "A floating detail from Raphael's Triumph of Galatea"
-  },
-  right: {
-    src: "https://commons.wikimedia.org/wiki/Special:FilePath/Botticelli_Venus.jpg?width=900",
-    alt: "A floating detail from Botticelli's Birth of Venus"
-  }
-};
-
 
 export default function App() {
   const rootRef = useRef<HTMLElement>(null);
@@ -63,6 +79,8 @@ export default function App() {
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const activeIndexRef = useRef(0);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [notesOpen, setNotesOpen] = useState(false);
+  const activeArtwork = gallery[activeIndex];
 
   useEffect(() => {
     const root = rootRef.current;
@@ -71,8 +89,7 @@ export default function App() {
 
     const layers = gsap.utils.toArray<HTMLElement>(".art-layer", stage);
     const copies = gsap.utils.toArray<HTMLElement>(".chapter-copy", stage);
-    const floatLeft = stage.querySelector<HTMLElement>(".floating-art-left");
-    const floatRight = stage.querySelector<HTMLElement>(".floating-art-right");
+    const glow = stage.querySelector<HTMLElement>(".museum-glow");
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (prefersReduced) {
@@ -97,13 +114,14 @@ export default function App() {
       gsap.set(copies[0], { autoAlpha: 1, y: 0 });
 
       const setProgress = (progress: number) => {
-        const active = Math.min(gallery.length - 1, Math.max(0, Math.min(gallery.length - 1, Math.floor(progress * gallery.length - 0.5))));
-        if (progressRef.current) {
-          progressRef.current.style.transform = `scaleX(${progress})`;
-        }
-        if (indexRef.current) {
-          indexRef.current.textContent = String(active + 1).padStart(2, "0");
-        }
+        const active = Math.max(
+          0,
+          Math.min(gallery.length - 1, Math.floor(progress * gallery.length - 0.5))
+        );
+        stage.style.setProperty("--journey-progress", String(progress));
+        stage.style.setProperty("--active-chapter", String(active));
+        if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`;
+        if (indexRef.current) indexRef.current.textContent = String(active + 1).padStart(2, "0");
         if (active !== activeIndexRef.current) {
           activeIndexRef.current = active;
           setActiveIndex(active);
@@ -161,26 +179,6 @@ export default function App() {
         );
       });
 
-      if (floatLeft) {
-        timeline.to(floatLeft, {
-          x: "10vw",
-          y: "-9vh",
-          rotation: 8,
-          scale: 0.92,
-          duration: gallery.length
-        }, 0);
-      }
-
-      if (floatRight) {
-        timeline.to(floatRight, {
-          x: "-11vw",
-          y: "10vh",
-          rotation: -9,
-          scale: 1.08,
-          duration: gallery.length - 1
-        }, 0);
-      }
-
       setProgress(0);
     }, stage);
 
@@ -190,36 +188,47 @@ export default function App() {
       const y = event.clientY / window.innerHeight - 0.5;
       stage.style.setProperty("--pointer-x", `${event.clientX}px`);
       stage.style.setProperty("--pointer-y", `${event.clientY}px`);
-      gsap.to(".museum-glow", {
-        x: x * 34,
-        y: y * 25,
-        duration: 1.2,
-        ease: "power3.out",
-        overwrite: true
-      });
+      if (glow) {
+        gsap.to(glow, {
+          x: x * 34,
+          y: y * 25,
+          duration: 1.2,
+          ease: "power3.out",
+          overwrite: true
+        });
+      }
     };
 
+    const onEscape = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape") setNotesOpen(false);
+    };
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("keydown", onEscape);
     window.addEventListener("load", refresh, { once: true });
     document.fonts?.ready.then(refresh);
     requestAnimationFrame(refresh);
 
     return () => {
       window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("keydown", onEscape);
       window.removeEventListener("load", refresh);
       context.revert();
     };
   }, []);
 
-  const goToChapter = (direction: -1 | 1) => {
+  const goToChapterIndex = (index: number) => {
     const root = rootRef.current;
     if (!root) return;
-    const next = Math.max(0, Math.min(gallery.length - 1, activeIndexRef.current + direction));
-    if (next === activeIndexRef.current) return;
+    const next = Math.max(0, Math.min(gallery.length - 1, index));
     const range = root.offsetHeight - window.innerHeight;
-    const target = window.scrollY + root.getBoundingClientRect().top + ((next + 0.5) / gallery.length) * range;
+    const target = window.scrollY + root.getBoundingClientRect().top +
+      ((next + 0.5) / gallery.length) * range;
     window.scrollTo({ top: target, behavior: "smooth" });
+  };
+
+  const goToChapter = (direction: -1 | 1) => {
+    goToChapterIndex(activeIndexRef.current + direction);
   };
 
   const onTouchStart = (event: TouchEvent<HTMLDivElement>) => {
@@ -227,7 +236,7 @@ export default function App() {
     touchStartRef.current = { x: touch.clientX, y: touch.clientY };
   };
 
-  const onTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+  const onTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
     const start = touchStartRef.current;
     touchStartRef.current = null;
     if (!start) return;
@@ -240,6 +249,7 @@ export default function App() {
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if ((event.target as HTMLElement).closest("button, a")) return;
     if (event.key === "ArrowRight" || event.key === "ArrowDown") {
       event.preventDefault();
       goToChapter(1);
@@ -253,24 +263,34 @@ export default function App() {
   return (
     <main id="top" className="mythos">
       <header className="museum-header">
-        <div className="museum-brand" aria-label="Mythos Museum">
+        <a className="museum-brand" href="#top" aria-label="MYTHOS — back to the beginning">
           <svg className="brand-symbol" viewBox="0 0 42 42" aria-hidden="true">
             <path d="M5 34V8l16 18L37 8v26M5 8h7l9 11L30 8h7" />
             <path d="M3 38h36" />
           </svg>
           <span className="brand-word">MYTHOS</span>
-        </div>
+        </a>
         <div className="museum-progress" aria-label={`Chapter ${activeIndex + 1} of ${gallery.length}`}>
           <span ref={indexRef}>01</span>
           <i><b ref={progressRef} /></i>
           <span>0{gallery.length}</span>
         </div>
+        <button
+          type="button"
+          className="notes-toggle"
+          aria-expanded={notesOpen}
+          aria-controls="artwork-notes"
+          onClick={() => setNotesOpen((open) => !open)}
+        >
+          <span className="notes-toggle-icon" aria-hidden="true">i</span>
+          <span>ARTWORK NOTES</span>
+        </button>
       </header>
 
       <section
         className="gallery-scroll"
         ref={rootRef}
-        aria-label="An immersive gallery of classical mythology"
+        aria-label="An immersive journey through classical mythology"
       >
         <div
           className="gallery-stage"
@@ -287,7 +307,7 @@ export default function App() {
                 <img
                   src={scene.image}
                   alt=""
-                  loading={index === 0 ? "eager" : "eager"}
+                  loading="eager"
                   fetchPriority={index === 0 ? "high" : "low"}
                   decoding="async"
                   draggable="false"
@@ -297,19 +317,26 @@ export default function App() {
           </div>
 
           <div className="museum-glow" aria-hidden="true" />
-          <div className="gallery-grain" aria-hidden="true" />
           <div className="gallery-vignette" aria-hidden="true" />
-
-          <div className="floating-art floating-art-left" aria-hidden="true">
-            <img src={floatingArt.left.src} alt="" loading="eager" decoding="async" draggable="false" />
+          <div className="gallery-grain" aria-hidden="true" />
+          <div className="celestial-geometry" aria-hidden="true">
+            <span className="geometry-orbit geometry-orbit-one" />
+            <span className="geometry-orbit geometry-orbit-two" />
+            <span className="geometry-crosshair" />
+            <span className="geometry-tick geometry-tick-one" />
+            <span className="geometry-tick geometry-tick-two" />
           </div>
-          <div className="floating-art floating-art-right" aria-hidden="true">
-            <img src={floatingArt.right.src} alt="" loading="eager" decoding="async" draggable="false" />
+          <div className="frame-etching" aria-hidden="true">
+            <span /><span /><span /><span />
           </div>
 
-          <div className="chapter-copy-stack">
+          <div className="chapter-copy-stack" aria-live="polite">
             {gallery.map((scene, index) => (
-              <article className={`chapter-copy ${scene.copy}`} key={scene.id} aria-hidden={activeIndex !== index}>
+              <article
+                className={`chapter-copy ${scene.copy}`}
+                key={scene.id}
+                aria-hidden={activeIndex !== index}
+              >
                 <span className="chapter-index">MYTHOS <i>—</i> 0{index + 1} / 0{gallery.length}</span>
                 <span className="chapter-kicker">{scene.artist} <i>{scene.date}</i></span>
                 <h1>{scene.title}</h1>
@@ -318,16 +345,74 @@ export default function App() {
             ))}
           </div>
 
+          <nav className="chapter-nav" aria-label="Jump to a myth">
+            {gallery.map((scene, index) => (
+              <button
+                key={scene.id}
+                type="button"
+                className={activeIndex === index ? "chapter-nav-item is-active" : "chapter-nav-item"}
+                aria-current={activeIndex === index ? "step" : undefined}
+                aria-label={`Go to ${scene.artworkTitle}`}
+                onClick={() => goToChapterIndex(index)}
+              >
+                <span className="chapter-nav-number">0{index + 1}</span>
+                <span className="chapter-nav-name">{scene.nav}</span>
+                <span className="chapter-nav-rule"><i /></span>
+              </button>
+            ))}
+          </nav>
+
           <div className="stage-footer">
-            <span className="scroll-cue">{activeIndex === 0 ? "SCROLL TO ENTER" : "THE STORIES NEVER END"}</span>
+            <span className="scroll-cue">{activeIndex === 0 ? "SCROLL TO ENTER" : "SCROLL TO CONTINUE"}</span>
             <span className="stage-caption">A CONTINUOUS STUDY OF MYTH & FORM</span>
           </div>
+
+          <button
+            type="button"
+            className={notesOpen ? "notes-scrim is-visible" : "notes-scrim"}
+            aria-label="Close artwork notes"
+            aria-hidden={!notesOpen}
+            tabIndex={notesOpen ? 0 : -1}
+            disabled={!notesOpen}
+            onClick={() => setNotesOpen(false)}
+          />
+
+          <aside
+            id="artwork-notes"
+            className={notesOpen ? "artwork-notes is-open" : "artwork-notes"}
+            aria-hidden={!notesOpen}
+            inert={!notesOpen}
+          >
+            <div className="notes-panel-top">
+              <span className="notes-overline">THE MYTHOS ARCHIVE <i>·</i> 0{activeIndex + 1}</span>
+              <button type="button" className="notes-close" aria-label="Close artwork notes" onClick={() => setNotesOpen(false)}>×</button>
+            </div>
+            <span className="notes-category">ARTWORK NOTES</span>
+            <h2>{activeArtwork.artworkTitle}</h2>
+            <dl className="artwork-meta">
+              <div><dt>ARTIST</dt><dd>{activeArtwork.artist}</dd></div>
+              <div><dt>DATE</dt><dd>{activeArtwork.date}</dd></div>
+              <div><dt>MEDIUM</dt><dd>{activeArtwork.medium}</dd></div>
+              <div><dt>SETTING</dt><dd>{activeArtwork.location}</dd></div>
+            </dl>
+            <p className="notes-context">{activeArtwork.context}</p>
+            <div className="look-closer">
+              <span>LOOK CLOSER</span>
+              <p>{activeArtwork.lookFor}</p>
+            </div>
+            <a className="artwork-source" href={activeArtwork.source} target="_blank" rel="noreferrer">
+              VIEW ARTWORK RECORD <span aria-hidden="true">↗</span>
+            </a>
+            <p className="notes-footnote">The artwork remains in view. Close these notes to return to the uninterrupted canvas.</p>
+          </aside>
         </div>
       </section>
 
       <footer className="museum-outro">
-        <div>MYTHOS</div>
+        <div className="outro-kicker">THE MYTHOS COLLECTION</div>
         <h2>THE STORIES<br /><em>NEVER END.</em></h2>
+        <p>Four visions. Four worlds. One continuous journey through the imagination.</p>
+        <a className="revisit-link" href="#top">REVISIT THE JOURNEY <span aria-hidden="true">↑</span></a>
       </footer>
     </main>
   );
