@@ -114,8 +114,8 @@ export default function App() {
       gallery.forEach((_, i) => {
         const start = i;
         timeline.fromTo(mainArt[i],
-          { x: 105, y: 72, rotation: 5, scale: 1.13 },
-          { x: -78, y: -54, rotation: -4.5, scale: 0.94, duration: 1 },
+          { x: 34, y: 18, rotation: 1.8, scale: 0.84 },
+          { x: 0, y: 0, rotation: 0, scale: 1.08, duration: 1 },
           start
         );
         timeline.fromTo(floatA[i],
