@@ -155,7 +155,7 @@ export default function App() {
         // Four distinct handoffs: a radial hero lens, horizontal film strips,
         // vertical shutters, then a staggered 3x3 mosaic.
         const presets = [
-          { start: "circle(0% at 51% 46%)", open: "circle(78% at 51% 46%)", exit: null },
+          { start: "circle(0% at 51% 46%)", open: "circle(100% at 51% 46%)", exit: null },
           { start: "inset(0% 0% 100% 0%)", open: "inset(0% 0% 0% 0%)", exit: "inset(100% 0% 0% 0%)" },
           { start: "inset(0% 100% 0% 0%)", open: "inset(0% 0% 0% 0%)", exit: "inset(0% 0% 0% 100%)" },
           { start: "inset(50% 50% 50% 50%)", open: "inset(0% 0% 0% 0%)", exit: "inset(50% 50% 50% 50%)" }
