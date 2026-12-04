@@ -69,6 +69,7 @@ export default function App() {
   const [selectedArtworkId, setSelectedArtworkId] = useState<string | null>(null);
   const [sculptureAutoRotate, setSculptureAutoRotate] = useState(true);
   const [sculptureDetailsOpen, setSculptureDetailsOpen] = useState(false);
+  const [sculptureLoadError, setSculptureLoadError] = useState(false);
   const sculptureRef = useRef<HTMLElement | null>(null);
   const activeArtwork = gallery[activeIndex];
   const noteArtwork = gallery.find((artwork) => artwork.id === selectedArtworkId) ?? activeArtwork;
@@ -159,14 +160,14 @@ export default function App() {
           "circle(78% at 50% 50%)",
           "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)"
         ][index];
-        const revealStart = index === 0 ? "top bottom" : "top 98%";
+        const revealStart = "top 96%";
         gsap.fromTo(visual,
           {
-            yPercent: index === 1 ? 12 : index === 3 ? -11 : index === 2 ? 7 : 0,
-            xPercent: index === 2 ? -12 : index === 1 ? 9 : index === 3 ? -9 : 0,
-            scale: index === 0 ? 1.035 : index === 2 ? 1.32 : 1.24,
-            rotation: index === 1 ? 5.5 : index === 2 ? -4.2 : index === 3 ? 4.8 : 0,
-            skewX: index === 1 ? -5 : index === 3 ? 5 : 0,
+            yPercent: index % 2 === 0 ? 7 : -7,
+            xPercent: index % 2 === 0 ? -7 : 7,
+            scale: 1.2,
+            rotation: index % 2 === 0 ? -2.4 : 2.4,
+            skewX: index % 2 === 0 ? 1.2 : -1.2,
             clipPath: revealFrom,
             filter: index === 0 ? "blur(0px)" : "blur(18px) saturate(.62) contrast(1.12)"
           },
@@ -175,7 +176,7 @@ export default function App() {
             clipPath: revealTo, filter: "blur(0px) saturate(1) contrast(1)",
             ease: "none",
             scrollTrigger: {
-              trigger: scene, start: revealStart, end: "top 12%", scrub: 1.15
+              trigger: scene, start: revealStart, end: "top 8%", scrub: 1.25, invalidateOnRefresh: true
             }
           }
         );
@@ -189,7 +190,7 @@ export default function App() {
           {
             scale: 1, xPercent: direction * 5,
             yPercent: index % 2 === 0 ? -6 : 6, rotation: 0, ease: "none",
-            scrollTrigger: { trigger: scene, start: "top bottom", end: "bottom top", scrub: 1.45 }
+            scrollTrigger: { trigger: scene, start: "top bottom", end: "bottom top", scrub: 1.25, invalidateOnRefresh: true }
           }
         );
         const paperLayers = [1, 2, 3].map((layer) => scene.querySelector<HTMLElement>(`.scene-paper-sheet-${layer}`)).filter(Boolean) as HTMLElement[];
@@ -198,13 +199,13 @@ export default function App() {
           gsap.fromTo(paper,
             { xPercent: spread * -2.4, yPercent: 10 + layer * 3, rotation: spread * -1.4, scale: .94 - layer * .025 },
             { xPercent: 0, yPercent: 0, rotation: layer === 0 ? 0 : spread * .55, scale: 1 - layer * .012, ease: "none",
-              scrollTrigger: { trigger: scene, start: "top 96%", end: "top 22%", scrub: 1.2 } }
+              scrollTrigger: { trigger: scene, start: "top 96%", end: "top 8%", scrub: 1.25, invalidateOnRefresh: true } }
           );
         });
         gsap.fromTo(copy,
           { autoAlpha: 0, y: 54, filter: "blur(9px)" },
           { autoAlpha: 1, y: 0, filter: "blur(0px)", ease: "power2.out",
-            scrollTrigger: { trigger: scene, start: "top 72%", end: "top 30%", scrub: .8 } }
+            scrollTrigger: { trigger: scene, start: "top 76%", end: "top 22%", scrub: 1.25, invalidateOnRefresh: true } }
         );
         if (index === 1) {
           const bloom = scene.querySelector<HTMLElement>(".ink-bloom-layer");
@@ -213,19 +214,19 @@ export default function App() {
           const spark = bloom?.querySelector<HTMLElement>(".ink-spark");
           if (bloom && wash && rings && spark) {
             const bloomTl = gsap.timeline({
-              scrollTrigger: { trigger: scene, start: "top 98%", end: "top 12%", scrub: 1.05 }
+              scrollTrigger: { trigger: scene, start: "top 96%", end: "top 8%", scrub: 1.25, invalidateOnRefresh: true }
             });
-            bloomTl.fromTo(wash, { autoAlpha: 0, scale: .7 }, { autoAlpha: .56, scale: 1.15, duration: .34, ease: "power2.in" }, 0);
-            bloomTl.to(wash, { autoAlpha: 0, scale: 1.55, duration: .58, ease: "power2.out" }, .34);
-            bloomTl.fromTo(rings, { autoAlpha: 0, scale: .42, rotation: -18 }, { autoAlpha: .82, scale: 1.8, rotation: 22, duration: .92, ease: "power2.out" }, .06);
+            bloomTl.fromTo(wash, { autoAlpha: 0, scale: .72 }, { autoAlpha: .56, scale: 1.15, duration: .34, ease: "none" }, 0);
+            bloomTl.to(wash, { autoAlpha: 0, scale: 1.55, duration: .58, ease: "none" }, .34);
+            bloomTl.fromTo(rings, { autoAlpha: 0, scale: .42, rotation: -18 }, { autoAlpha: .82, scale: 1.8, rotation: 22, duration: .92, ease: "none" }, .06);
             bloomTl.to(rings, { autoAlpha: 0, duration: .2, ease: "power1.out" }, .82);
-            bloomTl.fromTo(spark, { autoAlpha: 0, scale: .35, rotation: -45 }, { autoAlpha: .9, scale: 1, rotation: 0, duration: .52, ease: "back.out(1.8)" }, .22);
+            bloomTl.fromTo(spark, { autoAlpha: 0, scale: .35, rotation: -45 }, { autoAlpha: .9, scale: 1, rotation: 0, duration: .52, ease: "none" }, .22);
             bloomTl.to(spark, { autoAlpha: 0, scale: .8, duration: .3 }, .68);
           }
         }
         gsap.to(copy, {
           autoAlpha: 0, y: -32, filter: "blur(5px)", ease: "power1.in",
-          scrollTrigger: { trigger: scene, start: "bottom 58%", end: "bottom 12%", scrub: .8 }
+          scrollTrigger: { trigger: scene, start: "bottom 72%", end: "bottom 18%", scrub: 1.25, invalidateOnRefresh: true }
         });
       });
 
@@ -450,13 +451,20 @@ export default function App() {
             <ModelViewer ref={sculptureRef} className="roman-sculpture-model"
               src="https://www.innerscene.com/api/library/marble-bust-f5604fc9/download"
               alt="Interactive photorealistic classical marble portrait bust"
-              camera-controls auto-rotate={sculptureAutoRotate} auto-rotate-delay="1200"
-              rotation-per-second="12deg" interaction-prompt="auto" touch-action="pan-y"
-              shadow-intensity="1.15" shadow-softness="0.9" exposure="1.05"
-              environment-image="neutral" camera-orbit="0deg 78deg 0.88m"
-              camera-target="0m 0.39m 0m" field-of-view="24deg"
-              min-field-of-view="14deg" max-field-of-view="48deg"
-              loading="eager" reveal="auto" />
+              camera-controls auto-rotate={sculptureAutoRotate} auto-rotate-delay="900"
+              rotation-per-second="10deg" interaction-prompt="auto" touch-action="pan-y"
+              shadow-intensity="1.25" shadow-softness="0.85" exposure="1.15"
+              environment-image="neutral" camera-orbit="0deg 75deg 135%"
+              field-of-view="30deg" min-field-of-view="18deg" max-field-of-view="48deg"
+              loading="eager" reveal="auto" crossorigin="anonymous"
+              onLoad={() => setSculptureLoadError(false)}
+              onError={() => setSculptureLoadError(true)} />
+            {sculptureLoadError && (
+              <div className="sculpture-fallback">
+                <span>THE SCULPTURE IS READY IN THE EXTERNAL VIEWER</span>
+                <a href="https://www.innerscene.com/v/4BV9JnUP71CjaxQnRfT0E3" target="_blank" rel="noreferrer">OPEN INTERACTIVE 3D STUDY <i>↗</i></a>
+              </div>
+            )}
             <div className="sculpture-crosshair" aria-hidden="true"><i /><b /></div>
             <div className="sculpture-caption"><span>MARBLE / CARRARA STUDY</span><span>DRAG TO ORBIT · SCROLL TO APPROACH</span></div>
           </div>
@@ -465,9 +473,8 @@ export default function App() {
             <button type="button" onClick={() => {
               const viewer = sculptureRef.current as (HTMLElement & { cameraOrbit?: string; cameraTarget?: string; fieldOfView?: string; jumpCameraToGoal?: () => void }) | null;
               if (viewer) {
-                viewer.cameraOrbit = "0deg 78deg 0.88m";
-                viewer.cameraTarget = "0m 0.39m 0m";
-                viewer.fieldOfView = "24deg";
+                viewer.cameraOrbit = "0deg 75deg 135%";
+                viewer.fieldOfView = "30deg";
                 viewer.jumpCameraToGoal?.();
               }
               setSculptureAutoRotate(true);
