@@ -69,15 +69,9 @@ export default function App() {
   const noteArtwork = gallery.find((artwork) => artwork.id === selectedArtworkId) ?? activeArtwork;
   const nextArtwork = gallery[(activeIndex + 1) % gallery.length];
 
-  const openArtworkNotes = (index: number) => {
+  const toggleFolio = (index: number) => {
     const artwork = gallery[index];
-    if (selectedArtworkId === artwork.id && notesOpen) {
-      setNotesOpen(false);
-      setSelectedArtworkId(null);
-      return;
-    }
-    setSelectedArtworkId(artwork.id);
-    setNotesOpen(true);
+    setSelectedArtworkId((current) => current === artwork.id ? null : artwork.id);
   };
 
   useEffect(() => {
@@ -260,7 +254,12 @@ export default function App() {
         visual.removeEventListener("pointerleave", leave);
       });
     });
-    const onEscape = (event: globalThis.KeyboardEvent) => { if (event.key === "Escape") setNotesOpen(false); };
+    const onEscape = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setNotesOpen(false);
+        setSelectedArtworkId(null);
+      }
+    };
     window.addEventListener("keydown", onEscape);
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener("load", refresh, { once: true });
@@ -306,7 +305,8 @@ export default function App() {
         {gallery.map((scene, index) => (
           <section className={`chapter-scene ${scene.motion}`} key={scene.id} ref={(el) => { sceneRefs.current[index] = el; }} aria-label={scene.artworkTitle}>
             <div className={`scene-visual${selectedArtworkId === scene.id ? " is-selected" : ""}`}>
-              <div className="scene-artwork-plane">
+              <div className="scene-flip-card">
+                <div className="folio-face folio-front" aria-hidden={selectedArtworkId === scene.id} inert={selectedArtworkId === scene.id}>
               <div className="scene-paper-stack" aria-hidden="true">
                 {[1, 2, 3].map((offset) => {
                   const artwork = gallery[(index + offset) % gallery.length];
@@ -320,8 +320,6 @@ export default function App() {
               </div>
               <img className="scene-image" src={scene.image} alt="" loading={index === 0 ? "eager" : "lazy"} decoding="async" style={{ objectPosition: scene.position }} draggable="false" />
               <img className="scene-edge-warp" src={scene.image} alt="" aria-hidden="true" loading={index === 0 ? "eager" : "lazy"} decoding="async" style={{ objectPosition: scene.position }} draggable="false" />
-              </div>
-              <button type="button" className="artwork-interaction" aria-label={`Open notes for ${scene.artworkTitle}`} aria-pressed={selectedArtworkId === scene.id} onClick={() => openArtworkNotes(index)} />
               <div className="scene-atmosphere" />
               <div className="scene-grain" />
               <div className="scene-light" />
@@ -332,7 +330,31 @@ export default function App() {
                 <p>{scene.story}</p>
               </article>
               <span className="scene-edge-mark" aria-hidden="true">0{index + 1} <i>—</i> {scene.nav.toUpperCase()}</span>
-              <span className="scene-scroll-cue" aria-hidden="true">SCROLL TO DESCEND <i>↓</i></span>
+              <span className="scene-scroll-cue" aria-hidden="true">CLICK THE FOLIO TO TURN <i>↻</i></span>
+              <button type="button" className="artwork-interaction" aria-label={`Turn page to read about ${scene.artworkTitle}`} aria-pressed={selectedArtworkId === scene.id} onClick={() => toggleFolio(index)} />
+                </div>
+                <div className="folio-face folio-back" aria-hidden={selectedArtworkId !== scene.id} inert={selectedArtworkId !== scene.id}>
+                  <div className="folio-back-inner">
+                    <div className="folio-back-heading"><span>MYTHOS ARCHIVE <i>·</i> 0{index + 1}</span><span>FIELD NOTES / {scene.date}</span></div>
+                    <div className="folio-back-main">
+                      <span className="folio-back-kicker">THE WORK BEHIND THE MYTH</span>
+                      <h2>{scene.artworkTitle}</h2>
+                      <p className="folio-back-byline">{scene.artist} <i>·</i> {scene.date}</p>
+                      <div className="folio-back-rule" />
+                      <p className="folio-back-context">{scene.context}</p>
+                      <div className="folio-back-meta">
+                        <div><span>MEDIUM</span><strong>{scene.medium}</strong></div>
+                        <div><span>SETTING</span><strong>{scene.location}</strong></div>
+                      </div>
+                      <div className="folio-back-look"><span>LOOK CLOSER</span><p>{scene.lookFor}</p></div>
+                    </div>
+                    <div className="folio-back-footer">
+                      <a href={scene.source} target="_blank" rel="noreferrer">VIEW ARTWORK RECORD <i>↗</i></a>
+                      <button type="button" onClick={() => toggleFolio(index)}>RETURN TO THE CANVAS <i>↶</i></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </section>
         ))}
