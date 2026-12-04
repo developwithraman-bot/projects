@@ -1,68 +1,67 @@
-# Bibliotheca Romana
+# The Spark of Creation
 
-A static, motion-led digital antiquarium devoted to Roman portrait sculpture. The visual direction draws on the atmosphere of a private classical library: mineral paper, oxblood, bronze, arch forms, catalogue typography and museum photography.
-
-This is a standalone project within the `projects` monorepo. It does not modify AURELLE or EMBERFALL.
+A motion-static creative portfolio built around Michelangelo's Creation of Adam and monumental Roman Neo-Classical architecture.
 
 ## Experience
-
-- A monumental library-inspired title page with a Roman marble portrait.
-- An editorial essay on portraiture, likeness and memory.
-- A three-object collection drawn from The Metropolitan Museum of Art's Public Domain Open Access records.
-- A typographic interlude and a simple index through portrait, ideal and emperor.
-- Restrained scroll reveals, portrait parallax, cursor response and a progress rule.
-- No backend, account, database or video dependency.
+- 550vh native-scroll journey with a 100svh sticky cinematic viewport.
+- Four synchronized acts: The Spark, The Pantheon Colonnade, The Oculus, and The Celestial Forum.
+- Canvas-based WebP frame scrubbing with a bounded 32-frame decoded-bitmap LRU cache.
+- All-I-frame MP4 fallback, then a graceful poster mode while the generated footage is pending.
+- GSAP ScrollTrigger with native browser scrolling and reversible scrub progress.
+- Accessible HTML overlays, project links, magnetic CTA, subtle project-card tilt and Roman-numeral progress.
+- Responsive layout and prefers-reduced-motion support.
 
 ## Stack
-
-- React + TypeScript + Vite
-- GSAP ScrollTrigger for reversible, native-scroll-based animation
-- Static markup and remote public-domain collection photography
-- Responsive CSS with reduced-motion support
-
-No WebGL or physics engine is used in this direction: the page is designed to feel like an exquisite printed archive brought to life, not a 3D game.
+React 19, TypeScript, Vite, GSAP 3, ScrollTrigger, HTML5 Canvas/Video and FFmpeg/libwebp.
 
 ## Run locally
-
-```bash
+~~~bash
 cd aura-one
 npm install
 npm run dev
-```
+~~~
 
-Build and type-check:
-
-```bash
+Build:
+~~~bash
 npm run check
 npm run build
 npm run preview
-```
+~~~
+
+## Media
+The site is viewable before the AI footage is generated. It uses a still artwork reference and CSS-built architectural fallback scenes until a valid WebP frame manifest or fallback video exists.
+
+Read:
+- docs/CREATION-PIPELINE.md
+- docs/ASSET-GUIDE.md
+- public/media/README.md
+
+Expected layout:
+~~~text
+public/media/
+  sequence-all-i.mp4
+  frames/
+    manifest.json
+    frame_0001.webp
+    ...
+    frame_0360.webp
+~~~
+
+The manifest must declare ready=true and count=360 before the canvas engine downloads the frame sequence. If the manifest is absent or not ready, the app attempts the MP4 fallback and then uses poster mode.
+
+For remote hosting, set VITE_MEDIA_BASE_URL to the media origin at build time. That origin must serve the same /frames/manifest.json and /frames/frame_0001.webp path structure with CORS headers for the website.
+
+## Contact placeholder
+Replace CONTACT_EMAIL in src/App.tsx with the intended contact address. It is currently hello@example.com.
 
 ## Deployment
+This remains the standalone aura-one project in the projects monorepo:
+https://aura-one.ramans.workers.dev/
 
-Production URL: **https://aura-one.ramans.workers.dev**
+The existing GitHub Actions deployment uses DEVELOPWITHRAMAN and CLOUDFLARE_ACCOUNT_ID. No changes are made to AURELLE or EMBERFALL.
 
-The Cloudflare Worker is named `aura-one`. GitHub Actions builds this Vite app and deploys it through `npx wrangler deploy` whenever `aura-one/` changes on `main`.
+## Reference
+The static fallback references a Wikimedia Commons reproduction of Michelangelo's Creation of Adam:
+https://commons.wikimedia.org/wiki/File:Creation_of_Adam_Michelangelo.jpg
 
-Repository Actions secrets:
-- `DEVELOPWITHRAMAN` — Cloudflare API token, passed to Wrangler as `CLOUDFLARE_API_TOKEN`.
-- `CLOUDFLARE_ACCOUNT_ID` — target Cloudflare account ID.
-
-## Image credits
-
-The three collection images and editorial Roman portrait are from The Metropolitan Museum of Art's Open Access collection. The object pages mark these works as Public Domain and link to the museum records:
-
-- [Marble portrait bust of a man, mid-1st century CE, 26.60.3](https://www.metmuseum.org/art/collection/search/252470)
-- [Marble portrait bust of a man, mid-3rd century CE, 08.258.46](https://www.metmuseum.org/art/collection/search/248118)
-- [Marble portrait bust of Antoninus Pius, 2nd century CE, 03.12.1](https://www.metmuseum.org/art/collection/search/246984)
-- [Marble head of a woman, 1st–2nd century CE, 30.11.13](https://www.metmuseum.org/art/collection/search/253057)
-
-The artworks remain attributed to the museum with accession numbers and links in the interface.
-
-## Visual rules
-
-- Mineral parchment, dark oxblood, warm bronze and charcoal.
-- Cinzel and Cormorant Garamond for classical/editorial typography.
-- Thin rules, arch geometry, catalogue markers and restrained grain.
-- Motion should reveal and frame the art rather than compete with it.
-- No neon colours, purple gradients, generic cards, fake 3D objects or excessive cursor tricks.
+The Commons file page labels the reproduction public domain. The AI shots are creative reinterpretations, not documentary footage or a reconstruction of the Sistine Chapel.

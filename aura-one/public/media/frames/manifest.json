@@ -1,0 +1,9 @@
+{
+  "ready": false,
+  "count": 360,
+  "pattern": "frame_%04d.webp",
+  "fps": 24,
+  "width": 1600,
+  "height": 900,
+  "note": "Set ready to true only after all 360 WebP frames have been generated and uploaded."
+}

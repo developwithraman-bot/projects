@@ -1,21 +1,28 @@
-# Bibliotheca Romana — visual direction
+# Asset Guide — The Spark of Creation
 
-The site uses verified museum photography rather than synthetic Roman sculptures. The Met object pages mark the selected works as Public Domain; each image is linked to its catalogue record and shown with its accession number.
+## Palette
+- Deep Obsidian: #0D0C0B
+- Warm Alabaster: #F4EFE6
+- Travertine Stone: #D8CFC2
+- Burnished Gold: #C5A059
 
-## Selected works
-- Marble portrait bust of a man, mid-1st century CE, accession 26.60.3 — hero.
-- Marble head of a woman, 1st–2nd century CE, accession 30.11.13 — editorial image.
-- Marble portrait bust of a young man, mid-3rd century CE, accession 08.258.46 — collection.
-- Marble portrait bust of Antoninus Pius, 2nd century CE, accession 03.12.1 — collection.
+## Surface and light
+Carrara marble with subtle grey veining; tactile travertine; aged fresco pigment; restrained gold leaf; sparse dust and fine volumetric god-rays. Avoid plastic gloss, noisy particles and oversaturated orange.
 
-## Design language
-- Atmosphere: private antiquarium / classical library / museum catalogue.
-- Paper: warm mineral ivory.
-- Main dark: oxblood with charcoal shadow.
-- Accent: old bronze / aged gilt.
-- Typography: inscriptional Roman display face balanced with literary serif and small catalogue mono.
-- Architecture: arch outlines, framed plates, thin rules, folio numbers and colophon labels.
-- Motion: natural scrolling, restrained parallax and editorial reveals. The content remains the focus.
+## Camera
+One continuous forward dolly on the optical/Z axis. Fixed level horizon and roll 0 degrees. No pan, tilt, orbit, Dutch angle, handheld shake or cuts. Preserve the central 40 percent as a clean corridor; architectural activity remains in the outer thirds.
 
-## Production rule
-Keep the original image attribution, museum object link, title, date and accession number visible whenever a work is shown. Do not invent provenance, sculptor names or historical facts not present in the catalogue record.
+## Sequence
+Three 5-second source clips, landscape 16:9, 24 fps, silent, 1920×1080 master. Output is 15 seconds / 360 frames:
+- 0001–0120: hands / portal
+- 0121–0240: Pantheon-like colonnade
+- 0241–0360: oculus / arch / forum
+
+The DOM overlays are real HTML; never render typography, logos or UI into the AI footage.
+
+## Continuity
+Compare clip head/tail frames. Keep the same vanishing point, centerline, white balance and stone finish. Inspect fingers, faces, statues and column fluting frame-by-frame. Reject morphing, geometry drift, horizon shift or any obstruction of the center corridor.
+
+## Fallback artwork
+Wikimedia Commons file page: https://commons.wikimedia.org/wiki/File:Creation_of_Adam_Michelangelo.jpg
+The file page labels the faithful reproduction public domain. Check applicable local reuse rules when redistributing separately.
