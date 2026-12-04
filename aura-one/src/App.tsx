@@ -100,7 +100,7 @@ export default function App() {
       gsap.set(copies[0], { autoAlpha: 1, y: 0 });
 
       const setProgress = (progress: number) => {
-        const active = Math.min(gallery.length - 1, Math.floor(progress * (gallery.length - 1) + 0.22));
+        const active = Math.min(gallery.length - 1, Math.max(0, Math.min(gallery.length - 1, Math.floor(progress * gallery.length - 0.5))));
         if (progressRef.current) {
           progressRef.current.style.transform = `scaleX(${progress})`;
         }
@@ -118,7 +118,7 @@ export default function App() {
         scrollTrigger: {
           trigger: root,
           start: "top top",
-          end: () => `+=${window.innerHeight * (gallery.length - 1)}`,
+          end: () => `+=${window.innerHeight * gallery.length}`,
           scrub: 1.05,
           invalidateOnRefresh: true,
           onUpdate: (self) => setProgress(self.progress)
@@ -134,7 +134,7 @@ export default function App() {
 
       gallery.slice(1).forEach((_, index) => {
         const chapter = index + 1;
-        const at = index;
+        const at = chapter;
 
         timeline.to(layers[chapter], {
           clipPath: "inset(0 0% 0 0)",
@@ -170,7 +170,7 @@ export default function App() {
           y: "-9vh",
           rotation: 8,
           scale: 0.92,
-          duration: gallery.length - 1
+          duration: gallery.length
         }, 0);
       }
 
@@ -221,7 +221,7 @@ export default function App() {
     const next = Math.max(0, Math.min(gallery.length - 1, activeIndexRef.current + direction));
     if (next === activeIndexRef.current) return;
     const range = root.offsetHeight - window.innerHeight;
-    const target = window.scrollY + root.getBoundingClientRect().top + (next / (gallery.length - 1)) * range;
+    const target = window.scrollY + root.getBoundingClientRect().top + ((next + 0.5) / gallery.length) * range;
     window.scrollTo({ top: target, behavior: "smooth" });
   };
 
