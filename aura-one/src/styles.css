@@ -1482,3 +1482,223 @@ html { scroll-behavior: smooth; }
   .scene-visual.is-selected .scene-artwork-plane { animation: none !important; transition: none !important; transform: none !important; }
   .artwork-interaction { cursor: pointer; }
 }
+
+
+/* MYTHOS folio v2 — the complete scene is a two-sided page, not a rotating image. */
+.scene-visual {
+  perspective: 2200px;
+  perspective-origin: 50% 46%;
+  overflow: hidden !important;
+}
+.scene-flip-card {
+  position: absolute;
+  inset: 0;
+  transform: perspective(2200px) rotateY(0deg);
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  transition: transform 1.18s cubic-bezier(.2,.76,.16,1), filter .8s ease;
+  will-change: transform;
+}
+.scene-visual.is-hovering:not(.is-selected) .scene-flip-card {
+  transform: perspective(2200px) rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg)) translateZ(0);
+}
+.scene-visual.is-selected .scene-flip-card {
+  transform: perspective(2200px) rotateY(180deg) scale(.985);
+  filter: drop-shadow(0 35px 60px rgba(0,0,0,.4));
+}
+.folio-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.folio-front {
+  transform: rotateY(0deg) translateZ(1px);
+  background: #0d0b08;
+}
+.folio-back {
+  transform: rotateY(180deg) translateZ(1px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(38px, 8.5vh, 100px) clamp(22px, 9vw, 150px);
+  color: #292116;
+  background:
+    radial-gradient(ellipse at 16% 12%, rgba(255,255,255,.58), transparent 42%),
+    radial-gradient(ellipse at 88% 90%, rgba(132,101,57,.13), transparent 48%),
+    repeating-linear-gradient(0deg, rgba(78,58,34,.025) 0 1px, transparent 1px 4px),
+    linear-gradient(135deg, #e4d7bd 0%, #c9b58e 48%, #e8dcc4 100%);
+  box-shadow: inset 0 0 0 1px rgba(79,57,31,.3), inset 0 0 70px rgba(68,48,25,.12);
+}
+.folio-back::before {
+  content: "";
+  position: absolute;
+  inset: 22px;
+  border: 1px solid rgba(84,63,37,.42);
+  pointer-events: none;
+}
+.folio-back-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: min(100%, 1040px);
+  height: 100%;
+  max-height: 820px;
+  padding: clamp(12px, 2vw, 28px) 0;
+}
+.folio-back-heading,
+.folio-back-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  color: rgba(55,42,26,.66);
+  font: 9px var(--display);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.folio-back-heading i { color: #9b7440; font-style: normal; }
+.folio-back-main { width: min(100%, 740px); margin: auto; padding: 32px 0; }
+.folio-back-kicker,
+.folio-back-meta span,
+.folio-back-look > span {
+  display: block;
+  color: #947044;
+  font: 9px var(--display);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+.folio-back-main h2 {
+  max-width: 850px;
+  margin: 22px 0 12px;
+  color: #292116;
+  font: 500 clamp(38px, 6vw, 86px)/.98 var(--serif);
+  letter-spacing: -.045em;
+}
+.folio-back-byline {
+  margin: 0;
+  color: rgba(46,35,23,.72);
+  font: italic 18px var(--serif);
+}
+.folio-back-byline i { padding: 0 8px; color: #a17d4b; font-style: normal; }
+.folio-back-rule {
+  width: 100%;
+  height: 1px;
+  margin: clamp(20px, 3vh, 38px) 0;
+  background: linear-gradient(90deg, #927044, rgba(146,112,68,.12));
+}
+.folio-back-context {
+  max-width: 690px;
+  margin: 0;
+  color: #3b3022;
+  font: 400 clamp(16px, 1.65vw, 22px)/1.58 var(--serif);
+}
+.folio-back-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 48px;
+  margin-top: clamp(24px, 4vh, 46px);
+  padding-top: 20px;
+  border-top: 1px solid rgba(84,63,37,.24);
+}
+.folio-back-meta strong {
+  display: block;
+  margin-top: 9px;
+  color: #33291d;
+  font: 500 15px/1.35 var(--serif);
+}
+.folio-back-look {
+  margin-top: clamp(22px, 3vh, 36px);
+  padding-left: 18px;
+  border-left: 2px solid #a27b47;
+}
+.folio-back-look p {
+  margin: 8px 0 0;
+  color: rgba(48,37,24,.84);
+  font: italic 16px/1.5 var(--serif);
+}
+.folio-back-footer { padding-top: 18px; border-top: 1px solid rgba(84,63,37,.24); }
+.folio-back-footer a,
+.folio-back-footer button {
+  padding: 10px 0;
+  border: 0;
+  color: #594326;
+  background: transparent;
+  font: 9px var(--display);
+  letter-spacing: .17em;
+  text-decoration: none;
+  cursor: pointer;
+}
+.folio-back-footer i { margin-left: 10px; font-style: normal; color: #9b7440; }
+.folio-back-footer button { border-bottom: 1px solid rgba(89,67,38,.42); }
+.artwork-interaction {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.artwork-interaction:focus-visible {
+  outline: 1px solid rgba(231,201,149,.9);
+  outline-offset: -14px;
+}
+/* A separate engraved top rail guarantees the frame reads on every painting. */
+.folio-front::before {
+  content: "";
+  position: absolute;
+  z-index: 12;
+  top: 9.5%;
+  left: 9%;
+  right: 9%;
+  height: clamp(6px, .8vw, 12px);
+  background: linear-gradient(90deg, #c2ad87, #f0e3c7 22%, #d8c8a8 78%, #a99168);
+  box-shadow: 0 1px 0 rgba(255,248,227,.65), 0 4px 14px rgba(0,0,0,.24);
+  pointer-events: none;
+}
+.folio-front::after {
+  content: "";
+  position: absolute;
+  z-index: 12;
+  inset: 9.5% 9%;
+  border: 1px solid rgba(244,224,188,.5);
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .scene-flip-card { transition-duration: 1s; }
+  .scene-visual.is-hovering:not(.is-selected) .scene-flip-card { transform: none; }
+  .folio-front::before { top: 12%; left: 5%; right: 5%; height: 6px; }
+  .folio-front::after { inset: 12% 5%; }
+  .folio-back { padding: 42px 25px; }
+  .folio-back::before { inset: 12px; }
+  .folio-back-heading, .folio-back-footer { font-size: 7px; letter-spacing: .12em; }
+  .folio-back-main { padding: 18px 0; }
+  .folio-back-main h2 { font-size: clamp(34px, 10vw, 54px); }
+  .folio-back-context { font-size: 15px; line-height: 1.45; }
+  .folio-back-meta { gap: 16px; margin-top: 20px; padding-top: 14px; }
+  .folio-back-meta strong { font-size: 13px; }
+  .folio-back-look { margin-top: 18px; }
+  .folio-back-look p { font-size: 14px; }
+}
+@media (max-height: 700px) and (min-width: 761px) {
+  .folio-back-main { padding: 14px 0; }
+  .folio-back-main h2 { margin: 12px 0 8px; font-size: clamp(34px, 5vw, 58px); }
+  .folio-back-rule { margin: 16px 0; }
+  .folio-back-meta { margin-top: 16px; }
+  .folio-back-look { margin-top: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-flip-card { transition: none !important; }
+  .scene-visual.is-selected .scene-flip-card { transform: none !important; }
+  .folio-face { -webkit-backface-visibility: visible; backface-visibility: visible; }
+  .folio-back { display: none; }
+}
