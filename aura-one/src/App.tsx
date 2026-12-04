@@ -185,39 +185,6 @@ export default function App() {
       });
     }, root);
 
-    const pointerCleanups: Array<() => void> = [];
-    scenes.forEach((scene) => {
-      const visual = scene.querySelector<HTMLElement>(".scene-visual");
-      if (!visual) return;
-      const move = (event: PointerEvent) => {
-        if (event.pointerType === "touch" || reduced) return;
-        const rect = visual.getBoundingClientRect();
-        const nx = (event.clientX - rect.left) / rect.width - .5;
-        const ny = (event.clientY - rect.top) / rect.height - .5;
-        visual.style.setProperty("--pointer-x", `${(nx + .5) * 100}%`);
-        visual.style.setProperty("--pointer-y", `${(ny + .5) * 100}%`);
-        visual.style.setProperty("--image-pointer-x", `${nx * -15}px`);
-        visual.style.setProperty("--image-pointer-y", `${ny * -11}px`);
-        visual.style.setProperty("--tilt-x", `${nx * 3.2}deg`);
-        visual.style.setProperty("--tilt-y", `${ny * -2.4}deg`);
-        visual.classList.add("is-hovering");
-      };
-      const leave = () => {
-        visual.classList.remove("is-hovering");
-        visual.style.setProperty("--pointer-x", "68%");
-        visual.style.setProperty("--pointer-y", "48%");
-        visual.style.setProperty("--image-pointer-x", "0px");
-        visual.style.setProperty("--image-pointer-y", "0px");
-        visual.style.setProperty("--tilt-x", "0deg");
-        visual.style.setProperty("--tilt-y", "0deg");
-      };
-      visual.addEventListener("pointermove", move, { passive: true });
-      visual.addEventListener("pointerleave", leave);
-      pointerCleanups.push(() => {
-        visual.removeEventListener("pointermove", move);
-        visual.removeEventListener("pointerleave", leave);
-      });
-    });
     const onEscape = (event: globalThis.KeyboardEvent) => {
       if (event.key === "Escape") {
         setNotesOpen(false);
@@ -230,7 +197,6 @@ export default function App() {
     document.fonts?.ready.then(refresh);
     requestAnimationFrame(refresh);
     return () => {
-      pointerCleanups.forEach((cleanup) => cleanup());
       window.removeEventListener("keydown", onEscape);
       window.removeEventListener("load", refresh);
       ctx.revert();
