@@ -163,7 +163,7 @@ export default function App() {
       const liquidPaths = [
         { originX: 17, originY: 76, driftX: 43, driftY: -28, strength: 24, rotation: -18 },
         { originX: 84, originY: 22, driftX: -38, driftY: 44, strength: 28, rotation: 16 },
-        { originX: 31, originY: 86, driftX: 48, driftY: -43, strength: 22, rotation: -9 }
+        { originX: 54, originY: 91, driftX: 18, driftY: -50, strength: 22, rotation: -9 }
       ];
       const isMobile = window.matchMedia("(max-width: 760px)").matches;
 
