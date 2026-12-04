@@ -519,65 +519,6 @@ button { font: inherit; }
 }
 
 
-/* The new transition language: a tangible folio turns, then the next painting comes into focus. */
-.gallery-stage {
-  perspective: 1800px;
-  transform-style: preserve-3d;
-}
-.page-turn-stack {
-  position: absolute;
-  z-index: 4;
-  inset: 0;
-  overflow: visible;
-  pointer-events: none;
-  transform-style: preserve-3d;
-}
-.page-turn-sheet {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  background-size: cover;
-  background-position: center 48%;
-  background-repeat: no-repeat;
-  transform-origin: left center;
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
-  will-change: transform, opacity, filter;
-  box-shadow: 22px 0 76px rgba(0,0,0,.46);
-}
-.page-turn-sheet::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(7,6,5,.12), transparent 42%, rgba(7,6,5,.12)),
-    linear-gradient(0deg, rgba(7,6,5,.14), transparent 26%, rgba(255,244,220,.07));
-  pointer-events: none;
-}
-.page-turn-sheet::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: -2px;
-  bottom: 0;
-  width: 4px;
-  background: linear-gradient(90deg, rgba(244,220,177,.55), rgba(20,16,11,.72));
-  box-shadow: 8px 0 28px rgba(0,0,0,.34);
-}
-.transition-haze {
-  position: absolute;
-  z-index: 3;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-  background: rgba(15,12,9,.13);
-  backdrop-filter: blur(15px) saturate(.74);
-  -webkit-backdrop-filter: blur(15px) saturate(.74);
-  will-change: opacity;
-}
-.art-layer { will-change: transform, clip-path, filter, opacity; }
-.art-layer img { transform: scale(1.005); }
-
 /* Replace the decorative footer with a live, useful archive instrument. */
 .journey-dock {
   position: absolute;
@@ -869,7 +810,86 @@ button { font: inherit; }
   .chapter-copy.copy-right { bottom: 178px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .page-turn-stack, .transition-haze { display: none; }
+  .ink-transition { display: none; }
   .dock-current-title { animation: none; }
   .journey-dock-progress-marker { transition: none; }
+}
+
+
+/* Flat, painterly transition: an expanding pigment iris with an engraved ripple. */
+.gallery-stage { perspective: none; transform-style: flat; }
+.art-layer {
+  transform: none;
+  transform-origin: center;
+  will-change: clip-path, transform, filter, opacity;
+}
+.ink-transition {
+  position: absolute;
+  z-index: 7;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+.ink-wash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 72% 46%, rgba(232,199,145,.23), rgba(91,63,36,.14) 24%, rgba(15,12,9,.54) 72%),
+    linear-gradient(120deg, rgba(7,6,5,.18), rgba(221,185,127,.11), rgba(7,6,5,.24));
+  mix-blend-mode: soft-light;
+  -webkit-backdrop-filter: blur(5px) saturate(.84);
+  backdrop-filter: blur(5px) saturate(.84);
+  will-change: opacity;
+}
+.ink-rings {
+  position: absolute;
+  left: 72%;
+  top: 46%;
+  width: min(58vw, 760px);
+  aspect-ratio: 1;
+  opacity: 0;
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+  will-change: transform, opacity;
+  mix-blend-mode: screen;
+}
+.ink-rings i {
+  position: absolute;
+  display: block;
+  border: 1px solid rgba(235,204,157,.66);
+  border-radius: 50%;
+  box-shadow: 0 0 22px rgba(235,204,157,.12), inset 0 0 22px rgba(235,204,157,.045);
+}
+.ink-rings i:nth-child(1) { inset: 7%; }
+.ink-rings i:nth-child(2) { inset: 19%; border-style: dashed; border-color: rgba(235,204,157,.42); }
+.ink-rings i:nth-child(3) { inset: 32%; border-color: rgba(235,204,157,.3); }
+.ink-spark {
+  position: absolute;
+  left: 72%;
+  top: 46%;
+  width: 22px;
+  height: 22px;
+  opacity: 0;
+  border: 1px solid rgba(246,219,176,.9);
+  transform: translate(-50%,-50%) rotate(45deg);
+  box-shadow: 0 0 22px rgba(246,219,176,.42), 0 0 56px rgba(197,166,117,.35);
+  will-change: transform, opacity;
+}
+.ink-spark::before,
+.ink-spark::after {
+  content: "";
+  position: absolute;
+  background: rgba(246,219,176,.8);
+}
+.ink-spark::before { width: 38px; height: 1px; left: -9px; top: 10px; }
+.ink-spark::after { width: 1px; height: 38px; top: -9px; left: 10px; }
+
+@media (max-width: 760px) {
+  .ink-rings { left: 70%; top: 41%; width: 105vw; }
+  .ink-spark { left: 70%; top: 41%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ink-transition { display: none; }
 }
