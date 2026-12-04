@@ -148,44 +148,36 @@ export default function App() {
 
         const direction = index % 2 === 0 ? 1 : -1;
         const fullFrame = "inset(0% 0% 0% 0%)";
-        const revealFrom = [
-          fullFrame,
-          "circle(0% at 72% 46%)",
-          "circle(0% at 50% 50%)",
-          "polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%)"
-        ][index];
-        const revealTo = [
-          fullFrame,
-          "circle(165% at 72% 46%)",
-          "circle(78% at 50% 50%)",
-          "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)"
-        ][index];
+        const radialOrigins = ["50% 50%", "72% 46%", "50% 50%", "32% 48%"];
+        const radialOrigin = radialOrigins[index];
+        const revealFrom = index === 0 ? fullFrame : `circle(7% at ${radialOrigin})`;
+        const revealTo = index === 0 ? fullFrame : `circle(155% at ${radialOrigin})`;
         const revealStart = "top 96%";
         gsap.fromTo(visual,
           {
-            yPercent: index % 2 === 0 ? 7 : -7,
-            xPercent: index % 2 === 0 ? -7 : 7,
-            scale: 1.2,
-            rotation: index % 2 === 0 ? -2.4 : 2.4,
-            skewX: index % 2 === 0 ? 1.2 : -1.2,
+            yPercent: index % 2 === 0 ? 4 : -4,
+            xPercent: index % 2 === 0 ? -3 : 3,
+            scale: 1.12,
+            rotation: index % 2 === 0 ? -1.25 : 1.25,
+            skewX: index % 2 === 0 ? .5 : -.5,
             clipPath: revealFrom,
-            filter: index === 0 ? "blur(0px)" : "blur(18px) saturate(.62) contrast(1.12)"
+            filter: index === 0 ? "blur(0px)" : "blur(10px) saturate(.72) contrast(1.06)"
           },
           {
             yPercent: 0, xPercent: 0, scale: 1, rotation: 0, skewX: 0,
             clipPath: revealTo, filter: "blur(0px) saturate(1) contrast(1)",
             ease: "none",
             scrollTrigger: {
-              trigger: scene, start: revealStart, end: "top 8%", scrub: 1.25, invalidateOnRefresh: true
+              trigger: scene, start: revealStart, end: "top 8%", scrub: 1.6, invalidateOnRefresh: true
             }
           }
         );
         gsap.fromTo(image,
           {
-            scale: 1.38,
-            xPercent: -direction * 11,
-            yPercent: index % 2 === 0 ? 12 : -10,
-            rotation: direction * -3.5
+            scale: 1.2,
+            xPercent: -direction * 7,
+            yPercent: index % 2 === 0 ? 8 : -7,
+            rotation: direction * -2
           },
           {
             scale: 1, xPercent: direction * 5,
@@ -207,6 +199,22 @@ export default function App() {
           { autoAlpha: 1, y: 0, filter: "blur(0px)", ease: "power2.out",
             scrollTrigger: { trigger: scene, start: "top 76%", end: "top 22%", scrub: 1.25, invalidateOnRefresh: true } }
         );
+        const radialLayer = scene.querySelector<HTMLElement>(".radial-engraving-layer");
+        const radialSvg = radialLayer?.querySelector<SVGElement>(".radial-sunburst");
+        const radialRays = radialLayer?.querySelector<SVGGElement>(".radial-rays");
+        const radialCore = radialLayer?.querySelector<HTMLElement>(".radial-sun-core");
+        const radialWash = radialLayer?.querySelector<HTMLElement>(".radial-light-well");
+        if (radialLayer && radialSvg && radialRays && radialCore && radialWash) {
+          const radialTl = gsap.timeline({
+            scrollTrigger: { trigger: scene, start: "top 98%", end: "top 4%", scrub: 1.6, invalidateOnRefresh: true }
+          });
+          radialTl.fromTo(radialLayer, { autoAlpha: 0 }, { autoAlpha: 1, duration: .16, ease: "none" }, 0);
+          radialTl.fromTo(radialSvg, { scale: .62, rotation: -24 }, { scale: 1.08, rotation: 22, duration: 1, ease: "none" }, 0);
+          radialTl.fromTo(radialRays, { autoAlpha: .08, strokeDashoffset: 44 }, { autoAlpha: .62, strokeDashoffset: 0, duration: .9, ease: "none" }, .04);
+          radialTl.fromTo(radialWash, { scale: .55, autoAlpha: .08 }, { scale: 1.28, autoAlpha: .56, duration: .62, ease: "none" }, .08);
+          radialTl.fromTo(radialCore, { scale: .35, rotation: -40, autoAlpha: 0 }, { scale: 1, rotation: 0, autoAlpha: .84, duration: .52, ease: "none" }, .2);
+          radialTl.to(radialLayer, { autoAlpha: .34, duration: .2, ease: "none" }, .82);
+        }
         if (index === 1) {
           const bloom = scene.querySelector<HTMLElement>(".ink-bloom-layer");
           const wash = bloom?.querySelector<HTMLElement>(".ink-wash");
@@ -380,6 +388,28 @@ export default function App() {
                   </div>
                 </div>
               </div>
+            </div>
+            <div className="radial-engraving-layer" aria-hidden="true">
+              <div className="radial-light-well" />
+              <svg className="radial-sunburst" viewBox="0 0 900 900" focusable="false">
+                <g className="radial-rays">
+                  {Array.from({ length: 48 }, (_, ray) => (
+                    <line key={ray} x1="450" y1="450" x2="450" y2="54" transform={`rotate(${ray * 7.5} 450 450)`} />
+                  ))}
+                </g>
+                <g className="radial-orbits">
+                  <circle cx="450" cy="450" r="138" />
+                  <circle cx="450" cy="450" r="188" />
+                  <circle cx="450" cy="450" r="266" />
+                  <circle cx="450" cy="450" r="342" />
+                  <circle cx="450" cy="450" r="366" />
+                </g>
+                <g className="radial-crossings">
+                  <path d="M450 36V864M36 450H864M157 157L743 743M743 157L157 743" />
+                  <circle cx="450" cy="450" r="18" />
+                </g>
+              </svg>
+              <span className="radial-sun-core">✳</span>
             </div>
             {index === 1 && (
               <div className="ink-bloom-layer" aria-hidden="true">
