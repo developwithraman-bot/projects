@@ -170,7 +170,7 @@ export default function App() {
   }, []);
 
   return (
-    <main className="mythos">
+    <main id="top" className="mythos">
       <header className="museum-header">
         <div className="museum-brand"><span className="brand-mark">✳</span><span>MYTHOS</span></div>
         <div className="museum-progress"><span ref={indexRef}>01</span><i><b ref={progressRef} /></i><span>04</span></div>
