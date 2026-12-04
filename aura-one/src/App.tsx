@@ -135,55 +135,45 @@ export default function App() {
 
         const direction = index % 2 === 0 ? 1 : -1;
         const fullFrame = "inset(0% 0% 0% 0%)";
-        const reveals = [
+        const revealFrom = [
           fullFrame,
-          "inset(0% 100% 0% 0%)",
           "polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)",
-          "inset(100% 0% 0% 0%)"
-        ];
-        const revealFrom = reveals[index];
-        const revealTo = index === 2
-          ? "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)"
-          : fullFrame;
-        const revealStart = index === 0 ? "top bottom" : "top 94%";
+          "circle(0% at 50% 50%)",
+          "polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%)"
+        ][index];
+        const revealTo = [
+          fullFrame,
+          "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
+          "circle(78% at 50% 50%)",
+          "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)"
+        ][index];
+        const revealStart = index === 0 ? "top bottom" : "top 98%";
         gsap.fromTo(visual,
           {
-            yPercent: index === 1 ? 8 : index === 3 ? -7 : index === 2 ? 4 : 0,
-            xPercent: index === 2 ? -8 : index === 1 ? 3 : index === 3 ? 6 : 0,
-            scale: index === 0 ? 1.035 : 1.16,
-            rotation: index === 1 ? 3.2 : index === 2 ? -2.4 : index === 3 ? 2.1 : 0,
+            yPercent: index === 1 ? 12 : index === 3 ? -11 : index === 2 ? 7 : 0,
+            xPercent: index === 2 ? -12 : index === 1 ? 9 : index === 3 ? -9 : 0,
+            scale: index === 0 ? 1.035 : index === 2 ? 1.32 : 1.24,
+            rotation: index === 1 ? 5.5 : index === 2 ? -4.2 : index === 3 ? 4.8 : 0,
+            skewX: index === 1 ? -5 : index === 3 ? 5 : 0,
             clipPath: revealFrom,
-            filter: index === 0 ? "blur(0px)" : "blur(12px) saturate(.72)"
+            filter: index === 0 ? "blur(0px)" : "blur(18px) saturate(.62) contrast(1.12)"
           },
           {
-            yPercent: 0, xPercent: 0, scale: 1, rotation: 0,
-            clipPath: revealTo, filter: "blur(0px) saturate(1)",
+            yPercent: 0, xPercent: 0, scale: 1, rotation: 0, skewX: 0,
+            clipPath: revealTo, filter: "blur(0px) saturate(1) contrast(1)",
             ease: "none",
             scrollTrigger: {
-              trigger: scene, start: revealStart, end: "top 18%", scrub: 1.05,
-              onEnter: () => setActive(index, index / gallery.length),
-              onEnterBack: () => setActive(index, index / gallery.length),
-              onUpdate: (self) => {
-                const velocity = Math.abs(self.getVelocity());
-                const pulse = Math.sin(self.progress * Math.PI);
-                const wave = Math.min(38, 4 + velocity * .011 + pulse * 8);
-                gsap.to(displacement, { attr: { scale: wave }, duration: .26, ease: "power2.out", overwrite: true });
-              },
-              onLeave: () => gsap.to(displacement, { attr: { scale: 4 }, duration: .7, ease: "power3.out" }),
-              onLeaveBack: () => gsap.to(displacement, { attr: { scale: 4 }, duration: .7, ease: "power3.out" })
-            }
-          }
-        );
+              trigger: scene, start: revealStart, end: "top 12%", scrub: 1.15,
         gsap.fromTo(image,
           {
-            scale: 1.28,
-            xPercent: -direction * 7,
-            yPercent: index % 2 === 0 ? 8 : -7,
-            rotation: direction * -2.2
+            scale: 1.38,
+            xPercent: -direction * 11,
+            yPercent: index % 2 === 0 ? 12 : -10,
+            rotation: direction * -3.5
           },
           {
-            scale: 1, xPercent: direction * 3.5,
-            yPercent: index % 2 === 0 ? -4 : 4, rotation: 0, ease: "none",
+            scale: 1, xPercent: direction * 5,
+            yPercent: index % 2 === 0 ? -6 : 6, rotation: 0, ease: "none",
             scrollTrigger: { trigger: scene, start: "top bottom", end: "bottom top", scrub: 1.45 }
           }
         );
