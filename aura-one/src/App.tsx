@@ -64,8 +64,21 @@ export default function App() {
   const activeIndexRef = useRef(0);
   const [activeIndex, setActiveIndex] = useState(0);
   const [notesOpen, setNotesOpen] = useState(false);
+  const [selectedArtworkId, setSelectedArtworkId] = useState<string | null>(null);
   const activeArtwork = gallery[activeIndex];
+  const noteArtwork = gallery.find((artwork) => artwork.id === selectedArtworkId) ?? activeArtwork;
   const nextArtwork = gallery[(activeIndex + 1) % gallery.length];
+
+  const openArtworkNotes = (index: number) => {
+    const artwork = gallery[index];
+    if (selectedArtworkId === artwork.id && notesOpen) {
+      setNotesOpen(false);
+      setSelectedArtworkId(null);
+      return;
+    }
+    setSelectedArtworkId(artwork.id);
+    setNotesOpen(true);
+  };
 
   useEffect(() => {
     const root = rootRef.current;
@@ -163,7 +176,10 @@ export default function App() {
             clipPath: revealTo, filter: "blur(0px) saturate(1) contrast(1)",
             ease: "none",
             scrollTrigger: {
-              trigger: scene, start: revealStart, end: "top 12%", scrub: 1.15,
+              trigger: scene, start: revealStart, end: "top 12%", scrub: 1.15
+            }
+          }
+        );
         gsap.fromTo(image,
           {
             scale: 1.38,
@@ -222,14 +238,20 @@ export default function App() {
         visual.style.setProperty("--image-pointer-y", `${ny * -11}px`);
         visual.style.setProperty("--edge-pointer-x", `${nx * -21}px`);
         visual.style.setProperty("--edge-pointer-y", `${ny * -16}px`);
+        visual.style.setProperty("--tilt-x", `${nx * 3.2}deg`);
+        visual.style.setProperty("--tilt-y", `${ny * -2.4}deg`);
+        visual.classList.add("is-hovering");
       };
       const leave = () => {
+        visual.classList.remove("is-hovering");
         visual.style.setProperty("--pointer-x", "68%");
         visual.style.setProperty("--pointer-y", "48%");
         visual.style.setProperty("--image-pointer-x", "0px");
         visual.style.setProperty("--image-pointer-y", "0px");
         visual.style.setProperty("--edge-pointer-x", "0px");
         visual.style.setProperty("--edge-pointer-y", "0px");
+        visual.style.setProperty("--tilt-x", "0deg");
+        visual.style.setProperty("--tilt-y", "0deg");
       };
       visual.addEventListener("pointermove", move, { passive: true });
       visual.addEventListener("pointerleave", leave);
@@ -283,7 +305,8 @@ export default function App() {
       <div className="gallery-scroll" ref={rootRef} onKeyDown={onKeyDown} aria-label="Vertical cinematic journey through classical mythology">
         {gallery.map((scene, index) => (
           <section className={`chapter-scene ${scene.motion}`} key={scene.id} ref={(el) => { sceneRefs.current[index] = el; }} aria-label={scene.artworkTitle}>
-            <div className="scene-visual">
+            <div className={`scene-visual${selectedArtworkId === scene.id ? " is-selected" : ""}`}>
+              <div className="scene-artwork-plane">
               <div className="scene-paper-stack" aria-hidden="true">
                 {[1, 2, 3].map((offset) => {
                   const artwork = gallery[(index + offset) % gallery.length];
@@ -297,6 +320,8 @@ export default function App() {
               </div>
               <img className="scene-image" src={scene.image} alt="" loading={index === 0 ? "eager" : "lazy"} decoding="async" style={{ objectPosition: scene.position }} draggable="false" />
               <img className="scene-edge-warp" src={scene.image} alt="" aria-hidden="true" loading={index === 0 ? "eager" : "lazy"} decoding="async" style={{ objectPosition: scene.position }} draggable="false" />
+              </div>
+              <button type="button" className="artwork-interaction" aria-label={`Open notes for ${scene.artworkTitle}`} aria-pressed={selectedArtworkId === scene.id} onClick={() => openArtworkNotes(index)} />
               <div className="scene-atmosphere" />
               <div className="scene-grain" />
               <div className="scene-light" />
@@ -334,14 +359,14 @@ export default function App() {
 
       <button type="button" className={notesOpen ? "notes-scrim is-visible" : "notes-scrim"} aria-label="Close artwork notes" aria-hidden={!notesOpen} tabIndex={notesOpen ? 0 : -1} disabled={!notesOpen} onClick={() => setNotesOpen(false)} />
       <aside id="artwork-notes" className={notesOpen ? "artwork-notes is-open" : "artwork-notes"} aria-hidden={!notesOpen} inert={!notesOpen}>
-        <div className="notes-panel-top"><span className="notes-overline">THE MYTHOS ARCHIVE <i>·</i> 0{activeIndex + 1}</span><button type="button" className="notes-close" aria-label="Close artwork notes" onClick={() => setNotesOpen(false)}>×</button></div>
-        <span className="notes-category">ARTWORK NOTES</span><h2>{activeArtwork.artworkTitle}</h2>
+        <div className="notes-panel-top"><span className="notes-overline">THE MYTHOS ARCHIVE <i>·</i> 0{gallery.findIndex((artwork) => artwork.id === noteArtwork.id) + 1}</span><button type="button" className="notes-close" aria-label="Close artwork notes" onClick={() => setNotesOpen(false)}>×</button></div>
+        <span className="notes-category">ARTWORK NOTES</span><h2>{noteArtwork.artworkTitle}</h2>
         <dl className="artwork-meta">
-          <div><dt>ARTIST</dt><dd>{activeArtwork.artist}</dd></div><div><dt>DATE</dt><dd>{activeArtwork.date}</dd></div><div><dt>MEDIUM</dt><dd>{activeArtwork.medium}</dd></div><div><dt>SETTING</dt><dd>{activeArtwork.location}</dd></div>
+          <div><dt>ARTIST</dt><dd>{noteArtwork.artist}</dd></div><div><dt>DATE</dt><dd>{noteArtwork.date}</dd></div><div><dt>MEDIUM</dt><dd>{noteArtwork.medium}</dd></div><div><dt>SETTING</dt><dd>{noteArtwork.location}</dd></div>
         </dl>
-        <p className="notes-context">{activeArtwork.context}</p>
-        <div className="look-closer"><span>LOOK CLOSER</span><p>{activeArtwork.lookFor}</p></div>
-        <a className="artwork-source" href={activeArtwork.source} target="_blank" rel="noreferrer">VIEW ARTWORK RECORD <span aria-hidden="true">↗</span></a>
+        <p className="notes-context">{noteArtwork.context}</p>
+        <div className="look-closer"><span>LOOK CLOSER</span><p>{noteArtwork.lookFor}</p></div>
+        <a className="artwork-source" href={noteArtwork.source} target="_blank" rel="noreferrer">VIEW ARTWORK RECORD <span aria-hidden="true">↗</span></a>
         <p className="notes-footnote">The artwork remains in view. Close these notes to return to the uninterrupted canvas.</p>
       </aside>
 
