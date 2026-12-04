@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "projects",
+  "name": "aura-one",
   "compatibility_date": "2026-12-04",
   "assets": {
     "directory": "./dist",
