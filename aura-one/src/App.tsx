@@ -152,11 +152,55 @@ export default function App() {
             }
           }
         );
-        gsap.fromTo(image,
-          { scale: 1.12, xPercent: -direction * 2.5, yPercent: 3 },
-          { scale: 1, xPercent: direction * 2, yPercent: -3, ease: "none",
-            scrollTrigger: { trigger: scene, start: "top bottom", end: "bottom top", scrub: 1.3 } }
+        // Each painting gets its own entrance language, then a soft cinematic exit.
+        // The image and its frame animate separately so the mask never fights the zoom.
+        const entrances = [
+          "inset(8% 7% 8% 7% round 2%)",                 // opening hero: monumental zoom-out
+          "inset(100% 0% 0% 0%)",                       // reveal upward
+          "polygon(0 0, 0 0, 0 100%, 0 100%)",         // diagonal sweep
+          "inset(0% 100% 0% 0%)"                       // reveal from the left
+        ];
+        const entrance = entrances[index % entrances.length];
+        const transition = gsap.timeline({
+          scrollTrigger: {
+            trigger: scene, start: "top bottom", end: "bottom top", scrub: 1.05
+          }
+        });
+        transition.fromTo(visual,
+          { clipPath: entrance },
+          { clipPath: "inset(0% 0% 0% 0%)", duration: .3, ease: "none" }, 0
         );
+        transition.fromTo(image,
+          {
+            scale: index === 0 ? 1.3 : 1.19,
+            xPercent: -direction * 2.5,
+            yPercent: 3,
+            filter: "blur(2px) saturate(.82) contrast(1.05) brightness(.78)"
+          },
+          {
+            scale: 1,
+            xPercent: direction * 2,
+            yPercent: -3,
+            filter: "blur(0px) saturate(.9) contrast(1.05) brightness(.84)",
+            duration: .34,
+            ease: "power2.out"
+          }, 0
+        );
+        transition.to(image, {
+          scale: 1.23,
+          xPercent: -direction * 1.5,
+          yPercent: -5,
+          filter: "blur(12px) saturate(.72) contrast(1.02) brightness(.62)",
+          duration: .28,
+          ease: "none"
+        }, .72);
+        transition.to(visual, {
+          clipPath: index % 2 === 0
+            ? "inset(0% 0% 0% 0%)"
+            : "inset(0% 0% 0% 0%)",
+          duration: .28,
+          ease: "none"
+        }, .72);
         gsap.fromTo(copy,
           { autoAlpha: 0, y: 54, filter: "blur(9px)" },
           { autoAlpha: 1, y: 0, filter: "blur(0px)", ease: "power2.out",
