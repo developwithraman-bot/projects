@@ -1,4 +1,4 @@
-// MYTHOS restored to the Reel Flux scene treatment; archival paper stacks are not included.
+// MYTHOS — cinematic vertical archive with layered folio artwork.
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -148,10 +148,10 @@ export default function App() {
         const revealStart = index === 0 ? "top bottom" : "top 94%";
         gsap.fromTo(visual,
           {
-            yPercent: index === 1 ? 3 : index === 3 ? -2 : 0,
-            xPercent: index === 2 ? -2 : 0,
-            scale: index === 0 ? 1.035 : 1.09,
-            rotation: index === 1 ? 1.15 : index === 3 ? -1.1 : 0,
+            yPercent: index === 1 ? 8 : index === 3 ? -7 : index === 2 ? 4 : 0,
+            xPercent: index === 2 ? -8 : index === 1 ? 3 : index === 3 ? 6 : 0,
+            scale: index === 0 ? 1.035 : 1.16,
+            rotation: index === 1 ? 3.2 : index === 2 ? -2.4 : index === 3 ? 2.1 : 0,
             clipPath: revealFrom,
             filter: index === 0 ? "blur(0px)" : "blur(12px) saturate(.72)"
           },
@@ -176,14 +176,14 @@ export default function App() {
         );
         gsap.fromTo(image,
           {
-            scale: 1.18,
-            xPercent: -direction * 4,
-            yPercent: index % 2 === 0 ? 5 : -4,
-            rotation: direction * -1.1
+            scale: 1.28,
+            xPercent: -direction * 7,
+            yPercent: index % 2 === 0 ? 8 : -7,
+            rotation: direction * -2.2
           },
           {
-            scale: 1, xPercent: direction * 2.5,
-            yPercent: index % 2 === 0 ? -3 : 3, rotation: 0, ease: "none",
+            scale: 1, xPercent: direction * 3.5,
+            yPercent: index % 2 === 0 ? -4 : 4, rotation: 0, ease: "none",
             scrollTrigger: { trigger: scene, start: "top bottom", end: "bottom top", scrub: 1.45 }
           }
         );
@@ -356,8 +356,8 @@ export default function App() {
       </aside>
 
       <footer className="museum-outro">
-        <div className="outro-kicker">THE MYTHOS COLLECTION</div><h2>THE STORIES<br /><em>NEVER END.</em></h2>
-        <p>Four visions. Four worlds. One continuous journey through the imagination.</p><a className="revisit-link" href="#top">REVISIT THE JOURNEY <span aria-hidden="true">↑</span></a>
+        <div className="outro-kicker"><span>THE MYTHOS COLLECTION</span><i>✳</i><span>END OF VOLUME I</span></div><h2><span>THE STORIES</span><em>OUTLIVE</em><strong>TIME.</strong></h2>
+        <p>Four visions. Countless lifetimes. The myths remain — waiting to be seen again.</p><a className="revisit-link" href="#top"><span>TURN BACK TO THE BEGINNING</span><b aria-hidden="true">↗</b></a>
       </footer>
     </main>
   );
