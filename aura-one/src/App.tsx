@@ -209,7 +209,7 @@ export default function App() {
         }, at + .04);
 
         if (inkWash) {
-          inkWash.style.setProperty("--wash-origin", profile.wash);
+          timeline.set(inkWash, { "--wash-origin": profile.wash }, at + .14);
           timeline.fromTo(inkWash,
             { autoAlpha: 0 },
             { autoAlpha: .34, duration: .3, ease: "power2.in", immediateRender: false },
