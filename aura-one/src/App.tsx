@@ -152,55 +152,85 @@ export default function App() {
             }
           }
         );
-        // Each painting gets its own entrance language, then a soft cinematic exit.
-        // The image and its frame animate separately so the mask never fights the zoom.
-        const entrances = [
-          "inset(8% 7% 8% 7% round 2%)",                 // opening hero: monumental zoom-out
-          "inset(100% 0% 0% 0%)",                       // reveal upward
-          "polygon(0 0, 0 0, 0 100%, 0 100%)",         // diagonal sweep
-          "inset(0% 100% 0% 0%)"                       // reveal from the left
+        // Four distinct handoffs: a radial hero lens, horizontal film strips,
+        // vertical shutters, then a staggered 3x3 mosaic.
+        const presets = [
+          { start: "circle(0% at 51% 46%)", open: "circle(78% at 51% 46%)", exit: null },
+          { start: "inset(0% 0% 100% 0%)", open: "inset(0% 0% 0% 0%)", exit: "inset(100% 0% 0% 0%)" },
+          { start: "inset(0% 100% 0% 0%)", open: "inset(0% 0% 0% 0%)", exit: "inset(0% 0% 0% 100%)" },
+          { start: "inset(50% 50% 50% 50%)", open: "inset(0% 0% 0% 0%)", exit: "inset(50% 50% 50% 50%)" }
         ];
-        const entrance = entrances[index % entrances.length];
+        const preset = presets[index % presets.length];
         const transition = gsap.timeline({
           scrollTrigger: {
             trigger: scene, start: "top bottom", end: "bottom top", scrub: 1.05
           }
         });
+
         transition.fromTo(visual,
-          { clipPath: entrance },
-          { clipPath: "inset(0% 0% 0% 0%)", duration: .3, ease: "none" }, 0
+          { clipPath: preset.start },
+          { clipPath: preset.open, duration: .43, ease: "none" }, 0
         );
         transition.fromTo(image,
           {
-            scale: index === 0 ? 1.3 : 1.19,
+            scale: index === 0 ? 1.38 : 1.2,
             xPercent: -direction * 2.5,
             yPercent: 3,
-            filter: "blur(2px) saturate(.82) contrast(1.05) brightness(.78)"
+            filter: "blur(15px) saturate(.76) contrast(1.04) brightness(.68)"
           },
           {
             scale: 1,
-            xPercent: direction * 2,
-            yPercent: -3,
+            xPercent: direction * 1.5,
+            yPercent: -2,
             filter: "blur(0px) saturate(.9) contrast(1.05) brightness(.84)",
-            duration: .34,
+            duration: .52,
             ease: "power2.out"
           }, 0
         );
+
+        const segmentLayer = scene.querySelector<HTMLElement>(".scene-segments");
+        const segments = segmentLayer
+          ? Array.from(segmentLayer.querySelectorAll<HTMLElement>(".scene-segment"))
+          : [];
+        if (segments.length) {
+          transition.fromTo(segments, {
+            x: (segmentIndex) => {
+              if (index === 1) return (segmentIndex % 2 ? 1 : -1) * window.innerWidth * .12;
+              if (index === 3) return ((segmentIndex % 3) - 1) * window.innerWidth * .1;
+              return 0;
+            },
+            y: (segmentIndex) => {
+              if (index === 2) return (segmentIndex % 2 ? 1 : -1) * window.innerHeight * .13;
+              if (index === 3) return (Math.floor(segmentIndex / 3) - 1) * window.innerHeight * .1;
+              return 0;
+            },
+            scale: index === 3 ? .88 : 1.06,
+            opacity: .94,
+            filter: "blur(15px)"
+          }, {
+            x: 0, y: 0, scale: 1, opacity: 0, filter: "blur(0px)",
+            duration: .48,
+            stagger: index === 3 ? { each: .025, from: "center" } : { each: .035, from: "start" },
+            ease: "power3.out"
+          }, .035);
+        }
+
+        // The outgoing artwork drifts forward, softens, then exits on a different axis.
         transition.to(image, {
-          scale: 1.23,
-          xPercent: -direction * 1.5,
+          scale: 1.22,
+          xPercent: direction * -2,
           yPercent: -5,
-          filter: "blur(12px) saturate(.72) contrast(1.02) brightness(.62)",
-          duration: .28,
+          filter: "blur(16px) saturate(.68) contrast(1.02) brightness(.58)",
+          duration: .24,
           ease: "none"
-        }, .72);
-        transition.to(visual, {
-          clipPath: index % 2 === 0
-            ? "inset(0% 0% 0% 0%)"
-            : "inset(0% 0% 0% 0%)",
-          duration: .28,
-          ease: "none"
-        }, .72);
+        }, .76);
+        if (preset.exit) {
+          transition.to(visual, {
+            clipPath: preset.exit,
+            duration: .22,
+            ease: "none"
+          }, .82);
+        }
         gsap.fromTo(copy,
           { autoAlpha: 0, y: 54, filter: "blur(9px)" },
           { autoAlpha: 1, y: 0, filter: "blur(0px)", ease: "power2.out",
@@ -280,6 +310,31 @@ export default function App() {
             <div className="scene-visual">
               <img className="scene-image" src={scene.image} alt="" loading={index === 0 ? "eager" : "lazy"} decoding="async" style={{ objectPosition: scene.position }} draggable="false" />
               <img className="scene-edge-warp" src={scene.image} alt="" aria-hidden="true" loading={index === 0 ? "eager" : "lazy"} decoding="async" style={{ objectPosition: scene.position }} draggable="false" />
+              <div className="scene-segments" aria-hidden="true">
+                {(index === 1
+                  ? Array.from({ length: 5 }, (_, n) => ({ clipPath: `inset(${n * 20}% 0 ${(4 - n) * 20}% 0)` }))
+                  : index === 2
+                    ? Array.from({ length: 6 }, (_, n) => ({ clipPath: `inset(0 ${(5 - n) * (100 / 6)}% 0 ${n * (100 / 6)}%)` }))
+                    : index === 3
+                      ? Array.from({ length: 9 }, (_, n) => {
+                          const row = Math.floor(n / 3);
+                          const col = n % 3;
+                          return { clipPath: `inset(${row * (100 / 3)}% ${(2 - col) * (100 / 3)}% ${(2 - row) * (100 / 3)}% ${col * (100 / 3)}%)` };
+                        })
+                      : []
+                ).map((segment, segmentIndex) => (
+                  <img
+                    key={segmentIndex}
+                    className="scene-segment"
+                    src={scene.image}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    style={{ clipPath: segment.clipPath, objectPosition: scene.position }}
+                    draggable="false"
+                  />
+                ))}
+              </div>
               <div className="scene-atmosphere" />
               <div className="scene-grain" />
               <div className="scene-light" />
