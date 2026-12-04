@@ -89,8 +89,11 @@ export default function App() {
           }
         });
 
-        timeline.fromTo(".fresco-film", { scale: 1.08, yPercent: 0 }, { scale: 1.52, yPercent: -3, duration: 1, ease: "none" }, 0);
-        timeline.fromTo(".relief-frame", { scale: .94, rotateY: -8, rotateX: 3, y: 55 }, { scale: 1.16, rotateY: 4, rotateX: -2, y: -30, duration: 1, ease: "none" }, 0);
+        // The film itself travels through the frame as the reader scrolls.
+        timeline.fromTo(".fresco-film", { scale: 1.04, xPercent: 0, yPercent: 0 }, { scale: 1.28, xPercent: -2, yPercent: -3, duration: 1, ease: "none" }, 0);
+        timeline.fromTo(".fresco-film iframe", { scale: 1.08, xPercent: -4, yPercent: 2 }, { scale: 1.22, xPercent: 5, yPercent: -5, duration: 1, ease: "none" }, 0);
+        timeline.fromTo(".relief-stage", { xPercent: 0, y: 70, rotate: -2 }, { xPercent: -12, y: -65, rotate: 1.5, duration: 1, ease: "none" }, 0);
+        timeline.fromTo(".relief-frame", { scale: .88, rotateY: -12, rotateX: 5 }, { scale: 1.14, rotateY: 8, rotateX: -3, duration: 1, ease: "none" }, 0);
         timeline.fromTo(".landscape--vault", { autoAlpha: 1, scale: 1 }, { autoAlpha: 0, scale: 1.12, duration: .22 }, .12);
         timeline.fromTo(".landscape--forum", { autoAlpha: 0, scale: .92 }, { autoAlpha: 1, scale: 1, duration: .18 }, .22);
         timeline.to(".landscape--forum", { autoAlpha: 0, scale: 1.1, duration: .18 }, .43);
@@ -101,8 +104,14 @@ export default function App() {
         panels.forEach((panel, index) => {
           const start = [.02, .26, .52, .77][index];
           const end = [.23, .49, .74, .99][index];
-          timeline.fromTo(panel, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: .055, ease: "none" }, start);
-          if (index < 3) timeline.to(panel, { autoAlpha: 0, y: -28, duration: .045, ease: "none" }, end - .045);
+          const entrances = [
+            { x: -46, y: 70, scale: .96 },
+            { x: 86, y: -48, scale: .96 },
+            { x: -34, y: 62, scale: .94 },
+            { x: 0, y: 70, xPercent: -50, scale: .96 }
+          ];
+          timeline.fromTo(panel, { autoAlpha: 0, ...entrances[index] }, { autoAlpha: 1, x: 0, y: 0, xPercent: index === 3 ? -50 : 0, scale: 1, duration: .11, ease: "power2.out" }, start);
+          if (index < 3) timeline.to(panel, { autoAlpha: 0, y: index === 1 ? -65 : -42, x: index === 1 ? 48 : -24, scale: .98, duration: .07, ease: "none" }, end - .07);
         });
       }
     }, story);
@@ -129,10 +138,10 @@ export default function App() {
   return (
     <>
       <header className="masthead">
-        <a className="studio-mark" href="#top" aria-label="Aura One, return to beginning">
+        <div className="studio-mark" aria-label="Aura One">
           <span className="studio-monogram">A</span>
           <span className="studio-name">AURA ONE <i>/ THE ART OF BECOMING</i></span>
-        </a>
+        </div>
         <div className="reading-progress" aria-label="Story progress">
           <span className="reading-chapter" ref={chapterRef}>I</span>
           <span className="reading-track"><i ref={progressRef} /></span>
@@ -192,8 +201,8 @@ export default function App() {
 
         <footer className="colophon">
           <span>MICHELANGELO · THE CREATION OF ADAM · C. 1511</span>
-          <a href="https://commons.wikimedia.org/wiki/File:Michelangelo,_Creation_of_Adam_01.jpg" target="_blank" rel="noreferrer">FRESCO / WIKIMEDIA COMMONS</a>
-          <a href="https://www.youtube.com/watch?v=PI0meIFA69M" target="_blank" rel="noreferrer">CHAPEL FILM / ITALYGUIDES</a>
+          <span>FRESCO / WIKIMEDIA COMMONS</span>
+          <span>CHAPEL FILM / ITALYGUIDES</span>
           <span>AURA ONE · ROMA</span>
         </footer>
       </main>
