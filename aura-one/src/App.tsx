@@ -190,7 +190,7 @@ export default function App() {
       const visual = scene.querySelector<HTMLElement>(".scene-visual");
       if (!visual) return;
       const move = (event: PointerEvent) => {
-        if (event.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (event.pointerType === "touch" || reduced) return;
         const rect = visual.getBoundingClientRect();
         const nx = (event.clientX - rect.left) / rect.width - .5;
         const ny = (event.clientY - rect.top) / rect.height - .5;
