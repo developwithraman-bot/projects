@@ -252,7 +252,6 @@ export default function App() {
               </div>
               <div className="scene-atmosphere" />
               <div className="scene-grain" />
-              <div className="scene-light" />
               <article className={`chapter-copy ${scene.copy}`}>
                 <span className="chapter-index">MYTHOS <i>—</i> 0{index + 1} / 04</span>
                 <span className="chapter-kicker">{scene.artist} <i>{scene.date}</i></span>
