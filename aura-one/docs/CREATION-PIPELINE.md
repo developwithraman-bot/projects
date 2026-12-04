@@ -156,7 +156,7 @@ cat > public/media/frames/manifest.json <<'JSON'
 JSON
 ~~~
 
-The app downloads frame blobs in parallel and keeps a bounded 32-frame decoded ImageBitmap cache, rather than retaining hundreds of full-resolution decoded bitmaps at once.
+The app downloads frame blobs in parallel and keeps a bounded decoded ImageBitmap LRU cache (six frames on mobile, twelve on desktop), rather than retaining hundreds of full-resolution decoded bitmaps at once.
 
 ### B. Create the all-I-frame MP4 fallback
 

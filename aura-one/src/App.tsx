@@ -98,10 +98,12 @@ export default function App() {
     let resizeRaf = 0;
     let scrollProgress = 0;
     let activeAct = "I";
+    let lastLoaderPercent = 0;
+    const bitmapLimit = window.innerWidth <= 760 ? 6 : 12;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    let dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth <= 760 ? 1.25 : 1.5);
 
     const setMode = (mode: AssetMode) => {
       assetModeRef.current = mode;
@@ -110,6 +112,7 @@ export default function App() {
 
     const finishLoader = () => {
       if (disposed) return;
+      lastLoaderPercent = 100;
       setLoaderProgress(100);
       if (loaderFillRef.current) loaderFillRef.current.style.transform = "scaleX(1)";
       window.setTimeout(() => {
@@ -129,7 +132,7 @@ export default function App() {
       if (disposed) return;
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth <= 760 ? 1.25 : 1.5);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -147,7 +150,7 @@ export default function App() {
       previous?.close();
       bitmapCache.delete(index);
       bitmapCache.set(index, bitmap);
-      while (bitmapCache.size > 32) {
+      while (bitmapCache.size > bitmapLimit) {
         const oldestKey = bitmapCache.keys().next().value as number | undefined;
         if (oldestKey === undefined) break;
         bitmapCache.get(oldestKey)?.close();
@@ -235,7 +238,7 @@ export default function App() {
         const frameUrl = (index: number) =>
           FRAME_ROOT + "/" + pattern.replace("%04d", String(index + 1).padStart(4, "0"));
         frameBlobs = new Array(FRAME_COUNT);
-        const concurrency = 8;
+        const concurrency = window.innerWidth <= 760 ? 4 : 8;
         let nextIndex = 0;
         let completed = 0;
         const workers = Array.from({ length: concurrency }, async () => {
@@ -251,7 +254,8 @@ export default function App() {
               queuePaint();
             }
             const percent = Math.round((completed / FRAME_COUNT) * 100);
-            if (percent !== loaderProgress) {
+            if (percent !== lastLoaderPercent) {
+              lastLoaderPercent = percent;
               setLoaderProgress(percent);
               if (loaderFillRef.current) loaderFillRef.current.style.transform = "scaleX(" + (completed / FRAME_COUNT) + ")";
             }

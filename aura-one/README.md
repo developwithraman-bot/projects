@@ -5,7 +5,7 @@ A motion-static creative portfolio built around Michelangelo's Creation of Adam 
 ## Experience
 - 550vh native-scroll journey with a 100svh sticky cinematic viewport.
 - Four synchronized acts: The Spark, The Pantheon Colonnade, The Oculus, and The Celestial Forum.
-- Canvas-based WebP frame scrubbing with a bounded 32-frame decoded-bitmap LRU cache.
+- Canvas-based WebP frame scrubbing with a bounded decoded-bitmap LRU cache (six frames on mobile, twelve on desktop).
 - All-I-frame MP4 fallback, then a graceful poster mode while the generated footage is pending.
 - GSAP ScrollTrigger with native browser scrolling and reversible scrub progress.
 - Accessible HTML overlays, project links, magnetic CTA, subtle project-card tilt and Roman-numeral progress.
