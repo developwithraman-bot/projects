@@ -1094,3 +1094,43 @@ html { scroll-behavior: smooth; }
   .scene-visual, .scene-image { transform: none !important; filter: none !important; }
   .chapter-copy { opacity: 1 !important; filter: none !important; }
 }
+
+/* Reel Flux edge layer: only the outer frame ripples; the painting's centre stays clear. */
+.scene-visual { overflow: visible !important; }
+.scene-image { z-index: 1; }
+.scene-edge-warp {
+  position: absolute;
+  z-index: 2;
+  inset: -3%;
+  width: 106%;
+  height: 106%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  opacity: .96;
+  transform: scale(1.035);
+  transform-origin: center;
+  -webkit-mask-image: radial-gradient(ellipse 69% 66% at 50% 50%, transparent 48%, rgba(0,0,0,.12) 62%, #000 83%);
+  mask-image: radial-gradient(ellipse 69% 66% at 50% 50%, transparent 48%, rgba(0,0,0,.12) 62%, #000 83%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  will-change: filter, transform;
+}
+.scene-atmosphere { z-index: 3; }
+.scene-grain { z-index: 4; }
+.scene-light { z-index: 5; }
+.chapter-copy { z-index: 6; }
+.scene-edge-mark,.scene-scroll-cue { z-index: 7; }
+@media (max-width: 760px) {
+  .scene-edge-warp {
+    inset: -4%;
+    width: 108%;
+    height: 108%;
+    -webkit-mask-image: radial-gradient(ellipse 76% 70% at 50% 50%, transparent 45%, rgba(0,0,0,.16) 60%, #000 82%);
+    mask-image: radial-gradient(ellipse 76% 70% at 50% 50%, transparent 45%, rgba(0,0,0,.16) 60%, #000 82%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-edge-warp { display: none !important; }
+}
