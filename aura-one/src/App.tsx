@@ -134,32 +134,68 @@ export default function App() {
         if (!visual || !image || !copy || !displacement) return;
 
         const direction = index % 2 === 0 ? 1 : -1;
-        const revealFrom = index === 0 ? "inset(0% 0% 0% 0%)" :
-          (index % 2 ? "inset(0% 100% 0% 0%)" : "inset(100% 0% 0% 0%)");
+        const fullFrame = "inset(0% 0% 0% 0%)";
+        const reveals = [
+          fullFrame,
+          "inset(0% 100% 0% 0%)",
+          "polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)",
+          "inset(100% 0% 0% 0%)"
+        ];
+        const revealFrom = reveals[index];
+        const revealTo = index === 2
+          ? "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)"
+          : fullFrame;
+        const revealStart = index === 0 ? "top bottom" : "top 94%";
         gsap.fromTo(visual,
-          { yPercent: 0, scale: 1.025, clipPath: revealFrom },
           {
-            yPercent: 0, scale: 1, clipPath: "inset(0% 0% 0% 0%)",
+            yPercent: index === 1 ? 3 : index === 3 ? -2 : 0,
+            xPercent: index === 2 ? -2 : 0,
+            scale: index === 0 ? 1.035 : 1.09,
+            rotation: index === 1 ? 1.15 : index === 3 ? -1.1 : 0,
+            clipPath: revealFrom,
+            filter: index === 0 ? "blur(0px)" : "blur(12px) saturate(.72)"
+          },
+          {
+            yPercent: 0, xPercent: 0, scale: 1, rotation: 0,
+            clipPath: revealTo, filter: "blur(0px) saturate(1)",
             ease: "none",
             scrollTrigger: {
-              trigger: scene, start: index === 0 ? "top bottom" : "top 88%", end: "top 22%", scrub: 1.25,
+              trigger: scene, start: revealStart, end: "top 18%", scrub: 1.05,
               onEnter: () => setActive(index, index / gallery.length),
               onEnterBack: () => setActive(index, index / gallery.length),
               onUpdate: (self) => {
                 const velocity = Math.abs(self.getVelocity());
-                const wave = Math.min(30, 4 + velocity * .009 + Math.sin(self.progress * Math.PI) * 5);
-                gsap.to(displacement, { attr: { scale: wave }, duration: .32, ease: "power2.out", overwrite: true });
+                const pulse = Math.sin(self.progress * Math.PI);
+                const wave = Math.min(38, 4 + velocity * .011 + pulse * 8);
+                gsap.to(displacement, { attr: { scale: wave }, duration: .26, ease: "power2.out", overwrite: true });
               },
-              onLeave: () => gsap.to(displacement, { attr: { scale: 4 }, duration: .65, ease: "power2.out" }),
-              onLeaveBack: () => gsap.to(displacement, { attr: { scale: 4 }, duration: .65, ease: "power2.out" })
+              onLeave: () => gsap.to(displacement, { attr: { scale: 4 }, duration: .7, ease: "power3.out" }),
+              onLeaveBack: () => gsap.to(displacement, { attr: { scale: 4 }, duration: .7, ease: "power3.out" })
             }
           }
         );
         gsap.fromTo(image,
-          { scale: 1.12, xPercent: -direction * 2.5, yPercent: 3 },
-          { scale: 1, xPercent: direction * 2, yPercent: -3, ease: "none",
-            scrollTrigger: { trigger: scene, start: "top bottom", end: "bottom top", scrub: 1.3 } }
+          {
+            scale: 1.18,
+            xPercent: -direction * 4,
+            yPercent: index % 2 === 0 ? 5 : -4,
+            rotation: direction * -1.1
+          },
+          {
+            scale: 1, xPercent: direction * 2.5,
+            yPercent: index % 2 === 0 ? -3 : 3, rotation: 0, ease: "none",
+            scrollTrigger: { trigger: scene, start: "top bottom", end: "bottom top", scrub: 1.45 }
+          }
         );
+        const paperLayers = [1, 2, 3].map((layer) => scene.querySelector<HTMLElement>(`.scene-paper-sheet-${layer}`)).filter(Boolean) as HTMLElement[];
+        paperLayers.forEach((paper, layer) => {
+          const spread = (layer + 1) * (index % 2 === 0 ? 1 : -1);
+          gsap.fromTo(paper,
+            { xPercent: spread * -2.4, yPercent: 10 + layer * 3, rotation: spread * -1.4, scale: .94 - layer * .025 },
+            { xPercent: 0, yPercent: 0, rotation: layer === 0 ? 0 : spread * .55, scale: 1 - layer * .012, ease: "none",
+              scrollTrigger: { trigger: scene, start: "top 96%", end: "top 22%", scrub: 1.2 } }
+          );
+        });
         gsap.fromTo(copy,
           { autoAlpha: 0, y: 54, filter: "blur(9px)" },
           { autoAlpha: 1, y: 0, filter: "blur(0px)", ease: "power2.out",
