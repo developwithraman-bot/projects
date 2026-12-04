@@ -1,0 +1,415 @@
+.track {
+  position: relative;
+  height: 620svh;
+  margin-top: -112px;
+  isolation: isolate;
+  background: #171512;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  outline: none;
+  isolation: isolate;
+  background: #171512;
+  color: #f4eee4;
+  --progress: 0;
+  --base-scale: 1.055;
+  --base-x: 0%;
+  --base-y: 0%;
+  --detail-inset: 100%;
+  --detail-opacity: 0;
+  --detail-scale: 1.08;
+  --ceiling-inset: 100%;
+  --ceiling-opacity: 0;
+  --ceiling-scale: 1.12;
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+}
+
+.baseLayer,
+.detailLayer,
+.ceilingLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.baseLayer {
+  z-index: 0;
+}
+
+.baseLayer .artwork {
+  object-fit: cover;
+  object-position: center 49%;
+  transform: translate3d(var(--base-x), var(--base-y), 0) scale(var(--base-scale));
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.detailLayer {
+  z-index: 1;
+  clip-path: inset(0 var(--detail-inset) 0 0);
+  opacity: var(--detail-opacity);
+  transform: scale(var(--detail-scale));
+  transform-origin: 50% 50%;
+  will-change: clip-path, transform, opacity;
+}
+
+.detailLayer .artwork {
+  object-fit: cover;
+  object-position: center;
+}
+
+.ceilingLayer {
+  z-index: 2;
+  clip-path: inset(0 var(--ceiling-inset) 0 0);
+  opacity: var(--ceiling-opacity);
+  transform: scale(var(--ceiling-scale));
+  transform-origin: center;
+  will-change: clip-path, transform, opacity;
+}
+
+.ceilingLayer .artwork {
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.vignette {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(12, 10, 8, .36) 0%, rgba(12, 10, 8, .10) 46%, transparent 76%),
+    linear-gradient(0deg, rgba(10, 9, 8, .60) 0%, rgba(10, 9, 8, .12) 31%, transparent 66%),
+    radial-gradient(ellipse at 50% 48%, transparent 45%, rgba(12, 10, 8, .22) 100%);
+}
+
+.lightField {
+  position: absolute;
+  z-index: 4;
+  inset: -12%;
+  pointer-events: none;
+  opacity: .45;
+  background: radial-gradient(
+    circle at var(--pointer-x) var(--pointer-y),
+    rgba(255, 238, 205, .16),
+    rgba(255, 238, 205, .035) 17%,
+    transparent 42%
+  );
+  mix-blend-mode: screen;
+  transition: opacity .5s ease;
+}
+
+.grain {
+  position: absolute;
+  z-index: 5;
+  inset: -40%;
+  pointer-events: none;
+  opacity: .15;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  transform: translate3d(0, 0, 0);
+  animation: grainDrift 1.8s steps(2) infinite;
+}
+
+.copy {
+  position: absolute;
+  z-index: 7;
+  left: clamp(26px, 7.2vw, 112px);
+  bottom: clamp(110px, 15vh, 170px);
+  width: min(410px, 38vw);
+  pointer-events: none;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, .25);
+}
+
+.copyRight {
+  right: clamp(26px, 8.5vw, 132px);
+  left: auto;
+}
+
+.eyebrow,
+.chapterLabel {
+  display: block;
+  font-family: "DM Sans", sans-serif;
+  font-size: 9px;
+  line-height: 1.4;
+  letter-spacing: .23em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  color: rgba(248, 241, 228, .82);
+}
+
+.eyebrow span {
+  padding: 0 7px;
+  color: #d3b98f;
+}
+
+.chapterLabel {
+  margin-top: 21px;
+  color: #d9c09a;
+  font-size: 8px;
+  letter-spacing: .25em;
+}
+
+.copyBody {
+  margin-top: 10px;
+  animation: copyReveal .72s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.copyBody h1,
+.copyBody h2 {
+  max-width: 430px;
+  margin: 0;
+  font-family: "Italiana", Georgia, serif;
+  font-size: clamp(36px, 4.1vw, 62px);
+  font-weight: 400;
+  line-height: .99;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.copyBody p {
+  max-width: 310px;
+  margin: 16px 0 0;
+  color: rgba(248, 241, 228, .82);
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  line-height: 1.8;
+  letter-spacing: .015em;
+}
+
+.collectionLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 24px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(248, 241, 228, .65);
+  color: #f8f1e4;
+  font-family: "DM Sans", sans-serif;
+  font-size: 9px;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+  pointer-events: auto;
+  transition: gap .3s ease, color .3s ease;
+}
+
+.collectionLink:hover {
+  gap: 25px;
+  color: #e4c99f;
+}
+
+.bottomRail {
+  position: absolute;
+  z-index: 8;
+  right: clamp(24px, 5.3vw, 82px);
+  bottom: 37px;
+  left: clamp(26px, 7.2vw, 112px);
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  color: rgba(248, 241, 228, .7);
+  pointer-events: none;
+}
+
+.scrollHint,
+.chapterCounter {
+  flex: 0 0 auto;
+  font-family: "DM Sans", sans-serif;
+  font-size: 8px;
+  letter-spacing: .19em;
+}
+
+.chapterCounter {
+  min-width: 46px;
+  text-align: right;
+  color: #f6ecdc;
+}
+
+.chapterCounter i {
+  padding: 0 4px;
+  color: rgba(248, 241, 228, .45);
+  font-style: normal;
+}
+
+.progressTrack {
+  position: relative;
+  flex: 1 1 auto;
+  height: 1px;
+  overflow: hidden;
+  background: rgba(248, 241, 228, .34);
+}
+
+.progressFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #e4c99f;
+  transform: scaleX(var(--progress));
+  transform-origin: left center;
+}
+
+.credit {
+  position: absolute;
+  z-index: 8;
+  right: 26px;
+  bottom: 11px;
+  max-width: 54%;
+  margin: 0;
+  color: rgba(248, 241, 228, .56);
+  font-family: "DM Sans", sans-serif;
+  font-size: 7px;
+  letter-spacing: .05em;
+  text-align: right;
+}
+
+.credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(248, 241, 228, .32);
+  text-underline-offset: 2px;
+  pointer-events: auto;
+}
+
+.credit a:hover {
+  color: #f8f1e4;
+}
+
+@keyframes grainDrift {
+  0% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(-1%, 1%, 0); }
+  50% { transform: translate3d(1%, -1%, 0); }
+  75% { transform: translate3d(1%, 1%, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes copyReveal {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); filter: blur(5px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+
+@media (max-width: 760px) {
+  .track {
+    height: 620svh;
+    margin-top: -100px;
+  }
+
+  .stage {
+    min-height: 100svh;
+  }
+
+  .baseLayer .artwork {
+    object-position: 48% center;
+  }
+
+  .detailLayer .artwork {
+    object-position: 48% center;
+  }
+
+  .ceilingLayer .artwork {
+    object-position: center;
+  }
+
+  .vignette {
+    background:
+      linear-gradient(90deg, rgba(12, 10, 8, .25), transparent 85%),
+      linear-gradient(0deg, rgba(10, 9, 8, .70) 0%, rgba(10, 9, 8, .20) 46%, transparent 75%),
+      radial-gradient(ellipse at 50% 48%, transparent 36%, rgba(12, 10, 8, .2) 100%);
+  }
+
+  .copy,
+  .copyRight {
+    right: 7%;
+    bottom: 17%;
+    left: 7%;
+    width: min(390px, 86%);
+  }
+
+  .chapterLabel {
+    margin-top: 14px;
+  }
+
+  .copyBody {
+    margin-top: 8px;
+  }
+
+  .copyBody h1,
+  .copyBody h2 {
+    max-width: 360px;
+    font-size: clamp(34px, 10vw, 48px);
+  }
+
+  .copyBody p {
+    max-width: 290px;
+    margin-top: 12px;
+    font-size: 10px;
+  }
+
+  .bottomRail {
+    right: 7%;
+    bottom: 42px;
+    left: 7%;
+    gap: 12px;
+  }
+
+  .scrollHint {
+    max-width: 130px;
+    font-size: 7px;
+    letter-spacing: .12em;
+  }
+
+  .chapterCounter {
+    min-width: 41px;
+    font-size: 7px;
+  }
+
+  .credit {
+    right: 7%;
+    bottom: 12px;
+    left: 7%;
+    max-width: none;
+    font-size: 6px;
+    text-align: left;
+  }
+
+  .lightField {
+    opacity: .25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    height: 100svh;
+    margin-top: -112px;
+  }
+
+  .stage {
+    position: relative;
+    top: auto;
+    min-height: 100svh;
+  }
+
+  .baseLayer .artwork,
+  .detailLayer,
+  .ceilingLayer,
+  .grain,
+  .copyBody {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .detailLayer,
+  .ceilingLayer,
+  .grain {
+    display: none;
+  }
+}
