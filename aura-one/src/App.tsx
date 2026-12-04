@@ -56,7 +56,7 @@ const gallery = [
 ];
 
 export default function App() {
-  const rootRef = useRef<HTMLElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const sceneRefs = useRef<(HTMLElement | null)[]>([]);
   const progressRef = useRef<HTMLSpanElement>(null);
   const indexRef = useRef<HTMLSpanElement>(null);
