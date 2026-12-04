@@ -46,15 +46,15 @@ const gallery = [
   },
   {
     id: "venus", nav: "Venus", title: <>BORN<br /><em>OF FOAM.</em></>,
-    artworkTitle: "The Birth of Venus",
-    story: "From the living water, Venus rises into the light. A myth of beauty, renewal and the strange power of beginnings.",
-    artist: "Sandro Botticelli", date: "c. 1485", medium: "Tempera on canvas",
-    location: "Uffizi Gallery · Florence",
-    context: "Venus arrives on shore as Zephyrus and Aura carry her across the water — an image of arrival, renewal and ideal beauty.",
-    lookFor: "Follow the wind across the water toward Venus, then trace the shoreline that welcomes her.",
-    source: "https://commons.wikimedia.org/wiki/File:Botticelli_Venus.jpg",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Botticelli_Venus.jpg?width=1600",
-    position: "center 42%", copy: "scene-copy-right scene-copy-low", motion: "wipe-diagonal-reverse"
+    artworkTitle: "Venus and Mars",
+    story: "Love keeps watch while war sleeps. Venus remains composed beside the sleeping Mars, turning a classical myth into a meditation on restraint and peace.",
+    artist: "Sandro Botticelli", date: "c. 1485", medium: "Tempera and oil on poplar",
+    location: "National Gallery · London",
+    context: "Botticelli presents Venus fully clothed and alert beside the sleeping god of war. The contrast makes the scene feel less like a triumph of force than a quiet victory of composure.",
+    lookFor: "Notice Venus's steady gaze and the contrast between her alert stillness and Mars's deep sleep.",
+    source: "https://commons.wikimedia.org/wiki/File:Botticelli-Venus_and_Mars_(cropped2).jpg",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Botticelli-Venus_and_Mars_(cropped2).jpg?width=1400",
+    position: "center 44%", copy: "scene-copy-right scene-copy-low", motion: "wipe-diagonal-reverse"
   }
 ];
 
