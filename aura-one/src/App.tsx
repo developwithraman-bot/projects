@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -19,7 +19,7 @@ const gallery = [
     lookFor: "Notice the small interval between the fingertips. The space itself becomes the centre of the composition.",
     source: "https://commons.wikimedia.org/wiki/File:Creaci%C3%B3n_de_Ad%C3%A1n.jpg",
     image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Creaci%C3%B3n_de_Ad%C3%A1n.jpg/1280px-Creaci%C3%B3n_de_Ad%C3%A1n.jpg",
-    copy: "copy-left"
+    copy: "copy-left copy-low"
   },
   {
     id: "galatea",
@@ -35,7 +35,7 @@ const gallery = [
     lookFor: "Follow the rhythm of the surrounding figures. Their movement directs the eye back toward Galatea.",
     source: "https://commons.wikimedia.org/wiki/File:Raphael%27s_Triumph_of_Galatea_01.jpg",
     image: "https://commons.wikimedia.org/wiki/Special:FilePath/Raphael%27s_Triumph_of_Galatea_01.jpg?width=1600",
-    copy: "copy-right"
+    copy: "copy-right copy-high"
   },
   {
     id: "daphne",
@@ -51,7 +51,7 @@ const gallery = [
     lookFor: "Look closely at Daphne's hands and hair as they become branches and leaves.",
     source: "https://commons.wikimedia.org/wiki/File:Poussin_Apollo_and_Daphne.jpg",
     image: "https://commons.wikimedia.org/wiki/Special:FilePath/Poussin_Apollo_and_Daphne.jpg?width=1600",
-    copy: "copy-left"
+    copy: "copy-left copy-high"
   },
   {
     id: "venus",
@@ -67,7 +67,7 @@ const gallery = [
     lookFor: "Follow the wind across the water toward Venus, then trace the shoreline that welcomes her.",
     source: "https://commons.wikimedia.org/wiki/File:Botticelli_Venus.jpg",
     image: "https://commons.wikimedia.org/wiki/Special:FilePath/Botticelli_Venus.jpg?width=1600",
-    copy: "copy-right"
+    copy: "copy-right copy-low"
   }
 ];
 
@@ -76,7 +76,6 @@ export default function App() {
   const stageRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
   const indexRef = useRef<HTMLSpanElement>(null);
-  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const activeIndexRef = useRef(0);
   const [activeIndex, setActiveIndex] = useState(0);
   const [notesOpen, setNotesOpen] = useState(false);
@@ -91,8 +90,6 @@ export default function App() {
     const layers = gsap.utils.toArray<HTMLElement>(".art-layer", stage);
     const copies = gsap.utils.toArray<HTMLElement>(".chapter-copy", stage);
     const inkWash = stage.querySelector<HTMLElement>(".ink-wash");
-    const inkRings = stage.querySelector<HTMLElement>(".ink-rings");
-    const inkSpark = stage.querySelector<HTMLElement>(".ink-spark");
     const glow = stage.querySelector<HTMLElement>(".museum-glow");
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -100,6 +97,8 @@ export default function App() {
       layers.forEach((layer, index) => {
         layer.style.opacity = index === 0 ? "1" : "0";
         layer.style.clipPath = "inset(0 0 0 0)";
+        layer.style.transform = "none";
+        layer.style.filter = "none";
       });
       copies.forEach((copy, index) => {
         copy.style.opacity = index === 0 ? "1" : "0";
@@ -110,19 +109,19 @@ export default function App() {
     const context = gsap.context(() => {
       gsap.set(layers, {
         autoAlpha: 0,
-        scale: 1.025,
+        scale: 1.045,
         xPercent: 0,
-        clipPath: "circle(0% at 72% 46%)",
+        yPercent: 8,
+        clipPath: "circle(0% at 50% 50%)",
         filter: "blur(0px) brightness(1) saturate(1)"
       });
       gsap.set(layers[0], {
         autoAlpha: 1,
-        scale: 1.08,
-        clipPath: "circle(165% at 72% 46%)"
+        scale: 1.055,
+        yPercent: 0,
+        clipPath: "circle(165% at 50% 50%)"
       });
       if (inkWash) gsap.set(inkWash, { autoAlpha: 0 });
-      if (inkRings) gsap.set(inkRings, { autoAlpha: 0, scale: .42, rotation: -18 });
-      if (inkSpark) gsap.set(inkSpark, { autoAlpha: 0, scale: .4, rotation: -45 });
       gsap.set(copies, { autoAlpha: 0, y: 22 });
       gsap.set(copies[0], { autoAlpha: 1, y: 0 });
 
@@ -154,28 +153,41 @@ export default function App() {
       });
 
       timeline.to(layers[0], {
-        scale: 1.17,
-        xPercent: -2.5,
-        yPercent: -1.2,
+        scale: 1.075,
+        yPercent: -3.5,
         duration: 1
       }, 0);
+
+      // Composition-led reveal choreography. The positions and vectors are authored per
+      // painting, not randomized at runtime, so the scroll animation is perfectly reversible.
+      const revealProfiles = [
+        { origin: "18% 24%", driftX: -1.2, driftY: 9, radius: "172%", wash: "18% 24%" },
+        { origin: "82% 28%", driftX: 1.4, driftY: 11, radius: "178%", wash: "82% 28%" },
+        { origin: "34% 78%", driftX: -0.8, driftY: 8, radius: "170%", wash: "34% 78%" }
+      ];
 
       gallery.slice(1).forEach((_, index) => {
         const chapter = index + 1;
         const at = chapter;
+        const profile = revealProfiles[index % revealProfiles.length];
+        const origin = profile.origin;
+        const radius = profile.radius;
 
-        // A flat iris of pigment blooms open across the next painting.
-        // The previous image softens underneath; all motion stays in the 2D plane.
+        // The incoming painting rises from below through a composition-specific expanding iris.
         timeline.fromTo(layers[chapter],
           {
             autoAlpha: 1,
-            clipPath: "circle(0% at 72% 46%)",
-            scale: 1.075,
-            filter: "blur(15px) brightness(.72) saturate(.76)"
+            yPercent: profile.driftY,
+            xPercent: profile.driftX,
+            clipPath: `circle(0% at ${origin})`,
+            scale: 1.065,
+            filter: "blur(12px) brightness(.78) saturate(.82)"
           },
           {
             autoAlpha: 1,
-            clipPath: "circle(165% at 72% 46%)",
+            yPercent: 0,
+            xPercent: 0,
+            clipPath: `circle(${radius} at ${origin})`,
             scale: 1.015,
             filter: "blur(0px) brightness(1) saturate(1)",
             duration: 1,
@@ -185,55 +197,40 @@ export default function App() {
           at
         );
 
+        // The outgoing artwork drifts upward and loses focus as the new one takes over.
         timeline.to(layers[chapter - 1], {
-          autoAlpha: .42,
-          scale: 1.12,
-          filter: "blur(9px) brightness(.58) saturate(.68)",
-          duration: .88,
+          autoAlpha: .34,
+          yPercent: -8,
+          scale: 1.095,
+          filter: "blur(8px) brightness(.68) saturate(.72)",
+          duration: .92,
           ease: "power2.in",
           immediateRender: false
-        }, at + .06);
+        }, at + .04);
 
         if (inkWash) {
+          inkWash.style.setProperty("--wash-origin", profile.wash);
           timeline.fromTo(inkWash,
             { autoAlpha: 0 },
-            { autoAlpha: .48, duration: .32, ease: "power2.in", immediateRender: false },
-            at + .16
+            { autoAlpha: .34, duration: .3, ease: "power2.in", immediateRender: false },
+            at + .14
           );
           timeline.to(inkWash,
-            { autoAlpha: 0, duration: .55, ease: "power2.out" },
-            at + .49
+            { autoAlpha: 0, duration: .52, ease: "power2.out" },
+            at + .48
           );
-        }
-
-        if (inkRings) {
-          timeline.fromTo(inkRings,
-            { autoAlpha: 0, scale: .42, rotation: -18 },
-            { autoAlpha: .82, scale: 1.8, rotation: 22, duration: .92, ease: "power2.out", immediateRender: false },
-            at + .06
-          );
-          timeline.to(inkRings, { autoAlpha: 0, duration: .2, ease: "power1.out" }, at + .82);
-        }
-
-        if (inkSpark) {
-          timeline.fromTo(inkSpark,
-            { autoAlpha: 0, scale: .35, rotation: -45 },
-            { autoAlpha: .9, scale: 1, rotation: 0, duration: .52, ease: "back.out(1.8)", immediateRender: false },
-            at + .22
-          );
-          timeline.to(inkSpark, { autoAlpha: 0, scale: .8, duration: .3 }, at + .68);
         }
 
         timeline.to(copies[chapter - 1], {
           autoAlpha: 0,
-          y: -16,
+          y: -18,
           duration: 0.28,
           ease: "power2.in"
-        }, at + 0.55);
+        }, at + 0.52);
 
         timeline.fromTo(copies[chapter],
-          { autoAlpha: 0, y: 20 },
-          { autoAlpha: 1, y: 0, duration: 0.32, ease: "power2.out" },
+          { autoAlpha: 0, y: 24 },
+          { autoAlpha: 1, y: 0, duration: 0.36, ease: "power2.out" },
           at + 0.62
         );
       });
@@ -290,30 +287,13 @@ export default function App() {
     goToChapterIndex(activeIndexRef.current + direction);
   };
 
-  const onTouchStart = (event: TouchEvent<HTMLDivElement>) => {
-    const touch = event.touches[0];
-    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
-  };
-
-  const onTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
-    const start = touchStartRef.current;
-    touchStartRef.current = null;
-    if (!start) return;
-    const touch = event.changedTouches[0];
-    const dx = touch.clientX - start.x;
-    const dy = touch.clientY - start.y;
-    if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.25) {
-      goToChapter(dx < 0 ? 1 : -1);
-    }
-  };
-
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if ((event.target as HTMLElement).closest("button, a")) return;
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+    if (event.key === "ArrowDown") {
       event.preventDefault();
       goToChapter(1);
     }
-    if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+    if (event.key === "ArrowUp") {
       event.preventDefault();
       goToChapter(-1);
     }
@@ -355,9 +335,7 @@ export default function App() {
           className="gallery-stage"
           ref={stageRef}
           tabIndex={0}
-          aria-label="Full-screen artwork. Scroll vertically or swipe horizontally to move through the paintings."
-          onTouchStart={onTouchStart}
-          onTouchEnd={onTouchEnd}
+          aria-label="Full-screen artwork. Scroll vertically to move through the paintings."
           onKeyDown={onKeyDown}
         >
           <div className="artwork-stack" aria-hidden="true">
@@ -377,8 +355,6 @@ export default function App() {
 
           <div className="ink-transition" aria-hidden="true">
             <div className="ink-wash" />
-            <div className="ink-rings"><i /><i /><i /></div>
-            <span className="ink-spark" />
           </div>
           <div className="museum-glow" aria-hidden="true" />
           <div className="gallery-vignette" aria-hidden="true" />
