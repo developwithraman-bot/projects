@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -76,6 +76,7 @@ export default function App() {
   const stageRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
   const indexRef = useRef<HTMLSpanElement>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const activeIndexRef = useRef(0);
   const [activeIndex, setActiveIndex] = useState(0);
   const [notesOpen, setNotesOpen] = useState(false);
@@ -89,17 +90,16 @@ export default function App() {
 
     const layers = gsap.utils.toArray<HTMLElement>(".art-layer", stage);
     const copies = gsap.utils.toArray<HTMLElement>(".chapter-copy", stage);
-    const liquidLens = stage.querySelector<HTMLElement>(".liquid-lens");
-    const liquidRefraction = stage.querySelector<HTMLElement>(".liquid-refraction");
-    const liquidDisplacement = stage.querySelector<SVGFEDisplacementMapElement>("#liquid-displacement");
-    const grain = stage.querySelector<HTMLElement>(".gallery-grain");
+    const inkWash = stage.querySelector<HTMLElement>(".ink-wash");
+    const inkRings = stage.querySelector<HTMLElement>(".ink-rings");
+    const inkSpark = stage.querySelector<HTMLElement>(".ink-spark");
     const glow = stage.querySelector<HTMLElement>(".museum-glow");
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (prefersReduced) {
       layers.forEach((layer, index) => {
         layer.style.opacity = index === 0 ? "1" : "0";
-        layer.style.transform = "translate3d(0,0,0)";
+        layer.style.clipPath = "inset(0 0 0 0)";
       });
       copies.forEach((copy, index) => {
         copy.style.opacity = index === 0 ? "1" : "0";
@@ -110,20 +110,19 @@ export default function App() {
     const context = gsap.context(() => {
       gsap.set(layers, {
         autoAlpha: 0,
-        scale: 1.045,
-        yPercent: 13,
+        scale: 1.025,
         xPercent: 0,
+        clipPath: "circle(0% at 72% 46%)",
         filter: "blur(0px) brightness(1) saturate(1)"
       });
       gsap.set(layers[0], {
         autoAlpha: 1,
         scale: 1.08,
-        yPercent: 0
+        clipPath: "circle(165% at 72% 46%)"
       });
-      if (liquidLens) gsap.set(liquidLens, { autoAlpha: 0, scale: .55, rotation: 0 });
-      if (liquidRefraction) gsap.set(liquidRefraction, { autoAlpha: 0 });
-      if (liquidDisplacement) liquidDisplacement.setAttribute("scale", "0");
-      if (grain) gsap.set(grain, { opacity: .115 });
+      if (inkWash) gsap.set(inkWash, { autoAlpha: 0 });
+      if (inkRings) gsap.set(inkRings, { autoAlpha: 0, scale: .42, rotation: -18 });
+      if (inkSpark) gsap.set(inkSpark, { autoAlpha: 0, scale: .4, rotation: -45 });
       gsap.set(copies, { autoAlpha: 0, y: 22 });
       gsap.set(copies[0], { autoAlpha: 1, y: 0 });
 
@@ -155,35 +154,30 @@ export default function App() {
       });
 
       timeline.to(layers[0], {
-        scale: 1.13,
-        yPercent: -1.5,
+        scale: 1.17,
+        xPercent: -2.5,
+        yPercent: -1.2,
         duration: 1
       }, 0);
-
-      const liquidPaths = [
-        { originX: 17, originY: 76, driftX: 43, driftY: -28, strength: 24, rotation: -18 },
-        { originX: 84, originY: 22, driftX: -38, driftY: 44, strength: 28, rotation: 16 },
-        { originX: 54, originY: 91, driftX: 18, driftY: -50, strength: 22, rotation: -9 }
-      ];
-      const isMobile = window.matchMedia("(max-width: 760px)").matches;
 
       gallery.slice(1).forEach((_, index) => {
         const chapter = index + 1;
         const at = chapter;
-        const path = liquidPaths[index];
 
+        // A flat iris of pigment blooms open across the next painting.
+        // The previous image softens underneath; all motion stays in the 2D plane.
         timeline.fromTo(layers[chapter],
           {
             autoAlpha: 1,
-            yPercent: 16,
-            scale: 1.055,
-            filter: "url(#liquid-fresco) blur(12px) brightness(.74) saturate(.78)"
+            clipPath: "circle(0% at 72% 46%)",
+            scale: 1.075,
+            filter: "blur(15px) brightness(.72) saturate(.76)"
           },
           {
             autoAlpha: 1,
-            yPercent: 0,
-            scale: 1.012,
-            filter: "url(#liquid-fresco) blur(0px) brightness(1) saturate(1)",
+            clipPath: "circle(165% at 72% 46%)",
+            scale: 1.015,
+            filter: "blur(0px) brightness(1) saturate(1)",
             duration: 1,
             ease: "power2.inOut",
             immediateRender: false
@@ -192,75 +186,42 @@ export default function App() {
         );
 
         timeline.to(layers[chapter - 1], {
-          autoAlpha: 0,
-          yPercent: -13,
-          scale: 1.075,
-          filter: "blur(7px) brightness(.62) saturate(.72)",
-          duration: .92,
+          autoAlpha: .42,
+          scale: 1.12,
+          filter: "blur(9px) brightness(.58) saturate(.68)",
+          duration: .88,
           ease: "power2.in",
           immediateRender: false
-        }, at + .04);
+        }, at + .06);
 
-        if (liquidLens) {
-          timeline.fromTo(liquidLens,
-            {
-              autoAlpha: 0,
-              left: path.originX + "%",
-              top: path.originY + "%",
-              xPercent: -50,
-              yPercent: -50,
-              scale: .52,
-              rotation: path.rotation
-            },
-            {
-              autoAlpha: .72,
-              left: (path.originX + path.driftX) + "%",
-              top: (path.originY + path.driftY) + "%",
-              scale: 2.15,
-              rotation: path.rotation + 24,
-              duration: .92,
-              ease: "power2.out",
-              immediateRender: false
-            },
-            at + .08
+        if (inkWash) {
+          timeline.fromTo(inkWash,
+            { autoAlpha: 0 },
+            { autoAlpha: .48, duration: .32, ease: "power2.in", immediateRender: false },
+            at + .16
           );
-          timeline.to(liquidLens, {
-            autoAlpha: 0,
-            scale: 2.42,
-            duration: .24,
-            ease: "power1.out"
-          }, at + .82);
-        }
-
-        if (liquidDisplacement) {
-          timeline.fromTo(liquidDisplacement,
-            { attr: { scale: path.strength * (isMobile ? .45 : 1) } },
-            { attr: { scale: 0 }, duration: .92, ease: "power2.out", immediateRender: false },
-            at + .02
+          timeline.to(inkWash,
+            { autoAlpha: 0, duration: .55, ease: "power2.out" },
+            at + .49
           );
         }
 
-        if (liquidRefraction) {
-          timeline.fromTo(liquidRefraction,
-            { autoAlpha: 0, opacity: 0 },
-            { autoAlpha: .36, opacity: .36, duration: .36, ease: "power1.in", immediateRender: false },
-            at + .2
+        if (inkRings) {
+          timeline.fromTo(inkRings,
+            { autoAlpha: 0, scale: .42, rotation: -18 },
+            { autoAlpha: .82, scale: 1.8, rotation: 22, duration: .92, ease: "power2.out", immediateRender: false },
+            at + .06
           );
-          timeline.to(liquidRefraction, {
-            autoAlpha: 0,
-            opacity: 0,
-            duration: .5,
-            ease: "power2.out"
-          }, at + .56);
+          timeline.to(inkRings, { autoAlpha: 0, duration: .2, ease: "power1.out" }, at + .82);
         }
 
-        if (grain) {
-          timeline.fromTo(grain,
-            { opacity: .115 },
-            { opacity: .22, duration: .32, ease: "power1.in", immediateRender: false },
-            at + .14
+        if (inkSpark) {
+          timeline.fromTo(inkSpark,
+            { autoAlpha: 0, scale: .35, rotation: -45 },
+            { autoAlpha: .9, scale: 1, rotation: 0, duration: .52, ease: "back.out(1.8)", immediateRender: false },
+            at + .22
           );
-          timeline.to(grain, { opacity: .115, duration: .5 }, at + .5);
+          timeline.to(inkSpark, { autoAlpha: 0, scale: .8, duration: .3 }, at + .68);
         }
 
         timeline.to(copies[chapter - 1], {
@@ -268,21 +229,12 @@ export default function App() {
           y: -16,
           duration: 0.28,
           ease: "power2.in"
-        }, at + 0.52);
+        }, at + 0.55);
 
         timeline.fromTo(copies[chapter],
-          { autoAlpha: 0, y: 22 },
-          { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out" },
+          { autoAlpha: 0, y: 20 },
+          { autoAlpha: 1, y: 0, duration: 0.32, ease: "power2.out" },
           at + 0.62
-        );
-
-        const nextCopyParts = copies[chapter].querySelectorAll<HTMLElement>(
-          ".chapter-index, .chapter-kicker, h1, p"
-        );
-        timeline.fromTo(nextCopyParts,
-          { autoAlpha: 0, y: 10 },
-          { autoAlpha: 1, y: 0, duration: .26, stagger: .065, ease: "power2.out" },
-          at + .66
         );
       });
 
@@ -338,13 +290,30 @@ export default function App() {
     goToChapterIndex(activeIndexRef.current + direction);
   };
 
+  const onTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    const touch = event.touches[0];
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const onTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      goToChapter(dx < 0 ? 1 : -1);
+    }
+  };
+
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if ((event.target as HTMLElement).closest("button, a")) return;
-    if (event.key === "ArrowDown" || event.key === "PageDown") {
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
       event.preventDefault();
       goToChapter(1);
     }
-    if (event.key === "ArrowUp" || event.key === "PageUp") {
+    if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
       event.preventDefault();
       goToChapter(-1);
     }
@@ -386,7 +355,9 @@ export default function App() {
           className="gallery-stage"
           ref={stageRef}
           tabIndex={0}
-          aria-label="Full-screen artwork. Scroll vertically to descend through the paintings."
+          aria-label="Full-screen artwork. Scroll vertically or swipe horizontally to move through the paintings."
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
           onKeyDown={onKeyDown}
         >
           <div className="artwork-stack" aria-hidden="true">
@@ -404,24 +375,10 @@ export default function App() {
             ))}
           </div>
 
-          <svg className="liquid-filter-defs" aria-hidden="true" focusable="false">
-            <defs>
-              <filter id="liquid-fresco" x="-8%" y="-8%" width="116%" height="116%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.009 0.016" numOctaves="2" seed="8" result="frescoNoise" />
-                <feDisplacementMap
-                  id="liquid-displacement"
-                  in="SourceGraphic"
-                  in2="frescoNoise"
-                  scale="0"
-                  xChannelSelector="R"
-                  yChannelSelector="G"
-                />
-              </filter>
-            </defs>
-          </svg>
-          <div className="liquid-transition" aria-hidden="true">
-            <div className="liquid-refraction" />
-            <div className="liquid-lens" />
+          <div className="ink-transition" aria-hidden="true">
+            <div className="ink-wash" />
+            <div className="ink-rings"><i /><i /><i /></div>
+            <span className="ink-spark" />
           </div>
           <div className="museum-glow" aria-hidden="true" />
           <div className="gallery-vignette" aria-hidden="true" />
