@@ -461,8 +461,8 @@ export default function App() {
               onError={() => setSculptureLoadError(true)} />
             {sculptureLoadError && (
               <div className="sculpture-fallback">
-                <span>THE SCULPTURE IS READY IN THE EXTERNAL VIEWER</span>
-                <a href="https://www.innerscene.com/v/4BV9JnUP71CjaxQnRfT0E3" target="_blank" rel="noreferrer">OPEN INTERACTIVE 3D STUDY <i>↗</i></a>
+                <iframe title="Interactive marble sculpture viewer" src="https://www.innerscene.com/v/4BV9JnUP71CjaxQnRfT0E3" loading="lazy" allow="fullscreen; xr-spatial-tracking" />
+                <a href="https://www.innerscene.com/v/4BV9JnUP71CjaxQnRfT0E3" target="_blank" rel="noreferrer">OPEN FULL 3D VIEWER <i>↗</i></a>
               </div>
             )}
             <div className="sculpture-crosshair" aria-hidden="true"><i /><b /></div>
