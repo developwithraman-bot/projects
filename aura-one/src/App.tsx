@@ -90,8 +90,9 @@ export default function App() {
 
     const layers = gsap.utils.toArray<HTMLElement>(".art-layer", stage);
     const copies = gsap.utils.toArray<HTMLElement>(".chapter-copy", stage);
-    const pageSheets = gsap.utils.toArray<HTMLElement>(".page-turn-sheet", stage);
-    const haze = stage.querySelector<HTMLElement>(".transition-haze");
+    const inkWash = stage.querySelector<HTMLElement>(".ink-wash");
+    const inkRings = stage.querySelector<HTMLElement>(".ink-rings");
+    const inkSpark = stage.querySelector<HTMLElement>(".ink-spark");
     const glow = stage.querySelector<HTMLElement>(".museum-glow");
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -109,18 +110,19 @@ export default function App() {
     const context = gsap.context(() => {
       gsap.set(layers, {
         autoAlpha: 0,
-        scale: 1.02,
+        scale: 1.025,
         xPercent: 0,
-        filter: "blur(0px) brightness(1)"
+        clipPath: "circle(0% at 72% 46%)",
+        filter: "blur(0px) brightness(1) saturate(1)"
       });
-      gsap.set(layers[0], { autoAlpha: 1, scale: 1.08 });
-      gsap.set(pageSheets, {
-        autoAlpha: 0,
-        rotateY: 0,
-        transformPerspective: 1800,
-        transformOrigin: "left center"
+      gsap.set(layers[0], {
+        autoAlpha: 1,
+        scale: 1.08,
+        clipPath: "circle(165% at 72% 46%)"
       });
-      if (haze) gsap.set(haze, { autoAlpha: 0 });
+      if (inkWash) gsap.set(inkWash, { autoAlpha: 0 });
+      if (inkRings) gsap.set(inkRings, { autoAlpha: 0, scale: .42, rotation: -18 });
+      if (inkSpark) gsap.set(inkSpark, { autoAlpha: 0, scale: .4, rotation: -45 });
       gsap.set(copies, { autoAlpha: 0, y: 22 });
       gsap.set(copies[0], { autoAlpha: 1, y: 0 });
 
@@ -162,37 +164,20 @@ export default function App() {
         const chapter = index + 1;
         const at = chapter;
 
-        // The incoming painting resolves from a soft-focus image as its predecessor turns away.
+        // A flat iris of pigment blooms open across the next painting.
+        // The previous image softens underneath; all motion stays in the 2D plane.
         timeline.fromTo(layers[chapter],
           {
             autoAlpha: 1,
-            scale: 1.105,
-            xPercent: 1.5,
-            filter: "blur(17px) brightness(.68) saturate(.78)"
+            clipPath: "circle(0% at 72% 46%)",
+            scale: 1.075,
+            filter: "blur(15px) brightness(.72) saturate(.76)"
           },
           {
             autoAlpha: 1,
+            clipPath: "circle(165% at 72% 46%)",
             scale: 1.015,
-            xPercent: 0,
             filter: "blur(0px) brightness(1) saturate(1)",
-            duration: 1,
-            ease: "power2.out",
-            immediateRender: false
-          },
-          at
-        );
-
-        // Each outgoing canvas becomes a full-bleed sheet hinged on the left edge.
-        timeline.fromTo(pageSheets[index],
-          {
-            autoAlpha: 1,
-            rotateY: 0,
-            filter: "brightness(1) blur(0px)"
-          },
-          {
-            autoAlpha: 0,
-            rotateY: -108,
-            filter: "brightness(.72) blur(1.2px)",
             duration: 1,
             ease: "power2.inOut",
             immediateRender: false
@@ -200,16 +185,43 @@ export default function App() {
           at
         );
 
-        if (haze) {
-          timeline.fromTo(haze,
+        timeline.to(layers[chapter - 1], {
+          autoAlpha: .42,
+          scale: 1.12,
+          filter: "blur(9px) brightness(.58) saturate(.68)",
+          duration: .88,
+          ease: "power2.in",
+          immediateRender: false
+        }, at + .06);
+
+        if (inkWash) {
+          timeline.fromTo(inkWash,
             { autoAlpha: 0 },
-            { autoAlpha: .72, duration: .34, ease: "power2.in", immediateRender: false },
-            at + .18
+            { autoAlpha: .48, duration: .32, ease: "power2.in", immediateRender: false },
+            at + .16
           );
-          timeline.to(haze,
-            { autoAlpha: 0, duration: .42, ease: "power2.out" },
-            at + .56
+          timeline.to(inkWash,
+            { autoAlpha: 0, duration: .55, ease: "power2.out" },
+            at + .49
           );
+        }
+
+        if (inkRings) {
+          timeline.fromTo(inkRings,
+            { autoAlpha: 0, scale: .42, rotation: -18 },
+            { autoAlpha: .82, scale: 1.8, rotation: 22, duration: .92, ease: "power2.out", immediateRender: false },
+            at + .06
+          );
+          timeline.to(inkRings, { autoAlpha: 0, duration: .2, ease: "power1.out" }, at + .82);
+        }
+
+        if (inkSpark) {
+          timeline.fromTo(inkSpark,
+            { autoAlpha: 0, scale: .35, rotation: -45 },
+            { autoAlpha: .9, scale: 1, rotation: 0, duration: .52, ease: "back.out(1.8)", immediateRender: false },
+            at + .22
+          );
+          timeline.to(inkSpark, { autoAlpha: 0, scale: .8, duration: .3 }, at + .68);
         }
 
         timeline.to(copies[chapter - 1], {
@@ -363,16 +375,11 @@ export default function App() {
             ))}
           </div>
 
-          <div className="page-turn-stack" aria-hidden="true">
-            {gallery.slice(1).map((scene, index) => (
-              <div
-                className={`page-turn-sheet page-turn-sheet-${scene.id}`}
-                key={`turn-${scene.id}`}
-                style={{ backgroundImage: `url("${gallery[index].image}")` }}
-              />
-            ))}
+          <div className="ink-transition" aria-hidden="true">
+            <div className="ink-wash" />
+            <div className="ink-rings"><i /><i /><i /></div>
+            <span className="ink-spark" />
           </div>
-          <div className="transition-haze" aria-hidden="true" />
           <div className="museum-glow" aria-hidden="true" />
           <div className="gallery-vignette" aria-hidden="true" />
           <div className="gallery-grain" aria-hidden="true" />
