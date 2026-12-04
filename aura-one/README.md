@@ -44,18 +44,18 @@ The local development URL is printed by Vite (normally `http://localhost:5173`).
 
 ## Cloudflare deployment
 
-AURA One is configured to deploy to the existing **projects** Worker at:
+AURA One deploys to its own dedicated Worker:
 
-**https://projects.ramans.workers.dev**
+**https://aura-one.ramans.workers.dev**
 
-The GitHub Actions workflow `.github/workflows/aura-one-deploy.yml` builds this app and runs `npx wrangler deploy` whenever `aura-one/` changes on `main`.
+The Wrangler configuration names this Worker `aura-one`. The GitHub Actions workflow `.github/workflows/aura-one-deploy.yml` builds this app and runs `npx wrangler deploy` whenever `aura-one/` changes on `main`.
 
 Required GitHub repository Actions secrets:
 
-- `CLOUDFLARE_API_TOKEN` — a Cloudflare API token with permission to edit Workers.
+- `CLOUDFLARE_API_TOKEN` — a Cloudflare API token with permission to create and edit Workers in the target account.
 - `CLOUDFLARE_ACCOUNT_ID` — the Cloudflare account ID for the `ramans` Workers subdomain.
 
-**Important:** this deploy targets the Worker named `projects` and replaces the content served at the root of `projects.ramans.workers.dev`. It does not change the separately named `aurelle` or `emberfall` Workers.
+This deployment only updates the `aura-one` Worker. It does not replace the shared `projects`, `aurelle`, or `emberfall` Workers.
 
 ## Add the production 3D model
 
