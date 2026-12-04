@@ -119,9 +119,9 @@ export default function App() {
   return (
     <>
       <header className="masthead">
-        <a className="studio-mark" href="#top" aria-label="Aurelle, return to beginning">
+        <a className="studio-mark" href="#top" aria-label="Aura One, return to beginning">
           <span className="studio-monogram">A</span>
-          <span className="studio-name">AURELLE <i>/ THE ART OF BECOMING</i></span>
+          <span className="studio-name">AURA ONE <i>/ THE ART OF BECOMING</i></span>
         </a>
         <div className="reading-progress" aria-label="Story progress">
           <span className="reading-chapter" ref={chapterRef}>I</span>
@@ -184,7 +184,7 @@ export default function App() {
           <span>MICHELANGELO · THE CREATION OF ADAM · C. 1511</span>
           <a href="https://commons.wikimedia.org/wiki/File:Michelangelo,_Creation_of_Adam_01.jpg" target="_blank" rel="noreferrer">FRESCO / WIKIMEDIA COMMONS</a>
           <a href="https://www.youtube.com/watch?v=PI0meIFA69M" target="_blank" rel="noreferrer">CHAPEL FILM / ITALYGUIDES</a>
-          <span>AURELLE · ROMA</span>
+          <span>AURA ONE · ROMA</span>
         </footer>
       </main>
     </>
