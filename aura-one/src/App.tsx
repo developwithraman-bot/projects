@@ -95,26 +95,17 @@ export default function App() {
       if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`;
     };
 
-    if (reduced) {
-      scenes.forEach((scene) => {
-        const copy = scene.querySelector<HTMLElement>(".chapter-copy");
-        if (copy) copy.style.opacity = "1";
-      });
-      return;
-    }
+
 
     const ctx = gsap.context(() => {
       scenes.forEach((scene, index) => {
         const visual = scene.querySelector<HTMLElement>(".scene-visual");
         const image = scene.querySelector<HTMLElement>(".scene-image");
         const copy = scene.querySelector<HTMLElement>(".chapter-copy");
-        const displacement = displacements[index];
-        if (!visual || !image || !copy || !displacement) return;
+        if (!visual || !image || !copy) return;
 
         const direction = index % 2 === 0 ? 1 : -1;
         const fullFrame = "inset(0% 0% 0% 0%)";
-        const radialOrigins = ["50% 50%", "72% 46%", "50% 50%", "32% 48%"];
-        const radialOrigin = radialOrigins[index];
         const revealFrom = index === 0 ? fullFrame : (index % 2 ? "inset(0% 100% 0% 0%)" : "inset(100% 0% 0% 0%)");
         const revealTo = fullFrame;
         const revealStart = "top 96%";
@@ -153,7 +144,7 @@ export default function App() {
           gsap.fromTo(paper,
             { xPercent: spread * -2.4, yPercent: 10 + layer * 3, rotation: spread * -1.4, scale: .94 - layer * .025 },
             { xPercent: 0, yPercent: 0, rotation: layer === 0 ? 0 : spread * .55, scale: 1 - layer * .012, ease: "none",
-              scrollTrigger: { trigger: scene, start: "top 96%", end: "top 8%", scrub: 1.25, invalidateOnRefresh: true } }
+              scrollTrigger: { trigger: scene, start: "top 96%", end: "top 8%", scrub: 0.8, invalidateOnRefresh: true } }
           );
         });
         gsap.fromTo(copy,
@@ -243,7 +234,6 @@ export default function App() {
       window.removeEventListener("keydown", onEscape);
       window.removeEventListener("load", refresh);
       ctx.revert();
-      filterHost.remove();
     };
   }, []);
 
