@@ -1397,3 +1397,23 @@ html { scroll-behavior: smooth; }
   .scene-edge-warp { display: none !important; }
   .chapter-scene { height: 100svh !important; margin-bottom: 0 !important; }
 }
+
+/* MYTHOS polish: a deliberate engraved rule and more theatrical page hand-offs. */
+.museum-outro {
+  border-top: 2px solid rgba(218,180,119,.78) !important;
+  box-shadow: inset 0 1px 0 rgba(255,242,215,.16), 0 -22px 70px rgba(0,0,0,.24);
+}
+.museum-outro::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: clamp(7vw, 13vw, 220px);
+  width: clamp(74px, 12vw, 180px);
+  height: 5px;
+  background: #d7b77d;
+  box-shadow: 0 0 24px rgba(215,183,125,.38);
+  pointer-events: none;
+}
+.scene-visual { transform-origin: 50% 50%; backface-visibility: hidden; will-change: clip-path, transform, filter; }
+.scene-paper-sheet { backface-visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .museum-outro { box-shadow: none; } }
