@@ -84,7 +84,6 @@ export default function App() {
     const root = rootRef.current;
     if (!root) return;
     const scenes = sceneRefs.current.filter(Boolean) as HTMLElement[];
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const setActive = (index: number, progress: number) => {
       const safe = Math.max(0, Math.min(gallery.length - 1, index));
       if (safe !== activeIndexRef.current) {
