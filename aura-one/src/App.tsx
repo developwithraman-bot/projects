@@ -107,10 +107,20 @@ export default function App() {
       }
     }, story);
 
+    const reliefStage = story.querySelector<HTMLElement>(".relief-stage");
+    const onPointerMove = (event: PointerEvent) => {
+      if (!reliefStage || event.pointerType === "touch") return;
+      const x = event.clientX / window.innerWidth - 0.5;
+      const y = event.clientY / window.innerHeight - 0.5;
+      gsap.to(reliefStage, { x: x * 18, y: y * 12, duration: .8, ease: "power3.out", overwrite: true });
+    };
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+
     const refresh = () => ScrollTrigger.refresh();
     requestAnimationFrame(refresh);
     window.addEventListener("load", refresh, { once: true });
     return () => {
+      window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("load", refresh);
       context.revert();
     };
