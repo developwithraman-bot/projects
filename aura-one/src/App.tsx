@@ -1,28 +1,219 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+
 gsap.registerPlugin(ScrollTrigger);
-const works = [
-{id:"creation",n:"01",title:<>THE FIRST<br/><em>BREATH.</em></>,artist:"Michelangelo · The Creation of Adam",date:"c. 1511",story:"Before the world had a name, a single gesture gave it life. Divinity and humanity meet in the space between two fingers.",image:"https://upload.wikimedia.org/wikipedia/commons/a/a1/Michelangelo%2C_Creation_of_Adam_01.jpg",alt:"Michelangelo’s Creation of Adam",side:"right",shape:"wide"},
-{id:"galatea",n:"02",title:<>THE SEA<br/><em>REMEMBERS.</em></>,artist:"Raphael · The Triumph of Galatea",date:"1511",story:"Carried by the tide and surrounded by the creatures of the deep, Galatea moves through a world suspended between myth and dream.",image:"https://upload.wikimedia.org/wikipedia/commons/c/c5/Rapha%C3%ABl_-_Triomphe_de_Galat%C3%A9e.jpg",alt:"Raphael’s Triumph of Galatea",side:"left",shape:"portrait"},
-{id:"apollo",n:"03",title:<>BECOMING<br/><em>WILD.</em></>,artist:"Paolo Veronese · Apollo and Daphne",date:"c. 1560–65",story:"A pursuit becomes a transformation. Daphne escapes the reach of Apollo, taking root in the quiet permanence of the laurel.",image:"https://upload.wikimedia.org/wikipedia/commons/a/a3/Apollo_and_Daphne_by_Veronese%2C_San_Diego_Museum_of_Art.JPG",alt:"Veronese’s Apollo and Daphne",side:"right",shape:"portrait"},
-{id:"triumph",n:"04",title:<>A GODDESS<br/><em>IN MOTION.</em></>,artist:"Corrado Giaquinto · The Triumph of Galatea",date:"c. 1752",story:"The sea becomes a stage. Light, bodies and movement gather around a figure who belongs to no earthly shore.",image:"https://upload.wikimedia.org/wikipedia/commons/b/ba/The_Triumph_of_Galatea%2C_by_Corrado_Giaquinto.jpg",alt:"Giaquinto’s Triumph of Galatea",side:"left",shape:"wide"}
+
+const gallery = [
+  {
+    id: "creation",
+    title: <>THE FIRST<br /><em>BREATH.</em></>,
+    story: "At the beginning, there was only silence. Then a hand reached across the infinite, and the world became possible.",
+    artist: "Michelangelo · The Creation of Adam",
+    date: "c. 1511",
+    copy: "copy-high",
+    paintings: [
+      { role: "main", src: "https://commons.wikimedia.org/wiki/Special:FilePath/Creation_of_Adam_Michelangelo.jpg?width=1800", alt: "The Creation of Adam by Michelangelo" },
+      { role: "float-a", src: "https://commons.wikimedia.org/wiki/Special:FilePath/Raphael%27s_Triumph_of_Galatea_01.jpg?width=1000", alt: "The Triumph of Galatea by Raphael" },
+      { role: "float-b", src: "https://commons.wikimedia.org/wiki/Special:FilePath/Botticelli_Venus.jpg?width=1000", alt: "The Birth of Venus by Sandro Botticelli" }
+    ]
+  },
+  {
+    id: "galatea",
+    title: <>THE SEA<br /><em>REMEMBERS.</em></>,
+    story: "A goddess rides the pulse of the ocean. Around her, the sea gathers its creatures and carries a story older than memory.",
+    artist: "Raphael · The Triumph of Galatea",
+    date: "1511",
+    copy: "copy-low",
+    paintings: [
+      { role: "main", src: "https://commons.wikimedia.org/wiki/Special:FilePath/Raphael%27s_Triumph_of_Galatea_01.jpg?width=1800", alt: "The Triumph of Galatea by Raphael" },
+      { role: "float-a", src: "https://commons.wikimedia.org/wiki/Special:FilePath/Tizian_085.jpg?width=1000", alt: "The Rape of Europa by Titian" },
+      { role: "float-b", src: "https://commons.wikimedia.org/wiki/Special:FilePath/Botticelli_Venus.jpg?width=1000", alt: "The Birth of Venus by Sandro Botticelli" }
+    ]
+  },
+  {
+    id: "daphne",
+    title: <>BECOMING<br /><em>WILD.</em></>,
+    story: "When escape becomes transformation, a mortal body turns to laurel. Even the gods must learn that beauty cannot be possessed.",
+    artist: "Nicolas Poussin · Apollo and Daphne",
+    date: "c. 1627",
+    copy: "copy-middle",
+    paintings: [
+      { role: "main", src: "https://commons.wikimedia.org/wiki/Special:FilePath/Poussin_Apollo_and_Daphne.jpg?width=1800", alt: "Apollo and Daphne by Nicolas Poussin" },
+      { role: "float-a", src: "https://commons.wikimedia.org/wiki/Special:FilePath/Raphael%27s_Triumph_of_Galatea_01.jpg?width=1000", alt: "The Triumph of Galatea by Raphael" },
+      { role: "float-b", src: "https://commons.wikimedia.org/wiki/Special:FilePath/Tizian_085.jpg?width=1000", alt: "The Rape of Europa by Titian" }
+    ]
+  },
+  {
+    id: "venus",
+    title: <>BORN<br /><em>OF FOAM.</em></>,
+    story: "From the living water, Venus rises into the light. A myth of beauty, renewal and the strange power of beginnings.",
+    artist: "Sandro Botticelli · The Birth of Venus",
+    date: "c. 1485",
+    copy: "copy-low",
+    paintings: [
+      { role: "main", src: "https://commons.wikimedia.org/wiki/Special:FilePath/Botticelli_Venus.jpg?width=1800", alt: "The Birth of Venus by Sandro Botticelli" },
+      { role: "float-a", src: "https://commons.wikimedia.org/wiki/Special:FilePath/Creation_of_Adam_Michelangelo.jpg?width=1000", alt: "The Creation of Adam by Michelangelo" },
+      { role: "float-b", src: "https://commons.wikimedia.org/wiki/Special:FilePath/Tizian_085.jpg?width=1000", alt: "The Rape of Europa by Titian" }
+    ]
+  }
 ];
-export default function App(){
-const rootRef=useRef<HTMLElement>(null),barRef=useRef<HTMLSpanElement>(null),countRef=useRef<HTMLSpanElement>(null);
-useEffect(()=>{const root=rootRef.current;if(!root)return;const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const ctx=gsap.context(()=>{const scenes=gsap.utils.toArray<HTMLElement>(".gallery-scene"),arts=gsap.utils.toArray<HTMLElement>(".artwork"),texts=gsap.utils.toArray<HTMLElement>(".scene-copy");
-const update=(p:number)=>{if(barRef.current)barRef.current.style.transform="scaleX("+p+")";if(countRef.current)countRef.current.textContent=works[Math.min(3,Math.floor(p*4))].n;arts.forEach((el,i)=>el.classList.toggle("active-artwork",i===Math.min(3,Math.floor(p*4))));};
-if(reduce){ScrollTrigger.create({trigger:root,start:"top top",end:"bottom bottom",onUpdate:s=>{const a=Math.min(3,Math.floor(s.progress*4));scenes.forEach((el,i)=>gsap.set(el,{autoAlpha:i===a?1:0}));update(s.progress);}});return;}
-const tl=gsap.timeline({scrollTrigger:{trigger:root,start:"top top",end:"bottom bottom",scrub:1,invalidateOnRefresh:true,onUpdate:s=>update(s.progress)}});
-scenes.forEach((scene,i)=>{const start=i/4,end=(i+1)/4,dir=i%2===0?1:-1;tl.fromTo(scene,{autoAlpha:0},{autoAlpha:1,duration:.035},start);tl.fromTo(arts[i],{scale:1.16,xPercent:dir*8,yPercent:8,rotate:dir*3},{scale:1,xPercent:0,yPercent:0,rotate:0,duration:.22,ease:"power2.out"},start);tl.fromTo(texts[i],{autoAlpha:0,x:dir*-65,y:38,rotate:dir*-1.5},{autoAlpha:1,x:0,y:0,rotate:0,duration:.13,ease:"power2.out"},start+.035);tl.to(arts[i],{scale:1.13,xPercent:dir*-7,yPercent:-5,rotate:dir*-2.2,duration:.23,ease:"none"},start+.22);if(i<3){tl.to(texts[i],{autoAlpha:0,y:-28,x:dir*35,duration:.08,ease:"none"},end-.085);tl.to(scene,{autoAlpha:0,duration:.035},end-.015);}});
-},root);
-const pointer=(e:PointerEvent)=>{if(reduce||e.pointerType==="touch")return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;gsap.to(".gallery-atmosphere",{x:x*22,y:y*18,duration:1.1,ease:"power3.out",overwrite:true});gsap.to(".active-artwork",{x:x*-13,y:y*-10,rotateY:x*2.4,rotateX:y*-2.2,duration:1.2,ease:"power3.out",overwrite:true});};
-window.addEventListener("pointermove",pointer,{passive:true});const refresh=()=>ScrollTrigger.refresh();requestAnimationFrame(refresh);window.addEventListener("load",refresh,{once:true});
-return()=>{window.removeEventListener("pointermove",pointer);window.removeEventListener("load",refresh);ctx.revert();};},[]);
-return <main className="museum"><header className="museum-header"><div className="museum-brand"><span className="brand-symbol">✳</span><span>MYTHOS <i>—</i> A MUSEUM OF MYTH</span></div><div className="museum-progress"><span ref={countRef}>01</span><i><b ref={barRef}/></i><span>04</span></div></header>
-<section className="gallery-scroll" ref={rootRef} aria-label="A moving collection of classical mythology paintings"><div className="gallery-stage"><div className="gallery-atmosphere" aria-hidden="true"><div className="ambient-orb orb-one"/><div className="ambient-orb orb-two"/><div className="ambient-dust"/><div className="gallery-halo"/></div><div className="gallery-scenes">
-{works.map((w,i)=><article className={"gallery-scene scene-"+w.side+" scene-"+w.id} key={w.id}><div className={"artwork artwork-"+w.shape+(i===0?" active-artwork":"")}><div className="artwork-mat"><img src={w.image} alt={w.alt}/></div><div className="artwork-shadow"/></div><div className="scene-copy"><div className="scene-number">{w.n}</div><h1>{w.title}</h1><p className="scene-story">{w.story}</p><div className="scene-credit"><span>{w.artist}</span><span>{w.date}</span></div></div></article>)}
-</div><div className="gallery-signature" aria-hidden="true">THE CLASSICAL WORLD, REIMAGINED</div><div className="scroll-cue" aria-hidden="true"><span>SCROLL TO EXPLORE</span><i/></div></div></section>
-<footer className="museum-footer"><span>MYTHOS</span><p>Stories older than time. Art that never stands still.</p><span>END OF COLLECTION</span></footer></main>;
+
+export default function App() {
+  const rootRef = useRef<HTMLElement>(null);
+  const progressRef = useRef<HTMLSpanElement>(null);
+  const indexRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+
+    const scenes = gsap.utils.toArray<HTMLElement>(".gallery-scene", root);
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReduced) {
+      scenes.forEach((scene) => {
+        scene.style.position = "relative";
+        scene.style.visibility = "visible";
+        scene.style.opacity = "1";
+      });
+      return;
+    }
+
+    const context = gsap.context(() => {
+      const mainArt = gsap.utils.toArray<HTMLElement>(".painting-main", root);
+      const floatA = gsap.utils.toArray<HTMLElement>(".painting-float-a", root);
+      const floatB = gsap.utils.toArray<HTMLElement>(".painting-float-b", root);
+      const copy = gsap.utils.toArray<HTMLElement>(".scene-copy", root);
+
+      gsap.set(scenes, { autoAlpha: 0 });
+      gsap.set(scenes[0], { autoAlpha: 1 });
+
+      const setProgress = (progress: number) => {
+        const active = Math.min(gallery.length - 1, Math.floor(progress * gallery.length));
+        if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`;
+        if (indexRef.current) indexRef.current.textContent = String(active + 1).padStart(2, "0");
+        scenes.forEach((scene, i) => scene.classList.toggle("is-active", i === active));
+      };
+
+      gsap.set(copy[0], { autoAlpha: 1, y: 0 });
+      gsap.set(copy.slice(1), { autoAlpha: 0, y: 34 });
+
+      const timeline = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: root,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 1.15,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => setProgress(self.progress)
+        }
+      });
+
+      gallery.forEach((_, i) => {
+        const start = i;
+        timeline.fromTo(mainArt[i],
+          { x: 105, y: 72, rotation: 5, scale: 1.13 },
+          { x: -78, y: -54, rotation: -4.5, scale: 0.94, duration: 1 },
+          start
+        );
+        timeline.fromTo(floatA[i],
+          { x: -76, y: 86, rotation: -13, scale: 0.76, autoAlpha: 0.72 },
+          { x: 84, y: -72, rotation: 9, scale: 1.02, autoAlpha: 1, duration: 1 },
+          start
+        );
+        timeline.fromTo(floatB[i],
+          { x: 72, y: -82, rotation: 12, scale: 1.06, autoAlpha: 0.92 },
+          { x: -90, y: 88, rotation: -9, scale: 0.78, autoAlpha: 0.68, duration: 1 },
+          start
+        );
+
+        if (i > 0) {
+          timeline.to(scenes[i - 1], { autoAlpha: 0, duration: 0.2 }, start - 0.12);
+          timeline.to(scenes[i], { autoAlpha: 1, duration: 0.2 }, start - 0.12);
+          timeline.fromTo(copy[i],
+            { autoAlpha: 0, y: 42 },
+            { autoAlpha: 1, y: 0, duration: 0.26, ease: "power2.out" },
+            start - 0.1
+          );
+        }
+      });
+
+      setProgress(0);
+    }, root);
+
+    const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return;
+      const x = event.clientX / window.innerWidth - 0.5;
+      const y = event.clientY / window.innerHeight - 0.5;
+      gsap.to(".museum-glow", {
+        x: x * 28, y: y * 22, duration: 1.4, ease: "power3.out", overwrite: true
+      });
+      gsap.to(".is-active .painting img", {
+        x: x * 9, y: y * 8, rotationY: x * 2.4, rotationX: y * -2,
+        duration: 1.2, ease: "power3.out", overwrite: true
+      });
+    };
+
+    const refresh = () => ScrollTrigger.refresh();
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("load", refresh, { once: true });
+    document.fonts?.ready.then(refresh);
+    requestAnimationFrame(refresh);
+
+    return () => {
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("load", refresh);
+      context.revert();
+    };
+  }, []);
+
+  return (
+    <main className="mythos">
+      <header className="museum-header">
+        <div className="museum-brand"><span className="brand-mark">✳</span><span>MYTHOS</span></div>
+        <div className="museum-progress"><span ref={indexRef}>01</span><i><b ref={progressRef} /></i><span>04</span></div>
+      </header>
+
+      <section className="gallery-scroll" ref={rootRef} aria-label="An immersive gallery of classical mythology">
+        <div className="gallery-stage">
+          <div className="museum-glow" aria-hidden="true" />
+          <div className="gallery-grain" aria-hidden="true" />
+          <div className="gallery-scenes">
+            {gallery.map((scene, i) => (
+              <article className={`gallery-scene ${scene.id} ${scene.copy} ${i === 0 ? "is-active" : ""}`} key={scene.id}>
+                <div className="painting-field" aria-hidden="true">
+                  {scene.paintings.map((painting) => (
+                    <div className={`painting painting-${painting.role}`} key={painting.role}>
+                      <img
+                        src={painting.src}
+                        alt={painting.alt}
+                        loading={i === 0 ? "eager" : "lazy"}
+                        fetchPriority={i === 0 && painting.role === "main" ? "high" : "auto"}
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </div>
+                  ))}
+                </div>
+                <div className="scene-copy">
+                  <h1>{scene.title}</h1>
+                  <p>{scene.story}</p>
+                  <div className="art-credit">{scene.artist}<span>{scene.date}</span></div>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="light-orbit orbit-one" aria-hidden="true" />
+          <div className="light-orbit orbit-two" aria-hidden="true" />
+        </div>
+      </section>
+
+      <footer className="museum-outro">
+        <div>MYTHOS</div>
+        <h2>THE STORIES<br /><em>NEVER END.</em></h2>
+      </footer>
+    </main>
+  );
 }
