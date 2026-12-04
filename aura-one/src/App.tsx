@@ -201,6 +201,23 @@ export default function App() {
           { autoAlpha: 1, y: 0, filter: "blur(0px)", ease: "power2.out",
             scrollTrigger: { trigger: scene, start: "top 72%", end: "top 30%", scrub: .8 } }
         );
+        if (index === 1) {
+          const bloom = scene.querySelector<HTMLElement>(".ink-bloom-layer");
+          const wash = bloom?.querySelector<HTMLElement>(".ink-wash");
+          const rings = bloom?.querySelector<SVGElement>(".ink-rings");
+          const spark = bloom?.querySelector<HTMLElement>(".ink-spark");
+          if (bloom && wash && rings && spark) {
+            const bloomTl = gsap.timeline({
+              scrollTrigger: { trigger: scene, start: "top 98%", end: "top 12%", scrub: 1.05 }
+            });
+            bloomTl.fromTo(wash, { autoAlpha: 0, scale: .7 }, { autoAlpha: .56, scale: 1.15, duration: .34, ease: "power2.in" }, 0);
+            bloomTl.to(wash, { autoAlpha: 0, scale: 1.55, duration: .58, ease: "power2.out" }, .34);
+            bloomTl.fromTo(rings, { autoAlpha: 0, scale: .42, rotation: -18 }, { autoAlpha: .82, scale: 1.8, rotation: 22, duration: .92, ease: "power2.out" }, .06);
+            bloomTl.to(rings, { autoAlpha: 0, duration: .2, ease: "power1.out" }, .82);
+            bloomTl.fromTo(spark, { autoAlpha: 0, scale: .35, rotation: -45 }, { autoAlpha: .9, scale: 1, rotation: 0, duration: .52, ease: "back.out(1.8)" }, .22);
+            bloomTl.to(spark, { autoAlpha: 0, scale: .8, duration: .3 }, .68);
+          }
+        }
         gsap.to(copy, {
           autoAlpha: 0, y: -32, filter: "blur(5px)", ease: "power1.in",
           scrollTrigger: { trigger: scene, start: "bottom 58%", end: "bottom 12%", scrub: .8 }
@@ -358,6 +375,19 @@ export default function App() {
                 </div>
               </div>
             </div>
+          </div>
+            {index === 1 && (
+              <div className="ink-bloom-layer" aria-hidden="true">
+                <div className="ink-wash" />
+                <svg className="ink-rings" viewBox="0 0 900 900" focusable="false">
+                  <circle cx="450" cy="450" r="165" />
+                  <circle cx="450" cy="450" r="235" />
+                  <circle cx="450" cy="450" r="315" />
+                  <path d="M450 58V842M58 450H842M173 173L727 727M727 173L173 727" />
+                </svg>
+                <span className="ink-spark">✳</span>
+              </div>
+            )}
           </section>
         ))}
       </div>
