@@ -148,3 +148,29 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .stage-canvas { position: absolute; inset: 0; }
   .stage-bottomline { position: relative; inset: auto; margin-top: 20px; }
 }
+
+
+.stage-hero {
+  position: absolute; z-index: 4; left: clamp(24px, 7vw, 112px); top: 50%;
+  width: min(410px, 34vw); transform: translateY(-50%); pointer-events: none;
+}
+.stage-hero h1 {
+  margin: 30px 0 22px; max-width: 700px; font-size: clamp(66px, 9.4vw, 136px);
+  line-height: .82; letter-spacing: -.095em; font-weight: 800;
+}
+.stage-hero h1 span { display: block; color: #a5a49d; }
+.stage-hero .hero-bottom { display: block; margin-top: 34px; }
+.stage-hero .hero-bottom p { max-width: 320px; }
+.stage-hero .scroll-cue { margin-top: 27px; }
+
+@media (max-width: 760px) {
+  .stage-hero {
+    left: 22px; right: 22px; top: 105px; width: auto; max-width: 430px;
+    transform: none; text-align: left;
+  }
+  .stage-hero h1 { margin: 19px 0 12px; font-size: clamp(58px, 15.5vw, 88px); }
+  .stage-hero .hero-bottom { margin-top: 16px; }
+  .stage-hero .hero-bottom p { max-width: 270px; font-size: 12px; }
+  .stage-hero .scroll-cue { margin-top: 16px; }
+  .story-copy { bottom: 62px; }
+}
