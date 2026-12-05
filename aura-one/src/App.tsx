@@ -5,6 +5,13 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const radialOrigins = [
+  { left: "17%", top: "27%" },
+  { left: "81%", top: "24%" },
+  { left: "26%", top: "78%" },
+  { left: "84%", top: "72%" }
+];
+
 const gallery = [
   {
     id: "creation", nav: "Creation", title: <>THE FIRST<br /><em>BREATH.</em></>,
@@ -121,10 +128,18 @@ export default function App() {
           }
         );
         if (orbit) {
-          gsap.fromTo(orbit,
-            { autoAlpha: 0, scale: .42, rotation: index % 2 === 0 ? -24 : 24 },
-            { autoAlpha: .34, scale: 1.72, rotation: index % 2 === 0 ? 22 : -22, ease: "none",
-              scrollTrigger: { trigger: scene, start: "top 94%", end: "top 18%", scrub: 1.1, invalidateOnRefresh: true } }
+          const radial = gsap.timeline({
+            scrollTrigger: {
+              trigger: scene, start: "top 96%", end: "top 14%",
+              scrub: 1.05, invalidateOnRefresh: true
+            }
+          });
+          radial.fromTo(orbit,
+            { autoAlpha: 0, scale: .18, rotation: index % 2 === 0 ? -32 : 32 },
+            { autoAlpha: .52, scale: 1.12, rotation: index % 2 === 0 ? 8 : -8, duration: .48, ease: "none" }, 0
+          );
+          radial.to(orbit,
+            { autoAlpha: 0, scale: 2.55, rotation: index % 2 === 0 ? 48 : -48, duration: .52, ease: "none" }, .48
           );
         }
         gsap.fromTo(image,
@@ -259,7 +274,11 @@ export default function App() {
                 }
               }}
             >
-              <div className="scene-radial-orbit" aria-hidden="true" />
+              <div
+                className="scene-radial-orbit"
+                aria-hidden="true"
+                style={radialOrigins[index]}
+              />
               <div className="scene-flip-card">
                 <div className="folio-face folio-front" aria-hidden={selectedArtworkId === scene.id} inert={selectedArtworkId === scene.id}>
               <div className="scene-paper-stack" aria-hidden="true">
