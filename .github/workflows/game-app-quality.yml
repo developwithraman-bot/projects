@@ -1,4 +1,4 @@
-name: Game app quality gate
+name: Emberfall landing page quality gate
 
 on:
   push:
@@ -16,8 +16,8 @@ permissions:
   contents: read
 
 jobs:
-  game-check:
-    name: Validate EMBERFALL browser game
+  landing-check:
+    name: Validate EMBERFALL landing page
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -27,9 +27,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check game JavaScript syntax
-        run: node --check public/game.js
-      - name: Check required game files
-        run: test -s public/index.html && test -s public/style.css && test -s wrangler.jsonc
-      - name: Smoke test gameplay controls
+      - name: Check required landing-page files
+        run: test -s public/index.html && test -s public/style.css && test -s public/favicon.svg && test -s wrangler.jsonc
+      - name: Smoke test landing page
         run: node tests/smoke.cjs
