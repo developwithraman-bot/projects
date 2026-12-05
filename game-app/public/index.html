@@ -338,6 +338,7 @@
         </style>
 <title>PARALLAX — A Gravitational Lensing Study</title>
     <!-- PARALLAX restored to pre-scroll-page checkpoint -->
+    <!-- Clear-water UI refraction is rendered by the lightweight MIT-inspired WebGL2 overlay below. -->
 </head>
     <body>
 
@@ -3520,7 +3521,7 @@ fragColor=vec4(result,coverage);}
     const els=document.querySelectorAll("#scene-controls button,#mobile-upload,#edge-ui .edge-note small,#export-panel,#export-panel .export-action");let count=0;
     for(const el of els){if(count>=12)break;const cs=getComputedStyle(el),r=el.getBoundingClientRect();if(cs.display==="none"||cs.visibility==="hidden"||parseFloat(cs.opacity||"1")<.04||r.width<1||r.height<1)continue;
       const i=count*4;rects[i]=r.left*dpr;rects[i+1]=r.top*dpr;rects[i+2]=r.width*dpr;rects[i+3]=r.height*dpr;
-      params[i]=Math.min(parseFloat(cs.borderTopLeftRadius)||0,r.width*.5,r.height*.5)*dpr;params[i+1]=1.35*dpr;params[i+2]=.045;params[i+3]=1.65*dpr;count++;}
+      params[i]=Math.min(parseFloat(cs.borderTopLeftRadius)||0,r.width*.5,r.height*.5)*dpr;params[i+1]=1.8*dpr;params[i+2]=.12;params[i+3]=1.5*dpr;count++;}
     gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);if(!count)return;gl.useProgram(program);gl.bindVertexArray(vao);gl.uniform1i(countLoc,count);gl.uniform4fv(rectLoc,rects);gl.uniform4fv(paramLoc,params);gl.drawArrays(gl.TRIANGLES,0,3);
   }
   resize();addEventListener("resize",resize,{passive:true});document.addEventListener("visibilitychange",()=>{if(!document.hidden)lastCapture=0;});requestAnimationFrame(frame);
