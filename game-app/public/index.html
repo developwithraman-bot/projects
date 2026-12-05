@@ -2799,79 +2799,6 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             at(t, nt(r)),
             t.depthKind = "brightness"
         }
-        // Gargantua uses the same authored relief field as the earlier procedural
-        // renderer. Keep the source photo's RGB untouched; only define particle Z.
-        function gargantuaRelief(t) {
-            const {iw: width, ih: height, ox, oy, rgba} = t;
-            const size = r;
-            const smooth = (a, b, x) => {
-                const q = u((x - a) / (b - a), 0, 1);
-                return q * q * (3 - 2 * q);
-            };
-            const tilt = -.17;
-            const ct = Math.cos(tilt), st = Math.sin(tilt);
-            t.near.fill(0);
-
-            for (let row = 0; row < height; row++) {
-                const y0 = (height * .5 - (row + .5)) * 2 / width;
-                for (let col = 0; col < width; col++) {
-                    const pixel = (row + oy) * size + col + ox;
-                    const p = pixel * 4;
-                    if (rgba[p + 3] < 8) continue;
-
-                    const x0 = (col + .5) / width * 2 - 1;
-                    const x = x0 * ct - y0 * st;
-                    const y = x0 * st + y0 * ct;
-                    const radius = Math.hypot(x, y);
-                    const angle = Math.atan2(y, x);
-                    const plane = y - .018;
-
-                    // Mirror the previous Gargantua generator's accretion/lensing relief.
-                    const noise = K(x * 10 + 2, y * 15 - 1, 4);
-                    const turbulence = .72 + .28 * noise;
-                    const spiral = .5 + .5 * Math.sin(
-                        angle * 7 - radius * 43 + K(x * 19, y * 21, 3) * 3.2
-                    );
-                    const filaments = .5 + .5 * Math.sin(
-                        x * 31 + K(x * 11 + 3, y * 8, 3) * 4.2 + angle * 2
-                    );
-
-                    const diskWidth = .016 + .024 * Math.exp(-Math.pow(x / .43, 2));
-                    const diskCore = Math.exp(-Math.pow(plane / diskWidth, 2));
-                    const diskHalo = Math.exp(-Math.pow(plane / .082, 2));
-                    const diskFade = 1 - smooth(.76, 1.1, Math.abs(x));
-                    const disk = diskCore * diskFade * turbulence * (.78 + .32 * spiral);
-                    const warmDust = diskHalo * diskFade * (.16 + .25 * filaments) * (.7 + .3 * noise);
-                    const hotFilaments = diskCore * diskFade * spiral * filaments;
-
-                    const upperR = Math.hypot(x, (y - .205) / .92);
-                    const upperArc = Math.exp(-Math.pow((upperR - .255) / .022, 2)) *
-                        smooth(-.02, .12, y) * (1 - smooth(.18, .29, Math.abs(x)));
-                    const upperGlow = Math.exp(-Math.pow((upperR - .255) / .071, 2)) *
-                        smooth(0, .13, y) * (1 - smooth(.2, .35, Math.abs(x)));
-                    const lowerR = Math.hypot(x, (y + .205) / .86);
-                    const lowerArc = .86 * Math.exp(-Math.pow((lowerR - .255) / .022, 2)) *
-                        smooth(0, .12, -y) * (1 - smooth(.17, .29, Math.abs(x)));
-                    const lowerGlow = .38 * Math.exp(-Math.pow((lowerR - .255) / .06, 2)) *
-                        smooth(0, .12, -y);
-                    const photon = Math.exp(-Math.pow((radius - .188) / .0105, 2));
-
-                    // The event horizon sits behind the disk; the bright disk and lensed arcs
-                    // receive the raised depth, just as they did in the original procedural model.
-                    if (radius < .178 && Math.abs(plane) > .025) {
-                        t.near[pixel] = .004;
-                        continue;
-                    }
-
-                    const diskDepth = .14 + .76 * disk + .2 * warmDust + .08 * hotFilaments;
-                    const lensDepth = .82 * upperArc + .68 * lowerArc +
-                        .22 * upperGlow + .14 * lowerGlow;
-                    t.near[pixel] = Math.max(.1 + .58 * photon, diskDepth, lensDepth);
-                }
-            }
-            t.depthKind = "gargantua-geometry";
-            t.gargantuaDepth = !0;
-        }
         function it(t, e, n, o) {
             const {iw: a, ih: r} = t
               , i = ot(t)
@@ -3029,7 +2956,7 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             }
         }
         function pt(t) {
-            if ("ready" !== lt.state || !t.src || t.gargantuaDepth)
+            if ("ready" !== lt.state || !t.src)
                 return;
             const e = lt.spec
               , n = t.src.width
@@ -3192,10 +3119,7 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
                     f.pics = f.pics.filter((t => !t.demo)),
                     f.cur = -1
                 }
-                if ("Gargantua's Afterlight.webp" === t.name)
-                    gargantuaRelief(e);
-                else
-                    rt(e);
+                rt(e);
                 e.form = G(e),
                 f.pics.push(e),
                 a || f.cur < 0 ? (a = !1,
