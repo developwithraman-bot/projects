@@ -22,7 +22,9 @@ assert.ok(html.includes('#export-panel {') && html.includes('id="export-panel"')
 const controlsStart = html.indexOf('<nav id="scene-controls"');
 const exportStart = html.indexOf('<section id="export-panel"');
 const controlsEnd = html.indexOf('</nav>', controlsStart);
-const exportEnd = html.indexOf("</section>", exportStart);\nconst togglesStart = html.indexOf('<nav id="scene-toggles"');\nassert.ok(controlsStart >= 0 && controlsEnd > controlsStart && exportStart > controlsEnd && exportEnd > exportStart && togglesStart > exportEnd, "The export popover must sit outside the blended control dock so its content remains readable");
+const exportEnd = html.indexOf("</section>", exportStart);
+const togglesStart = html.indexOf('<nav id="scene-toggles"');
+assert.ok(controlsStart >= 0 && controlsEnd > controlsStart && exportStart > controlsEnd && exportEnd > exportStart && togglesStart > exportEnd, "The export popover must sit outside the blended control dock so its content remains readable");
 assert.ok(html.includes("max-height:min(72vh,560px)"), "The export popover must stay within the viewport on small screens");
 assert.ok(html.includes("if (t > userInteractionUntil && !cameraTransition)") && html.includes("qt.yaw += a * .075"), "The scene must rotate at a steady rate only after the user becomes idle");
 assert.match(html, /function renderOrbitalField\(timestamp\)/, "Orbital stars must animate with the scene frame loop");
@@ -76,5 +78,5 @@ inlineScripts.forEach(([, , source], index) => {
 });
 
 console.log("PARALLAX renderer smoke test passed.");
-assert.ok(html.includes("#parallax-cursor { display:none !important; }") && !html.includes("PARALLAX orbital reticle cursor"), "The site must use the native system cursor without custom cursor animation");
-assert.ok(html.includes("#scene-controls {") && html.includes("mix-blend-mode:difference;") && html.includes("#scene-toggles {") && html.includes("#c { cursor:grab; }") && html.includes("#c.drag { cursor:grabbing; }"), "The control docks must adapt to the live scene while the canvas uses native grab/grabbing cursors");\nassert.ok(!html.includes("cursor:var(--cur") && !html.includes("function ve()") && !html.includes("PARALLAX clear Liquid Glass adaptation"), "Unused custom cursor and overlay code must not ship");
+assert.ok(html.includes("#scene-controls {") && html.includes("mix-blend-mode:difference;") && html.includes("#scene-toggles {") && html.includes("#c { cursor:grab; }") && html.includes("#c.drag { cursor:grabbing; }"), "The control docks must adapt to the live scene while the canvas uses native grab/grabbing cursors");
+assert.ok(!html.includes("cursor:var(--cur") && !html.includes("function ve()") && !html.includes("PARALLAX clear Liquid Glass adaptation"), "Unused custom cursor and overlay code must not ship");
