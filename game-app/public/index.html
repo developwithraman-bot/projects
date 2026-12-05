@@ -169,6 +169,10 @@ html[data-paper="light"] #edge-ui .edge-index::before {background:linear-gradien
     color:rgba(255,255,255,1);background:transparent!important;
     border:0!important;outline:none;box-shadow:none!important;opacity:.72;
 }
+#scene-controls button:focus-visible svg,#mobile-upload:focus-visible svg,
+#scene-toggles button:focus-visible svg {
+    opacity:1;transform:scale(1.12);filter:drop-shadow(0 0 4px currentColor);
+}
 #mobile-upload {display:inline-flex;cursor:pointer;}
 #scene-toggles {
     position:fixed;z-index:6;mix-blend-mode:difference;top:max(22px,env(safe-area-inset-top));
@@ -301,7 +305,7 @@ html, body, body * { cursor:none !important; }
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v3h16v-3"/></svg><span>Export</span>
         </button>
     </nav>
-    <section id="export-panel" aria-label="Export image and source">
+    <section id="export-panel" aria-label="Export image and source" aria-hidden="true" inert>
         <p class="export-kicker">PARALLAX / DATA EXTRACTION</p>
         <h2 class="export-title">Take the field with you.</h2>
         <button class="export-action" id="export-ply" type="button"><strong>Export 3D point cloud ↗</strong><span>PLY · vertex positions + monochrome colour data</span></button>
@@ -3061,6 +3065,9 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
         addEventListener("keydown", (t => {
             if (t.metaKey || t.ctrlKey || t.altKey)
                 return;
+            const target = t.target instanceof Element ? t.target : null;
+            if (target && target.closest("button,a,label,[role='button'],input:not([type=range]),textarea,select,[contenteditable='true']"))
+                return;
             let e = t.target.matches && t.target.matches("input[type=range]");
             const n = /^Key[A-Z]$/.test(t.code) ? t.code.slice(3).toLowerCase() : /^Digit\d$/.test(t.code) ? t.code.slice(5) : t.key.toLowerCase();
             if (e && !/^(arrow|home|end|page)/.test(n) && (t.target.blur(),
@@ -3230,8 +3237,12 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             p("THIS BROWSER CANNOT DRAW GATHER (WEBGL 2 IS OFF OR MISSING)");
         // Model-only controls: press O to choose images, or drop image files onto the canvas.
         addEventListener("keydown", event => {
-            if (event.key.toLowerCase() === "o" && !event.repeat &&
-                !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "")) {
+            const active = document.activeElement;
+            const controlHasFocus = !!active && (
+                active.matches?.("input,textarea,select,button,a,label,[role='button'],[contenteditable='true']") ||
+                active.isContentEditable
+            );
+            if (event.key.toLowerCase() === "o" && !event.repeat && !controlHasFocus) {
                 event.preventDefault();
                 o("fileImg").click();
             }
@@ -3273,22 +3284,32 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             y("PARALLAX CONVERSION SOURCE EXPORTED");
         }
         const exportToggle = document.getElementById("export-toggle"), exportPanel = document.getElementById("export-panel");
-        const closeExportPanel = () => {
-            exportPanel && exportPanel.classList.remove("open");
+        const closeExportPanel = (restoreFocus = false) => {
+            if (exportPanel) {
+                exportPanel.classList.remove("open");
+                exportPanel.setAttribute("aria-hidden", "true");
+                exportPanel.inert = true;
+            }
             exportToggle && exportToggle.setAttribute("aria-expanded", "false");
+            if (restoreFocus && exportToggle) exportToggle.focus();
         };
         if (exportToggle && exportPanel) {
+            exportPanel.inert = true;
             exportToggle.addEventListener("click", () => {
                 const open = !exportPanel.classList.contains("open");
                 exportPanel.classList.toggle("open", open);
+                exportPanel.setAttribute("aria-hidden", String(!open));
+                exportPanel.inert = !open;
                 exportToggle.setAttribute("aria-expanded", String(open));
             });
             document.addEventListener("pointerdown", event => {
                 if (!exportPanel.contains(event.target) && !exportToggle.contains(event.target)) closeExportPanel();
             });
-            document.addEventListener("keydown", event => { if (event.key === "Escape") closeExportPanel(); });
-            document.getElementById("export-ply").addEventListener("click", () => { exportCurrentPointCloud(); closeExportPanel(); });
-            document.getElementById("export-source").addEventListener("click", () => { exportConversionSource(); closeExportPanel(); });
+            document.addEventListener("keydown", event => {
+                if (event.key === "Escape" && exportPanel.classList.contains("open")) closeExportPanel(true);
+            });
+            document.getElementById("export-ply").addEventListener("click", () => { exportCurrentPointCloud(); closeExportPanel(true); });
+            document.getElementById("export-source").addEventListener("click", () => { exportConversionSource(); closeExportPanel(true); });
         }
         const mobileImport = document.getElementById("mobile-upload");
         if (mobileImport) mobileImport.addEventListener("keydown", event => {
