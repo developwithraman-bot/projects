@@ -162,9 +162,8 @@ html[data-paper="light"] #edge-ui .edge-index::before {background:linear-gradien
     display:block;width:19px;height:19px;flex:0 0 19px;fill:none;
     stroke:#fff;color:#fff;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;opacity:.94;
 }
-#scene-controls button span,#mobile-upload span,#scene-toggles button span,
-#scene-toggles .toggle-state {display:none!important;}
-#scene-toggles .toggle-state {display:none!important;}
+#scene-controls button span,#mobile-upload span,#scene-toggles button span {display:none!important;}
+#scene-toggles .toggle-state { display:none !important; }
 #scene-controls button:hover,#scene-controls button:focus-visible,
 #mobile-upload:hover,#mobile-upload:focus-visible,
 #scene-toggles button:hover,#scene-toggles button:focus-visible {
@@ -243,7 +242,7 @@ html[data-paper="light"] #drop {
 @media (prefers-reduced-motion:reduce) {
     #scene-controls button,#mobile-upload,#scene-toggles button,#drop {transition:none!important;}
 }
-html,body,body * {cursor:none!important;}
+html, body, body * { cursor:none !important; }
 #parallax-crosshair {
     position:fixed;left:0;top:0;z-index:9999;width:40px;height:40px;
     pointer-events:none;opacity:0;transform:translate3d(-50%,-50%,0) scale(.9);
