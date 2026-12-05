@@ -3125,8 +3125,8 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
                 "<circle cx='20' cy='20' r='1.8' fill='" + foreground + "'/>" +
                 "</svg>";
             const url = svg => "url(\"data:image/svg+xml," + encodeURIComponent(svg) + "\")";
-            document.documentElement.style.setProperty("--cur", url(normal) + " 20 20, crosshair");
-            document.documentElement.style.setProperty("--grab", url(grabbing) + " 20 20, grabbing");
+            document.documentElement.style.setProperty("--cur", "pointer");
+            document.documentElement.style.setProperty("--grab", "grabbing");
         }
         let Me = "";
         function be() {
