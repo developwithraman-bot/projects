@@ -3190,33 +3190,36 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
               , n = f.pics[f.cur]
               , a = "light" === t
               , r = ++kt.run;
-            if (n && n.form) {
-                const t = n.form;
-                n.form = G(n),
-                C(t),
-                z(n.form, "swarm", 2, !0, .2),
-                le(2)
+
+            // Rebuild every picture from its existing depth buffer in one pass.
+            // The model-derived near map stays untouched; only the paper/ink
+            // colour interpretation changes between appearances.
+            for (const pic of f.pics.slice()) {
+                if (!pic.form)
+                    continue;
+                const previous = pic.form;
+                const next = G(pic);
+                pic.form = next;
+                if (pic === n) {
+                    C(previous);
+                    z(next, "swarm", 2, !0, .2);
+                    le(2);
+                } else {
+                    X(pic, next);
+                }
             }
+
             kt.from = a ? 0 : 1,
             kt.to = a ? 1 : 0,
             kt.t0 = e + .2,
             kt.dur = .8,
             setTimeout(( () => {
-                r === kt.run && (document.documentElement.dataset.paper = t,
-                he = null)
-            }
-            ), 600),
-            o("paper").setAttribute("aria-pressed", a),
-            (async () => {
-                await new Promise((t => setTimeout(t, 2200)));
-                for (const t of f.pics.slice()) {
-                    if (r !== kt.run)
-                        return;
-                    t.form && t.form.ink !== a && f.pics.includes(t) && (X(t, G(t)),
-                    await new Promise((t => setTimeout(t, 80))))
+                if (r === kt.run) {
+                    document.documentElement.dataset.paper = t;
+                    he = null;
                 }
-            }
-            )()
+            }), 600),
+            o("paper").setAttribute("aria-pressed", a)
         }
         function Lt(t) {
             f.bits = t,
