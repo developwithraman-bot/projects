@@ -422,24 +422,28 @@
             }
 
 
-            /* One cursor only: the custom crosshair replaces the native pointer over the scene. */
-            #c { cursor:none; }
+            /* One global cursor: custom crosshair follows the pointer across the scene and every control. */
+            html, body, body * { cursor:none !important; }
             #parallax-crosshair {
-                position:fixed; left:0; top:0; z-index:9; width:34px; height:34px;
-                pointer-events:none; opacity:0; transform:translate3d(-50%,-50%,0) scale(.82);
+                position:fixed; left:0; top:0; z-index:9999; width:36px; height:36px;
+                pointer-events:none; opacity:0; transform:translate3d(-50%,-50%,0) scale(.9);
                 transition:opacity .16s ease,transform .2s cubic-bezier(.2,.8,.2,1);
                 mix-blend-mode:difference; color:#fff; will-change:transform,left,top;
             }
             #parallax-crosshair.visible { opacity:1; transform:translate3d(-50%,-50%,0) scale(1); }
-            #parallax-crosshair.hovered { transform:translate3d(-50%,-50%,0) scale(1.16); }
+            #parallax-crosshair.hovered { transform:translate3d(-50%,-50%,0) scale(1.18); }
+            #parallax-crosshair svg { display:block; width:100%; height:100%; transform-origin:50% 50%; animation:parallax-crosshair-turn 8s linear infinite; }
             #parallax-crosshair .crosshair-ring { fill:none; stroke:currentColor; stroke-width:1.25; }
-            #parallax-crosshair .crosshair-slash { stroke:currentColor; stroke-width:1.35; stroke-linecap:round; }
+            #parallax-crosshair .crosshair-slash { stroke:currentColor; stroke-width:1.45; stroke-linecap:round; }
             #parallax-crosshair .crosshair-dot { fill:currentColor; opacity:0; transition:opacity .12s ease; }
             #parallax-crosshair.holding .crosshair-dot { opacity:1; }
-            #scene-controls button,#mobile-upload,#scene-toggles button,#export-panel .export-action { cursor:pointer; mix-blend-mode:normal; }
-            #export-panel .export-action svg { stroke:currentColor; color:inherit; mix-blend-mode:normal; }
+            @keyframes parallax-crosshair-turn { to { transform:rotate(360deg); } }
+            @media (pointer:coarse) {
+                html, body, body * { cursor:auto !important; }
+                #parallax-crosshair { display:none; }
+            }
             @media (prefers-reduced-motion:reduce) {
-                #parallax-crosshair,#parallax-crosshair .crosshair-dot { transition:none; }
+                #parallax-crosshair,#parallax-crosshair svg,#parallax-crosshair .crosshair-dot { transition:none; animation:none; }
             }
 </style>
 <title>PARALLAX — A Gravitational Lensing Study</title>
@@ -451,7 +455,7 @@
     <div id="parallax-crosshair" aria-hidden="true">
         <svg viewBox="0 0 34 34" width="34" height="34">
             <circle class="crosshair-ring" cx="17" cy="17" r="9.2"></circle>
-            <path class="crosshair-slash" d="M8.1 8.1l3.1 3.1 M23.9 23.9l3.1 3.1 M25.9 8.1l-3.1 3.1 M10.1 23.9l-3.1 3.1"></path>
+            <path class="crosshair-slash" d="M6.3 6.3l2.2 2.2 M27.7 6.3l-2.2 2.2 M6.3 27.7l2.2-2.2 M27.7 27.7l-2.2-2.2"></path>
             <circle class="crosshair-dot" cx="17" cy="17" r="2.1"></circle>
         </svg>
     </div>
@@ -3534,38 +3538,25 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
 
     <script>
         (() => {
-            const scene = document.getElementById("c");
             const cursor = document.getElementById("parallax-crosshair");
-            if (!scene || !cursor) return;
+            if (!cursor || matchMedia("(pointer: coarse)").matches) return;
+            const interactive = "button,a,[role='button'],input,select,textarea,label,[tabindex]:not([tabindex='-1'])";
             const move = event => {
                 cursor.style.left = event.clientX + "px";
                 cursor.style.top = event.clientY + "px";
-            };
-            scene.addEventListener("pointerenter", event => {
-                if (event.pointerType === "touch") return;
-                move(event);
-                cursor.classList.add("visible", "hovered");
-            });
-            scene.addEventListener("pointermove", event => {
-                if (event.pointerType === "touch") return;
-                move(event);
                 cursor.classList.add("visible");
-            });
-            scene.addEventListener("pointerleave", () => {
-                cursor.classList.remove("visible", "hovered", "holding");
-            });
-            scene.addEventListener("pointerdown", event => {
-                if (event.pointerType === "touch") return;
+                const target = event.target instanceof Element ? event.target : null;
+                cursor.classList.toggle("hovered", !!target?.closest(interactive));
+            };
+            document.addEventListener("pointermove", move, { passive:true });
+            document.addEventListener("pointerdown", event => {
                 move(event);
                 cursor.classList.add("holding");
             });
-            window.addEventListener("pointerup", () => {
-                cursor.classList.remove("holding");
-            });
-            window.addEventListener("pointercancel", () => {
-                cursor.classList.remove("holding");
-            });
-            window.addEventListener("blur", () => cursor.classList.remove("visible", "hovered", "holding"));
+            window.addEventListener("pointerup", () => cursor.classList.remove("holding"));
+            window.addEventListener("pointercancel", () => cursor.classList.remove("holding"));
+            document.addEventListener("pointerleave", () => cursor.classList.remove("visible","hovered","holding"));
+            window.addEventListener("blur", () => cursor.classList.remove("visible","hovered","holding"));
         })();
     </script>
 </body>
