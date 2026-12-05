@@ -2005,31 +2005,14 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             Ot = t,
             _t = e
         }
-        addEventListener("orientationchange", ( () => {
-            Ot = 0
-        }
-        )),
-        addEventListener("pageshow", ( () => {
-            Ot = 0
-        }
-        )),
-        setTimeout(( () => {
-            Ot = 0
-        }
-        ), 600);
-        let Ht = 0
-          , Xt = null;
-        const $t = () => {
-            {
-                CW: Ot,
-                CH: _t,
-                top: 0,
-                bottom: 0,
-                side: 0,
-                fit: .96
-            }
-        }
-        ;
+        const $t = () => ({
+            CW: Ot,
+            CH: _t,
+            top: 0,
+            bottom: 0,
+            side: 0,
+            fit: .96
+        });
         function Vt(t, e) {
             const {CW: n, CH: o, top: a, bottom: r, side: i} = e
               , s = Math.max(160, o - r - a)
@@ -3201,15 +3184,6 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             }
             )),
             e("mPlay", ( () => o("play").click())),
-            e("sheetBtn", ( () => {
-                const t = !document.body.classList.contains("sheet");
-                document.body.classList.toggle("sheet", t),
-                o("sheetBtn").setAttribute("aria-expanded", String(t));
-                const e = o("foot").getBoundingClientRect();
-                document.documentElement.style.setProperty("--sheet-h", t ? Math.round(e.height) + "px" : "0px"),
-                Ht = t ? _t - e.top + 8 : 0
-            }
-            ))
         }
         if (o("next").onclick = () => {
             f.everPlayed = !0,
