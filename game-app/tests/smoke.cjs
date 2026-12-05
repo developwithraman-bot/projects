@@ -13,12 +13,17 @@ assert.ok(html.includes('id="glass-overlay"'), "A separate transparent shader la
 assert.ok(html.includes("preserveDrawingBuffer: true"), "The scene frame must remain available for screen-space refraction");
 assert.ok(html.includes("iyinchao/liquid-glass-studio"), "The adapted liquid-glass shader must credit its MIT reference");
 assert.ok(html.includes("float roundedRect"), "The glass shader must use rounded-rectangle signed distance fields");
+assert.ok(html.includes("float edge=exp(-inside/18.0)"), "The glass material must shape refraction across the full rounded surface");
 assert.ok(html.includes("vec2 offset=normal*bend/uResolution"), "The glass shader must refract the captured scene along surface normals");
+assert.ok(html.includes("float edgeReflection=rim*"), "The glass must carry a restrained edge reflection rather than a flat outline");
 assert.ok(html.includes("float red=texture(uScene,uv+offset"), "The glass shader must use channel-separated refraction for dispersion");
 assert.ok(html.includes("result=mix(result,spectrum,rim*.026)"), "Prismatic colour must stay extremely subtle and edge-localized");
 assert.ok(html.includes("background:transparent !important"), "Glass UI surfaces must remain completely transparent");
 assert.ok(html.includes("backdrop-filter:none !important"), "Glass UI must not use CSS blur or frost");
-assert.ok(html.includes("#scene-controls::before { content:none !important; }"), "The unwanted top-right label must remain removed");
+assert.doesNotMatch(html, /#scene-controls::before/, "The retired pseudo-label and its override must stay removed");
+assert.ok(html.includes("position:absolute; z-index:7; top:calc(100% + 12px)"), "The export popover must be anchored inside the controls rather than positioned against the page");
+assert.match(html, /<nav id="scene-controls"[\\s\\S]*?<section id="export-panel"[\\s\\S]*?<\\/section>[\\s\\S]*?<\\/nav>/, "The export popover must remain inside the scene control layer");
+assert.ok(html.includes("max-height:min(72vh,560px)"), "The export popover must stay within the viewport on small screens");
 assert.match(html, /function renderOrbitalField\(timestamp\)/, "Orbital stars must animate with the scene frame loop");
 assert.match(html, /id="recenter-scene"/, "The scene must expose a recenter control");
 assert.match(html, /id="theme-scene"/, "The scene must expose its appearance toggle");
