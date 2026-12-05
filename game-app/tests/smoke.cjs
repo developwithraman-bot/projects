@@ -78,6 +78,8 @@ inlineScripts.forEach(([, , source], index) => {
 });
 
 console.log("PARALLAX renderer smoke test passed.");
-assert.ok(html.includes("#scene-controls {") && html.includes("mix-blend-mode:difference;") && html.includes("#scene-toggles {") && html.includes("#c { cursor:grab; }") && html.includes("#c.drag { cursor:grabbing; }"), "The control docks must adapt to the live scene while retaining native grab/grabbing cursor fallback");
-assert.ok(html.includes('id="parallax-crosshair"') && html.includes('cursor.classList.add("visible", "hovered")') && html.includes('scene.classList.add("drag")') && !html.includes("#c { cursor:none; }"), "The custom crosshair must remain visible without hiding the native cursor fallback");
+assert.ok(html.includes("#scene-controls {") && html.includes("mix-blend-mode:difference;") && html.includes("#scene-toggles {") && html.includes("#c { cursor:none; }") && !html.includes("cursor:grab") && !html.includes("cursor:grabbing"), "The scene must use only the custom crosshair cursor, without a native fallback");
+assert.ok(html.includes('id="parallax-crosshair"') && html.includes('cursor.classList.add("visible", "hovered")') && html.includes('cursor.classList.add("holding")') && !html.includes('scene.classList.add("drag")'), "The single custom crosshair must show on scene hover and a dot while holding");
+const slashPath = html.match(/<path class="crosshair-slash" d="([^"]+)"/)?.[1] || "";
+assert.strictEqual((slashPath.match(/M/g) || []).length, 4, "The crosshair must have exactly four slash marks");
 assert.ok(!html.includes("cursor:var(--cur") && !html.includes("function ve()") && !html.includes("PARALLAX clear Liquid Glass adaptation"), "Unused cursor and overlay code must not ship");
