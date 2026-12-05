@@ -175,15 +175,10 @@
   }
 
   function updateLayoutMode() {
-    const enabled = desktopLayout.matches && !reducedMotion.matches;
-    desktopStoryEnabled = enabled;
-    root.classList.toggle("js-desktop-story", enabled);
-    if (enabled) {
-      readScroll();
-    } else {
-      setActivePanel(-1);
-      if (progressBar) progressBar.style.width = "0%";
-    }
+    // Keep the story in normal document flow: no sticky pinning or stacked text overlays.
+    desktopStoryEnabled = false;
+    root.classList.remove("js-desktop-story");
+    setActivePanel(-1);
     resizeScene();
   }
 
