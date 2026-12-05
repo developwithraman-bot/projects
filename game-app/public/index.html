@@ -2,86 +2,32 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-  <meta name="theme-color" content="#111b1b">
-  <meta name="description" content="EMBERFALL Motocross — ride the wild course, master the hills and chase your best time.">
-  <title>EMBERFALL — Motocross</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10100f">
+  <meta name="description" content="EMBERFALL — a new chapter begins.">
+  <title>EMBERFALL — Hello World</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<main id="game-shell">
-  <canvas id="game" aria-label="EMBERFALL 2D motocross racing game"></canvas>
-  <div class="scene-vignette" aria-hidden="true"></div>
-  <header class="topbar">
-    <a class="wordmark" href="#" aria-label="Emberfall home"><span class="brand-mark">E</span><span>EMBERFALL</span><i>MOTO CLUB</i></a>
-    <div class="topbar-right">
-      <span class="track-label"><span class="live-dot"></span> WILDSIDE CIRCUIT</span>
-      <button id="sound-btn" class="icon-btn" type="button" aria-label="Toggle sound" title="Toggle sound">♫</button>
-      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause race" title="Pause">Ⅱ</button>
-    </div>
-  </header>
-  <section class="race-hud" aria-live="polite">
-    <div class="hud-main">
-      <div class="speed-panel"><span class="hud-label">SPEED</span><div class="speed-line"><strong id="speed">0</strong><small>KM/H</small></div><div class="speed-meter"><i id="speed-fill"></i></div></div>
-      <div class="hud-stat"><span class="hud-label">DISTANCE</span><strong id="distance">0.00 <small>KM</small></strong></div>
-      <div class="hud-stat"><span class="hud-label">SCORE</span><strong id="score">000000</strong></div>
-    </div>
-    <div class="race-meta">
-      <div class="meta-chip"><span class="meta-icon">#</span><span><small>PLACE</small><b id="position">2ND</b></span></div>
-      <div class="meta-chip"><span class="meta-icon">✦</span><span><small>COINS</small><b id="coins">0</b></span></div>
-      <div class="meta-chip"><span class="meta-icon">◷</span><span><small>TIME</small><b id="time">00:00.00</b></span></div>
-      <div class="meta-chip"><span class="meta-icon">BEST</span><span><small>RECORD</small><b id="best">0.00 KM</b></span></div>
-    </div>
-  </section>
-  <div class="course-progress"><span id="progress-fill"></span><i class="progress-marker" id="progress-marker"></i></div>
-  <div class="checkpoint-toast" id="toast" role="status"></div>
-  <section class="intro-screen" id="start-screen">
-    <div class="intro-card">
-      <div class="intro-kicker"><span></span> THE WILDSIDE SERIES · ROUND 01</div>
-      <div class="intro-title">EMBER<span>FALL</span></div>
-      <div class="intro-subtitle">MOTOCROSS / OFF-ROAD RACING</div>
-      <p class="intro-copy">Find your rhythm. Read the terrain. Stay light over the ridges and keep the throttle open.</p>
-      <div class="intro-details">
-        <div><small>THE COURSE</small><b>Wildside Circuit</b></div>
-        <div><small>RACE LENGTH</small><b>1.6 KM</b></div>
-        <div><small>RACE MODE</small><b>Head to head</b></div>
-      </div>
-      <button id="start-btn" class="start-button" type="button">START YOUR RUN <span>↗</span></button>
-      <div class="best-note">YOUR BEST <b id="start-best">—</b></div>
-    </div>
-    <div class="intro-bottom"><span>01 / 01</span><span>DIRT · DUST · DAYLIGHT</span><span>NO SHORTCUTS</span></div>
-  </section>
-  <section class="modal-screen hidden" id="pause-screen">
-    <div class="modal-card">
-      <div class="modal-kicker">RACE CONTROL</div><h2>Take five.</h2>
-      <p>Your bike is waiting right where you left it.</p>
-      <button id="resume-btn" class="start-button" type="button">BACK TO THE TRACK <span>↗</span></button>
-      <button id="restart-btn" class="text-button" type="button">Restart run</button>
-    </div>
-  </section>
-  <section class="modal-screen hidden" id="finish-screen">
-    <div class="modal-card">
-      <div class="modal-kicker" id="finish-kicker">FINISH LINE CROSSED</div><h2 id="finish-title">Clean run.</h2>
-      <p id="finish-copy">The wilds are yours.</p>
-      <div class="finish-stats"><div><small>FINAL SCORE</small><b id="finish-score">0</b></div><div><small>COINS</small><b id="finish-coins">0</b></div><div><small>TIME</small><b id="finish-time">00:00</b></div></div>
-      <button id="again-btn" class="start-button" type="button">RIDE AGAIN <span>↗</span></button>
-    </div>
-  </section>
-  <div class="control-hint" id="control-hint"><b>W / ↑</b> THROTTLE <span>·</span> <b>S / ↓</b> BRAKE <span>·</span> <b>A / ←</b> LEAN BACK <span>·</span> <b>D / →</b> LEAN FORWARD <span>·</span> <b>SPACE</b> HOP</div>
-  <section class="touch-controls" aria-label="Touch racing controls">
-    <div class="touch-group">
-      <button class="touch-button lean" data-control="leanBack" type="button" aria-label="Lean back"><span>↶</span><small>LEAN</small></button>
-      <button class="touch-button lean" data-control="leanForward" type="button" aria-label="Lean forward"><span>↷</span><small>LEAN</small></button>
-      <button class="touch-button hop" data-control="hop" type="button" aria-label="Hop"><span>↑</span><small>HOP</small></button>
-    </div>
-    <div class="touch-group right-group">
-      <button class="touch-button brake" data-control="brake" type="button" aria-label="Brake"><span>−</span><small>BRAKE</small></button>
-      <button class="touch-button throttle" data-control="throttle" type="button" aria-label="Accelerate"><span>＋</span><small>GAS</small></button>
-    </div>
-  </section>
-  <div class="bottom-brand"><span>EF</span> BUILT FOR THE LONG WAY ROUND</div>
-</main>
-<script src="/game.js"></script>
+  <main class="landing">
+    <header class="masthead" aria-label="EMBERFALL">
+      <a class="wordmark" href="/" aria-label="EMBERFALL home">EMBERFALL<span class="wordmark-period">.</span></a>
+      <span class="masthead-note">INDEPENDENT DIGITAL EXPERIMENT</span>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-index"><span class="index-line"></span><span>001 — THE BEGINNING</span></div>
+      <h1 id="hero-title">Hello <span>World</span><span class="title-period">.</span></h1>
+      <p class="hero-caption">A NEW CHAPTER STARTS HERE.</p>
+    </section>
+
+    <footer class="footline">
+      <span>EMBERFALL®</span>
+      <span class="footline-center">BUILT FROM A BLANK CANVAS</span>
+      <span>EST. 2026</span>
+    </footer>
+    <span class="side-index" aria-hidden="true">EF&nbsp; / &nbsp;001</span>
+  </main>
 </body>
 </html>
