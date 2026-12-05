@@ -80,7 +80,15 @@ inlineScripts.forEach(([, , source], index) => {
 console.log("PARALLAX renderer smoke test passed.");
 assert.ok(html.includes("html, body, body * { cursor:none !important; }") && html.includes("#parallax-crosshair {") && !html.includes("#c { cursor:grab; }"), "One custom cursor must replace native cursors across the full interface");
 assert.ok(html.includes("parallax-crosshair-turn") && html.includes("rotate(360deg)") && html.includes("8s linear infinite"), "The cursor rotation must make a steady full revolution");
+assert.match(html, /#parallax-crosshair \{[^}]*width:40px;height:40px/s, "The custom cursor should be slightly larger");
+assert.ok(html.includes('viewBox="0 0 40 40"') && html.includes('d="M7 7L33 33 M33 7L7 33"'), "The cursor diagonals must cross the center and intersect the ring symmetrically");
 assert.ok(html.includes('document.addEventListener("pointermove", move') && html.includes('cursor.classList.toggle("hovered", !!target?.closest(interactive))'), "The custom cursor must follow the pointer and enlarge over controls");
 const slashPath = html.match(/<path class="crosshair-slash" d="([^"]+)"/)?.[1] || "";
-assert.strictEqual((slashPath.match(/M/g) || []).length, 4, "The crosshair must have exactly four separated slash marks");
+assert.strictEqual((slashPath.match(/M/g) || []).length, 2, "The crosshair must use two clean center-crossing diagonal strokes");
+assert.doesNotMatch(html, /#parallax-bg-wordmark|PARALLAX restored to pre-scroll-page checkpoint|Image import is grouped with export/, "Retired wordmark and checkpoint residue must be removed");
+assert.strictEqual((html.match(/addEventListener\("dragover"/g) || []).length, 1, "Image drag-over handling must be registered only once");
+assert.strictEqual((html.match(/addEventListener\("drop"/g) || []).length, 1, "Image drop handling must be registered only once");
+assert.strictEqual((html.match(/#scene-controls\s*\{/g) || []).length, 1, "The scene control dock must have one authoritative style rule");
+assert.strictEqual((html.match(/#scene-toggles\s*\{/g) || []).length, 1, "The display control dock must have one authoritative style rule");
+assert.strictEqual((html.match(/#export-panel\s*\{/g) || []).length, 1, "The export panel must have one authoritative style rule");
 assert.ok(!html.includes("cursor:var(--cur") && !html.includes("function ve()") && !html.includes("PARALLAX clear Liquid Glass adaptation"), "Unused cursor and overlay code must not ship");
