@@ -3,8 +3,6 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-const ModelViewer = "model-viewer" as any;
-
 gsap.registerPlugin(ScrollTrigger);
 
 const gallery = [
@@ -67,10 +65,6 @@ export default function App() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [notesOpen, setNotesOpen] = useState(false);
   const [selectedArtworkId, setSelectedArtworkId] = useState<string | null>(null);
-  const [sculptureAutoRotate, setSculptureAutoRotate] = useState(true);
-  const [sculptureDetailsOpen, setSculptureDetailsOpen] = useState(false);
-  const [sculptureLoadError, setSculptureLoadError] = useState(false);
-  const sculptureRef = useRef<HTMLElement | null>(null);
   const activeArtwork = gallery[activeIndex];
   const noteArtwork = gallery.find((artwork) => artwork.id === selectedArtworkId) ?? activeArtwork;
   const nextArtwork = gallery[(activeIndex + 1) % gallery.length];
@@ -331,51 +325,7 @@ export default function App() {
         <p className="notes-footnote">The artwork remains in view. Close these notes to return to the uninterrupted canvas.</p>
       </aside>
 
-      <footer className="museum-outro">
-        <div className="outro-copy">
-          <div className="outro-kicker"><span>THE MYTHOS COLLECTION</span><i aria-hidden="true">—</i><span>END OF VOLUME I</span></div><h2><span>THE STORIES</span><em>OUTLIVE</em><strong>TIME.</strong></h2>
-          <p>Four visions. Countless lifetimes. The myths remain — waiting to be seen again.</p><a className="revisit-link" href="#top"><span>TURN BACK TO THE BEGINNING</span><b aria-hidden="true">↗</b></a>
-        </div>
-        <section className="sculpture-experience" aria-label="Interactive marble sculpture">
-          <div className="sculpture-heading"><span>THE IMMORTAL FORM</span><i>·</i><span>INTERACTIVE STUDY 01</span></div>
-          <div className="sculpture-stage">
-            <div className="sculpture-halo" />
-            <ModelViewer ref={sculptureRef} className="roman-sculpture-model"
-              src="https://www.innerscene.com/api/library/marble-bust-f5604fc9/download"
-              alt="Interactive photorealistic classical marble portrait bust"
-              camera-controls auto-rotate={sculptureAutoRotate} auto-rotate-delay="900"
-              rotation-per-second="10deg" interaction-prompt="none" touch-action="pan-y"
-              shadow-intensity="1.25" shadow-softness="0.85" exposure="1.15"
-              environment-image="neutral" camera-orbit="0deg 75deg 135%"
-              field-of-view="30deg" min-field-of-view="18deg" max-field-of-view="48deg"
-              loading="eager" reveal="auto" crossorigin="anonymous"
-              onLoad={() => setSculptureLoadError(false)}
-              onError={() => setSculptureLoadError(true)} />
-            {sculptureLoadError && (
-              <div className="sculpture-fallback">
-                <a href="https://www.innerscene.com/v/4BV9JnUP71CjaxQnRfT0E3" target="_blank" rel="noreferrer">REOPEN 3D STUDY <i>↗</i></a>
-              </div>
-            )}
-            <div className="sculpture-crosshair" aria-hidden="true"><i /><b /></div>
-            <div className="sculpture-caption"><span>MARBLE / CARRARA STUDY</span><span>DRAG TO ORBIT · SCROLL TO APPROACH</span></div>
-          </div>
-          <div className="sculpture-controls">
-            <button type="button" onClick={() => setSculptureAutoRotate((value) => !value)}>{sculptureAutoRotate ? "PAUSE ROTATION" : "RESUME ROTATION"} <i>{sculptureAutoRotate ? "Ⅱ" : "▶"}</i></button>
-            <button type="button" onClick={() => {
-              const viewer = sculptureRef.current as (HTMLElement & { cameraOrbit?: string; cameraTarget?: string; fieldOfView?: string; jumpCameraToGoal?: () => void }) | null;
-              if (viewer) {
-                viewer.cameraOrbit = "0deg 75deg 135%";
-                viewer.fieldOfView = "30deg";
-                viewer.jumpCameraToGoal?.();
-              }
-              setSculptureAutoRotate(true);
-            }}>RESET VIEW <i>↺</i></button>
-            <button type="button" aria-expanded={sculptureDetailsOpen} onClick={() => setSculptureDetailsOpen((value) => !value)}>{sculptureDetailsOpen ? "CLOSE STUDY" : "ABOUT THE SCULPTURE"} <i>＋</i></button>
-          </div>
-          {sculptureDetailsOpen && <p className="sculpture-details">A photoreal marble portrait study by Rico Cilliers, sourced from Poly Haven and released under CC0. Its camera controls provide inertial orbit, zoom and touch interaction.</p>}
-          <a className="sculpture-credit" href="https://polyhaven.com/a/marble_bust_01" target="_blank" rel="noreferrer">MODEL SOURCE · POLY HAVEN / CC0 <i>↗</i></a>
-        </section>
-      </footer>
+
     </main>
   );
 }
