@@ -22,7 +22,7 @@ assert.match(html, /position:fixed;inset:0 0 0 34%/);
 assert.match(html, /chapterViews=/);
 assert.match(html, /SWISS INTERNATIONAL TYPOGRAPHIC STYLE — MODERN 2\.0/);
 assert.match(html, /grid-template-columns:repeat\(12,minmax\(0,1fr\)\)/);
-assert.match(html, /const storyExplode=\[0,\.22,1,\.62,0\]/);
+assert.match(html, /const storyExplode=\[0,\.18,1,\.48,0\]/);
 assert.match(html, /easePart\(partGroups\.shell/);
 assert.match(html, /partGroups\.orbit/);
 assert.match(html, /onEnterBack/);
