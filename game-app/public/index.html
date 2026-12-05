@@ -345,7 +345,7 @@
             }
 
         
-            /* PARALLAX mission-console controls: exposed hardware, not glass UI. */
+            /* PARALLAX monochrome controls: one restrained icon language throughout. */
             #glass-overlay { display:none !important; }
             #scene-controls {
                 position:fixed; z-index:7; right:clamp(22px,4vw,58px);
@@ -355,91 +355,59 @@
                 box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none;
                 pointer-events:auto;
             }
-            #scene-controls button,#mobile-upload {
+            #scene-controls button,#mobile-upload,#scene-toggles button {
                 appearance:none; display:inline-flex; align-items:center; justify-content:center;
                 width:30px; height:30px; min-width:30px; min-height:30px; padding:0;
                 margin:0; border:0; border-radius:0; outline:0;
-                color:rgba(238,244,247,.82); background:transparent;
+                color:rgba(245,245,245,.78); background:transparent;
                 box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none;
                 font:inherit; letter-spacing:normal; text-transform:none;
-                cursor:var(--cur,pointer); transition:color .2s ease,transform .2s ease,opacity .2s ease;
+                cursor:var(--cur,pointer); transition:opacity .2s ease,transform .2s ease;
                 opacity:.78;
             }
-            #scene-controls button svg,#mobile-upload svg {
+            #scene-controls button svg,#mobile-upload svg,#scene-toggles button svg {
                 display:block; width:19px; height:19px; flex:0 0 19px;
                 fill:none; stroke:currentColor; stroke-width:1.35;
                 stroke-linecap:round; stroke-linejoin:round;
             }
-            #scene-controls button span,#mobile-upload span { display:none !important; }
+            #scene-controls button span,#mobile-upload span,#scene-toggles button span,
+            #scene-toggles .toggle-state { display:none !important; }
             #scene-controls button:hover,#scene-controls button:focus-visible,
-            #mobile-upload:hover,#mobile-upload:focus-visible {
-                color:#9bd8ff; background:transparent; border:0; outline:none;
-                box-shadow:none; transform:translateY(-2px); opacity:1;
+            #mobile-upload:hover,#mobile-upload:focus-visible,
+            #scene-toggles button:hover,#scene-toggles button:focus-visible {
+                color:rgba(255,255,255,.98); background:transparent; border:0;
+                outline:none; box-shadow:none; transform:translateY(-1px); opacity:1;
             }
             #mobile-upload { display:inline-flex; cursor:pointer; }
             #export-panel { bottom:calc(100% + 14px); right:0; border-radius:0; }
             #scene-toggles {
                 position:fixed; z-index:7; top:max(22px,env(safe-area-inset-top));
-                right:clamp(22px,4vw,58px); display:flex; align-items:center; gap:20px;
+                right:clamp(22px,4vw,58px); display:flex; align-items:center; gap:18px;
                 padding:0; border:0; background:transparent; box-shadow:none;
-                pointer-events:auto; font:500 8px/1.2 "IBM Plex Mono",monospace;
-                letter-spacing:.12em; text-transform:uppercase;
+                pointer-events:auto;
             }
             #scene-toggles button {
-                appearance:none; display:inline-flex; align-items:center; justify-content:center;
-                gap:8px; width:auto; min-width:0; height:30px; min-height:30px;
-                padding:0 0 7px; border:0; border-bottom:1px solid rgba(225,236,242,.24);
-                border-radius:0; color:rgba(235,241,244,.78); background:transparent;
-                box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none;
-                font:500 8px/1.2 "IBM Plex Mono",monospace; letter-spacing:.12em;
-                text-transform:uppercase; cursor:var(--cur,pointer);
-                transition:color .2s ease,border-color .2s ease,opacity .2s ease;
+                width:30px; min-width:30px; height:30px; min-height:30px;
+                padding:0; border:0; border-radius:0; background:transparent;
+                box-shadow:none; font:inherit;
             }
-            #scene-toggles button svg {
-                width:14px; height:14px; flex:0 0 14px;
-                fill:none; stroke:currentColor; stroke-width:1.4;
-                stroke-linecap:round; stroke-linejoin:round;
-            }
-            #scene-toggles button span { font:inherit; font-size:8px; }
-            #scene-toggles .toggle-state {
-                margin-left:1px; color:rgba(155,216,255,.76);
-                font:400 7px/1 "IBM Plex Mono",monospace; letter-spacing:.08em;
-            }
-            #scene-toggles button:hover,#scene-toggles button:focus-visible {
-                color:#9bd8ff; border-bottom-color:#9bd8ff;
-                background:transparent; box-shadow:none; outline:none;
-            }
-            #scene-toggles button[aria-pressed="true"] {
-                color:#f3f6f6; border-bottom-color:rgba(155,216,255,.82);
-                background:transparent;
-            }
-            #theme-scene {
-                min-width:22px !important; width:22px !important;
-                padding:0 0 7px !important; gap:0 !important;
-                border-bottom-color:transparent !important;
-            }
-            #theme-scene .theme-symbol {
-                display:block; font:400 17px/1 "Manrope",sans-serif;
-                letter-spacing:0; filter:saturate(.78);
-                transform:translateY(-1px); transition:transform .28s ease;
-            }
-            #theme-scene:hover .theme-symbol { transform:translateY(-2px) rotate(-12deg); }
-            #theme-scene .toggle-state { display:none; }
+            #theme-scene { width:30px !important; min-width:30px !important; }
+            #theme-scene .theme-symbol { width:19px; height:19px; transform:none; }
+            #theme-scene .theme-sun { display:none; }
+            #theme-scene .theme-moon { display:block; }
+            #theme-scene[aria-pressed="true"] .theme-sun { display:block; }
+            #theme-scene[aria-pressed="true"] .theme-moon { display:none; }
             html[data-paper="light"] #scene-controls button,
-            html[data-paper="light"] #mobile-upload {
-                color:rgba(20,30,38,.72); background:transparent; border:0;
+            html[data-paper="light"] #mobile-upload,
+            html[data-paper="light"] #scene-toggles button {
+                color:rgba(20,20,20,.76); background:transparent; border:0;
                 box-shadow:none;
             }
             html[data-paper="light"] #scene-controls button:hover,
-            html[data-paper="light"] #mobile-upload:hover { color:#287eaa; }
-            html[data-paper="light"] #scene-toggles button {
-                color:rgba(20,30,38,.72); background:transparent;
-                border:0; border-bottom:1px solid rgba(20,30,38,.22); box-shadow:none;
+            html[data-paper="light"] #mobile-upload:hover,
+            html[data-paper="light"] #scene-toggles button:hover {
+                color:rgba(0,0,0,.98); background:transparent;
             }
-            html[data-paper="light"] #scene-toggles button[aria-pressed="true"] {
-                color:#101c24; border-bottom-color:#287eaa; background:transparent;
-            }
-            html[data-paper="light"] #scene-toggles .toggle-state { color:#287eaa; }
             @media (max-width:600px) {
                 #scene-controls {
                     right:18px; bottom:calc(max(18px,env(safe-area-inset-bottom)) + 48px);
@@ -447,15 +415,12 @@
                 }
                 #scene-controls button,#mobile-upload { width:28px; height:28px; min-width:28px; min-height:28px; }
                 #scene-controls button svg,#mobile-upload svg { width:18px; height:18px; flex-basis:18px; }
-                #scene-toggles { top:max(16px,env(safe-area-inset-top)); right:18px; gap:13px; }
-                #scene-toggles button { height:28px; min-height:28px; padding-bottom:6px; gap:5px; font-size:7px; }
-                #scene-toggles button span { font-size:7px; }
-                #scene-toggles button svg { width:12px; height:12px; flex-basis:12px; }
-                #theme-scene { width:20px !important; min-width:20px !important; }
-                #theme-scene .theme-symbol { font-size:16px; }
+                #scene-toggles { top:max(16px,env(safe-area-inset-top)); right:18px; gap:14px; }
+                #scene-toggles button { width:28px; min-width:28px; height:28px; min-height:28px; }
+                #scene-toggles button svg,#theme-scene .theme-symbol { width:18px; height:18px; flex-basis:18px; }
             }
             @media (prefers-reduced-motion: reduce) {
-                #scene-controls button,#mobile-upload,#scene-toggles button,#theme-scene .theme-symbol { transition:none !important; }
+                #scene-controls button,#mobile-upload,#scene-toggles button { transition:none !important; }
             }
 
 </style>
@@ -505,7 +470,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.2-6 9-6 9 6 9 6-3.2 6-9 6-9-6-9-6Z"/><circle cx="12" cy="12" r="2.5"/></svg><span>Depth</span><i class="toggle-state">ON</i>
         </button>
         <button id="theme-scene" type="button" title="Switch to light appearance" aria-pressed="false">
-            <span class="theme-symbol" aria-hidden="true">🌙</span><i class="toggle-state">DARK</i>
+            <svg class="theme-symbol" viewBox="0 0 24 24" aria-hidden="true"><g class="theme-moon"><path d="M19.2 15.1A8 8 0 0 1 8.9 4.8 8.5 8.5 0 1 0 19.2 15.1Z"/></g><g class="theme-sun"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2.5 12h2m15 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
         </button>
     </nav>
     <header class="brand ui">
@@ -3541,7 +3506,6 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
         if (themeScene) {
             const syncSceneTheme = () => {
                 const light = f.paper === "light";
-                themeScene.querySelector(".theme-symbol").textContent = light ? "☀️" : "🌙";
                 themeScene.querySelector(".toggle-state").textContent = light ? "LIGHT" : "DARK";
                 themeScene.setAttribute("aria-pressed", String(light));
                 themeScene.setAttribute("aria-label", light ? "Light appearance is active. Switch to dark." : "Dark appearance is active. Switch to light.");
