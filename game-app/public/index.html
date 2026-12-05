@@ -311,80 +311,102 @@
                 outline: 0 !important;
             }
         
-            /* Liquid Glass: optical depth, soft specular highlights and restrained edge dispersion. */
+            /* Clear-water glass: transparent surfaces with only a restrained prismatic edge. */
             #export-panel, #scene-controls button, #mobile-upload, #edge-ui .edge-note small {
                 position:relative;
                 isolation:isolate;
-                overflow:hidden;
-                border-radius:18px;
-                border:1px solid rgba(255,255,255,.19);
-                background-color:rgba(18,20,26,.27);
-                background-image:
-                    linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.025) 38%,rgba(255,255,255,.055) 72%,rgba(255,255,255,.10)),
-                    radial-gradient(ellipse at 14% 0%,rgba(255,255,255,.14),transparent 58%);
-                box-shadow:inset 0 1px 0 rgba(255,255,255,.19),inset 0 -1px 0 rgba(255,255,255,.055),0 12px 38px rgba(0,0,0,.16);
-                -webkit-backdrop-filter:blur(26px) saturate(185%);
-                backdrop-filter:blur(26px) saturate(185%);
+                border:1px solid rgba(255,255,255,.12) !important;
+                background:transparent !important;
+                background-image:none !important;
+                box-shadow:none !important;
+                -webkit-backdrop-filter:none !important;
+                backdrop-filter:none !important;
+                text-shadow:none;
             }
-            #export-panel { border-radius:22px; background-color:rgba(15,17,23,.42); }
-            #export-panel::after, #scene-controls button::after, #mobile-upload::after, #edge-ui .edge-note small::after {
+            #export-panel {
+                border-radius:18px;
+                overflow:visible;
+                color:rgba(255,255,255,.92);
+            }
+            #export-panel .export-action {
+                position:relative;
+                border-color:rgba(255,255,255,.12);
+                background:transparent !important;
+                box-shadow:none !important;
+                -webkit-backdrop-filter:none !important;
+                backdrop-filter:none !important;
+            }
+            #scene-controls button { border-radius:999px; }
+            #scene-controls button[aria-pressed="true"],
+            #scene-controls button:hover,
+            #scene-controls button:focus-visible,
+            #mobile-upload:active,
+            #export-panel .export-action:hover {
+                background:transparent !important;
+                box-shadow:none !important;
+            }
+            #mobile-upload { border-radius:999px; border-left:1px solid rgba(255,255,255,.12) !important; }
+            #edge-ui .edge-note small { border-radius:14px; }
+            #export-panel::after,
+            #scene-controls button::after,
+            #mobile-upload::after,
+            #edge-ui .edge-note small::after {
                 content:"";
                 position:absolute;
-                z-index:-1;
+                z-index:2;
                 inset:0;
                 padding:1px;
                 border-radius:inherit;
                 pointer-events:none;
-                background:linear-gradient(118deg,
-                    rgba(255,255,255,.62) 0%,
-                    rgba(255,255,255,.08) 18%,
-                    rgba(117,202,255,.24) 34%,
-                    rgba(211,153,255,.20) 49%,
-                    rgba(255,190,151,.19) 64%,
-                    rgba(255,255,255,.08) 82%,
-                    rgba(255,255,255,.42) 100%);
+                background:linear-gradient(112deg,
+                    rgba(255,255,255,.13) 0%,
+                    rgba(125,205,255,.13) 24%,
+                    rgba(190,155,255,.12) 48%,
+                    rgba(255,177,205,.10) 68%,
+                    rgba(255,255,255,.12) 100%);
                 -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
                 -webkit-mask-composite:xor;
                 mask-composite:exclude;
-                opacity:.62;
+                opacity:.72;
             }
-            #export-panel .export-action {
-                position:relative;
-                overflow:hidden;
-                border-radius:13px;
-                border-color:rgba(255,255,255,.16);
-                background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.025));
-                box-shadow:inset 0 1px 0 rgba(255,255,255,.11);
-                -webkit-backdrop-filter:blur(14px) saturate(160%);
-                backdrop-filter:blur(14px) saturate(160%);
+            #export-panel .export-action::after {
+                content:"";
+                position:absolute;
+                inset:0;
+                border:1px solid rgba(255,255,255,.08);
+                border-radius:inherit;
+                pointer-events:none;
             }
-            #scene-controls button { border-radius:999px; background-color:rgba(20,22,28,.25); }
-            #mobile-upload { border-radius:999px; border-left:1px solid rgba(255,255,255,.3); }
-            #edge-ui .edge-note small { border-radius:14px; }
-            #scene-controls button:hover,#mobile-upload:active,#export-panel .export-action:hover {
-                box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 22px rgba(168,198,255,.10);
-            }
+            #scene-controls::before { content:none !important; }
             html[data-paper="light"] #export-panel,
             html[data-paper="light"] #scene-controls button,
             html[data-paper="light"] #mobile-upload,
             html[data-paper="light"] #edge-ui .edge-note small {
-                background-color:rgba(247,248,252,.32);
-                background-image:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.24) 42%,rgba(225,231,244,.24));
-                border-color:rgba(255,255,255,.58);
-                box-shadow:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(60,70,90,.06),0 10px 30px rgba(30,38,55,.08);
-                -webkit-backdrop-filter:blur(26px) saturate(170%);
-                backdrop-filter:blur(26px) saturate(170%);
+                background:transparent !important;
+                background-image:none !important;
+                box-shadow:none !important;
+                -webkit-backdrop-filter:none !important;
+                backdrop-filter:none !important;
+                border-color:rgba(16,22,30,.14) !important;
             }
             html[data-paper="light"] #export-panel::after,
             html[data-paper="light"] #scene-controls button::after,
             html[data-paper="light"] #mobile-upload::after,
-            html[data-paper="light"] #edge-ui .edge-note small::after { opacity:.48; }
+            html[data-paper="light"] #edge-ui .edge-note small::after {
+                background:linear-gradient(112deg,
+                    rgba(255,255,255,.24) 0%,
+                    rgba(90,175,235,.15) 26%,
+                    rgba(170,135,225,.14) 50%,
+                    rgba(225,145,175,.12) 72%,
+                    rgba(255,255,255,.22) 100%);
+                opacity:.62;
+            }
             @media (prefers-reduced-transparency: reduce) {
                 #export-panel,#scene-controls button,#mobile-upload,#edge-ui .edge-note small {
-                    -webkit-backdrop-filter:none;backdrop-filter:none;background-color:rgba(15,17,23,.94);
+                    background:transparent !important;
+                    -webkit-backdrop-filter:none !important;
+                    backdrop-filter:none !important;
                 }
-                html[data-paper="light"] #export-panel,html[data-paper="light"] #scene-controls button,
-                html[data-paper="light"] #mobile-upload,html[data-paper="light"] #edge-ui .edge-note small { background-color:rgba(248,249,252,.96); }
             }
 
         </style>
