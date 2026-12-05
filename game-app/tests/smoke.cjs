@@ -24,7 +24,7 @@ assert.ok(html.includes("result+=vec3(edgeReflection*.88+innerReflection*.9"), "
 assert.ok(html.includes("float edgeReflection=rim*") && html.includes("float innerReflection=innerRim*.05"), "The neutral glass edge reflection terms must be defined before use");
 assert.ok(html.includes("float bend=(3.8+17.0*edge+5.2*innerRim+ripple*2.0)*p.y"), "Liquid glass must visibly warp the scene");
 assert.ok(html.includes("params[i+1]=1.0*dpr;params[i+2]=.42;params[i+3]=6.2*dpr;"), "Liquid-glass controls must have stronger dispersion and a wider optical rim");
-assert.ok(html.includes("background:rgba(8,9,12,.42)") && html.includes("border:1px solid rgba(255,255,255,.16)"), "The sidebar must restore the restrained neutral glass palette");
+assert.ok(html.includes("background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.045))") && html.includes("backdrop-filter:blur(26px) saturate(155%)"), "The quick-action dock must use frosted glass buttons");
 assert.ok(html.includes('id="scene-toggles"') && html.includes('id="depth-scene"'), "Depth and appearance controls must be grouped at the upper right");
 assert.ok(html.includes("backdrop-filter:blur(18px)"), "The sidebar must retain a soft glass blur");
 assert.doesNotMatch(html, /#scene-controls::before/, "The retired pseudo-label and its override must stay removed");
@@ -71,7 +71,10 @@ assert.match(html, /elapsed - 650\) \/ 330/, "Recentering must create a short ac
 assert.match(html, /launchZoom/, "Recentering must overshoot briefly like a takeoff before settling");
 assert.match(html, /elapsed - 980\) \/ 520/, "Recentering must ease out of the launch into its final camera distance");
 assert.match(html, /id="mobile-upload"[^>]*for="fileImg"/, "The unified import control must open the native image picker");
-assert.ok(html.indexOf('id="mobile-upload"') < html.indexOf('id="recenter-scene"') && html.indexOf('id="recenter-scene"') < html.indexOf('id="export-toggle"'), "Import, recenter and export must live together in the sidebar");
+assert.ok(html.indexOf('id="mobile-upload"') < html.indexOf('id="export-toggle"'), "Import and export must be the two actions in the bottom-right dock");
+assert.ok(html.indexOf('id="recenter-scene"') > html.indexOf('id="scene-toggles"') && html.indexOf('id="recenter-scene"') < html.indexOf('id="depth-scene"'), "Recenter must sit in the upper-right control cluster");
+assert.ok(html.includes("#scene-controls button span,#mobile-upload span { display:none; }"), "Bottom-right import and export actions must be icon-only");
+assert.ok(html.includes("#export-panel { bottom:calc(100% + 12px); top:auto; right:0; }"), "The export panel must open above the bottom-right icon dock");
 assert.doesNotMatch(html, /--stage-b|Noto\+Serif\+TC|Gather Lite V15|body::after/, "Retired desktop layout and unused font/brand residue must stay removed");
 
 const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
