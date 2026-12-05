@@ -14,7 +14,7 @@ assert.ok(html.includes("preserveDrawingBuffer: true"), "The scene frame must re
 assert.ok(html.includes("iyinchao/liquid-glass-studio"), "The adapted liquid-glass shader must credit its MIT reference");
 assert.ok(html.includes("float roundedRect"), "The glass shader must use rounded-rectangle signed distance fields");
 assert.ok(html.includes("float edge=exp(-inside/18.0)"), "The glass material must shape refraction across the full rounded surface");
-assert.ok(html.includes("vec2 offset=normal*bend/uResolution"), "The glass shader must refract the captured scene along surface normals");
+assert.ok(html.includes("vec2 offset=(normal*bend+pointerBend)/uResolution"), "The glass shader must refract the captured scene along surface normals");
 assert.ok(html.includes("float edgeReflection=rim*"), "The glass must carry a restrained edge reflection rather than a flat outline");
 assert.ok(html.includes("uniform vec2 uPointer; uniform float uPointerActive;"), "The glass material must respond to pointer and touch interaction");
 assert.ok(html.includes("float pointerInfluence=exp(-dot(pointerDelta,pointerDelta)/7200.0)*uPointerActive"), "Pointer interaction must gently deform nearby glass surfaces");
