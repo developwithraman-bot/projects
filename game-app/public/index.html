@@ -43,7 +43,7 @@
                 overflow: hidden !important;
                 background: #050506 !important;
             }
-            body > *:not(#c):not(#edge-ui) {
+            body > *:not(#c):not(#edge-ui):not(#scene-controls) {
                 display: none !important;
             }
             #c {
@@ -131,6 +131,29 @@
                 height: 1px;
                 background: linear-gradient(90deg, transparent, rgba(255,255,255,.86));
             }
+            #scene-controls {
+                position: fixed; z-index: 5;
+                top: max(22px, env(safe-area-inset-top));
+                right: clamp(54px, 6vw, 92px);
+                display: flex; gap: 8px; pointer-events: auto;
+                font: 500 8px/1 "Manrope", "Helvetica Neue", Arial, sans-serif;
+                letter-spacing: .18em; text-transform: uppercase;
+            }
+            #scene-controls button {
+                appearance: none; border: 1px solid rgba(255,255,255,.22);
+                border-radius: 999px; padding: 10px 12px;
+                color: rgba(255,255,255,.86); background: rgba(8,9,12,.48);
+                backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+                cursor: var(--cur, pointer);
+                transition: background .2s ease, border-color .2s ease, color .2s ease;
+            }
+            #scene-controls button:hover, #scene-controls button:focus-visible {
+                background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.58); outline: none;
+            }
+            html[data-paper="light"] #scene-controls button {
+                color: rgba(16,16,18,.88); border-color: rgba(16,16,18,.24);
+                background: rgba(245,245,242,.68);
+            }
             #edge-ui .edge-corner {
                 position: absolute;
                 top: max(24px, env(safe-area-inset-top));
@@ -148,6 +171,8 @@
                 #edge-ui .edge-note small { font-size: 5px; }
                 #edge-ui .edge-index { right: 18px; bottom: max(18px, env(safe-area-inset-bottom)); font-size: 6px; }
                 #edge-ui .edge-corner { top: max(18px, env(safe-area-inset-top)); right: 18px; }
+                #scene-controls { top: max(16px, env(safe-area-inset-top)); right: 18px; gap: 5px; }
+                #scene-controls button { padding: 9px 10px; font-size: 7px; letter-spacing: .12em; }
             }
             #c {
                 position: fixed !important;
@@ -1570,6 +1595,10 @@
         </div>
         <div class="edge-index">SCHWARZSCHILD FIELD&nbsp; / &nbsp;01</div>
     </div>
+    <nav id="scene-controls" aria-label="Scene controls">
+        <button id="recenter-scene" type="button" title="Reset camera view">Recenter</button>
+        <button id="theme-scene" type="button" title="Switch light and dark appearance" aria-pressed="false">Light mode</button>
+    </nav>
     <header class="brand ui">
         <div class="name">
             GATHER <span class="lv">LITE V15</span>
@@ -3467,7 +3496,7 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             o.uniform1f(p.uDist, g.D),
             o.uniform1f(p.uSize, k),
             o.uniform1f(p.uMinPx, 1),
-            o.uniform1f(p.uGain, T * 1.42),
+            o.uniform1f(p.uGain, T),
             o.uniform1f(p.uAspect, g.a);
             const L = t / 5.6 % 1
               , A = 2 * (L < .42 ? -Math.cos(Math.PI * L / .42) : Math.cos(Math.PI * (L - .42) / .58)) * (f.breath ?? .5);
@@ -3567,7 +3596,8 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
               , i = (o - a.y) / (e - a.t)
               , s = Math.hypot(r, i)
               , l = Qt.mark || a;
-            s < .12 || Math.hypot((n - l.x) * Ut.a, o - l.y) < .045 && e - l.t < .09 || (Qt.mark = {
+            const touch = "touch" === t.pointerType;
+            s < (touch ? .055 : .12) || Math.hypot((n - l.x) * Ut.a, o - l.y) < (touch ? .025 : .045) && e - l.t < .09 || (Qt.mark = {
                 x: n,
                 y: o,
                 t: e
@@ -3577,7 +3607,7 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
                 y: o,
                 dx: r / s,
                 dy: i / s,
-                m: u(.03 * s, .015, .1),
+                m: u(.03 * s * (touch ? 1.18 : 1), .015, .1),
                 t: e
             }),
             Qt.s.length > 6 && Qt.s.shift())
@@ -3586,6 +3616,11 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             const t = new Map;
             let e = 0;
             x.addEventListener("pointerdown", (n => {
+                if ("touch" === n.pointerType && t.size === 0) {
+                    Qt.last = null;
+                    Qt.mark = null;
+                    oe(n);
+                }
                 if (t.set(n.pointerId, {
                     x: n.clientX,
                     y: n.clientY
@@ -4504,6 +4539,26 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             event.preventDefault();
             wt(files);
         });
+        const recenterScene = document.getElementById("recenter-scene");
+        const themeScene = document.getElementById("theme-scene");
+        if (recenterScene) recenterScene.addEventListener("click", () => {
+            qt.yaw = 0; qt.pitch = 0; qt.zoom = 1;
+            Qt.s.length = 0; Qt.last = null; Qt.mark = null;
+            x.classList.remove("drag");
+        });
+        if (themeScene) {
+            const syncSceneTheme = () => {
+                const light = f.paper === "light";
+                themeScene.textContent = light ? "Dark mode" : "Light mode";
+                themeScene.setAttribute("aria-pressed", String(light));
+                themeScene.title = light ? "Switch to dark appearance" : "Switch to light appearance";
+            };
+            themeScene.addEventListener("click", () => {
+                Tt(f.paper === "dark" ? "light" : "dark");
+                syncSceneTheme();
+            });
+            syncSceneTheme();
+        }
         window.__gather = {
             st: f,
             cam: qt,
