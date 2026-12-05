@@ -238,18 +238,6 @@
             html[data-paper="light"] #edge-ui .edge-index::before {
                 background: linear-gradient(90deg, transparent, rgba(16,22,30,.72));
             }
-            html[data-paper="light"] #edge-ui .edge-corner {
-                border-color: rgba(16,22,30,.42);
-            }
-            #edge-ui .edge-corner {
-                position: absolute;
-                top: max(24px, env(safe-area-inset-top));
-                right: clamp(22px, 4vw, 58px);
-                width: 20px;
-                height: 20px;
-                border-top: 1px solid rgba(255,255,255,.42);
-                border-right: 1px solid rgba(255,255,255,.42);
-            }
             @media (max-width: 600px) {
                 #parallax-bg-wordmark {
                     font-size: 20vw;
@@ -276,7 +264,6 @@
                 #export-panel { top:max(56px,calc(env(safe-area-inset-top) + 42px)); right:18px; }
                 #scene-controls::before { font-size:5px; }
                 #edge-ui .edge-index { right: 18px; bottom: max(18px, env(safe-area-inset-bottom)); font-size: 6px; }
-                #edge-ui .edge-corner { top: max(18px, env(safe-area-inset-top)); right: 18px; }
                 #scene-controls { top: max(16px, env(safe-area-inset-top)); right: 18px; gap: 5px; }
                 #scene-controls button { padding: 9px 10px; font-size: 7px; letter-spacing: .12em; }
             }
@@ -415,7 +402,6 @@
             <strong>PARALLAX</strong>
             <span class="edge-subtitle">GRAVITY IN MOTION</span>
         </div>
-        <div class="edge-corner"></div>
         <div class="edge-note">
             <span>LIGHT BENDS.</span>
             <span>TIME REMAINS.</span>
