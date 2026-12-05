@@ -1924,6 +1924,9 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             }
         }
         // Let the scene breathe only after the user has stopped interacting.
+        const IDLE_ROTATION_PERIOD = 60;
+        const IDLE_ROTATION_RATE = Math.PI * 2 / IDLE_ROTATION_PERIOD;
+        let idleRotationBlend = 0;
         let userInteractionUntil = performance.now() + 3600;
         const noteUserInteraction = () => {
             userInteractionUntil = performance.now() + 3600;
@@ -2904,9 +2907,16 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             f.loud += (.6 - f.loud) * Math.min(1, 2 * a);
             // PARALLAX remains on its selected Gargantua artwork; do not
             // auto-advance to bundled legacy demo models during idle time.
-            // When input has been idle, let the lensing scene drift at a steady cinematic rate.
-            if (t > userInteractionUntil && !cameraTransition) {
-                qt.yaw += a * .075;
+            // One complete, constant-speed 360-degree orbit every 60 seconds.
+            // Ease the angular velocity in after idle and quickly out on interaction.
+            const idleRotationTarget = t > userInteractionUntil && !cameraTransition ? 1 : 0;
+            const idleRotationRate = idleRotationTarget ? 2.2 : 8;
+            idleRotationBlend += (idleRotationTarget - idleRotationBlend) *
+                (1 - Math.exp(-Math.min(.1, Math.max(0, a)) * idleRotationRate));
+            if (!cameraTransition && idleRotationBlend > .0001) {
+                const nextYaw = qt.yaw + a * IDLE_ROTATION_RATE * idleRotationBlend;
+                const fullTurn = Math.PI * 2;
+                qt.yaw = ((nextYaw % fullTurn) + fullTurn) % fullTurn;
             }
             updateSceneTransitions(t, a);
             const r = Dt(a);
