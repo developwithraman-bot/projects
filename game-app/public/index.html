@@ -1670,11 +1670,6 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             })
         }
         const dt = !0;
-        function ft() {
-            "idle" === lt.state && (lt.state = "loading",
-            lt.label = "LOADING MODEL",
-            ht("file"))
-        }
         function mt(t) {
             if ("progress" === t.type)
                 lt.bytes = t.bytes;
@@ -1694,58 +1689,6 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
                 lt.waiting.delete(t.id),
                 e && e(t)
             }
-        }
-        function pt(t) {
-            if ("ready" !== lt.state || !t.src)
-                return;
-            const e = lt.spec
-              , n = t.src.width
-              , o = t.src.height;
-            let a, r;
-            if (e.fixed)
-                a = r = e.fixed;
-            else {
-                const t = e.long / Math.max(n, o)
-                  , i = e.multiple || 1;
-                a = Math.max(4 * i, Math.round(n * t / i) * i),
-                r = Math.max(4 * i, Math.round(o * t / i) * i)
-            }
-            const i = document.createElement("canvas");
-            i.width = a,
-            i.height = r;
-            const s = i.getContext("2d", {
-                willReadFrequently: !0
-            });
-            s.drawImage(t.src, 0, 0, a, r);
-            const l = s.getImageData(0, 0, a, r).data
-              , c = ++lt.seq
-              , u = e.kind;
-            t.reading = !0,
-            lt.waiting.set(c, (e => {
-                if (t.reading = !1,
-                !f.pics.includes(t))
-                    return;
-                if ("runfail" === e.type)
-                    return void (lt.warned || (lt.warned = !0,
-                    y("The depth model could not read a picture (" + e.error + "), so it stays on brightness.", !0)));
-                const n = "fastdepth" === u ? (rt(t),
-                t.near.slice()) : null;
-                if (it(t, e.near, e.w, e.h),
-                n)
-                    for (let e = 0; e < n.length; e++)
-                        t.near[e] = .65 * t.near[e] + .35 * n[e];
-                t.depthKind = u,
-                t.depthMs = e.ms,
-                X(t, G(t))
-            }
-            )),
-            lt.w.postMessage({
-                type: "run",
-                id: c,
-                w: a,
-                h: r,
-                rgba: l.buffer
-            }, [l.buffer])
         }
         function gt() {
             const t = o("rail");
