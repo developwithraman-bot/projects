@@ -104,40 +104,47 @@ export default function App() {
         const copy = scene.querySelector<HTMLElement>(".chapter-copy");
         if (!visual || !image || !copy) return;
 
-        // One coordinated scroll timeline per chapter; avoid clip-path/filter work.
+        // Cinematic, scroll-linked chapter choreography: a directional reveal,
+        // a deeper image push, restrained camera drift and editorial copy entrance.
         const direction = index % 2 === 0 ? 1 : -1;
+        const reveal = [
+          { clip: "inset(0% 0% 100% 0%)", x: 0, y: 3.5 },
+          { clip: "inset(0% 100% 0% 0%)", x: -2.5, y: 0 },
+          { clip: "inset(100% 0% 0% 0%)", x: 0, y: -3.5 },
+          { clip: "inset(0% 0% 0% 100%)", x: 2.5, y: 0 }
+        ][index];
         const motion = gsap.timeline({
           scrollTrigger: {
             trigger: scene,
-            start: "top bottom",
-            end: "top 8%",
-            scrub: 0.45,
+            start: "top 88%",
+            end: "bottom 12%",
+            scrub: 0.7,
             invalidateOnRefresh: true
           }
         });
         motion.fromTo(visual,
-          { xPercent: direction * -1.5, yPercent: 2.5, scale: 1.025 },
-          { xPercent: 0, yPercent: 0, scale: 1, ease: "none" }, 0
+          { clipPath: reveal.clip, xPercent: reveal.x, yPercent: reveal.y, scale: 1.075 },
+          { clipPath: "inset(0% 0% 0% 0%)", xPercent: 0, yPercent: 0, scale: 1, ease: "none" }, 0
         );
         motion.fromTo(image,
-          { scale: 1.055, xPercent: direction * -1.5, yPercent: 1.5 },
-          { scale: 1, xPercent: direction, yPercent: -1, ease: "none" }, 0
+          { scale: 1.2, xPercent: direction * -3.5, yPercent: index % 2 ? -2.5 : 2.5 },
+          { scale: 1.045, xPercent: direction * 2, yPercent: index % 2 ? 2 : -2, ease: "none" }, 0
         );
         motion.fromTo(copy,
-          { autoAlpha: 0, y: 18 },
-          { autoAlpha: 1, y: 0, ease: "none" }, 0.18
+          { autoAlpha: 0, y: 34 },
+          { autoAlpha: 1, y: 0, ease: "none" }, 0.2
         );
-        motion.to(copy, { autoAlpha: 0, y: -12, ease: "none" }, 0.88);
+        motion.to(copy, { autoAlpha: 0, y: -24, ease: "none" }, 0.86);
 
-        // Keep the signature engraved sunburst only on chapter two.
+        // The Galatea chapter alone carries the engraved sunburst signature.
         if (index === 1) {
           const orbit = scene.querySelector<HTMLElement>(".scene-radial-orbit");
           if (orbit) {
             motion.fromTo(orbit,
-              { autoAlpha: 0, scale: 0.72, rotation: -12 },
-              { autoAlpha: 0.62, scale: 1.08, rotation: 8, ease: "none" }, 0.12
+              { autoAlpha: 0, scale: 0.62, rotation: -18 },
+              { autoAlpha: 0.72, scale: 1.12, rotation: 10, ease: "none" }, 0.12
             );
-            motion.to(orbit, { autoAlpha: 0, scale: 1.32, ease: "none" }, 0.82);
+            motion.to(orbit, { autoAlpha: 0, scale: 1.48, ease: "none" }, 0.78);
           }
         }
       });
