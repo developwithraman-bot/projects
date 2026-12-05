@@ -14,8 +14,8 @@ assert.ok(html.includes('#glass-overlay { display:none !important; }'), "The old
 assert.ok(html.includes('"IBM Plex Mono"'), "Mission-control labels must use a technical monospaced typeface");
 assert.ok(html.includes('bottom:calc(max(22px,env(safe-area-inset-bottom)) + 52px)'), "The bare import/export icons must sit above the bottom edge text");
 assert.ok(html.includes('border-radius:3px;') && html.includes('backdrop-filter:blur(9px) saturate(112%)') && html.includes('background:rgba(255,255,255,.055)'), "Controls must use a subtle, sharp-edged monochrome frosted surface");
-assert.ok(html.includes("rgba(245,245,245,.78)") && html.includes("rgba(20,20,20,.76)"), "Control icons must stay strictly monochrome in dark and light appearance");
-assert.ok(html.includes("opacity:.78") && html.includes("width:19px; height:19px"), "The quick-action dock must render as quiet standalone icons");
+assert.ok(html.includes("rgba(245,245,245,.78)") && html.includes("rgba(20,20,20,.84)"), "Control icons must stay strictly monochrome in dark and light appearance");
+assert.ok(html.includes("opacity:.94") && html.includes("width:19px; height:19px"), "The quick-action dock must render as quiet standalone icons");
 assert.ok(html.includes('id="parallax-cursor"') && html.includes('parallax-custom-cursor'), "The desktop precision cursor must be enabled without affecting touch devices");
 assert.ok(html.includes("#parallax-cursor.is-hovering::before") && html.includes('cursor.classList.toggle("is-hovering"'), "The cursor must change from a crosshair to a ring over interactive targets");
 assert.ok(html.includes("mix-blend-mode:difference") && html.includes("background:currentColor"), "The custom cursor must remain monochrome and legible over both scene themes");
