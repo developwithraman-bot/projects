@@ -422,11 +422,25 @@
             }
 
 
-            /* Native pointer affordances: grab the scene, use a familiar pointer for controls. */
-            #c { cursor:grab; }
-            #c.drag { cursor:grabbing; }
+            /* Minimal PARALLAX crosshair: custom only over the interactive scene. */
+            #c { cursor:none; }
+            #parallax-crosshair {
+                position:fixed; left:0; top:0; z-index:6; width:34px; height:34px;
+                pointer-events:none; opacity:0; transform:translate3d(-50%,-50%,0) scale(.82);
+                transition:opacity .16s ease,transform .2s cubic-bezier(.2,.8,.2,1);
+                mix-blend-mode:difference; color:#fff; will-change:transform,left,top;
+            }
+            #parallax-crosshair.visible { opacity:1; transform:translate3d(-50%,-50%,0) scale(1); }
+            #parallax-crosshair.hovered { transform:translate3d(-50%,-50%,0) scale(1.16); }
+            #parallax-crosshair .crosshair-ring { fill:none; stroke:currentColor; stroke-width:1.25; }
+            #parallax-crosshair .crosshair-slash { stroke:currentColor; stroke-width:1.35; stroke-linecap:round; }
+            #parallax-crosshair .crosshair-dot { fill:currentColor; opacity:0; transition:opacity .12s ease; }
+            #parallax-crosshair.holding .crosshair-dot { opacity:1; }
             #scene-controls button,#mobile-upload,#scene-toggles button,#export-panel .export-action { cursor:pointer; mix-blend-mode:normal; }
             #export-panel .export-action svg { stroke:currentColor; color:inherit; mix-blend-mode:normal; }
+            @media (prefers-reduced-motion:reduce) {
+                #parallax-crosshair,#parallax-crosshair .crosshair-dot { transition:none; }
+            }
 </style>
 <title>PARALLAX — A Gravitational Lensing Study</title>
     <!-- PARALLAX restored to pre-scroll-page checkpoint -->
@@ -434,6 +448,13 @@
     <body>
 
     <canvas id="c" aria-label="PARALLAX: an interactive particle study of gravitational lensing. Drag to rotate, scroll to zoom."></canvas>
+    <div id="parallax-crosshair" aria-hidden="true">
+        <svg viewBox="0 0 34 34" width="34" height="34">
+            <circle class="crosshair-ring" cx="17" cy="17" r="9.2"></circle>
+            <path class="crosshair-slash" d="M17 1.8v4.1 M17 28.1v4.1 M1.8 17h4.1 M28.1 17h4.1 M8.1 8.1l2.8 2.8 M23.1 23.1l2.8 2.8 M25.9 8.1l-2.8 2.8 M10.9 23.1l-2.8 2.8"></path>
+            <circle class="crosshair-dot" cx="17" cy="17" r="2.1"></circle>
+        </svg>
+    </div>
     <canvas id="starfield" aria-hidden="true"></canvas>
     <div id="parallax-bg-wordmark" aria-hidden="true">PARALLAX</div>
     <div id="edge-ui" aria-hidden="true">
@@ -3511,5 +3532,36 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
     </script>
 
 
+    <script>
+        (() => {
+            const scene = document.getElementById("c");
+            const cursor = document.getElementById("parallax-crosshair");
+            if (!scene || !cursor || matchMedia("(pointer: coarse)").matches) return;
+            const move = event => {
+                cursor.style.left = event.clientX + "px";
+                cursor.style.top = event.clientY + "px";
+            };
+            scene.addEventListener("pointerenter", event => {
+                if (event.pointerType === "touch") return;
+                move(event);
+                cursor.classList.add("visible", "hovered");
+            });
+            scene.addEventListener("pointermove", event => {
+                if (event.pointerType === "touch") return;
+                move(event);
+                cursor.classList.add("visible");
+            });
+            scene.addEventListener("pointerleave", () => {
+                cursor.classList.remove("visible", "hovered", "holding");
+            });
+            scene.addEventListener("pointerdown", event => {
+                if (event.pointerType === "touch") return;
+                move(event);
+                cursor.classList.add("holding");
+            });
+            window.addEventListener("pointerup", () => cursor.classList.remove("holding"));
+            window.addEventListener("blur", () => cursor.classList.remove("visible", "hovered", "holding"));
+        })();
+    </script>
 </body>
 </html>
