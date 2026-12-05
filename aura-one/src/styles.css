@@ -2268,3 +2268,50 @@ html { scroll-behavior: smooth; }
   visibility: hidden !important;
 }
 .roman-sculpture-model::part(interaction-prompt) { display: none !important; }
+
+/* MYTHOS — restrained astrolabe energy, tactile artwork parallax, and a floating folio stack. */
+.scene-radial-orbit {
+  position: absolute;
+  z-index: 4;
+  width: min(88vw, 980px);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 47%;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  background:
+    repeating-radial-gradient(circle, transparent 0 52px, rgba(226,190,133,.36) 53px 54px, transparent 55px 91px),
+    conic-gradient(from 0deg, transparent 0 8deg, rgba(226,190,133,.2) 8.2deg 8.5deg, transparent 8.8deg 28deg, rgba(226,190,133,.16) 28.2deg 28.5deg, transparent 28.8deg 45deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0 52%, transparent 73%);
+  mask-image: radial-gradient(circle, #000 0 52%, transparent 73%);
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+.scene-art-window {
+  transform: translate3d(var(--photo-shift-x, 0px), var(--photo-shift-y, 0px), 0)
+    perspective(1200px) rotateX(var(--photo-tilt-x, 0deg)) rotateY(var(--photo-tilt-y, 0deg)) scale(1.025);
+  transform-origin: 50% 50%;
+  transition: transform .24s cubic-bezier(.2,.7,.2,1);
+  will-change: transform;
+}
+.scene-paper-stack {
+  animation: mythos-folio-float 9s ease-in-out infinite;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+@keyframes mythos-folio-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -7px, 0) rotate(.12deg); }
+}
+.scene-visual { box-shadow: 0 34px 100px rgba(0,0,0,.38); }
+@media (hover: none), (max-width: 760px) {
+  .scene-art-window { transform: scale(1.015); transition: none; }
+  .scene-paper-stack { animation-duration: 12s; }
+  .scene-radial-orbit { width: 118vw; opacity: .16; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-radial-orbit, .scene-paper-stack { animation: none !important; transition: none !important; }
+  .scene-art-window { transform: none !important; }
+}
