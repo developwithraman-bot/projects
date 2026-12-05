@@ -1052,7 +1052,6 @@ html { scroll-behavior: smooth; }
   inset: -3% 0;
   overflow: hidden;
   isolation: isolate;
-  clip-path: none !important;
   filter: none !important;
   transform-origin: 50% 50%;
   will-change: transform;
@@ -2430,4 +2429,20 @@ html { scroll-behavior: smooth; }
   .scene-image,
   .chapter-copy,
   .scene-radial-orbit { transform: none !important; }
+}
+
+
+/* Restored cinematic movement: keep reveal masks and camera motion active. */
+.scene-visual {
+  clip-path: inset(0);
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+}
+.scene-image {
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+}
+@media (max-width: 760px) {
+  .scene-visual { overflow: hidden !important; }
+  .scene-image { transform-origin: 50% 50%; }
 }
