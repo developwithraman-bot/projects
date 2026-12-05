@@ -5,7 +5,7 @@ const vm = require("node:vm");
 const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
 
 assert.match(html, /<title>KASANE — A face in many dimensions<\/title>/);
-assert.match(html, /static\.wixstatic\.com\/media\/54e523_/);
+assert.match(html, /images\.unsplash\.com\/photo-1651848892346-c667d3b94261/);
 assert.match(html, /new THREE\.Points/);
 assert.match(html, /new THREE\.ShaderMaterial/);
 assert.match(html, /aDirection/);
