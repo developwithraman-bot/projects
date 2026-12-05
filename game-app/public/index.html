@@ -3491,6 +3491,8 @@ void main(){
    refracted=mix(refracted,softened,.045);
    result=mix(base,refracted,.96);
    result*=1.0-.035*edge;
+   float edgeReflection=rim*(.075+.12*pow(1.0-abs(normal.y),2.0));
+   float innerReflection=innerRim*.05;
    result+=vec3(edgeReflection*.88+innerReflection*.9,edgeReflection*.94+innerReflection*.94,edgeReflection+innerReflection);
    coverage=1.0;
   }
