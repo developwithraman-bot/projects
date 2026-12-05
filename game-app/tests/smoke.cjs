@@ -17,6 +17,11 @@ assert.match(html, /uniform vec4 uBrush\[6\]/, "Pointer and touch distortion mus
 assert.match(html, /webgl2/, "The renderer must retain its WebGL 2 path");
 assert.match(html, /prefers-reduced-motion/, "Reduced-motion support must remain present");
 assert.match(html, /PRESS O TO CHANGE IMAGE/, "The visible scene must explain how to replace its image");
+assert.match(html, /id="export-toggle"/, "The scene must expose export controls");
+assert.match(html, /id="export-ply"/, "The scene must offer a 3D point-cloud export");
+assert.match(html, /format binary_little_endian 1\\.0/, "The 3D export must use a real binary PLY format");
+assert.match(html, /id="export-source"/, "The scene must offer downloadable conversion source code");
+assert.match(html, /<kbd>O<\\/kbd><span>PRESS O TO CHANGE IMAGE<\\/span>/, "The image shortcut must be presented as a prominent key command");
 assert.match(html, /DROP AN IMAGE TO BUILD ITS DEPTH/, "The scene must explain drag-and-drop image import");
 assert.match(html, /event\.key\.toLowerCase\(\) === "o"/, "The O shortcut must open the image picker");
 assert.match(html, /body > \*:not\(#c\):not\(#edge-ui\):not\(#scene-controls\):not\(#drop\)/, "Only the scene, scene controls and active drop target may render");
