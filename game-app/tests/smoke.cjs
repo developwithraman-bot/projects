@@ -8,6 +8,8 @@ const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 
 assert.match(html, /<title>PARALLAX — A Gravitational Lensing Study<\/title>/);
 assert.match(html, /<canvas id="c"/, "The WebGL scene canvas must be present");
+assert.match(html, /<canvas id="starfield"/, "The scene must include a separate orbital starfield layer");
+assert.match(html, /function renderOrbitalField\(timestamp\)/, "Orbital stars must animate with the scene frame loop");
 assert.match(html, /id="recenter-scene"/, "The scene must expose a recenter control");
 assert.match(html, /id="theme-scene"/, "The scene must expose its appearance toggle");
 assert.match(html, /id="depth-scene"/, "The scene must expose a depth on/off toggle");
@@ -26,7 +28,7 @@ assert.match(html, /String\.fromCharCode\(10\)/, "The downloaded source must beg
 assert.ok(html.includes('<kbd>O</kbd><span>PRESS O TO CHANGE IMAGE</span>'), "The image shortcut must be presented as a prominent key command");
 assert.match(html, /DROP AN IMAGE TO BUILD ITS DEPTH/, "The scene must explain drag-and-drop image import");
 assert.match(html, /event\.key\.toLowerCase\(\) === "o"/, "The O shortcut must open the image picker");
-assert.ok(html.includes("body > *:not(#c):not(#edge-ui):not(#scene-controls):not(#export-panel):not(#drop)"), "The scene, controls, export panel and active drop target must remain visible");
+assert.ok(html.includes("body > *:not(#c):not(#starfield):not(#edge-ui):not(#scene-controls):not(#export-panel):not(#drop)"), "The scene, controls, export panel and active drop target must remain visible");
 assert.match(html, /data:image\/svg\+xml,/, "The custom monochrome cursor must use an embedded SVG");
 assert.match(html, /width='40' height='40' viewBox='0 0 40 40'/, "The cursor must retain its refined orbital reticle design");
 assert.match(html, /vCol \* a \* 1\.05/, "The renderer must retain the subtle exposure reduction");
@@ -38,8 +40,12 @@ assert.match(html, /Imported pictures deliberately use the stable, image-derived
 assert.doesNotMatch(html, /if \(!e\.skipDepthModel\) pt\(e\)/, "Uploaded images must not be reprocessed into a delayed model depth map");
 assert.match(html, /depthMix \+= \(depthTarget - depthMix\)/, "Depth must ease between dimensional and flat modes");
 assert.match(html, /y = c\(\.05, 1\.5, f\.relief\) \* depthMix/, "Depth toggle must scale the original particle relief without replacing the shader");
-assert.match(html, /elapsed \/ 1200/, "Recentering must align the camera in its first animation phase");
-assert.match(html, /elapsed - 1200\) \/ 900/, "Recentering must zoom out only after alignment");
+assert.match(html, /elapsed \/ 650/, "Recentering must align the camera before the launch impulse");
+assert.match(html, /elapsed - 650\) \/ 330/, "Recentering must create a short acceleration burst");
+assert.match(html, /launchZoom/, "Recentering must overshoot briefly like a takeoff before settling");
+assert.match(html, /elapsed - 980\) \/ 520/, "Recentering must ease out of the launch into its final camera distance");
+assert.match(html, /id="mobile-upload"/, "Mobile users must have a visible upload control");
+assert.match(html, /for="fileImg">UPLOAD IMAGE/, "The mobile upload control must open the native image picker");
 assert.doesNotMatch(html, /--stage-b|Noto\+Serif\+TC|Gather Lite V15|body::after/, "Retired desktop layout and unused font/brand residue must stay removed");
 
 const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
