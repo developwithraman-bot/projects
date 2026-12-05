@@ -4,11 +4,13 @@ EMBERFALL is a premium, scroll-led product showcase served as a static asset sit
 
 ## Runtime
 
-- Plain HTML, CSS and browser-native JavaScript modules; no build step.
-- Three.js 0.179.1 is loaded from a pinned jsDelivr CDN URL for the product presentation.
-- The persistent product canvas is animated from native page scroll and a restrained pointer response.
-- A CSS vessel fallback remains available when WebGL cannot initialize.
-- The page respects prefers-reduced-motion and simplifies the story into a readable static layout.
+- Plain HTML, CSS and browser-native JavaScript; no build step.
+- Three.js 0.179.1 is loaded dynamically from a pinned jsDelivr CDN URL.
+- Native scroll and story transitions initialize independently from the 3D scene, so a blocked CDN never locks the page.
+- Desktop uses one pinned product stage; tablets and phones use natural document flow to keep all copy readable.
+- The product is a procedural beveled flacon with an editable finish, cap, label and studio lighting.
+- A CSS product fallback remains available when WebGL cannot initialize.
+- The page respects prefers-reduced-motion.
 
 ## Enquiry interaction
 
