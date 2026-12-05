@@ -3477,15 +3477,14 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
         };
     </script>
 <script>
-/* PARALLAX clear-water glass. Adapted rendering approach: iyinchao/liquid-glass-studio, MIT License (Copyright Charles Yin).
-   Rounded-rectangle SDF, screen-space normals and restrained RGB dispersion; glare, tint, blur and specular highlights omitted. */
+/* PARALLAX clear Liquid Glass adaptation. Shader geometry is adapted from iyinchao/liquid-glass-studio (MIT, Copyright Charles Yin); visual guidance follows Apple HIG clear-glass principles. */
 (() => {
   const scene=document.getElementById("c"), stars=document.getElementById("starfield"), canvas=document.getElementById("glass-overlay");
   if(!scene||!canvas)return;
   const gl=canvas.getContext("webgl2",{alpha:true,antialias:true,premultipliedAlpha:false,depth:false,stencil:false,powerPreference:"low-power"});
   if(!gl)return;
   const vsSource="#version 300 es\nprecision highp float;\nvoid main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.0-1.0,0.0,1.0);}";
-  #version 300 es
+  const fsSource=`#version 300 es
 precision highp float; precision highp int;
 uniform sampler2D uScene; uniform vec2 uResolution; uniform int uCount;
 uniform vec4 uRects[12]; uniform vec4 uParams[12]; out vec4 fragColor;
@@ -3530,7 +3529,7 @@ void main(){
   }
  }
  fragColor=vec4(result,coverage);
-}
+}`;
   function compile(type,source){const sh=gl.createShader(type);if(!sh)throw new Error("shader allocation failed");gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){const msg=gl.getShaderInfoLog(sh)||"shader compile failed";gl.deleteShader(sh);throw new Error(msg);}return sh;}
   let program,texture,vao,capture,captureContext;
   try{const vs=compile(gl.VERTEX_SHADER,vsSource),fs=compile(gl.FRAGMENT_SHADER,fsSource);program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program));
