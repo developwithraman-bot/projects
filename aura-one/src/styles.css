@@ -2285,7 +2285,7 @@ html { scroll-behavior: smooth; }
 .scene-radial-orbit {
   position: absolute !important;
   display: block;
-  z-index: 0 !important;
+  z-index: 2 !important;
   left: 50%;
   top: 50%;
   width: clamp(520px, 72vw, 1120px);
@@ -2298,17 +2298,17 @@ html { scroll-behavior: smooth; }
   background:
     repeating-conic-gradient(from 0deg,
       transparent 0deg 3.8deg,
-      rgba(229,195,143,.38) 4deg 4.22deg,
+      rgba(229,195,143,.56) 4deg 4.28deg,
       transparent 4.45deg 8deg),
     repeating-radial-gradient(circle,
       transparent 0 38px,
-      rgba(229,195,143,.55) 39px 40px,
+      rgba(229,195,143,.72) 39px 40px,
       transparent 41px 78px),
     radial-gradient(circle, rgba(229,195,143,.24), transparent 66%);
   -webkit-mask-image: radial-gradient(circle, transparent 0 5%, #000 17% 64%, transparent 79%);
   mask-image: radial-gradient(circle, transparent 0 5%, #000 17% 64%, transparent 79%);
   mix-blend-mode: screen;
-  filter: drop-shadow(0 0 14px rgba(207,166,103,.14));
+  filter: drop-shadow(0 0 18px rgba(207,166,103,.24));
   will-change: transform, opacity;
 }
 .scene-flip-card { z-index: 1; }
