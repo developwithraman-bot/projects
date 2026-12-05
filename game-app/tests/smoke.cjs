@@ -14,7 +14,7 @@ assert.ok(html.includes('#glass-overlay { display:none !important; }'), "The old
 assert.ok(html.includes('"IBM Plex Mono"'), "Mission-control labels must use a technical monospaced typeface");
 assert.ok(html.includes('bottom:calc(max(22px,env(safe-area-inset-bottom)) + 52px)'), "The bare import/export icons must sit above the bottom edge text");
 assert.ok(html.includes('border-radius:3px;') && html.includes('background:rgba(255,255,255,.035)') && html.includes('mix-blend-mode:difference; isolation:auto; opacity:1;'), "Controls must use a subtle monochrome surface without isolating adaptive icon blending");
-assert.ok(html.includes("rgba(245,245,245,.9)") && html.includes("rgba(20,20,20,.84)"), "Control icons must stay strictly monochrome in dark and light appearance");
+assert.ok(html.includes("rgba(255,255,255,.9)") && html.includes("rgba(20,20,20,.84)"), "Control icons must stay strictly monochrome in dark and light appearance");
 assert.ok(html.includes('id="scene-toggles"') && html.includes('id="depth-scene"'), "Depth and appearance controls must be grouped at the upper right");
 assert.ok(html.includes("#scene-toggles button") && html.includes("#theme-scene .theme-moon") && html.includes("#theme-scene .theme-sun"), "The top controls must use minimal monochrome SVG icons");
 assert.doesNotMatch(html, /#scene-controls::before/, "The retired pseudo-label and its override must stay removed");
