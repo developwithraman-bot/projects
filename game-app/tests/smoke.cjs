@@ -5,14 +5,19 @@ const path = require("node:path");
 const root = path.join(__dirname, "../public");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+const js = fs.readFileSync(path.join(root, "shop.js"), "utf8");
 
-assert.match(html, /<title>EMBERFALL — Hello World<\/title>/, "Page title should identify the new landing page");
-assert.match(html, /<h1 id="hero-title">Hello <span>World<\/span>/, "The page should present the Hello World headline");
-assert.match(html, /href="\/style\.css"/, "Landing page should load its stylesheet");
-assert.doesNotMatch(html, /<canvas|game\.js|race-hud|touch-controls|start-btn/i, "Old racing-game UI must be removed");
-assert.match(css, /"Agency FB"/, "Typography should prioritize Agency FB");
-assert.match(css, /@media \(max-width: 680px\)/, "Landing page should include a mobile layout");
-assert.match(css, /prefers-reduced-motion/, "Landing page should respect reduced-motion preferences");
-assert.ok(!fs.existsSync(path.join(root, "game.js")), "Old gameplay runtime should be removed");
+assert.match(html, /<title>EMBERFALL — Considered by design<\/title>/, "Shop page title should identify EMBERFALL");
+assert.match(html, /Less, but <span>better\.<\/span>/, "Shop hero should use the product-showcase headline");
+assert.match(html, /id="product-canvas"/, "Product stage should include a canvas");
+assert.match(html, /id="details"/, "Page should include product details");
+assert.match(html, /id="enquiry-form"/, "Page should include the enquiry form");
+assert.match(js, /three@0\.179\.1/, "The Three.js runtime should use a pinned CDN version");
+assert.doesNotMatch(html, /Hello World|THE BEGINNING|BUILT FROM A BLANK CANVAS/i, "Decoy landing-page copy must be removed");
+assert.match(css, /@media \(max-width: 760px\)/, "Shop page should include a mobile layout");
+assert.match(css, /prefers-reduced-motion/, "Shop page should respect reduced-motion preferences");
+assert.match(js, /Scroll|scrollProgress|targetProgress/, "Product motion should respond to scroll progress");
+assert.match(js, /aria-pressed/, "Finish selector should update accessible pressed state");
+assert.match(js, /not been sent|nothing has been sent/, "Enquiry must not claim unsupported backend delivery");
 
-console.log("EMBERFALL landing-page smoke test passed.");
+console.log("EMBERFALL shop experience smoke test passed.");
