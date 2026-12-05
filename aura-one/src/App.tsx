@@ -136,7 +136,7 @@ export default function App() {
           });
           radial.fromTo(orbit,
             { autoAlpha: 0, scale: .18, rotation: index % 2 === 0 ? -32 : 32 },
-            { autoAlpha: .52, scale: 1.12, rotation: index % 2 === 0 ? 8 : -8, duration: .48, ease: "none" }, 0
+            { autoAlpha: .68, scale: 1.12, rotation: index % 2 === 0 ? 8 : -8, duration: .48, ease: "none" }, 0
           );
           radial.to(orbit,
             { autoAlpha: 0, scale: 2.55, rotation: index % 2 === 0 ? 48 : -48, duration: .52, ease: "none" }, .48
