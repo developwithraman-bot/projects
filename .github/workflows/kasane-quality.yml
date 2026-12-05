@@ -1,18 +1,21 @@
 name: KASANE quality
+
 on:
   push:
     branches: [main]
     paths:
-      - "Kasane/**"
+      - "kasane/**"
       - ".github/workflows/kasane-quality.yml"
   pull_request:
     branches: [main]
     paths:
-      - "Kasane/**"
+      - "kasane/**"
       - ".github/workflows/kasane-quality.yml"
   workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
   smoke:
     runs-on: ubuntu-latest
@@ -22,4 +25,4 @@ jobs:
         with:
           node-version: 20
       - name: Run KASANE static and script smoke tests
-        run: node Kasane/tests/smoke.cjs
+        run: node kasane/tests/smoke.cjs

@@ -1,10 +1,26 @@
-# Game app
+# Projects
 
-Reserved workspace for the next game-style application.
+A collection of independent, browser-first web experiences and interactive products.
 
-Keep this app independent from AURELLE:
-- Put its source code and package manifest in this folder.
-- Keep its environment variables and deployment configuration local to this app.
-- Add its own scripts and CI checks when the app's stack is chosen.
+## Projects
 
-No framework or game concept has been selected yet, so this folder intentionally contains only this setup note.
+| Project | Description | Live site |
+| --- | --- | --- |
+| **KASANE** | Scroll-led 3D storytelling for design-led brands. | [kasane.ramans.workers.dev](https://kasane.ramans.workers.dev) |
+| **MYTHOS** | An immersive visual museum exploring classical mythology and Renaissance art. | [mythos.ramans.workers.dev](https://mythos.ramans.workers.dev) |
+| **AURELLE** | A premium editorial fashion storefront and commerce experience. | [aurelle.ramans.workers.dev](https://aurelle.ramans.workers.dev) |
+| **PARALLAX** | An interactive image-to-depth experience with real-time 3D parallax. | [parallax.ramans.workers.dev](https://parallax.ramans.workers.dev) |
+| **FORMA** | A premium, scroll-driven 3D product presentation template. | In development |
+
+Each project has its own source, documentation, configuration and quality workflow. Changes are scoped so one project's build or deployment does not affect the others.
+
+## Structure
+
+- `kasane/` — KASANE
+- `mythos/` — MYTHOS
+- `aurelle/` — AURELLE
+- `parallax/` — PARALLAX
+- `forma/` — FORMA
+- `.github/workflows/` — project-specific quality and deployment workflows
+
+Open a project directory and follow its README. Keep credentials in GitHub Actions or Cloudflare secrets; never commit API tokens or private keys.

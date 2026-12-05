@@ -1,38 +1,42 @@
-name: Deploy PARALLAX to parallax.ramans.workers.dev
+name: Deploy MYTHOS to mythos.ramans.workers.dev
 
 on:
   push:
     branches: [main]
     paths:
-      - "game-app/**"
-      - ".github/workflows/game-app-deploy.yml"
+      - "mythos/**"
+      - ".github/workflows/mythos-deploy.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: parallax-worker
+  group: mythos-worker
   cancel-in-progress: true
 
 jobs:
   deploy:
-    name: Deploy PARALLAX
+    name: Build and deploy MYTHOS
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: game-app
+        working-directory: mythos
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-
+          cache: npm
+          cache-dependency-path: mythos/package.json
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build production site
+        run: npm run build
       - name: Deploy Cloudflare Worker
-        run: npx --yes wrangler@latest deploy
+        run: npx wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.DEVELOPWITHRAMAN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

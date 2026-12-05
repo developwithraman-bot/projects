@@ -1,34 +1,34 @@
-name: AURA One quality gate
+name: MYTHOS quality gate
 
 on:
   push:
     branches: [main]
     paths:
-      - "aura-one/**"
-      - ".github/workflows/aura-one-quality.yml"
+      - "mythos/**"
+      - ".github/workflows/mythos-quality.yml"
   pull_request:
     branches: [main]
     paths:
-      - "aura-one/**"
-      - ".github/workflows/aura-one-quality.yml"
+      - "mythos/**"
+      - ".github/workflows/mythos-quality.yml"
 
 permissions:
   contents: read
 
 jobs:
   experience-check:
-    name: Type-check and build AURA One
+    name: Type-check and build MYTHOS
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: aura-one
+        working-directory: mythos
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: aura-one/package.json
+          cache-dependency-path: mythos/package.json
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: TypeScript check

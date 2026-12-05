@@ -4,13 +4,13 @@ on:
   push:
     branches: [main]
     paths:
-      - "game-app/**"
-      - ".github/workflows/game-app-quality.yml"
+      - "parallax/**"
+      - ".github/workflows/parallax-quality.yml"
   pull_request:
     branches: [main]
     paths:
-      - "game-app/**"
-      - ".github/workflows/game-app-quality.yml"
+      - "parallax/**"
+      - ".github/workflows/parallax-quality.yml"
 
 permissions:
   contents: read
@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: game-app
+        working-directory: parallax
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
