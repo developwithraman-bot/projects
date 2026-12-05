@@ -23,4 +23,8 @@ Each project has its own source, documentation, configuration and quality workfl
 - `forma/` — FORMA
 - `.github/workflows/` — project-specific quality and deployment workflows
 
+## Standalone project
+
+- **EMBERFALL** — a browser-playable 2D pixel-art exploration platformer. [Repository](https://github.com/developwithraman-bot/emberfall-game)
+
 Open a project directory and follow its README. Keep credentials in GitHub Actions or Cloudflare secrets; never commit API tokens or private keys.
