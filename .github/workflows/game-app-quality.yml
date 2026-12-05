@@ -1,4 +1,4 @@
-name: Emberfall landing page quality gate
+name: Afterform 3D artwork quality gate
 
 on:
   push:
@@ -16,8 +16,8 @@ permissions:
   contents: read
 
 jobs:
-  landing-check:
-    name: Validate EMBERFALL landscape experience
+  artwork-check:
+    name: Validate AFTERFORM experience
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -27,9 +27,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check required landing-page files
+      - name: Check required site files
         run: test -s public/index.html && test -s public/style.css && test -s public/app.js && test -s public/favicon.svg && test -s wrangler.jsonc
-      - name: Check browser script syntax
-        run: node --check public/app.js
-      - name: Smoke test landing page
+      - name: Validate artwork script and page
         run: node tests/smoke.cjs
