@@ -18,450 +18,271 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@300;500;600&display=swap">
     <style id="model-only">
-            html, body {
-                width: 100%;
-                height: 100%;
-                min-height: 100%;
-                margin: 0 !important;
-                padding: 0 !important;
-                overflow: hidden !important;
-                background: #050506 !important;
-            }
-            body > *:not(#c):not(#starfield):not(#edge-ui):not(#scene-controls):not(#scene-toggles):not(#export-panel):not(#drop):not(#parallax-crosshair) {
-                display: none !important;
-            }
-            #c {
-                position: relative;
-                z-index: 1 !important;
-                visibility: visible !important;
-            }
-            #parallax-bg-wordmark {
-                position: fixed;
-                z-index: 0;
-                inset: 0;
-                display: grid;
-                place-items: center;
-                overflow: hidden;
-                pointer-events: none;
-                user-select: none;
-                color: rgba(255,255,255,.13);
-                font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
-                font-size: clamp(88px, 21vw, 340px);
-                font-weight: 600;
-                line-height: .72;
-                letter-spacing: -.105em;
-                white-space: nowrap;
-                text-indent: -.105em;
-                mix-blend-mode: screen;
-                opacity: .9;
-            }
-            #edge-ui {
-                position: fixed;
-                inset: 0;
-                z-index: 3;
-                pointer-events: none;
-                color: rgba(255, 255, 252, .94);
-                font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
-                letter-spacing: .19em;
-                text-transform: uppercase;
-                text-shadow: 0 1px 12px rgba(255,255,255,.12);
-            }
-            #edge-ui .edge-title {
-                position: absolute;
-                top: max(25px, env(safe-area-inset-top));
-                left: clamp(22px, 4vw, 58px);
-                font-size: 10px;
-                font-weight: 500;
-                line-height: 1.7;
-            }
-            #edge-ui .edge-title {
-                display: flex;
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 2px;
-            }
-            #edge-ui .edge-title .edge-kicker {
-                color: rgba(255,255,255,.48);
-                font-size: 7px;
-                letter-spacing: .3em;
-            }
-            #edge-ui .edge-title strong {
-                display: block;
-                margin: 2px 0 0 -2px;
-                color: rgba(255,255,255,.96);
-                font-size: 19px;
-                font-weight: 300;
-                line-height: 1;
-                letter-spacing: .38em;
-                text-shadow: 0 0 24px rgba(255,255,255,.2);
-            }
-            #edge-ui .edge-title .edge-subtitle {
-                color: rgba(255,255,252,.58);
-                font-size: 7px;
-                letter-spacing: .3em;
-            }
-            #edge-ui .edge-wordmark {
-                position: absolute;
-                left: 50%;
-                bottom: clamp(88px, 15vh, 164px);
-                transform: translateX(-50%);
-                width: max-content;
-                max-width: 96vw;
-                color: rgba(255,255,255,.19);
-                font-size: clamp(64px, 15vw, 232px);
-                font-weight: 500;
-                line-height: .78;
-                letter-spacing: -.095em;
-                white-space: nowrap;
-                text-shadow: none;
-                mix-blend-mode: screen;
-                font-kerning: normal;
-            }
-            #edge-ui .edge-wordmark-meta {
-                position: absolute;
-                left: 50%;
-                bottom: calc(clamp(88px, 15vh, 164px) + clamp(64px, 15vw, 232px) * .92);
-                transform: translateX(-50%);
-                color: rgba(255,255,255,.48);
-                font-size: 7px;
-                font-weight: 500;
-                letter-spacing: .34em;
-                white-space: nowrap;
-                text-shadow: none;
-            }
-            #edge-ui .edge-note {
-                position: absolute;
-                left: clamp(22px, 4vw, 58px);
-                bottom: max(24px, env(safe-area-inset-bottom));
-                display: flex;
-                flex-direction: column;
-                gap: 3px;
-                color: rgba(255,255,255,.82);
-                font-size: 8px;
-                font-weight: 500;
-                letter-spacing: .24em;
-                line-height: 1.5;
-            }
-            
-            #export-panel { position:absolute; z-index:7; bottom:calc(100% + 12px); top:auto; right:0; width:min(292px,calc(100vw - 36px)); max-height:min(72vh,560px); overflow-y:auto; overscroll-behavior:contain; padding:16px; border:1px solid rgba(255,255,255,.24); background:rgba(7,8,11,.86); color:rgba(255,255,255,.92); box-shadow:0 18px 70px rgba(0,0,0,.38); backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px); opacity:0; visibility:hidden; transform:translateY(-7px); transition:opacity .22s ease,transform .22s ease,visibility .22s; }
-            #export-panel.open { opacity:1; visibility:visible; transform:translateY(0); }
-            #export-panel .export-kicker { margin:0 0 5px; color:rgba(255,255,255,.48); font:600 7px/1.4 "Manrope",sans-serif; letter-spacing:.24em; }
-            #export-panel .export-title { margin:0 0 14px; font:500 18px/1.1 "Manrope",sans-serif; letter-spacing:-.045em; }
-            #export-panel .export-action { display:flex; width:100%; flex-direction:column; gap:5px; margin-top:7px; padding:12px; border:1px solid rgba(255,255,255,.2); border-radius:2px; color:#fff; background:rgba(255,255,255,.045); text-align:left; cursor:pointer; transition:background .2s ease,border-color .2s ease; }
-            #export-panel .export-action:hover,#export-panel .export-action:focus-visible { outline:none; border-color:rgba(255,255,255,.68); background:rgba(255,255,255,.11); }
-            #export-panel .export-action strong { font:700 9px/1.3 "Manrope",sans-serif; letter-spacing:.15em; text-transform:uppercase; }
-            #export-panel .export-action span { color:rgba(255,255,255,.52); font:500 8px/1.4 "Manrope",sans-serif; letter-spacing:.08em; }
-            #export-panel .export-foot { margin:12px 0 0; color:rgba(255,255,255,.38); font:500 7px/1.5 "Manrope",sans-serif; letter-spacing:.12em; }
-            html[data-paper="light"] #export-panel { border-color:rgba(16,16,18,.22); background:rgba(246,246,243,.9); color:#101012; }
-            html[data-paper="light"] #export-panel .export-kicker,html[data-paper="light"] #export-panel .export-action span,html[data-paper="light"] #export-panel .export-foot { color:rgba(16,16,18,.52); }
-            html[data-paper="light"] #export-panel .export-action { color:#101012; border-color:rgba(16,16,18,.2); background:rgba(16,16,18,.035); }
-            html[data-paper="light"] #export-panel .export-action:hover { border-color:rgba(16,16,18,.55); background:rgba(16,16,18,.08); }
-            
-            #edge-ui .edge-index {
-                position: absolute;
-                right: clamp(22px, 4vw, 58px);
-                bottom: max(24px, env(safe-area-inset-bottom));
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                color: rgba(255,255,252,.66);
-                font-size: 8px;
-                white-space: nowrap;
-            }
-            #edge-ui .edge-index::before {
-                content: "";
-                width: 34px;
-                height: 1px;
-                background: linear-gradient(90deg, transparent, rgba(255,255,255,.86));
-            }
-            #scene-controls {
-                position:fixed; z-index:7; right:clamp(18px,3vw,44px); bottom:max(22px,env(safe-area-inset-bottom));
-                display:flex; align-items:center; gap:8px; padding:7px;
-                pointer-events:auto; border:1px solid rgba(255,255,255,.15); border-radius:15px;
-                background:rgba(18,20,24,.28); backdrop-filter:blur(11px) saturate(108%);
-                -webkit-backdrop-filter:blur(11px) saturate(108%);
-                box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 18px rgba(0,0,0,.12);
-            }
-            #scene-controls button,#mobile-upload,#scene-toggles button {
-                appearance:none; display:flex; align-items:center; justify-content:center; gap:8px;
-                width:42px; height:42px; min-width:42px; min-height:42px; padding:0;
-                border:1px solid rgba(255,255,255,.16); border-radius:12px;
-                color:rgba(255,255,255,.9); background:rgba(255,255,255,.085);
-                box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 10px rgba(0,0,0,.09);
-                backdrop-filter:blur(10px) saturate(110%); -webkit-backdrop-filter:blur(10px) saturate(110%);
-                font:600 8px/1 "Manrope",sans-serif; letter-spacing:.12em; text-transform:uppercase;
-                cursor:pointer; transition:background .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease;
-                text-align:center;
-            }
-            #scene-controls button svg,#mobile-upload svg,#scene-toggles button svg {
-                width:17px; height:17px; flex:0 0 17px; fill:none; stroke:currentColor; stroke-width:1.45;
-                stroke-linecap:round; stroke-linejoin:round;
-            }
-            #scene-controls button span,#mobile-upload span { display:none; }
-            #scene-controls button:hover,#scene-controls button:focus-visible,#mobile-upload:hover,#mobile-upload:focus-visible,
-            #scene-toggles button:hover,#scene-toggles button:focus-visible {
-                background:rgba(255,255,255,.12);
-                border-color:rgba(255,255,255,.3); outline:none; transform:translateY(-1px);
-                box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 14px rgba(0,0,0,.12);
-            }
-            #mobile-upload { display:flex; margin:0; cursor:pointer; }
-            #scene-toggles {
-                position:fixed; z-index:7; mix-blend-mode:difference; top:max(22px,env(safe-area-inset-top)); right:clamp(18px,3vw,44px);
-                display:flex; align-items:center; gap:8px; pointer-events:auto;
-                font:500 8px/1 "Manrope",sans-serif; letter-spacing:.12em; text-transform:uppercase;
-            }
-            #scene-toggles button { width:auto; min-width:42px; padding:0 11px; height:42px; }
-            #scene-toggles button span { font-size:7px; }
-            #scene-toggles .toggle-state { margin-left:4px; font-style:normal; font-size:6px; letter-spacing:.18em; color:rgba(255,255,255,.62); }
-            #theme-scene .toggle-state { position:relative; width:25px; height:14px; margin-left:4px; overflow:hidden; border:1px solid rgba(255,255,255,.32); border-radius:99px; background:rgba(255,255,255,.1); font-size:0; transition:background .28s ease,border-color .28s ease; }
-            #theme-scene .toggle-state::after { content:""; position:absolute; top:2px; left:2px; width:8px; height:8px; border-radius:50%; background:currentColor; box-shadow:0 0 8px currentColor; transition:transform .32s cubic-bezier(.2,.8,.2,1); }
-            #theme-scene[aria-pressed="true"] .toggle-state { background:rgba(255,255,255,.3); border-color:rgba(255,255,255,.56); }
-            #theme-scene[aria-pressed="true"] .toggle-state::after { transform:translateX(11px); }
-            #theme-scene svg { transition:transform .5s cubic-bezier(.2,.8,.2,1); }
-            #theme-scene[aria-pressed="true"] svg { transform:rotate(180deg); }
-            #scene-toggles button[aria-pressed="true"] { border-color:rgba(255,255,255,.28); background:rgba(255,255,255,.12); }
-            html[data-paper="light"] #scene-controls { background:rgba(248,249,251,.28); border-color:rgba(18,20,24,.13); box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 18px rgba(0,0,0,.07); }
-            html[data-paper="light"] #scene-controls button,html[data-paper="light"] #mobile-upload,html[data-paper="light"] #scene-toggles button {
-                color:rgba(17,19,24,.9); border-color:rgba(18,20,24,.13); background:rgba(255,255,255,.34);
-                box-shadow:inset 0 1px 0 rgba(255,255,255,.62),0 2px 10px rgba(0,0,0,.045);
-            }
-            html[data-paper="light"] #scene-toggles button[aria-pressed="true"] { background:rgba(20,24,30,.07); border-color:rgba(20,24,30,.2); }
-            html[data-paper="light"] #scene-controls button:hover,html[data-paper="light"] #mobile-upload:hover,html[data-paper="light"] #scene-toggles button:hover { background:rgba(255,255,255,.56); border-color:rgba(18,20,24,.22); }
-            html[data-paper="light"] #scene-toggles .toggle-state { color:rgba(16,16,18,.62); }
-            html[data-paper="light"] #theme-scene .toggle-state { border-color:rgba(16,16,18,.3); background:rgba(16,16,18,.08); }
-            #export-panel { bottom:calc(max(22px,env(safe-area-inset-bottom)) + 98px); top:auto; right:clamp(22px,4vw,58px); }
-            html[data-paper="light"] #edge-ui .edge-title .edge-kicker,
-            html[data-paper="light"] #edge-ui .edge-title .edge-subtitle {
-                color: rgba(16,22,30,.48);
-            }
-            html[data-paper="light"] #edge-ui .edge-title strong {
-                color: rgba(16,22,30,.96);
-                text-shadow: 0 0 24px rgba(16,22,30,.08);
-            }
-            html[data-paper="light"] #edge-ui .edge-wordmark {
-                color: rgba(16,22,30,.16);
-                mix-blend-mode: multiply;
-            }
-            html[data-paper="light"] #edge-ui .edge-wordmark-meta {
-                color: rgba(16,22,30,.48);
-            }
-            html[data-paper="light"] #parallax-bg-wordmark {
-                color: rgba(16,22,30,.12);
-                mix-blend-mode: multiply;
-            }
-            html[data-paper="light"] #edge-ui .edge-note {
-                color: rgba(16,22,30,.84);
-            }
-            html[data-paper="light"] #edge-ui .edge-index {
-                color: rgba(16,22,30,.68);
-            }
-            html[data-paper="light"] #edge-ui .edge-index::before {
-                background: linear-gradient(90deg, transparent, rgba(16,22,30,.72));
-            }
-            @media (max-width: 600px) {
-                #parallax-bg-wordmark {
-                    font-size: 20vw;
-                    letter-spacing: -.095em;
-                    text-indent: -.095em;
-                }
-                #edge-ui .edge-title { top: max(18px, env(safe-area-inset-top)); left: 18px; }
-                #edge-ui .edge-title strong { font-size: 16px; }
-                #edge-ui .edge-wordmark {
-                    bottom: clamp(96px, 18vh, 132px);
-                    font-size: 17vw;
-                    letter-spacing: -.09em;
-                }
-                #edge-ui .edge-wordmark-meta {
-                    bottom: calc(clamp(96px, 18vh, 132px) + 17vw * .92);
-                    font-size: 5px;
-                    letter-spacing: .25em;
-                }
-                #edge-ui .edge-title .edge-kicker, #edge-ui .edge-title .edge-subtitle { font-size: 6px; }
-                #edge-ui .edge-note { left: 18px; bottom: max(18px, env(safe-area-inset-bottom)); font-size: 7px; }
-                #edge-ui .edge-index { right: 18px; bottom: max(18px, env(safe-area-inset-bottom)); font-size: 6px; }
-                #scene-controls { right:12px; bottom:max(14px,env(safe-area-inset-bottom)); padding:6px; gap:6px; }
-                #scene-controls button,#mobile-upload { width:40px; height:40px; min-width:40px; min-height:40px; }
-                #scene-toggles { top:max(14px,env(safe-area-inset-top)); right:12px; gap:5px; }
-                #scene-toggles button { min-width:40px; height:38px; min-height:38px; padding:0 8px; gap:6px; }
-                #scene-toggles button span { font-size:6px; }
-                #scene-toggles .toggle-state { font-size:5px; }
-            }
-            #drop {
-                position: fixed;
-                inset: 14px;
-                z-index: 8;
-                display: grid;
-                place-items: center;
-                border: 1px solid rgba(255,255,255,.42);
-                background: rgba(5,5,6,.58);
-                color: rgba(255,255,255,.9);
-                font: 500 9px/1.4 "Manrope", "Helvetica Neue", Arial, sans-serif;
-                letter-spacing: .28em;
-                text-transform: uppercase;
-                text-align: center;
-                opacity: 0;
-                pointer-events: none;
-                transition: opacity .18s ease;
-                backdrop-filter: blur(10px);
-                -webkit-backdrop-filter: blur(10px);
-            }
-            body.dragging #drop { opacity: 1; }
-            @media (prefers-reduced-motion: reduce) {
-                #scene-controls button, #drop { transition: none !important; }
-            }
-            html[data-paper="light"] #drop {
-                color: #101012;
-                border-color: rgba(16,16,18,.42);
-                background: rgba(244,244,241,.74);
-            }
-            #starfield { position:fixed; z-index:2; inset:0; width:100vw; height:100dvh; pointer-events:none; opacity:.78; mix-blend-mode:screen; }
-            #c {
-                position: fixed !important;
-                inset: 0 !important;
-                display: block !important;
-                width: 100vw !important;
-                height: 100dvh !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                border: 0 !important;
-                outline: 0 !important;
-            }
-        
-            /* Neutral optical glass: colour stays in the scene, not in a rainbow UI tint. */
-            #edge-ui { z-index:5; }
-            #scene-controls,#scene-toggles { z-index:6; }
-            #export-panel { z-index:8; }
-            #scene-controls,#scene-controls button,#mobile-upload,#scene-toggles button,#export-panel,#export-panel .export-action {
-                box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 14px rgba(0,0,0,.1);
-                text-shadow:none;
-            }
-            #export-panel { border-radius:18px; }
-            @media (prefers-reduced-transparency: reduce) {
-                #scene-controls button,#mobile-upload,#export-panel,#export-panel .export-action {
-                    border-color:rgba(255,255,255,.16) !important;
-                }
-            }
 
-        
-            /* PARALLAX monochrome controls: one restrained icon language throughout. */
-            #scene-controls {
-                position:fixed; z-index:7; mix-blend-mode:difference; right:clamp(22px,4vw,58px);
-                bottom:calc(max(22px,env(safe-area-inset-bottom)) + 52px);
-                display:flex; align-items:center; gap:22px; padding:0;
-                border:0; border-radius:0; background:transparent;
-                box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none;
-                pointer-events:auto;
-            }
-            #scene-controls button,#mobile-upload,#scene-toggles button {
-                appearance:none; display:inline-flex; align-items:center; justify-content:center;
-                width:34px; height:34px; min-width:34px; min-height:34px; padding:0;
-                margin:0; border:1px solid rgba(255,255,255,.12); border-radius:3px; outline:0;
-                color:rgba(255,255,255,.9); background:rgba(255,255,255,.025);
-                box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 2px 12px rgba(0,0,0,.12);
-                font:inherit; letter-spacing:normal; text-transform:none;
-                cursor:pointer; transition:background .22s ease,border-color .22s ease,opacity .2s ease,transform .22s ease;
-            }
-            #scene-controls button svg,#mobile-upload svg,#scene-toggles button svg,
-            #export-panel button svg,.export-action svg {
-                display:block; width:19px; height:19px; flex:0 0 19px;
-                fill:none; stroke:#fff; color:#fff; stroke-width:1.35;
-                stroke-linecap:round; stroke-linejoin:round; opacity:.94;
-            }
-            /* The control docks use difference blending at the container level so icons read against the live scene. */
-            #scene-controls button span,#mobile-upload span,#scene-toggles button span,
-            #scene-toggles .toggle-state { display:none !important; }
-            #scene-controls button:hover,#scene-controls button:focus-visible,
-            #mobile-upload:hover,#mobile-upload:focus-visible,
-            #scene-toggles button:hover,#scene-toggles button:focus-visible {
-                color:rgba(255,255,255,1); background:rgba(255,255,255,.105); border-color:rgba(255,255,255,.24);
-                outline:none; transform:none !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 16px rgba(0,0,0,.16);
-            }
-            #mobile-upload { display:inline-flex; cursor:pointer; }
-            #export-panel { position:fixed; z-index:8; bottom:calc(max(22px,env(safe-area-inset-bottom)) + 98px); right:clamp(22px,4vw,58px); border-radius:0; mix-blend-mode:normal; }
-            #scene-toggles {
-                position:fixed; z-index:7; mix-blend-mode:difference; top:max(22px,env(safe-area-inset-top));
-                right:clamp(22px,4vw,58px); display:flex; align-items:center; gap:18px;
-                padding:0; border:0; background:transparent; box-shadow:none;
-                pointer-events:auto; font:500 8px/1.2 "IBM Plex Mono",monospace;
-            }
-            #scene-toggles button {
-                width:34px; min-width:34px; height:34px; min-height:34px;
-                padding:0; font:inherit;
-            }
-            #theme-scene { width:30px !important; min-width:30px !important; }
-            #theme-scene .theme-symbol { width:19px; height:19px; transform:none; }
-            #theme-scene .theme-sun { display:none; }
-            #theme-scene .theme-moon { display:block; }
-            #theme-scene[aria-pressed="true"] .theme-sun { display:block; }
-            #theme-scene[aria-pressed="true"] .theme-moon { display:none; }
-            html[data-paper="light"] #scene-controls button,
-            html[data-paper="light"] #mobile-upload,
-            html[data-paper="light"] #scene-toggles button {
-                color:rgba(20,20,20,.84); background:rgba(15,15,15,.025); border-color:rgba(20,20,20,.13);
-                box-shadow:inset 0 1px 0 rgba(255,255,255,.62),0 2px 12px rgba(0,0,0,.055);
-            }
-            html[data-paper="light"] #scene-controls button:hover,
-            html[data-paper="light"] #mobile-upload:hover,
-            html[data-paper="light"] #scene-toggles button:hover {
-                color:rgba(0,0,0,1); background:rgba(0,0,0,.075); border-color:rgba(0,0,0,.2);
-            }
-            @media (max-width:600px) {
-                #export-panel { bottom:calc(max(18px,env(safe-area-inset-bottom)) + 90px); right:18px; width:min(292px,calc(100vw - 36px)); }
-                #scene-controls {
-                    right:18px; bottom:calc(max(18px,env(safe-area-inset-bottom)) + 48px);
-                    gap:18px; padding:0;
-                }
-                #scene-controls button,#mobile-upload { width:30px; height:30px; min-width:30px; min-height:30px; }
-                #scene-controls button svg,#mobile-upload svg { width:18px; height:18px; flex-basis:18px; }
-                #scene-toggles { top:max(16px,env(safe-area-inset-top)); right:18px; gap:14px; }
-                #scene-toggles button { width:30px; min-width:30px; height:30px; min-height:30px; }
-                #scene-toggles button svg,#theme-scene .theme-symbol { width:18px; height:18px; flex-basis:18px; }
-            }
-            @media (prefers-reduced-motion: reduce) {
-                #scene-controls button,#mobile-upload,#scene-toggles button { transition:none !important; }
-            }
+html,body {
+    width:100%;height:100%;min-height:100%;margin:0!important;padding:0!important;
+    overflow:hidden!important;background:#050506!important;
+}
+body > *:not(#c):not(#starfield):not(#edge-ui):not(#scene-controls):not(#scene-toggles):not(#export-panel):not(#drop):not(#parallax-crosshair) {
+    display:none!important;
+}
+#c {
+    position:fixed!important;inset:0!important;display:block!important;
+    width:100vw!important;height:100dvh!important;margin:0!important;padding:0!important;
+    border:0!important;outline:0!important;z-index:1!important;visibility:visible!important;
+}
+#starfield {
+    position:fixed;z-index:2;inset:0;width:100vw;height:100dvh;
+    pointer-events:none;opacity:.78;mix-blend-mode:screen;
+}
+#edge-ui {
+    position:fixed;inset:0;z-index:5;pointer-events:none;
+    color:rgba(255,255,252,.94);font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.19em;text-transform:uppercase;text-shadow:0 1px 12px rgba(255,255,255,.12);
+}
+#edge-ui .edge-title {
+    position:absolute;top:max(25px,env(safe-area-inset-top));left:clamp(22px,4vw,58px);
+    display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+    font-size:10px;font-weight:500;line-height:1.7;
+}
+#edge-ui .edge-title .edge-kicker,#edge-ui .edge-title .edge-subtitle {
+    color:rgba(255,255,255,.48);font-size:7px;letter-spacing:.3em;
+}
+#edge-ui .edge-title strong {
+    display:block;margin:2px 0 0 -2px;color:rgba(255,255,255,.96);
+    font-size:19px;font-weight:300;line-height:1;letter-spacing:.38em;
+    text-shadow:0 0 24px rgba(255,255,255,.2);
+}
+#edge-ui .edge-wordmark {
+    position:absolute;left:50%;bottom:clamp(88px,15vh,164px);transform:translateX(-50%);
+    width:max-content;max-width:96vw;color:rgba(255,255,255,.19);
+    font-size:clamp(64px,15vw,232px);font-weight:500;line-height:.78;
+    letter-spacing:-.095em;white-space:nowrap;text-shadow:none;mix-blend-mode:screen;
+    font-kerning:normal;
+}
+#edge-ui .edge-wordmark-meta {
+    position:absolute;left:50%;
+    bottom:calc(clamp(88px,15vh,164px) + clamp(64px,15vw,232px) * .92);
+    transform:translateX(-50%);color:rgba(255,255,255,.48);
+    font-size:7px;font-weight:500;letter-spacing:.34em;white-space:nowrap;text-shadow:none;
+}
+#edge-ui .edge-note {
+    position:absolute;left:clamp(22px,4vw,58px);bottom:max(24px,env(safe-area-inset-bottom));
+    display:flex;flex-direction:column;gap:3px;color:rgba(255,255,255,.82);
+    font-size:8px;font-weight:500;letter-spacing:.24em;line-height:1.5;
+}
+#edge-ui .edge-index {
+    position:absolute;right:clamp(22px,4vw,58px);bottom:max(24px,env(safe-area-inset-bottom));
+    display:flex;align-items:center;gap:12px;color:rgba(255,255,252,.66);
+    font-size:8px;white-space:nowrap;
+}
+#edge-ui .edge-index::before {
+    content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.86));
+}
+#export-panel {
+    position:fixed;z-index:8;bottom:calc(max(22px,env(safe-area-inset-bottom)) + 98px);
+    top:auto;right:clamp(22px,4vw,58px);width:min(292px,calc(100vw - 36px));
+    max-height:min(72vh,560px);overflow-y:auto;overscroll-behavior:contain;padding:16px;
+    border:1px solid rgba(255,255,255,.24);border-radius:0;
+    background:rgba(7,8,11,.86);color:rgba(255,255,255,.92);
+    box-shadow:0 18px 70px rgba(0,0,0,.38);backdrop-filter:blur(22px);
+    -webkit-backdrop-filter:blur(22px);mix-blend-mode:normal;
+    opacity:0;visibility:hidden;transform:translateY(-7px);
+    transition:opacity .22s ease,transform .22s ease,visibility .22s;
+}
+#export-panel.open {opacity:1;visibility:visible;transform:translateY(0);}
+#export-panel .export-kicker {
+    margin:0 0 5px;color:rgba(255,255,255,.48);
+    font:600 7px/1.4 "Manrope",sans-serif;letter-spacing:.24em;
+}
+#export-panel .export-title {
+    margin:0 0 14px;font:500 18px/1.1 "Manrope",sans-serif;letter-spacing:-.045em;
+}
+#export-panel .export-action {
+    display:flex;width:100%;flex-direction:column;gap:5px;margin-top:7px;padding:12px;
+    border:1px solid rgba(255,255,255,.2);border-radius:2px;color:#fff;
+    background:rgba(255,255,255,.045);text-align:left;cursor:pointer;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 14px rgba(0,0,0,.1);
+    transition:background .2s ease,border-color .2s ease;
+}
+#export-panel .export-action:hover,#export-panel .export-action:focus-visible {
+    outline:none;border-color:rgba(255,255,255,.68);background:rgba(255,255,255,.11);
+}
+#export-panel .export-action strong {
+    font:700 9px/1.3 "Manrope",sans-serif;letter-spacing:.15em;text-transform:uppercase;
+}
+#export-panel .export-action span {
+    color:rgba(255,255,255,.52);font:500 8px/1.4 "Manrope",sans-serif;letter-spacing:.08em;
+}
+#export-panel .export-foot {
+    margin:12px 0 0;color:rgba(255,255,255,.38);
+    font:500 7px/1.5 "Manrope",sans-serif;letter-spacing:.12em;
+}
+html[data-paper="light"] #export-panel {
+    border-color:rgba(16,16,18,.22);background:rgba(246,246,243,.9);color:#101012;
+}
+html[data-paper="light"] #export-panel .export-kicker,
+html[data-paper="light"] #export-panel .export-action span,
+html[data-paper="light"] #export-panel .export-foot {color:rgba(16,16,18,.52);}
+html[data-paper="light"] #export-panel .export-action {
+    color:#101012;border-color:rgba(16,16,18,.2);background:rgba(16,16,18,.035);
+}
+html[data-paper="light"] #export-panel .export-action:hover {
+    border-color:rgba(16,16,18,.55);background:rgba(16,16,18,.08);
+}
+html[data-paper="light"] #edge-ui .edge-title .edge-kicker,
+html[data-paper="light"] #edge-ui .edge-title .edge-subtitle {color:rgba(16,22,30,.48);}
+html[data-paper="light"] #edge-ui .edge-title strong {
+    color:rgba(16,22,30,.96);text-shadow:0 0 24px rgba(16,22,30,.08);
+}
+html[data-paper="light"] #edge-ui .edge-wordmark {color:rgba(16,22,30,.16);mix-blend-mode:multiply;}
+html[data-paper="light"] #edge-ui .edge-wordmark-meta {color:rgba(16,22,30,.48);}
+html[data-paper="light"] #edge-ui .edge-note {color:rgba(16,22,30,.84);}
+html[data-paper="light"] #edge-ui .edge-index {color:rgba(16,22,30,.68);}
+html[data-paper="light"] #edge-ui .edge-index::before {background:linear-gradient(90deg,transparent,rgba(16,22,30,.72));}
 
+#scene-controls {
+    position:fixed;z-index:6;mix-blend-mode:difference;
+    right:clamp(22px,4vw,58px);bottom:calc(max(22px,env(safe-area-inset-bottom)) + 52px);
+    display:flex;align-items:center;gap:22px;padding:0;border:0;border-radius:0;
+    background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+    pointer-events:auto;
+}
+#scene-controls button,#mobile-upload,#scene-toggles button {
+    appearance:none;display:inline-flex;align-items:center;justify-content:center;
+    width:34px;height:34px;min-width:34px;min-height:34px;padding:0;margin:0;
+    border:1px solid rgba(255,255,255,.12);border-radius:3px;outline:0;
+    color:rgba(255,255,255,.9);background:rgba(255,255,255,.025);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 2px 12px rgba(0,0,0,.12);
+    font:inherit;letter-spacing:normal;text-transform:none;cursor:pointer;
+    transition:background .22s ease,border-color .22s ease,opacity .2s ease,transform .22s ease;
+}
+#scene-controls button svg,#mobile-upload svg,#scene-toggles button svg,
+#export-panel button svg,.export-action svg {
+    display:block;width:19px;height:19px;flex:0 0 19px;fill:none;
+    stroke:#fff;color:#fff;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;opacity:.94;
+}
+#scene-controls button span,#mobile-upload span,#scene-toggles button span,
+#scene-toggles .toggle-state {display:none!important;}
+#scene-toggles .toggle-state {display:none!important;}
+#scene-controls button:hover,#scene-controls button:focus-visible,
+#mobile-upload:hover,#mobile-upload:focus-visible,
+#scene-toggles button:hover,#scene-toggles button:focus-visible {
+    color:rgba(255,255,255,1);background:rgba(255,255,255,.105);
+    border-color:rgba(255,255,255,.24);outline:none;transform:none!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 16px rgba(0,0,0,.16);
+}
+#mobile-upload {display:inline-flex;cursor:pointer;}
+#scene-toggles {
+    position:fixed;z-index:6;mix-blend-mode:difference;top:max(22px,env(safe-area-inset-top));
+    right:clamp(22px,4vw,58px);display:flex;align-items:center;gap:18px;
+    padding:0;border:0;background:transparent;box-shadow:none;
+    pointer-events:auto;font:500 8px/1.2 "IBM Plex Mono",monospace;
+}
+#scene-toggles button {width:34px;min-width:34px;height:34px;min-height:34px;padding:0;font:inherit;}
+#theme-scene {width:30px!important;min-width:30px!important;}
+#theme-scene .theme-symbol {width:19px;height:19px;transform:none;}
+#theme-scene .theme-sun {display:none;}
+#theme-scene .theme-moon {display:block;}
+#theme-scene[aria-pressed="true"] .theme-sun {display:block;}
+#theme-scene[aria-pressed="true"] .theme-moon {display:none;}
+html[data-paper="light"] #scene-controls button,
+html[data-paper="light"] #mobile-upload,
+html[data-paper="light"] #scene-toggles button {
+    color:rgba(20,20,20,.84);background:rgba(15,15,15,.025);border-color:rgba(20,20,20,.13);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.62),0 2px 12px rgba(0,0,0,.055);
+}
+html[data-paper="light"] #scene-controls button:hover,
+html[data-paper="light"] #mobile-upload:hover,
+html[data-paper="light"] #scene-toggles button:hover {
+    color:rgba(0,0,0,1);background:rgba(0,0,0,.075);border-color:rgba(0,0,0,.2);
+}
 
-            /* One global cursor: custom crosshair follows the pointer across the scene and every control. */
-            html, body, body * { cursor:none !important; }
-            #parallax-crosshair {
-                position:fixed; left:0; top:0; z-index:9999; width:36px; height:36px;
-                pointer-events:none; opacity:0; transform:translate3d(-50%,-50%,0) scale(.9);
-                transition:opacity .16s ease,transform .2s cubic-bezier(.2,.8,.2,1);
-                mix-blend-mode:difference; color:#fff; will-change:transform,left,top;
-            }
-            #parallax-crosshair.visible { opacity:1; transform:translate3d(-50%,-50%,0) scale(1); }
-            #parallax-crosshair.hovered { transform:translate3d(-50%,-50%,0) scale(1.18); }
-            #parallax-crosshair svg { display:block; width:100%; height:100%; transform-origin:50% 50%; animation:parallax-crosshair-turn 8s linear infinite; }
-            #parallax-crosshair .crosshair-ring { fill:none; stroke:currentColor; stroke-width:1.25; }
-            #parallax-crosshair .crosshair-slash { stroke:currentColor; stroke-width:1.45; stroke-linecap:round; }
-            #parallax-crosshair .crosshair-dot { fill:currentColor; opacity:0; transition:opacity .12s ease; }
-            #parallax-crosshair.holding .crosshair-dot { opacity:1; }
-            @keyframes parallax-crosshair-turn { to { transform:rotate(360deg); } }
-            @media (pointer:coarse) {
-                html, body, body * { cursor:auto !important; }
-                #parallax-crosshair { display:none; }
-            }
-            @media (prefers-reduced-motion:reduce) {
-                #parallax-crosshair,#parallax-crosshair svg,#parallax-crosshair .crosshair-dot { transition:none; animation:none; }
-            }
+#drop {
+    position:fixed;inset:14px;z-index:8;display:grid;place-items:center;
+    border:1px solid rgba(255,255,255,.42);background:rgba(5,5,6,.58);
+    color:rgba(255,255,255,.9);font:500 9px/1.4 "Manrope","Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.28em;text-transform:uppercase;text-align:center;opacity:0;
+    pointer-events:none;transition:opacity .18s ease;backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+}
+body.dragging #drop {opacity:1;}
+html[data-paper="light"] #drop {
+    color:#101012;border-color:rgba(16,16,18,.42);background:rgba(244,244,241,.74);
+}
+@media (prefers-reduced-transparency:reduce) {
+    #scene-controls button,#mobile-upload,#export-panel,#export-panel .export-action {
+        border-color:rgba(255,255,255,.16)!important;
+    }
+}
+@media (max-width:600px) {
+    #edge-ui .edge-title {top:max(18px,env(safe-area-inset-top));left:18px;}
+    #edge-ui .edge-title strong {font-size:16px;}
+    #edge-ui .edge-title .edge-kicker,#edge-ui .edge-title .edge-subtitle {font-size:6px;}
+    #edge-ui .edge-wordmark {
+        bottom:clamp(96px,18vh,132px);font-size:17vw;letter-spacing:-.09em;
+    }
+    #edge-ui .edge-wordmark-meta {
+        bottom:calc(clamp(96px,18vh,132px) + 17vw * .92);font-size:5px;letter-spacing:.25em;
+    }
+    #edge-ui .edge-note {left:18px;bottom:max(18px,env(safe-area-inset-bottom));font-size:7px;}
+    #edge-ui .edge-index {right:18px;bottom:max(18px,env(safe-area-inset-bottom));font-size:6px;}
+    #export-panel {
+        bottom:calc(max(18px,env(safe-area-inset-bottom)) + 90px);right:18px;
+        width:min(292px,calc(100vw - 36px));
+    }
+    #scene-controls {
+        right:18px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 48px);gap:18px;padding:0;
+    }
+    #scene-controls button,#mobile-upload {width:30px;height:30px;min-width:30px;min-height:30px;}
+    #scene-controls button svg,#mobile-upload svg {width:18px;height:18px;flex-basis:18px;}
+    #scene-toggles {top:max(16px,env(safe-area-inset-top));right:18px;gap:14px;}
+    #scene-toggles button {width:30px;min-width:30px;height:30px;min-height:30px;}
+    #scene-toggles button svg,#theme-scene .theme-symbol {width:18px;height:18px;flex-basis:18px;}
+}
+@media (prefers-reduced-motion:reduce) {
+    #scene-controls button,#mobile-upload,#scene-toggles button,#drop {transition:none!important;}
+}
+html,body,body * {cursor:none!important;}
+#parallax-crosshair {
+    position:fixed;left:0;top:0;z-index:9999;width:40px;height:40px;
+    pointer-events:none;opacity:0;transform:translate3d(-50%,-50%,0) scale(.9);
+    transition:opacity .16s ease,transform .2s cubic-bezier(.2,.8,.2,1);
+    mix-blend-mode:difference;color:#fff;will-change:transform,left,top;
+}
+#parallax-crosshair.visible {opacity:1;transform:translate3d(-50%,-50%,0) scale(1);}
+#parallax-crosshair.hovered {transform:translate3d(-50%,-50%,0) scale(1.2);}
+#parallax-crosshair svg {
+    display:block;width:100%;height:100%;transform-origin:50% 50%;
+    animation:parallax-crosshair-turn 8s linear infinite;
+}
+#parallax-crosshair .crosshair-ring {fill:none;stroke:currentColor;stroke-width:1.25;}
+#parallax-crosshair .crosshair-slash {stroke:currentColor;stroke-width:1.35;stroke-linecap:round;}
+#parallax-crosshair .crosshair-dot {fill:currentColor;opacity:0;transition:opacity .12s ease;}
+#parallax-crosshair.holding .crosshair-dot {opacity:1;}
+@keyframes parallax-crosshair-turn {to {transform:rotate(360deg);}}
+@media (pointer:coarse) {
+    html,body,body * {cursor:auto!important;}
+    #parallax-crosshair {display:none;}
+}
+@media (prefers-reduced-motion:reduce) {
+    #parallax-crosshair,#parallax-crosshair svg,#parallax-crosshair .crosshair-dot {
+        transition:none;animation:none;
+    }
+}
 </style>
-<title>PARALLAX — A Gravitational Lensing Study</title>
-    <!-- PARALLAX restored to pre-scroll-page checkpoint -->
-</head>
+<title>PARALLAX — A Gravitational Lensing Study</title></head>
     <body>
 
     <canvas id="c" aria-label="PARALLAX: an interactive particle study of gravitational lensing. Drag to rotate, scroll to zoom."></canvas>
     <div id="parallax-crosshair" aria-hidden="true">
-        <svg viewBox="0 0 34 34" width="34" height="34">
-            <circle class="crosshair-ring" cx="17" cy="17" r="9.2"></circle>
-            <path class="crosshair-slash" d="M6.3 6.3l2.2 2.2 M27.7 6.3l-2.2 2.2 M6.3 27.7l2.2-2.2 M27.7 27.7l-2.2-2.2"></path>
-            <circle class="crosshair-dot" cx="17" cy="17" r="2.1"></circle>
+        <svg viewBox="0 0 40 40" width="40" height="40">
+            <circle class="crosshair-ring" cx="20" cy="20" r="10.8"></circle>
+            <path class="crosshair-slash" d="M7 7L33 33 M33 7L7 33"></path>
+            <circle class="crosshair-dot" cx="20" cy="20" r="2.2"></circle>
         </svg>
     </div>
-    <canvas id="starfield" aria-hidden="true"></canvas>
-    <div id="parallax-bg-wordmark" aria-hidden="true">PARALLAX</div>
-    <div id="edge-ui" aria-hidden="true">
+    <canvas id="starfield" aria-hidden="true"></canvas><div id="edge-ui" aria-hidden="true">
         <div class="edge-title">
             <span class="edge-kicker">DEEP FIELD STUDY&nbsp; / &nbsp;001</span>
             <strong>PARALLAX</strong>
@@ -469,9 +290,7 @@
         </div>
         <div class="edge-note">
             <span>LIGHT BENDS.</span>
-            <span>TIME REMAINS.</span>
-            <!-- Image import is grouped with export in the mobile utility controls. -->
-        </div>
+            <span>TIME REMAINS.</span></div>
         <div class="edge-index">LENSING STUDY&nbsp; / &nbsp;01</div>
     </div>
     <nav id="scene-controls" aria-label="Quick actions">
@@ -3416,15 +3235,6 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
                 event.preventDefault();
                 o("fileImg").click();
             }
-        });
-        addEventListener("dragover", event => {
-            if ([...event.dataTransfer.types].includes("Files")) event.preventDefault();
-        });
-        addEventListener("drop", event => {
-            const files = [...(event.dataTransfer?.files || [])].filter(file => file.type.startsWith("image/"));
-            if (!files.length) return;
-            event.preventDefault();
-            wt(files);
         });
         // Export the active image as a coloured 3D point cloud (PLY).
         function downloadBlob(blob, filename) {
