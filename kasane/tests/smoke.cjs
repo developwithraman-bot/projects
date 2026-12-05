@@ -42,7 +42,7 @@ inlineScripts.forEach(([, ,source],i)=>new vm.Script(source,{filename:"kasane-in
 
 const prototype = fs.readFileSync(path.join(__dirname, "../prototype.html"), "utf8");
 assert.match(prototype, /<title>KASANE — A face in many dimensions<\/title>/);
-assert.match(prototype, /static\.wixstatic\.com\/media\/54e523_/);
+assert.match(prototype, /images\.unsplash\.com\/photo-1651848892346-c667d3b94261/);
 assert.match(prototype, /cameraTransition/);
 assert.match(prototype, /uMagnet/);
 assert.match(prototype, /pin:true/);
