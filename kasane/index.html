@@ -111,7 +111,7 @@ footer{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;padding:20px var(
     #render-frame{position:absolute;left:33%;top:0;width:34%;height:100%;overflow:visible;background:transparent;isolation:isolate;pointer-events:auto}
     #render-frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block;max-width:100%;background:transparent!important;mix-blend-mode:normal!important;touch-action:pan-y}
     .stage-label{left:33%;width:34%;right:auto;color:var(--ink);text-shadow:0 0 5px rgba(17,17,15,.24)}
-    .led-text{background-image:radial-gradient(circle,currentColor .62px,transparent .92px);background-size:3.2px 3.2px;background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:0 0 1px currentColor,0 0 5px currentColor;animation:led-pulse 5.4s ease-in-out infinite alternate}
+    .led-text{background-image:radial-gradient(circle,currentColor .62px,transparent .92px);background-size:3.2px 3.2px;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 0 1px currentColor,0 0 5px currentColor;animation:led-pulse 5.4s ease-in-out infinite alternate}
     @keyframes led-pulse{from{text-shadow:0 0 .6px currentColor,0 0 2px currentColor}to{text-shadow:0 0 1px currentColor,0 0 7px currentColor}}
     .colour{position:relative;isolation:isolate;overflow:hidden}
     .colour>.liquid-field{position:absolute;inset:-22% -18%;z-index:1!important;pointer-events:none;opacity:.76;background:radial-gradient(ellipse at 78% 48%,rgba(199,239,66,.95) 0%,rgba(240,68,53,.78) 24%,rgba(40,77,232,.05) 66%);filter:url(#kasane-liquid);mix-blend-mode:screen;clip-path:circle(0% at 82% 48%)}
