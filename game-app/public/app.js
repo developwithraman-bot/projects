@@ -43,7 +43,7 @@ function setup(TH){
  geometry.setAttribute("position",new THREE.BufferAttribute(positions,3));
  geometry.setAttribute("color",new THREE.BufferAttribute(colors,3));
  geometry.setAttribute("aSize",new THREE.BufferAttribute(sizes,1));
- material=new THREE.ShaderMaterial({transparent:true,depthWrite:false,vertexColors:true,uniforms:{uPixelRatio:{value:renderer.getPixelRatio()},uTime:{value:0}},vertexShader:`
+ material=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uPixelRatio:{value:renderer.getPixelRatio()},uTime:{value:0}},vertexShader:`
  attribute float aSize; attribute vec3 color; varying vec3 vColor; uniform float uPixelRatio; uniform float uTime;
  void main(){vColor=color;vec4 mv=modelViewMatrix*vec4(position,1.0);float pulse=0.92+0.08*sin(uTime*1.2+position.y*3.0);gl_PointSize=aSize*uPixelRatio*pulse*(24.0/-mv.z);gl_Position=projectionMatrix*mv;}
  `,fragmentShader:`
