@@ -154,6 +154,27 @@
                 color: rgba(16,16,18,.88); border-color: rgba(16,16,18,.24);
                 background: rgba(245,245,242,.68);
             }
+            html[data-paper="light"] #edge-ui .edge-title .edge-kicker,
+            html[data-paper="light"] #edge-ui .edge-title .edge-subtitle,
+            html[data-paper="light"] #edge-ui .edge-note small {
+                color: rgba(16,22,30,.48);
+            }
+            html[data-paper="light"] #edge-ui .edge-title strong {
+                color: rgba(16,22,30,.96);
+                text-shadow: 0 0 24px rgba(16,22,30,.08);
+            }
+            html[data-paper="light"] #edge-ui .edge-note {
+                color: rgba(16,22,30,.84);
+            }
+            html[data-paper="light"] #edge-ui .edge-index {
+                color: rgba(16,22,30,.68);
+            }
+            html[data-paper="light"] #edge-ui .edge-index::before {
+                background: linear-gradient(90deg, transparent, rgba(16,22,30,.72));
+            }
+            html[data-paper="light"] #edge-ui .edge-corner {
+                border-color: rgba(16,22,30,.42);
+            }
             #edge-ui .edge-corner {
                 position: absolute;
                 top: max(24px, env(safe-area-inset-top));
