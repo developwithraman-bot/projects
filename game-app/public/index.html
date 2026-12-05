@@ -1643,8 +1643,8 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
                 lt.spec = t.spec,
                 lt.label = t.spec.label,
                 t.swapped && y("Reading depth with your model now.");
-                for (const e of f.pics)
-                    !e.demo && !e.skipDepthModel && e.form && e.depthKind !== t.spec.kind && pt(e)
+                // Keep each picture's original brightness-derived depth stable.
+                // A late model-ready event must never replace an already-rendered map.
             } else if ("fail" === t.type)
                 ut(t.error);
             else if ("modelfail" === t.type)
@@ -1798,7 +1798,8 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             const e = [...t].filter((t => /^image\//.test(t.type) || /\.(png|jpe?g|webp|gif|avif|bmp)$/i.test(t.name)));
             if (!e.length)
                 return;
-            if (!preserveNativeDepth) ft();
+            // Imported pictures deliberately use the stable, image-derived brightness depth.
+            // Do not start an asynchronous model pass that can later reshape the scene.
             const n = f.pics.filter((t => !t.demo))
               , o = s - n.length;
             if (o <= 0)
@@ -1824,7 +1825,7 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
                 f.pics.push(e),
                 a || f.cur < 0 ? (a = !1,
                 Mt(f.pics.length - 1, !0)) : gt();
-                if (!e.skipDepthModel) pt(e);
+                // Keep the brightness-derived depth map; do not asynchronously overwrite it.
                 await d()
             }
         }
