@@ -18,6 +18,7 @@ assert.match(html, /webgl2/, "The renderer must retain its WebGL 2 path");
 assert.match(html, /prefers-reduced-motion/, "Reduced-motion support must remain present");
 assert.match(html, /PRESS O TO CHANGE IMAGE/, "The visible scene must explain how to replace its image");
 assert.match(html, /id="export-toggle"/, "The scene must expose export controls");
+assert.match(html, /not\(#export-panel\)/, "The export panel must remain visible to its interaction styles");
 assert.match(html, /id="export-ply"/, "The scene must offer a 3D point-cloud export");
 assert.match(html, /format binary_little_endian 1\\.0/, "The 3D export must use a real binary PLY format");
 assert.match(html, /id="export-source"/, "The scene must offer downloadable conversion source code");
