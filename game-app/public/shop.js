@@ -2,6 +2,7 @@
   "use strict";
 
   const THREE_URL = "https://cdn.jsdelivr.net/npm/three@0.179.1/build/three.module.js";
+  const ANIME_URL = "https://cdn.jsdelivr.net/npm/animejs@4.5.0/+esm";
   const root = document.documentElement;
   const canvas = document.querySelector("#product-canvas");
   const visual = document.querySelector(".product-visual");
@@ -12,6 +13,7 @@
   const chapterCount = document.querySelector("#chapter-count");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const desktopLayout = window.matchMedia("(min-width: 901px)");
+  const stage = document.querySelector(".story-stage");
 
   let THREE = null;
   let renderer = null;
@@ -23,11 +25,9 @@
   let resizeObserver = null;
   let targetProgress = 0;
   let currentProgress = 0;
-  let targetPointerX = 0;
-  let targetPointerY = 0;
-  let pointerX = 0;
-  let pointerY = 0;
   let activePanel = -2;
+  let pointerAnimatable = null;
+  let pointerCleanup = null;
   let desktopStoryEnabled = false;
 
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -233,12 +233,9 @@
     if (!renderer || !scene || !camera || !product) return;
 
     currentProgress += (targetProgress - currentProgress) * 0.075;
-    pointerX += (targetPointerX - pointerX) * 0.04;
-    pointerY += (targetPointerY - pointerY) * 0.04;
-
     if (!reducedMotion.matches) {
-      product.rotation.y = currentProgress * Math.PI * 1.8 + pointerX * 0.08;
-      product.rotation.x = 0.035 + pointerY * 0.045;
+      product.rotation.y = currentProgress * Math.PI * 1.8;
+      product.rotation.x = 0.035;
       product.position.y = (desktopStoryEnabled ? -0.04 : -0.06) + Math.sin(currentProgress * Math.PI * 2) * 0.035;
     }
     renderer.render(scene, camera);
@@ -289,10 +286,56 @@
     }
   }
 
-  function onPointerMove(event) {
-    if (reducedMotion.matches || window.innerWidth <= 900) return;
-    targetPointerX = (event.clientX / window.innerWidth - 0.5) * 2;
-    targetPointerY = (event.clientY / window.innerHeight - 0.5) * 2;
+  async function initPointerMotion() {
+    if (!visual || !stage || !desktopLayout.matches || reducedMotion.matches || pointerAnimatable) return;
+
+    try {
+      const { createAnimatable, utils } = await import(ANIME_URL);
+      if (!desktopLayout.matches || reducedMotion.matches) return;
+
+      let bounds = stage.getBoundingClientRect();
+      const refreshBounds = () => {
+        bounds = stage.getBoundingClientRect();
+      };
+      const productDrift = createAnimatable(visual, {
+        x: 500,
+        y: 500,
+        ease: "out(3)",
+      });
+      pointerAnimatable = productDrift;
+
+      const onMouseMove = (event) => {
+        if (!desktopLayout.matches || reducedMotion.matches) return;
+        const { width, height, left, top } = bounds;
+        const halfWidth = width / 2;
+        const halfHeight = height / 2;
+        const x = utils.clamp(event.clientX - left - halfWidth, -halfWidth, halfWidth);
+        const y = utils.clamp(event.clientY - top - halfHeight, -halfHeight, halfHeight);
+        // Keep the movement deliberately restrained: this is depth, not a cursor-chasing card.
+        productDrift.x((x / Math.max(1, halfWidth)) * 26);
+        productDrift.y((y / Math.max(1, halfHeight)) * 17);
+      };
+
+      const reset = () => {
+        productDrift.x(0);
+        productDrift.y(0);
+      };
+
+      window.addEventListener("pointermove", onMouseMove, { passive: true });
+      window.addEventListener("scroll", refreshBounds, { passive: true });
+      window.addEventListener("resize", refreshBounds, { passive: true });
+      window.addEventListener("blur", reset);
+      pointerCleanup = () => {
+        window.removeEventListener("pointermove", onMouseMove);
+        window.removeEventListener("scroll", refreshBounds);
+        window.removeEventListener("resize", refreshBounds);
+        window.removeEventListener("blur", reset);
+        productDrift.revert();
+      };
+    } catch (error) {
+      // Cursor motion is optional; native scroll and the product scene remain fully functional.
+      console.info("EMBERFALL pointer easing unavailable; keeping the standard product motion.", error);
+    }
   }
 
   function initFinishPicker() {
@@ -338,6 +381,13 @@
   function onMotionChange() {
     updateLayoutMode();
     readScroll();
+    if (reducedMotion.matches) {
+      pointerCleanup?.();
+      pointerCleanup = null;
+      pointerAnimatable = null;
+    } else if (desktopLayout.matches && !pointerAnimatable) {
+      initPointerMotion();
+    }
     if (renderer && scene && camera) {
       if (reducedMotion.matches) {
         cancelAnimationFrame(raf);
@@ -356,15 +406,25 @@
     updateLayoutMode();
     readScroll();
   }, { passive: true });
-  window.addEventListener("pointermove", onPointerMove, { passive: true });
   reducedMotion.addEventListener?.("change", onMotionChange);
+  desktopLayout.addEventListener?.("change", () => {
+    if (!desktopLayout.matches) {
+      pointerCleanup?.();
+      pointerCleanup = null;
+      pointerAnimatable = null;
+    } else if (!reducedMotion.matches) {
+      initPointerMotion();
+    }
+  });
 
   initFinishPicker();
   initEnquiry();
+  initPointerMotion();
   initThreeScene();
 
   window.addEventListener("pagehide", () => {
     cancelAnimationFrame(raf);
+    pointerCleanup?.();
     resizeObserver?.disconnect();
     renderer?.dispose();
   }, { once: true });
