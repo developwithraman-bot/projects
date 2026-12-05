@@ -61,13 +61,13 @@ function init(){
   renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.65));renderer.setClearColor(0x000000,0);
   scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,100);camera.position.set(0,0,8.3);portrait=new THREE.Group();portrait.position.set(0,-.02,0);scene.add(portrait);
   const image=new Image();image.crossOrigin="anonymous";image.onload=()=>{try{portrait.add(makeParticles(image));if(window.gsap)window.gsap.to(uniforms.uReveal,{value:1,duration:2.1,ease:"power2.out",delay:.2});window.__kasaneParticleReady=true}catch(e){console.error("KASANE particle build failed",e);sceneEl.classList.add("failed")}};image.onerror=()=>{sceneEl.classList.add("failed");console.warn("KASANE source image could not be loaded")};image.src=IMAGE_URL;
-  const resize=()=>{renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.position.z=innerWidth<760?9.5:8.3;camera.updateProjectionMatrix()};resize();addEventListener("resize",resize,{passive:true});
+  const resize=()=>{renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.position.z=innerWidth<760?9.5:8.3;portrait.scale.setScalar(innerWidth<760?.78:1);camera.updateProjectionMatrix()};resize();addEventListener("resize",resize,{passive:true});
   const pointer={x:0,y:0};addEventListener("pointermove",e=>{pointer.x=(e.clientX/innerWidth-.5)*2;pointer.y=(e.clientY/innerHeight-.5)*-2},{passive:true});
   const clock=new THREE.Clock(),tick=()=>{raf=requestAnimationFrame(tick);uniforms.uTime.value=clock.getElapsedTime();uniforms.uPointer.value.x+=(pointer.x-uniforms.uPointer.value.x)*.12;uniforms.uPointer.value.y+=(pointer.y-uniforms.uPointer.value.y)*.12;if(portrait){portrait.rotation.x+=(.035+uniforms.uPointer.value.y*.025-portrait.rotation.x)*.035;portrait.rotation.y+=(Math.sin(scrollProgress*Math.PI*2)*.1+uniforms.uPointer.value.x*.07-portrait.rotation.y)*.035}renderer.render(scene,camera)};tick();addEventListener("pagehide",()=>cancelAnimationFrame(raf),{once:true});
  }catch(e){console.error("KASANE WebGL initialization failed",e);sceneEl.classList.add("failed")}
 }
 function motion(){
- if(!window.gsap||!window.ScrollTrigger)return;gsap.registerPlugin(ScrollTrigger);const progress=document.querySelector(".progress"),chapters=gsap.utils.toArray(".chapter");
+ if(!window.gsap||!window.ScrollTrigger||!portrait)return;gsap.registerPlugin(ScrollTrigger);const progress=document.querySelector(".progress"),chapters=gsap.utils.toArray(".chapter");
  gsap.to(progress,{scaleX:1,ease:"none",scrollTrigger:{trigger:".story",start:"top top",end:"bottom bottom",scrub:.35}});
  if(reduced){uniforms.uReveal.value=1;return}
  const master=gsap.timeline({scrollTrigger:{trigger:".story",start:"top top",end:"bottom bottom",scrub:1.1,invalidateOnRefresh:true}});
