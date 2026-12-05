@@ -359,7 +359,7 @@
                 appearance:none; display:inline-flex; align-items:center; justify-content:center;
                 width:34px; height:34px; min-width:34px; min-height:34px; padding:0;
                 margin:0; border:1px solid rgba(255,255,255,.14); border-radius:3px; outline:0;
-                color:rgba(245,245,245,.9); background:rgba(255,255,255,.055);
+                color:rgba(255,255,255,.9); background:rgba(255,255,255,.035);
                 box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 2px 12px rgba(0,0,0,.12);
                 backdrop-filter:blur(9px) saturate(112%); -webkit-backdrop-filter:blur(9px) saturate(112%);
                 font:inherit; letter-spacing:normal; text-transform:none;
@@ -371,14 +371,10 @@
                 display:block; width:19px; height:19px; flex:0 0 19px;
                 fill:none; stroke:#fff; color:#fff; stroke-width:1.35;
                 stroke-linecap:round; stroke-linejoin:round;
-                mix-blend-mode:difference;
+                mix-blend-mode:difference; isolation:auto;
             }
             /* Keep the glyph itself adaptive: white strokes in difference mode invert
                against both the dark and light interface without adding an accent color. */
-            #scene-controls button,#mobile-upload,#scene-toggles button { opacity:.84; }
-            html[data-paper="light"] #scene-controls button,
-            html[data-paper="light"] #mobile-upload,
-            html[data-paper="light"] #scene-toggles button { opacity:.84; }
             #scene-controls button span,#mobile-upload span,#scene-toggles button span,
             #scene-toggles .toggle-state { display:none !important; }
             #scene-controls button:hover,#scene-controls button:focus-visible,
@@ -409,7 +405,7 @@
             html[data-paper="light"] #scene-controls button,
             html[data-paper="light"] #mobile-upload,
             html[data-paper="light"] #scene-toggles button {
-                color:rgba(20,20,20,.84); background:rgba(15,15,15,.045); border-color:rgba(20,20,20,.13);
+                color:rgba(20,20,20,.84); background:rgba(15,15,15,.025); border-color:rgba(20,20,20,.13);
                 box-shadow:inset 0 1px 0 rgba(255,255,255,.62),0 2px 12px rgba(0,0,0,.055);
                 backdrop-filter:blur(9px) saturate(108%); -webkit-backdrop-filter:blur(9px) saturate(108%);
             }
@@ -434,31 +430,10 @@
             }
 
 
-            /* Monochrome galactic cursor: a Gemini-inspired stellar flare inside a tilted orbit. */
-            #parallax-cursor {
-                position:fixed !important; left:0; top:0; z-index:2147483647 !important;
-                display:block !important; visibility:visible !important;
-                width:40px; height:40px; pointer-events:none !important;
-                opacity:0; color:#fff; mix-blend-mode:difference;
-                transition:opacity .14s ease;
-                contain:layout style paint;
-            }
-            #parallax-cursor svg { display:block; width:40px; height:40px; overflow:visible; }
-            #parallax-cursor .stellar-orbit { fill:none; stroke:#fff; stroke-width:1.1; opacity:.78; stroke-dasharray:15 7 3 7; stroke-linecap:round; transform-origin:20px 20px; transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .2s ease; }
-            #parallax-cursor .stellar-flare { fill:#fff; transform-origin:20px 20px; transition:transform .32s cubic-bezier(.2,.8,.2,1); }
-            #parallax-cursor .stellar-satellite { fill:#fff; transition:transform .32s cubic-bezier(.2,.8,.2,1); }
-            #parallax-cursor.is-hovering .stellar-orbit { opacity:1; transform:rotate(34deg) scale(1.08); }
-            #parallax-cursor.is-hovering .stellar-flare { transform:rotate(45deg) scale(1.13); }
-            #parallax-cursor.is-hovering .stellar-satellite { transform:translate(-3px,3px); }
-            #parallax-cursor.is-pressed .stellar-flare { transform:rotate(45deg) scale(.86); }
-            #parallax-cursor.is-pressed .stellar-orbit { transform:rotate(-18deg) scale(.94); }
-            @media (hover:hover) and (pointer:fine) {
-                html.parallax-custom-cursor,html.parallax-custom-cursor body,
-                html.parallax-custom-cursor body * { cursor:none !important; }
-                #parallax-cursor.is-visible { opacity:1; }
-            }
+            /* Use the platform's native cursor and native pointer affordances. */
+            #parallax-cursor { display:none !important; }
             @media (prefers-reduced-motion:reduce) {
-                #parallax-cursor,#parallax-cursor svg,#parallax-cursor .reticle-ticks,#parallax-cursor .reticle-ring { transition:none !important; }
+                #scene-controls button,#mobile-upload,#scene-toggles button { transition:none !important; }
             }
 </style>
 <title>PARALLAX — A Gravitational Lensing Study</title>
@@ -3653,35 +3628,6 @@ void main(){
   resize();addEventListener("resize",resize,{passive:true});document.addEventListener("visibilitychange",()=>{if(!document.hidden)lastCapture=0;});requestAnimationFrame(frame);
 })();
 </script>
-<script>
-/* PARALLAX orbital reticle cursor · deployment-ready */
-(() => {
-  const finePointer=window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)");
-  if(!finePointer||!finePointer.matches)return;
-  const cursor=document.createElement("div");
-  cursor.id="parallax-cursor";
-  cursor.setAttribute("aria-hidden","true");
-  cursor.style.cssText="position:fixed!important;left:0;top:0;z-index:2147483647!important;display:block!important;visibility:visible!important;pointer-events:none!important";
-  cursor.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><g><path class="stellar-orbit" d="M5.5 23.5C3.7 14.8 10.4 6.8 19.2 5.4c8.6-1.3 16.1 4.8 16.2 13.1"/><path class="stellar-flare" d="M20 9.5c1.6 6.9 4.6 9.9 10.5 10.5-5.9 1.2-8.9 4.2-10.5 10.5-1.5-6.3-4.5-9.3-10.5-10.5C15.5 19.4 18.5 16.4 20 9.5Z"/><circle class="stellar-satellite" cx="34" cy="29" r="1.5"/></g></svg>';
-  document.body.appendChild(cursor);
-  document.documentElement.classList.add("parallax-custom-cursor");
-  const interactive='a,button,[role="button"],input,select,textarea,label,summary,[tabindex]:not([tabindex="-1"]),.export-action';
-  function move(event){
-    cursor.style.left=event.clientX+"px";
-    cursor.style.top=event.clientY+"px";
-    cursor.style.transform="translate3d(-50%,-50%,0)";
-    cursor.classList.add("is-visible");
-    cursor.classList.toggle("is-hovering",!!(event.target&&event.target.closest&&event.target.closest(interactive)));
-  }
-  function leave(){cursor.classList.remove("is-visible","is-hovering","is-pressed");}
-  window.addEventListener("pointermove",move,{passive:true});
-  window.addEventListener("pointerdown",()=>cursor.classList.add("is-pressed"),{passive:true});
-  window.addEventListener("pointerup",()=>cursor.classList.remove("is-pressed"),{passive:true});
-  window.addEventListener("pointerover",move,{passive:true});
-  window.addEventListener("pointerout",event=>{if(!event.relatedTarget)leave();},{passive:true});
-  window.addEventListener("blur",leave);
-  document.addEventListener("visibilitychange",()=>{if(document.hidden)leave();});
-})();
-</script>
+
 </body>
 </html>
