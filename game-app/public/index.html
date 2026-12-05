@@ -1677,6 +1677,11 @@
             overflow: hidden;
             background: #050506;
         }
+        /* The legacy desktop footer fade darkened the canvas after its controls were hidden. */
+        body::after {
+            content: none !important;
+            display: none !important;
+        }
     </style>
     <canvas id="c" aria-label="PARALLAX: an interactive particle study of gravitational lensing. Drag to rotate, scroll to zoom."></canvas>
     <div id="parallax-bg-wordmark" aria-hidden="true">PARALLAX</div>
