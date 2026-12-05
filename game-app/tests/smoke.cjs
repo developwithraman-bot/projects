@@ -16,6 +16,8 @@ assert.ok(html.includes("float roundedRect"), "The glass shader must use rounded
 assert.ok(html.includes("float edge=exp(-inside/18.0)"), "The glass material must shape refraction across the full rounded surface");
 assert.ok(html.includes("vec2 offset=normal*bend/uResolution"), "The glass shader must refract the captured scene along surface normals");
 assert.ok(html.includes("float edgeReflection=rim*"), "The glass must carry a restrained edge reflection rather than a flat outline");
+assert.ok(html.includes("uniform vec2 uPointer; uniform float uPointerActive;"), "The glass material must respond to pointer and touch interaction");
+assert.ok(html.includes("float pointerInfluence=exp(-dot(pointerDelta,pointerDelta)/7200.0)*uPointerActive"), "Pointer interaction must gently deform nearby glass surfaces");
 assert.ok(html.includes("float red=texture(uScene,uv+offset"), "The glass shader must use channel-separated refraction for dispersion");
 assert.ok(html.includes("result=mix(result,spectrum,rim*.032)"), "Prismatic colour must stay extremely subtle and edge-localized");
 assert.ok(html.includes("background:transparent !important"), "Glass UI surfaces must remain completely transparent");
