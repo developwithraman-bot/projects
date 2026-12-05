@@ -1052,6 +1052,7 @@ html { scroll-behavior: smooth; }
   inset: -3% 0;
   overflow: hidden;
   isolation: isolate;
+  clip-path: none !important;
   filter: none !important;
   transform-origin: 50% 50%;
   will-change: transform;
@@ -2371,78 +2372,4 @@ html { scroll-behavior: smooth; }
     transition: none !important;
     transform: none !important;
   }
-}
-
-
-/* MYTHOS performance pass — preserve the art direction, simplify paint/compositing. */
-.scene-grain,
-.ink-bloom-layer,
-.scene-paper-stack,
-.scene-edge-warp {
-  display: none !important;
-}
-.scene-visual {
-  will-change: auto !important;
-  clip-path: none !important;
-  filter: none !important;
-}
-.scene-image {
-  filter: none !important;
-  will-change: auto !important;
-  transform: translate3d(0,0,0);
-}
-.chapter-copy {
-  will-change: auto !important;
-  filter: none !important;
-}
-.scene-flip-card {
-  will-change: auto !important;
-  transition: transform .82s cubic-bezier(.2,.76,.16,1) !important;
-}
-.scene-radial-orbit {
-  filter: none !important;
-  mix-blend-mode: normal !important;
-  will-change: auto !important;
-  background:
-    repeating-conic-gradient(from 0deg,
-      transparent 0deg 3.8deg,
-      rgba(229,195,143,.48) 4deg 4.28deg,
-      transparent 4.45deg 8deg),
-    repeating-radial-gradient(circle,
-      transparent 0 42px,
-      rgba(229,195,143,.58) 43px 44px,
-      transparent 45px 84px);
-}
-.museum-header,
-.artwork-notes {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-@media (max-width: 760px) {
-  .scene-radial-orbit { opacity: .48; }
-  .scene-flip-card { transition-duration: .72s !important; }
-  .scene-image { transform: none; }
-  .chapter-copy { text-shadow: 0 2px 12px rgba(0,0,0,.82); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .scene-visual,
-  .scene-image,
-  .chapter-copy,
-  .scene-radial-orbit { transform: none !important; }
-}
-
-
-/* Restored cinematic movement: keep reveal masks and camera motion active. */
-.scene-visual {
-  clip-path: inset(0);
-  transform-origin: 50% 50%;
-  backface-visibility: hidden;
-}
-.scene-image {
-  transform-origin: 50% 50%;
-  backface-visibility: hidden;
-}
-@media (max-width: 760px) {
-  .scene-visual { overflow: hidden !important; }
-  .scene-image { transform-origin: 50% 50%; }
 }

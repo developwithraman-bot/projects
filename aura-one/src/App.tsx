@@ -103,50 +103,92 @@ export default function App() {
         const image = scene.querySelector<HTMLElement>(".scene-image");
         const copy = scene.querySelector<HTMLElement>(".chapter-copy");
         if (!visual || !image || !copy) return;
+        const orbit = scene.querySelector<HTMLElement>(".scene-radial-orbit");
 
-        // Cinematic, scroll-linked chapter choreography: a directional reveal,
-        // a deeper image push, restrained camera drift and editorial copy entrance.
         const direction = index % 2 === 0 ? 1 : -1;
-        const reveal = [
-          { clip: "inset(0% 0% 100% 0%)", x: 0, y: 3.5 },
-          { clip: "inset(0% 100% 0% 0%)", x: -2.5, y: 0 },
-          { clip: "inset(100% 0% 0% 0%)", x: 0, y: -3.5 },
-          { clip: "inset(0% 0% 0% 100%)", x: 2.5, y: 0 }
-        ][index];
-        const motion = gsap.timeline({
-          scrollTrigger: {
-            trigger: scene,
-            start: "top 88%",
-            end: "bottom 12%",
-            scrub: 0.7,
-            invalidateOnRefresh: true
+        const fullFrame = "inset(0% 0% 0% 0%)";
+        const revealFrom = index === 0 ? fullFrame : (index % 2 ? "inset(0% 100% 0% 0%)" : "inset(100% 0% 0% 0%)");
+        const revealTo = fullFrame;
+        const revealStart = "top 96%";
+        gsap.fromTo(visual,
+          {
+            yPercent: index % 2 === 0 ? 5 : -5,
+            xPercent: index % 2 === 0 ? -4 : 4,
+            rotation: index % 2 === 0 ? -.8 : .8,
+            scale: 1.075,
+            clipPath: revealFrom,
+          },
+          {
+            yPercent: 0, xPercent: 0, rotation: 0, scale: 1,
+            clipPath: revealTo,
+            ease: "none",
+            scrollTrigger: {
+              trigger: scene, start: revealStart, end: "top 8%", scrub: 0.75, invalidateOnRefresh: true
+            }
           }
+        );
+        if (orbit) {
+          const radial = gsap.timeline({
+            scrollTrigger: {
+              trigger: scene, start: "top 96%", end: "top 14%",
+              scrub: 1.05, invalidateOnRefresh: true
+            }
+          });
+          radial.fromTo(orbit,
+            { autoAlpha: 0, scale: .18, rotation: index % 2 === 0 ? -32 : 32 },
+            { autoAlpha: .68, scale: 1.12, rotation: index % 2 === 0 ? 8 : -8, duration: .48, ease: "none" }, 0
+          );
+          radial.to(orbit,
+            { autoAlpha: 0, scale: 2.55, rotation: index % 2 === 0 ? 48 : -48, duration: .52, ease: "none" }, .48
+          );
+        }
+        gsap.fromTo(image,
+          {
+            scale: 1.12,
+            xPercent: -direction * 3,
+            yPercent: index % 2 === 0 ? 4 : -4
+          },
+          {
+            scale: 1, xPercent: direction * 2,
+            yPercent: index % 2 === 0 ? -3 : 3, ease: "none",
+            scrollTrigger: { trigger: scene, start: "top bottom", end: "bottom top", scrub: 0.8, invalidateOnRefresh: true }
+          }
+        );
+        const paperLayers = [1, 2, 3].map((layer) => scene.querySelector<HTMLElement>(`.scene-paper-sheet-${layer}`)).filter(Boolean) as HTMLElement[];
+        paperLayers.forEach((paper, layer) => {
+          const spread = (layer + 1) * (index % 2 === 0 ? 1 : -1);
+          gsap.fromTo(paper,
+            { xPercent: spread * -2.4, yPercent: 10 + layer * 3, rotation: spread * -1.4, scale: .94 - layer * .025 },
+            { xPercent: 0, yPercent: 0, rotation: layer === 0 ? 0 : spread * .55, scale: 1 - layer * .012, ease: "none",
+              scrollTrigger: { trigger: scene, start: "top 96%", end: "top 8%", scrub: 0.8, invalidateOnRefresh: true } }
+          );
         });
-        motion.fromTo(visual,
-          { clipPath: reveal.clip, xPercent: reveal.x, yPercent: reveal.y, scale: 1.075 },
-          { clipPath: "inset(0% 0% 0% 0%)", xPercent: 0, yPercent: 0, scale: 1, ease: "none" }, 0
+        gsap.fromTo(copy,
+          { autoAlpha: 0, y: 30 },
+          { autoAlpha: 1, y: 0, ease: "power2.out",
+            scrollTrigger: { trigger: scene, start: "top 76%", end: "top 22%", scrub: 1.25, invalidateOnRefresh: true } }
         );
-        motion.fromTo(image,
-          { scale: 1.2, xPercent: direction * -3.5, yPercent: index % 2 ? -2.5 : 2.5 },
-          { scale: 1.045, xPercent: direction * 2, yPercent: index % 2 ? 2 : -2, ease: "none" }, 0
-        );
-        motion.fromTo(copy,
-          { autoAlpha: 0, y: 34 },
-          { autoAlpha: 1, y: 0, ease: "none" }, 0.2
-        );
-        motion.to(copy, { autoAlpha: 0, y: -24, ease: "none" }, 0.86);
-
-        // The Galatea chapter alone carries the engraved sunburst signature.
         if (index === 1) {
-          const orbit = scene.querySelector<HTMLElement>(".scene-radial-orbit");
-          if (orbit) {
-            motion.fromTo(orbit,
-              { autoAlpha: 0, scale: 0.62, rotation: -18 },
-              { autoAlpha: 0.72, scale: 1.12, rotation: 10, ease: "none" }, 0.12
-            );
-            motion.to(orbit, { autoAlpha: 0, scale: 1.48, ease: "none" }, 0.78);
+          const bloom = scene.querySelector<HTMLElement>(".ink-bloom-layer");
+          const wash = bloom?.querySelector<HTMLElement>(".ink-wash");
+          const rings = bloom?.querySelector<SVGElement>(".ink-rings");
+          const spark = bloom?.querySelector<HTMLElement>(".ink-spark");
+          if (bloom && wash && rings && spark) {
+            const bloomTl = gsap.timeline({
+              scrollTrigger: { trigger: scene, start: "top 96%", end: "top 8%", scrub: 1.25, invalidateOnRefresh: true }
+            });
+            bloomTl.fromTo(wash, { autoAlpha: 0, scale: .72 }, { autoAlpha: .56, scale: 1.15, duration: .34, ease: "none" }, 0);
+            bloomTl.to(wash, { autoAlpha: 0, scale: 1.55, duration: .58, ease: "none" }, .34);
+            bloomTl.fromTo(rings, { autoAlpha: 0, scale: .42, rotation: -18 }, { autoAlpha: .82, scale: 1.8, rotation: 22, duration: .92, ease: "none" }, .06);
+            bloomTl.to(rings, { autoAlpha: 0, duration: .2, ease: "power1.out" }, .82);
+            bloomTl.fromTo(spark, { autoAlpha: 0, scale: .35, rotation: -45 }, { autoAlpha: .9, scale: 1, rotation: 0, duration: .52, ease: "none" }, .22);
+            bloomTl.to(spark, { autoAlpha: 0, scale: .8, duration: .3 }, .68);
           }
         }
+        gsap.to(copy, {
+          autoAlpha: 0, y: -22, ease: "power1.in",
+          scrollTrigger: { trigger: scene, start: "bottom 72%", end: "bottom 18%", scrub: 1.25, invalidateOnRefresh: true }
+        });
       });
 
       ScrollTrigger.create({
@@ -254,6 +296,17 @@ export default function App() {
               )}
               <div className="scene-flip-card">
                 <div className="folio-face folio-front" aria-hidden={selectedArtworkId === scene.id} inert={selectedArtworkId === scene.id}>
+              <div className="scene-paper-stack" aria-hidden="true">
+                {[1, 2, 3].map((offset) => {
+                  const artwork = gallery[(index + offset) % gallery.length];
+                  return (
+                    <div className={`scene-paper-sheet scene-paper-sheet-${offset}`} key={artwork.id}>
+                      <img src={artwork.image} alt="" loading="lazy" decoding="async" draggable="false" />
+                      <span>{artwork.artworkTitle} · {artwork.artist}</span>
+                    </div>
+                  );
+                })}
+              </div>
               <div className="scene-art-window">
                 <img className="scene-image" src={scene.image} alt="" loading={index === 0 ? "eager" : "lazy"} decoding="async" style={{ objectPosition: scene.position }} draggable="false" />
               </div>
@@ -292,6 +345,17 @@ export default function App() {
                 </div>
               </div>
             </div>
+            {index === 1 && (
+              <div className="ink-bloom-layer" aria-hidden="true">
+                <div className="ink-wash" />
+                <svg className="ink-rings" viewBox="0 0 900 900" focusable="false">
+                  <circle cx="450" cy="450" r="165" />
+                  <circle cx="450" cy="450" r="235" />
+                  <circle cx="450" cy="450" r="315" />
+                  <path d="M450 58V842M58 450H842M173 173L727 727M727 173L173 727" />
+                </svg>
+              </div>
+            )}
           </section>
         ))}
       </div>
