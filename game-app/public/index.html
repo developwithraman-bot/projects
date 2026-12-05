@@ -2843,6 +2843,38 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
                 willReadFrequently: !0
             });
             h.drawImage(e, s, l, a, i);
+            // Refine the embedded Gargantua artwork before the particle sampler reads it:
+            // a restrained global midtone lift, plus extra energy in the lower lensed counter-arc.
+            if (t.name === "Gargantua's Afterlight.webp") {
+                const frame = h.getImageData(0, 0, n, n);
+                const pixels = frame.data;
+                const smoothstep = (a, b, x) => {
+                    const q = Math.max(0, Math.min(1, (x - a) / (b - a)));
+                    return q * q * (3 - 2 * q);
+                };
+                for (let py = l; py < l + i; py++) {
+                    const ny = 1 - 2 * (py - l) / i;
+                    const lowerSide = smoothstep(0, .12, -ny);
+                    for (let px = s; px < s + a; px++) {
+                        const nx = 2 * (px - s) / a - 1;
+                        const lowerR = Math.hypot(nx, (ny + .205) / .86);
+                        const edge = 1 - smoothstep(.17, .29, Math.abs(nx));
+                        const ring = Math.exp(-Math.pow((lowerR - .255) / .045, 2)) * lowerSide * edge;
+                        const halo = Math.exp(-Math.pow((lowerR - .255) / .095, 2)) *
+                            lowerSide * (1 - smoothstep(.18, .32, Math.abs(nx)));
+                        const k = 4 * (py * n + px);
+                        const peak = Math.max(pixels[k], pixels[k + 1], pixels[k + 2]) / 255;
+                        const gate = smoothstep(.01, .2, peak);
+                        const lift = Math.min(.34, ring * .26 + halo * .10) * gate;
+                        for (let channel = 0; channel < 3; channel++) {
+                            const value = pixels[k + channel] / 255;
+                            const midtone = Math.pow(value, .96);
+                            pixels[k + channel] = Math.round(255 * (midtone + (1 - midtone) * lift));
+                        }
+                    }
+                }
+                h.putImageData(frame, 0, 0);
+            }
             const d = h.getImageData(0, 0, n, n).data
               , f = 518 / Math.max(e.width, e.height, 518)
               , m = document.createElement("canvas");
