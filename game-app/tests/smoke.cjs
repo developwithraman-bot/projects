@@ -14,10 +14,10 @@ assert.ok(html.includes('#glass-overlay { display:none !important; }'), "The old
 assert.ok(html.includes('"IBM Plex Mono"'), "Mission-control labels must use a technical monospaced typeface");
 assert.ok(html.includes('bottom:calc(max(22px,env(safe-area-inset-bottom)) + 52px)'), "The bare import/export icons must sit above the bottom edge text");
 assert.ok(html.includes('border-radius:0;') && html.includes('background:transparent;'), "The controls must avoid rounded frosted button surfaces");
-assert.ok(html.includes('color:#9bd8ff'), "Control interaction accents must use the PARALLAX glacier-blue highlight");
+assert.ok(html.includes("rgba(245,245,245,.78)") && html.includes("rgba(20,20,20,.76)"), "Control icons must stay strictly monochrome in dark and light appearance");
 assert.ok(html.includes("opacity:.78") && html.includes("width:19px; height:19px"), "The quick-action dock must render as quiet standalone icons");
 assert.ok(html.includes('id="scene-toggles"') && html.includes('id="depth-scene"'), "Depth and appearance controls must be grouped at the upper right");
-assert.ok(html.includes("#scene-toggles button") && html.includes("border-bottom:1px solid rgba(225,236,242,.24)"), "The top controls must use understated instrument-label rules instead of glass buttons");
+assert.ok(html.includes("#scene-toggles button") && html.includes("#theme-scene .theme-moon") && html.includes("#theme-scene .theme-sun"), "The top controls must use minimal monochrome SVG icons");
 assert.doesNotMatch(html, /#scene-controls::before/, "The retired pseudo-label and its override must stay removed");
 assert.ok(html.includes('#export-panel {') && html.includes('id="export-panel"'), "The export popover must remain styled and anchored to the sidebar");
 const controlsStart = html.indexOf('<nav id="scene-controls"');
@@ -28,7 +28,7 @@ assert.ok(html.includes("max-height:min(72vh,560px)"), "The export popover must 
 assert.match(html, /function renderOrbitalField\(timestamp\)/, "Orbital stars must animate with the scene frame loop");
 assert.match(html, /id="recenter-scene"/, "The scene must expose a recenter control");
 assert.match(html, /id="theme-scene"/, "The scene must expose its appearance toggle");
-assert.ok(html.includes('class="theme-symbol" aria-hidden="true">🌙</span>') && html.includes('light ? "☀️" : "🌙"'), "The appearance toggle must use sun and moon emoji");
+assert.ok(html.includes('class="theme-symbol" viewBox="0 0 24 24"') && html.includes('class="theme-moon"') && html.includes('class="theme-sun"'), "The appearance toggle must use monochrome vector sun and moon icons");
 assert.match(html, /id="depth-scene"/, "The scene must expose a depth on/off toggle");
 assert.match(html, /Gargantua's Afterlight\.webp/, "The original generated Gargantua artwork must remain the scene reference");
 assert.match(html, /const lowerR = Math\.hypot/, "The lower lensed counter-arc enhancement must remain in the artwork pipeline");
