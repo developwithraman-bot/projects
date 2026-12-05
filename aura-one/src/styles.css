@@ -2042,7 +2042,6 @@ html { scroll-behavior: smooth; }
 .chapter-nav-item.is-active .chapter-nav-rule i { box-shadow: none; }
 @media (prefers-reduced-motion: reduce) {
   .scene-grain { animation: none !important; }
-   { display: none; }
 }
 
 
@@ -2237,4 +2236,19 @@ html { scroll-behavior: smooth; }
     transition: none !important;
     transform: none !important;
   }
+}
+
+
+/* Clean mobile identity pass: one restrained emblem, no stray star fragments. */
+.brand-symbol svg { overflow: hidden; }
+.brand-symbol svg circle { fill: none; stroke: currentColor; stroke-width: 1.15; }
+.brand-symbol svg path { fill: none; stroke: currentColor; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+.ink-spark { display: none !important; }
+.sculpture-fallback { align-items: center; justify-content: center; padding: 24px; }
+.sculpture-fallback a { min-height: 44px; padding: 0 16px; border: 1px solid rgba(228,201,159,.35); }
+@media (max-width: 760px) {
+  .museum-brand, .brand-symbol { overflow: hidden; }
+  .brand-symbol { border-radius: 50%; }
+  .brand-symbol svg { width: 100%; height: 100%; }
+  .outro-kicker i { color: var(--gold-bright); font-style: normal; }
 }
