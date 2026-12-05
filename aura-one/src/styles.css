@@ -107,8 +107,6 @@ button { font: inherit; }
   background: #0b0a08;
   outline: none;
   --journey-progress: 0;
-  --pointer-x: 68vw;
-  --pointer-y: 48vh;
 }
 .artwork-stack { position: absolute; z-index: 1; inset: 0; overflow: hidden; background: #17130e; }
 .art-layer {
@@ -976,7 +974,6 @@ button { font: inherit; }
 .scene-image { position: absolute; inset: -2%; width: 104%; height: 104%; object-fit: cover; display: block; user-select: none; pointer-events: none; will-change: transform; filter: saturate(.88) contrast(1.06) brightness(.82); }
 .scene-atmosphere { position: absolute; z-index: 2; inset: 0; pointer-events: none; background: linear-gradient(90deg,rgba(5,4,3,.52),transparent 68%),linear-gradient(0deg,rgba(5,4,3,.74),rgba(5,4,3,.08) 30%,transparent 62%),radial-gradient(ellipse at 52% 44%,transparent 42%,rgba(5,4,3,.32) 100%); }
 .scene-grain { position:absolute; z-index:4; inset:-25%; opacity:.13; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E"); background-size:180px 180px; animation:grain-drift 2s steps(2) infinite; }
- { position:absolute; z-index:3; width:70vw; height:70vw; left:var(--pointer-x,68%); top:var(--pointer-y,48%); transform:translate(-50%,-50%); pointer-events:none; background:radial-gradient(circle,rgba(210,169,111,.2),rgba(133,96,53,.06) 40%,transparent 70%); filter:blur(24px); mix-blend-mode:screen; }
 .chapter-copy { position:absolute; z-index:5; display:flex; flex-direction:column; width:min(370px,36vw); max-width:390px; left:clamp(34px,7.2vw,108px); bottom:clamp(150px,21vh,220px); opacity:0; color:#fff; text-shadow:0 2px 22px rgba(0,0,0,.9); will-change:transform,opacity,filter; }
 .chapter-copy.scene-copy-right { left:auto; right:clamp(34px,7.2vw,108px); }
 .chapter-copy.scene-copy-high { top:clamp(120px,19vh,195px); bottom:auto; }
@@ -1151,10 +1148,6 @@ html { scroll-behavior: smooth; }
   will-change: clip-path, transform;
 }
 
-
- {
-  transition: left .18s ease-out, top .18s ease-out;
-}
 @media (max-width: 760px) {
   .chapter-scene { margin-bottom: -8svh; }
   .scene-image,.scene-edge-warp { transition-duration: .35s; }
@@ -2034,7 +2027,7 @@ html { scroll-behavior: smooth; }
 .radial-engraving-layer { display: none !important; }
 .scene-edge-warp { display: none !important; }
 .scene-grain { animation: none !important; inset: 0; opacity: .055; }
- { filter: none; mix-blend-mode: normal; opacity: .72; }
+
 .scene-visual { will-change: transform; }
 .scene-image { will-change: transform; transition: none; }
 .chapter-copy { will-change: transform, opacity; }
@@ -2050,4 +2043,198 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   .scene-grain { animation: none !important; }
    { display: none; }
+}
+
+
+/* MYTHOS final folio pass: rotate only the outlined paper, never the viewport. */
+.brand-symbol {
+  display: inline-flex;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-bright);
+  text-shadow: none;
+}
+.brand-symbol svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.brand-symbol svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scene-visual {
+  perspective: 1800px;
+  perspective-origin: 50% 48%;
+  overflow: hidden !important;
+}
+.scene-flip-card {
+  position: absolute;
+  inset: 4.5% 5.5%;
+  transform: rotateY(0deg);
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  transition: transform .98s cubic-bezier(.2,.76,.16,1), box-shadow .7s ease;
+  will-change: transform;
+  border: 1px solid rgba(228,201,159,.48);
+  background: #0d0b08;
+  box-shadow: 0 24px 66px rgba(0,0,0,.48), 0 0 0 1px rgba(10,8,6,.85);
+}
+.scene-visual.is-selected .scene-flip-card {
+  transform: rotateY(180deg);
+  box-shadow: 0 34px 76px rgba(0,0,0,.52), 0 0 0 1px rgba(228,201,159,.18);
+}
+.folio-face {
+  border: 0;
+}
+.folio-front {
+  background: #0d0b08;
+}
+.folio-back {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.artwork-interaction {
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .museum-header {
+    height: 62px;
+    padding: 0 15px;
+  }
+  .brand-symbol {
+    flex-basis: 27px;
+    width: 27px;
+    height: 27px;
+  }
+  .brand-word {
+    font-size: 9px;
+    letter-spacing: .2em;
+  }
+  .museum-progress {
+    gap: 6px;
+    font-size: 8px;
+  }
+  .museum-progress i {
+    width: 25px;
+  }
+  .notes-toggle {
+    min-height: 31px;
+    gap: 5px;
+    padding: 0 8px 0 6px;
+    font-size: 5.5px;
+    letter-spacing: .07em;
+  }
+  .scene-flip-card {
+    inset: 3.5% 2.5%;
+    transition-duration: .9s;
+  }
+  .scene-art-window {
+    inset: 10% 6%;
+  }
+  .folio-front::before {
+    top: 10%;
+    left: 6%;
+    right: 6%;
+  }
+  .folio-front::after {
+    inset: 10% 6%;
+  }
+  .chapter-copy,
+  .chapter-copy.scene-copy-right,
+  .chapter-copy.scene-copy-high,
+  .chapter-copy.scene-copy-low {
+    left: 7%;
+    right: auto;
+    width: min(320px, 82%);
+    max-width: 82%;
+    bottom: clamp(176px, 24vh, 218px);
+  }
+  .scene-edge-mark {
+    right: 4%;
+    font-size: 5.5px;
+  }
+  .scene-scroll-cue {
+    left: 7%;
+    bottom: 146px;
+    font-size: 5.5px;
+  }
+  .journey-dock {
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 10px 12px;
+    padding: 13px 4.5vw calc(15px + env(safe-area-inset-bottom));
+    min-height: 0;
+  }
+  .dock-current-title {
+    font-size: clamp(14px, 4vw, 17px);
+  }
+  .dock-current-meta {
+    max-width: 64vw;
+    font-size: 9px;
+  }
+  .dock-next {
+    padding-left: 9px;
+  }
+  .dock-next strong {
+    max-width: 92px;
+    font-size: 11px;
+  }
+  .chapter-nav {
+    gap: 6px;
+  }
+  .chapter-nav-name {
+    font-size: 6px;
+    letter-spacing: .025em;
+  }
+  .folio-back {
+    padding: 22px 18px;
+  }
+  .folio-back-heading {
+    gap: 8px;
+    font-size: 6px;
+  }
+  .folio-back-main h2 {
+    font-size: clamp(28px, 8vw, 38px);
+  }
+  .folio-back-context {
+    font-size: clamp(13px, 3.8vw, 16px);
+  }
+  .folio-back-meta {
+    gap: 12px;
+  }
+  .folio-back-footer {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 360px) {
+  .museum-header {
+    padding-inline: 10px;
+  }
+  .brand-word {
+    font-size: 8px;
+  }
+  .museum-progress i {
+    width: 19px;
+  }
+  .notes-toggle {
+    font-size: 5px;
+  }
+  .chapter-nav-name {
+    font-size: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-flip-card,
+  .scene-visual.is-selected .scene-flip-card {
+    transition: none !important;
+    transform: none !important;
+  }
 }
