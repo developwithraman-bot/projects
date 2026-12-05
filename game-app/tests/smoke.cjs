@@ -9,11 +9,11 @@ const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 assert.match(html, /<title>PARALLAX — A Gravitational Lensing Study<\/title>/);
 assert.match(html, /<canvas id="c"/, "The WebGL scene canvas must be present");
 assert.match(html, /<canvas id="starfield"/, "The scene must include a separate orbital starfield layer");
-assert.ok(html.includes('id="glass-overlay"'), "The legacy overlay element may remain in the DOM for compatibility");
-assert.ok(html.includes('#glass-overlay { display:none !important; }'), "The old liquid-glass overlay must be disabled for the new instrument-panel interface");
+assert.doesNotMatch(html, /glass-overlay|PARALLAX clear Liquid Glass adaptation/, "The unused secondary WebGL glass overlay must be removed");
+
 assert.ok(html.includes('"IBM Plex Mono"'), "Mission-control labels must use a technical monospaced typeface");
 assert.ok(html.includes('bottom:calc(max(22px,env(safe-area-inset-bottom)) + 52px)'), "The bare import/export icons must sit above the bottom edge text");
-assert.ok(html.includes('border-radius:3px;') && html.includes('background:rgba(255,255,255,.035)') && html.includes('mix-blend-mode:difference; isolation:auto; opacity:1;'), "Controls must use a subtle monochrome surface without isolating adaptive icon blending");
+assert.ok(html.includes('border-radius:3px;') && html.includes('background:rgba(255,255,255,.025)') && html.includes('mix-blend-mode:difference;'), "Controls must use subtle monochrome surfaces blended against the live scene");
 assert.ok(html.includes("rgba(255,255,255,.9)") && html.includes("rgba(20,20,20,.84)"), "Control icons must stay strictly monochrome in dark and light appearance");
 assert.ok(html.includes('id="scene-toggles"') && html.includes('id="depth-scene"'), "Depth and appearance controls must be grouped at the upper right");
 assert.ok(html.includes("#scene-toggles button") && html.includes("#theme-scene .theme-moon") && html.includes("#theme-scene .theme-sun"), "The top controls must use minimal monochrome SVG icons");
@@ -22,10 +22,10 @@ assert.ok(html.includes('#export-panel {') && html.includes('id="export-panel"')
 const controlsStart = html.indexOf('<nav id="scene-controls"');
 const exportStart = html.indexOf('<section id="export-panel"');
 const controlsEnd = html.indexOf('</nav>', controlsStart);
-assert.ok(controlsStart >= 0 && exportStart > controlsStart && controlsEnd > exportStart, "The export popover must remain inside the scene control layer");
+const exportEnd = html.indexOf("</section>", exportStart);\nconst togglesStart = html.indexOf('<nav id="scene-toggles"');\nassert.ok(controlsStart >= 0 && controlsEnd > controlsStart && exportStart > controlsEnd && exportEnd > exportStart && togglesStart > exportEnd, "The export popover must sit outside the blended control dock so its content remains readable");
 assert.ok(html.includes("max-height:min(72vh,560px)"), "The export popover must stay within the viewport on small screens");
 assert.ok(html.includes("if (t > userInteractionUntil && !cameraTransition)") && html.includes("qt.yaw += a * .075"), "The scene must rotate at a steady rate only after the user becomes idle");
-assert.match(html, /function renderOrbitalField(timestamp)/, "Orbital stars must animate with the scene frame loop");
+assert.match(html, /function renderOrbitalField\(timestamp\)/, "Orbital stars must animate with the scene frame loop");
 assert.match(html, /id="recenter-scene"/, "The scene must expose a recenter control");
 assert.match(html, /id="theme-scene"/, "The scene must expose its appearance toggle");
 assert.ok(html.includes('class="theme-symbol" viewBox="0 0 24 24"') && html.includes('class="theme-moon"') && html.includes('class="theme-sun"'), "The appearance toggle must use monochrome vector sun and moon icons");
@@ -45,7 +45,7 @@ assert.ok(html.includes('id="mobile-upload" for="fileImg"') && html.includes('<s
 assert.ok(!html.includes("PRESS O TO CHANGE IMAGE"), "The redundant mobile O-key prompt must be removed");
 assert.match(html, /DROP AN IMAGE TO BUILD ITS DEPTH/, "The scene must explain drag-and-drop image import");
 assert.match(html, /event\.key\.toLowerCase\(\) === "o"/, "The O shortcut must open the image picker");
-assert.ok(html.includes("body > *:not(#c):not(#starfield):not(#glass-overlay):not(#edge-ui):not(#scene-controls):not(#scene-toggles):not(#drop)"), "The scene, glass overlay, controls and active drop target must remain visible");
+assert.ok(html.includes("body > *:not(#c):not(#starfield):not(#edge-ui):not(#scene-controls):not(#scene-toggles):not(#export-panel):not(#drop)"), "The scene, controls, export panel and active drop target must remain visible");
 assert.match(html, /vCol \* a \* 1\.05/, "The renderer must retain the subtle exposure reduction");
 assert.match(html, /pow\(light, vec3\(0\.94\)\)/, "The renderer must retain the restrained gamma adjustment");
 assert.match(html, /\(l\[t\] - \.5\) \* 1\.1/, "Image-derived depth should keep the modest 3D relief boost");
@@ -77,4 +77,4 @@ inlineScripts.forEach(([, , source], index) => {
 
 console.log("PARALLAX renderer smoke test passed.");
 assert.ok(html.includes("#parallax-cursor { display:none !important; }") && !html.includes("PARALLAX orbital reticle cursor"), "The site must use the native system cursor without custom cursor animation");
-assert.ok(html.includes("mix-blend-mode:difference; isolation:auto;") && html.includes("stroke:#fff; color:#fff;"), "Control icons must adaptively invert against the scene background");
+assert.ok(html.includes("#scene-controls {") && html.includes("mix-blend-mode:difference;") && html.includes("#scene-toggles {") && html.includes("#c { cursor:grab; }") && html.includes("#c.drag { cursor:grabbing; }"), "The control docks must adapt to the live scene while the canvas uses native grab/grabbing cursors");\nassert.ok(!html.includes("cursor:var(--cur") && !html.includes("function ve()") && !html.includes("PARALLAX clear Liquid Glass adaptation"), "Unused custom cursor and overlay code must not ship");
