@@ -52,7 +52,7 @@ assert.ok(html.includes('id="mobile-upload" for="fileImg"') && html.includes('<s
 assert.ok(!html.includes("PRESS O TO CHANGE IMAGE"), "The redundant mobile O-key prompt must be removed");
 assert.match(html, /DROP AN IMAGE TO BUILD ITS DEPTH/, "The scene must explain drag-and-drop image import");
 assert.match(html, /event\.key\.toLowerCase\(\) === "o"/, "The O shortcut must open the image picker");
-assert.ok(html.includes("body > *:not(#c):not(#starfield):not(#glass-overlay):not(#edge-ui):not(#scene-controls):not(#drop)"), "The scene, glass overlay, controls and active drop target must remain visible");
+assert.ok(html.includes("body > *:not(#c):not(#starfield):not(#glass-overlay):not(#edge-ui):not(#scene-controls):not(#scene-toggles):not(#drop)"), "The scene, glass overlay, controls and active drop target must remain visible");
 assert.match(html, /data:image\/svg\+xml,/, "The custom monochrome cursor must use an embedded SVG");
 assert.match(html, /width='40' height='40' viewBox='0 0 40 40'/, "The cursor must retain its refined orbital reticle design");
 assert.match(html, /vCol \* a \* 1\.05/, "The renderer must retain the subtle exposure reduction");
