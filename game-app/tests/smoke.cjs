@@ -22,7 +22,10 @@ assert.ok(html.includes("background:transparent !important"), "Glass UI surfaces
 assert.ok(html.includes("backdrop-filter:none !important"), "Glass UI must not use CSS blur or frost");
 assert.doesNotMatch(html, /#scene-controls::before/, "The retired pseudo-label and its override must stay removed");
 assert.ok(html.includes("position:absolute; z-index:7; top:calc(100% + 12px)"), "The export popover must be anchored inside the controls rather than positioned against the page");
-assert.match(html, /<nav id="scene-controls"[\s\S]*?<section id="export-panel"[\s\S]*?<\/section>[\s\S]*?<\/nav>/, "The export popover must remain inside the scene control layer");
+const controlsStart = html.indexOf('<nav id="scene-controls"');
+const exportStart = html.indexOf('<section id="export-panel"');
+const controlsEnd = html.indexOf('</nav>', controlsStart);
+assert.ok(controlsStart >= 0 && exportStart > controlsStart && controlsEnd > exportStart, "The export popover must remain inside the scene control layer");
 assert.ok(html.includes("max-height:min(72vh,560px)"), "The export popover must stay within the viewport on small screens");
 assert.match(html, /function renderOrbitalField\(timestamp\)/, "Orbital stars must animate with the scene frame loop");
 assert.match(html, /id="recenter-scene"/, "The scene must expose a recenter control");
