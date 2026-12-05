@@ -176,21 +176,21 @@
             }
             #scene-controls {
                 position:fixed; z-index:7; right:clamp(18px,3vw,44px); bottom:max(22px,env(safe-area-inset-bottom));
-                display:flex; align-items:center; gap:9px; padding:8px;
-                pointer-events:auto; border:1px solid rgba(255,255,255,.24); border-radius:18px;
-                background:rgba(18,20,24,.34); backdrop-filter:blur(26px) saturate(155%);
-                -webkit-backdrop-filter:blur(26px) saturate(155%);
-                box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06),0 12px 38px rgba(0,0,0,.2);
+                display:flex; align-items:center; gap:8px; padding:7px;
+                pointer-events:auto; border:1px solid rgba(255,255,255,.15); border-radius:15px;
+                background:rgba(18,20,24,.2); backdrop-filter:blur(16px) saturate(120%);
+                -webkit-backdrop-filter:blur(16px) saturate(120%);
+                box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 18px rgba(0,0,0,.12);
             }
             #scene-controls button,#mobile-upload,#scene-toggles button {
                 appearance:none; display:flex; align-items:center; justify-content:center; gap:8px;
                 width:42px; height:42px; min-width:42px; min-height:42px; padding:0;
-                border:1px solid rgba(255,255,255,.26); border-radius:13px;
-                color:rgba(255,255,255,.94); background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.045));
-                box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(255,255,255,.07),0 5px 18px rgba(0,0,0,.13);
-                backdrop-filter:blur(18px) saturate(165%); -webkit-backdrop-filter:blur(18px) saturate(165%);
+                border:1px solid rgba(255,255,255,.16); border-radius:12px;
+                color:rgba(255,255,255,.9); background:rgba(255,255,255,.055);
+                box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 10px rgba(0,0,0,.09);
+                backdrop-filter:blur(13px) saturate(125%); -webkit-backdrop-filter:blur(13px) saturate(125%);
                 font:600 8px/1 "Manrope",sans-serif; letter-spacing:.12em; text-transform:uppercase;
-                cursor:var(--cur,pointer); transition:background .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease;
+                cursor:var(--cur,pointer); transition:background .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease;
                 text-align:center;
             }
             #scene-controls button svg,#mobile-upload svg,#scene-toggles button svg {
@@ -200,9 +200,9 @@
             #scene-controls button span,#mobile-upload span { display:none; }
             #scene-controls button:hover,#scene-controls button:focus-visible,#mobile-upload:hover,#mobile-upload:focus-visible,
             #scene-toggles button:hover,#scene-toggles button:focus-visible {
-                background:linear-gradient(145deg,rgba(255,255,255,.3),rgba(255,255,255,.1));
-                border-color:rgba(255,255,255,.58); outline:none; transform:translateY(-2px);
-                box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 24px rgba(0,0,0,.2);
+                background:rgba(255,255,255,.12);
+                border-color:rgba(255,255,255,.3); outline:none; transform:translateY(-1px);
+                box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 14px rgba(0,0,0,.12);
             }
             #mobile-upload { display:flex; margin:0; cursor:pointer; }
             #scene-toggles {
@@ -219,12 +219,14 @@
             #theme-scene[aria-pressed="true"] .toggle-state::after { transform:translateX(11px); }
             #theme-scene svg { transition:transform .5s cubic-bezier(.2,.8,.2,1); }
             #theme-scene[aria-pressed="true"] svg { transform:rotate(180deg); }
-            #scene-toggles button[aria-pressed="true"] { border-color:rgba(255,255,255,.52); background:linear-gradient(145deg,rgba(255,255,255,.25),rgba(255,255,255,.1)); }
-            html[data-paper="light"] #scene-controls { background:rgba(245,246,248,.42); border-color:rgba(18,20,24,.2); box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 12px 38px rgba(0,0,0,.1); }
+            #scene-toggles button[aria-pressed="true"] { border-color:rgba(255,255,255,.28); background:rgba(255,255,255,.12); }
+            html[data-paper="light"] #scene-controls { background:rgba(248,249,251,.28); border-color:rgba(18,20,24,.13); box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 18px rgba(0,0,0,.07); }
             html[data-paper="light"] #scene-controls button,html[data-paper="light"] #mobile-upload,html[data-paper="light"] #scene-toggles button {
-                color:#111318; border-color:rgba(18,20,24,.2); background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.28));
-                box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 5px 18px rgba(0,0,0,.07);
+                color:rgba(17,19,24,.9); border-color:rgba(18,20,24,.13); background:rgba(255,255,255,.34);
+                box-shadow:inset 0 1px 0 rgba(255,255,255,.62),0 2px 10px rgba(0,0,0,.045);
             }
+            html[data-paper="light"] #scene-toggles button[aria-pressed="true"] { background:rgba(20,24,30,.07); border-color:rgba(20,24,30,.2); }
+            html[data-paper="light"] #scene-controls button:hover,html[data-paper="light"] #mobile-upload:hover,html[data-paper="light"] #scene-toggles button:hover { background:rgba(255,255,255,.56); border-color:rgba(18,20,24,.22); }
             html[data-paper="light"] #scene-toggles .toggle-state { color:rgba(16,16,18,.62); }
             html[data-paper="light"] #theme-scene .toggle-state { border-color:rgba(16,16,18,.3); background:rgba(16,16,18,.08); }
             #export-panel { bottom:calc(100% + 12px); top:auto; right:0; }
@@ -331,7 +333,7 @@
             #scene-controls,#scene-toggles { z-index:6; }
             #export-panel { z-index:8; }
             #scene-controls,#scene-controls button,#mobile-upload,#scene-toggles button,#export-panel,#export-panel .export-action {
-                box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 28px rgba(0,0,0,.14);
+                box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 14px rgba(0,0,0,.1);
                 text-shadow:none;
             }
             #export-panel { border-radius:18px; }
@@ -3485,7 +3487,7 @@ void main(){
    float rim=exp(-inside/max(p.w,1.0));
    float innerRim=exp(-abs(inside-5.0)/3.2);
    float ripple=sin(inside*.34+atan(local.y,local.x)*3.0)*.18;
-   float bend=(3.8+17.0*edge+5.2*innerRim+ripple*2.0)*p.y;
+   float bend=(1.6+6.5*edge+1.8*innerRim+ripple)*p.y;
    vec2 pointerDelta=gl_FragCoord.xy-uPointer;
    float pointerInfluence=exp(-dot(pointerDelta,pointerDelta)/7200.0)*uPointerActive;
    vec2 pointerBend=pointerDelta/max(length(pointerDelta),1.0)*pointerInfluence*5.0;
@@ -3526,7 +3528,7 @@ void main(){
     const els=document.querySelectorAll("#scene-controls button,#mobile-upload,#scene-toggles button,#export-panel,#export-panel .export-action");let count=0;
     for(const el of els){if(count>=12)break;const cs=getComputedStyle(el),r=el.getBoundingClientRect();if(cs.display==="none"||cs.visibility==="hidden"||parseFloat(cs.opacity||"1")<.04||r.width<1||r.height<1)continue;
       const i=count*4;rects[i]=r.left*dpr;rects[i+1]=r.top*dpr;rects[i+2]=r.width*dpr;rects[i+3]=r.height*dpr;
-      params[i]=Math.min(parseFloat(cs.borderTopLeftRadius)||0,r.width*.5,r.height*.5)*dpr;params[i+1]=1.0*dpr;params[i+2]=.42;params[i+3]=6.2*dpr;count++;}
+      params[i]=Math.min(parseFloat(cs.borderTopLeftRadius)||0,r.width*.5,r.height*.5)*dpr;params[i+1]=.48*dpr;params[i+2]=.12;params[i+3]=4.5*dpr;count++;}
     gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);if(!count)return;gl.useProgram(program);gl.bindVertexArray(vao);gl.uniform1i(countLoc,count);gl.uniform4fv(rectLoc,rects);gl.uniform4fv(paramLoc,params);gl.uniform2f(pointerLoc,pointerX*dpr,h-pointerY*dpr);gl.uniform1f(pointerActiveLoc,pointerActive);gl.drawArrays(gl.TRIANGLES,0,3);
   }
   resize();addEventListener("resize",resize,{passive:true});document.addEventListener("visibilitychange",()=>{if(!document.hidden)lastCapture=0;});requestAnimationFrame(frame);
