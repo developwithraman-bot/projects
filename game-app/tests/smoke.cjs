@@ -78,5 +78,6 @@ inlineScripts.forEach(([, , source], index) => {
 });
 
 console.log("PARALLAX renderer smoke test passed.");
-assert.ok(html.includes("#scene-controls {") && html.includes("mix-blend-mode:difference;") && html.includes("#scene-toggles {") && html.includes("#c { cursor:grab; }") && html.includes("#c.drag { cursor:grabbing; }"), "The control docks must adapt to the live scene while the canvas uses native grab/grabbing cursors");
-assert.ok(!html.includes("cursor:var(--cur") && !html.includes("function ve()") && !html.includes("PARALLAX clear Liquid Glass adaptation"), "Unused custom cursor and overlay code must not ship");
+assert.ok(html.includes("#scene-controls {") && html.includes("mix-blend-mode:difference;") && html.includes("#scene-toggles {") && html.includes("#c { cursor:grab; }") && html.includes("#c.drag { cursor:grabbing; }"), "The control docks must adapt to the live scene while retaining native grab/grabbing cursor fallback");
+assert.ok(html.includes('id="parallax-crosshair"') && html.includes('cursor.classList.add("visible", "hovered")') && html.includes('scene.classList.add("drag")') && !html.includes("#c { cursor:none; }"), "The custom crosshair must remain visible without hiding the native cursor fallback");
+assert.ok(!html.includes("cursor:var(--cur") && !html.includes("function ve()") && !html.includes("PARALLAX clear Liquid Glass adaptation"), "Unused cursor and overlay code must not ship");
