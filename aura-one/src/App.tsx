@@ -344,7 +344,7 @@ export default function App() {
               src="https://www.innerscene.com/api/library/marble-bust-f5604fc9/download"
               alt="Interactive photorealistic classical marble portrait bust"
               camera-controls auto-rotate={sculptureAutoRotate} auto-rotate-delay="900"
-              rotation-per-second="10deg" interaction-prompt="auto" touch-action="pan-y"
+              rotation-per-second="10deg" interaction-prompt="none" touch-action="pan-y"
               shadow-intensity="1.25" shadow-softness="0.85" exposure="1.15"
               environment-image="neutral" camera-orbit="0deg 75deg 135%"
               field-of-view="30deg" min-field-of-view="18deg" max-field-of-view="48deg"
