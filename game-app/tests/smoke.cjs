@@ -2,22 +2,27 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
+
 const root = path.join(__dirname, "../public");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
-const js = fs.readFileSync(path.join(root, "app.js"), "utf8");
-assert.match(html, /<title>AFTERFORM — An Emberfall study<\/title>/);
-assert.match(html, /id="artwork"/, "The interactive artwork canvas must be present");
-assert.match(html, /id="image-input"/, "Visitors should be able to map an image into the artwork");
-assert.match(html, /id="morph"/, "The artwork must expose a morph control");
-assert.match(js, /three@0\.170\.0/, "Three.js must be pinned to a fixed CDN version");
-assert.match(js, /ShaderMaterial/, "The 3D sculpture should use a particle shader");
-assert.match(js, /buildForms/, "The sculpture should have multiple morphable forms");
-assert.match(js, /pointerdown/, "Pointer rotation should be supported");
-assert.match(js, /addEventListener\("wheel"/, "Scroll zoom should be supported");
-assert.match(js, /prefers-reduced-motion|matchMedia\("\(prefers-reduced-motion: reduce\)"\)/, "Reduced motion should be respected");
-assert.match(css, /prefers-reduced-motion/, "CSS should include reduced-motion handling");
-assert.match(html, /AN EMBERFALL STUDY/, "The new identity should retain the Emberfall lineage");
-assert.doesNotMatch(html, /EMBERFALL — Somewhere, endlessly|id="ribbon"/, "The old landing page should be replaced");
-new vm.Script(js, { filename: "app.js" });
-console.log("AFTERFORM 3D artwork smoke test passed.");
+
+assert.match(html, /<title>PARALLAX — A Gravitational Lensing Study<\/title>/);
+assert.match(html, /<canvas id="c"/, "The WebGL scene canvas must be present");
+assert.match(html, /id="recenter-scene"/, "The scene must expose a recenter control");
+assert.match(html, /id="theme-scene"/, "The scene must expose its appearance toggle");
+assert.match(html, /Gargantua's Afterlight\.webp/, "The original generated Gargantua artwork must remain the scene reference");
+assert.match(html, /const lowerR = Math\.hypot/, "The lower lensed counter-arc enhancement must remain in the artwork pipeline");
+assert.match(html, /ring \* \.26 \+ halo \* \.10/, "The lower arc must receive its targeted light lift");
+assert.match(html, /uniform vec4 uBrush\[6\]/, "Pointer and touch distortion must remain available");
+assert.match(html, /webgl2/, "The renderer must retain its WebGL 2 path");
+assert.match(html, /prefers-reduced-motion/, "Reduced-motion support must remain present");
+
+const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+  .filter(([, attributes, source]) => !/\bsrc\s*=/.test(attributes) && source.trim());
+
+assert.ok(inlineScripts.length >= 1, "The page must contain its inline renderer scripts");
+inlineScripts.forEach(([, , source], index) => {
+  new vm.Script(source, { filename: `inline-renderer-${index + 1}.js` });
+});
+
+console.log("PARALLAX renderer smoke test passed.");
