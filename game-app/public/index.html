@@ -423,6 +423,46 @@
                 #scene-controls button,#mobile-upload,#scene-toggles button { transition:none !important; }
             }
 
+
+            /* Monochrome precision cursor: crosshair over the scene, ring over controls. */
+            #parallax-cursor {
+                position:fixed; left:0; top:0; z-index:9999; width:24px; height:24px;
+                pointer-events:none; opacity:0; transform:translate3d(-50%,-50%,0);
+                color:rgba(255,255,255,.9); transition:opacity .18s ease;
+                mix-blend-mode:difference;
+            }
+            #parallax-cursor::before {
+                content:""; position:absolute; left:50%; top:50%; width:4px; height:4px;
+                border:1px solid currentColor; border-radius:50%;
+                transform:translate(-50%,-50%); background:transparent;
+            }
+            #parallax-cursor::after {
+                content:""; position:absolute; left:50%; top:50%; width:22px; height:22px;
+                transform:translate(-50%,-50%);
+                background:
+                    linear-gradient(currentColor,currentColor) center top/1px 6px no-repeat,
+                    linear-gradient(currentColor,currentColor) center bottom/1px 6px no-repeat,
+                    linear-gradient(currentColor,currentColor) left center/6px 1px no-repeat,
+                    linear-gradient(currentColor,currentColor) right center/6px 1px no-repeat;
+                opacity:.9; transition:opacity .16s ease,transform .2s ease;
+            }
+            #parallax-cursor.is-hovering::before {
+                width:17px; height:17px; border-width:1px;
+            }
+            #parallax-cursor.is-hovering::after {
+                opacity:0; transform:translate(-50%,-50%) scale(.55);
+            }
+            #parallax-cursor.is-pressed::before {
+                width:22px; height:22px; background:currentColor; opacity:.28;
+            }
+            @media (hover:hover) and (pointer:fine) {
+                html.parallax-custom-cursor,html.parallax-custom-cursor body,
+                html.parallax-custom-cursor body * { cursor:none !important; }
+                #parallax-cursor.is-visible { opacity:1; }
+            }
+            @media (prefers-reduced-motion:reduce) {
+                #parallax-cursor,#parallax-cursor::before,#parallax-cursor::after { transition:none !important; }
+            }
 </style>
 <title>PARALLAX — A Gravitational Lensing Study</title>
     <!-- PARALLAX restored to pre-scroll-page checkpoint -->
@@ -3598,7 +3638,35 @@ void main(){
   const rects=new Float32Array(48),params=new Float32Array(48);let dpr=1,w=0,h=0,lastCapture=0,pointerX=0,pointerY=0,pointerActive=0;
   function trackPointer(event){pointerX=event.clientX;pointerY=event.clientY;pointerActive=1;}
   function clearPointer(){pointerActive=0;}
-  addEventListener("pointermove",trackPointer,{passive:true});addEventListener("pointerdown",trackPointer,{passive:true});addEventListener("pointerleave",clearPointer,{passive:true});addEventListener("pointerup",clearPointer,{passive:true});
+  addEventListener("pointermove",trackPointer,{passive:true});addEventListener("pointerdown",trackPointer,{passive:true});addEventListener("poin
+<script>
+/* PARALLAX monochrome precision cursor */
+(() => {
+  const finePointer=window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)");
+  if(!finePointer||!finePointer.matches)return;
+  const cursor=document.createElement("div");
+  cursor.id="parallax-cursor";
+  cursor.setAttribute("aria-hidden","true");
+  document.body.appendChild(cursor);
+  document.documentElement.classList.add("parallax-custom-cursor");
+  const interactive='a,button,[role="button"],input,select,textarea,label,summary,[tabindex]:not([tabindex="-1"]),.export-action';
+  let hideTimer=0;
+  function move(event){
+    cursor.style.transform="translate3d("+event.clientX+"px,"+event.clientY+"px,0) translate(-50%,-50%)";
+    cursor.classList.add("is-visible");
+    cursor.classList.toggle("is-hovering",!!(event.target&&event.target.closest&&event.target.closest(interactive)));
+  }
+  function leave(){cursor.classList.remove("is-visible","is-hovering","is-pressed");}
+  document.addEventListener("pointermove",move,{passive:true});
+  document.addEventListener("pointerdown",()=>cursor.classList.add("is-pressed"),{passive:true});
+  document.addEventListener("pointerup",()=>cursor.classList.remove("is-pressed"),{passive:true});
+  document.addEventListener("pointerover",move,{passive:true});
+  document.addEventListener("pointerout",event=>{if(!event.relatedTarget)leave();},{passive:true});
+  window.addEventListener("blur",leave);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)leave();});
+})();
+</script>
+terleave",clearPointer,{passive:true});addEventListener("pointerup",clearPointer,{passive:true});
   function resize(){dpr=Math.min(1.25,Math.max(1,window.devicePixelRatio||1));w=Math.max(1,Math.round(innerWidth*dpr));h=Math.max(1,Math.round(innerHeight*dpr));canvas.width=w;canvas.height=h;capture.width=w;capture.height=h;gl.viewport(0,0,w,h);gl.useProgram(program);gl.uniform2f(resolutionLoc,w,h);}
   function captureScene(){captureContext.clearRect(0,0,w,h);captureContext.drawImage(scene,0,0,w,h);if(stars&&stars.width&&stars.height)captureContext.drawImage(stars,0,0,w,h);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,capture);}
   function frame(now){requestAnimationFrame(frame);if(document.hidden)return;if(!w||canvas.width!==Math.round(innerWidth*dpr)||canvas.height!==Math.round(innerHeight*dpr))resize();
