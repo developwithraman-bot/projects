@@ -27,6 +27,7 @@ jobs:
         run: |
           mkdir -p public
           cp index.html public/index.html
+          cp prototype.html public/prototype.html
           cp kasane-logo.svg public/kasane-logo.svg
           cp favicon.svg public/favicon.svg
       - name: Explain missing Cloudflare credentials
