@@ -4287,6 +4287,23 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             ), 30)
         } else
             p("THIS BROWSER CANNOT DRAW GATHER (WEBGL 2 IS OFF OR MISSING)");
+        // Model-only controls: press O to choose images, or drop image files onto the canvas.
+        addEventListener("keydown", event => {
+            if (event.key.toLowerCase() === "o" && !event.repeat &&
+                !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "")) {
+                event.preventDefault();
+                o("fileImg").click();
+            }
+        });
+        addEventListener("dragover", event => {
+            if ([...event.dataTransfer.types].includes("Files")) event.preventDefault();
+        });
+        addEventListener("drop", event => {
+            const files = [...(event.dataTransfer?.files || [])].filter(file => file.type.startsWith("image/"));
+            if (!files.length) return;
+            event.preventDefault();
+            wt(files);
+        });
         window.__gather = {
             st: f,
             cam: qt,
