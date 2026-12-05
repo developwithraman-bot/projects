@@ -19,6 +19,7 @@ assert.ok(html.includes("opacity:.94") && html.includes("width:19px; height:19px
 assert.ok(html.includes('id="parallax-cursor"') && html.includes('parallax-custom-cursor'), "The desktop precision cursor must be enabled without affecting touch devices");
 assert.ok(html.includes("#parallax-cursor.is-hovering::before") && html.includes('cursor.classList.toggle("is-hovering"'), "The cursor must change from a crosshair to a ring over interactive targets");
 assert.ok(html.includes("mix-blend-mode:difference") && html.includes("background:currentColor"), "The custom cursor must remain monochrome and legible over both scene themes");
+assert.ok(html.includes("z-index:2147483647 !important") && html.includes("window.addEventListener(\"pointermove\",move") && !html.includes("pointer-events:none!important;opacity:0"), "The custom cursor must stay above the scene and allow its visible state to be controlled by CSS");
 assert.ok(html.includes('id="scene-toggles"') && html.includes('id="depth-scene"'), "Depth and appearance controls must be grouped at the upper right");
 assert.ok(html.includes("#scene-toggles button") && html.includes("#theme-scene .theme-moon") && html.includes("#theme-scene .theme-sun"), "The top controls must use minimal monochrome SVG icons");
 assert.doesNotMatch(html, /#scene-controls::before/, "The retired pseudo-label and its override must stay removed");
