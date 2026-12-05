@@ -55,6 +55,7 @@ assert.match(html, /relief: \.86,/, "Default depth relief should remain slightly
 assert.match(html, /Keep each picture's original brightness-derived depth stable/, "Late model readiness must not replace an uploaded image's stable depth map");
 assert.match(html, /Imported pictures deliberately use the stable, image-derived brightness depth/, "Uploaded images must not trigger asynchronous AI depth replacement");
 assert.doesNotMatch(html, /if \(!e\.skipDepthModel\) pt\(e\)/, "Uploaded images must not be reprocessed into a delayed model depth map");
+assert.doesNotMatch(html, /function\s+(?:ft|pt)\s*\(/, "Unreachable model startup and delayed reprocessing helpers must stay removed");
 assert.match(html, /depthMix \+= \(depthTarget - depthMix\)/, "Depth must ease between dimensional and flat modes");
 assert.match(html, /y = c\(\.05, 1\.5, f\.relief\) \* depthMix/, "Depth toggle must scale the original particle relief without replacing the shader");
 assert.match(html, /elapsed \/ 650/, "Recentering must align the camera before the launch impulse");
