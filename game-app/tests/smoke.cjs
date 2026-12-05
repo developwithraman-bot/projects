@@ -7,7 +7,7 @@ const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
 const js = fs.readFileSync(path.join(root, "app.js"), "utf8");
 
-assert.match(html, /<title>EMBERFALL — Somewhere, endlessly\.<\/title>/);
+assert.match(html, /<title>EMBERFALL — Somewhere, endlessly<\/title>/);
 assert.match(html, /id="ribbon"/, "The experience should render its landscape ribbon to canvas");
 assert.match(html, /id="settings-panel"/, "The customization panel should be present");
 assert.match(html, /id="image-upload"/, "Visitors should be able to add their own photographs");
