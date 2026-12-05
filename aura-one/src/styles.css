@@ -2373,3 +2373,8 @@ html { scroll-behavior: smooth; }
     transform: none !important;
   }
 }
+
+
+/* Radial overlays removed to reduce GPU and memory pressure. */
+.scene-radial-orbit,
+.ink-bloom-layer { display: none !important; }
