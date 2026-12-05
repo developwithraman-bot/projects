@@ -77,7 +77,7 @@ inlineScripts.forEach(([, , source], index) => {
   new vm.Script(source, { filename: `inline-renderer-${index + 1}.js` });
 });
 
-console.log("PARALLAX renderer smoke test passed.");
+
 assert.ok(html.includes("html, body, body * { cursor:none !important; }") && html.includes("#parallax-crosshair {") && !html.includes("#c { cursor:grab; }"), "One custom cursor must replace native cursors across the full interface");
 assert.ok(html.includes("parallax-crosshair-turn") && html.includes("rotate(360deg)") && html.includes("8s linear infinite"), "The cursor rotation must make a steady full revolution");
 assert.match(html, /#parallax-crosshair \{[^}]*width:40px;height:40px/s, "The custom cursor should be slightly larger");
@@ -99,3 +99,5 @@ assert.ok(!html.includes("cursor:var(--cur") && !html.includes("function ve()") 
 assert.ok(html.includes("#scene-controls button:focus-visible svg") && html.includes("drop-shadow(0 0 4px currentColor)"), "Keyboard focus must remain visible without restoring button chrome");
 assert.ok(html.includes('<section id="export-panel" aria-label="Export image and source" aria-hidden="true" inert>') && html.includes("exportPanel.inert = !open") && html.includes('exportPanel.setAttribute("aria-hidden", String(!open))'), "The closed export panel must be hidden from keyboard and assistive navigation");
 assert.ok(html.includes("active.matches?.(") && html.includes("target.closest("), "Global keyboard shortcuts must not hijack focused controls");
+
+console.log("PARALLAX renderer smoke test passed.");
