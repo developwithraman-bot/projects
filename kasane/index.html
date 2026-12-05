@@ -133,7 +133,7 @@ footer{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;padding:20px var(
     const renderFrame=document.getElementById("render-frame");
     const stageLabel=document.querySelector(".stage-label");
     let renderer, scene, camera, product, pointerX=0, pointerY=0, targetX=0, targetY=0, raf=0;
-    let viewTarget={x:-.12,y:-.35,z:8.8,px:0,py:0,scale:1};
+    let viewTarget={x:-.12,y:-.35,z:8.8,px:0,py:0,scale:window.matchMedia('(max-width:760px)').matches?.72:1};
     let partTarget=0;
     const partGroups={};
     const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -148,7 +148,7 @@ footer{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;padding:20px var(
       try{
         renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
         renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(renderFrame.clientWidth,renderFrame.clientHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderFrame.appendChild(renderer.domElement);
-        scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(32,renderFrame.clientWidth/renderFrame.clientHeight,.1,100);camera.position.set(0,.25,window.matchMedia('(max-width:760px)').matches?15:11.8);
+        scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(32,renderFrame.clientWidth/renderFrame.clientHeight,.1,100);camera.position.set(0,.25,window.matchMedia('(max-width:760px)').matches?17.5:11.8);
         scene.add(new THREE.HemisphereLight(0xffffff,0x77736c,2.1));
         const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(-4,5,6);scene.add(key);
         const rim=new THREE.DirectionalLight(0xe63d31,2.2);rim.position.set(4,1,-4);scene.add(rim);
@@ -174,7 +174,7 @@ footer{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;padding:20px var(
         const badgeCore=new THREE.Mesh(new THREE.CircleGeometry(.025,24),shell);badgeCore.position.set(.72,-1.05,.24);detailLayer.add(badgeCore);
         const orbitLayer=new THREE.Group();product.add(orbitLayer);partGroups.orbit=orbitLayer;
         const ringMat=new THREE.MeshStandardMaterial({color:0xbcb9b0,roughness:.25,metalness:.75});
-        const ring=new THREE.Mesh(new THREE.TorusGeometry(1.62,.012,8,100),ringMat);ring.rotation.x=1.2;ring.position.set(0,0,-.42);orbitLayer.add(ring);
+        const ring=new THREE.Mesh(new THREE.TorusGeometry(1.62,.012,8,100),ringMat);ring.rotation.x=1.2;ring.position.set(0,0,-.42);if(window.matchMedia('(max-width:760px)').matches)ring.scale.setScalar(.78);orbitLayer.add(ring);
         const footLayer=new THREE.Group();product.add(footLayer);partGroups.foot=footLayer;
         const footGeo=new THREE.CylinderGeometry(.12,.16,.12,24);
         for(const x of [-.72,.72]){const foot=new THREE.Mesh(footGeo,dark);foot.position.set(x,-1.58,0);footLayer.add(foot);}
@@ -202,11 +202,11 @@ footer{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;padding:20px var(
       gsap.to('.hero h1',{yPercent:-8,opacity:.3,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
       const compact=window.matchMedia('(max-width:760px)').matches;
       const chapterViews=[
-        {x:-.12,y:-.35,z:compact?15:11.8,px:0,py:0,scale:compact?1.12:1},
-        {x:.18,y:.9,z:compact?15.8:12.4,px:-.12,py:.08,scale:compact?1.05:.92},
-        {x:-.35,y:1.9,z:compact?14.2:11.2,px:.12,py:-.08,scale:compact?1.12:1.02},
-        {x:.28,y:3.15,z:compact?15.2:11.8,px:-.1,py:.1,scale:compact?1.08:.94},
-        {x:-.1,y:4.4,z:compact?15.8:12.2,px:0,py:-.08,scale:compact?1.04:.9}
+        {x:-.12,y:-.35,z:compact?17.5:11.8,px:0,py:0,scale:compact?.72:1},
+        {x:.18,y:.9,z:compact?18:12.4,px:-.12,py:.08,scale:compact?.72:.92},
+        {x:-.35,y:1.9,z:compact?16.8:11.2,px:.12,py:-.08,scale:compact?.72:1.02},
+        {x:.28,y:3.15,z:compact?17.5:11.8,px:-.1,py:.1,scale:compact?.72:.94},
+        {x:-.1,y:4.4,z:compact?18:12.2,px:0,py:-.08,scale:compact?.72:.9}
       ];
       const storyExplode=[0,.18,1,.48,0];
       gsap.utils.toArray('section[data-chapter]').forEach((section,i)=>ScrollTrigger.create({trigger:section,start:'top center',end:'bottom center',onEnter:()=>{viewTarget=chapterViews[i];partTarget=storyExplode[i];},onEnterBack:()=>{viewTarget=chapterViews[i];partTarget=storyExplode[i];},onToggle:self=>{if(self.isActive){dots.forEach((d,j)=>d.classList.toggle('active',i===j));stageLabel.textContent=['KASANE / INTRODUCTION','KASANE / BELIEF','KASANE / METHOD','KASANE / VISUAL LANGUAGE','KASANE / ENQUIRY'][i];}}}));
