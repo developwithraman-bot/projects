@@ -23,7 +23,7 @@ assert.ok(html.includes("float spectralEdge=clamp(rim*.36+innerRim*.27,0.0,.5)")
 assert.ok(html.includes("hsvToRgb(vec3(fract(hue),.92,1.0))"), "The glass must use vivid prismatic colour rather than a blue tint");
 assert.ok(html.includes("float bend=(3.8+17.0*edge+5.2*innerRim+ripple*2.0)*p.y"), "Liquid glass must visibly warp the scene");
 assert.ok(html.includes("params[i+1]=1.0*dpr;params[i+2]=.42;params[i+3]=6.2*dpr;"), "Liquid-glass controls must have stronger dispersion and a wider optical rim");
-assert.ok(html.includes("#scene-controls button { background:rgba(255,255,255,.075) !important;"), "Primary control buttons must have a visible translucent glass body");
+assert.ok(html.includes("#scene-controls button,#mobile-upload { background:rgba(255,255,255,.035) !important; border-color:rgba(255,255,255,.24) !important; }"), "Primary controls and mobile import must use clear transparent glass");
 assert.ok(html.includes("background:rgba(255,255,255,.055) !important"), "Glass UI surfaces must remain completely transparent");
 assert.ok(html.includes("backdrop-filter:blur(9px) saturate(175%) !important"), "Glass UI must use a subtle clear material instead of a bare transparent outline");
 assert.doesNotMatch(html, /#scene-controls::before/, "The retired pseudo-label and its override must stay removed");
@@ -42,7 +42,7 @@ assert.match(html, /const lowerR = Math\.hypot/, "The lower lensed counter-arc e
 assert.match(html, /uniform vec4 uBrush\[6\]/, "Pointer and touch distortion must remain available");
 assert.match(html, /webgl2/, "The renderer must retain its WebGL 2 path");
 assert.match(html, /prefers-reduced-motion/, "Reduced-motion support must remain present");
-assert.match(html, /PRESS O TO CHANGE IMAGE/, "The visible scene must explain how to replace its image");
+assert.match(html, /event\.key\.toLowerCase\(\) === "o"/, "The O shortcut must remain available on desktop");
 assert.match(html, /id="export-toggle"/, "The scene must expose export controls");
 assert.match(html, /id="export-ply"/, "The scene must offer a 3D point-cloud export");
 assert.ok(html.includes("format binary_little_endian 1.0"), "The 3D export must use a real binary PLY format");
