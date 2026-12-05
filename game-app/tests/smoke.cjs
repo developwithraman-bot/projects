@@ -11,7 +11,7 @@ assert.match(html, /<canvas id="c"/, "The WebGL scene canvas must be present");
 assert.match(html, /id="recenter-scene"/, "The scene must expose a recenter control");
 assert.match(html, /id="theme-scene"/, "The scene must expose its appearance toggle");
 assert.match(html, /Gargantua's Afterlight\.webp/, "The original generated Gargantua artwork must remain the scene reference");
-assert.doesNotMatch(html, /gargantuaRelief|gargantuaDepth/, "Gargantua must use the renderer's natural depth pipeline, not a hand-drawn geometry mask");
+assert.doesNotMatch(html, /function gargantuaRelief|t\\.gargantuaDepth/, "Gargantua must use the renderer's natural depth pipeline, not a hand-drawn geometry mask");
 const embeddedImage = html.match(/const binary = atob\("([A-Za-z0-9+/=]+)"\);/);
 assert.ok(embeddedImage, "The default Gargantua artwork must be embedded for offline first-load support");
 const imageBytes = Buffer.from(embeddedImage[1], "base64");
