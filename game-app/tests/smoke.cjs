@@ -16,6 +16,9 @@ assert.ok(html.includes('bottom:calc(max(22px,env(safe-area-inset-bottom)) + 52p
 assert.ok(html.includes('border-radius:0;') && html.includes('background:transparent;'), "The controls must avoid rounded frosted button surfaces");
 assert.ok(html.includes("rgba(245,245,245,.78)") && html.includes("rgba(20,20,20,.76)"), "Control icons must stay strictly monochrome in dark and light appearance");
 assert.ok(html.includes("opacity:.78") && html.includes("width:19px; height:19px"), "The quick-action dock must render as quiet standalone icons");
+assert.ok(html.includes('id="parallax-cursor"') && html.includes('parallax-custom-cursor'), "The desktop precision cursor must be enabled without affecting touch devices");
+assert.ok(html.includes("#parallax-cursor.is-hovering::before") && html.includes('cursor.classList.toggle("is-hovering"'), "The cursor must change from a crosshair to a ring over interactive targets");
+assert.ok(html.includes("mix-blend-mode:difference") && html.includes("background:currentColor"), "The custom cursor must remain monochrome and legible over both scene themes");
 assert.ok(html.includes('id="scene-toggles"') && html.includes('id="depth-scene"'), "Depth and appearance controls must be grouped at the upper right");
 assert.ok(html.includes("#scene-toggles button") && html.includes("#theme-scene .theme-moon") && html.includes("#theme-scene .theme-sun"), "The top controls must use minimal monochrome SVG icons");
 assert.doesNotMatch(html, /#scene-controls::before/, "The retired pseudo-label and its override must stay removed");
