@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: emberfall-worker
+  group: emberfall-worker-shop
   cancel-in-progress: true
 
 jobs:
