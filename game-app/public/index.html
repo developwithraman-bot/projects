@@ -3546,7 +3546,7 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             return [(e >> 16 & 255) / 255, (e >> 8 & 255) / 255, (255 & e) / 255]
         }
         function oe(t) {
-            if ("mouse" !== t.pointerType || !Ut)
+            if (!Ut || ("touch" === t.pointerType && !t.isPrimary))
                 return;
             const e = h()
               , n = t.clientX / Ot * 2 - 1
@@ -3600,9 +3600,10 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             }
             )),
             x.addEventListener("pointermove", (n => {
+                oe(n);
                 const o = t.get(n.pointerId);
                 if (!o)
-                    return oe(n);
+                    return;
                 const a = n.clientX - o.x
                   , r = n.clientY - o.y;
                 if (o.x = n.clientX,
@@ -4161,16 +4162,25 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             de()),
             requestAnimationFrame(ye)
         }
-        const xe = "M7.6 11.6 L7.55 11 A1.85 1.85 0 0 1 11.23 10.71 L11.02 9.8 A1.9 1.9 0 0 1 14.78 9.8 L14.57 10.01 A1.85 1.85 0 0 1 18.23 10.01 L18.03 10.89 A1.65 1.65 0 0 1 21.25 11.4 L21.25 15.2 C21.25 19 19.2 21.4 15.6 21.4 L12.2 21.4 C10.2 21.4 9 20.4 8.3 19 L5.6 15.6 C4.6 14.4 5.2 12.7 6.6 12.9 C7.3 13 7.7 13.6 7.8 14.2 Z"
-          , we = "M11.15 11.3 L11.15 13.4 M14.65 11.1 L14.65 13.3 M18 11.3 L18 13.4";
         function ve() {
             const t = te.ink ? "#101012" : "#ecece8"
               , e = te.ink ? "#f4f4f1" : "#050506"
               , n = f.light
-              , o = `<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28'><circle cx='14' cy='14' r='8' fill='none' stroke='${e}' stroke-opacity='.5' stroke-width='3'/><circle cx='14' cy='14' r='8' fill='none' stroke='${t}' stroke-width='1.4'/><circle cx='14' cy='14' r='2.4' fill='${n}'/></svg>`
-              , a = `<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><g transform='translate(16 16) scale(1.3) translate(-14.4 -15.6)' stroke-linejoin='round' stroke-linecap='round'><path d='${xe}' fill='${e}' stroke='${t}' stroke-width='1.25'/><path d='${we}' fill='none' stroke='${t}' stroke-width='.9'/><circle cx='14.6' cy='17.4' r='1.3' fill='${n}'/></g></svg>`
-              , r = t => `url("data:image/svg+xml,${encodeURIComponent(t)}")`;
-            document.documentElement.style.setProperty("--cur", r(o) + " 14 14, crosshair"),
+              , o = "<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'>" +
+                    "<ellipse cx='16' cy='16' rx='13' ry='5.1' transform='rotate(-32 16 16)' fill='none' stroke='" + e + "' stroke-opacity='.72' stroke-width='1.15'/>" +
+                    "<circle cx='16' cy='16' r='9.1' fill='none' stroke='" + t + "' stroke-opacity='.48' stroke-width='1'/>" +
+                    "<circle cx='16' cy='16' r='4.1' fill='" + e + "' stroke='" + t + "' stroke-width='1.1'/>" +
+                    "<circle cx='16' cy='16' r='1.45' fill='" + n + "'/>" +
+                    "<path d='M16 1.8v4.1M16 26.1v4.1M1.8 16h4.1M26.1 16h4.1' stroke='" + t + "' stroke-opacity='.75' stroke-width='.9' stroke-linecap='round'/>" +
+                    "</svg>"
+              , a = "<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'>" +
+                    "<ellipse cx='16' cy='16' rx='14' ry='6.4' transform='rotate(38 16 16)' fill='none' stroke='" + e + "' stroke-opacity='.9' stroke-width='1.5'/>" +
+                    "<ellipse cx='16' cy='16' rx='12.4' ry='4.5' transform='rotate(-32 16 16)' fill='none' stroke='" + t + "' stroke-width='1'/>" +
+                    "<circle cx='16' cy='16' r='4.3' fill='" + e + "' stroke='" + t + "' stroke-width='1.2'/>" +
+                    "<circle cx='16' cy='16' r='1.5' fill='" + n + "'/>" +
+                    "</svg>"
+              , r = t => "url(\"data:image/svg+xml," + encodeURIComponent(t) + "\")";
+            document.documentElement.style.setProperty("--cur", r(o) + " 16 16, crosshair"),
             document.documentElement.style.setProperty("--grab", r(a) + " 16 16, grabbing")
         }
         let Me = "";
