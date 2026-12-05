@@ -27,7 +27,7 @@ assert.match(html, /pow\(light, vec3\(0\.94\)\)/, "The renderer must retain the 
 assert.match(html, /\(l\[t\] - \.5\) \* 1\.1/, "Image-derived depth should keep the modest 3D relief boost");
 assert.match(html, /relief: \.86,/, "Default depth relief should remain slightly enhanced");
 assert.match(html, /depthMix \+= \(depthTarget - depthMix\)/, "Depth must ease between dimensional and flat modes");
-assert.match(html, /y = c\\(\\.05, 1\\.5, f\\.relief\\) \\* depthMix/, "Depth toggle must scale the original particle relief without replacing the shader");
+assert.match(html, /y = c\(\.05, 1\.5, f\.relief\) \* depthMix/, "Depth toggle must scale the original particle relief without replacing the shader");
 assert.match(html, /elapsed \/ 1200/, "Recentering must align the camera in its first animation phase");
 assert.match(html, /elapsed - 1200\) \/ 900/, "Recentering must zoom out only after alignment");
 assert.doesNotMatch(html, /--stage-b|Noto\+Serif\+TC|Gather Lite V15|body::after/, "Retired desktop layout and unused font/brand residue must stay removed");
