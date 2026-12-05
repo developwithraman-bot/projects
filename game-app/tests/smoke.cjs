@@ -81,7 +81,7 @@ console.log("PARALLAX renderer smoke test passed.");
 assert.ok(html.includes("html, body, body * { cursor:none !important; }") && html.includes("#parallax-crosshair {") && !html.includes("#c { cursor:grab; }"), "One custom cursor must replace native cursors across the full interface");
 assert.ok(html.includes("parallax-crosshair-turn") && html.includes("rotate(360deg)") && html.includes("8s linear infinite"), "The cursor rotation must make a steady full revolution");
 assert.match(html, /#parallax-crosshair \{[^}]*width:40px;height:40px/s, "The custom cursor should be slightly larger");
-assert.ok(html.includes("#parallax-crosshair.hovered {transform:translate3d(-50%,-50%,0) scale(1.65);}") , "The cursor must enlarge clearly when hovering interactive controls");
+assert.ok(html.includes("#parallax-crosshair.hovered {transform:translate3d(-50%,-50%,0) scale(1.66);}") , "The cursor must enlarge clearly when hovering interactive controls");
 assert.ok(html.includes('viewBox="0 0 40 40"') && html.includes('d="M10.8 10.8L13.9 13.9 M29.2 10.8L26.1 13.9 M10.8 29.2L13.9 26.1 M29.2 29.2L26.1 26.1"'), "The four short independent strokes must pierce the ring at their midpoints and leave the centre open");
 assert.ok(html.includes('class="crosshair-hold-ring" cx="20" cy="20" r="9.35"') && html.includes('#parallax-crosshair.holding .crosshair-hold-ring {opacity:1;transform:scale(1);}'), "Holding must reveal an inner circle with 75 percent of the original ring area");
 assert.ok(html.includes('document.addEventListener("pointermove", move') && html.includes('cursor.classList.toggle("hovered", !!target?.closest(interactive))'), "The custom cursor must follow the pointer and enlarge over controls");
