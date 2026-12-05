@@ -54,24 +54,72 @@ footer{background:var(--red);border-top:1px solid rgba(16,16,16,.4);font-size:8p
 @media(max-width:760px){.hero{min-height:100svh;grid-template-columns:repeat(6,minmax(0,1fr));padding-top:150px}.hero-copy{grid-column:1/-1}.hero h1{font-size:clamp(76px,18vw,132px)}.hero h1 span:nth-child(2){margin-left:5vw}.hero-intro{margin-left:5vw}.hero-stage{inset:14% -24% 0 8%;opacity:.76}.chapter{grid-template-columns:repeat(6,minmax(0,1fr));padding-top:110px;padding-bottom:110px}.chapter-head{grid-column:1/-1;margin-bottom:65px}.chapter h2{grid-column:1/-1;font-size:clamp(56px,12.5vw,100px)}.chapter-copy{grid-column:3/-1;margin-top:28px}.manifesto-grid{grid-column:1/-1;grid-template-columns:repeat(6,minmax(0,1fr))}.manifesto-grid>div:first-child{grid-column:1/-1}.manifesto .chapter-copy{grid-column:2/span 4}.manifesto-mark{grid-column:4/span 3;justify-self:end;margin-top:30px}.anatomy-top{grid-template-columns:repeat(6,minmax(0,1fr))}.anatomy-top>div,.anatomy-top .chapter-kicker{grid-column:1/-1}.anatomy-top .chapter-kicker{margin-top:22px}.anatomy-grid{grid-column:1/-1;grid-template-columns:1fr}.anatomy-card{min-height:180px}.colour h2{grid-column:1/-1;font-size:clamp(66px,15vw,112px)}.colour-row{grid-template-columns:repeat(6,minmax(0,1fr))}.colour-note{grid-column:1/span 3}.colour-blocks{grid-column:3/-1}.final h2{grid-column:1/-1;font-size:clamp(68px,17vw,128px)}.final h2 span:last-child{padding-left:5vw}.final-bottom{grid-column:1/-1}.topbar{padding-top:17px;padding-bottom:17px}.wordmark img{width:108px}}
 @media(prefers-reduced-motion:reduce){.hero-stage{position:absolute}}
 
+
+/* KASANE STUDIO — CENTRAL OBJECT / TYPOGRAPHY WRAPS THE RENDER */
+:root{--paper:#f1f0eb;--ink:#11110f;--red:#f04435;--blue:#284de8;--green:#c7ef42;--gutter:clamp(20px,4vw,64px)}
+.hero-stage{inset:0;z-index:2;pointer-events:none;opacity:1}#render-frame{position:absolute;left:27%;top:0;width:46%;height:100%;pointer-events:auto;overflow:visible;touch-action:pan-y}
+#render-frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block;mix-blend-mode:multiply;touch-action:pan-y}.hero-stage::after{display:none}.stage-label{top:14%;right:calc(var(--gutter) + 1vw);font-size:8px;letter-spacing:.18em}
+.hero{min-height:110svh;padding:150px var(--gutter) 100px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:10px;align-content:center;overflow:visible}.hero-copy{display:contents}
+.hero .eyebrow{grid-column:1/span 4;grid-row:1;margin:0 0 28px;align-self:end}.hero h1{grid-column:1/span 5;grid-row:2;font-size:clamp(58px,8.6vw,132px);line-height:.78;letter-spacing:-.105em;margin:0;align-self:center;z-index:4}
+.hero h1 span{display:block;width:max-content;max-width:100%}.hero h1 span:nth-child(2){margin-left:2.5vw}.hero h1 .outline{-webkit-text-stroke:1.5px var(--blue)}
+.hero-intro{grid-column:9/span 4;grid-row:2;align-self:end;max-width:270px;margin:0 0 3.5vh auto;padding-top:16px;border-top:1px solid var(--ink);font-size:clamp(12px,1.05vw,15px);line-height:1.8;color:var(--ink)}
+.hero-intro::before{content:"KASANE / DIGITAL STORY STUDIO";display:block;font:8px var(--mono);letter-spacing:.14em;margin-bottom:18px;color:var(--muted)}
+.hero-meta{left:var(--gutter);bottom:30px;gap:clamp(18px,4vw,60px);font-size:8px}.hero-stamp{right:var(--gutter);bottom:28px;width:64px;height:64px;border:0;border-radius:0;background:var(--green);font-size:8px;transform:none}.scroll-cue{right:calc(var(--gutter) + 78px);bottom:52px}
+.chapter{min-height:100svh;padding:clamp(100px,12vw,170px) var(--gutter);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:10px;align-content:center;justify-content:initial}.chapter>*{position:relative;z-index:3}
+.chapter-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;margin-bottom:clamp(65px,8vw,110px);gap:20px}
+.chapter-no,.chapter-kicker{font:8px var(--mono);letter-spacing:.15em}.chapter h2{grid-column:1/span 4;max-width:none;font-size:clamp(38px,5.6vw,82px);line-height:.86;letter-spacing:-.09em;align-self:center}
+.chapter-copy{grid-column:9/span 4;max-width:270px;margin:0 0 2vh auto;font-size:clamp(12px,1vw,14px);line-height:1.85;color:inherit;align-self:end}.chapter h2 em{color:var(--red);font-style:normal}
+.manifesto{background:#151614;color:var(--paper);min-height:110svh}.manifesto .chapter-head{border-color:rgba(241,240,235,.3)}.manifesto .chapter-no,.manifesto .chapter-kicker{color:#aaa99f}
+.manifesto-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px;align-items:center}.manifesto-grid>div:first-child{display:contents}
+.manifesto h2{grid-column:1/span 5;max-width:none;font-size:clamp(40px,6vw,88px)}.manifesto-mark{grid-column:9/span 4;grid-row:1;justify-self:end;align-self:start;margin-top:-.7em;font:900 clamp(80px,12vw,170px)/.8 "Noto Sans JP",sans-serif;color:var(--red);letter-spacing:-.12em;opacity:.95;transform:none}
+.manifesto .chapter-copy{grid-column:9/span 4;grid-row:1;color:#d0cfc6;max-width:260px;align-self:end;margin:0 0 0 auto}
+.anatomy{background:#e5e4dd;min-height:115svh}.anatomy-top{display:contents}.anatomy-top>div{display:contents}.anatomy-top .chapter-no{grid-column:1/span 4}.anatomy-top h2{grid-column:1/span 5;grid-row:2;margin:0}.anatomy-top .chapter-kicker{grid-column:9/span 4;grid-row:1;justify-self:end}
+.anatomy-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px;background:none;border:0;margin-top:clamp(55px,8vw,100px)}
+.anatomy-card{grid-column:1/span 4;background:transparent;border-top:1px solid var(--ink);min-height:180px;padding:13px 0 0;display:flex;flex-direction:column;justify-content:space-between}.anatomy-card:nth-child(2){grid-column:9/span 4;background:var(--red);padding:13px 15px 18px;border:0;min-height:210px}.anatomy-card:nth-child(3){grid-column:1/span 4;background:var(--green);padding:13px 15px 18px;border:0;min-height:180px}
+.anatomy-card .num{font:8px var(--mono);letter-spacing:.14em;color:var(--muted)}.anatomy-card h3{font-size:clamp(18px,2vw,27px);line-height:.95;letter-spacing:-.06em;text-transform:uppercase;margin:0 0 10px}.anatomy-card p{max-width:250px;font-size:11px;line-height:1.7;color:inherit;opacity:.72;margin:0}
+.colour{background:var(--blue);color:#f5f4ef;min-height:105svh}.colour .chapter-no,.colour .chapter-kicker{color:rgba(255,255,255,.7)}.colour h2{grid-column:1/span 5;font-size:clamp(44px,6.5vw,94px);line-height:.82}.colour h2 em{color:var(--green)}
+.colour-row{grid-column:9/span 4;display:flex;flex-direction:column;align-items:flex-start;justify-content:end;gap:26px;margin:0 0 0 auto}.colour-note{font:8px/1.9 var(--mono);max-width:220px;color:rgba(255,255,255,.8)}.colour-blocks{display:flex;align-items:end;gap:3px}
+.colour-blocks i{width:clamp(24px,3vw,44px);height:clamp(65px,9vw,130px);background:var(--red)}.colour-blocks i:nth-child(2){height:clamp(95px,13vw,185px);background:var(--green)}.colour-blocks i:nth-child(3){height:clamp(45px,6vw,88px);background:var(--paper)}
+.final{background:var(--red);color:var(--ink);min-height:100svh}.final .chapter-no,.final .chapter-kicker{color:rgba(16,16,15,.65)}.final h2{grid-column:1/span 5;max-width:none;font-size:clamp(52px,8vw,116px);line-height:.76;letter-spacing:-.11em;margin:0;align-self:center}.final h2 span{display:block}.final h2 span:last-child{padding-left:2vw;color:var(--paper)}
+.final-bottom{grid-column:9/span 4;display:flex;flex-direction:column;align-items:flex-start;justify-content:end;border:0;border-top:1px solid rgba(16,16,15,.5);padding-top:14px;gap:24px;align-self:end}.final-bottom p{font:8px/1.8 var(--mono);text-transform:uppercase;margin:0}
+.cta{display:inline-flex;border:0;border-radius:0;background:var(--ink);color:var(--paper);padding:17px 19px;font:9px var(--mono);letter-spacing:.1em}.cta:hover{background:var(--green);color:var(--ink)}
+footer{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;padding:20px var(--gutter);background:var(--red);border-top:1px solid rgba(16,16,15,.4);font:8px var(--mono);letter-spacing:.1em}footer span:nth-child(2){text-align:center}footer span:last-child{text-align:right}
+.jp-vertical{position:absolute;z-index:4;writing-mode:vertical-rl;font:10px "Noto Sans JP",sans-serif;letter-spacing:.2em;opacity:.65;pointer-events:none}.chapter .jp-vertical{right:var(--gutter);top:48%;transform:translateY(-50%)}.hero .jp-vertical{right:calc(var(--gutter) + 2px);top:37%;color:var(--red)}
+.fixed-index a{border-radius:0;width:5px;height:5px}
+@media(max-width:760px){
+ :root{--gutter:20px}#render-frame{left:29%;width:42%;opacity:.78}.stage-label{right:var(--gutter);top:12%;font-size:7px}
+ .hero{min-height:100svh;padding:150px var(--gutter) 95px;grid-template-columns:repeat(12,minmax(0,1fr))}.hero .eyebrow{grid-column:1/span 7;font-size:8px}.hero h1{grid-column:1/span 7;font-size:clamp(50px,10vw,76px)}
+ .hero-intro{grid-column:9/span 4;font-size:10px;line-height:1.65;max-width:100%;margin:0 0 0 auto}.hero-intro::before{font-size:6px;line-height:1.5}
+ .hero-meta{bottom:22px;gap:14px;font-size:7px}.hero-stamp{width:48px;height:48px;font-size:7px;bottom:20px}.scroll-cue{display:none}
+ .chapter{min-height:90svh;padding:100px var(--gutter);grid-template-columns:repeat(12,minmax(0,1fr))}.chapter-head{margin-bottom:55px}.chapter-no,.chapter-kicker{font-size:7px}
+ .chapter h2{grid-column:1/span 5;font-size:clamp(31px,6vw,46px)}.chapter-copy{grid-column:9/span 4;font-size:10px;line-height:1.65;max-width:none}
+ .manifesto-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.manifesto h2{grid-column:1/span 5;font-size:clamp(32px,6.3vw,48px)}.manifesto-mark{grid-column:9/span 4;font-size:clamp(60px,11vw,90px)}.manifesto .chapter-copy{grid-column:9/span 4;font-size:10px}
+ .anatomy-top h2{grid-column:1/span 6;font-size:clamp(32px,6vw,48px)}.anatomy-top .chapter-kicker{grid-column:9/span 4;font-size:7px}
+ .anatomy-grid{grid-template-columns:repeat(12,minmax(0,1fr));margin-top:45px}.anatomy-card{grid-column:1/span 5;min-height:140px}.anatomy-card:nth-child(2){grid-column:9/span 4;min-height:160px;padding:10px}.anatomy-card:nth-child(3){grid-column:1/span 5;min-height:130px;padding:10px}.anatomy-card h3{font-size:16px}.anatomy-card p{font-size:9px}
+ .colour h2{grid-column:1/span 5;font-size:clamp(36px,7vw,54px)}.colour-row{grid-column:9/span 4;gap:16px}.colour-note{font-size:7px;line-height:1.8}.colour-blocks i{width:18px}
+ .final h2{grid-column:1/span 5;font-size:clamp(42px,8vw,62px)}.final-bottom{grid-column:9/span 4;gap:16px}.final-bottom p{font-size:7px}.cta{font-size:7px;padding:13px 10px;gap:8px}
+ footer{font-size:6px;grid-template-columns:1fr 1fr}footer span:last-child{display:none}.jp-vertical{right:10px!important;font-size:8px!important}
+}
+@media(max-width:390px){.hero h1{font-size:48px}.hero-intro{font-size:9px}.chapter h2,.manifesto h2,.anatomy-top h2,.colour h2{font-size:30px}.chapter-copy{font-size:9px}.anatomy-card h3{font-size:14px}.anatomy-card p{font-size:8px}.final h2{font-size:38px}}
+
   </style>
 </head>
 <body>
   <div class="chapter-progress" aria-hidden="true"></div><div class="noise" aria-hidden="true"></div>
-  <header class="topbar"><a class="wordmark" href="#top" aria-label="Kasane home"><img src="/kasane-logo.svg" alt="KASANE — Stories in layers"></a><nav class="top-right"><a href="#story">STORY</a><a href="#anatomy">OBJECT</a><a href="#contact">START A PROJECT ↗</a><span class="menu-index">001 / 005</span></nav></header>
+  <header class="topbar"><a class="wordmark" href="#top" aria-label="Kasane home"><img src="/kasane-logo.svg" alt="KASANE — Stories in layers"></a><nav class="top-right"><a href="#story">STUDIO</a><a href="#anatomy">PROCESS</a><a href="#contact">CONTACT ↗</a><span class="menu-index">東京 / 001</span></nav></header>
   <nav class="fixed-index" aria-label="Story chapters"><a href="#top" class="active" aria-label="Intro"></a><a href="#story" aria-label="Story"></a><a href="#anatomy" aria-label="Anatomy"></a><a href="#colour" aria-label="Colour"></a><a href="#contact" aria-label="Contact"></a></nav>
-  <div class="hero-stage" id="hero-stage" aria-label="Interactive three-dimensional product sculpture"><div class="stage-label">KADO / OBJECT 001 — DRAG TO ROTATE · SCROLL TO EXPLORE</div></div>
+  <div class="hero-stage" id="hero-stage" aria-label="Interactive three-dimensional KASANE story object"><div id="render-frame" aria-label="Interactive 3D object — move pointer to change viewpoint"></div><div class="stage-label">KASANE / STUDY 001 — MOVE TO EXPLORE</div></div>
   <main id="top">
     <section class="hero" data-chapter="0">
-      <div class="hero-copy"><div class="eyebrow reveal">A DIGITAL OBJECT STUDY · 001</div><h1 class="reveal"><span>Form</span><span class="outline">follows</span><span>feeling.</span></h1><p class="hero-intro reveal">A quieter kind of sound. KADO is an imagined object shaped by the space between precision and warmth.</p></div>
-      <div class="hero-meta"><div>DESIGN STUDY<span>2026 / TOKYO</span></div><div>VOLUME 01<span>THE ART OF LESS</span></div></div><div class="scroll-cue">SCROLL TO UNFOLD <i></i></div><div class="hero-stamp">DESIGN<br>IN LAYERS<br>重ねる</div>
+      <div class="hero-copy"><div class="eyebrow reveal">INDEPENDENT DIGITAL STORY STUDIO · 001</div><h1 class="reveal"><span>Make</span><span class="outline">meaning</span><span>move.</span></h1><p class="hero-intro reveal">KASANE turns thoughtful products and ambitious ideas into immersive digital stories — through strategy, design, motion and interactive 3D.</p></div>
+      <div class="hero-meta"><div>WHAT WE DO<span>DESIGN / MOTION / 3D</span></div><div>HOW WE THINK<span>STORIES IN LAYERS</span></div></div><div class="scroll-cue">SCROLL TO EXPLORE <i></i></div><div class="hero-stamp">重ねる<br>IDEAS<br>INTO FORM</div><span class="jp-vertical" lang="ja">形に、物語を。</span>
     </section>
-    <section class="chapter manifesto" id="story" data-chapter="1"><div class="chapter-head"><span class="chapter-no">01 / PHILOSOPHY</span><span class="chapter-kicker">LESS, BUT NEVER EMPTY</span></div><div class="manifesto-grid"><div><h2 class="reveal">The beauty is in what you <em>don't</em> add.</h2><p class="chapter-copy reveal">KADO begins with a simple thought: an object should earn every line, every surface, every sound. Nothing is decoration without a reason.</p></div><div class="manifesto-mark" aria-hidden="true">間</div></div></section>
-    <section class="chapter anatomy" id="anatomy" data-chapter="2"><div class="chapter-head anatomy-top"><div><span class="chapter-no">02 / CONSTRUCTION</span><h2 class="reveal">Every layer has a <em>purpose.</em></h2></div><span class="chapter-kicker">BUILT TO BE UNDERSTOOD</span></div><div class="anatomy-grid"><article class="anatomy-card"><span class="num">01 — SHELL</span><div><h3>Quiet structure.</h3><p>A softly radiused enclosure gives the object its calm, architectural silhouette.</p></div></article><article class="anatomy-card"><span class="num">02 — CORE</span><div><h3>Clear intention.</h3><p>The inner volume holds the work. Form follows function, not the other way around.</p></div></article><article class="anatomy-card"><span class="num">03 — SURFACE</span><div><h3>Human detail.</h3><p>A tactile finish and precise perforations invite a closer look.</p></div></article></div></section>
-    <section class="chapter colour" id="colour" data-chapter="3"><div class="chapter-head"><span class="chapter-no">03 / CHARACTER</span><span class="chapter-kicker">A LITTLE CONTRAST GOES A LONG WAY</span></div><h2 class="reveal">Quiet form.<br><em>Clear presence.</em></h2><div class="colour-row"><p class="colour-note">COLOUR IS A SIGNAL.<br>NOT A SUBSTITUTE FOR FORM.<br><br>RED / ENERGY<br>GREEN / BALANCE<br>BLUE / FOCUS</p><div class="colour-blocks" aria-hidden="true"><i></i><i></i><i></i></div></div></section>
-    <section class="chapter final" id="contact" data-chapter="4"><div class="chapter-head"><span class="chapter-no">04 / YOUR NEXT CHAPTER</span><span class="chapter-kicker">MADE TO BE REIMAGINED</span></div><h2 class="reveal"><span>Make room</span><span>for wonder.</span></h2><div class="final-bottom"><p>AN IDEA, A PRODUCT, A WORLD.<br>LET'S GIVE IT DIMENSION.</p><a class="cta" href="mailto:hello@kasane.studio?subject=Let's%20build%20a%20story">START A PROJECT <b>↗</b></a></div></section>
+    <section class="chapter manifesto" id="story" data-chapter="1"><div class="chapter-head"><span class="chapter-no">01 / BELIEF</span><span class="chapter-kicker">CLARITY BEFORE COMPLEXITY</span></div><div class="manifesto-grid"><div><h2 class="reveal">Every good story begins with a <em>why.</em></h2><p class="chapter-copy reveal">We find the idea worth remembering, then build the digital experience around it. Less noise. More meaning. Design with a point of view.</p></div><div class="manifesto-mark" aria-hidden="true">間</div></div><span class="jp-vertical" lang="ja">余白は、意味をつくる。</span></section>
+    <section class="chapter anatomy" id="anatomy" data-chapter="2"><div class="chapter-head anatomy-top"><div><span class="chapter-no">02 / OUR METHOD</span><h2 class="reveal">One idea. <em>Many dimensions.</em></h2></div><span class="chapter-kicker">FROM FIRST THOUGHT TO FINAL FRAME</span></div><div class="anatomy-grid"><article class="anatomy-card"><span class="num">01 — STRATEGY / 構想</span><div><h3>Find the signal.</h3><p>Positioning, narrative and a clear reason for people to care.</p></div></article><article class="anatomy-card"><span class="num">02 — DESIGN / 造形</span><div><h3>Give it form.</h3><p>A distinct visual language, precise typography and considered interaction.</p></div></article><article class="anatomy-card"><span class="num">03 — DIMENSION / 動き</span><div><h3>Make it move.</h3><p>3D, motion and scroll-led storytelling that make the idea tangible.</p></div></article></div><span class="jp-vertical" lang="ja">構想 · 造形 · 動き</span></section>
+    <section class="chapter colour" id="colour" data-chapter="3"><div class="chapter-head"><span class="chapter-no">03 / OUR LANGUAGE</span><span class="chapter-kicker">A SYSTEM WITH ROOM TO FEEL</span></div><h2 class="reveal">Distinct by design.<br><em>Never by noise.</em></h2><div class="colour-row"><p class="colour-note">A FLEXIBLE VISUAL SYSTEM.<br>BUILT AROUND YOUR IDEA.<br><br>IDENTITY / RECOGNITION<br>MOTION / RHYTHM<br>INTERACTION / DISCOVERY</p><div class="colour-blocks" aria-hidden="true"><i></i><i></i><i></i></div></div><span class="jp-vertical" lang="ja">色 · 余白 · 動き</span></section>
+    <section class="chapter final" id="contact" data-chapter="4"><div class="chapter-head"><span class="chapter-no">04 / BEGIN</span><span class="chapter-kicker">YOUR IDEA, WITH ROOM TO GROW</span></div><h2 class="reveal"><span>Have a story?</span><span>Let it unfold.</span></h2><div class="final-bottom"><p>NEW BRAND / NEW PRODUCT / NEW PERSPECTIVE.<br>LET'S MAKE SOMETHING THAT STAYS WITH PEOPLE.</p><a class="cta" href="mailto:hello@kasane.studio?subject=Start%20a%20KASANE%20project">TELL US ABOUT IT <b>↗</b></a></div><span class="jp-vertical" lang="ja">次の物語へ</span></section>
   </main>
-  <footer><span>KASANE — STORIES IN LAYERS</span><span>AN INTERACTIVE TEMPLATE / 2026</span><span>重ねる · TOKYO / EVERYWHERE</span></footer>
+  <footer><span>KASANE — STORIES IN LAYERS</span><span>INDEPENDENT DIGITAL STUDIO / 2026</span><span lang="ja">東京から、どこへでも</span></footer>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -82,6 +130,7 @@ footer{background:var(--red);border-top:1px solid rgba(16,16,16,.4);font-size:8p
     const progress = document.querySelector('.chapter-progress');
     const dots = [...document.querySelectorAll('.fixed-index a')];
     const stage = document.getElementById('hero-stage');
+    const renderFrame=document.getElementById("render-frame");
     let renderer, scene, camera, product, pointerX=0, pointerY=0, targetX=0, targetY=0, raf=0;
     let viewTarget={x:-.12,y:-.35,z:8.8,px:0,py:0,scale:1};
     let partTarget=0;
@@ -97,8 +146,8 @@ footer{background:var(--red);border-top:1px solid rgba(16,16,16,.4);font-size:8p
       if(!window.THREE||!stage)return;
       try{
         renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
-        renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(stage.clientWidth,stage.clientHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;stage.appendChild(renderer.domElement);
-        scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(32,stage.clientWidth/stage.clientHeight,.1,100);camera.position.set(0,.25,8.8);
+        renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(renderFrame.clientWidth,renderFrame.clientHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderFrame.appendChild(renderer.domElement);
+        scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(32,renderFrame.clientWidth/renderFrame.clientHeight,.1,100);camera.position.set(0,.25,8.8);
         scene.add(new THREE.HemisphereLight(0xffffff,0x77736c,2.1));
         const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(-4,5,6);scene.add(key);
         const rim=new THREE.DirectionalLight(0xe63d31,2.2);rim.position.set(4,1,-4);scene.add(rim);
@@ -128,14 +177,14 @@ footer{background:var(--red);border-top:1px solid rgba(16,16,16,.4);font-size:8p
         for(const x of [-.72,.72]){const foot=new THREE.Mesh(footGeo,dark);foot.position.set(x,-1.68,0);footLayer.add(foot);}
         product.rotation.set(-.12,-.35,0);
         const shadow=new THREE.Mesh(new THREE.CircleGeometry(2.1,64),new THREE.MeshBasicMaterial({color:0x222222,transparent:true,opacity:.075}));shadow.rotation.x=-Math.PI/2;shadow.position.set(0,-2.05,0);shadow.scale.set(1.1,.36,1);scene.add(shadow);
-        const resize=()=>{if(!renderer)return;const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();};new ResizeObserver(resize).observe(stage);
+        const resize=()=>{if(!renderer)return;const w=renderFrame.clientWidth,h=renderFrame.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();};new ResizeObserver(resize).observe(renderFrame);
         const tick=()=>{raf=requestAnimationFrame(tick);targetX+=(pointerY*.16-targetX)*.035;targetY+=(pointerX*.22-targetY)*.035;product.rotation.x+=(viewTarget.x+targetX-product.rotation.x)*.035;product.rotation.y+=(viewTarget.y+targetY+Math.sin(performance.now()*.00025)*.035-product.rotation.y)*.035;product.rotation.z+=(viewTarget.py-product.rotation.z)*.035;product.position.x+=(viewTarget.px-product.position.x)*.035;product.position.y+=(Math.sin(performance.now()*.0005)*.045+viewTarget.py*.25-product.position.y)*.035;const s=product.scale.x+(viewTarget.scale-product.scale.x)*.035;product.scale.setScalar(s);
           const e=partTarget;
           const easePart=(o,x,y,z,rx,ry,rz)=>{o.position.x+=(x-o.position.x)*.045;o.position.y+=(y-o.position.y)*.045;o.position.z+=(z-o.position.z)*.045;o.rotation.x+=(rx-o.rotation.x)*.045;o.rotation.y+=(ry-o.rotation.y)*.045;o.rotation.z+=(rz-o.rotation.z)*.045;};
           easePart(partGroups.shell,0,e*.12,e*.34,e*.12,0,0);easePart(partGroups.front,0,e*.08,e*.9,0,e*.08,0);easePart(partGroups.grille,0,0,e*1.35,0,0,0);easePart(partGroups.rear,0,-e*.12,-e*.7,e*-.08,0,0);easePart(partGroups.detail,e*.22,-e*.18,e*1.8,0,e*.4,e*.15);easePart(partGroups.orbit,0,0,-e*.95,e*.4,e*.7,e*.15);easePart(partGroups.foot,0,-e*.48,0,0,0,0);
           camera.position.z+=(viewTarget.z-camera.position.z)*.035;camera.position.x+=(viewTarget.px*.25-camera.position.x)*.035;camera.lookAt(0,0,0);renderer.render(scene,camera);};tick();
-        stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();pointerX=((e.clientX-r.left)/r.width-.5)*2;pointerY=((e.clientY-r.top)/r.height-.5)*2;});
-        stage.addEventListener('pointerleave',()=>{pointerX=0;pointerY=0;});
+        renderFrame.addEventListener('pointermove',e=>{const r=renderFrame.getBoundingClientRect();pointerX=((e.clientX-r.left)/r.width-.5)*2;pointerY=((e.clientY-r.top)/r.height-.5)*2;});
+        renderFrame.addEventListener('pointerleave',()=>{pointerX=0;pointerY=0;});
         window.addEventListener('pagehide',()=>cancelAnimationFrame(raf),{once:true});
       }catch(error){console.warn('KASANE 3D scene unavailable; continuing with editorial layout.',error);stage.classList.add('scene-unavailable');}
     }
@@ -147,15 +196,15 @@ footer{background:var(--red);border-top:1px solid rgba(16,16,16,.4);font-size:8p
       gsap.utils.toArray('.chapter .reveal').forEach(el=>gsap.from(el,{y:54,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 84%',once:true}}));
       gsap.to(progress,{scaleX:1,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.25}});
       gsap.to('.hero-stage',{yPercent:0,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-      gsap.to('.hero-copy',{yPercent:-12,opacity:.35,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+      gsap.to('.hero h1',{yPercent:-8,opacity:.3,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
       const chapterViews=[
         {x:-.12,y:-.35,z:8.8,px:0,py:0,scale:1},
-        {x:.32,y:1.15,z:9.8,px:.42,py:.12,scale:.88},
-        {x:-.48,y:2.55,z:7.7,px:-.28,py:-.08,scale:1.02},
-        {x:.48,y:4.05,z:8.5,px:.28,py:.18,scale:.94},
-        {x:-.18,y:5.55,z:9.2,px:.08,py:-.12,scale:.86}
+        {x:.18,y:.9,z:9.3,px:-.12,py:.08,scale:.92},
+        {x:-.35,y:1.9,z:8.1,px:.12,py:-.08,scale:1.02},
+        {x:.28,y:3.15,z:8.7,px:-.1,py:.1,scale:.94},
+        {x:-.1,y:4.4,z:9,px:0,py:-.08,scale:.9}
       ];
-      const storyExplode=[0,.22,1,.62,0];
+      const storyExplode=[0,.18,1,.48,0];
       gsap.utils.toArray('section[data-chapter]').forEach((section,i)=>ScrollTrigger.create({trigger:section,start:'top center',end:'bottom center',onEnter:()=>{viewTarget=chapterViews[i];partTarget=storyExplode[i];},onEnterBack:()=>{viewTarget=chapterViews[i];partTarget=storyExplode[i];},onToggle:self=>{if(self.isActive){dots.forEach((d,j)=>d.classList.toggle('active',i===j));}}}));
       gsap.from('.anatomy-card',{y:36,opacity:0,stagger:.15,duration:.8,ease:'power2.out',scrollTrigger:{trigger:'.anatomy-grid',start:'top 82%',once:true}});
     }
