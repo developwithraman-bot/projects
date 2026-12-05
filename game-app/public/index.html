@@ -40,7 +40,7 @@
                 margin: 0 !important;
                 padding: 0 !important;
                 overflow: hidden !important;
-                background: #050506 !important;
+                background: #000000 !important;
             }
             body > *:not(#c):not(#edge-ui) {
                 display: none !important;
@@ -126,12 +126,12 @@
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500&family=Noto+Serif+TC:wght@300&display=swap">
         <style>
             :root {
-                --ground: #050506;
+                --ground: #000000;
                 --ink: #ecece8;
                 --dim: rgba(236,236,232,.64);
                 --faint: rgba(236,236,232,.4);
                 --hair: rgba(236,236,232,.17);
-                --veil: rgba(5,5,6,.84);
+                --veil: rgba(0,0,0,.9);
                 --err: #e7a39b;
                 --latin: "Manrope","Helvetica Neue",Arial,sans-serif;
                 --cjk: "Noto Serif TC","Songti TC","PMingLiU",serif;
@@ -3344,7 +3344,7 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
               , r = Et(t);
             te.ink = r.ink,
             o.viewport(0, 0, n.W, n.H),
-            o.clearColor(c(5, 244, r.mix) / 255, c(5, 244, r.mix) / 255, c(6, 241, r.mix) / 255, 1),
+            o.clearColor(c(0, 244, r.mix) / 255, c(0, 244, r.mix) / 255, c(0, 241, r.mix) / 255, 1),
             o.clear(o.COLOR_BUFFER_BIT),
             r.ink ? o.blendFunc(o.ZERO, o.SRC_COLOR) : o.blendFunc(o.ONE, o.ONE_MINUS_SRC_COLOR);
             const i = f.slots[2];
@@ -3415,7 +3415,7 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             o.uniform1f(p.uDist, g.D),
             o.uniform1f(p.uSize, k),
             o.uniform1f(p.uMinPx, 1),
-            o.uniform1f(p.uGain, T),
+            o.uniform1f(p.uGain, T * 1.42),
             o.uniform1f(p.uAspect, g.a);
             const L = t / 5.6 % 1
               , A = 2 * (L < .42 ? -Math.cos(Math.PI * L / .42) : Math.cos(Math.PI * (L - .42) / .58)) * (f.breath ?? .5);
