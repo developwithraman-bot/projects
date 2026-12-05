@@ -2829,7 +2829,7 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
                 k[t] = M[t] * i[t] + b[t];
             at(t, nt(k))
         }
-        async function st(t) {
+        async function st(t, preserveNativeDepth = false) {
             const e = await createImageBitmap(t)
               , n = r
               , o = n / Math.max(e.width, e.height)
@@ -2874,6 +2874,7 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
                 thumb: Q(c, n),
                 src: m,
                 depthKind: "",
+                skipDepthModel: preserveNativeDepth,
                 seed: 1e3 + j
             }
         }
@@ -2944,7 +2945,7 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
                 lt.label = t.spec.label,
                 t.swapped && y("Reading depth with your model now.");
                 for (const e of f.pics)
-                    !e.demo && e.form && e.depthKind !== t.spec.kind && pt(e)
+                    !e.demo && !e.skipDepthModel && e.form && e.depthKind !== t.spec.kind && pt(e)
             } else if ("fail" === t.type)
                 ut(t.error);
             else if ("modelfail" === t.type)
@@ -3060,7 +3061,7 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
             const source = new File([bytes], "Gargantua's Afterlight.webp", { type: "image/webp" });
 
-            await wt([source]);
+            await wt([source], true);
 
             // Preserve a graceful fallback if the browser cannot decode the source.
             if (!f.pics.length) {
@@ -3094,11 +3095,11 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             }
             ), 8e3)
         }
-        async function wt(t) {
+        async function wt(t, preserveNativeDepth = false) {
             const e = [...t].filter((t => /^image\//.test(t.type) || /\.(png|jpe?g|webp|gif|avif|bmp)$/i.test(t.name)));
             if (!e.length)
                 return;
-            ft();
+            if (!preserveNativeDepth) ft();
             const n = f.pics.filter((t => !t.demo))
               , o = s - n.length;
             if (o <= 0)
@@ -3108,7 +3109,7 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             for (const t of e.slice(0, o)) {
                 let e;
                 try {
-                    e = await st(t)
+                    e = await st(t, preserveNativeDepth)
                 } catch (e) {
                     y("“" + t.name + "” is not a picture the browser can read.", !0);
                     continue
@@ -3124,7 +3125,7 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
                 f.pics.push(e),
                 a || f.cur < 0 ? (a = !1,
                 Mt(f.pics.length - 1, !0)) : gt(),
-                pt(e),
+                if (!e.skipDepthModel) pt(e);
                 await d()
             }
         }
