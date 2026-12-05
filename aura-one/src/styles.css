@@ -2252,3 +2252,19 @@ html { scroll-behavior: smooth; }
   .brand-symbol svg { width: 100%; height: 100%; }
   .outro-kicker i { color: var(--gold-bright); font-style: normal; }
 }
+
+
+/* Suppress model-viewer chrome that can render as stray colored marks on small screens. */
+.roman-sculpture-model {
+  --progress-bar-color: transparent;
+  --progress-bar-height: 0px;
+  --poster-color: #17130e;
+}
+.roman-sculpture-model::part(default-progress-bar),
+.roman-sculpture-model::part(default-ar-button),
+.roman-sculpture-model::part(default-exit-webxr-button) {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+.roman-sculpture-model::part(interaction-prompt) { display: none !important; }
