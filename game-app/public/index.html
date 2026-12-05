@@ -3641,17 +3641,7 @@ void main(){
 })();
 </script>
 <script>
-/* PARALLAX monochrome precision cursor */
-(() => {
-  const finePointer=window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)");
-  if(!finePointer||!finePointer.matches)return;
-  const cursor=document.createElement("div");
-  cursor.id="parallax-cursor";
-  cursor.setAttribute("aria-hidden","true");
-  cursor.style.cssText="position:fixed!important;left:0;top:0;z-index:2147483647!important;display:block!important;visibility:visible!important;pointer-events:none!important";
-  document.body.appendChild(cursor);
-  document.documentElement.classList.ad<script>
-/* PARALLAX orbital reticle cursor */
+/* PARALLAX orbital reticle cursor · deployment-ready */
 (() => {
   const finePointer=window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)");
   if(!finePointer||!finePointer.matches)return;
@@ -3680,3 +3670,5 @@ void main(){
   document.addEventListener("visibilitychange",()=>{if(document.hidden)leave();});
 })();
 </script>
+</body>
+</html>
