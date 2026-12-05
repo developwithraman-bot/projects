@@ -47,8 +47,29 @@
                 display: none !important;
             }
             #c {
-                z-index: 0 !important;
+                position: relative;
+                z-index: 1 !important;
                 visibility: visible !important;
+            }
+            #parallax-bg-wordmark {
+                position: fixed;
+                z-index: 0;
+                inset: 0;
+                display: grid;
+                place-items: center;
+                overflow: hidden;
+                pointer-events: none;
+                user-select: none;
+                color: rgba(255,255,255,.13);
+                font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
+                font-size: clamp(88px, 21vw, 340px);
+                font-weight: 600;
+                line-height: .72;
+                letter-spacing: -.105em;
+                white-space: nowrap;
+                text-indent: -.105em;
+                mix-blend-mode: screen;
+                opacity: .9;
             }
             #edge-ui {
                 position: fixed;
@@ -199,6 +220,10 @@
             html[data-paper="light"] #edge-ui .edge-wordmark-meta {
                 color: rgba(16,22,30,.48);
             }
+            html[data-paper="light"] #parallax-bg-wordmark {
+                color: rgba(16,22,30,.12);
+                mix-blend-mode: multiply;
+            }
             html[data-paper="light"] #edge-ui .edge-note {
                 color: rgba(16,22,30,.84);
             }
@@ -221,6 +246,11 @@
                 border-right: 1px solid rgba(255,255,255,.42);
             }
             @media (max-width: 600px) {
+                #parallax-bg-wordmark {
+                    font-size: 20vw;
+                    letter-spacing: -.095em;
+                    text-indent: -.095em;
+                }
                 #edge-ui .edge-title { top: max(18px, env(safe-area-inset-top)); left: 18px; }
                 #edge-ui .edge-title strong { font-size: 16px; }
                 #edge-ui .edge-wordmark {
@@ -1648,14 +1678,13 @@
         }
     </style>
     <canvas id="c" aria-label="PARALLAX: an interactive particle study of gravitational lensing. Drag to rotate, scroll to zoom."></canvas>
+    <div id="parallax-bg-wordmark" aria-hidden="true">PARALLAX</div>
     <div id="edge-ui" aria-hidden="true">
         <div class="edge-title">
             <span class="edge-kicker">DEEP FIELD STUDY&nbsp; / &nbsp;001</span>
             <strong>PARALLAX</strong>
             <span class="edge-subtitle">GRAVITY IN MOTION</span>
         </div>
-        <div class="edge-wordmark-meta">AN EXPERIMENT IN PERCEPTION&nbsp; / &nbsp;EST. 2026</div>
-        <div class="edge-wordmark">PARALLAX</div>
         <div class="edge-corner"></div>
         <div class="edge-note">
             <span>LIGHT BENDS.</span>
