@@ -423,9 +423,10 @@
 
 
             /* Minimal PARALLAX crosshair: custom only over the interactive scene. */
-            #c { cursor:none; }
+            #c { cursor:grab; }
+            #c.drag { cursor:grabbing; }
             #parallax-crosshair {
-                position:fixed; left:0; top:0; z-index:6; width:34px; height:34px;
+                position:fixed; left:0; top:0; z-index:9; width:34px; height:34px;
                 pointer-events:none; opacity:0; transform:translate3d(-50%,-50%,0) scale(.82);
                 transition:opacity .16s ease,transform .2s cubic-bezier(.2,.8,.2,1);
                 mix-blend-mode:difference; color:#fff; will-change:transform,left,top;
@@ -3536,7 +3537,7 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
         (() => {
             const scene = document.getElementById("c");
             const cursor = document.getElementById("parallax-crosshair");
-            if (!scene || !cursor || matchMedia("(pointer: coarse)").matches) return;
+            if (!scene || !cursor) return;
             const move = event => {
                 cursor.style.left = event.clientX + "px";
                 cursor.style.top = event.clientY + "px";
@@ -3558,8 +3559,16 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
                 if (event.pointerType === "touch") return;
                 move(event);
                 cursor.classList.add("holding");
+                scene.classList.add("drag");
             });
-            window.addEventListener("pointerup", () => cursor.classList.remove("holding"));
+            window.addEventListener("pointerup", () => {
+                cursor.classList.remove("holding");
+                scene.classList.remove("drag");
+            });
+            window.addEventListener("pointercancel", () => {
+                cursor.classList.remove("holding");
+                scene.classList.remove("drag");
+            });
             window.addEventListener("blur", () => cursor.classList.remove("visible", "hovered", "holding"));
         })();
     </script>
