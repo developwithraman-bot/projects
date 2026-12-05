@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f3f1eb">
+  <meta name="description" content="KASANE — Stories in layers. An interactive product story template for design-led brands.">
+  <title>KASANE — Stories in layers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#f3f1eb;--ink:#171715;--muted:#77766f;--line:rgba(23,23,21,.16);--red:#e63d31;--blue:#3158df;--green:#9acb45;--gutter:clamp(22px,5vw,76px);--mono:"DM Mono",monospace;--sans:"Manrope","Noto Sans JP",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:auto;background:var(--paper)}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);overflow-x:hidden}body::selection{background:var(--red);color:white}a{color:inherit;text-decoration:none}button{font:inherit}
+    .noise{position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+    .topbar{position:absolute;top:0;left:0;width:100%;z-index:10;padding:27px var(--gutter);display:flex;align-items:center;justify-content:space-between;font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase}.wordmark{font:800 15px var(--sans);letter-spacing:-.08em}.top-right{display:flex;gap:clamp(18px,3vw,44px);align-items:center}.top-right a{opacity:.65;transition:opacity .2s}.top-right a:hover{opacity:1}.menu-index{color:var(--muted)}
+    .hero{min-height:100svh;position:relative;display:flex;align-items:center;padding:110px var(--gutter) 70px;overflow:hidden}.hero-copy{position:relative;z-index:3;width:min(55%,720px);pointer-events:none}.eyebrow,.micro{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase}.eyebrow{display:flex;gap:12px;align-items:center;color:var(--muted);margin-bottom:34px}.eyebrow:before{content:"";width:30px;height:1px;background:currentColor}.hero h1{font-size:clamp(68px,12vw,178px);line-height:.82;letter-spacing:-.105em;margin:0 0 34px;font-weight:800}.hero h1 span{display:block}.hero h1 .outline{-webkit-text-stroke:1.5px var(--ink);color:transparent}.hero-intro{max-width:340px;margin:0 0 0 7px;font-size:clamp(13px,1.2vw,16px);line-height:1.75;color:#55544e}.hero-meta{position:absolute;left:var(--gutter);bottom:34px;display:flex;gap:34px;color:var(--muted);font:9px var(--mono);text-transform:uppercase;letter-spacing:.1em;z-index:3}.hero-meta span{display:block;color:var(--ink);margin-top:7px}
+    .hero-stage{position:absolute;inset:0 0 0 36%;z-index:1;pointer-events:auto}.hero-stage canvas{width:100%;height:100%;display:block}.stage-label{position:absolute;right:var(--gutter);top:19%;font:9px var(--mono);letter-spacing:.1em;writing-mode:vertical-rl;color:var(--muted)}.hero-stamp{position:absolute;right:var(--gutter);bottom:38px;width:76px;height:76px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font:9px var(--mono);text-align:center;line-height:1.4;z-index:3;transform:rotate(-12deg)}
+    .scroll-cue{position:absolute;right:calc(var(--gutter) + 105px);bottom:61px;display:flex;gap:12px;align-items:center;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);z-index:3}.scroll-cue i{width:38px;height:1px;background:var(--ink);display:block;transform-origin:left}
+    .chapter{position:relative;padding:clamp(100px,15vw,210px) var(--gutter);min-height:90svh;display:flex;flex-direction:column;justify-content:center}.chapter-head{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;margin-bottom:clamp(60px,10vw,130px)}.chapter-no{font:10px var(--mono);color:var(--muted)}.chapter-kicker{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.chapter h2{font-size:clamp(42px,7.2vw,104px);line-height:.94;letter-spacing:-.085em;max-width:900px;margin:0;font-weight:700}.chapter h2 em{font-style:normal;color:var(--red)}.chapter-copy{font-size:clamp(14px,1.3vw,17px);line-height:1.85;max-width:350px;color:#5f5e57;margin:34px 0 0 auto}
+    .manifesto{background:#191a18;color:var(--paper);min-height:110svh}.manifesto .chapter-no,.manifesto .chapter-kicker{color:#999990}.manifesto h2{max-width:1100px}.manifesto h2 em{color:var(--green)}.manifesto .chapter-copy{color:#b4b3aa}.manifesto-grid{display:grid;grid-template-columns:1fr 1fr;gap:12vw;align-items:end}.manifesto-mark{font:900 clamp(90px,20vw,280px)/.75 var(--sans);letter-spacing:-.13em;color:var(--red);justify-self:end;transform:rotate(-8deg)}
+    .anatomy{min-height:120svh;background:#e9e7df}.anatomy-top{display:flex;justify-content:space-between;align-items:end;gap:30px}.anatomy-top h2{max-width:650px}.anatomy-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:90px}.anatomy-card{background:#e9e7df;min-height:210px;padding:24px;display:flex;flex-direction:column;justify-content:space-between}.anatomy-card .num{font:10px var(--mono);color:var(--muted)}.anatomy-card h3{font-size:clamp(20px,2.5vw,32px);letter-spacing:-.06em;margin:0 0 10px}.anatomy-card p{max-width:260px;color:var(--muted);font-size:12px;line-height:1.7;margin:0}
+    .colour{background:var(--blue);color:#f7f5ef;min-height:110svh;overflow:hidden}.colour .chapter-no,.colour .chapter-kicker{color:rgba(255,255,255,.65)}.colour h2{font-size:clamp(60px,11vw,160px);max-width:1000px}.colour h2 em{color:var(--green)}.colour-row{display:flex;justify-content:space-between;align-items:end;margin-top:100px;gap:30px}.colour-note{font:10px/1.8 var(--mono);max-width:230px;color:rgba(255,255,255,.72)}.colour-blocks{display:flex;gap:8px;align-items:end}.colour-blocks i{display:block;width:clamp(38px,7vw,100px);height:clamp(80px,15vw,190px);background:var(--red)}.colour-blocks i:nth-child(2){height:clamp(110px,19vw,240px);background:var(--green)}.colour-blocks i:nth-child(3){height:clamp(55px,10vw,130px);background:var(--paper)}
+    .final{min-height:100svh;background:var(--red);color:#171715;display:flex;justify-content:space-between;flex-direction:column;overflow:hidden}.final .chapter-no,.final .chapter-kicker{color:rgba(23,23,21,.6)}.final h2{font-size:clamp(70px,14vw,200px);letter-spacing:-.11em;line-height:.78;max-width:1100px;margin:80px 0}.final h2 span{display:block}.final h2 span:last-child{padding-left:12vw}.final-bottom{display:flex;justify-content:space-between;align-items:end;border-top:1px solid rgba(23,23,21,.35);padding-top:22px;gap:30px}.final-bottom p{font:10px/1.8 var(--mono);text-transform:uppercase}.cta{display:inline-flex;align-items:center;gap:25px;padding:18px 22px;border:1px solid #171715;border-radius:100px;font:10px var(--mono);text-transform:uppercase;transition:background .25s,color .25s}.cta:hover{background:#171715;color:var(--paper)}.cta b{font-size:17px;font-weight:400}
+    footer{padding:24px var(--gutter);display:flex;justify-content:space-between;gap:20px;font:9px var(--mono);text-transform:uppercase;letter-spacing:.08em;background:var(--red);color:rgba(23,23,21,.7)}
+    .fixed-index{position:fixed;right:var(--gutter);top:50%;transform:translateY(-50%);z-index:9;display:flex;flex-direction:column;gap:9px}.fixed-index a{width:4px;height:4px;border-radius:50%;background:rgba(23,23,21,.25);transition:transform .25s,background .25s}.fixed-index a.active{background:var(--red);transform:scale(2)}.chapter-progress{position:fixed;left:0;top:0;width:100%;height:2px;z-index:30;transform-origin:left;background:var(--red);transform:scaleX(0)}
+    .noscript{position:fixed;inset:auto 16px 16px;z-index:50;background:#171715;color:#fff;padding:12px;font:11px var(--mono)}
+    @media(max-width:760px){.topbar{padding-top:20px}.top-right a:not(:last-child){display:none}.hero{min-height:94svh;align-items:flex-start;padding-top:22vh}.hero-copy{width:100%}.hero h1{font-size:clamp(70px,17vw,124px)}.hero-stage{inset:15% -24% 0 16%;opacity:.78}.hero-intro{max-width:270px}.hero-meta{bottom:22px;gap:20px}.hero-stamp{width:60px;height:60px;bottom:25px;font-size:8px}.scroll-cue{display:none}.chapter{min-height:auto;padding-top:120px;padding-bottom:120px}.chapter-head{margin-bottom:70px}.chapter-copy{margin:30px 0 0}.manifesto-grid{grid-template-columns:1fr;gap:55px}.manifesto-mark{justify-self:start;font-size:34vw}.anatomy-grid{grid-template-columns:1fr;margin-top:55px}.anatomy-card{min-height:160px}.colour-row{margin-top:70px;align-items:start;flex-direction:column}.fixed-index{right:15px}.final{min-height:90svh}.final h2{font-size:18vw;margin:70px 0}.final h2 span:last-child{padding-left:4vw}.final-bottom{align-items:start;flex-direction:column}.final-bottom p{margin:0}footer{font-size:8px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="chapter-progress" aria-hidden="true"></div><div class="noise" aria-hidden="true"></div>
+  <header class="topbar"><a class="wordmark" href="#top" aria-label="Kasane home">KASANE<span style="color:var(--red)">.</span></a><nav class="top-right"><a href="#story">STORY</a><a href="#anatomy">OBJECT</a><a href="#contact">START A PROJECT ↗</a><span class="menu-index">001 / 005</span></nav></header>
+  <nav class="fixed-index" aria-label="Story chapters"><a href="#top" class="active" aria-label="Intro"></a><a href="#story" aria-label="Story"></a><a href="#anatomy" aria-label="Anatomy"></a><a href="#colour" aria-label="Colour"></a><a href="#contact" aria-label="Contact"></a></nav>
+  <main id="top">
+    <section class="hero" data-chapter="0">
+      <div class="hero-stage" id="hero-stage" aria-label="Interactive three-dimensional product sculpture"></div>
+      <div class="hero-copy"><div class="eyebrow reveal">A DIGITAL OBJECT STUDY · 001</div><h1 class="reveal"><span>Form</span><span class="outline">follows</span><span>feeling.</span></h1><p class="hero-intro reveal">A quieter kind of sound. KADO is an imagined object shaped by the space between precision and warmth.</p></div>
+      <div class="stage-label">KADO / OBJECT 001 — ROTATE TO EXPLORE</div><div class="hero-meta"><div>DESIGN STUDY<span>2026 / TOKYO</span></div><div>VOLUME 01<span>THE ART OF LESS</span></div></div><div class="scroll-cue">SCROLL TO UNFOLD <i></i></div><div class="hero-stamp">DESIGN<br>IN LAYERS<br>重ねる</div>
+    </section>
+    <section class="chapter manifesto" id="story" data-chapter="1"><div class="chapter-head"><span class="chapter-no">01 / PHILOSOPHY</span><span class="chapter-kicker">LESS, BUT NEVER EMPTY</span></div><div class="manifesto-grid"><div><h2 class="reveal">The beauty is in what you <em>don't</em> add.</h2><p class="chapter-copy reveal">KADO begins with a simple thought: an object should earn every line, every surface, every sound. Nothing is decoration without a reason.</p></div><div class="manifesto-mark" aria-hidden="true">間</div></div></section>
+    <section class="chapter anatomy" id="anatomy" data-chapter="2"><div class="chapter-head anatomy-top"><div><span class="chapter-no">02 / CONSTRUCTION</span><h2 class="reveal">Every layer has a <em>purpose.</em></h2></div><span class="chapter-kicker">BUILT TO BE UNDERSTOOD</span></div><div class="anatomy-grid"><article class="anatomy-card"><span class="num">01 — SHELL</span><div><h3>Quiet structure.</h3><p>A softly radiused enclosure gives the object its calm, architectural silhouette.</p></div></article><article class="anatomy-card"><span class="num">02 — CORE</span><div><h3>Clear intention.</h3><p>The inner volume holds the work. Form follows function, not the other way around.</p></div></article><article class="anatomy-card"><span class="num">03 — SURFACE</span><div><h3>Human detail.</h3><p>A tactile finish and precise perforations invite a closer look.</p></div></article></div></section>
+    <section class="chapter colour" id="colour" data-chapter="3"><div class="chapter-head"><span class="chapter-no">03 / CHARACTER</span><span class="chapter-kicker">A LITTLE CONTRAST GOES A LONG WAY</span></div><h2 class="reveal">Quiet form.<br><em>Clear presence.</em></h2><div class="colour-row"><p class="colour-note">COLOUR IS A SIGNAL.<br>NOT A SUBSTITUTE FOR FORM.<br><br>RED / ENERGY<br>GREEN / BALANCE<br>BLUE / FOCUS</p><div class="colour-blocks" aria-hidden="true"><i></i><i></i><i></i></div></div></section>
+    <section class="chapter final" id="contact" data-chapter="4"><div class="chapter-head"><span class="chapter-no">04 / YOUR NEXT CHAPTER</span><span class="chapter-kicker">MADE TO BE REIMAGINED</span></div><h2 class="reveal"><span>Make room</span><span>for wonder.</span></h2><div class="final-bottom"><p>AN IDEA, A PRODUCT, A WORLD.<br>LET'S GIVE IT DIMENSION.</p><a class="cta" href="mailto:hello@kasane.studio?subject=Let's%20build%20a%20story">START A PROJECT <b>↗</b></a></div></section>
+  </main>
+  <footer><span>KASANE — STORIES IN LAYERS</span><span>AN INTERACTIVE TEMPLATE / 2026</span><span>重ねる · TOKYO / EVERYWHERE</span></footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+  <script>
+  (() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const progress = document.querySelector('.chapter-progress');
+    const dots = [...document.querySelectorAll('.fixed-index a')];
+    const stage = document.getElementById('hero-stage');
+    let renderer, scene, camera, product, pointerX=0, pointerY=0, targetX=0, targetY=0, scrollMix=0, raf=0;
+    const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+    function roundedBox(w,h,d,r,material){
+      const shape=new THREE.Shape(),x=-w/2,y=-h/2;
+      shape.moveTo(x+r,y);shape.lineTo(x+w-r,y);shape.quadraticCurveTo(x+w,y,x+w,y+r);shape.lineTo(x+w,y+h-r);shape.quadraticCurveTo(x+w,y+h,x+w-r,y+h);shape.lineTo(x+r,y+h);shape.quadraticCurveTo(x,y+h,x,y+h-r);shape.lineTo(x,y+r);shape.quadraticCurveTo(x,y,x+r,y);
+      const geo=new THREE.ExtrudeGeometry(shape,{depth:d-2*r,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:r,bevelThickness:r,curveSegments:8});
+      geo.translate(0,0,-(d-2*r)/2);geo.computeVertexNormals();return new THREE.Mesh(geo,material);
+    }
+    function initScene(){
+      if(!window.THREE||!stage)return;
+      try{
+        renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+        renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(stage.clientWidth,stage.clientHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;stage.appendChild(renderer.domElement);
+        scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(32,stage.clientWidth/stage.clientHeight,.1,100);camera.position.set(0,.25,8.8);
+        scene.add(new THREE.HemisphereLight(0xffffff,0x77736c,2.1));
+        const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(-4,5,6);scene.add(key);
+        const rim=new THREE.DirectionalLight(0xe63d31,2.2);rim.position.set(4,1,-4);scene.add(rim);
+        const blue=new THREE.PointLight(0x3158df,20,12);blue.position.set(3,-2,3);scene.add(blue);
+        product=new THREE.Group();scene.add(product);
+        const shell=new THREE.MeshStandardMaterial({color:0xd9d6cd,roughness:.32,metalness:.18});
+        const dark=new THREE.MeshStandardMaterial({color:0x242522,roughness:.55,metalness:.3});
+        const accent=new THREE.MeshStandardMaterial({color:0xe63d31,roughness:.28,metalness:.15});
+        const face=roundedBox(2.35,3.25,.72,.22,shell);face.position.y=0;product.add(face);
+        const front=roundedBox(2.12,2.95,.08,.18,dark);front.position.set(0,0,.405);product.add(front);
+        const inset=roundedBox(1.92,2.7,.035,.14,shell);inset.position.set(0,0,.46);product.add(inset);
+        const grille=new THREE.Group();product.add(grille);
+        const holeMat=new THREE.MeshStandardMaterial({color:0x33342f,roughness:.8,metalness:.08});
+        for(let y=-1.12;y<=1.13;y+=.105){for(let x=-.77;x<=.78;x+=.105){const dot=new THREE.Mesh(new THREE.CircleGeometry(.018,8),holeMat);dot.position.set(x,y,.49);grille.add(dot);}}
+        const badge=new THREE.Mesh(new THREE.CircleGeometry(.105,32),accent);badge.position.set(0,-1.22,.51);product.add(badge);
+        const badgeCore=new THREE.Mesh(new THREE.CircleGeometry(.035,24),shell);badgeCore.position.set(0,-1.22,.525);product.add(badgeCore);
+        const side=roundedBox(2.35,3.25,.13,.2,dark);side.position.z=-.37;product.add(side);
+        const ringMat=new THREE.MeshStandardMaterial({color:0xbcb9b0,roughness:.25,metalness:.75});
+        const ring=new THREE.Mesh(new THREE.TorusGeometry(1.45,.012,8,100),ringMat);ring.rotation.x=1.2;ring.position.set(0,0,-.7);product.add(ring);
+        const footGeo=new THREE.CylinderGeometry(.12,.16,.12,24);
+        for(const x of [-.72,.72]){const foot=new THREE.Mesh(footGeo,dark);foot.position.set(x,-1.68,0);product.add(foot);}
+        product.rotation.set(-.12,-.35,0);
+        const shadow=new THREE.Mesh(new THREE.CircleGeometry(2.1,64),new THREE.MeshBasicMaterial({color:0x222222,transparent:true,opacity:.075}));shadow.rotation.x=-Math.PI/2;shadow.position.set(0,-2.05,0);shadow.scale.set(1.1,.36,1);scene.add(shadow);
+        const resize=()=>{if(!renderer)return;const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();};new ResizeObserver(resize).observe(stage);
+        const tick=()=>{raf=requestAnimationFrame(tick);targetX+=(pointerY*.16-targetX)*.035;targetY+=(pointerX*.22-targetY)*.035;product.rotation.x=-.12+targetX+scrollMix*.08;product.rotation.y=-.35+targetY+Math.sin(performance.now()*.00025)*.035;product.position.y=Math.sin(performance.now()*.0005)*.045+scrollMix*.22;product.rotation.z=scrollMix*.08;renderer.render(scene,camera);};tick();
+        stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();pointerX=((e.clientX-r.left)/r.width-.5)*2;pointerY=((e.clientY-r.top)/r.height-.5)*2;});
+        stage.addEventListener('pointerleave',()=>{pointerX=0;pointerY=0;});
+        window.addEventListener('pagehide',()=>cancelAnimationFrame(raf),{once:true});
+      }catch(error){console.warn('KASANE 3D scene unavailable; continuing with editorial layout.',error);stage.classList.add('scene-unavailable');}
+    }
+    function initMotion(){
+      if(!window.gsap||reduced)return;
+      gsap.registerPlugin(ScrollTrigger);
+      if(window.Lenis){const lenis=new Lenis({duration:1.15,easing:t=>1-Math.pow(1-t,4),smoothWheel:true,lerp:.085});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
+      gsap.from('.hero .reveal',{y:38,opacity:0,duration:1.05,stagger:.12,ease:'power3.out',delay:.12});
+      gsap.utils.toArray('.chapter .reveal').forEach(el=>gsap.from(el,{y:54,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 84%',once:true}}));
+      gsap.to(progress,{scaleX:1,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.25}});
+      gsap.to('.hero-stage',{yPercent:13,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+      gsap.to('.hero-copy',{yPercent:-12,opacity:.35,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+      gsap.utils.toArray('section[data-chapter]').forEach((section,i)=>ScrollTrigger.create({trigger:section,start:'top center',end:'bottom center',onToggle:self=>{if(self.isActive){dots.forEach((d,j)=>d.classList.toggle('active',i===j));}}}));
+      ScrollTrigger.create({trigger:'.colour',start:'top 60%',end:'bottom 40%',onUpdate:self=>{scrollMix=self.progress-.5;}});
+      gsap.from('.anatomy-card',{y:36,opacity:0,stagger:.15,duration:.8,ease:'power2.out',scrollTrigger:{trigger:'.anatomy-grid',start:'top 82%',once:true}});
+    }
+    initScene();initMotion();
+    if(reduced){document.documentElement.style.scrollBehavior='auto';}
+  })();
+  </script>
+</body>
+</html>
