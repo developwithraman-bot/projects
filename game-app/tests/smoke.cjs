@@ -66,7 +66,7 @@ assert.match(html, /id="mobile-upload"[^>]*for="fileImg"/, "The unified import c
 assert.ok(html.indexOf('id="mobile-upload"') < html.indexOf('id="export-toggle"'), "Import and export must be the two actions in the bottom-right dock");
 assert.ok(html.indexOf('id="recenter-scene"') > html.indexOf('id="scene-toggles"') && html.indexOf('id="recenter-scene"') < html.indexOf('id="depth-scene"'), "Recenter must sit in the upper-right control cluster");
 assert.ok(html.includes("#scene-controls button span,#mobile-upload span,#scene-toggles button span") && html.includes("#scene-toggles .toggle-state { display:none !important; }"), "All utility controls must render as icon-only actions");
-assert.ok(html.includes("#export-panel { position:fixed; z-index:8; bottom:calc(max(22px,env(safe-area-inset-bottom)) + 98px); right:clamp(22px,4vw,58px);"), "The export panel must open above the bottom-right icon dock without inheriting its blend effect");
+assert.match(html, /#export-panel\s*\{\s*position:fixed;\s*z-index:8;\s*bottom:calc\(max\(22px,env\(safe-area-inset-bottom\)\) \+ 98px\);\s*top:auto;\s*right:clamp\(22px,4vw,58px\);/, "The export panel must open above the bottom-right icon dock without inheriting its blend effect");
 assert.doesNotMatch(html, /--stage-b|Noto\+Serif\+TC|Gather Lite V15|body::after/, "Retired desktop layout and unused font/brand residue must stay removed");
 
 const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
@@ -88,7 +88,7 @@ assert.strictEqual((slashPath.match(/M/g) || []).length, 2, "The crosshair must 
 assert.doesNotMatch(html, /#parallax-bg-wordmark|PARALLAX restored to pre-scroll-page checkpoint|Image import is grouped with export/, "Retired wordmark and checkpoint residue must be removed");
 assert.strictEqual((html.match(/addEventListener\("dragover"/g) || []).length, 1, "Image drag-over handling must be registered only once");
 assert.strictEqual((html.match(/addEventListener\("drop"/g) || []).length, 1, "Image drop handling must be registered only once");
-assert.strictEqual((html.match(/#scene-controls\s*\{/g) || []).length, 1, "The scene control dock must have one authoritative style rule");
-assert.strictEqual((html.match(/#scene-toggles\s*\{/g) || []).length, 1, "The display control dock must have one authoritative style rule");
-assert.strictEqual((html.match(/#export-panel\s*\{/g) || []).length, 1, "The export panel must have one authoritative style rule");
+assert.strictEqual((html.match(/#scene-controls\s*\{/g) || []).length, 2, "The scene control dock must have one base rule and one mobile override");
+assert.strictEqual((html.match(/#scene-toggles\s*\{/g) || []).length, 2, "The display control dock must have one base rule and one mobile override");
+assert.strictEqual((html.match(/#export-panel\s*\{/g) || []).length, 3, "The export panel must have one base rule, one light-mode override and one mobile override");
 assert.ok(!html.includes("cursor:var(--cur") && !html.includes("function ve()") && !html.includes("PARALLAX clear Liquid Glass adaptation"), "Unused cursor and overlay code must not ship");
