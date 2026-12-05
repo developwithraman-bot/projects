@@ -57,8 +57,8 @@ footer{background:var(--red);border-top:1px solid rgba(16,16,16,.4);font-size:8p
 
 /* KASANE STUDIO — CENTRAL OBJECT / TYPOGRAPHY WRAPS THE RENDER */
 :root{--paper:#f1f0eb;--ink:#11110f;--red:#f04435;--blue:#284de8;--green:#c7ef42;--gutter:clamp(20px,4vw,64px)}
-.hero-stage{inset:0;z-index:2;pointer-events:none;opacity:1}#render-frame{position:absolute;left:33.333%;top:0;width:33.334%;height:100%;pointer-events:auto;overflow:visible;touch-action:pan-y}
-#render-frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block;mix-blend-mode:multiply;touch-action:pan-y}.hero-stage::after{display:none}.stage-label{top:7%;left:33.333%;width:33.334%;text-align:center;font-size:8px;letter-spacing:.18em}
+.hero-stage{inset:0;z-index:2;pointer-events:none;opacity:1}#render-frame{position:absolute;left:35%;top:0;width:30%;height:100%;pointer-events:auto;overflow:visible;touch-action:pan-y}
+#render-frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block;mix-blend-mode:multiply;touch-action:pan-y}.hero-stage::after{display:none}.stage-label{top:7%;left:35%;width:30%;text-align:center;font-size:8px;letter-spacing:.18em}
 .hero{min-height:110svh;padding:150px var(--gutter) 100px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:10px;align-content:center;overflow:visible}.hero-copy{display:contents}
 .hero .eyebrow{grid-column:1/span 4;grid-row:1;margin:0 0 28px;align-self:end}.hero h1{grid-column:1/span 4;grid-row:2;font-size:clamp(52px,6.4vw,96px);line-height:.78;letter-spacing:-.105em;margin:0;align-self:center;z-index:4}
 .hero h1 span{display:block;width:max-content;max-width:100%}.hero h1 span:nth-child(2){margin-left:2.5vw}.hero h1 .outline{-webkit-text-stroke:1.5px var(--blue)}
@@ -74,7 +74,7 @@ footer{background:var(--red);border-top:1px solid rgba(16,16,16,.4);font-size:8p
 .manifesto h2{grid-column:1/span 4;grid-row:1/span 2;max-width:none;font-size:clamp(36px,4.8vw,70px)}.manifesto-mark{grid-column:9/span 4;grid-row:1;justify-self:end;align-self:start;margin-top:-.7em;font:900 clamp(80px,12vw,170px)/.8 "Noto Sans JP",sans-serif;color:var(--red);letter-spacing:-.12em;opacity:.95;transform:none}
 .manifesto .chapter-copy{grid-column:9/span 4;grid-row:2;color:#d0cfc6;max-width:260px;align-self:end;margin:0 0 0 auto}
 .anatomy{background:#e5e4dd;min-height:115svh}.anatomy-top{display:contents}.anatomy-top>div{display:contents}.anatomy-top .chapter-no{grid-column:1/span 4}.anatomy-top h2{grid-column:1/span 4;grid-row:2;margin:0;font-size:clamp(34px,4.5vw,66px)}.anatomy-top .chapter-kicker{grid-column:9/span 4;grid-row:1;justify-self:end}
-.anatomy-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px;background:none;border:0;margin-top:clamp(55px,8vw,100px)}
+.anatomy-grid{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px;background:none;border:0;margin-top:clamp(55px,8vw,100px)}
 .anatomy-card{grid-column:1/span 4;background:transparent;border-top:1px solid var(--ink);min-height:180px;padding:13px 0 0;display:flex;flex-direction:column;justify-content:space-between}.anatomy-card:nth-child(2){grid-column:9/span 4;background:var(--red);padding:13px 15px 18px;border:0;min-height:210px}.anatomy-card:nth-child(3){grid-column:1/span 4;background:var(--green);padding:13px 15px 18px;border:0;min-height:180px}
 .anatomy-card .num{font:8px var(--mono);letter-spacing:.14em;color:var(--muted)}.anatomy-card h3{font-size:clamp(18px,2vw,27px);line-height:.95;letter-spacing:-.06em;text-transform:uppercase;margin:0 0 10px}.anatomy-card p{max-width:250px;font-size:11px;line-height:1.7;color:inherit;opacity:.72;margin:0}
 .colour{background:var(--blue);color:#f5f4ef;min-height:105svh}.colour .chapter-no,.colour .chapter-kicker{color:rgba(255,255,255,.7)}.colour h2{grid-column:1/span 4;font-size:clamp(38px,5vw,72px);line-height:.82}.colour h2 em{color:var(--green)}
@@ -84,10 +84,10 @@ footer{background:var(--red);border-top:1px solid rgba(16,16,16,.4);font-size:8p
 .final-bottom{grid-column:9/span 4;display:flex;flex-direction:column;align-items:flex-start;justify-content:end;border:0;border-top:1px solid rgba(16,16,15,.5);padding-top:14px;gap:24px;align-self:end}.final-bottom p{font:8px/1.8 var(--mono);text-transform:uppercase;margin:0}
 .cta{display:inline-flex;border:0;border-radius:0;background:var(--ink);color:var(--paper);padding:17px 19px;font:9px var(--mono);letter-spacing:.1em}.cta:hover{background:var(--green);color:var(--ink)}
 footer{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;padding:20px var(--gutter);background:var(--red);border-top:1px solid rgba(16,16,15,.4);font:8px var(--mono);letter-spacing:.1em}footer span:nth-child(2){text-align:center}footer span:last-child{text-align:right}
-.jp-vertical{position:absolute;z-index:4;writing-mode:vertical-rl;font:10px "Noto Sans JP",sans-serif;letter-spacing:.2em;opacity:.65;pointer-events:none}.chapter .jp-vertical{right:var(--gutter);top:48%;transform:translateY(-50%)}.hero .jp-vertical{right:calc(var(--gutter) + 2px);top:37%;color:var(--red)}
+.jp-vertical{display:none}.chapter .jp-vertical{right:var(--gutter);top:48%;transform:translateY(-50%)}.hero .jp-vertical{right:calc(var(--gutter) + 2px);top:37%;color:var(--red)}
 .fixed-index a{border-radius:0;width:5px;height:5px}
 @media(max-width:760px){
- :root{--gutter:20px}#render-frame{left:33.333%;width:33.334%;opacity:.82}.stage-label{left:33.333%;width:33.334%;top:12%;font-size:6px}
+ :root{--gutter:20px}#render-frame{left:35%;width:30%;height:68svh;top:16svh;opacity:.9}.stage-label{left:35%;width:30%;top:17svh;font-size:6px}
  .hero{min-height:100svh;padding:150px var(--gutter) 95px;grid-template-columns:repeat(12,minmax(0,1fr))}.hero .eyebrow{grid-column:1/span 4;font-size:7px}.hero h1{grid-column:1/span 4;font-size:clamp(30px,5.5vw,46px)}
  .hero-intro{grid-column:9/span 4;font-size:9px;line-height:1.65;max-width:100%;margin:0 0 0 auto}.hero-intro::before{font-size:6px;line-height:1.5}
  .hero-meta{bottom:22px;gap:14px;font-size:7px}.hero-stamp{width:48px;height:48px;font-size:7px;bottom:20px}.scroll-cue{display:none}
@@ -131,6 +131,7 @@ footer{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;padding:20px var(
     const dots = [...document.querySelectorAll('.fixed-index a')];
     const stage = document.getElementById('hero-stage');
     const renderFrame=document.getElementById("render-frame");
+    const stageLabel=document.querySelector(".stage-label");
     let renderer, scene, camera, product, pointerX=0, pointerY=0, targetX=0, targetY=0, raf=0;
     let viewTarget={x:-.12,y:-.35,z:8.8,px:0,py:0,scale:1};
     let partTarget=0;
@@ -147,7 +148,7 @@ footer{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;padding:20px var(
       try{
         renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
         renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(renderFrame.clientWidth,renderFrame.clientHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderFrame.appendChild(renderer.domElement);
-        scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(32,renderFrame.clientWidth/renderFrame.clientHeight,.1,100);camera.position.set(0,.25,8.8);
+        scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(32,renderFrame.clientWidth/renderFrame.clientHeight,.1,100);camera.position.set(0,.25,window.matchMedia('(max-width:760px)').matches?15:11.8);
         scene.add(new THREE.HemisphereLight(0xffffff,0x77736c,2.1));
         const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(-4,5,6);scene.add(key);
         const rim=new THREE.DirectionalLight(0xe63d31,2.2);rim.position.set(4,1,-4);scene.add(rim);
@@ -199,15 +200,16 @@ footer{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;padding:20px var(
       gsap.to(progress,{scaleX:1,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.25}});
       gsap.to('.hero-stage',{yPercent:0,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
       gsap.to('.hero h1',{yPercent:-8,opacity:.3,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+      const compact=window.matchMedia('(max-width:760px)').matches;
       const chapterViews=[
-        {x:-.12,y:-.35,z:8.8,px:0,py:0,scale:1},
-        {x:.18,y:.9,z:9.3,px:-.12,py:.08,scale:.92},
-        {x:-.35,y:1.9,z:8.1,px:.12,py:-.08,scale:1.02},
-        {x:.28,y:3.15,z:8.7,px:-.1,py:.1,scale:.94},
-        {x:-.1,y:4.4,z:9,px:0,py:-.08,scale:.9}
+        {x:-.12,y:-.35,z:compact?15:11.8,px:0,py:0,scale:compact?1.12:1},
+        {x:.18,y:.9,z:compact?15.8:12.4,px:-.12,py:.08,scale:compact?1.05:.92},
+        {x:-.35,y:1.9,z:compact?14.2:11.2,px:.12,py:-.08,scale:compact?1.12:1.02},
+        {x:.28,y:3.15,z:compact?15.2:11.8,px:-.1,py:.1,scale:compact?1.08:.94},
+        {x:-.1,y:4.4,z:compact?15.8:12.2,px:0,py:-.08,scale:compact?1.04:.9}
       ];
       const storyExplode=[0,.18,1,.48,0];
-      gsap.utils.toArray('section[data-chapter]').forEach((section,i)=>ScrollTrigger.create({trigger:section,start:'top center',end:'bottom center',onEnter:()=>{viewTarget=chapterViews[i];partTarget=storyExplode[i];},onEnterBack:()=>{viewTarget=chapterViews[i];partTarget=storyExplode[i];},onToggle:self=>{if(self.isActive){dots.forEach((d,j)=>d.classList.toggle('active',i===j));}}}));
+      gsap.utils.toArray('section[data-chapter]').forEach((section,i)=>ScrollTrigger.create({trigger:section,start:'top center',end:'bottom center',onEnter:()=>{viewTarget=chapterViews[i];partTarget=storyExplode[i];},onEnterBack:()=>{viewTarget=chapterViews[i];partTarget=storyExplode[i];},onToggle:self=>{if(self.isActive){dots.forEach((d,j)=>d.classList.toggle('active',i===j));stageLabel.textContent=['KASANE / INTRODUCTION','KASANE / BELIEF','KASANE / METHOD','KASANE / VISUAL LANGUAGE','KASANE / ENQUIRY'][i];}}}));
       gsap.from('.anatomy-card',{y:36,opacity:0,stagger:.15,duration:.8,ease:'power2.out',scrollTrigger:{trigger:'.anatomy-grid',start:'top 82%',once:true}});
     }
     initScene();initMotion();
