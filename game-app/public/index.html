@@ -3354,7 +3354,7 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             y("3D POINT CLOUD EXPORTED · " + count.toLocaleString() + " VERTICES");
         }
         function exportConversionSource() {
-            const source = "<!doctype html>\\n" + document.documentElement.outerHTML;
+            const source = "<!doctype html>" + String.fromCharCode(10) + document.documentElement.outerHTML;
             downloadBlob(new Blob([source], { type:"text/html;charset=utf-8" }), "parallax-conversion-source.html");
             y("PARALLAX CONVERSION SOURCE EXPORTED");
         }
