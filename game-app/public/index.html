@@ -40,7 +40,7 @@
                 margin: 0 !important;
                 padding: 0 !important;
                 overflow: hidden !important;
-                background: #000000 !important;
+                background: #050506 !important;
             }
             body > *:not(#c):not(#edge-ui) {
                 display: none !important;
@@ -54,7 +54,7 @@
                 inset: 0;
                 z-index: 3;
                 pointer-events: none;
-                color: rgba(248, 248, 244, .82);
+                color: rgba(255, 255, 252, .94);
                 font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
                 letter-spacing: .19em;
                 text-transform: uppercase;
@@ -70,7 +70,7 @@
             }
             #edge-ui .edge-title span {
                 display: block;
-                color: rgba(248,248,244,.42);
+                color: rgba(255,255,252,.58);
                 font-size: 8px;
                 letter-spacing: .24em;
             }
@@ -81,7 +81,7 @@
                 display: flex;
                 align-items: center;
                 gap: 12px;
-                color: rgba(248,248,244,.48);
+                color: rgba(255,255,252,.66);
                 font-size: 8px;
                 white-space: nowrap;
             }
@@ -89,7 +89,7 @@
                 content: "";
                 width: 34px;
                 height: 1px;
-                background: linear-gradient(90deg, transparent, rgba(255,255,255,.7));
+                background: linear-gradient(90deg, transparent, rgba(255,255,255,.86));
             }
             #edge-ui .edge-corner {
                 position: absolute;
@@ -97,8 +97,8 @@
                 right: clamp(22px, 4vw, 58px);
                 width: 20px;
                 height: 20px;
-                border-top: 1px solid rgba(255,255,255,.28);
-                border-right: 1px solid rgba(255,255,255,.28);
+                border-top: 1px solid rgba(255,255,255,.42);
+                border-right: 1px solid rgba(255,255,255,.42);
             }
             @media (max-width: 600px) {
                 #edge-ui .edge-title { top: max(18px, env(safe-area-inset-top)); left: 18px; font-size: 9px; }
@@ -126,12 +126,12 @@
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500&family=Noto+Serif+TC:wght@300&display=swap">
         <style>
             :root {
-                --ground: #000000;
+                --ground: #050506;
                 --ink: #ecece8;
                 --dim: rgba(236,236,232,.64);
                 --faint: rgba(236,236,232,.4);
                 --hair: rgba(236,236,232,.17);
-                --veil: rgba(0,0,0,.9);
+                --veil: rgba(5,5,6,.84);
                 --err: #e7a39b;
                 --latin: "Manrope","Helvetica Neue",Arial,sans-serif;
                 --cjk: "Noto Serif TC","Songti TC","PMingLiU",serif;
@@ -3232,7 +3232,7 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
               , s = Math.max(160, o - r - a)
               , c = Math.max(160, n - i)
               , h = Math.min(s, c) * e.fit / o
-              , d = (r - a) / o + .32;
+              , d = (r - a) / o;
             let f = qt.zoom / (l * h)
               , m = qt.sway;
             const p = qt.yaw + 0 + .16 * m * Math.sin(.23 * t)
@@ -3344,7 +3344,7 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
               , r = Et(t);
             te.ink = r.ink,
             o.viewport(0, 0, n.W, n.H),
-            o.clearColor(c(0, 244, r.mix) / 255, c(0, 244, r.mix) / 255, c(0, 241, r.mix) / 255, 1),
+            o.clearColor(c(5, 244, r.mix) / 255, c(5, 244, r.mix) / 255, c(6, 241, r.mix) / 255, 1),
             o.clear(o.COLOR_BUFFER_BIT),
             r.ink ? o.blendFunc(o.ZERO, o.SRC_COLOR) : o.blendFunc(o.ONE, o.ONE_MINUS_SRC_COLOR);
             const i = f.slots[2];
