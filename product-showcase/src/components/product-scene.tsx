@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas, useThree } from "@react-three/fiber";
-import { ContactShadows, Float } from "@react-three/drei";
+import { ContactShadows } from "@react-three/drei";
 import { Suspense, useEffect, useRef } from "react";
 import * as THREE from "three";
 
@@ -30,7 +30,7 @@ function Bottle({ onReady, tone = "#c7b59b" }: SceneProps) {
 
   return (
     <group ref={group} scale={viewport.width < 5 ? 0.78 : 1}>
-      <Float speed={0.65} rotationIntensity={0.025} floatIntensity={0.055}>
+
         <mesh position={[0, -0.08, 0]} castShadow receiveShadow>
           <latheGeometry args={[profile, 64]} />
           <meshPhysicalMaterial color="#eee9df" metalness={0.08} roughness={0.16} transmission={0.28} thickness={0.55} clearcoat={1} clearcoatRoughness={0.08} />
@@ -55,7 +55,7 @@ function Bottle({ onReady, tone = "#c7b59b" }: SceneProps) {
           <planeGeometry args={[0.84, 0.012]} />
           <meshBasicMaterial color="#b8a78f" />
         </mesh>
-      </Float>
+
     </group>
   );
 }
