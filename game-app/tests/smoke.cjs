@@ -18,7 +18,7 @@ assert.ok(html.includes("rgba(245,245,245,.9)") && html.includes("rgba(20,20,20,
 assert.ok(html.includes("opacity:.94") && html.includes("width:19px; height:19px"), "The quick-action dock must render as quiet standalone icons");
 assert.ok(html.includes('id="parallax-cursor"') && html.includes('parallax-custom-cursor'), "The desktop precision cursor must be enabled without affecting touch devices");
 assert.ok(html.includes("#parallax-cursor.is-hovering .reticle-ring") && html.includes('cursor.classList.toggle("is-hovering"'), "The cursor must transition from an orbital crosshair to a ring over interactive targets");
-assert.ok(html.includes("mix-blend-mode:difference") && html.includes('stroke="#050506"') && html.includes('stroke="#fff"'), "The custom cursor must use a high-contrast monochrome double-stroked reticle");
+assert.ok(html.includes("mix-blend-mode:difference") && html.includes('stroke="#fff"') && !html.includes('stroke="#050506"'), "The cursor must invert the pixels beneath its single monochrome reticle automatically");
 assert.ok(html.includes("z-index:2147483647 !important") && html.includes('window.addEventListener("pointermove",move') && html.includes("cursor.innerHTML="), "The custom cursor must stay above the scene and render its inline orbital reticle");
 assert.ok(html.includes('id="scene-toggles"') && html.includes('id="depth-scene"'), "Depth and appearance controls must be grouped at the upper right");
 assert.ok(html.includes("#scene-toggles button") && html.includes("#theme-scene .theme-moon") && html.includes("#theme-scene .theme-sun"), "The top controls must use minimal monochrome SVG icons");
@@ -50,7 +50,7 @@ assert.ok(!html.includes("PRESS O TO CHANGE IMAGE"), "The redundant mobile O-key
 assert.match(html, /DROP AN IMAGE TO BUILD ITS DEPTH/, "The scene must explain drag-and-drop image import");
 assert.match(html, /event\.key\.toLowerCase\(\) === "o"/, "The O shortcut must open the image picker");
 assert.ok(html.includes("body > *:not(#c):not(#starfield):not(#glass-overlay):not(#edge-ui):not(#scene-controls):not(#scene-toggles):not(#drop)"), "The scene, glass overlay, controls and active drop target must remain visible");
-assert.match(html, /data:image\/svg\+xml,/, "The custom monochrome cursor must use an embedded SVG");
+assert.ok(html.includes('cursor.innerHTML=') && html.includes('viewBox="0 0 48 48"'), "The custom monochrome cursor must render its inline SVG reticle");
 assert.match(html, /viewBox="0 0 48 48"/, "The cursor must render a crisp orbital reticle with a central precision point");
 assert.match(html, /vCol \* a \* 1\.05/, "The renderer must retain the subtle exposure reduction");
 assert.match(html, /pow\(light, vec3\(0\.94\)\)/, "The renderer must retain the restrained gamma adjustment");
