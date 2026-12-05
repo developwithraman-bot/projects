@@ -27,6 +27,8 @@ jobs:
         run: |
           mkdir -p public
           cp index.html public/index.html
+          cp kasane-logo.svg public/kasane-logo.svg
+          cp favicon.svg public/favicon.svg
       - name: Explain missing Cloudflare credentials
         if: ${{ env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == '' }}
         run: echo "::notice::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID as repository Actions secrets, then run this workflow again."
