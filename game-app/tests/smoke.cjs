@@ -10,7 +10,7 @@ assert.match(html, /<title>AFTERFORM — An Emberfall study<\/title>/);
 assert.match(html, /id="artwork"/, "The interactive artwork canvas must be present");
 assert.match(html, /id="image-input"/, "Visitors should be able to map an image into the artwork");
 assert.match(html, /id="morph"/, "The artwork must expose a morph control");
-assert.match(html, /three@0\.170\.0/, "Three.js must be pinned to a fixed CDN version");
+assert.match(js, /three@0\.170\.0/, "Three.js must be pinned to a fixed CDN version");
 assert.match(js, /ShaderMaterial/, "The 3D sculpture should use a particle shader");
 assert.match(js, /buildForms/, "The sculpture should have multiple morphable forms");
 assert.match(js, /pointerdown/, "Pointer rotation should be supported");
