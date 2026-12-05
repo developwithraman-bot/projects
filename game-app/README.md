@@ -1,23 +1,19 @@
-# EMBERFALL
+# EMBERFALL — Product Story
 
-EMBERFALL is currently a clean, single-screen Hello World landing page — a deliberate blank canvas for the next direction of the project.
+EMBERFALL is a premium, scroll-led product showcase served as a static asset site from its Cloudflare Worker.
 
-## Deploy to its Cloudflare Worker
+## Runtime
 
-| Setting | Value |
-| --- | --- |
-| Repository | developwithraman-bot/projects |
-| Branch | main |
-| Root directory | /game-app |
-| Build command | leave blank |
-| Deploy command | npx wrangler deploy |
-| Worker name | emberfall |
+- Plain HTML, CSS and browser-native JavaScript modules; no build step.
+- Three.js \`0.179.1\` is loaded from a pinned jsDelivr CDN URL for the product presentation.
+- The persistent product canvas is animated from native page scroll and a restrained pointer response.
+- A CSS vessel fallback remains available when WebGL cannot initialize.
+- The page respects \`prefers-reduced-motion\` and simplifies the story into a readable static layout.
 
-The included `wrangler.jsonc` deploys the static site to https://emberfall.ramans.workers.dev/.
+## Enquiry interaction
 
-## Current page
+The enquiry form validates locally and prepares a message for clipboard copy. It does not submit to a server, store user data or claim delivery. Connect a real contact endpoint before enabling server-side enquiries.
 
-- Oversized Hello World headline.
-- Agency FB is the preferred local display font, with condensed system fallbacks.
-- Minimal responsive layout with a dark editorial palette.
-- No game engine, canvas, gameplay script, external font request, or runtime dependency.
+## Deploy
+
+The \`game-app/wrangler.jsonc\` configuration serves \`public/\` through the \`emberfall\` Worker. A push to \`main\` that changes \`game-app/**\` triggers \`.github/workflows/game-app-deploy.yml\`.
