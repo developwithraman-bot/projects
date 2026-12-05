@@ -66,7 +66,7 @@ assert.match(html, /id="mobile-upload"[^>]*for="fileImg"/, "The unified import c
 assert.ok(html.indexOf('id="mobile-upload"') < html.indexOf('id="export-toggle"'), "Import and export must be the two actions in the bottom-right dock");
 assert.ok(html.indexOf('id="recenter-scene"') > html.indexOf('id="scene-toggles"') && html.indexOf('id="recenter-scene"') < html.indexOf('id="depth-scene"'), "Recenter must sit in the upper-right control cluster");
 assert.ok(html.includes("#scene-controls button span,#mobile-upload span,#scene-toggles button span") && html.includes("#scene-toggles .toggle-state { display:none !important; }"), "All utility controls must render as icon-only actions");
-assert.ok(html.includes("#export-panel { bottom:calc(100% + 12px); top:auto; right:0; }"), "The export panel must open above the bottom-right icon dock");
+assert.ok(html.includes("#export-panel { position:fixed; z-index:8; bottom:calc(max(22px,env(safe-area-inset-bottom)) + 98px); right:clamp(22px,4vw,58px);"), "The export panel must open above the bottom-right icon dock without inheriting its blend effect");
 assert.doesNotMatch(html, /--stage-b|Noto\+Serif\+TC|Gather Lite V15|body::after/, "Retired desktop layout and unused font/brand residue must stay removed");
 
 const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
