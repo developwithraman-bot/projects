@@ -10,6 +10,7 @@ assert.match(html, /<title>PARALLAX — A Gravitational Lensing Study<\/title>/)
 assert.match(html, /<canvas id="c"/, "The WebGL scene canvas must be present");
 assert.match(html, /id="recenter-scene"/, "The scene must expose a recenter control");
 assert.match(html, /id="theme-scene"/, "The scene must expose its appearance toggle");
+assert.match(html, /id="depth-scene"/, "The scene must expose a depth on/off toggle");
 assert.match(html, /Gargantua's Afterlight\.webp/, "The original generated Gargantua artwork must remain the scene reference");
 assert.match(html, /const lowerR = Math\.hypot/, "The lower lensed counter-arc enhancement must remain in the artwork pipeline");
 assert.match(html, /uniform vec4 uBrush\[6\]/, "Pointer and touch distortion must remain available");
@@ -20,10 +21,15 @@ assert.match(html, /DROP AN IMAGE TO BUILD ITS DEPTH/, "The scene must explain d
 assert.match(html, /event\.key\.toLowerCase\(\) === "o"/, "The O shortcut must open the image picker");
 assert.match(html, /body > \*:not\(#c\):not\(#edge-ui\):not\(#scene-controls\):not\(#drop\)/, "Only the scene, scene controls and active drop target may render");
 assert.match(html, /data:image\/svg\+xml,/, "The custom monochrome cursor must use an embedded SVG");
+assert.match(html, /width='40' height='40' viewBox='0 0 40 40'/, "The cursor must retain its refined orbital reticle design");
 assert.match(html, /vCol \* a \* 1\.05/, "The renderer must retain the subtle exposure reduction");
 assert.match(html, /pow\(light, vec3\(0\.94\)\)/, "The renderer must retain the restrained gamma adjustment");
 assert.match(html, /\(l\[t\] - \.5\) \* 1\.1/, "Image-derived depth should keep the modest 3D relief boost");
 assert.match(html, /relief: \.86,/, "Default depth relief should remain slightly enhanced");
+assert.match(html, /depthMix \+= \(depthTarget - depthMix\)/, "Depth must ease between dimensional and flat modes");
+assert.match(html, /p\.z \*= smoothstep\(0\.001, 0\.06, uDepth\)/, "Depth-off mode must flatten the particle field");
+assert.match(html, /elapsed \/ 1200/, "Recentering must align the camera in its first animation phase");
+assert.match(html, /elapsed - 1200\) \/ 900/, "Recentering must zoom out only after alignment");
 assert.doesNotMatch(html, /--stage-b|Noto\+Serif\+TC|Gather Lite V15|body::after/, "Retired desktop layout and unused font/brand residue must stay removed");
 
 const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
