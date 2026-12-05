@@ -430,14 +430,14 @@
             #parallax-cursor {
                 position:fixed !important; left:0; top:0; z-index:2147483647 !important;
                 display:block !important; visibility:visible !important;
-                width:64px; height:64px; pointer-events:none !important;
+                width:40px; height:40px; pointer-events:none !important;
                 opacity:0; color:#fff; mix-blend-mode:difference;
                 transition:opacity .14s ease;
                 contain:layout style paint;
             }
-            #parallax-cursor svg { display:block; width:64px; height:64px; overflow:visible; }
-            #parallax-cursor .stellar-orbit { fill:none; stroke:#fff; stroke-width:1.05; opacity:.78; stroke-dasharray:2 3; transform-origin:32px 32px; transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .2s ease; }
-            #parallax-cursor .stellar-flare { fill:#fff; transform-origin:32px 32px; transition:transform .32s cubic-bezier(.2,.8,.2,1); }
+            #parallax-cursor svg { display:block; width:40px; height:40px; overflow:visible; }
+            #parallax-cursor .stellar-orbit { fill:none; stroke:#fff; stroke-width:1.1; opacity:.78; stroke-dasharray:15 7 3 7; stroke-linecap:round; transform-origin:20px 20px; transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .2s ease; }
+            #parallax-cursor .stellar-flare { fill:#fff; transform-origin:20px 20px; transition:transform .32s cubic-bezier(.2,.8,.2,1); }
             #parallax-cursor .stellar-satellite { fill:#fff; transition:transform .32s cubic-bezier(.2,.8,.2,1); }
             #parallax-cursor.is-hovering .stellar-orbit { opacity:1; transform:rotate(34deg) scale(1.08); }
             #parallax-cursor.is-hovering .stellar-flare { transform:rotate(45deg) scale(1.13); }
@@ -3082,6 +3082,10 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             f.loud += (.6 - f.loud) * Math.min(1, 2 * a);
             // PARALLAX remains on its selected Gargantua artwork; do not
             // auto-advance to bundled legacy demo models during idle time.
+            // When input has been idle, let the lensing scene drift at a steady cinematic rate.
+            if (t > userInteractionUntil && !cameraTransition) {
+                qt.yaw += a * .075;
+            }
             updateSceneTransitions(t, a);
             const r = Dt(a);
             Ut = Vt(e, $t()),
@@ -3650,7 +3654,7 @@ void main(){
   cursor.id="parallax-cursor";
   cursor.setAttribute("aria-hidden","true");
   cursor.style.cssText="position:fixed!important;left:0;top:0;z-index:2147483647!important;display:block!important;visibility:visible!important;pointer-events:none!important";
-  cursor.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><g><ellipse class="stellar-orbit" cx="32" cy="32" rx="27" ry="13" transform="rotate(-32 32 32)"/><path class="stellar-flare" d="M32 7 C35.4 22.1 41.9 28.6 57 32 C41.9 35.4 35.4 41.9 32 57 C28.6 41.9 22.1 35.4 7 32 C22.1 28.6 28.6 22.1 32 7Z"/><circle class="stellar-satellite" cx="53" cy="13" r="2.2"/></g></svg>';
+  cursor.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><g><path class="stellar-orbit" d="M5.5 23.5C3.7 14.8 10.4 6.8 19.2 5.4c8.6-1.3 16.1 4.8 16.2 13.1"/><path class="stellar-flare" d="M20 9.5c1.6 6.9 4.6 9.9 10.5 10.5-5.9 1.2-8.9 4.2-10.5 10.5-1.5-6.3-4.5-9.3-10.5-10.5C15.5 19.4 18.5 16.4 20 9.5Z"/><circle class="stellar-satellite" cx="34" cy="29" r="1.5"/></g></svg>';
   document.body.appendChild(cursor);
   document.documentElement.classList.add("parallax-custom-cursor");
   const interactive='a,button,[role="button"],input,select,textarea,label,summary,[tabindex]:not([tabindex="-1"]),.export-action';
