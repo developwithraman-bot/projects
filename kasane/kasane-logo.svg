@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 92" role="img" aria-labelledby="title">
+  <title id="title">KASANE — Stories in layers</title>
+  <g transform="translate(2 8)" fill="none" stroke="#171715" stroke-width="5" stroke-linejoin="round">
+    <path d="M4 8h52v52H4z"/>
+    <path d="M16 20h52v52H16z" stroke="#e63d31"/>
+    <path d="M28 32h52v52H28z" stroke="#3158df"/>
+  </g>
+  <text x="100" y="58" fill="#171715" font-family="Arial, Helvetica, sans-serif" font-size="51" font-weight="800" letter-spacing="-4">KASANE</text>
+  <circle cx="320" cy="51" r="4" fill="#e63d31"/>
+  <text x="102" y="78" fill="#77766f" font-family="Arial, Helvetica, sans-serif" font-size="9" letter-spacing="3.1">STORIES IN LAYERS</text>
+</svg>
