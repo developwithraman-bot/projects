@@ -1,351 +1,151 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f3f1eb">
-  <meta name="description" content="KASANE is an independent digital story studio shaping ideas into immersive experiences through strategy, design, motion and interactive 3D.">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="apple-touch-icon" href="/favicon.svg">
-  <title>KASANE — Stories in layers</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <style>
-    :root{--paper:#f3f1eb;--ink:#171715;--muted:#77766f;--line:rgba(23,23,21,.16);--red:#e63d31;--blue:#3158df;--green:#9acb45;--gutter:clamp(22px,5vw,76px);--mono:"DM Mono",monospace;--sans:"Manrope","Noto Sans JP",sans-serif}
-    *{box-sizing:border-box}html{scroll-behavior:auto;background:var(--paper)}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);overflow-x:hidden}body::selection{background:var(--red);color:white}a{color:inherit;text-decoration:none}button{font:inherit}
-    .noise{position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");mix-blend-mode:multiply}
-    .topbar{position:absolute;top:0;left:0;width:100%;z-index:12;padding:27px var(--gutter);display:flex;align-items:center;justify-content:space-between;font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase}.wordmark{display:flex;align-items:center}.wordmark img{display:block;width:116px;height:auto}.top-right{display:flex;gap:clamp(18px,3vw,44px);align-items:center}.top-right a{opacity:.65;transition:opacity .2s}.top-right a:hover{opacity:1}.menu-index{color:var(--muted)}
-    .hero{min-height:100svh;position:relative;display:flex;align-items:center;padding:110px var(--gutter) 70px;overflow:hidden}.hero-copy{position:relative;z-index:3;width:min(55%,720px);pointer-events:none}.eyebrow,.micro{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase}.eyebrow{display:flex;gap:12px;align-items:center;color:var(--muted);margin-bottom:34px}.eyebrow:before{content:"";width:30px;height:1px;background:currentColor}.hero h1{font-size:clamp(68px,12vw,178px);line-height:.82;letter-spacing:-.105em;margin:0 0 34px;font-weight:800}.hero h1 span{display:block}.hero h1 .outline{-webkit-text-stroke:1.5px var(--ink);color:transparent}.hero-intro{max-width:340px;margin:0 0 0 7px;font-size:clamp(13px,1.2vw,16px);line-height:1.75;color:#55544e}.hero-meta{position:absolute;left:var(--gutter);bottom:34px;display:flex;gap:34px;color:var(--muted);font:9px var(--mono);text-transform:uppercase;letter-spacing:.1em;z-index:3}.hero-meta span{display:block;color:var(--ink);margin-top:7px}
-    .hero-stage{position:fixed;inset:0 0 0 34%;height:100svh;z-index:2;pointer-events:none;opacity:1;transition:opacity .5s ease}.hero-stage canvas{width:100%;height:100%;display:block;pointer-events:auto;touch-action:pan-y}.stage-label{position:absolute;right:var(--gutter);top:19%;font:9px var(--mono);letter-spacing:.1em;writing-mode:vertical-rl;color:var(--muted);pointer-events:none}.hero-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--paper) 0%,transparent 22%);opacity:.22}.hero-stage.scene-unavailable::before{content:"KASANE / 001";position:absolute;right:18%;top:34%;font:800 clamp(50px,9vw,130px)/.8 var(--sans);letter-spacing:-.1em;color:rgba(23,23,21,.12);transform:rotate(-9deg)}.hero-stamp{position:absolute;right:var(--gutter);bottom:38px;width:76px;height:76px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font:9px var(--mono);text-align:center;line-height:1.4;z-index:3;transform:rotate(-12deg)}
-    .scroll-cue{position:absolute;right:calc(var(--gutter) + 105px);bottom:61px;display:flex;gap:12px;align-items:center;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);z-index:3}.scroll-cue i{width:38px;height:1px;background:var(--ink);display:block;transform-origin:left}
-    .chapter{position:relative;padding:clamp(100px,15vw,210px) var(--gutter);min-height:90svh;display:flex;flex-direction:column;justify-content:center}.chapter>*{position:relative;z-index:3}.chapter-head{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;margin-bottom:clamp(60px,10vw,130px)}.chapter-no{font:10px var(--mono);color:var(--muted)}.chapter-kicker{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.chapter h2{font-size:clamp(42px,7.2vw,104px);line-height:.94;letter-spacing:-.085em;max-width:900px;margin:0;font-weight:700}.chapter h2 em{font-style:normal;color:var(--red)}.chapter-copy{font-size:clamp(14px,1.3vw,17px);line-height:1.85;max-width:350px;color:#5f5e57;margin:34px 0 0 auto}
-    .manifesto{background:#191a18;color:var(--paper);min-height:110svh}.manifesto .chapter-no,.manifesto .chapter-kicker{color:#999990}.manifesto h2{max-width:1100px}.manifesto h2 em{color:var(--green)}.manifesto .chapter-copy{color:#b4b3aa}.manifesto-grid{display:grid;grid-template-columns:1fr 1fr;gap:12vw;align-items:end}.manifesto-mark{font:900 clamp(90px,20vw,280px)/.75 var(--sans);letter-spacing:-.13em;color:var(--red);justify-self:end;transform:rotate(-8deg)}
-    .anatomy{min-height:120svh;background:#e9e7df}.anatomy-top{display:flex;justify-content:space-between;align-items:end;gap:30px}.anatomy-top h2{max-width:650px}.anatomy-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:90px}.anatomy-card{background:#e9e7df;min-height:210px;padding:24px;display:flex;flex-direction:column;justify-content:space-between}.anatomy-card .num{font:10px var(--mono);color:var(--muted)}.anatomy-card h3{font-size:clamp(20px,2.5vw,32px);letter-spacing:-.06em;margin:0 0 10px}.anatomy-card p{max-width:260px;color:var(--muted);font-size:12px;line-height:1.7;margin:0}
-    .colour{background:var(--blue);color:#f7f5ef;min-height:110svh;overflow:hidden}.colour .chapter-no,.colour .chapter-kicker{color:rgba(255,255,255,.65)}.colour h2{font-size:clamp(60px,11vw,160px);max-width:1000px}.colour h2 em{color:var(--green)}.colour-row{display:flex;justify-content:space-between;align-items:end;margin-top:100px;gap:30px}.colour-note{font:10px/1.8 var(--mono);max-width:230px;color:rgba(255,255,255,.72)}.colour-blocks{display:flex;gap:8px;align-items:end}.colour-blocks i{display:block;width:clamp(38px,7vw,100px);height:clamp(80px,15vw,190px);background:var(--red)}.colour-blocks i:nth-child(2){height:clamp(110px,19vw,240px);background:var(--green)}.colour-blocks i:nth-child(3){height:clamp(55px,10vw,130px);background:var(--paper)}
-    .final{min-height:100svh;background:var(--red);color:#171715;display:flex;justify-content:space-between;flex-direction:column;overflow:hidden}.final .chapter-no,.final .chapter-kicker{color:rgba(23,23,21,.6)}.final h2{font-size:clamp(70px,14vw,200px);letter-spacing:-.11em;line-height:.78;max-width:1100px;margin:80px 0}.final h2 span{display:block}.final h2 span:last-child{padding-left:12vw}.final-bottom{display:flex;justify-content:space-between;align-items:end;border-top:1px solid rgba(23,23,21,.35);padding-top:22px;gap:30px}.final-bottom p{font:10px/1.8 var(--mono);text-transform:uppercase}.cta{display:inline-flex;align-items:center;gap:25px;padding:18px 22px;border:1px solid #171715;border-radius:100px;font:10px var(--mono);text-transform:uppercase;transition:background .25s,color .25s}.cta:hover{background:#171715;color:var(--paper)}.cta b{font-size:17px;font-weight:400}
-    footer{padding:24px var(--gutter);display:flex;justify-content:space-between;gap:20px;font:9px var(--mono);text-transform:uppercase;letter-spacing:.08em;background:var(--red);color:rgba(23,23,21,.7)}
-     .fixed-index{position:fixed;right:var(--gutter);top:50%;transform:translateY(-50%);z-index:13;display:flex;flex-direction:column;gap:9px}.fixed-index a{width:4px;height:4px;border-radius:50%;background:rgba(23,23,21,.25);transition:transform .25s,background .25s}.fixed-index a.active{background:var(--red);transform:scale(2)}.chapter-progress{position:fixed;left:0;top:0;width:100%;height:2px;z-index:30;transform-origin:left;background:var(--red);transform:scaleX(0)}
-    .noscript{position:fixed;inset:auto 16px 16px;z-index:50;background:#171715;color:#fff;padding:12px;font:11px var(--mono)}
-    @media(max-width:760px){.hero-stage{inset:0 -20% 0 10%;opacity:.82}.hero-stage::after{background:linear-gradient(90deg,var(--paper) 0%,transparent 38%)}.stage-label{right:calc(var(--gutter) + 6px);top:15%}.topbar{padding-top:20px}.top-right a:not(:last-child){display:none}.hero{min-height:94svh;align-items:flex-start;padding-top:22vh}.hero-copy{width:100%}.hero h1{font-size:clamp(70px,17vw,124px)}.hero-stage{inset:15% -24% 0 16%;opacity:.78}.hero-intro{max-width:270px}.hero-meta{bottom:22px;gap:20px}.hero-stamp{width:60px;height:60px;bottom:25px;font-size:8px}.scroll-cue{display:none}.chapter{min-height:auto;padding-top:120px;padding-bottom:120px}.chapter-head{margin-bottom:70px}.chapter-copy{margin:30px 0 0}.manifesto-grid{grid-template-columns:1fr;gap:55px}.manifesto-mark{justify-self:start;font-size:34vw}.anatomy-grid{grid-template-columns:1fr;margin-top:55px}.anatomy-card{min-height:160px}.colour-row{margin-top:70px;align-items:start;flex-direction:column}.fixed-index{right:15px}.final{min-height:90svh}.final h2{font-size:18vw;margin:70px 0}.final h2 span:last-child{padding-left:4vw}.final-bottom{align-items:start;flex-direction:column}.final-bottom p{margin:0}footer{font-size:8px}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-
-/* SWISS INTERNATIONAL TYPOGRAPHIC STYLE — MODERN 2.0 */
-:root{--paper:#f0f0ec;--ink:#101010;--muted:#696963;--line:rgba(16,16,16,.22);--red:#ff3b30;--blue:#244cff;--green:#c8ff00;--gutter:clamp(20px,4.2vw,68px);--sans:"Manrope","Noto Sans JP",Arial,sans-serif}
-body{background:var(--paper);font-feature-settings:"ss01" on}.noise{opacity:.025;mix-blend-mode:soft-light}
-.topbar{padding:22px var(--gutter);border-bottom:1px solid var(--line);background:rgba(240,240,236,.76);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.wordmark img{width:132px}.top-right{font-size:9px;gap:clamp(14px,2.4vw,36px)}
-.hero{min-height:112svh;padding:150px var(--gutter) 90px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-content:center;column-gap:12px}
-.hero-copy{grid-column:1/span 8;width:100%;max-width:none;z-index:4}.eyebrow{font-size:9px;margin-bottom:clamp(22px,4vw,54px);color:var(--ink)}.eyebrow:before{width:46px;height:3px;background:var(--red)}
-.hero h1{font-size:clamp(86px,16.2vw,240px);line-height:.73;letter-spacing:-.115em;margin:0 0 40px;font-weight:800;text-transform:uppercase}.hero h1 span{width:max-content;max-width:100%;display:block}.hero h1 span:nth-child(2){margin-left:10vw}.hero h1 .outline{-webkit-text-stroke:2px var(--blue);color:transparent}
-.hero-intro{margin-left:10vw;max-width:280px;font-size:13px;line-height:1.65;color:var(--ink)}.hero-meta{bottom:30px;gap:clamp(20px,5vw,80px);font-size:9px}.hero-meta div{border-top:1px solid var(--ink);padding-top:8px;min-width:105px}.hero-meta span{margin-top:5px}
-.hero-stage{inset:0 0 0 38%;z-index:2;overflow:visible}.hero-stage canvas{mix-blend-mode:multiply}.hero-stage::after{background:linear-gradient(90deg,var(--paper) 0%,rgba(240,240,236,.72) 7%,transparent 38%);opacity:.8}.stage-label{top:24%;font-size:8px;color:var(--ink);letter-spacing:.16em}
-.hero-stamp{border:0;border-radius:0;background:var(--green);width:82px;height:82px;right:calc(var(--gutter) + 5vw);font-size:8px;transform:rotate(8deg)}.scroll-cue{right:var(--gutter);bottom:55px;color:var(--ink)}.scroll-cue i{background:var(--red);height:2px}
-.chapter{padding:clamp(120px,16vw,230px) var(--gutter);min-height:100svh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:12px;align-content:center}
-.chapter-head{grid-column:1/-1;margin-bottom:clamp(65px,9vw,140px);border-top:1px solid currentColor;padding-top:12px}.chapter-no,.chapter-kicker{font-size:9px;letter-spacing:.14em}
-.chapter h2{font-size:clamp(58px,9.8vw,148px);line-height:.82;letter-spacing:-.105em;text-transform:uppercase;max-width:100%;grid-column:1/span 10}.chapter h2 em{color:var(--red)}
-.chapter-copy{grid-column:8/span 4;max-width:310px;margin:38px 0 0;font-size:13px;line-height:1.75;color:inherit;opacity:.72}
-.manifesto{background:#111;color:#f0f0ec;min-height:115svh}.manifesto .chapter-head{border-color:rgba(240,240,236,.35)}.manifesto-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;align-items:end}.manifesto-grid>div:first-child{grid-column:1/span 9}.manifesto h2{font-size:clamp(58px,10.4vw,154px);max-width:100%}.manifesto h2 em{color:var(--green)}.manifesto .chapter-copy{grid-column:7/span 4;color:#f0f0ec;margin-left:0}.manifesto-mark{grid-column:10/span 3;font-size:clamp(90px,17vw,240px);color:var(--red);font-weight:900;line-height:.7;transform:none}
-.anatomy{background:#e0e0da;min-height:120svh}.anatomy-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start}.anatomy-top>div{grid-column:1/span 9}.anatomy-top .chapter-kicker{grid-column:10/span 3}.anatomy h2{font-size:clamp(58px,10vw,148px);max-width:100%;margin-top:36px}
-.anatomy-grid{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--ink);border:1px solid var(--ink);margin-top:clamp(55px,8vw,110px)}.anatomy-card{background:#e0e0da;min-height:clamp(210px,25vw,340px);padding:clamp(18px,2.3vw,34px)}.anatomy-card:nth-child(2){background:var(--red);color:var(--ink)}.anatomy-card:nth-child(3){background:var(--green);color:var(--ink)}.anatomy-card .num{color:inherit;opacity:.65}.anatomy-card h3{font-size:clamp(24px,3.2vw,48px);line-height:.92;text-transform:uppercase}.anatomy-card p{font-size:12px;color:inherit;opacity:.72}
-.colour{background:var(--blue);color:#f0f0ec;min-height:115svh}.colour .chapter-head{border-color:rgba(255,255,255,.5)}.colour h2{font-size:clamp(70px,13vw,190px);line-height:.78;max-width:100%;grid-column:1/span 11}.colour h2 em{color:var(--green)}
-.colour-row{grid-column:1/-1;margin-top:clamp(65px,9vw,140px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end}.colour-note{grid-column:1/span 4;color:rgba(255,255,255,.8);font-size:9px}.colour-blocks{grid-column:8/span 5;justify-content:flex-end;gap:1px}.colour-blocks i{width:24%;height:clamp(100px,18vw,260px);background:var(--red)}.colour-blocks i:nth-child(2){height:clamp(150px,24vw,340px);background:var(--green)}.colour-blocks i:nth-child(3){height:clamp(70px,12vw,170px);background:var(--paper)}
-.final{background:var(--red);min-height:110svh}.final .chapter-head{border-color:rgba(16,16,16,.4)}.final h2{grid-column:1/-1;font-size:clamp(76px,15vw,220px);line-height:.72;letter-spacing:-.12em;text-transform:uppercase;margin:clamp(40px,6vw,90px) 0;max-width:100%}.final h2 span:last-child{padding-left:15vw;color:var(--paper)}.final-bottom{grid-column:1/-1;border-color:rgba(16,16,16,.45);align-items:center}.cta{border:0;border-radius:0;background:var(--ink);color:var(--paper);padding:20px 24px}.cta:hover{background:var(--green);color:var(--ink)}
-footer{background:var(--red);border-top:1px solid rgba(16,16,16,.4);font-size:8px}.fixed-index a{border-radius:0;width:5px;height:5px;background:rgba(16,16,16,.35)}.fixed-index a.active{background:var(--red);transform:scale(2.2)}
-@media(max-width:760px){.hero{min-height:100svh;grid-template-columns:repeat(6,minmax(0,1fr));padding-top:150px}.hero-copy{grid-column:1/-1}.hero h1{font-size:clamp(76px,18vw,132px)}.hero h1 span:nth-child(2){margin-left:5vw}.hero-intro{margin-left:5vw}.hero-stage{inset:14% -24% 0 8%;opacity:.76}.chapter{grid-template-columns:repeat(6,minmax(0,1fr));padding-top:110px;padding-bottom:110px}.chapter-head{grid-column:1/-1;margin-bottom:65px}.chapter h2{grid-column:1/-1;font-size:clamp(56px,12.5vw,100px)}.chapter-copy{grid-column:3/-1;margin-top:28px}.manifesto-grid{grid-column:1/-1;grid-template-columns:repeat(6,minmax(0,1fr))}.manifesto-grid>div:first-child{grid-column:1/-1}.manifesto .chapter-copy{grid-column:2/span 4}.manifesto-mark{grid-column:4/span 3;justify-self:end;margin-top:30px}.anatomy-top{grid-template-columns:repeat(6,minmax(0,1fr))}.anatomy-top>div,.anatomy-top .chapter-kicker{grid-column:1/-1}.anatomy-top .chapter-kicker{margin-top:22px}.anatomy-grid{grid-column:1/-1;grid-template-columns:1fr}.anatomy-card{min-height:180px}.colour h2{grid-column:1/-1;font-size:clamp(66px,15vw,112px)}.colour-row{grid-template-columns:repeat(6,minmax(0,1fr))}.colour-note{grid-column:1/span 3}.colour-blocks{grid-column:3/-1}.final h2{grid-column:1/-1;font-size:clamp(68px,17vw,128px)}.final h2 span:last-child{padding-left:5vw}.final-bottom{grid-column:1/-1}.topbar{padding-top:17px;padding-bottom:17px}.wordmark img{width:108px}}
-@media(prefers-reduced-motion:reduce){.hero-stage{position:absolute}}
-
-
-/* KASANE STUDIO — CENTRAL OBJECT / TYPOGRAPHY WRAPS THE RENDER */
-:root{--paper:#f1f0eb;--ink:#11110f;--red:#f04435;--blue:#284de8;--green:#c7ef42;--gutter:clamp(20px,4vw,64px)}
-.hero-stage{inset:0;z-index:2;pointer-events:none;opacity:1}#render-frame{position:absolute;left:35%;top:0;width:30%;height:100%;pointer-events:auto;overflow:visible;touch-action:pan-y}
-#render-frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block;mix-blend-mode:multiply;touch-action:pan-y}.hero-stage::after{display:none}.stage-label{top:7%;left:35%;width:30%;text-align:center;font-size:8px;letter-spacing:.18em}
-.hero{min-height:110svh;padding:150px var(--gutter) 100px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:10px;align-content:center;overflow:visible}.hero-copy{display:contents}
-.hero .eyebrow{grid-column:1/span 4;grid-row:1;margin:0 0 28px;align-self:end}.hero h1{grid-column:1/span 4;grid-row:2;font-size:clamp(52px,6.4vw,96px);line-height:.78;letter-spacing:-.105em;margin:0;align-self:center;z-index:4}
-.hero h1 span{display:block;width:max-content;max-width:100%}.hero h1 span:nth-child(2){margin-left:2.5vw}.hero h1 .outline{-webkit-text-stroke:1.5px var(--blue)}
-.hero-intro{grid-column:9/span 4;grid-row:2;align-self:end;max-width:270px;margin:0 0 3.5vh auto;padding-top:16px;border-top:1px solid var(--ink);font-size:clamp(12px,1.05vw,15px);line-height:1.8;color:var(--ink)}
-.hero-intro::before{content:"KASANE / DIGITAL STORY STUDIO";display:block;font:8px var(--mono);letter-spacing:.14em;margin-bottom:18px;color:var(--muted)}
-.hero-meta{left:var(--gutter);bottom:30px;gap:clamp(18px,4vw,60px);font-size:8px}.hero-stamp{right:var(--gutter);bottom:28px;width:64px;height:64px;border:0;border-radius:0;background:var(--green);font-size:8px;transform:none}.scroll-cue{right:calc(var(--gutter) + 78px);bottom:52px}
-.chapter{min-height:100svh;padding:clamp(100px,12vw,170px) var(--gutter);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:10px;align-content:center;justify-content:initial}.chapter>*{position:relative;z-index:3}
-.chapter-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;margin-bottom:clamp(65px,8vw,110px);gap:20px}
-.chapter-no,.chapter-kicker{font:8px var(--mono);letter-spacing:.15em}.chapter h2{grid-column:1/span 4;max-width:none;font-size:clamp(34px,4.5vw,66px);line-height:.86;letter-spacing:-.09em;align-self:center}
-.chapter-copy{grid-column:9/span 4;max-width:270px;margin:0 0 2vh auto;font-size:clamp(12px,1vw,14px);line-height:1.85;color:inherit;align-self:end}.chapter h2 em{color:var(--red);font-style:normal}
-.manifesto{background:#151614;color:var(--paper);min-height:110svh}.manifesto .chapter-head{border-color:rgba(241,240,235,.3)}.manifesto .chapter-no,.manifesto .chapter-kicker{color:#aaa99f}
-.manifesto-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto;gap:24px 10px;align-items:center}.manifesto-grid>div:first-child{display:contents}
-.manifesto h2{grid-column:1/span 4;grid-row:1/span 2;max-width:none;font-size:clamp(36px,4.8vw,70px)}.manifesto-mark{grid-column:9/span 4;grid-row:1;justify-self:end;align-self:start;margin-top:-.7em;font:900 clamp(80px,12vw,170px)/.8 "Noto Sans JP",sans-serif;color:var(--red);letter-spacing:-.12em;opacity:.95;transform:none}
-.manifesto .chapter-copy{grid-column:9/span 4;grid-row:2;color:#d0cfc6;max-width:260px;align-self:end;margin:0 0 0 auto}
-.anatomy{background:#e5e4dd;min-height:115svh}.anatomy-top{display:contents}.anatomy-top>div{display:contents}.anatomy-top .chapter-no{grid-column:1/span 4}.anatomy-top h2{grid-column:1/span 4;grid-row:2;margin:0;font-size:clamp(34px,4.5vw,66px)}.anatomy-top .chapter-kicker{grid-column:9/span 4;grid-row:1;justify-self:end}
-.anatomy-grid{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px;background:none;border:0;margin-top:clamp(55px,8vw,100px)}
-.anatomy-card{grid-column:1/span 4;background:transparent;border-top:1px solid var(--ink);min-height:180px;padding:13px 0 0;display:flex;flex-direction:column;justify-content:space-between}.anatomy-card:nth-child(2){grid-column:9/span 4;background:var(--red);padding:13px 15px 18px;border:0;min-height:210px}.anatomy-card:nth-child(3){grid-column:1/span 4;background:var(--green);padding:13px 15px 18px;border:0;min-height:180px}
-.anatomy-card .num{font:8px var(--mono);letter-spacing:.14em;color:var(--muted)}.anatomy-card h3{font-size:clamp(18px,2vw,27px);line-height:.95;letter-spacing:-.06em;text-transform:uppercase;margin:0 0 10px}.anatomy-card p{max-width:250px;font-size:11px;line-height:1.7;color:inherit;opacity:.72;margin:0}
-.colour{background:var(--blue);color:#f5f4ef;min-height:105svh}.colour .chapter-no,.colour .chapter-kicker{color:rgba(255,255,255,.7)}.colour h2{grid-column:1/span 4;font-size:clamp(38px,5vw,72px);line-height:.82}.colour h2 em{color:var(--green)}
-.colour-row{grid-column:9/span 4;display:flex;flex-direction:column;align-items:flex-start;justify-content:end;gap:26px;margin:0 0 0 auto}.colour-note{font:8px/1.9 var(--mono);max-width:220px;color:rgba(255,255,255,.8)}.colour-blocks{display:flex;align-items:end;gap:3px}
-.colour-blocks i{width:clamp(24px,3vw,44px);height:clamp(65px,9vw,130px);background:var(--red)}.colour-blocks i:nth-child(2){height:clamp(95px,13vw,185px);background:var(--green)}.colour-blocks i:nth-child(3){height:clamp(45px,6vw,88px);background:var(--paper)}
-.final{background:var(--red);color:var(--ink);min-height:100svh}.final .chapter-no,.final .chapter-kicker{color:rgba(16,16,15,.65)}.final h2{grid-column:1/span 4;max-width:none;font-size:clamp(46px,6.2vw,90px);line-height:.76;letter-spacing:-.11em;margin:0;align-self:center}.final h2 span{display:block}.final h2 span:last-child{padding-left:2vw;color:var(--paper)}
-.final-bottom{grid-column:9/span 4;display:flex;flex-direction:column;align-items:flex-start;justify-content:end;border:0;border-top:1px solid rgba(16,16,15,.5);padding-top:14px;gap:24px;align-self:end}.final-bottom p{font:8px/1.8 var(--mono);text-transform:uppercase;margin:0}
-.cta{display:inline-flex;border:0;border-radius:0;background:var(--ink);color:var(--paper);padding:17px 19px;font:9px var(--mono);letter-spacing:.1em}.cta:hover{background:var(--green);color:var(--ink)}
-footer{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;padding:20px var(--gutter);background:var(--red);border-top:1px solid rgba(16,16,15,.4);font:8px var(--mono);letter-spacing:.1em}footer span:nth-child(2){text-align:center}footer span:last-child{text-align:right}
-.jp-vertical{display:none}.chapter .jp-vertical{right:var(--gutter);top:48%;transform:translateY(-50%)}.hero .jp-vertical{right:calc(var(--gutter) + 2px);top:37%;color:var(--red)}
-.fixed-index a{border-radius:0;width:5px;height:5px}
-@media(max-width:760px){
- :root{--gutter:20px}#render-frame{left:35%;width:30%;height:68svh;top:16svh;opacity:.9}.stage-label{left:35%;width:30%;top:17svh;font-size:6px}
- .hero{min-height:100svh;padding:150px var(--gutter) 95px;grid-template-columns:repeat(12,minmax(0,1fr))}.hero .eyebrow{grid-column:1/span 4;font-size:7px}.hero h1{grid-column:1/span 4;font-size:clamp(30px,5.5vw,46px)}
- .hero-intro{grid-column:9/span 4;font-size:9px;line-height:1.65;max-width:100%;margin:0 0 0 auto}.hero-intro::before{font-size:6px;line-height:1.5}
- .hero-meta{bottom:22px;gap:14px;font-size:7px}.hero-stamp{width:48px;height:48px;font-size:7px;bottom:20px}.scroll-cue{display:none}
- .chapter{min-height:90svh;padding:100px var(--gutter);grid-template-columns:repeat(12,minmax(0,1fr))}.chapter-head{margin-bottom:55px}.chapter-no,.chapter-kicker{font-size:7px}
- .chapter h2{grid-column:1/span 4;font-size:clamp(28px,4.7vw,38px)}.chapter-copy{grid-column:9/span 4;font-size:10px;line-height:1.65;max-width:none}
- .manifesto-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.manifesto h2{grid-column:1/span 4;font-size:clamp(27px,4.8vw,38px)}.manifesto-mark{grid-column:9/span 4;font-size:clamp(60px,11vw,90px)}.manifesto .chapter-copy{grid-column:9/span 4;font-size:10px}
- .anatomy-top h2{grid-column:1/span 4;font-size:clamp(28px,4.7vw,38px)}.anatomy-top .chapter-kicker{grid-column:9/span 4;font-size:7px}
- .anatomy-grid{grid-template-columns:repeat(12,minmax(0,1fr));margin-top:45px}.anatomy-card{grid-column:1/span 4;min-height:140px}.anatomy-card:nth-child(2){grid-column:9/span 4;min-height:160px;padding:10px}.anatomy-card:nth-child(3){grid-column:1/span 4;min-height:130px;padding:10px}.anatomy-card h3{font-size:16px}.anatomy-card p{font-size:9px}
- .colour h2{grid-column:1/span 4;font-size:clamp(28px,4.8vw,40px)}.colour-row{grid-column:9/span 4;gap:16px}.colour-note{font-size:7px;line-height:1.8}.colour-blocks i{width:18px}
- .final h2{grid-column:1/span 4;font-size:clamp(34px,5.8vw,48px)}.final-bottom{grid-column:9/span 4;gap:16px}.final-bottom p{font-size:7px}.cta{font-size:7px;padding:13px 10px;gap:8px}
- footer{font-size:6px;grid-template-columns:1fr 1fr}footer span:last-child{display:none}.jp-vertical{right:10px!important;font-size:8px!important}
-}
-@media(max-width:390px){.hero h1{font-size:30px}.hero-intro{font-size:8px}.chapter h2,.manifesto h2,.anatomy-top h2,.colour h2{font-size:30px}.chapter-copy{font-size:9px}.anatomy-card h3{font-size:14px}.anatomy-card p{font-size:8px}.final h2{font-size:38px}}
-
-  /* KASANE INTERACTION PASS — CLEAR CANVAS, LED TYPE, DISTINCT SCROLL CHAPTERS */
-    html.lenis,html.lenis body{height:auto}
-    html.lenis{scroll-behavior:auto!important}
-    .lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
-    .lenis.lenis-stopped{overflow:hidden}
-    .hero-stage{position:fixed;inset:0;width:100vw;height:100svh;z-index:2;overflow:hidden;background:transparent!important;isolation:isolate}
-    #render-frame{position:absolute;left:33%;top:0;width:34%;height:100%;overflow:visible;background:transparent;isolation:isolate;pointer-events:auto}
-    #render-frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block;max-width:100%;background:transparent!important;mix-blend-mode:normal!important;touch-action:pan-y}
-    .stage-label{left:33%;width:34%;right:auto;color:var(--ink);text-shadow:0 0 5px rgba(17,17,15,.24)}
-    .led-text{background-image:radial-gradient(circle,currentColor .62px,transparent .92px);background-size:3.2px 3.2px;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 0 1px currentColor,0 0 5px currentColor;animation:led-pulse 5.4s ease-in-out infinite alternate}
-    @keyframes led-pulse{from{text-shadow:0 0 .6px currentColor,0 0 2px currentColor}to{text-shadow:0 0 1px currentColor,0 0 7px currentColor}}
-    .colour{position:relative;isolation:isolate;overflow:hidden}
-    .colour>.liquid-field{position:absolute;inset:-22% -18%;z-index:1!important;pointer-events:none;opacity:.76;background:radial-gradient(ellipse at 78% 48%,rgba(199,239,66,.95) 0%,rgba(240,68,53,.78) 24%,rgba(40,77,232,.05) 66%);filter:url(#kasane-liquid);mix-blend-mode:screen;clip-path:circle(0% at 82% 48%)}
-    .anatomy{height:100svh;min-height:0;padding-top:clamp(76px,9vh,112px);padding-bottom:clamp(48px,6vh,80px);overflow:hidden;grid-template-rows:auto auto 1fr;align-content:stretch}
-    .anatomy-grid{width:max-content;max-width:none;display:flex;grid-template-columns:none;grid-row:3;gap:clamp(16px,2vw,30px);margin-top:clamp(24px,4vh,46px);align-items:stretch;will-change:transform}
-    .anatomy-card,.anatomy-card:nth-child(2),.anatomy-card:nth-child(3){flex:0 0 clamp(330px,49vw,690px);width:clamp(330px,49vw,690px);min-height:48vh;padding:clamp(22px,3vw,42px);border:1px solid rgba(17,17,15,.48);background:rgba(241,240,235,.84);color:var(--ink);display:flex;flex-direction:column;justify-content:space-between}
-    .anatomy-card:nth-child(2){background:var(--red)}.anatomy-card:nth-child(3){background:var(--green)}
-    .anatomy-card h3{font-size:clamp(30px,4.2vw,58px);max-width:8ch}.anatomy-card p{font-size:clamp(12px,1.05vw,14px);max-width:28ch}
-    .anatomy-card .num{font:9px var(--mono);letter-spacing:.13em}
-    .hero .scroll-cue{letter-spacing:.16em}.hero .scroll-cue i{width:54px;animation:cue-pulse 1.8s ease-in-out infinite alternate}
-    @keyframes cue-pulse{to{transform:scaleX(.45);opacity:.45}}
-    .fixed-index a{transition:transform .32s cubic-bezier(.2,.8,.2,1),background .32s}
-    .fixed-index a.active{transform:scale(2.6);box-shadow:0 0 10px var(--red)}
-    .final .cta{position:relative;overflow:hidden;transition:transform .25s ease,background .25s ease,color .25s ease}
-    .final .cta b{display:inline-block;transition:transform .25s ease}.final .cta:hover b{transform:translate(4px,-4px)}
-    @media(max-width:760px){
-      #render-frame{left:33%;width:34%;height:66svh;top:17svh}
-      .stage-label{left:33%;width:34%;top:18svh;font-size:6px;writing-mode:horizontal-tb}
-      .anatomy{height:auto;min-height:90svh;overflow:visible;padding-top:100px;padding-bottom:100px;grid-template-rows:auto}
-      .anatomy-grid{width:100%;display:grid;grid-template-columns:1fr;grid-row:auto;gap:16px;margin-top:44px;transform:none!important}
-      .anatomy-card,.anatomy-card:nth-child(2),.anatomy-card:nth-child(3){width:100%;min-height:180px;flex:auto;padding:18px;background:rgba(241,240,235,.86)}
-      .anatomy-card:nth-child(2){background:var(--red)}.anatomy-card:nth-child(3){background:var(--green)}
-      .anatomy-card h3{font-size:clamp(22px,7vw,32px)}
-      .colour>.liquid-field{inset:-8% -30%;opacity:.38}
-      .led-text{background-size:2.6px 2.6px;text-shadow:0 0 1px currentColor,0 0 3px currentColor}
-    }
-    @media(max-width:390px){#render-frame{height:62svh;top:19svh}}
-    @media(prefers-reduced-motion:reduce){.led-text{animation:none!important;text-shadow:none}.hero .scroll-cue i{animation:none!important}.colour>.liquid-field{filter:none}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f0e9">
+<meta name="description" content="KASANE is an independent digital story studio shaping ideas into immersive experiences through strategy, design, motion and interactive 3D.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<title>KASANE — Stories in layers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f2f0e9;--ink:#141411;--muted:#686860;--line:rgba(20,20,17,.2);--red:#f04432;--blue:#234de8;--lime:#c9f23b;--white:#fffdf7;--gutter:clamp(22px,4.6vw,72px);--mono:"DM Mono",monospace;--sans:"Manrope","Noto Sans JP",sans-serif}
+*{box-sizing:border-box}html{background:var(--paper);scroll-behavior:auto}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);overflow-x:hidden}body::selection{background:var(--red);color:var(--white)}a{color:inherit;text-decoration:none}button{font:inherit}
+.noise{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+.topbar{position:fixed;inset:0 0 auto;z-index:20;height:76px;padding:0 var(--gutter);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(242,240,233,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.wordmark img{display:block;width:120px;height:auto}.top-right{display:flex;gap:clamp(16px,3vw,44px);align-items:center;font:9px var(--mono);letter-spacing:.12em}.top-right a{transition:color .2s}.top-right a:hover{color:var(--red)}.top-right .jp{color:var(--muted)}
+.scene-dock{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden;isolation:isolate}.scene-dock canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:0}.scene-caption{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font:8px var(--mono);letter-spacing:.2em;color:var(--muted);white-space:nowrap}.scene-fallback{display:none;position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font:900 clamp(180px,32vw,440px)/.7 var(--sans);letter-spacing:-.16em;color:var(--red);text-shadow:12px 12px 0 var(--blue),24px 24px 0 var(--lime)}.scene-dock.failed .scene-fallback{display:block}
+.chapter-progress{position:fixed;z-index:40;left:0;top:0;width:100%;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left}
+.fixed-index{position:fixed;right:var(--gutter);top:50%;transform:translateY(-50%);z-index:21;display:flex;flex-direction:column;gap:12px}.fixed-index a{width:6px;height:6px;background:rgba(20,20,17,.28);transition:transform .3s,background .3s}.fixed-index a.active{background:var(--red);transform:scale(2.2)}
+main{position:relative;z-index:4}.hero,.chapter{position:relative;min-height:100svh;padding:120px var(--gutter) 72px;overflow:hidden;isolation:isolate}.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-content:center;gap:12px}.hero::before,.chapter::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--section-bg,transparent)}.hero-copy{grid-column:1/span 5;grid-row:1;align-self:center;position:relative;z-index:5}.eyebrow,.chapter-no,.chapter-kicker,.micro{font:9px var(--mono);letter-spacing:.15em;text-transform:uppercase}.eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 38px}.eyebrow::before{content:"";width:34px;height:3px;background:var(--red)}.hero h1{margin:0;font-size:clamp(70px,10vw,148px);line-height:.78;letter-spacing:-.105em;font-weight:900;text-transform:uppercase}.hero h1 span{display:block;white-space:nowrap}.hero h1 span:nth-child(2){margin-left:3vw;color:transparent;-webkit-text-stroke:1.5px var(--blue)}.hero-intro{grid-column:9/span 4;grid-row:1;align-self:end;max-width:290px;margin:0 0 0 auto;padding-top:18px;border-top:1px solid var(--ink);font-size:clamp(12px,1vw,15px);line-height:1.8}.hero-intro::before{content:"KASANE / DIGITAL STORY STUDIO";display:block;margin-bottom:16px;font:8px var(--mono);letter-spacing:.14em;color:var(--muted)}.hero-meta{position:absolute;left:var(--gutter);bottom:30px;display:flex;gap:clamp(20px,4vw,62px);font:8px var(--mono);letter-spacing:.12em;color:var(--muted);z-index:5}.hero-meta strong{display:block;color:var(--ink);font-weight:400;margin-top:7px}.hero-stamp{position:absolute;right:var(--gutter);bottom:26px;width:70px;height:70px;background:var(--lime);display:grid;place-items:center;text-align:center;font:8px/1.5 var(--mono);transform:rotate(7deg);z-index:5}.scroll-cue{position:absolute;left:50%;bottom:38px;transform:translateX(-50%);font:8px var(--mono);letter-spacing:.18em;display:flex;align-items:center;gap:12px;z-index:5}.scroll-cue i{display:block;width:44px;height:2px;background:var(--red);transform-origin:left}
+.chapter{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-content:center;gap:12px}.chapter-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid currentColor;margin-bottom:clamp(50px,8vh,100px)}.chapter-no,.chapter-kicker{opacity:.7}.chapter h2{margin:0;font-size:clamp(54px,9vw,132px);line-height:.84;letter-spacing:-.105em;text-transform:uppercase;font-weight:800}.chapter h2 em{font-style:normal;color:var(--red)}.chapter-copy{max-width:340px;font-size:13px;line-height:1.8;margin:28px 0 0;opacity:.75}
+.manifesto{--section-bg:#171815;color:var(--paper);min-height:110svh}.manifesto h2{grid-column:1/span 8;position:relative;z-index:5}.manifesto h2 em{color:var(--lime)}.manifesto .chapter-copy{grid-column:8/span 4;justify-self:end;position:relative;z-index:5}.manifesto-mark{grid-column:10/span 3;grid-row:2;align-self:end;justify-self:end;font:900 clamp(90px,16vw,230px)/.7 var(--sans);color:var(--red);position:relative;z-index:5}
+.anatomy{--section-bg:#deddd5;min-height:120svh;display:block;padding-top:clamp(120px,16vh,180px);padding-bottom:80px}.anatomy .chapter-head{margin-bottom:48px}.anatomy-intro{display:flex;justify-content:space-between;align-items:end;gap:30px}.anatomy-intro h2{max-width:680px}.anatomy-intro p{max-width:220px;font:9px/1.8 var(--mono);opacity:.7}.anatomy-window{overflow:hidden;margin-top:clamp(55px,9vh,100px)}.anatomy-track{display:flex;gap:14px;width:max-content;will-change:transform}.anatomy-card{width:clamp(300px,43vw,620px);min-height:clamp(300px,46vh,470px);padding:clamp(24px,3vw,42px);display:flex;flex-direction:column;justify-content:space-between;background:var(--paper);border:1px solid var(--ink)}.anatomy-card:nth-child(2){background:var(--red)}.anatomy-card:nth-child(3){background:var(--lime)}.anatomy-card:nth-child(4){background:var(--blue);color:white}.anatomy-card .num{font:9px var(--mono);letter-spacing:.15em}.anatomy-card h3{font-size:clamp(32px,5vw,68px);line-height:.88;letter-spacing:-.08em;text-transform:uppercase;max-width:8ch;margin:0 0 18px}.anatomy-card p{font-size:12px;line-height:1.7;max-width:28ch;margin:0;opacity:.76}.track-hint{display:flex;justify-content:space-between;margin-top:20px;font:8px var(--mono);letter-spacing:.15em;opacity:.65}
+.colour{--section-bg:var(--blue);color:var(--white);min-height:110svh}.colour .chapter-head{border-color:rgba(255,255,255,.42)}.colour h2{grid-column:1/span 8;font-size:clamp(62px,11vw,158px);position:relative;z-index:5}.colour h2 em{color:var(--lime)}.colour-side{grid-column:9/span 4;align-self:end;position:relative;z-index:5}.colour-side p{max-width:230px;font:9px/1.9 var(--mono);opacity:.8}.colour-bars{display:flex;align-items:end;gap:5px;margin-top:36px;height:clamp(130px,22vh,230px)}.colour-bars i{display:block;width:24%;height:48%;background:var(--red);transform-origin:bottom}.colour-bars i:nth-child(2){height:100%;background:var(--lime)}.colour-bars i:nth-child(3){height:68%;background:var(--paper)}.colour-bars i:nth-child(4){height:82%;background:var(--ink)}
+.final{--section-bg:var(--red);min-height:100svh}.final h2{grid-column:1/span 8;font-size:clamp(72px,13vw,188px);line-height:.76;position:relative;z-index:5}.final h2 span{display:block}.final h2 span:last-child{margin-left:9vw;color:var(--paper)}.final-bottom{grid-column:9/span 4;align-self:end;position:relative;z-index:5;border-top:1px solid rgba(20,20,17,.5);padding-top:18px}.final-bottom p{font:9px/1.8 var(--mono);margin:0 0 24px}.cta{display:inline-flex;align-items:center;gap:28px;padding:18px 22px;background:var(--ink);color:var(--paper);font:9px var(--mono);letter-spacing:.12em;transition:background .25s,color .25s,transform .25s}.cta:hover{background:var(--lime);color:var(--ink);transform:translateY(-4px)}.cta b{font-size:17px;font-weight:400}
+footer{position:relative;z-index:4;background:var(--red);border-top:1px solid rgba(20,20,17,.4);padding:22px var(--gutter);display:flex;justify-content:space-between;gap:20px;font:8px var(--mono);letter-spacing:.12em}
+.jp-vertical{position:absolute;right:var(--gutter);top:50%;writing-mode:vertical-rl;font:11px "Noto Sans JP",sans-serif;letter-spacing:.2em;opacity:.6;z-index:5}
+@media(max-width:760px){.topbar{height:62px}.wordmark img{width:104px}.top-right{gap:14px;font-size:8px}.top-right a:not(:last-child){display:none}.scene-caption{bottom:14px;font-size:6px}.scene-dock canvas{opacity:.9}.hero,.chapter{padding:100px 20px 76px;min-height:92svh}.hero{grid-template-columns:repeat(6,minmax(0,1fr));align-content:center}.hero-copy{grid-column:1/span 5;grid-row:1;align-self:start}.hero h1{font-size:clamp(64px,14vw,100px)}.hero-intro{grid-column:3/span 4;grid-row:2;margin:38px 0 0 auto;font-size:11px;max-width:240px}.hero-meta{left:20px;bottom:18px;gap:18px;font-size:7px}.hero-stamp{width:54px;height:54px;right:20px;bottom:17px;font-size:7px}.scroll-cue{display:none}.fixed-index{right:12px;gap:10px}.fixed-index a{width:5px;height:5px}.chapter{grid-template-columns:repeat(6,minmax(0,1fr));padding-top:100px;padding-bottom:100px}.chapter-head{grid-column:1/-1;margin-bottom:55px;font-size:7px}.chapter h2{font-size:clamp(48px,11vw,82px)}.manifesto h2{grid-column:1/-1}.manifesto .chapter-copy{grid-column:2/span 4;justify-self:start}.manifesto-mark{grid-column:4/span 3;grid-row:auto;font-size:clamp(80px,24vw,150px)}.anatomy{min-height:auto;padding:100px 20px}.anatomy-intro{display:block}.anatomy-intro h2{font-size:clamp(48px,11vw,78px)}.anatomy-intro p{margin:22px 0 0}.anatomy-window{overflow:visible;margin-top:38px}.anatomy-track{width:100%;display:grid;grid-template-columns:1fr;gap:12px;transform:none!important}.anatomy-card{width:100%;min-height:230px;padding:22px}.anatomy-card h3{font-size:42px}.track-hint{display:none}.colour h2{grid-column:1/-1;font-size:clamp(54px,13vw,96px)}.colour-side{grid-column:2/-1;margin-top:35px}.colour-bars{height:125px}.final h2{grid-column:1/-1;font-size:clamp(68px,16vw,120px)}.final h2 span:last-child{margin-left:3vw}.final-bottom{grid-column:2/-1;margin-top:40px}footer{font-size:7px;flex-wrap:wrap}footer span:last-child{display:none}.jp-vertical{right:12px;font-size:8px}}
+@media(max-width:390px){.hero h1{font-size:60px}.hero-intro{font-size:10px}.chapter h2{font-size:46px}.anatomy-card h3{font-size:36px}.final h2{font-size:64px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.scene-dock{position:absolute}}
+</style>
 </head>
 <body>
-  <div class="chapter-progress" aria-hidden="true"></div><div class="noise" aria-hidden="true"></div>
-  <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
-    <filter id="kasane-liquid" x="-30%" y="-30%" width="160%" height="160%">
-      <feTurbulence type="fractalNoise" baseFrequency=".012 .028" numOctaves="2" seed="8" result="liquidNoise"/>
-      <feDisplacementMap id="liquid-displace" in="SourceGraphic" in2="liquidNoise" scale="0" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-  </svg>
-  <header class="topbar"><a class="wordmark" href="#top" aria-label="Kasane home"><img src="/kasane-logo.svg" alt="KASANE — Stories in layers"></a><nav class="top-right"><a href="#story">STUDIO</a><a href="#anatomy">PROCESS</a><a href="#contact">CONTACT ↗</a><span class="menu-index">東京 / 001</span></nav></header>
-  <nav class="fixed-index" aria-label="Story chapters"><a href="#top" class="active" aria-label="Intro"></a><a href="#story" aria-label="Story"></a><a href="#anatomy" aria-label="Anatomy"></a><a href="#colour" aria-label="Colour"></a><a href="#contact" aria-label="Contact"></a></nav>
-  <div class="hero-stage" id="hero-stage" aria-label="Interactive three-dimensional KASANE story object"><div id="render-frame" aria-label="Interactive 3D object — move pointer to change viewpoint"></div><div class="stage-label">KASANE / STUDY 001 — MOVE TO EXPLORE</div></div>
-  <main id="top">
-    <section class="hero" data-chapter="0">
-      <div class="hero-copy"><div class="eyebrow reveal">INDEPENDENT DIGITAL STORY STUDIO · 001</div><h1 class="reveal"><span>Make</span><span class="outline">meaning</span><span>move.</span></h1><p class="hero-intro reveal">KASANE turns thoughtful products and ambitious ideas into immersive digital stories — through strategy, design, motion and interactive 3D.</p></div>
-      <div class="hero-meta"><div>WHAT WE DO<span>DESIGN / MOTION / 3D</span></div><div>HOW WE THINK<span>STORIES IN LAYERS</span></div></div><div class="scroll-cue">SCROLL TO EXPLORE <i></i></div><div class="hero-stamp">重ねる<br>IDEAS<br>INTO FORM</div><span class="jp-vertical" lang="ja">形に、物語を。</span>
-    </section>
-    <section class="chapter manifesto" id="story" data-chapter="1"><div class="chapter-head"><span class="chapter-no">01 / BELIEF</span><span class="chapter-kicker">CLARITY BEFORE COMPLEXITY</span></div><div class="manifesto-grid"><div><h2 class="reveal">Every good story begins with a <em>why.</em></h2><p class="chapter-copy reveal">We find the idea worth remembering, then build the digital experience around it. Less noise. More meaning. Design with a point of view.</p></div><div class="manifesto-mark" aria-hidden="true">間</div></div><span class="jp-vertical" lang="ja">余白は、意味をつくる。</span></section>
-    <section class="chapter anatomy" id="anatomy" data-chapter="2"><div class="chapter-head anatomy-top"><div><span class="chapter-no">02 / OUR METHOD</span><h2 class="reveal">One idea. <em>Many dimensions.</em></h2></div><span class="chapter-kicker">FROM FIRST THOUGHT TO FINAL FRAME</span></div><div class="anatomy-grid"><article class="anatomy-card"><span class="num">01 — STRATEGY / 構想</span><div><h3>Find the signal.</h3><p>Positioning, narrative and a clear reason for people to care.</p></div></article><article class="anatomy-card"><span class="num">02 — DESIGN / 造形</span><div><h3>Give it form.</h3><p>A distinct visual language, precise typography and considered interaction.</p></div></article><article class="anatomy-card"><span class="num">03 — DIMENSION / 動き</span><div><h3>Make it move.</h3><p>3D, motion and scroll-led storytelling that make the idea tangible.</p></div></article></div><span class="jp-vertical" lang="ja">構想 · 造形 · 動き</span></section>
-    <section class="chapter colour" id="colour" data-chapter="3"><div class="chapter-head"><span class="chapter-no">03 / OUR LANGUAGE</span><span class="chapter-kicker">A SYSTEM WITH ROOM TO FEEL</span></div><h2 class="reveal">Distinct by design.<br><em>Never by noise.</em></h2><div class="colour-row"><p class="colour-note">A FLEXIBLE VISUAL SYSTEM.<br>BUILT AROUND YOUR IDEA.<br><br>IDENTITY / RECOGNITION<br>MOTION / RHYTHM<br>INTERACTION / DISCOVERY</p><div class="colour-blocks" aria-hidden="true"><i></i><i></i><i></i></div></div><span class="jp-vertical" lang="ja">色 · 余白 · 動き</span></section>
-    <section class="chapter final" id="contact" data-chapter="4"><div class="chapter-head"><span class="chapter-no">04 / BEGIN</span><span class="chapter-kicker">YOUR IDEA, WITH ROOM TO GROW</span></div><h2 class="reveal"><span>Have a story?</span><span>Let it unfold.</span></h2><div class="final-bottom"><p>NEW BRAND / NEW PRODUCT / NEW PERSPECTIVE.<br>LET'S MAKE SOMETHING THAT STAYS WITH PEOPLE.</p><a class="cta" href="mailto:hello@kasane.studio?subject=Start%20a%20KASANE%20project">TELL US ABOUT IT <b>↗</b></a></div><span class="jp-vertical" lang="ja">次の物語へ</span></section>
-  </main>
-  <footer><span>KASANE — STORIES IN LAYERS</span><span>INDEPENDENT DIGITAL STUDIO / 2026</span><span lang="ja">東京から、どこへでも</span></footer>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script type="module">import Lenis from "https://cdn.jsdelivr.net/npm/lenis@1.3.30/+esm";window.__KASANE_LENIS=Lenis;window.dispatchEvent(new Event("kasane:lenis-ready"));</script>
-  <script>
-  (() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const progress = document.querySelector('.chapter-progress');
-    const dots = [...document.querySelectorAll('.fixed-index a')];
-    const stage = document.getElementById('hero-stage');
-    const renderFrame=document.getElementById("render-frame");
-    const stageLabel=document.querySelector(".stage-label");
-    let renderer, scene, camera, product, pointerX=0, pointerY=0, targetX=0, targetY=0, raf=0;
-    const compactViewport=window.matchMedia('(max-width:760px)').matches;
-    let viewTarget={x:-.12,y:-.28,z:compactViewport?19.2:10.6,px:0,py:0,scale:compactViewport?1.06:1.05};
-    let partTarget=0;
-    const partGroups={};
-    const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-    function roundedBox(w,h,d,r,material){
-      const shape=new THREE.Shape(),x=-w/2,y=-h/2;
-      shape.moveTo(x+r,y);shape.lineTo(x+w-r,y);shape.quadraticCurveTo(x+w,y,x+w,y+r);shape.lineTo(x+w,y+h-r);shape.quadraticCurveTo(x+w,y+h,x+w-r,y+h);shape.lineTo(x+r,y+h);shape.quadraticCurveTo(x,y+h,x,y+h-r);shape.lineTo(x,y+r);shape.quadraticCurveTo(x,y,x+r,y);
-      const bevel=Math.min(Math.max(r,0),d*.22,w*.12,h*.12);
-      const depth=Math.max(.004,d-bevel*2);
-      const geo=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:bevel,bevelThickness:bevel,curveSegments:8});
-      geo.translate(0,0,-depth/2);geo.computeVertexNormals();return new THREE.Mesh(geo,material);
-    }
-    function initScene(){
-      if(!window.THREE||!stage||!renderFrame)return;
-      try{
-        const width=Math.max(1,renderFrame.clientWidth),height=Math.max(1,renderFrame.clientHeight);
-        renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance',preserveDrawingBuffer:false});
-        renderer.setClearColor(0xf1f0eb,0);
-        renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(width,height);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
-        renderer.domElement.setAttribute('aria-hidden','true');renderer.domElement.style.background='transparent';renderFrame.appendChild(renderer.domElement);
-        scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(34,width/height,.1,100);camera.position.set(0,.15,compactViewport?19.2:10.6);
-        scene.add(new THREE.HemisphereLight(0xffffff,0x77736c,2.1));
-        const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(-4,5,6);scene.add(key);
-        const rim=new THREE.DirectionalLight(0xe63d31,2.2);rim.position.set(4,1,-4);scene.add(rim);
-        const blue=new THREE.PointLight(0x3158df,20,12);blue.position.set(3,-2,3);scene.add(blue);
-        product=new THREE.Group();scene.add(product);
-        const shell=new THREE.MeshStandardMaterial({color:0xd9d6cd,roughness:.32,metalness:.18});
-        const dark=new THREE.MeshStandardMaterial({color:0x242522,roughness:.55,metalness:.3});
-        const accent=new THREE.MeshStandardMaterial({color:0xe63d31,roughness:.28,metalness:.15});
-        const shellLayer=new THREE.Group();product.add(shellLayer);partGroups.shell=shellLayer;
-        const face=roundedBox(2.35,3.05,.16,.12,shell);face.position.y=0;shellLayer.add(face);
-        const rearLayer=new THREE.Group();product.add(rearLayer);partGroups.rear=rearLayer;
-        const side=roundedBox(2.35,3.05,.12,.12,dark);side.position.z=-.14;rearLayer.add(side);
-        const frontLayer=new THREE.Group();product.add(frontLayer);partGroups.front=frontLayer;
-        const front=roundedBox(2.08,2.72,.08,.1,dark);front.position.set(0,0,.13);frontLayer.add(front);
-        const inset=roundedBox(1.84,2.48,.035,.08,shell);inset.position.set(0,0,.18);frontLayer.add(inset);
-        const grille=new THREE.Group();frontLayer.add(grille);partGroups.grille=grille;
-        const glyphMat=new THREE.MeshStandardMaterial({color:0xf04435,roughness:.3,metalness:.18});
-        const glyphStem=new THREE.Mesh(new THREE.BoxGeometry(.11,1.48,.055),glyphMat);glyphStem.position.set(-.43,0,.225);grille.add(glyphStem);
-        const glyphUpper=new THREE.Mesh(new THREE.BoxGeometry(.11,.92,.055),glyphMat);glyphUpper.position.set(-.02,.29,.225);glyphUpper.rotation.z=-.66;grille.add(glyphUpper);
-        const glyphLower=new THREE.Mesh(new THREE.BoxGeometry(.11,.92,.055),glyphMat);glyphLower.position.set(-.02,-.29,.225);glyphLower.rotation.z=.66;grille.add(glyphLower);
-        const detailLayer=new THREE.Group();product.add(detailLayer);partGroups.detail=detailLayer;
-        const badge=new THREE.Mesh(new THREE.CircleGeometry(.075,32),accent);badge.position.set(.72,-1.05,.225);detailLayer.add(badge);
-        const badgeCore=new THREE.Mesh(new THREE.CircleGeometry(.025,24),shell);badgeCore.position.set(.72,-1.05,.24);detailLayer.add(badgeCore);
-        const orbitLayer=new THREE.Group();product.add(orbitLayer);partGroups.orbit=orbitLayer;
-        const ringMat=new THREE.MeshStandardMaterial({color:0xbcb9b0,roughness:.25,metalness:.75});
-        const ring=new THREE.Mesh(new THREE.TorusGeometry(1.62,.012,8,100),ringMat);ring.rotation.x=1.2;ring.position.set(0,0,-.42);if(window.matchMedia('(max-width:760px)').matches)ring.scale.setScalar(.78);orbitLayer.add(ring);
-        const footLayer=new THREE.Group();product.add(footLayer);partGroups.foot=footLayer;
-        const footGeo=new THREE.CylinderGeometry(.12,.16,.12,24);
-        for(const x of [-.72,.72]){const foot=new THREE.Mesh(footGeo,dark);foot.position.set(x,-1.58,0);footLayer.add(foot);}
-        product.rotation.set(-.12,-.35,0);
-        const shadow=new THREE.Mesh(new THREE.CircleGeometry(2.1,64),new THREE.MeshBasicMaterial({color:0x222222,transparent:true,opacity:.075}));shadow.rotation.x=-Math.PI/2;shadow.position.set(0,-2.05,0);shadow.scale.set(1.1,.36,1);scene.add(shadow);
-        const resize=()=>{if(!renderer)return;const w=renderFrame.clientWidth,h=renderFrame.clientHeight;if(w<1||h<1)return;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();};new ResizeObserver(resize).observe(renderFrame);window.addEventListener('resize',resize,{passive:true});
-        const tick=()=>{raf=requestAnimationFrame(tick);targetX+=(pointerY*.16-targetX)*.035;targetY+=(pointerX*.22-targetY)*.035;product.rotation.x+=(viewTarget.x+targetX-product.rotation.x)*.035;product.rotation.y+=(viewTarget.y+targetY+Math.sin(performance.now()*.00025)*.035-product.rotation.y)*.035;product.rotation.z+=(viewTarget.py-product.rotation.z)*.035;product.position.x+=(viewTarget.px-product.position.x)*.035;product.position.y+=(Math.sin(performance.now()*.0005)*.045+viewTarget.py*.25-product.position.y)*.035;const s=product.scale.x+(viewTarget.scale-product.scale.x)*.035;product.scale.setScalar(s);
-          const e=partTarget;
-          const easePart=(o,x,y,z,rx,ry,rz)=>{o.position.x+=(x-o.position.x)*.045;o.position.y+=(y-o.position.y)*.045;o.position.z+=(z-o.position.z)*.045;o.rotation.x+=(rx-o.rotation.x)*.045;o.rotation.y+=(ry-o.rotation.y)*.045;o.rotation.z+=(rz-o.rotation.z)*.045;};
-          easePart(partGroups.shell,0,e*.12,e*.34,e*.12,0,0);easePart(partGroups.front,0,e*.08,e*.9,0,e*.08,0);easePart(partGroups.grille,0,0,e*1.35,0,0,0);easePart(partGroups.rear,0,-e*.12,-e*.7,e*-.08,0,0);easePart(partGroups.detail,e*.22,-e*.18,e*1.8,0,e*.4,e*.15);easePart(partGroups.orbit,0,0,-e*.95,e*.4,e*.7,e*.15);easePart(partGroups.foot,0,-e*.48,0,0,0,0);
-          camera.position.z+=(viewTarget.z-camera.position.z)*.035;camera.position.x+=(viewTarget.px*.25-camera.position.x)*.035;camera.lookAt(0,0,0);renderer.render(scene,camera);};tick();
-        renderFrame.addEventListener('pointermove',e=>{const r=renderFrame.getBoundingClientRect();pointerX=((e.clientX-r.left)/r.width-.5)*2;pointerY=((e.clientY-r.top)/r.height-.5)*2;});
-        renderFrame.addEventListener('pointerleave',()=>{pointerX=0;pointerY=0;});
-        window.addEventListener('pagehide',()=>cancelAnimationFrame(raf),{once:true});
-      }catch(error){console.warn('KASANE 3D scene unavailable; continuing with editorial layout.',error);stage.classList.add('scene-unavailable');}
-    }
-    function initMotion(){
-      if(!window.gsap||!window.ScrollTrigger)return;
-      gsap.registerPlugin(ScrollTrigger);
-      let lenisInstance=null;
-      const startLenis=()=>{
-        const LenisCtor=window.__KASANE_LENIS;
-        if(!LenisCtor||lenisInstance||reduced)return;
-        lenisInstance=new LenisCtor({lerp:.075,smoothWheel:true,syncTouch:false,anchors:true,wheelMultiplier:.88,touchMultiplier:1,autoRaf:false,respectReducedMotion:true});
-        lenisInstance.on('scroll',ScrollTrigger.update);
-        const raf=time=>lenisInstance&&lenisInstance.raf(time*1000);
-        gsap.ticker.add(raf);
-        gsap.ticker.lagSmoothing(0);
-        window.addEventListener('pagehide',()=>{gsap.ticker.remove(raf);if(lenisInstance)lenisInstance.destroy();lenisInstance=null;},{once:true});
-      };
-      window.addEventListener('kasane:lenis-ready',startLenis,{once:true});
-      startLenis();
-
-      document.querySelectorAll('.hero h1 span:not(.outline),.chapter h2,.chapter h2 em,.anatomy-card h3,.stage-label').forEach(el=>el.classList.add('led-text'));
-      if(reduced){document.documentElement.style.scrollBehavior='auto';return;}
-
-      const chapterNames=['KASANE / INTRODUCTION','KASANE / BELIEF','KASANE / METHOD','KASANE / VISUAL LANGUAGE','KASANE / ENQUIRY'];
-      const compact=window.matchMedia('(max-width:760px)').matches;
-      const chapterViews=[
-        {x:-.12,y:-.28,z:compact?19.2:10.6,px:0,py:0,scale:compact?1.06:1.05},
-        {x:.16,y:.82,z:compact?19.5:11.1,px:-.1,py:.06,scale:compact?1.02:.98},
-        {x:-.3,y:1.7,z:compact?18.8:9.9,px:.12,py:-.1,scale:compact?1.1:1.1},
-        {x:.24,y:2.8,z:compact?19.4:10.5,px:-.1,py:.12,scale:compact?1.04:1.02},
-        {x:-.08,y:3.8,z:compact?19.6:10.9,px:0,py:-.08,scale:compact?.98:.96}
-      ];
-      const storyExplode=[0,.24,1,.56,0];
-      const setChapter=i=>{
-        dots.forEach((dot,j)=>dot.classList.toggle('active',i===j));
-        if(stageLabel)stageLabel.textContent=chapterNames[i]+' — SCROLL STUDY';
-        viewTarget=chapterViews[i];
-        partTarget=storyExplode[i];
-      };
-      if(progress)gsap.to(progress,{scaleX:1,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.35}});
-      setChapter(0);
-
-      const media=gsap.matchMedia();
-      media.add('(min-width: 761px)',()=>{
-        const heroTl=gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=88%',pin:true,pinSpacing:true,scrub:1,anticipatePin:1,refreshPriority:10,invalidateOnRefresh:true}});
-        heroTl
-          .to('.hero h1 span:nth-child(1)',{xPercent:-17,yPercent:-24,opacity:.14,ease:'none'},0)
-          .to('.hero h1 span:nth-child(2)',{xPercent:13,yPercent:8,opacity:.38,ease:'none'},0)
-          .to('.hero h1 span:nth-child(3)',{xPercent:-8,yPercent:22,opacity:.18,ease:'none'},0)
-          .to('.hero-intro',{clipPath:'inset(0 0 100% 0)',y:-34,opacity:.12,ease:'none'},.22)
-          .to('.hero-stamp',{rotation:48,scale:.68,ease:'none'},.18)
-          .to('#render-frame',{scale:1.1,ease:'none'},0);
-
-        const beliefTl=gsap.timeline({scrollTrigger:{trigger:'.manifesto',start:'top top',end:'+=72%',pin:true,pinSpacing:true,scrub:1.15,anticipatePin:1,refreshPriority:9,invalidateOnRefresh:true}});
-        beliefTl
-          .fromTo('.manifesto h2',{clipPath:'inset(0 100% 0 0)',x:-64},{clipPath:'inset(0 0% 0 0)',x:0,ease:'none'},0)
-          .fromTo('.manifesto-mark',{scale:.38,rotation:-26,opacity:0},{scale:1,rotation:0,opacity:1,ease:'none'},.12)
-          .fromTo('.manifesto .chapter-copy',{clipPath:'inset(100% 0 0 0)',y:42,opacity:.1},{clipPath:'inset(0% 0 0 0)',y:0,opacity:1,ease:'none'},.3)
-          .to('.manifesto h2',{xPercent:3,letterSpacing:'-.065em',ease:'none'},.72);
-
-        const track=document.querySelector('.anatomy-grid');
-        const distance=()=>track?Math.max(0,track.scrollWidth-window.innerWidth+64):0;
-        const methodTl=gsap.timeline({scrollTrigger:{trigger:'.anatomy',start:'top top',end:()=>'+='+Math.max(distance(),window.innerHeight*.9),pin:true,pinSpacing:true,scrub:1,anticipatePin:1,refreshPriority:8,invalidateOnRefresh:true}});
-        methodTl
-          .to(track,{x:()=>-distance(),ease:'none'},0)
-          .fromTo('.anatomy-card',{y:70,opacity:.38,rotateY:-12},{y:0,opacity:1,rotateY:0,stagger:.1,ease:'none'},0);
-
-        const liquidField=document.createElement('div');
-        liquidField.className='liquid-field';liquidField.setAttribute('aria-hidden','true');
-        document.querySelector('.colour')?.prepend(liquidField);
-        const colourTl=gsap.timeline({scrollTrigger:{trigger:'.colour',start:'top top',end:'+=86%',pin:true,pinSpacing:true,scrub:1.1,anticipatePin:1,refreshPriority:7,invalidateOnRefresh:true}});
-        colourTl
-          .fromTo(liquidField,{clipPath:'circle(0% at 82% 48%)',scale:.55},{clipPath:'circle(90% at 82% 48%)',scale:1.25,ease:'none'},0)
-          .fromTo('#liquid-displace',{attr:{scale:34}},{attr:{scale:0},ease:'none'},0)
-          .fromTo('.colour h2',{clipPath:'inset(0 0 100% 0)',y:56,skewY:5},{clipPath:'inset(0 0 0% 0)',y:0,skewY:0,ease:'none'},.12)
-          .fromTo('.colour-row',{x:100,opacity:0,clipPath:'inset(0 0 0 100%)'},{x:0,opacity:1,clipPath:'inset(0 0 0 0)',ease:'none'},.36)
-          .fromTo('.colour-blocks i',{scaleY:.12,transformOrigin:'bottom'},{scaleY:1,stagger:.12,ease:'none'},.48);
-
-        const finaleTl=gsap.timeline({scrollTrigger:{trigger:'.final',start:'top top',end:'+=72%',pin:true,pinSpacing:true,scrub:1,anticipatePin:1,refreshPriority:6,invalidateOnRefresh:true}});
-        finaleTl
-          .fromTo('.final h2 span:first-child',{clipPath:'inset(0 100% 0 0)',x:-100},{clipPath:'inset(0 0% 0 0)',x:0,ease:'none'},0)
-          .fromTo('.final h2 span:last-child',{clipPath:'inset(0 0 0 100%)',x:100},{clipPath:'inset(0 0 0 0)',x:0,ease:'none'},.2)
-          .fromTo('.final-bottom',{y:70,opacity:0},{y:0,opacity:1,ease:'none'},.45)
-          .to('.final h2',{scale:1.035,rotation:-1.2,ease:'none'},.72);
-        return ()=>liquidField.remove();
-      });
-
-      media.add('(max-width: 760px)',()=>{
-        gsap.from('.hero h1 span:not(.outline)',{clipPath:'inset(0 100% 0 0)',x:-18,opacity:0,duration:.9,stagger:.12,ease:'power3.out',delay:.1});
-        gsap.fromTo('.manifesto h2',{clipPath:'inset(0 100% 0 0)',x:-32},{clipPath:'inset(0 0 0 0)',x:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.manifesto',start:'top 74%',once:true}});
-        gsap.utils.toArray('.anatomy-card').forEach((card,i)=>gsap.fromTo(card,{x:i%2?48:-48,rotation:i%2?3:-3,opacity:0},{x:0,rotation:0,opacity:1,duration:.8,ease:'power3.out',scrollTrigger:{trigger:card,start:'top 86%',once:true}}));
-        gsap.fromTo('.colour h2',{clipPath:'circle(0% at 0% 100%)',scale:.88},{clipPath:'circle(150% at 0% 100%)',scale:1,duration:1.1,ease:'power2.out',scrollTrigger:{trigger:'.colour',start:'top 70%',once:true}});
-        gsap.fromTo('.final h2 span:first-child',{x:-70,opacity:0},{x:0,opacity:1,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'.final',start:'top 72%',once:true}});
-        gsap.fromTo('.final h2 span:last-child',{x:70,opacity:0},{x:0,opacity:1,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'.final',start:'top 72%',once:true}});
-      });
-
-      gsap.utils.toArray('section[data-chapter]').forEach((section,i)=>ScrollTrigger.create({
-        trigger:section,start:'top 52%',end:'bottom 48%',refreshPriority:1,
-        onEnter:()=>setChapter(i),onEnterBack:()=>setChapter(i),
-        onRefresh:self=>{if(self.isActive)setChapter(i);}
-      }));
-      const refresh=()=>ScrollTrigger.refresh();
-      window.addEventListener('load',refresh,{once:true});
-      if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refresh).catch(()=>{});
-    }
-    initScene();initMotion();
-    if(reduced){document.documentElement.style.scrollBehavior='auto';}
-  })();
-  </script>
+<div class="chapter-progress" aria-hidden="true"></div><div class="noise" aria-hidden="true"></div>
+<header class="topbar"><a class="wordmark" href="#top" aria-label="KASANE home"><img src="/kasane-logo.svg" alt="KASANE — Stories in layers"></a><nav class="top-right"><a href="#story">STUDIO</a><a href="#anatomy">PROCESS</a><a href="#contact">CONTACT ↗</a><span class="jp" lang="ja">東京 / 001</span></nav></header>
+<nav class="fixed-index" aria-label="Story chapters"><a href="#top" class="active" aria-label="Introduction"></a><a href="#story" aria-label="Belief"></a><a href="#anatomy" aria-label="Method"></a><a href="#colour" aria-label="Visual language"></a><a href="#contact" aria-label="Contact"></a></nav>
+<div class="scene-dock" id="scene-dock" aria-label="Interactive three-dimensional KASANE sculpture"><canvas id="scene-canvas"></canvas><div class="scene-fallback" aria-hidden="true">K</div><div class="scene-caption">OBJECT STUDY 001 — MOVE TO EXPLORE</div></div>
+<main id="top">
+<section class="hero" data-chapter="0">
+<div class="hero-copy"><p class="eyebrow">INDEPENDENT DIGITAL STORY STUDIO · 001</p><h1><span>Make</span><span>meaning</span><span>move.</span></h1></div>
+<p class="hero-intro">KASANE turns thoughtful products and ambitious ideas into immersive digital stories — through strategy, design, motion and interactive 3D.</p>
+<div class="hero-meta"><div>WHAT WE DO<strong>DESIGN / MOTION / 3D</strong></div><div>HOW WE THINK<strong>STORIES IN LAYERS</strong></div></div><div class="hero-stamp">重ねる<br>IDEAS<br>INTO FORM</div><div class="scroll-cue">SCROLL TO EXPLORE <i></i></div><span class="jp-vertical" lang="ja">形に、物語を。</span>
+</section>
+<section class="chapter manifesto" id="story" data-chapter="1"><div class="chapter-head"><span class="chapter-no">01 / BELIEF</span><span class="chapter-kicker">CLARITY BEFORE COMPLEXITY</span></div><h2>Every good story<br>begins with a <em>why.</em></h2><p class="chapter-copy">We find the idea worth remembering, then build the digital experience around it. Less noise. More meaning. Design with a point of view.</p><div class="manifesto-mark" aria-hidden="true">間</div><span class="jp-vertical" lang="ja">余白は、意味をつくる。</span></section>
+<section class="chapter anatomy" id="anatomy" data-chapter="2"><div class="chapter-head"><span class="chapter-no">02 / OUR METHOD</span><span class="chapter-kicker">FROM FIRST THOUGHT TO FINAL FRAME</span></div><div class="anatomy-intro"><h2>One idea.<br><em>Many dimensions.</em></h2><p>FOUR LAYERS.<br>ONE COHERENT EXPERIENCE.<br>SCROLL SIDEWAYS TO EXPLORE.</p></div><div class="anatomy-window"><div class="anatomy-track"><article class="anatomy-card"><span class="num">01 — STRATEGY / 構想</span><div><h3>Find the signal.</h3><p>Positioning, narrative and a clear reason for people to care.</p></div></article><article class="anatomy-card"><span class="num">02 — DESIGN / 造形</span><div><h3>Give it form.</h3><p>A distinct visual language, precise typography and considered interaction.</p></div></article><article class="anatomy-card"><span class="num">03 — DIMENSION / 動き</span><div><h3>Make it move.</h3><p>3D, motion and scroll-led storytelling that make the idea tangible.</p></div></article><article class="anatomy-card"><span class="num">04 — EXPERIENCE / 体験</span><div><h3>Make it matter.</h3><p>A coherent experience that gives every interaction a purpose.</p></div></article></div></div><div class="track-hint"><span>DRAG THE STORY →</span><span>01 — 04</span></div><span class="jp-vertical" lang="ja">構想 · 造形 · 動き</span></section>
+<section class="chapter colour" id="colour" data-chapter="3"><div class="chapter-head"><span class="chapter-no">03 / OUR LANGUAGE</span><span class="chapter-kicker">A SYSTEM WITH ROOM TO FEEL</span></div><h2>Distinct<br>by design.<br><em>Never by noise.</em></h2><div class="colour-side"><p>A FLEXIBLE VISUAL SYSTEM.<br>BUILT AROUND YOUR IDEA.<br><br>IDENTITY / RECOGNITION<br>MOTION / RHYTHM<br>INTERACTION / DISCOVERY</p><div class="colour-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div><span class="jp-vertical" lang="ja">色 · 余白 · 動き</span></section>
+<section class="chapter final" id="contact" data-chapter="4"><div class="chapter-head"><span class="chapter-no">04 / BEGIN</span><span class="chapter-kicker">YOUR IDEA, WITH ROOM TO GROW</span></div><h2><span>Have a story?</span><span>Let it unfold.</span></h2><div class="final-bottom"><p>NEW BRAND / NEW PRODUCT / NEW PERSPECTIVE.<br>LET'S MAKE SOMETHING THAT STAYS WITH PEOPLE.</p><a class="cta" href="mailto:hello@kasane.studio?subject=Start%20a%20KASANE%20project">TELL US ABOUT IT <b>↗</b></a></div><span class="jp-vertical" lang="ja">次の物語へ</span></section>
+</main>
+<footer><span>KASANE — STORIES IN LAYERS</span><span>INDEPENDENT DIGITAL STUDIO / 2026</span><span lang="ja">東京から、どこへでも</span></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(()=> {
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const dock=document.getElementById('scene-dock'),canvas=document.getElementById('scene-canvas'),progress=document.querySelector('.chapter-progress'),dots=[...document.querySelectorAll('.fixed-index a')];
+let renderer,scene,camera,root,raf=0,scrollProgress=0,pointerX=0,pointerY=0,mouseX=0,mouseY=0;
+const isMobile=matchMedia('(max-width:760px)').matches;
+const damp=(a,b,t)=>a+(b-a)*t;
+function init3D(){
+ if(!window.THREE){dock.classList.add('failed');return}
+ try{
+  const THREE=window.THREE;
+  renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.setClearColor(0x000000,0);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
+  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,100);camera.position.set(0,0,isMobile?10.8:8.2);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x47433c,2.0));
+  const key=new THREE.DirectionalLight(0xfff1d6,4.2);key.position.set(-4,5,7);scene.add(key);
+  const fill=new THREE.DirectionalLight(0x315cff,2.7);fill.position.set(5,1,4);scene.add(fill);
+  const rim=new THREE.DirectionalLight(0xf04432,3.1);rim.position.set(1,4,-5);scene.add(rim);
+  const mat=(color,metalness=.2,roughness=.28)=>new THREE.MeshStandardMaterial({color,metalness,roughness});
+  const ivory=mat(0xe6e1d4,.32,.25),ink=mat(0x171815,.42,.3),red=mat(0xf04432,.28,.24),blue=mat(0x234de8,.38,.22),lime=mat(0xc9f23b,.12,.32),chrome=mat(0xbfc4c5,.85,.2);
+  root=new THREE.Group();scene.add(root);
+  const sculpture=new THREE.Group();root.add(sculpture);
+  function block(w,h,d,material,x,y,z,bevel=.07){
+   const shape=new THREE.Shape();const r=Math.min(bevel,w*.18,h*.18);
+   shape.moveTo(-w/2+r,-h/2);shape.lineTo(w/2-r,-h/2);shape.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r);shape.lineTo(w/2,h/2-r);shape.quadraticCurveTo(w/2,h/2,w/2-r,h/2);shape.lineTo(-w/2+r,h/2);shape.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r);shape.lineTo(-w/2,-h/2+r);shape.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2);
+   const depth=Math.max(.02,d-.08);const geo=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:Math.min(.035,depth*.18),bevelThickness:.035,curveSegments:8});geo.translate(0,0,-depth/2);
+   const mesh=new THREE.Mesh(geo,material);mesh.position.set(x,y,z);mesh.castShadow=false;mesh.receiveShadow=false;sculpture.add(mesh);return mesh;
+  }
+  const back=block(2.5,3.35,.22,ink,0,0,-.32,.16);
+  const plate=block(2.34,3.18,.16,ivory,0,0,-.13,.14);
+  const inset=block(1.92,2.7,.12,ink,0,0,.015,.12);
+  const face=block(1.72,2.48,.08,ivory,0,0,.12,.1);
+  const spine=block(.18,1.75,.12,red,-.47,0,.22,.05);
+  const upper=block(.18,1.15,.12,blue,.03,.36,.22,.05);upper.rotation.z=-.66;
+  const lower=block(.18,1.15,.12,lime,.03,-.36,.22,.05);lower.rotation.z=.66;
+  const rimGeo=new THREE.TorusGeometry(1.88,.018,10,128),ring=new THREE.Mesh(rimGeo,chrome);ring.rotation.set(1.05,.12,.22);ring.position.z=-.48;root.add(ring);
+  const ring2=new THREE.Mesh(new THREE.TorusGeometry(2.12,.009,8,128),red);ring2.rotation.set(.3,.9,-.35);ring2.position.z=-.5;root.add(ring2);
+  const orbitBits=new THREE.Group();root.add(orbitBits);
+  for(let i=0;i<8;i++){const a=i/8*Math.PI*2;const cube=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,.12),i%2?blue:lime);cube.position.set(Math.cos(a)*2.22,Math.sin(a)*2.22,Math.sin(a*2)*.18);cube.rotation.set(a*.4,a,a*.5);orbitBits.add(cube)}
+  const ground=new THREE.Mesh(new THREE.CircleGeometry(2.45,64),new THREE.MeshBasicMaterial({color:0x171815,transparent:true,opacity:.055,depthWrite:false}));ground.scale.set(1,.34,1);ground.position.set(0,-2.08,-.8);ground.rotation.x=-.15;scene.add(ground);
+  const explodeParts=[back,plate,inset,face,spine,upper,lower];
+  const assembled=explodeParts.map(m=>m.position.clone());
+  const resize=()=>{const w=Math.max(1,innerWidth),h=Math.max(1,innerHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
+  resize();addEventListener('resize',resize,{passive:true});
+  const pointerMove=e=>{pointerX=(e.clientX/innerWidth-.5)*2;pointerY=(e.clientY/innerHeight-.5)*2};addEventListener('pointermove',pointerMove,{passive:true});
+  let last=0;
+  const tick=now=>{raf=requestAnimationFrame(tick);if(now-last<30&&!reduced)return;last=now;
+   mouseX=damp(mouseX,pointerX,.055);mouseY=damp(mouseY,pointerY,.055);
+   const p=scrollProgress;
+   root.rotation.y=damp(root.rotation.y,mouseX*.24+Math.sin(p*Math.PI*2)*.14,.055);
+   root.rotation.x=damp(root.rotation.x,-mouseY*.16+Math.sin(p*Math.PI)*.07,.055);
+   root.rotation.z=damp(root.rotation.z,Math.sin(p*Math.PI*2)*.035,.04);
+   root.position.y=damp(root.position.y,Math.sin(p*Math.PI*4)*.12,.05);
+   const scale=isMobile?.78:1.02;root.scale.setScalar(damp(root.scale.x,scale,.05));
+   ring.rotation.y+=.0015;ring.rotation.z+=.0008;ring2.rotation.x-=.0012;orbitBits.rotation.y+=.002;
+   const spread=Math.sin(Math.min(1,Math.max(0,(p-.18)/.64))*Math.PI)*.62;
+   explodeParts.forEach((m,i)=>{const base=assembled[i],dir=[-.8,-.5,-.25,.15,-.95,.65,.65][i];m.position.x=damp(m.position.x,base.x+dir*spread,.075);m.position.y=damp(m.position.y,base.y+(i<4?([-.55,-.25,.2,.45][i]):(i===4?0:.25))*spread,.075);m.position.z=damp(m.position.z,base.z+(i<4?-1:1)*spread,.075)});
+   camera.position.z=damp(camera.position.z,(isMobile?10.8:8.2)-Math.sin(p*Math.PI)*.55,.045);camera.lookAt(0,0,0);renderer.render(scene,camera);
+  };
+  raf=requestAnimationFrame(tick);addEventListener('pagehide',()=>cancelAnimationFrame(raf),{once:true});
+ }catch(err){console.error('KASANE WebGL scene failed',err);dock.classList.add('failed')}
+}
+function initMotion(){
+ if(!window.gsap||!window.ScrollTrigger)return;
+ gsap.registerPlugin(ScrollTrigger);
+ const sections=gsap.utils.toArray('section[data-chapter]');
+ gsap.to(progress,{scaleX:1,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.35}});
+ sections.forEach((section,i)=>ScrollTrigger.create({trigger:section,start:'top 52%',end:'bottom 48%',onEnter:()=>{dots.forEach((d,j)=>d.classList.toggle('active',j===i))},onEnterBack:()=>{dots.forEach((d,j)=>d.classList.toggle('active',j===i))}}));
+ if(reduced){sections.forEach(s=>s.querySelectorAll('.chapter-head,h2,.chapter-copy,.anatomy-card,.colour-bars i,.final-bottom').forEach(el=>el.style.opacity=1));return}
+ const desktop=gsap.matchMedia();
+ desktop.add('(min-width: 761px)',()=>{
+  const hero=gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=95%',pin:true,pinSpacing:true,scrub:.65,anticipatePin:1,invalidateOnRefresh:true}});
+  hero.to('.hero h1 span:nth-child(1)',{xPercent:-12,yPercent:-35,opacity:.12,ease:'none'},0).to('.hero h1 span:nth-child(2)',{xPercent:16,yPercent:12,opacity:.2,ease:'none'},0).to('.hero h1 span:nth-child(3)',{xPercent:-8,yPercent:35,opacity:.12,ease:'none'},0).to('.hero-intro',{clipPath:'inset(0 0 100% 0)',y:-25,opacity:0,ease:'none'},.25);
+  const belief=gsap.timeline({scrollTrigger:{trigger:'.manifesto',start:'top top',end:'+=75%',pin:true,pinSpacing:true,scrub:.7,anticipatePin:1}});
+  belief.fromTo('.manifesto h2',{clipPath:'inset(0 100% 0 0)',x:-70},{clipPath:'inset(0 0 0 0)',x:0,ease:'none'},0).fromTo('.manifesto-mark',{scale:.25,rotation:-24,opacity:0},{scale:1,rotation:0,opacity:1,ease:'none'},.2).fromTo('.manifesto .chapter-copy',{clipPath:'inset(100% 0 0 0)',y:45,opacity:0},{clipPath:'inset(0 0 0 0)',y:0,opacity:.75,ease:'none'},.38);
+  const track=document.querySelector('.anatomy-track'),distance=()=>Math.max(0,track.scrollWidth-innerWidth+2*parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gutter')));
+  const method=gsap.timeline({scrollTrigger:{trigger:'.anatomy',start:'top top',end:()=>'+='+Math.max(distance(),innerWidth*.85),pin:true,pinSpacing:true,scrub:.7,anticipatePin:1,invalidateOnRefresh:true}});
+  method.to(track,{x:()=>-distance(),ease:'none'},0).from('.anatomy-card',{y:65,opacity:.25,rotateY:-10,stagger:.08,ease:'none'},0);
+  const colour=gsap.timeline({scrollTrigger:{trigger:'.colour',start:'top top',end:'+=82%',pin:true,pinSpacing:true,scrub:.7,anticipatePin:1}});
+  colour.fromTo('.colour h2',{clipPath:'inset(0 0 100% 0)',y:65},{clipPath:'inset(0 0 0 0)',y:0,ease:'none'},0).fromTo('.colour-side',{clipPath:'inset(0 0 0 100%)',x:70,opacity:0},{clipPath:'inset(0 0 0 0)',x:0,opacity:1,ease:'none'},.25).fromTo('.colour-bars i',{scaleY:.04},{scaleY:1,stagger:.12,ease:'none'},.4);
+  const end=gsap.timeline({scrollTrigger:{trigger:'.final',start:'top top',end:'+=70%',pin:true,pinSpacing:true,scrub:.7,anticipatePin:1}});
+  end.fromTo('.final h2 span:first-child',{clipPath:'inset(0 100% 0 0)',x:-90},{clipPath:'inset(0 0 0 0)',x:0,ease:'none'},0).fromTo('.final h2 span:last-child',{clipPath:'inset(0 0 0 100%)',x:90},{clipPath:'inset(0 0 0 0)',x:0,ease:'none'},.18).fromTo('.final-bottom',{y:65,opacity:0},{y:0,opacity:1,ease:'none'},.42);
+ });
+ desktop.add('(max-width: 760px)',()=>{
+  gsap.utils.toArray('.hero h1 span').forEach((el,i)=>gsap.fromTo(el,{x:i%2?35:-35,opacity:0},{x:0,opacity:1,duration:.85,delay:i*.1,ease:'power3.out'}));
+  gsap.utils.toArray('.chapter-head,h2,.chapter-copy,.anatomy-card,.colour-bars i,.final-bottom').forEach((el,i)=>gsap.fromTo(el,{y:28,opacity:0},{y:0,opacity:1,duration:.7,delay:(i%3)*.05,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
+ });
+ ScrollTrigger.refresh();
+ addEventListener('load',()=>ScrollTrigger.refresh(),{once:true});
+ if(document.fonts?.ready)document.fonts.ready.then(()=>ScrollTrigger.refresh()).catch(()=>{});
+}
+function bindScroll(){const sections=[...document.querySelectorAll('section[data-chapter]')];const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;scrollProgress=max>0?scrollY/max:0};addEventListener('scroll',update,{passive:true});update();if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){const i=sections.indexOf(e.target);if(i>=0)dots.forEach((d,j)=>d.classList.toggle('active',i===j))}}),{threshold:.35});sections.forEach(s=>io.observe(s))}}
+init3D();initMotion();bindScroll();
+})();
+</script>
 </body>
 </html>
