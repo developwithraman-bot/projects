@@ -27,7 +27,7 @@
                 overflow: hidden !important;
                 background: #050506 !important;
             }
-            body > *:not(#c):not(#edge-ui):not(#scene-controls):not(#export-panel):not(#drop) {
+            body > *:not(#c):not(#starfield):not(#edge-ui):not(#scene-controls):not(#export-panel):not(#drop) {
                 display: none !important;
             }
             #c {
@@ -272,6 +272,7 @@
                 #edge-ui .edge-note { left: 18px; bottom: max(18px, env(safe-area-inset-bottom)); font-size: 7px; }
                 #edge-ui .edge-note small { margin-top:8px; padding:7px 9px 7px 7px; gap:8px; font-size:7px; letter-spacing:.13em; }
                 #edge-ui .edge-note small kbd { width:20px; height:20px; font-size:10px; }
+                #mobile-upload { display:inline-flex; }
                 #export-panel { top:max(56px,calc(env(safe-area-inset-top) + 42px)); right:18px; }
                 #scene-controls::before { font-size:5px; }
                 #edge-ui .edge-index { right: 18px; bottom: max(18px, env(safe-area-inset-bottom)); font-size: 6px; }
@@ -307,6 +308,10 @@
                 border-color: rgba(16,16,18,.42);
                 background: rgba(244,244,241,.74);
             }
+            #starfield { position:fixed; z-index:2; inset:0; width:100vw; height:100dvh; pointer-events:none; opacity:.78; mix-blend-mode:screen; }
+            #mobile-upload { display:none; pointer-events:auto; align-items:center; justify-content:center; gap:9px; width:fit-content; margin-top:9px; padding:10px 13px; border:1px solid rgba(255,255,255,.34); border-left:2px solid rgba(255,255,255,.9); color:rgba(255,255,255,.94); background:rgba(255,255,255,.075); font:700 8px/1 "Manrope",sans-serif; letter-spacing:.2em; cursor:pointer; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+            #mobile-upload::before { content:"＋"; font-size:13px; font-weight:300; }
+            html[data-paper="light"] #mobile-upload { color:#101012; border-color:rgba(16,16,18,.3); border-left-color:#101012; background:rgba(16,16,18,.045); }
             #c {
                 position: fixed !important;
                 inset: 0 !important;
@@ -325,6 +330,7 @@
     <body>
 
     <canvas id="c" aria-label="PARALLAX: an interactive particle study of gravitational lensing. Drag to rotate, scroll to zoom."></canvas>
+    <canvas id="starfield" aria-hidden="true"></canvas>
     <div id="parallax-bg-wordmark" aria-hidden="true">PARALLAX</div>
     <div id="edge-ui" aria-hidden="true">
         <div class="edge-title">
@@ -337,6 +343,7 @@
             <span>LIGHT BENDS.</span>
             <span>TIME REMAINS.</span>
             <small><kbd>O</kbd><span>PRESS O TO CHANGE IMAGE</span></small>
+            <label id="mobile-upload" for="fileImg">UPLOAD IMAGE</label>
         </div>
         <div class="edge-index">LENSING STUDY&nbsp; / &nbsp;01</div>
     </div>
@@ -2163,50 +2170,49 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
         let depthMix = 1;
         let depthTarget = 1;
         let cameraTransition = null;
+        let cameraImpulse = 0;
         function recenterSceneView() {
             noteUserInteraction();
             const targetZoom = Math.max(qt.zoom, 1.22);
             if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-                qt.yaw = 0;
-                qt.pitch = 0;
-                qt.zoom = targetZoom;
-                cameraTransition = null;
+                qt.yaw = 0; qt.pitch = 0; qt.zoom = targetZoom;
+                cameraTransition = null; cameraImpulse = 0;
             } else {
                 cameraTransition = {
-                    start: performance.now(),
-                    yaw: qt.yaw,
-                    pitch: qt.pitch,
-                    zoom: qt.zoom,
-                    targetZoom
+                    start: performance.now(), yaw: qt.yaw, pitch: qt.pitch, zoom: qt.zoom,
+                    launchZoom: Math.min(1.62, Math.max(targetZoom + .12, qt.zoom + .32)), targetZoom
                 };
             }
-            Qt.s.length = 0;
-            Qt.last = null;
-            Qt.mark = null;
+            Qt.s.length = 0; Qt.last = null; Qt.mark = null;
             x.classList.remove("drag");
         }
         function updateSceneTransitions(timestamp, delta) {
             const depthBlend = 1 - Math.exp(-Math.min(.1, Math.max(0, delta)) * 6);
             depthMix += (depthTarget - depthMix) * depthBlend;
             if (Math.abs(depthTarget - depthMix) < .001) depthMix = depthTarget;
+            cameraImpulse = 0;
             if (!cameraTransition) return;
             const elapsed = Math.max(0, timestamp - cameraTransition.start);
-            const alignProgress = Math.min(1, elapsed / 1200);
+            const alignProgress = Math.min(1, elapsed / 650);
             const alignEase = 1 - Math.pow(1 - alignProgress, 3);
             qt.yaw = cameraTransition.yaw * (1 - alignEase);
             qt.pitch = cameraTransition.pitch * (1 - alignEase);
-            if (elapsed < 1200) {
+            if (elapsed < 650) {
                 qt.zoom = cameraTransition.zoom;
+            } else if (elapsed < 980) {
+                const launchProgress = Math.min(1, (elapsed - 650) / 330);
+                const launchEase = 1 - Math.pow(1 - launchProgress, 4);
+                qt.zoom = cameraTransition.zoom + (cameraTransition.launchZoom - cameraTransition.zoom) * launchEase;
+                cameraImpulse = Math.sin(Math.PI * launchProgress) * (1 - launchProgress * .25);
             } else {
-                const zoomProgress = Math.min(1, (elapsed - 1200) / 900);
-                const zoomEase = 1 - Math.pow(1 - zoomProgress, 3);
-                qt.zoom = cameraTransition.zoom + (cameraTransition.targetZoom - cameraTransition.zoom) * zoomEase;
+                const settleProgress = Math.min(1, (elapsed - 980) / 520);
+                const settleEase = settleProgress * settleProgress * (3 - 2 * settleProgress);
+                qt.zoom = cameraTransition.launchZoom + (cameraTransition.targetZoom - cameraTransition.launchZoom) * settleEase;
+                cameraImpulse = .16 * Math.sin(Math.PI * settleProgress) * (1 - settleProgress);
             }
-            if (elapsed >= 2100) {
-                qt.yaw = 0;
-                qt.pitch = 0;
-                qt.zoom = cameraTransition.targetZoom;
-                cameraTransition = null;
+            if (elapsed >= 1500) {
+                qt.yaw = 0; qt.pitch = 0; qt.zoom = cameraTransition.targetZoom;
+                cameraTransition = null; cameraImpulse = 0;
             }
         }
         function Jt(t, e, n) {
@@ -2932,6 +2938,44 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             n: 0,
             sum: 0
         };
+        // Quiet monochrome orbital field, rendered with the scene's own frame loop.
+        const starCanvas = document.getElementById("starfield");
+        const starContext = starCanvas && starCanvas.getContext("2d", { alpha:true });
+        const orbitalStars = Array.from({length:132},(_,i)=>({
+            angle:Math.random()*Math.PI*2, orbit:.12+Math.random()*.78,
+            speed:(.018+Math.random()*.052)*(i%2?1:-1), tilt:.35+Math.random()*.5,
+            size:.35+Math.random()*1.05, alpha:.16+Math.random()*.52, phase:Math.random()*Math.PI*2
+        }));
+        let starWidth=0, starHeight=0, starDpr=1;
+        function renderOrbitalField(timestamp) {
+            if(!starContext||!starCanvas)return;
+            const width=innerWidth,height=innerHeight,dpr=Math.min(2,devicePixelRatio||1);
+            if(width!==starWidth||height!==starHeight||dpr!==starDpr){
+                starWidth=width;starHeight=height;starDpr=dpr;
+                starCanvas.width=Math.floor(width*dpr);starCanvas.height=Math.floor(height*dpr);
+                starContext.setTransform(dpr,0,0,dpr,0,0);
+            }
+            const ctx=starContext;ctx.clearRect(0,0,width,height);
+            const reduced=matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const motionScale=reduced?.12:1,seconds=timestamp*.001,cx=width*.5,cy=height*.5;
+            ctx.save();ctx.translate(cx,cy);ctx.rotate(-.18);
+            for(const ring of [.24,.43,.66,.88]){
+                ctx.beginPath();ctx.ellipse(0,0,width*ring*.5,height*ring*.34,0,0,Math.PI*2);
+                ctx.strokeStyle="rgba(230,235,242,"+(.025+cameraImpulse*.035)+")";ctx.lineWidth=.7;ctx.stroke();
+            }
+            ctx.restore();
+            for(const star of orbitalStars){
+                const angle=star.angle+seconds*star.speed*motionScale;
+                const rx=width*star.orbit*.48,ry=height*star.orbit*.32*star.tilt;
+                const px=cx+Math.cos(angle)*rx,py=cy+Math.sin(angle)*ry;
+                const twinkle=.72+.28*Math.sin(seconds*1.15+star.phase);
+                const alpha=star.alpha*twinkle*(1+cameraImpulse*.35),streak=cameraImpulse*(5+star.orbit*19);
+                ctx.beginPath();ctx.moveTo(px-Math.sin(angle)*streak,py+Math.cos(angle)*streak*star.tilt);ctx.lineTo(px,py);
+                ctx.strokeStyle="rgba(238,242,248,"+(alpha*(.22+cameraImpulse*.55))+")";ctx.lineWidth=star.size*.55;ctx.stroke();
+                ctx.beginPath();ctx.arc(px,py,star.size*(1+cameraImpulse*.35),0,Math.PI*2);
+                ctx.fillStyle="rgba(246,248,252,"+alpha+")";ctx.fill();
+            }
+        }
         function ye(t) {
             Gt();
             const e = t / 1e3
@@ -2964,6 +3008,7 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
                 px: Bt,
                 M: Ut
             }),
+            renderOrbitalField(t),
             ie();
             {
                 const t = o("hud")
