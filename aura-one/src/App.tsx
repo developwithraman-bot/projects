@@ -339,17 +339,7 @@ export default function App() {
         </div>
         <section className="sculpture-experience" aria-label="Interactive marble sculpture">
           <div className="sculpture-heading"><span>THE IMMORTAL FORM</span><i>·</i><span>INTERACTIVE STUDY 01</span></div>
-          <div className="sculpture-stage" onPointerMove={(event) => {
-            if (event.pointerType === "touch") return;
-            const rect = event.currentTarget.getBoundingClientRect();
-            const x = (event.clientX - rect.left) / rect.width - .5;
-            const y = (event.clientY - rect.top) / rect.height - .5;
-            event.currentTarget.style.setProperty("--sculpture-tilt-x", String(-y * 3.5) + "deg");
-            event.currentTarget.style.setProperty("--sculpture-tilt-y", String(x * 4.5) + "deg");
-          }} onPointerLeave={(event) => {
-            event.currentTarget.style.setProperty("--sculpture-tilt-x", "0deg");
-            event.currentTarget.style.setProperty("--sculpture-tilt-y", "0deg");
-          }}>
+          <div className="sculpture-stage">
             <div className="sculpture-halo" />
             <ModelViewer ref={sculptureRef} className="roman-sculpture-model"
               src="https://www.innerscene.com/api/library/marble-bust-f5604fc9/download"
