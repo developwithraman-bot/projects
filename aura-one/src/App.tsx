@@ -6,10 +6,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const radialOrigins = [
-  { left: "17%", top: "27%" },
-  { left: "81%", top: "24%" },
-  { left: "26%", top: "78%" },
-  { left: "84%", top: "72%" }
+  { left: "22%", top: "34%" },
+  { left: "78%", top: "29%" },
+  { left: "31%", top: "73%" },
+  { left: "72%", top: "68%" }
 ];
 
 const gallery = [
