@@ -287,11 +287,13 @@ export default function App() {
                 }
               }}
             >
-              <div
-                className="scene-radial-orbit"
-                aria-hidden="true"
-                style={radialOrigins[index]}
-              />
+              {index === 1 && (
+                <div
+                  className="scene-radial-orbit"
+                  aria-hidden="true"
+                  style={radialOrigins[index]}
+                />
+              )}
               <div className="scene-flip-card">
                 <div className="folio-face folio-front" aria-hidden={selectedArtworkId === scene.id} inert={selectedArtworkId === scene.id}>
               <div className="scene-paper-stack" aria-hidden="true">
