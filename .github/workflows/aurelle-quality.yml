@@ -1,0 +1,35 @@
+name: AURELLE storefront quality gate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "aurelle/**"
+      - ".github/workflows/aurelle-quality.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "aurelle/**"
+      - ".github/workflows/aurelle-quality.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  storefront-check:
+    name: Validate AURELLE storefront
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: aurelle
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install storefront dependencies
+        run: npm install --no-audit --no-fund
+      - name: Run lint and TypeScript checks
+        run: npm run check
+      - name: Build Cloudflare Worker
+        run: npm run cf:build
