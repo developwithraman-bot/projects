@@ -19,8 +19,10 @@ assert.ok(html.includes("float edgeReflection=rim*"), "The glass must carry a re
 assert.ok(html.includes("uniform vec2 uPointer; uniform float uPointerActive;"), "The glass material must respond to pointer and touch interaction");
 assert.ok(html.includes("float pointerInfluence=exp(-dot(pointerDelta,pointerDelta)/7200.0)*uPointerActive"), "Pointer interaction must gently deform nearby glass surfaces");
 assert.ok(html.includes("float red=texture(uScene,uv+offset"), "The glass shader must use channel-separated refraction for dispersion");
-assert.ok(html.includes("float spectralEdge=clamp(rim*.2+innerRim*.13,0.0,.24)"), "Prismatic colour must stay edge-localized");
-assert.ok(html.includes("params[i+1]=1.0*dpr;params[i+2]=.34;params[i+3]=4.6*dpr;"), "Liquid-glass controls must have visible refraction, dispersion and a wider optical rim");
+assert.ok(html.includes("float spectralEdge=clamp(rim*.36+innerRim*.27,0.0,.5)"), "Saturated rainbow refraction must remain localized to the glass edges");
+assert.ok(html.includes("hsvToRgb(vec3(fract(hue),.92,1.0))"), "The glass must use vivid prismatic colour rather than a blue tint");
+assert.ok(html.includes("float bend=(3.8+17.0*edge+5.2*innerRim+ripple*2.0)*p.y"), "Liquid glass must visibly warp the scene");
+assert.ok(html.includes("params[i+1]=1.0*dpr;params[i+2]=.42;params[i+3]=6.2*dpr;"), "Liquid-glass controls must have stronger dispersion and a wider optical rim");
 assert.ok(html.includes("#scene-controls button { background:rgba(255,255,255,.075) !important;"), "Primary control buttons must have a visible translucent glass body");
 assert.ok(html.includes("background:rgba(255,255,255,.055) !important"), "Glass UI surfaces must remain completely transparent");
 assert.ok(html.includes("backdrop-filter:blur(9px) saturate(175%) !important"), "Glass UI must use a subtle clear material instead of a bare transparent outline");
@@ -46,7 +48,8 @@ assert.match(html, /id="export-ply"/, "The scene must offer a 3D point-cloud exp
 assert.ok(html.includes("format binary_little_endian 1.0"), "The 3D export must use a real binary PLY format");
 assert.match(html, /id="export-source"/, "The scene must offer downloadable conversion source code");
 assert.match(html, /String\.fromCharCode\(10\)/, "The downloaded source must begin with a valid HTML document boundary");
-assert.ok(html.includes('<kbd>O</kbd><span>PRESS O TO CHANGE IMAGE</span>'), "The image shortcut must be presented as a prominent key command");
+assert.ok(html.includes('<label id="mobile-upload" for="fileImg" role="button" tabindex="0" aria-label="Import an image">Import</label>'), "Mobile image import must be a single control beside export");
+assert.ok(!html.includes("PRESS O TO CHANGE IMAGE"), "The redundant mobile O-key prompt must be removed");
 assert.match(html, /DROP AN IMAGE TO BUILD ITS DEPTH/, "The scene must explain drag-and-drop image import");
 assert.match(html, /event\.key\.toLowerCase\(\) === "o"/, "The O shortcut must open the image picker");
 assert.ok(html.includes("body > *:not(#c):not(#starfield):not(#glass-overlay):not(#edge-ui):not(#scene-controls):not(#drop)"), "The scene, glass overlay, controls and active drop target must remain visible");
@@ -66,8 +69,8 @@ assert.match(html, /elapsed \/ 650/, "Recentering must align the camera before t
 assert.match(html, /elapsed - 650\) \/ 330/, "Recentering must create a short acceleration burst");
 assert.match(html, /launchZoom/, "Recentering must overshoot briefly like a takeoff before settling");
 assert.match(html, /elapsed - 980\) \/ 520/, "Recentering must ease out of the launch into its final camera distance");
-assert.match(html, /id="mobile-upload"/, "Mobile users must have a visible upload control");
-assert.match(html, /for="fileImg">UPLOAD IMAGE/, "The mobile upload control must open the native image picker");
+assert.match(html, /id="mobile-upload"[^>]*for="fileImg"/, "The unified import control must open the native image picker");
+assert.ok(html.indexOf('id="mobile-upload"') < html.indexOf('id="export-toggle"'), "Import must sit beside Export in the utility controls");
 assert.doesNotMatch(html, /--stage-b|Noto\+Serif\+TC|Gather Lite V15|body::after/, "Retired desktop layout and unused font/brand residue must stay removed");
 
 const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
