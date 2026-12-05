@@ -13,7 +13,7 @@ assert.doesNotMatch(html, /glass-overlay|PARALLAX clear Liquid Glass adaptation/
 
 assert.ok(html.includes('"IBM Plex Mono"'), "Mission-control labels must use a technical monospaced typeface");
 assert.ok(html.includes('bottom:calc(max(22px,env(safe-area-inset-bottom)) + 52px)'), "The bare import/export icons must sit above the bottom edge text");
-assert.ok(html.includes('border-radius:3px;') && html.includes('background:rgba(255,255,255,.025)') && html.includes('mix-blend-mode:difference;'), "Controls must use subtle monochrome surfaces blended against the live scene");
+assert.ok(html.includes("border:0!important;border-radius:0;outline:0;") && html.includes("background:transparent!important;box-shadow:none!important;") && html.includes("mix-blend-mode:difference;"), "Utility controls must remain bare monochrome icons without outlines, borders, fills or shadows");
 assert.ok(html.includes("rgba(255,255,255,.9)") && html.includes("rgba(20,20,20,.84)"), "Control icons must stay strictly monochrome in dark and light appearance");
 assert.ok(html.includes('id="scene-toggles"') && html.includes('id="depth-scene"'), "Depth and appearance controls must be grouped at the upper right");
 assert.ok(html.includes("#scene-toggles button") && html.includes("#theme-scene .theme-moon") && html.includes("#theme-scene .theme-sun"), "The top controls must use minimal monochrome SVG icons");
@@ -81,6 +81,7 @@ console.log("PARALLAX renderer smoke test passed.");
 assert.ok(html.includes("html, body, body * { cursor:none !important; }") && html.includes("#parallax-crosshair {") && !html.includes("#c { cursor:grab; }"), "One custom cursor must replace native cursors across the full interface");
 assert.ok(html.includes("parallax-crosshair-turn") && html.includes("rotate(360deg)") && html.includes("8s linear infinite"), "The cursor rotation must make a steady full revolution");
 assert.match(html, /#parallax-crosshair \{[^}]*width:40px;height:40px/s, "The custom cursor should be slightly larger");
+assert.ok(html.includes("#parallax-crosshair.hovered {transform:translate3d(-50%,-50%,0) scale(1.6);}") , "The cursor must enlarge clearly when hovering interactive controls");
 assert.ok(html.includes('viewBox="0 0 40 40"') && html.includes('d="M10.8 10.8L13.9 13.9 M29.2 10.8L26.1 13.9 M10.8 29.2L13.9 26.1 M29.2 29.2L26.1 26.1"'), "The four short independent strokes must pierce the ring at their midpoints and leave the centre open");
 assert.ok(html.includes('class="crosshair-hold-ring" cx="20" cy="20" r="9.35"') && html.includes('#parallax-crosshair.holding .crosshair-hold-ring {opacity:1;transform:scale(1);}'), "Holding must reveal an inner circle with 75 percent of the original ring area");
 assert.ok(html.includes('document.addEventListener("pointermove", move') && html.includes('cursor.classList.toggle("hovered", !!target?.closest(interactive))'), "The custom cursor must follow the pointer and enlarge over controls");
