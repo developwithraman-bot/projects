@@ -14,7 +14,7 @@ assert.doesNotMatch(html, /glass-overlay|PARALLAX clear Liquid Glass adaptation/
 assert.ok(html.includes('"IBM Plex Mono"'), "Mission-control labels must use a technical monospaced typeface");
 assert.ok(html.includes('bottom:calc(max(22px,env(safe-area-inset-bottom)) + 52px)'), "The bare import/export icons must sit above the bottom edge text");
 assert.ok(html.includes("border:0!important;border-radius:0;outline:0;") && html.includes("background:transparent!important;box-shadow:none!important;") && html.includes("mix-blend-mode:difference;"), "Utility controls must remain bare monochrome icons without outlines, borders, fills or shadows");
-assert.ok(html.includes("rgba(255,255,255,.9)") && html.includes("rgba(20,20,20,.84)"), "Control icons must stay strictly monochrome in dark and light appearance");
+assert.ok(html.includes("rgba(255,255,255,.9)") && html.includes("rgba(20,20,20,.9)"), "Control icons must stay strictly monochrome in dark and light appearance");
 assert.ok(html.includes('id="scene-toggles"') && html.includes('id="depth-scene"'), "Depth and appearance controls must be grouped at the upper right");
 assert.ok(html.includes("#scene-toggles button") && html.includes("#theme-scene .theme-moon") && html.includes("#theme-scene .theme-sun"), "The top controls must use minimal monochrome SVG icons");
 assert.doesNotMatch(html, /#scene-controls::before/, "The retired pseudo-label and its override must stay removed");
@@ -95,3 +95,7 @@ assert.strictEqual((html.match(/#scene-controls\s*\{/g) || []).length, 2, "The s
 assert.strictEqual((html.match(/#scene-toggles\s*\{/g) || []).length, 2, "The display control dock must have one base rule and one mobile override");
 assert.strictEqual((html.match(/#export-panel\s*\{/g) || []).length, 3, "The export panel must have one base rule, one light-mode override and one mobile override");
 assert.ok(!html.includes("cursor:var(--cur") && !html.includes("function ve()") && !html.includes("PARALLAX clear Liquid Glass adaptation"), "Unused cursor and overlay code must not ship");
+
+assert.ok(html.includes("#scene-controls button:focus-visible svg") && html.includes("drop-shadow(0 0 4px currentColor)"), "Keyboard focus must remain visible without restoring button chrome");
+assert.ok(html.includes('<section id="export-panel" aria-label="Export image and source" aria-hidden="true" inert>') && html.includes("exportPanel.inert = !open") && html.includes('exportPanel.setAttribute("aria-hidden", String(!open))'), "The closed export panel must be hidden from keyboard and assistive navigation");
+assert.ok(html.includes("active.matches?.(") && html.includes("target.closest("), "Global keyboard shortcuts must not hijack focused controls");
