@@ -2271,40 +2271,105 @@ html { scroll-behavior: smooth; }
 
 
 
-/* Radial light is staged behind each folio and blooms from a different off-centre origin. */
-.scene-visual { isolation: isolate; }
+
+/* Radial engravings: physically sit behind the folio, with an off-axis origin per chapter. */
+.scene-visual {
+  isolation: isolate;
+  overflow: visible !important;
+  outline: none;
+}
+.scene-visual:focus-visible {
+  outline: 1px solid rgba(229,195,143,.6);
+  outline-offset: 10px;
+}
 .scene-radial-orbit {
+  position: absolute !important;
+  display: block;
   z-index: 0 !important;
-  width: min(92%, 820px);
+  left: 50%;
+  top: 50%;
+  width: clamp(520px, 72vw, 1120px);
   aspect-ratio: 1;
   border-radius: 50%;
+  opacity: 0;
   pointer-events: none;
+  transform: translate(-50%, -50%) scale(.18);
+  transform-origin: center;
   background:
     repeating-conic-gradient(from 0deg,
-      transparent 0deg 4.2deg,
-      rgba(229,195,143,.25) 4.35deg 4.55deg,
-      transparent 4.7deg 9deg),
+      transparent 0deg 3.8deg,
+      rgba(229,195,143,.38) 4deg 4.22deg,
+      transparent 4.45deg 8deg),
     repeating-radial-gradient(circle,
-      transparent 0 34px,
-      rgba(229,195,143,.48) 35px 36px,
-      transparent 37px 72px),
-    radial-gradient(circle, rgba(229,195,143,.2), transparent 62%);
-  -webkit-mask-image: radial-gradient(circle, transparent 0 8%, #000 19% 62%, transparent 78%);
-  mask-image: radial-gradient(circle, transparent 0 8%, #000 19% 62%, transparent 78%);
+      transparent 0 38px,
+      rgba(229,195,143,.55) 39px 40px,
+      transparent 41px 78px),
+    radial-gradient(circle, rgba(229,195,143,.24), transparent 66%);
+  -webkit-mask-image: radial-gradient(circle, transparent 0 5%, #000 17% 64%, transparent 79%);
+  mask-image: radial-gradient(circle, transparent 0 5%, #000 17% 64%, transparent 79%);
   mix-blend-mode: screen;
-  filter: blur(.25px);
+  filter: drop-shadow(0 0 14px rgba(207,166,103,.14));
   will-change: transform, opacity;
 }
 .scene-flip-card { z-index: 1; }
+
+/* A more tactile double-sided folio: bevel, paper edge, and a softer weighted turn. */
+.scene-flip-card {
+  transform-origin: 50% 50%;
+  transition:
+    transform 1.12s cubic-bezier(.18,.78,.16,1),
+    box-shadow .8s cubic-bezier(.2,.7,.2,1);
+  box-shadow:
+    0 32px 76px rgba(0,0,0,.5),
+    0 8px 18px rgba(0,0,0,.26),
+    0 0 0 1px rgba(239,215,176,.12);
+  backface-visibility: visible;
+}
+.scene-visual.is-selected .scene-flip-card {
+  transform: rotateY(180deg) rotateZ(-.35deg);
+  box-shadow:
+    0 44px 100px rgba(0,0,0,.58),
+    0 14px 28px rgba(0,0,0,.34),
+    0 0 0 1px rgba(229,195,143,.24);
+}
+.folio-face {
+  border: 1px solid rgba(224,196,151,.26);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.folio-front {
+  box-shadow: inset 0 0 0 1px rgba(255,244,220,.08), inset 0 0 34px rgba(0,0,0,.16);
+}
+.folio-back {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,248,226,.72), transparent 58%),
+    repeating-linear-gradient(0deg, rgba(91,65,34,.025) 0 1px, transparent 1px 4px),
+    linear-gradient(145deg, #e9ddc5, #d5c5a7 56%, #c9b795);
+  box-shadow: inset 0 0 0 8px rgba(255,250,233,.16), inset 0 0 48px rgba(74,51,27,.12);
+  color: #352817;
+}
+.folio-back::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(92,66,37,.28);
+  pointer-events: none;
+}
+.folio-back-inner { position: relative; z-index: 2; }
+.folio-back-heading,
+.folio-back-footer { position: relative; z-index: 3; }
+.folio-back-footer a { position: relative; z-index: 4; }
+.folio-back-footer button { display: none !important; }
+.scene-scroll-cue { pointer-events: none; }
 @media (max-width: 760px) {
-  .scene-radial-orbit {
-    width: 112%;
-    background:
-      repeating-conic-gradient(from 0deg, transparent 0deg 5deg, rgba(229,195,143,.2) 5.2deg 5.45deg, transparent 5.7deg 10deg),
-      repeating-radial-gradient(circle, transparent 0 32px, rgba(229,195,143,.34) 33px 34px, transparent 35px 68px),
-      radial-gradient(circle, rgba(229,195,143,.13), transparent 64%);
-  }
+  .scene-visual { overflow: visible !important; }
+  .scene-radial-orbit { width: 132vw; }
+  .scene-flip-card { transition-duration: .95s; }
 }
 @media (prefers-reduced-motion: reduce) {
   .scene-radial-orbit { display: none !important; }
+  .scene-flip-card, .scene-visual.is-selected .scene-flip-card {
+    transition: none !important;
+    transform: none !important;
+  }
 }
