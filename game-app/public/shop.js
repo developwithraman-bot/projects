@@ -1,279 +1,376 @@
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.179.1/build/three.module.js";
+(() => {
+  "use strict";
 
-const canvas = document.querySelector("#product-canvas");
-const visual = document.querySelector(".product-visual");
-const story = document.querySelector(".story");
-const heroPanel = document.querySelector('[data-panel="hero"]');
-const chapters = [...document.querySelectorAll(".story-copy")];
-const progressBar = document.querySelector("#progress-bar");
-const chapterCount = document.querySelector("#chapter-count");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const THREE_URL = "https://cdn.jsdelivr.net/npm/three@0.179.1/build/three.module.js";
+  const root = document.documentElement;
+  const canvas = document.querySelector("#product-canvas");
+  const visual = document.querySelector(".product-visual");
+  const story = document.querySelector(".story");
+  const heroPanel = document.querySelector('[data-panel="hero"]');
+  const chapters = [...document.querySelectorAll(".story-copy")];
+  const progressBar = document.querySelector("#progress-bar");
+  const chapterCount = document.querySelector("#chapter-count");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const desktopLayout = window.matchMedia("(min-width: 901px)");
 
-let renderer;
-let scene;
-let camera;
-let product;
-let materialCore;
-let frame = 0;
-let resizeObserver;
-let scrollProgress = 0;
-let targetProgress = 0;
-let pointerX = 0;
-let pointerY = 0;
-let targetPointerX = 0;
-let targetPointerY = 0;
-let activePanel = -1;
+  let THREE = null;
+  let renderer = null;
+  let scene = null;
+  let camera = null;
+  let product = null;
+  let finishMaterial = null;
+  let raf = 0;
+  let resizeObserver = null;
+  let targetProgress = 0;
+  let currentProgress = 0;
+  let targetPointerX = 0;
+  let targetPointerY = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+  let activePanel = -2;
+  let desktopStoryEnabled = false;
 
-function makeProduct() {
-  const group = new THREE.Group();
-  const glassMaterial = new THREE.MeshPhysicalMaterial({
-    color: 0xf0ece3,
-    metalness: 0.04,
-    roughness: 0.17,
-    transmission: 0.22,
-    thickness: 0.42,
-    clearcoat: 1,
-    clearcoatRoughness: 0.12,
-    transparent: true,
-    opacity: 0.92,
-  });
-  const profile = [
-    new THREE.Vector2(0, -1.34),
-    new THREE.Vector2(0.68, -1.34),
-    new THREE.Vector2(0.79, -1.22),
-    new THREE.Vector2(0.82, -1.02),
-    new THREE.Vector2(0.82, 0.48),
-    new THREE.Vector2(0.78, 0.68),
-    new THREE.Vector2(0.64, 0.81),
-    new THREE.Vector2(0.33, 0.87),
-    new THREE.Vector2(0.3, 1.1),
-    new THREE.Vector2(0, 1.1),
-  ];
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
-  const vessel = new THREE.Mesh(new THREE.LatheGeometry(profile, 80), glassMaterial);
-  vessel.position.y = -0.08;
-  vessel.castShadow = true;
-  vessel.receiveShadow = true;
-  group.add(vessel);
-
-  materialCore = new THREE.MeshStandardMaterial({ color: 0xc7b59b, roughness: 0.24, metalness: 0.02 });
-  const core = new THREE.Mesh(new THREE.CylinderGeometry(0.755, 0.755, 1.42, 80, 1, true), materialCore);
-  core.position.y = -0.24;
-  group.add(core);
-
-  const collar = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.3, 0.3, 0.2, 64),
-    new THREE.MeshStandardMaterial({ color: 0xc8c5bd, metalness: 0.72, roughness: 0.23 }),
-  );
-  collar.position.y = 1.17;
-  group.add(collar);
-
-  const cap = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.33, 0.33, 0.4, 64),
-    new THREE.MeshStandardMaterial({ color: 0xd8d5cd, metalness: 0.72, roughness: 0.2 }),
-  );
-  cap.position.y = 1.47;
-  cap.castShadow = true;
-  group.add(cap);
-
-  const label = new THREE.Mesh(
-    new THREE.PlaneGeometry(1.17, 0.56),
-    new THREE.MeshStandardMaterial({ color: 0xf4f1e9, roughness: 0.88 }),
-  );
-  label.position.set(0, -0.12, 0.824);
-  group.add(label);
-
-  const rule = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.78, 0.012),
-    new THREE.MeshBasicMaterial({ color: 0xb8a78f }),
-  );
-  rule.position.set(0, -0.33, 0.83);
-  group.add(rule);
-
-  const base = new THREE.Mesh(
-    new THREE.CircleGeometry(1.05, 64),
-    new THREE.MeshBasicMaterial({ color: 0x77736b, transparent: true, opacity: 0.1, depthWrite: false }),
-  );
-  base.rotation.x = -Math.PI / 2;
-  base.scale.set(1.15, 0.52, 1);
-  base.position.y = -1.37;
-  group.add(base);
-
-  return group;
-}
-
-function initScene() {
-  if (!canvas || !window.WebGLRenderingContext) return false;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.1;
-
-    scene = new THREE.Scene();
-    camera = new THREE.PerspectiveCamera(34, 1, 0.1, 60);
-    camera.position.set(0, 0.08, 6.9);
-
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xd4cec3, 2.1));
-    const key = new THREE.DirectionalLight(0xffffff, 2.5);
-    key.position.set(4, 5, 5);
-    scene.add(key);
-    const rim = new THREE.DirectionalLight(0xe8e1d4, 1.45);
-    rim.position.set(-4, 1, -3);
-    scene.add(rim);
-    const top = new THREE.PointLight(0xffffff, 34, 18, 2);
-    top.position.set(0, 4, 2);
-    scene.add(top);
-
-    product = makeProduct();
-    scene.add(product);
-    resizeObserver = new ResizeObserver(resizeScene);
-    resizeObserver.observe(visual);
-    resizeScene();
-    visual?.classList.add("is-ready");
-    return true;
-  } catch (error) {
-    console.warn("EMBERFALL 3D scene unavailable; using the lightweight product fallback.", error);
-    canvas.hidden = true;
-    visual?.classList.remove("is-ready");
-    return false;
-  }
-}
-
-function resizeScene() {
-  if (!renderer || !camera || !visual) return;
-  const width = visual.clientWidth || window.innerWidth;
-  const height = visual.clientHeight || window.innerHeight;
-  camera.aspect = width / height;
-  camera.position.z = width < 760 ? 7.8 : 6.9;
-  camera.updateProjectionMatrix();
-  renderer.setSize(width, height, false);
-  if (product) {
-    const compact = width < 760;
-    product.scale.setScalar(compact ? 0.78 : 0.98);
-    product.position.x = compact ? 0 : 0.78;
-    product.position.y = compact ? -0.2 : -0.02;
-  }
-}
-
-function setActivePanel(next) {
-  if (next === activePanel) return;
-  activePanel = next;
-  heroPanel?.classList.toggle("is-active", next === -1);
-  chapters.forEach((panel, index) => panel.classList.toggle("is-active", index === next));
-  if (chapterCount) chapterCount.textContent = next < 0 ? "INTRODUCTION / 04" : "CHAPTER " + String(next + 1).padStart(2, "0") + " / 04";
-}
-
-function readScroll() {
-  if (!story || reduceMotion.matches) return;
-  const rect = story.getBoundingClientRect();
-  const distance = Math.max(1, story.offsetHeight - window.innerHeight);
-  targetProgress = THREE.MathUtils.clamp(-rect.top / distance, 0, 1);
-  const chapter = Math.floor(targetProgress * 5) - 1;
-  setActivePanel(chapter < 0 ? -1 : Math.min(3, chapter));
-  if (progressBar) progressBar.style.width = (targetProgress * 100) + "%";
-}
-
-function animate() {
-  frame = requestAnimationFrame(animate);
-  if (!renderer || !scene || !camera || !product) return;
-
-  if (reduceMotion.matches) {
-    scrollProgress = 0;
-    pointerX = 0;
-    pointerY = 0;
-  } else {
-    scrollProgress += (targetProgress - scrollProgress) * 0.085;
-    pointerX += (targetPointerX - pointerX) * 0.035;
-    pointerY += (targetPointerY - pointerY) * 0.035;
+  function roundedShape(width, height, radius) {
+    const x = -width / 2;
+    const y = -height / 2;
+    const shape = new THREE.Shape();
+    shape.moveTo(x + radius, y);
+    shape.lineTo(x + width - radius, y);
+    shape.quadraticCurveTo(x + width, y, x + width, y + radius);
+    shape.lineTo(x + width, y + height - radius);
+    shape.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+    shape.lineTo(x + radius, y + height);
+    shape.quadraticCurveTo(x, y + height, x, y + height - radius);
+    shape.lineTo(x, y + radius);
+    shape.quadraticCurveTo(x, y, x + radius, y);
+    return shape;
   }
 
-  product.rotation.y = scrollProgress * Math.PI * 2.05 + pointerX * 0.12;
-  product.rotation.x = 0.06 + Math.sin(scrollProgress * Math.PI * 2) * 0.06 + pointerY * 0.08;
-  const scale = 0.98 + Math.sin(scrollProgress * Math.PI) * 0.055;
-  product.scale.setScalar((window.innerWidth < 760 ? 0.78 : 0.98) * scale);
-  product.position.y = (window.innerWidth < 760 ? -0.2 : -0.02) + Math.sin(scrollProgress * Math.PI * 2) * 0.08;
-  renderer.render(scene, camera);
-}
+  function makeLabelTexture() {
+    const labelCanvas = document.createElement("canvas");
+    labelCanvas.width = 768;
+    labelCanvas.height = 420;
+    const context = labelCanvas.getContext("2d");
+    if (!context) return null;
 
-function onPointerMove(event) {
-  if (reduceMotion.matches || window.innerWidth < 760) return;
-  targetPointerX = (event.clientX / window.innerWidth - 0.5) * 2;
-  targetPointerY = (event.clientY / window.innerHeight - 0.5) * 2;
-}
+    context.fillStyle = "#eeeae1";
+    context.fillRect(0, 0, labelCanvas.width, labelCanvas.height);
+    context.strokeStyle = "#b6a78f";
+    context.lineWidth = 3;
+    context.strokeRect(18, 18, labelCanvas.width - 36, labelCanvas.height - 36);
 
-function initFinishPicker() {
-  const swatches = [...document.querySelectorAll(".swatch")];
-  const finishName = document.querySelector("#finish-name");
-  swatches.forEach((button) => {
-    button.addEventListener("click", () => {
-      swatches.forEach((swatch) => {
-        const selected = swatch === button;
-        swatch.classList.toggle("is-selected", selected);
-        swatch.setAttribute("aria-pressed", String(selected));
-      });
-      if (finishName) finishName.textContent = button.dataset.name || "Selected finish";
-      if (materialCore && button.dataset.tone) materialCore.color.set(button.dataset.tone);
+    context.fillStyle = "#49443b";
+    context.textAlign = "center";
+    context.font = "600 40px Arial, Helvetica, sans-serif";
+    context.fillText("E M B E R F A L L", labelCanvas.width / 2, 176);
+    context.fillStyle = "#9b8b73";
+    context.fillRect(250, 218, 268, 2);
+    context.fillStyle = "#696258";
+    context.font = "24px Arial, Helvetica, sans-serif";
+    context.fillText("OBJECT 001  /  PARFUM", labelCanvas.width / 2, 268);
+
+    const texture = new THREE.CanvasTexture(labelCanvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    return texture;
+  }
+
+  function makeProduct() {
+    const group = new THREE.Group();
+
+    const bodyGeometry = new THREE.ExtrudeGeometry(roundedShape(1.32, 2.34, 0.22), {
+      depth: 0.44,
+      steps: 1,
+      bevelEnabled: true,
+      bevelSegments: 8,
+      bevelThickness: 0.055,
+      bevelSize: 0.055,
+      curveSegments: 12,
     });
-  });
-}
+    bodyGeometry.translate(0, 0, -0.22);
 
-function initEnquiry() {
-  const form = document.querySelector("#enquiry-form");
-  const status = document.querySelector("#form-status");
-  form?.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (!form.reportValidity()) return;
-    const data = new FormData(form);
-    const name = String(data.get("name") || "").trim();
-    const email = String(data.get("email") || "").trim();
-    const message = String(data.get("message") || "").trim();
-    const draft = "EMBERFALL — OBJECT 001 ENQUIRY\n\nName: " + name + "\nEmail: " + email + "\n\n" + message;
-    try {
-      await navigator.clipboard.writeText(draft);
-      if (status) status.textContent = "Your enquiry has been copied. Paste it into your preferred email or message app to send.";
-    } catch {
-      if (status) status.textContent = "Clipboard access is unavailable in this browser. Select and copy your details manually; nothing has been sent.";
+    finishMaterial = new THREE.MeshPhysicalMaterial({
+      color: "#c7b59b",
+      roughness: 0.2,
+      metalness: 0.06,
+      clearcoat: 0.85,
+      clearcoatRoughness: 0.16,
+    });
+    const body = new THREE.Mesh(bodyGeometry, finishMaterial);
+    body.position.y = -0.08;
+    body.castShadow = true;
+    body.receiveShadow = true;
+    group.add(body);
+
+    const neck = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.255, 0.29, 0.22, 64),
+      new THREE.MeshStandardMaterial({ color: "#b8ad9a", metalness: 0.62, roughness: 0.3 }),
+    );
+    neck.position.y = 1.2;
+    group.add(neck);
+
+    const capGeometry = new THREE.ExtrudeGeometry(roundedShape(0.62, 0.48, 0.075), {
+      depth: 0.54,
+      steps: 1,
+      bevelEnabled: true,
+      bevelSegments: 6,
+      bevelThickness: 0.035,
+      bevelSize: 0.035,
+      curveSegments: 10,
+    });
+    capGeometry.translate(0, 0, -0.27);
+    const cap = new THREE.Mesh(
+      capGeometry,
+      new THREE.MeshPhysicalMaterial({
+        color: "#c6bda9",
+        metalness: 0.58,
+        roughness: 0.25,
+        clearcoat: 0.75,
+      }),
+    );
+    cap.position.y = 1.53;
+    cap.castShadow = true;
+    group.add(cap);
+
+    const labelTexture = makeLabelTexture();
+    if (labelTexture) {
+      const label = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.98, 0.54),
+        new THREE.MeshBasicMaterial({ map: labelTexture, toneMapped: false }),
+      );
+      label.position.set(0, -0.16, 0.282);
+      group.add(label);
     }
-  });
-}
 
-function onMotionPreferenceChange() {
-  if (reduceMotion.matches) {
-    cancelAnimationFrame(frame);
-    targetProgress = 0;
-    scrollProgress = 0;
-    pointerX = 0;
-    pointerY = 0;
-    setActivePanel(-1);
-    if (progressBar) progressBar.style.width = "0%";
-    if (renderer && scene && camera) renderer.render(scene, camera);
-  } else {
-    readScroll();
-    cancelAnimationFrame(frame);
-    animate();
+    const lowerBand = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.55, 0.55, 0.035, 64),
+      new THREE.MeshStandardMaterial({ color: "#aa9a80", metalness: 0.64, roughness: 0.3 }),
+    );
+    lowerBand.position.y = -1.19;
+    group.add(lowerBand);
+
+    const shadow = new THREE.Mesh(
+      new THREE.CircleGeometry(1.08, 64),
+      new THREE.MeshBasicMaterial({ color: "#6e6a62", transparent: true, opacity: 0.13, depthWrite: false }),
+    );
+    shadow.rotation.x = -Math.PI / 2;
+    shadow.scale.set(1.45, 0.55, 1);
+    shadow.position.y = -1.23;
+    group.add(shadow);
+
+    return group;
   }
-}
 
-if (initScene()) {
+  function setActivePanel(next) {
+    if (next === activePanel) return;
+    activePanel = next;
+    heroPanel?.classList.toggle("is-active", next === -1);
+    chapters.forEach((panel, index) => panel.classList.toggle("is-active", index === next));
+    if (chapterCount) {
+      chapterCount.textContent = next < 0
+        ? "INTRODUCTION / 04"
+        : "CHAPTER " + String(next + 1).padStart(2, "0") + " / 04";
+    }
+  }
+
+  function updateLayoutMode() {
+    const enabled = desktopLayout.matches && !reducedMotion.matches;
+    desktopStoryEnabled = enabled;
+    root.classList.toggle("js-desktop-story", enabled);
+    if (enabled) {
+      readScroll();
+    } else {
+      setActivePanel(-1);
+      if (progressBar) progressBar.style.width = "0%";
+    }
+    resizeScene();
+  }
+
+  function readScroll() {
+    if (!story) return;
+
+    if (desktopStoryEnabled) {
+      const travel = Math.max(1, story.offsetHeight - window.innerHeight);
+      targetProgress = clamp((window.scrollY - story.offsetTop) / travel, 0, 1);
+      const chapter = targetProgress < 0.14
+        ? -1
+        : Math.min(3, Math.floor((targetProgress - 0.14) / 0.215));
+      setActivePanel(chapter);
+    } else {
+      const bounds = story.getBoundingClientRect();
+      targetProgress = clamp(
+        (window.innerHeight - bounds.top) / Math.max(1, bounds.height + window.innerHeight),
+        0,
+        1,
+      );
+    }
+
+    if (progressBar) progressBar.style.width = (targetProgress * 100) + "%";
+  }
+
+  function resizeScene() {
+    if (!renderer || !camera || !visual) return;
+    const width = Math.max(1, visual.clientWidth || window.innerWidth);
+    const height = Math.max(1, visual.clientHeight || window.innerHeight);
+    const compact = width <= 900;
+
+    camera.aspect = width / height;
+    camera.position.set(0, 0.05, compact ? 8.9 : 7.6);
+    camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, compact ? 1.2 : 1.45));
+    renderer.setSize(width, height, false);
+
+    if (product) {
+      product.scale.setScalar(compact ? 0.88 : 1.0);
+      product.position.set(compact ? 0 : 1.45, compact ? -0.06 : -0.04, 0);
+    }
+    if (reducedMotion.matches && renderer && scene && camera) renderer.render(scene, camera);
+  }
+
+  function renderLoop() {
+    raf = window.requestAnimationFrame(renderLoop);
+    if (!renderer || !scene || !camera || !product) return;
+
+    currentProgress += (targetProgress - currentProgress) * 0.075;
+    pointerX += (targetPointerX - pointerX) * 0.04;
+    pointerY += (targetPointerY - pointerY) * 0.04;
+
+    if (!reducedMotion.matches) {
+      product.rotation.y = currentProgress * Math.PI * 1.8 + pointerX * 0.08;
+      product.rotation.x = 0.035 + pointerY * 0.045;
+      product.position.y = (desktopStoryEnabled ? -0.04 : -0.06) + Math.sin(currentProgress * Math.PI * 2) * 0.035;
+    }
+    renderer.render(scene, camera);
+  }
+
+  async function initThreeScene() {
+    if (!canvas || !window.WebGLRenderingContext) return;
+
+    try {
+      // Load Three.js after scroll, layout and fallback behaviour are already live.
+      THREE = await import(THREE_URL);
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: "high-performance",
+      });
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
+
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
+      camera.position.set(0, 0.05, 7.6);
+
+      scene.add(new THREE.HemisphereLight(0xffffff, 0xd2c9bb, 2.0));
+      const key = new THREE.DirectionalLight(0xffffff, 2.7);
+      key.position.set(4, 5, 6);
+      scene.add(key);
+      const fill = new THREE.DirectionalLight(0xf1e7d5, 1.25);
+      fill.position.set(-4, 1, 3);
+      scene.add(fill);
+      const rim = new THREE.DirectionalLight(0xffffff, 1.6);
+      rim.position.set(1, 3, -4);
+      scene.add(rim);
+
+      product = makeProduct();
+      scene.add(product);
+      resizeScene();
+      visual?.classList.add("is-ready");
+
+      if (reducedMotion.matches) renderer.render(scene, camera);
+      else renderLoop();
+    } catch (error) {
+      console.warn("EMBERFALL 3D model unavailable; retaining the CSS product fallback.", error);
+      visual?.classList.remove("is-ready");
+      if (canvas) canvas.hidden = true;
+    }
+  }
+
+  function onPointerMove(event) {
+    if (reducedMotion.matches || window.innerWidth <= 900) return;
+    targetPointerX = (event.clientX / window.innerWidth - 0.5) * 2;
+    targetPointerY = (event.clientY / window.innerHeight - 0.5) * 2;
+  }
+
+  function initFinishPicker() {
+    const swatches = [...document.querySelectorAll(".swatch")];
+    const finishName = document.querySelector("#finish-name");
+
+    swatches.forEach((button) => {
+      button.addEventListener("click", () => {
+        swatches.forEach((swatch) => {
+          const selected = swatch === button;
+          swatch.classList.toggle("is-selected", selected);
+          swatch.setAttribute("aria-pressed", String(selected));
+        });
+        if (finishName) finishName.textContent = button.dataset.name || "Selected finish";
+        if (finishMaterial && button.dataset.tone) finishMaterial.color.set(button.dataset.tone);
+      });
+    });
+  }
+
+  function initEnquiry() {
+    const form = document.querySelector("#enquiry-form");
+    const status = document.querySelector("#form-status");
+
+    form?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const data = new FormData(form);
+      const name = String(data.get("name") || "").trim();
+      const email = String(data.get("email") || "").trim();
+      const message = String(data.get("message") || "").trim();
+      const draft = "EMBERFALL — OBJECT 001 ENQUIRY\n\nName: " + name + "\nEmail: " + email + "\n\n" + message;
+
+      try {
+        await navigator.clipboard.writeText(draft);
+        if (status) status.textContent = "Your enquiry has been copied. Paste it into your preferred email or message app to send.";
+      } catch {
+        if (status) status.textContent = "Clipboard access is unavailable in this browser. Select and copy your details manually; nothing has been sent.";
+      }
+    });
+  }
+
+  function onMotionChange() {
+    updateLayoutMode();
+    readScroll();
+    if (renderer && scene && camera) {
+      if (reducedMotion.matches) {
+        cancelAnimationFrame(raf);
+        renderer.render(scene, camera);
+      } else if (!raf) {
+        renderLoop();
+      }
+    }
+  }
+
+  // Install ordinary page scrolling before attempting to load the optional 3D library.
+  updateLayoutMode();
   readScroll();
-  if (reduceMotion.matches) renderer.render(scene, camera);
-  else animate();
   window.addEventListener("scroll", readScroll, { passive: true });
+  window.addEventListener("resize", () => {
+    updateLayoutMode();
+    readScroll();
+  }, { passive: true });
   window.addEventListener("pointermove", onPointerMove, { passive: true });
-  window.addEventListener("resize", resizeScene, { passive: true });
-  reduceMotion.addEventListener?.("change", onMotionPreferenceChange);
+  reducedMotion.addEventListener?.("change", onMotionChange);
+
+  initFinishPicker();
+  initEnquiry();
+  initThreeScene();
+
   window.addEventListener("pagehide", () => {
-    cancelAnimationFrame(frame);
+    cancelAnimationFrame(raf);
     resizeObserver?.disconnect();
     renderer?.dispose();
   }, { once: true });
-} else {
-  visual?.classList.remove("is-ready");
-  setActivePanel(-1);
-  if (story) story.style.height = "auto";
-}
 
-initFinishPicker();
-initEnquiry();
+  if (typeof ResizeObserver !== "undefined" && visual) {
+    resizeObserver = new ResizeObserver(resizeScene);
+    resizeObserver.observe(visual);
+  }
+})();
