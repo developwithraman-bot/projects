@@ -2140,7 +2140,7 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
         let cameraTransition = null;
         function recenterSceneView() {
             noteUserInteraction();
-            const targetZoom = Math.min(qt.zoom, .88);
+            const targetZoom = Math.max(qt.zoom, 1.22);
             if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
                 qt.yaw = 0;
                 qt.pitch = 0;
