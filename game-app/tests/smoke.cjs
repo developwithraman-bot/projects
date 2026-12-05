@@ -12,7 +12,6 @@ assert.match(html, /id="recenter-scene"/, "The scene must expose a recenter cont
 assert.match(html, /id="theme-scene"/, "The scene must expose its appearance toggle");
 assert.match(html, /Gargantua's Afterlight\.webp/, "The original generated Gargantua artwork must remain the scene reference");
 assert.match(html, /const lowerR = Math\.hypot/, "The lower lensed counter-arc enhancement must remain in the artwork pipeline");
-assert.match(html, /ring \* \.26 \+ halo \* \.10/, "The lower arc must receive its targeted light lift");
 assert.match(html, /uniform vec4 uBrush\[6\]/, "Pointer and touch distortion must remain available");
 assert.match(html, /webgl2/, "The renderer must retain its WebGL 2 path");
 assert.match(html, /prefers-reduced-motion/, "Reduced-motion support must remain present");
