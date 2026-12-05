@@ -95,6 +95,35 @@
                 font-size: 7px;
                 letter-spacing: .3em;
             }
+            #edge-ui .edge-wordmark {
+                position: absolute;
+                left: 50%;
+                bottom: clamp(88px, 15vh, 164px);
+                transform: translateX(-50%);
+                width: max-content;
+                max-width: 96vw;
+                color: rgba(255,255,255,.19);
+                font-size: clamp(64px, 15vw, 232px);
+                font-weight: 500;
+                line-height: .78;
+                letter-spacing: -.095em;
+                white-space: nowrap;
+                text-shadow: none;
+                mix-blend-mode: screen;
+                font-kerning: normal;
+            }
+            #edge-ui .edge-wordmark-meta {
+                position: absolute;
+                left: 50%;
+                bottom: calc(clamp(88px, 15vh, 164px) + clamp(64px, 15vw, 232px) * .92);
+                transform: translateX(-50%);
+                color: rgba(255,255,255,.48);
+                font-size: 7px;
+                font-weight: 500;
+                letter-spacing: .34em;
+                white-space: nowrap;
+                text-shadow: none;
+            }
             #edge-ui .edge-note {
                 position: absolute;
                 left: clamp(22px, 4vw, 58px);
@@ -163,6 +192,13 @@
                 color: rgba(16,22,30,.96);
                 text-shadow: 0 0 24px rgba(16,22,30,.08);
             }
+            html[data-paper="light"] #edge-ui .edge-wordmark {
+                color: rgba(16,22,30,.16);
+                mix-blend-mode: multiply;
+            }
+            html[data-paper="light"] #edge-ui .edge-wordmark-meta {
+                color: rgba(16,22,30,.48);
+            }
             html[data-paper="light"] #edge-ui .edge-note {
                 color: rgba(16,22,30,.84);
             }
@@ -187,6 +223,16 @@
             @media (max-width: 600px) {
                 #edge-ui .edge-title { top: max(18px, env(safe-area-inset-top)); left: 18px; }
                 #edge-ui .edge-title strong { font-size: 16px; }
+                #edge-ui .edge-wordmark {
+                    bottom: clamp(96px, 18vh, 132px);
+                    font-size: 17vw;
+                    letter-spacing: -.09em;
+                }
+                #edge-ui .edge-wordmark-meta {
+                    bottom: calc(clamp(96px, 18vh, 132px) + 17vw * .92);
+                    font-size: 5px;
+                    letter-spacing: .25em;
+                }
                 #edge-ui .edge-title .edge-kicker, #edge-ui .edge-title .edge-subtitle { font-size: 6px; }
                 #edge-ui .edge-note { left: 18px; bottom: max(18px, env(safe-area-inset-bottom)); font-size: 7px; }
                 #edge-ui .edge-note small { font-size: 5px; }
@@ -1608,6 +1654,8 @@
             <strong>PARALLAX</strong>
             <span class="edge-subtitle">GRAVITY IN MOTION</span>
         </div>
+        <div class="edge-wordmark-meta">AN EXPERIMENT IN PERCEPTION&nbsp; / &nbsp;EST. 2026</div>
+        <div class="edge-wordmark">PARALLAX</div>
         <div class="edge-corner"></div>
         <div class="edge-note">
             <span>LIGHT BENDS.</span>
