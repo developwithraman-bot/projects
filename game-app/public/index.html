@@ -3638,7 +3638,20 @@ void main(){
   const rects=new Float32Array(48),params=new Float32Array(48);let dpr=1,w=0,h=0,lastCapture=0,pointerX=0,pointerY=0,pointerActive=0;
   function trackPointer(event){pointerX=event.clientX;pointerY=event.clientY;pointerActive=1;}
   function clearPointer(){pointerActive=0;}
-  addEventListener("pointermove",trackPointer,{passive:true});addEventListener("pointerdown",trackPointer,{passive:true});addEventListener("poin
+  addEventListener("pointermove",trackPointer,{passive:true});addEventListener("pointerdown",trackPointer,{passive:true});addEventListener("pointerleave",clearPointer,{passive:true});addEventListener("pointerup",clearPointer,{passive:true});
+  function resize(){dpr=Math.min(1.25,Math.max(1,window.devicePixelRatio||1));w=Math.max(1,Math.round(innerWidth*dpr));h=Math.max(1,Math.round(innerHeight*dpr));canvas.width=w;canvas.height=h;capture.width=w;capture.height=h;gl.viewport(0,0,w,h);gl.useProgram(program);gl.uniform2f(resolutionLoc,w,h);}
+  function captureScene(){captureContext.clearRect(0,0,w,h);captureContext.drawImage(scene,0,0,w,h);if(stars&&stars.width&&stars.height)captureContext.drawImage(stars,0,0,w,h);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,capture);}
+  function frame(now){requestAnimationFrame(frame);if(document.hidden)return;if(!w||canvas.width!==Math.round(innerWidth*dpr)||canvas.height!==Math.round(innerHeight*dpr))resize();
+    if(now-lastCapture>42){try{captureScene();}catch(err){canvas.style.display="none";console.warn("PARALLAX glass capture paused:",err);return;}lastCapture=now;}
+    const els=document.querySelectorAll("#scene-controls button,#mobile-upload,#scene-toggles button,#export-panel,#export-panel .export-action");let count=0;
+    for(const el of els){if(count>=12)break;const cs=getComputedStyle(el),r=el.getBoundingClientRect();if(cs.display==="none"||cs.visibility==="hidden"||parseFloat(cs.opacity||"1")<.04||r.width<1||r.height<1)continue;
+      const i=count*4;rects[i]=r.left*dpr;rects[i+1]=r.top*dpr;rects[i+2]=r.width*dpr;rects[i+3]=r.height*dpr;
+      params[i]=Math.min(parseFloat(cs.borderTopLeftRadius)||0,r.width*.5,r.height*.5)*dpr;params[i+1]=.48*dpr;params[i+2]=.12;params[i+3]=4.5*dpr;count++;}
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);if(!count)return;gl.useProgram(program);gl.bindVertexArray(vao);gl.uniform1i(countLoc,count);gl.uniform4fv(rectLoc,rects);gl.uniform4fv(paramLoc,params);gl.uniform2f(pointerLoc,pointerX*dpr,h-pointerY*dpr);gl.uniform1f(pointerActiveLoc,pointerActive);gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+  resize();addEventListener("resize",resize,{passive:true});document.addEventListener("visibilitychange",()=>{if(!document.hidden)lastCapture=0;});requestAnimationFrame(frame);
+})();
+</script>
 <script>
 /* PARALLAX monochrome precision cursor */
 (() => {
@@ -3664,20 +3677,6 @@ void main(){
   document.addEventListener("pointerout",event=>{if(!event.relatedTarget)leave();},{passive:true});
   window.addEventListener("blur",leave);
   document.addEventListener("visibilitychange",()=>{if(document.hidden)leave();});
-})();
-</script>
-terleave",clearPointer,{passive:true});addEventListener("pointerup",clearPointer,{passive:true});
-  function resize(){dpr=Math.min(1.25,Math.max(1,window.devicePixelRatio||1));w=Math.max(1,Math.round(innerWidth*dpr));h=Math.max(1,Math.round(innerHeight*dpr));canvas.width=w;canvas.height=h;capture.width=w;capture.height=h;gl.viewport(0,0,w,h);gl.useProgram(program);gl.uniform2f(resolutionLoc,w,h);}
-  function captureScene(){captureContext.clearRect(0,0,w,h);captureContext.drawImage(scene,0,0,w,h);if(stars&&stars.width&&stars.height)captureContext.drawImage(stars,0,0,w,h);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,capture);}
-  function frame(now){requestAnimationFrame(frame);if(document.hidden)return;if(!w||canvas.width!==Math.round(innerWidth*dpr)||canvas.height!==Math.round(innerHeight*dpr))resize();
-    if(now-lastCapture>42){try{captureScene();}catch(err){canvas.style.display="none";console.warn("PARALLAX glass capture paused:",err);return;}lastCapture=now;}
-    const els=document.querySelectorAll("#scene-controls button,#mobile-upload,#scene-toggles button,#export-panel,#export-panel .export-action");let count=0;
-    for(const el of els){if(count>=12)break;const cs=getComputedStyle(el),r=el.getBoundingClientRect();if(cs.display==="none"||cs.visibility==="hidden"||parseFloat(cs.opacity||"1")<.04||r.width<1||r.height<1)continue;
-      const i=count*4;rects[i]=r.left*dpr;rects[i+1]=r.top*dpr;rects[i+2]=r.width*dpr;rects[i+3]=r.height*dpr;
-      params[i]=Math.min(parseFloat(cs.borderTopLeftRadius)||0,r.width*.5,r.height*.5)*dpr;params[i+1]=.48*dpr;params[i+2]=.12;params[i+3]=4.5*dpr;count++;}
-    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);if(!count)return;gl.useProgram(program);gl.bindVertexArray(vao);gl.uniform1i(countLoc,count);gl.uniform4fv(rectLoc,rects);gl.uniform4fv(paramLoc,params);gl.uniform2f(pointerLoc,pointerX*dpr,h-pointerY*dpr);gl.uniform1f(pointerActiveLoc,pointerActive);gl.drawArrays(gl.TRIANGLES,0,3);
-  }
-  resize();addEventListener("resize",resize,{passive:true});document.addEventListener("visibilitychange",()=>{if(!document.hidden)lastCapture=0;});requestAnimationFrame(frame);
 })();
 </script>
 </body>
