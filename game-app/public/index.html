@@ -357,13 +357,14 @@
             }
             #scene-controls button,#mobile-upload,#scene-toggles button {
                 appearance:none; display:inline-flex; align-items:center; justify-content:center;
-                width:30px; height:30px; min-width:30px; min-height:30px; padding:0;
-                margin:0; border:0; border-radius:0; outline:0;
-                color:rgba(245,245,245,.78); background:transparent;
-                box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none;
+                width:34px; height:34px; min-width:34px; min-height:34px; padding:0;
+                margin:0; border:1px solid rgba(255,255,255,.14); border-radius:3px; outline:0;
+                color:rgba(245,245,245,.9); background:rgba(255,255,255,.055);
+                box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 2px 12px rgba(0,0,0,.12);
+                backdrop-filter:blur(9px) saturate(112%); -webkit-backdrop-filter:blur(9px) saturate(112%);
                 font:inherit; letter-spacing:normal; text-transform:none;
-                cursor:var(--cur,pointer); transition:opacity .2s ease,transform .2s ease;
-                opacity:.78;
+                cursor:var(--cur,pointer); transition:background .22s ease,border-color .22s ease,opacity .2s ease,transform .22s ease;
+                opacity:.94;
             }
             #scene-controls button svg,#mobile-upload svg,#scene-toggles button svg {
                 display:block; width:19px; height:19px; flex:0 0 19px;
@@ -375,8 +376,9 @@
             #scene-controls button:hover,#scene-controls button:focus-visible,
             #mobile-upload:hover,#mobile-upload:focus-visible,
             #scene-toggles button:hover,#scene-toggles button:focus-visible {
-                color:rgba(255,255,255,.98); background:transparent; border:0;
-                outline:none; box-shadow:none; transform:translateY(-1px); opacity:1;
+                color:rgba(255,255,255,1); background:rgba(255,255,255,.105); border-color:rgba(255,255,255,.24);
+                outline:none; box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 16px rgba(0,0,0,.16);
+                transform:translateY(-1px); opacity:1;
             }
             #mobile-upload { display:inline-flex; cursor:pointer; }
             #export-panel { bottom:calc(100% + 14px); right:0; border-radius:0; }
@@ -387,9 +389,8 @@
                 pointer-events:auto; font:500 8px/1.2 "IBM Plex Mono",monospace;
             }
             #scene-toggles button {
-                width:30px; min-width:30px; height:30px; min-height:30px;
-                padding:0; border:0; border-radius:0; background:transparent;
-                box-shadow:none; font:inherit;
+                width:34px; min-width:34px; height:34px; min-height:34px;
+                padding:0; font:inherit;
             }
             #theme-scene { width:30px !important; min-width:30px !important; }
             #theme-scene .theme-symbol { width:19px; height:19px; transform:none; }
@@ -400,23 +401,24 @@
             html[data-paper="light"] #scene-controls button,
             html[data-paper="light"] #mobile-upload,
             html[data-paper="light"] #scene-toggles button {
-                color:rgba(20,20,20,.76); background:transparent; border:0;
-                box-shadow:none;
+                color:rgba(20,20,20,.84); background:rgba(15,15,15,.045); border-color:rgba(20,20,20,.13);
+                box-shadow:inset 0 1px 0 rgba(255,255,255,.62),0 2px 12px rgba(0,0,0,.055);
+                backdrop-filter:blur(9px) saturate(108%); -webkit-backdrop-filter:blur(9px) saturate(108%);
             }
             html[data-paper="light"] #scene-controls button:hover,
             html[data-paper="light"] #mobile-upload:hover,
             html[data-paper="light"] #scene-toggles button:hover {
-                color:rgba(0,0,0,.98); background:transparent;
+                color:rgba(0,0,0,1); background:rgba(0,0,0,.075); border-color:rgba(0,0,0,.2);
             }
             @media (max-width:600px) {
                 #scene-controls {
                     right:18px; bottom:calc(max(18px,env(safe-area-inset-bottom)) + 48px);
                     gap:18px; padding:0;
                 }
-                #scene-controls button,#mobile-upload { width:28px; height:28px; min-width:28px; min-height:28px; }
+                #scene-controls button,#mobile-upload { width:30px; height:30px; min-width:30px; min-height:30px; }
                 #scene-controls button svg,#mobile-upload svg { width:18px; height:18px; flex-basis:18px; }
                 #scene-toggles { top:max(16px,env(safe-area-inset-top)); right:18px; gap:14px; }
-                #scene-toggles button { width:28px; min-width:28px; height:28px; min-height:28px; }
+                #scene-toggles button { width:30px; min-width:30px; height:30px; min-height:30px; }
                 #scene-toggles button svg,#theme-scene .theme-symbol { width:18px; height:18px; flex-basis:18px; }
             }
             @media (prefers-reduced-motion: reduce) {
@@ -426,34 +428,39 @@
 
             /* Monochrome precision cursor: crosshair over the scene, ring over controls. */
             #parallax-cursor {
-                position:fixed; left:0; top:0; z-index:9999; width:24px; height:24px;
-                pointer-events:none; opacity:0; transform:translate3d(-50%,-50%,0);
-                color:#fff; transition:opacity .18s ease;
-                mix-blend-mode:difference; filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 2px #fff);
+                position:fixed !important; left:0; top:0; z-index:2147483647 !important;
+                display:block !important; visibility:visible !important;
+                width:38px; height:38px; pointer-events:none !important;
+                opacity:0; transform:translate3d(-50%,-50%,0);
+                color:#fff; mix-blend-mode:difference;
+                filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 2px #fff);
+                transition:opacity .14s ease;
+                contain:layout style paint;
             }
             #parallax-cursor::before {
-                content:""; position:absolute; left:50%; top:50%; width:4px; height:4px;
+                content:""; position:absolute; left:50%; top:50%; width:5px; height:5px;
                 border:1px solid currentColor; border-radius:50%;
                 transform:translate(-50%,-50%); background:transparent;
+                box-shadow:0 0 0 1px rgba(0,0,0,.5);
             }
             #parallax-cursor::after {
-                content:""; position:absolute; left:50%; top:50%; width:22px; height:22px;
+                content:""; position:absolute; left:50%; top:50%; width:36px; height:36px;
                 transform:translate(-50%,-50%);
                 background:
-                    linear-gradient(currentColor,currentColor) center top/1px 6px no-repeat,
-                    linear-gradient(currentColor,currentColor) center bottom/1px 6px no-repeat,
-                    linear-gradient(currentColor,currentColor) left center/6px 1px no-repeat,
-                    linear-gradient(currentColor,currentColor) right center/6px 1px no-repeat;
-                opacity:.9; transition:opacity .16s ease,transform .2s ease;
+                    linear-gradient(currentColor,currentColor) center top/1.5px 10px no-repeat,
+                    linear-gradient(currentColor,currentColor) center bottom/1.5px 10px no-repeat,
+                    linear-gradient(currentColor,currentColor) left center/10px 1.5px no-repeat,
+                    linear-gradient(currentColor,currentColor) right center/10px 1.5px no-repeat;
+                opacity:1; transition:opacity .16s ease,transform .2s ease;
             }
             #parallax-cursor.is-hovering::before {
-                width:17px; height:17px; border-width:1px;
+                width:19px; height:19px; border-width:1px;
             }
             #parallax-cursor.is-hovering::after {
-                opacity:0; transform:translate(-50%,-50%) scale(.55);
+                opacity:0; transform:translate(-50%,-50%) scale(.5);
             }
             #parallax-cursor.is-pressed::before {
-                width:22px; height:22px; background:currentColor; opacity:.28;
+                width:25px; height:25px; background:currentColor; opacity:.3;
             }
             @media (hover:hover) and (pointer:fine) {
                 html.parallax-custom-cursor,html.parallax-custom-cursor body,
@@ -2290,24 +2297,24 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             cameraImpulse = 0;
             if (!cameraTransition) return;
             const elapsed = Math.max(0, timestamp - cameraTransition.start);
-            const alignProgress = Math.min(1, elapsed / 650);
+            const alignProgress = Math.min(1, elapsed / 800);
             const alignEase = 1 - Math.pow(1 - alignProgress, 3);
             qt.yaw = cameraTransition.yaw * (1 - alignEase);
             qt.pitch = cameraTransition.pitch * (1 - alignEase);
-            if (elapsed < 650) {
+            if (elapsed < 800) {
                 qt.zoom = cameraTransition.zoom;
-            } else if (elapsed < 980) {
-                const launchProgress = Math.min(1, (elapsed - 650) / 330);
-                const launchEase = 1 - Math.pow(1 - launchProgress, 4);
+            } else if (elapsed < 1400) {
+                const launchProgress = Math.min(1, (elapsed - 800) / 600);
+                const launchEase = 1 - Math.pow(1 - launchProgress, 3);
                 qt.zoom = cameraTransition.zoom + (cameraTransition.launchZoom - cameraTransition.zoom) * launchEase;
                 cameraImpulse = Math.sin(Math.PI * launchProgress) * (1 - launchProgress * .25);
             } else {
-                const settleProgress = Math.min(1, (elapsed - 980) / 520);
+                const settleProgress = Math.min(1, (elapsed - 1400) / 900);
                 const settleEase = settleProgress * settleProgress * (3 - 2 * settleProgress);
                 qt.zoom = cameraTransition.launchZoom + (cameraTransition.targetZoom - cameraTransition.launchZoom) * settleEase;
                 cameraImpulse = .16 * Math.sin(Math.PI * settleProgress) * (1 - settleProgress);
             }
-            if (elapsed >= 2750) {
+            if (elapsed >= 2300) {
                 qt.yaw = 0; qt.pitch = 0; qt.zoom = cameraTransition.targetZoom;
                 cameraTransition = null; cameraImpulse = 0;
             }
@@ -3660,21 +3667,21 @@ void main(){
   const cursor=document.createElement("div");
   cursor.id="parallax-cursor";
   cursor.setAttribute("aria-hidden","true");
+  cursor.style.cssText="position:fixed!important;left:0;top:0;z-index:2147483647!important;display:block!important;visibility:visible!important;pointer-events:none!important;opacity:0";
   document.body.appendChild(cursor);
   document.documentElement.classList.add("parallax-custom-cursor");
   const interactive='a,button,[role="button"],input,select,textarea,label,summary,[tabindex]:not([tabindex="-1"]),.export-action';
-  let hideTimer=0;
   function move(event){
     cursor.style.transform="translate3d("+event.clientX+"px,"+event.clientY+"px,0) translate(-50%,-50%)";
     cursor.classList.add("is-visible");
     cursor.classList.toggle("is-hovering",!!(event.target&&event.target.closest&&event.target.closest(interactive)));
   }
   function leave(){cursor.classList.remove("is-visible","is-hovering","is-pressed");}
-  document.addEventListener("pointermove",move,{passive:true});
-  document.addEventListener("pointerdown",()=>cursor.classList.add("is-pressed"),{passive:true});
-  document.addEventListener("pointerup",()=>cursor.classList.remove("is-pressed"),{passive:true});
-  document.addEventListener("pointerover",move,{passive:true});
-  document.addEventListener("pointerout",event=>{if(!event.relatedTarget)leave();},{passive:true});
+  window.addEventListener("pointermove",move,{passive:true});
+  window.addEventListener("pointerdown",()=>cursor.classList.add("is-pressed"),{passive:true});
+  window.addEventListener("pointerup",()=>cursor.classList.remove("is-pressed"),{passive:true});
+  window.addEventListener("pointerover",move,{passive:true});
+  window.addEventListener("pointerout",event=>{if(!event.relatedTarget)leave();},{passive:true});
   window.addEventListener("blur",leave);
   document.addEventListener("visibilitychange",()=>{if(document.hidden)leave();});
 })();
