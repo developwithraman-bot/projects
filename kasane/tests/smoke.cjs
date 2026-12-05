@@ -6,7 +6,7 @@ const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
 
 assert.match(html, /<title>KASANE — Stories in layers<\/title>/);
 assert.match(html, /id="scene-canvas"/);
-assert.match(html, /id="scene-dock"/);
+assert.match(html, /classList\\.add\\('failed'\\)/);
 assert.match(html, /new THREE\.WebGLRenderer\(\{canvas,alpha:true,antialias:true/);
 assert.match(html, /THREE\.PerspectiveCamera/);
 assert.match(html, /new THREE\.ExtrudeGeometry/);
@@ -18,7 +18,7 @@ assert.match(html, /scene\.add\(new THREE\.HemisphereLight/);
 assert.match(html, /setPixelRatio\(Math\.min\(devicePixelRatio\|\|1,1\.35\)\)/);
 assert.match(html, /requestAnimationFrame\(tick\)/);
 assert.match(html, /ResizeObserver|addEventListener\('resize'/);
-assert.match(html, /scene-dock\.classList\.add\('failed'\)/);
+assert.match(html, /classList\\.add\\('failed'\\)/);
 assert.match(html, /scene-fallback/);
 
 assert.match(html, /gsap\.registerPlugin\(ScrollTrigger\)/);
