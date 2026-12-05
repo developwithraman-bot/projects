@@ -143,7 +143,7 @@
                 line-height: 1.5;
             }
             
-            #export-panel { position:absolute; z-index:7; top:calc(100% + 12px); right:0; width:min(292px,calc(100vw - 36px)); max-height:min(72vh,560px); overflow-y:auto; overscroll-behavior:contain; padding:16px; border:1px solid rgba(255,255,255,.24); background:rgba(7,8,11,.86); color:rgba(255,255,255,.92); box-shadow:0 18px 70px rgba(0,0,0,.38); backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px); opacity:0; visibility:hidden; transform:translateY(-7px); transition:opacity .22s ease,transform .22s ease,visibility .22s; }
+            #export-panel { position:absolute; z-index:7; bottom:calc(100% + 12px); top:auto; right:0; width:min(292px,calc(100vw - 36px)); max-height:min(72vh,560px); overflow-y:auto; overscroll-behavior:contain; padding:16px; border:1px solid rgba(255,255,255,.24); background:rgba(7,8,11,.86); color:rgba(255,255,255,.92); box-shadow:0 18px 70px rgba(0,0,0,.38); backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px); opacity:0; visibility:hidden; transform:translateY(-7px); transition:opacity .22s ease,transform .22s ease,visibility .22s; }
             #export-panel.open { opacity:1; visibility:visible; transform:translateY(0); }
             #export-panel .export-kicker { margin:0 0 5px; color:rgba(255,255,255,.48); font:600 7px/1.4 "Manrope",sans-serif; letter-spacing:.24em; }
             #export-panel .export-title { margin:0 0 14px; font:500 18px/1.1 "Manrope",sans-serif; letter-spacing:-.045em; }
@@ -175,50 +175,59 @@
                 background: linear-gradient(90deg, transparent, rgba(255,255,255,.86));
             }
             #scene-controls {
-                position:fixed; z-index:7; top:50%; left:clamp(14px,2.4vw,34px);
-                transform:translateY(-50%); display:flex; flex-direction:column; align-items:stretch;
-                gap:7px; width:116px; padding:12px 9px; pointer-events:auto;
-                border:1px solid rgba(255,255,255,.16); border-radius:18px;
-                background:rgba(8,9,12,.42); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
-                box-shadow:0 14px 44px rgba(0,0,0,.18);
-                font:500 8px/1 "Manrope","Helvetica Neue",Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase;
+                position:fixed; z-index:7; right:clamp(18px,3vw,44px); bottom:max(22px,env(safe-area-inset-bottom));
+                display:flex; align-items:center; gap:9px; padding:8px;
+                pointer-events:auto; border:1px solid rgba(255,255,255,.24); border-radius:18px;
+                background:rgba(18,20,24,.34); backdrop-filter:blur(26px) saturate(155%);
+                -webkit-backdrop-filter:blur(26px) saturate(155%);
+                box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06),0 12px 38px rgba(0,0,0,.2);
             }
-            #scene-controls .sidebar-heading { padding:2px 5px 7px; color:rgba(255,255,255,.4); font-size:6px; letter-spacing:.24em; }
             #scene-controls button,#mobile-upload,#scene-toggles button {
-                appearance:none; display:flex; align-items:center; justify-content:flex-start; gap:10px;
-                width:100%; min-height:39px; padding:9px 10px; border:1px solid rgba(255,255,255,.17);
-                border-radius:11px; color:rgba(255,255,255,.88); background:rgba(255,255,255,.045);
+                appearance:none; display:flex; align-items:center; justify-content:center; gap:8px;
+                width:42px; height:42px; min-width:42px; min-height:42px; padding:0;
+                border:1px solid rgba(255,255,255,.26); border-radius:13px;
+                color:rgba(255,255,255,.94); background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.045));
+                box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(255,255,255,.07),0 5px 18px rgba(0,0,0,.13);
+                backdrop-filter:blur(18px) saturate(165%); -webkit-backdrop-filter:blur(18px) saturate(165%);
                 font:600 8px/1 "Manrope",sans-serif; letter-spacing:.12em; text-transform:uppercase;
-                cursor:var(--cur,pointer); transition:background .2s ease,border-color .2s ease,transform .2s ease;
-                text-align:left;
+                cursor:var(--cur,pointer); transition:background .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease;
+                text-align:center;
             }
             #scene-controls button svg,#mobile-upload svg,#scene-toggles button svg {
-                width:15px; height:15px; flex:0 0 15px; fill:none; stroke:currentColor; stroke-width:1.45;
+                width:17px; height:17px; flex:0 0 17px; fill:none; stroke:currentColor; stroke-width:1.45;
                 stroke-linecap:round; stroke-linejoin:round;
             }
+            #scene-controls button span,#mobile-upload span { display:none; }
             #scene-controls button:hover,#scene-controls button:focus-visible,#mobile-upload:hover,#mobile-upload:focus-visible,
             #scene-toggles button:hover,#scene-toggles button:focus-visible {
-                background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.46); outline:none; transform:translateY(-1px);
+                background:linear-gradient(145deg,rgba(255,255,255,.3),rgba(255,255,255,.1));
+                border-color:rgba(255,255,255,.58); outline:none; transform:translateY(-2px);
+                box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 24px rgba(0,0,0,.2);
             }
-            #mobile-upload { display:flex; margin:0; }
+            #mobile-upload { display:flex; margin:0; cursor:pointer; }
             #scene-toggles {
                 position:fixed; z-index:7; top:max(22px,env(safe-area-inset-top)); right:clamp(18px,3vw,44px);
-                display:flex; gap:7px; pointer-events:auto;
+                display:flex; align-items:center; gap:8px; pointer-events:auto;
                 font:500 8px/1 "Manrope",sans-serif; letter-spacing:.12em; text-transform:uppercase;
             }
-            #scene-toggles button { width:auto; min-width:104px; min-height:38px; background:rgba(8,9,12,.46); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
-            #scene-toggles .toggle-state { margin-left:auto; font-style:normal; font-size:6px; letter-spacing:.18em; color:rgba(255,255,255,.48); }
-            #theme-scene .toggle-state { position:relative; width:25px; height:14px; margin-left:auto; overflow:hidden; border:1px solid rgba(255,255,255,.28); border-radius:99px; background:rgba(255,255,255,.08); font-size:0; transition:background .28s ease,border-color .28s ease; }
+            #scene-toggles button { width:auto; min-width:42px; padding:0 11px; height:42px; }
+            #scene-toggles button span { font-size:7px; }
+            #scene-toggles .toggle-state { margin-left:4px; font-style:normal; font-size:6px; letter-spacing:.18em; color:rgba(255,255,255,.62); }
+            #theme-scene .toggle-state { position:relative; width:25px; height:14px; margin-left:4px; overflow:hidden; border:1px solid rgba(255,255,255,.32); border-radius:99px; background:rgba(255,255,255,.1); font-size:0; transition:background .28s ease,border-color .28s ease; }
             #theme-scene .toggle-state::after { content:""; position:absolute; top:2px; left:2px; width:8px; height:8px; border-radius:50%; background:currentColor; box-shadow:0 0 8px currentColor; transition:transform .32s cubic-bezier(.2,.8,.2,1); }
-            #theme-scene[aria-pressed="true"] .toggle-state { background:rgba(255,255,255,.28); border-color:rgba(255,255,255,.52); }
+            #theme-scene[aria-pressed="true"] .toggle-state { background:rgba(255,255,255,.3); border-color:rgba(255,255,255,.56); }
             #theme-scene[aria-pressed="true"] .toggle-state::after { transform:translateX(11px); }
             #theme-scene svg { transition:transform .5s cubic-bezier(.2,.8,.2,1); }
             #theme-scene[aria-pressed="true"] svg { transform:rotate(180deg); }
-            html[data-paper="light"] #theme-scene .toggle-state { border-color:rgba(16,16,18,.25); background:rgba(16,16,18,.08); }
-            #scene-toggles button[aria-pressed="true"] { border-color:rgba(255,255,255,.42); background:rgba(255,255,255,.12); }
-            html[data-paper="light"] #scene-controls,html[data-paper="light"] #scene-toggles button { background:rgba(244,244,241,.72); border-color:rgba(16,16,18,.2); color:#101012; }
-            html[data-paper="light"] #scene-controls button,html[data-paper="light"] #mobile-upload { color:#101012; border-color:rgba(16,16,18,.18); background:rgba(255,255,255,.42); }
-            html[data-paper="light"] #scene-toggles .toggle-state { color:rgba(16,16,18,.48); }
+            #scene-toggles button[aria-pressed="true"] { border-color:rgba(255,255,255,.52); background:linear-gradient(145deg,rgba(255,255,255,.25),rgba(255,255,255,.1)); }
+            html[data-paper="light"] #scene-controls { background:rgba(245,246,248,.42); border-color:rgba(18,20,24,.2); box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 12px 38px rgba(0,0,0,.1); }
+            html[data-paper="light"] #scene-controls button,html[data-paper="light"] #mobile-upload,html[data-paper="light"] #scene-toggles button {
+                color:#111318; border-color:rgba(18,20,24,.2); background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.28));
+                box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 5px 18px rgba(0,0,0,.07);
+            }
+            html[data-paper="light"] #scene-toggles .toggle-state { color:rgba(16,16,18,.62); }
+            html[data-paper="light"] #theme-scene .toggle-state { border-color:rgba(16,16,18,.3); background:rgba(16,16,18,.08); }
+            #export-panel { bottom:calc(100% + 12px); top:auto; right:0; }
             html[data-paper="light"] #edge-ui .edge-title .edge-kicker,
             html[data-paper="light"] #edge-ui .edge-title .edge-subtitle {
                 color: rgba(16,22,30,.48);
@@ -268,11 +277,12 @@
                 #edge-ui .edge-title .edge-kicker, #edge-ui .edge-title .edge-subtitle { font-size: 6px; }
                 #edge-ui .edge-note { left: 18px; bottom: max(18px, env(safe-area-inset-bottom)); font-size: 7px; }
                 #edge-ui .edge-index { right: 18px; bottom: max(18px, env(safe-area-inset-bottom)); font-size: 6px; }
-                #scene-controls { top:auto; bottom:max(18px,env(safe-area-inset-bottom)); left:12px; transform:none; width:104px; padding:8px; gap:5px; }
-                #scene-controls button,#mobile-upload { min-height:36px; padding:8px; font-size:7px; }
-                #scene-controls .sidebar-heading { display:none; }
+                #scene-controls { right:12px; bottom:max(14px,env(safe-area-inset-bottom)); padding:6px; gap:6px; }
+                #scene-controls button,#mobile-upload { width:40px; height:40px; min-width:40px; min-height:40px; }
                 #scene-toggles { top:max(14px,env(safe-area-inset-top)); right:12px; gap:5px; }
-                #scene-toggles button { min-width:84px; min-height:35px; padding:7px 8px; gap:6px; font-size:6px; }
+                #scene-toggles button { min-width:40px; height:38px; min-height:38px; padding:0 8px; gap:6px; }
+                #scene-toggles button span { font-size:6px; }
+                #scene-toggles .toggle-state { font-size:5px; }
             }
             #drop {
                 position: fixed;
@@ -320,7 +330,7 @@
             #edge-ui { z-index:5; }
             #scene-controls,#scene-toggles { z-index:6; }
             #export-panel { z-index:8; }
-            #scene-controls button,#mobile-upload,#scene-toggles button,#export-panel,#export-panel .export-action {
+            #scene-controls,#scene-controls button,#mobile-upload,#scene-toggles button,#export-panel,#export-panel .export-action {
                 box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 28px rgba(0,0,0,.14);
                 text-shadow:none;
             }
@@ -356,15 +366,11 @@
         </div>
         <div class="edge-index">LENSING STUDY&nbsp; / &nbsp;01</div>
     </div>
-    <nav id="scene-controls" aria-label="Image tools">
-        <div class="sidebar-heading">FIELD TOOLS</div>
-        <label id="mobile-upload" for="fileImg" role="button" tabindex="0" aria-label="Import an image" title="Import an image">
+    <nav id="scene-controls" aria-label="Quick actions">
+        <label id="mobile-upload" for="fileImg" role="button" tabindex="0" aria-label="Import image" title="Import image">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3"/></svg><span>Import</span>
         </label>
-        <button id="recenter-scene" type="button" title="Ease the camera back to center">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M3.5 8A8.5 8.5 0 1 1 3 12"/><path d="M3 3l5 5M12 8v4l3 2"/></svg><span>Recenter</span>
-        </button>
-        <button id="export-toggle" type="button" aria-expanded="false" aria-controls="export-panel" title="Export this image or its source">
+        <button id="export-toggle" type="button" aria-expanded="false" aria-controls="export-panel" aria-label="Export" title="Export">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v3h16v-3"/></svg><span>Export</span>
         </button>
         <section id="export-panel" aria-label="Export image and source">
@@ -376,6 +382,9 @@
         </section>
     </nav>
     <nav id="scene-toggles" aria-label="Display settings">
+        <button id="recenter-scene" type="button" aria-label="Recenter" title="Ease the camera back to center">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M3.5 8A8.5 8.5 0 1 1 3 12"/><path d="M3 3l5 5M12 8v4l3 2"/></svg><span>Recenter</span>
+        </button>
         <button id="depth-scene" type="button" title="Turn off particle depth" aria-pressed="true">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.2-6 9-6 9 6 9 6-3.2 6-9 6-9-6-9-6Z"/><circle cx="12" cy="12" r="2.5"/></svg><span>Depth</span><i class="toggle-state">ON</i>
         </button>
