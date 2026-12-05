@@ -15,6 +15,16 @@ assert.match(html, /const lowerR = Math\.hypot/, "The lower lensed counter-arc e
 assert.match(html, /uniform vec4 uBrush\[6\]/, "Pointer and touch distortion must remain available");
 assert.match(html, /webgl2/, "The renderer must retain its WebGL 2 path");
 assert.match(html, /prefers-reduced-motion/, "Reduced-motion support must remain present");
+assert.match(html, /PRESS O TO CHANGE IMAGE/, "The visible scene must explain how to replace its image");
+assert.match(html, /DROP AN IMAGE TO BUILD ITS DEPTH/, "The scene must explain drag-and-drop image import");
+assert.match(html, /event\.key\.toLowerCase\(\) === "o"/, "The O shortcut must open the image picker");
+assert.match(html, /body > \*:not\(#c\):not\(#edge-ui\):not\(#scene-controls\):not\(#drop\)/, "Only the scene, scene controls and active drop target may render");
+assert.match(html, /data:image\/svg\+xml,/, "The custom monochrome cursor must use an embedded SVG");
+assert.match(html, /vCol \* a \* 1\.05/, "The renderer must retain the subtle exposure reduction");
+assert.match(html, /pow\(light, vec3\(0\.94\)\)/, "The renderer must retain the restrained gamma adjustment");
+assert.match(html, /\(l\[t\] - \.5\) \* 1\.1/, "Image-derived depth should keep the modest 3D relief boost");
+assert.match(html, /relief: \.86,/, "Default depth relief should remain slightly enhanced");
+assert.doesNotMatch(html, /--stage-b|Noto\+Serif\+TC|Gather Lite V15|body::after/, "Retired desktop layout and unused font/brand residue must stay removed");
 
 const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
   .filter(([, attributes, source]) => !/\bsrc\s*=/.test(attributes) && source.trim());
