@@ -257,8 +257,12 @@ html, body, body * { cursor:none !important; }
 }
 #parallax-crosshair .crosshair-ring {fill:none;stroke:currentColor;stroke-width:1.25;}
 #parallax-crosshair .crosshair-slash {stroke:currentColor;stroke-width:1.35;stroke-linecap:round;}
-#parallax-crosshair .crosshair-dot {fill:currentColor;opacity:0;transition:opacity .12s ease;}
-#parallax-crosshair.holding .crosshair-dot {opacity:1;}
+#parallax-crosshair .crosshair-hold-ring {
+    fill:none;stroke:currentColor;stroke-width:1.1;opacity:0;
+    transform:scale(.94);transform-origin:20px 20px;
+    transition:opacity .16s ease,transform .18s cubic-bezier(.2,.8,.2,1);
+}
+#parallax-crosshair.holding .crosshair-hold-ring {opacity:1;transform:scale(1);}
 @keyframes parallax-crosshair-turn {to {transform:rotate(360deg);}}
 @media (pointer:coarse) {
     html,body,body * {cursor:auto!important;}
@@ -277,8 +281,8 @@ html, body, body * { cursor:none !important; }
     <div id="parallax-crosshair" aria-hidden="true">
         <svg viewBox="0 0 40 40" width="40" height="40">
             <circle class="crosshair-ring" cx="20" cy="20" r="10.8"></circle>
-            <path class="crosshair-slash" d="M5 5L13 13 M35 5L27 13 M5 35L13 27 M35 35L27 27"></path>
-            <circle class="crosshair-dot" cx="20" cy="20" r="2.2"></circle>
+            <path class="crosshair-slash" d="M10.8 10.8L13.9 13.9 M29.2 10.8L26.1 13.9 M10.8 29.2L13.9 26.1 M29.2 29.2L26.1 26.1"></path>
+            <circle class="crosshair-hold-ring" cx="20" cy="20" r="9.35"></circle>
         </svg>
     </div>
     <canvas id="starfield" aria-hidden="true"></canvas><div id="edge-ui" aria-hidden="true">
