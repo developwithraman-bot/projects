@@ -2508,7 +2508,7 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
           , Z = [{
             name: "PARALLAX — GRAVITATIONAL LENSING",
             make() {
-                const tilt = -.17;
+                const tilt = 0;
                 const ct = Math.cos(tilt), st = Math.sin(tilt);
                 const smooth = (a, b, x) => {
                     const q = u((x - a) / (b - a), 0, 1);
@@ -3283,6 +3283,15 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
                 sum: Math.min(1, n)
             }
         }
+        // Let the scene breathe only after the user has stopped interacting.
+        let userInteractionUntil = performance.now() + 3600;
+        const noteUserInteraction = () => {
+            userInteractionUntil = performance.now() + 3600;
+        };
+        addEventListener("pointerdown", noteUserInteraction, { passive: true });
+        addEventListener("pointermove", noteUserInteraction, { passive: true });
+        addEventListener("wheel", noteUserInteraction, { passive: true });
+        addEventListener("keydown", noteUserInteraction);
         const qt = {
             yaw: 0,
             pitch: 0,
@@ -3343,8 +3352,10 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
               , d = (r - a) / o;
             let f = qt.zoom / (l * h)
               , m = qt.sway;
-            const p = qt.yaw + 0 + .16 * m * Math.sin(.23 * t)
-              , g = u(qt.pitch + 0, -1.35, 1.35) + .05 * m * Math.sin(.17 * t + 1)
+            const idle = u((performance.now() - userInteractionUntil) / 1600, 0, 1)
+              , sway = m * idle
+              , p = qt.yaw + .16 * sway * Math.sin(.23 * t)
+              , g = u(qt.pitch, -1.35, 1.35) + .05 * sway * Math.sin(.17 * t + 1)
               , y = Math.cos(g)
               , x = Math.sin(g)
               , w = Math.cos(p);
@@ -4187,8 +4198,8 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             }
             f.offset,
             f.loud += (.6 - f.loud) * Math.min(1, 2 * a),
-            !f.everPlayed && !f.touched && 0 !== f.auto && f.pics.every((t => t.demo)) && f.pics.filter((t => t.form)).length > 1 && "visible" === document.visibilityState && (pe ? e >= pe && (pe = e + 6.5,
-            bt(!1)) : pe = e + 5.5);
+            // PARALLAX remains on its selected Gargantua artwork; do not
+            // auto-advance to bundled legacy demo models during idle time.
             const r = Dt(a);
             Ut = Vt(e, $t()),
             Jt(e, r, {
@@ -4569,6 +4580,7 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
         const recenterScene = document.getElementById("recenter-scene");
         const themeScene = document.getElementById("theme-scene");
         if (recenterScene) recenterScene.addEventListener("click", () => {
+            noteUserInteraction();
             qt.yaw = 0; qt.pitch = 0; qt.zoom = 1;
             Qt.s.length = 0; Qt.last = null; Qt.mark = null;
             x.classList.remove("drag");
