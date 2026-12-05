@@ -1,1 +1,0 @@
-The current front-end no longer consumes video files or a WebP frame sequence. The live experience uses one full-bleed artwork image and GSAP scroll zoom. The former video-generation and FFmpeg notes remain in docs/CREATION-PIPELINE.md as optional future development material.

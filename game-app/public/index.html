@@ -1,131 +1,87 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f4">
-  <meta name="description" content="EMBERFALL — considered objects, presented through form, material and detail.">
-  <title>EMBERFALL — Considered by design</title>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="/style.css">
-  <script defer src="/shop.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10110f">
+<meta name="description" content="EMBERFALL — a moving collection of landscapes.">
+<title>EMBERFALL — Somewhere, endlessly</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="wordmark" href="#top" aria-label="EMBERFALL home">EMBERFALL<span>.</span></a>
-    <span class="header-note">OBJECTS / 2026 COLLECTION</span>
-    <nav class="header-nav" aria-label="Main navigation">
-      <a href="#details">The details</a>
-      <a class="header-cta" href="#contact">Enquire <span aria-hidden="true">↗</span></a>
-    </nav>
-  </header>
-
-  <main id="main">
-    <section class="story" id="top" aria-label="The EMBERFALL object story">
-      <div class="story-stage">
-        <div class="stage-topline"><span>EMBERFALL / OBJECT 001</span><span>FORM STUDY&nbsp; — &nbsp;01 / 04</span></div>
-
-        <div class="stage-hero story-panel is-active" data-panel="hero">
-          <div class="eyebrow">A study in considered design</div>
-          <h1>Less, but <span>better.</span></h1>
-          <div class="hero-bottom">
-            <p>An everyday essential, reimagined through proportion, material and the details you notice over time.</p>
-            <a class="scroll-cue" href="#details"><span class="scroll-line"></span>Scroll to discover <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
-
-        <div class="product-visual" aria-label="Three-dimensional product presentation">
-          <canvas id="product-canvas" aria-label="A sculptural EMBERFALL fragrance object, shown in three dimensions"></canvas>
-          <div class="canvas-fallback" aria-hidden="true">
-            <div class="fallback-flacon"><i class="fallback-cap"></i><i class="fallback-label">EMBERFALL<small>OBJECT 001</small></i></div>
-          </div>
-        </div>
-
-        <article class="story-copy story-panel" data-panel="0">
-          <span class="story-index">01 / FORM</span>
-          <h2>Made to<br>be noticed.</h2>
-          <p>A considered silhouette. Balanced proportions. A quiet object with a presence that does not need to shout.</p>
-        </article>
-        <article class="story-copy story-panel" data-panel="1">
-          <span class="story-index">02 / MATERIAL</span>
-          <h2>The beauty is<br>in the detail.</h2>
-          <p>Soft reflections, tactile surfaces and a finish designed to reward a closer look.</p>
-        </article>
-        <article class="story-copy story-panel" data-panel="2">
-          <span class="story-index">03 / CHARACTER</span>
-          <h2>A signature<br>of its own.</h2>
-          <p>A distinctive shape and a warm, understated palette make the everyday feel intentional.</p>
-        </article>
-        <article class="story-copy story-panel" data-panel="3">
-          <span class="story-index">04 / FINISH</span>
-          <h2>Nothing<br>left to add.</h2>
-          <p>Every element earns its place. The result is simple, complete and unmistakably considered.</p>
-        </article>
-
-        <div class="stage-bottomline">
-          <span>Designed for the everyday</span>
-          <span class="stage-progress"><i id="progress-bar"></i></span>
-          <span id="chapter-count">INTRODUCTION / 04</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="interlude" id="details">
-      <div class="interlude-heading">
-        <div class="eyebrow">The object, up close</div>
-        <h2>Thoughtful by design.<br><span>Timeless by nature.</span></h2>
-      </div>
-      <p>Good design is not about adding more. It is about knowing what to leave out. A clear form, honest materials and details that feel right in the hand.</p>
-    </section>
-
-    <section class="specifications" aria-labelledby="spec-title">
-      <div class="section-heading">
-        <div class="eyebrow">Object specifications</div>
-        <h2 id="spec-title">The essentials.</h2>
-      </div>
-      <div class="spec-list">
-        <div class="spec-row"><span>01 / Silhouette</span><strong>Balanced, sculptural form</strong><span>Designed to feel familiar, never ordinary.</span></div>
-        <div class="spec-row"><span>02 / Finish</span><strong>Soft-touch satin</strong><span>Subtle reflections with a tactile finish.</span></div>
-        <div class="spec-row"><span>03 / Palette</span><strong>Quiet, considered tones</strong><span>A restrained palette, selected with care.</span></div>
-        <div class="spec-row"><span>04 / Edition</span><strong>Object 001</strong><span>First study in the EMBERFALL collection.</span></div>
-      </div>
-
-      <div class="finish-picker">
-        <div>
-          <span class="picker-label">Choose a finish</span>
-          <p id="finish-name" aria-live="polite">01 / Sand</p>
-        </div>
-        <div class="swatches" role="group" aria-label="Product finish">
-          <button class="swatch is-selected" type="button" data-tone="#c7b59b" data-name="01 / Sand" aria-label="Sand finish" aria-pressed="true"><span></span></button>
-          <button class="swatch" type="button" data-tone="#8c9691" data-name="02 / Sage" aria-label="Sage finish" aria-pressed="false"><span></span></button>
-          <button class="swatch" type="button" data-tone="#b4b2ad" data-name="03 / Stone" aria-label="Stone finish" aria-pressed="false"><span></span></button>
-        </div>
-        <span class="picker-note">Select to preview the finish</span>
-      </div>
-    </section>
-
-    <section class="contact-section" id="contact">
-      <div class="contact-copy">
-        <div class="eyebrow">Start a conversation</div>
-        <h2>Make it <span>yours.</span></h2>
-        <p>For product questions, custom orders or a closer look at the collection, prepare an enquiry below.</p>
-      </div>
-      <form class="enquiry-form" id="enquiry-form">
-        <label class="field"><span>Your name</span><input name="name" autocomplete="name" required minlength="2" maxlength="100" placeholder="Name"></label>
-        <label class="field"><span>Email address</span><input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
-        <label class="field"><span>What are you looking for?</span><textarea name="message" required minlength="10" maxlength="1500" placeholder="Tell us a little about it..."></textarea></label>
-        <button class="submit-button" type="submit">Prepare enquiry <span aria-hidden="true">↗</span></button>
-        <p class="form-note" id="form-status" role="status" aria-live="polite">Your message is prepared on this device; it is not sent or stored by this page.</p>
-      </form>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <a class="wordmark" href="#top">EMBERFALL<span>.</span></a>
-    <span>Considered in every detail</span>
-    <span>© 2026 EMBERFALL</span>
-  </footer>
+<a class="skip-link" href="#gallery">Skip to the landscape ribbon</a>
+<header class="topbar">
+<a class="brand" href="#top" aria-label="EMBERFALL home">EMBERFALL<span>®</span></a>
+<div class="top-meta"><span>FIELD NOTES / 001</span><span class="live-dot"></span><span>AN ONGOING COLLECTION</span></div>
+<button class="settings-toggle" id="settings-toggle" type="button" aria-expanded="false" aria-controls="settings-panel">Customize <span aria-hidden="true">＋</span></button>
+</header>
+<main id="top">
+<section class="intro">
+<div class="intro-kicker"><span class="kicker-line"></span> A WORLD IN MOTION <span class="kicker-number">NO. 001 — 2026</span></div>
+<h1>Somewhere,<br><em>endlessly.</em></h1>
+<div class="intro-bottom">
+<p>A collection of places that stay with you. Move through the horizon; let the landscape do the talking.</p>
+<a class="explore-link" href="#gallery">EXPLORE THE COLLECTION <span>↓</span></a>
+</div>
+</section>
+<section class="gallery-section" id="gallery" aria-label="Infinite landscape image ribbon">
+<div class="gallery-heading"><span>01 / THE HORIZON</span><span id="image-count">08 FRAMES</span><span>DRAG TO WANDER ↔</span></div>
+<div class="ribbon-shell" id="ribbon-shell" tabindex="0" role="region" aria-label="Infinite landscape carousel. Use left and right arrow keys, drag, or swipe to move.">
+<canvas id="ribbon" aria-hidden="true"></canvas>
+<div class="canvas-loading" id="canvas-loading">GATHERING THE HORIZON…</div>
+</div>
+<div class="ribbon-controls">
+<div class="control-left"><button class="step-button" id="previous" type="button" aria-label="Previous landscape">←</button><button class="step-button" id="next" type="button" aria-label="Next landscape">→</button><span class="control-hint">OR USE YOUR TRACKPAD / SCROLL</span></div>
+<div class="control-right"><span class="position-readout" id="position-readout">01 <i>/</i> 08</span><button class="autoplay-button is-on" id="autoplay-toggle" type="button" aria-pressed="true"><i></i> AUTOPLAY</button></div>
+</div>
+<div class="caption-row"><p id="landscape-caption">THE QUIET EDGE OF MORNING</p><span>MOVE WITH THE CURRENT</span></div>
+</section>
+<section class="manifesto">
+<div class="manifesto-index">02 / A DIFFERENT KIND OF SCROLL</div>
+<p>Not a feed. Not a destination.<br><em>Just a little further.</em></p>
+<span class="manifesto-foot">A CONTINUOUS STUDY OF PLACE, LIGHT & DISTANCE.</span>
+</section>
+<section class="closing">
+<div class="closing-overline">EMBERFALL / FIELD NOTES</div>
+<h2>Stay a little<br><em>longer.</em></h2>
+<p>Every horizon is an invitation to slow down.</p>
+<a href="#top" class="back-top">BACK TO THE BEGINNING ↑</a>
+</section>
+</main>
+<footer class="footer"><a class="brand" href="#top">EMBERFALL<span>®</span></a><span>AN INFINITE LANDSCAPE STUDY</span><span>© 2026</span></footer>
+<aside class="settings-panel" id="settings-panel" aria-label="Ribbon customization" aria-hidden="true">
+<div class="panel-head"><div><span class="panel-kicker">THE WORKSHOP</span><h2>Shape the horizon.</h2></div><button id="settings-close" type="button" aria-label="Close settings">×</button></div>
+<div class="panel-content">
+<section class="setting-group"><h3>THE IMAGES <span>01</span></h3>
+<label class="upload-button">ADD PHOTOGRAPHS <input id="image-upload" type="file" accept="image/*" multiple></label>
+<p class="setting-note">Up to 20 images. Your selected images stay in this browser session.</p>
+<div id="image-list" class="image-list"></div>
+</section>
+<section class="setting-group"><h3>THE STRIP <span>02</span></h3>
+<label class="range-setting"><span>Image width <output id="width-value">320 px</output></span><input id="image-width" type="range" min="180" max="520" value="320"></label>
+<label class="range-setting"><span>Image height <output id="height-value">410 px</output></span><input id="image-height" type="range" min="180" max="560" value="410"></label>
+<label class="range-setting"><span>Image ratio <output id="ratio-value">0.78</output></span><input id="image-ratio" type="range" min="55" max="140" value="78"></label>
+<label class="range-setting"><span>Space between <output id="gap-value">24 px</output></span><input id="image-gap" type="range" min="4" max="90" value="24"></label>
+</section>
+<section class="setting-group"><h3>THE CURRENT <span>03</span></h3>
+<label class="range-setting"><span>Wave strength <output id="wave-value">24</output></span><input id="wave-strength" type="range" min="0" max="80" value="24"></label>
+<label class="range-setting"><span>Wave frequency <output id="frequency-value">1.8</output></span><input id="wave-frequency" type="range" min="5" max="40" value="18"></label>
+<label class="range-setting"><span>Scroll sensitivity <output id="sensitivity-value">1.0</output></span><input id="sensitivity" type="range" min="2" max="24" value="10"></label>
+<label class="range-setting"><span>Settling <output id="settle-value">0.08</output></span><input id="settling" type="range" min="2" max="24" value="8"></label>
+</section>
+<section class="setting-group"><h3>THE ATMOSPHERE <span>04</span></h3>
+<label class="color-setting"><span>Page tone</span><input id="page-color" type="color" value="#10110f"></label>
+<label class="color-setting"><span>Text tone</span><input id="text-color" type="color" value="#e8e7df"></label>
+<label class="text-setting"><span>Wordmark</span><input id="wordmark" type="text" maxlength="24" value="EMBERFALL"></label>
+<label class="check-setting"><input id="autoplay-setting" type="checkbox" checked><span>Autoplay the ribbon</span></label>
+</section>
+<div class="panel-actions"><button id="reset-settings" type="button">RESET SETTINGS</button><button id="export-html" type="button">EXPORT OFFLINE HTML ↗</button></div>
+<p class="export-note" id="export-status" role="status" aria-live="polite">Offline export embeds the default landscape photographs when their hosts allow access.</p>
+</div>
+</aside>
+<div class="panel-scrim" id="panel-scrim"></div>
 </body>
 </html>
