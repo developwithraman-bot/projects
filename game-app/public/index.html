@@ -27,7 +27,7 @@
                 overflow: hidden !important;
                 background: #050506 !important;
             }
-            body > *:not(#c):not(#starfield):not(#glass-overlay):not(#edge-ui):not(#scene-controls):not(#scene-toggles):not(#drop):not(#parallax-cursor) {
+            body > *:not(#c):not(#starfield):not(#edge-ui):not(#scene-controls):not(#scene-toggles):not(#drop) {
                 display: none !important;
             }
             #c {
@@ -147,7 +147,7 @@
             #export-panel.open { opacity:1; visibility:visible; transform:translateY(0); }
             #export-panel .export-kicker { margin:0 0 5px; color:rgba(255,255,255,.48); font:600 7px/1.4 "Manrope",sans-serif; letter-spacing:.24em; }
             #export-panel .export-title { margin:0 0 14px; font:500 18px/1.1 "Manrope",sans-serif; letter-spacing:-.045em; }
-            #export-panel .export-action { display:flex; width:100%; flex-direction:column; gap:5px; margin-top:7px; padding:12px; border:1px solid rgba(255,255,255,.2); border-radius:2px; color:#fff; background:rgba(255,255,255,.045); text-align:left; cursor:var(--cur,pointer); transition:background .2s ease,border-color .2s ease; }
+            #export-panel .export-action { display:flex; width:100%; flex-direction:column; gap:5px; margin-top:7px; padding:12px; border:1px solid rgba(255,255,255,.2); border-radius:2px; color:#fff; background:rgba(255,255,255,.045); text-align:left; cursor:pointer; transition:background .2s ease,border-color .2s ease; }
             #export-panel .export-action:hover,#export-panel .export-action:focus-visible { outline:none; border-color:rgba(255,255,255,.68); background:rgba(255,255,255,.11); }
             #export-panel .export-action strong { font:700 9px/1.3 "Manrope",sans-serif; letter-spacing:.15em; text-transform:uppercase; }
             #export-panel .export-action span { color:rgba(255,255,255,.52); font:500 8px/1.4 "Manrope",sans-serif; letter-spacing:.08em; }
@@ -328,7 +328,6 @@
             }
         
             /* Neutral optical glass: colour stays in the scene, not in a rainbow UI tint. */
-            #glass-overlay { position:fixed; inset:0; z-index:4; display:block; width:100%; height:100%; pointer-events:none; }
             #edge-ui { z-index:5; }
             #scene-controls,#scene-toggles { z-index:6; }
             #export-panel { z-index:8; }
@@ -338,7 +337,6 @@
             }
             #export-panel { border-radius:18px; }
             @media (prefers-reduced-transparency: reduce) {
-                #glass-overlay { display:none; }
                 #scene-controls button,#mobile-upload,#export-panel,#export-panel .export-action {
                     border-color:rgba(255,255,255,.16) !important;
                 }
@@ -346,7 +344,6 @@
 
         
             /* PARALLAX monochrome controls: one restrained icon language throughout. */
-            #glass-overlay { display:none !important; }
             #scene-controls {
                 position:fixed; z-index:7; right:clamp(22px,4vw,58px);
                 bottom:calc(max(22px,env(safe-area-inset-bottom)) + 52px);
@@ -358,8 +355,8 @@
             #scene-controls button,#mobile-upload,#scene-toggles button {
                 appearance:none; display:inline-flex; align-items:center; justify-content:center;
                 width:34px; height:34px; min-width:34px; min-height:34px; padding:0;
-                margin:0; border:1px solid rgba(255,255,255,.14); border-radius:3px; outline:0;
-                color:rgba(255,255,255,.9); background:rgba(255,255,255,.035);
+                margin:0; border:1px solid rgba(255,255,255,.12); border-radius:3px; outline:0;
+                color:rgba(255,255,255,.9); background:rgba(255,255,255,.025);
                 box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 2px 12px rgba(0,0,0,.12);
                 font:inherit; letter-spacing:normal; text-transform:none;
                 cursor:var(--cur,pointer); transition:background .22s ease,border-color .22s ease,opacity .2s ease,transform .22s ease;
@@ -369,7 +366,7 @@
                 display:block; width:19px; height:19px; flex:0 0 19px;
                 fill:none; stroke:#fff; color:#fff; stroke-width:1.35;
                 stroke-linecap:round; stroke-linejoin:round;
-                mix-blend-mode:difference; isolation:auto; opacity:1;
+                mix-blend-mode:difference; isolation:auto; opacity:.94;
             }
             /* Keep the glyph itself adaptive: white strokes in difference mode invert
                against both the dark and light interface without adding an accent color. */
@@ -379,7 +376,7 @@
             #mobile-upload:hover,#mobile-upload:focus-visible,
             #scene-toggles button:hover,#scene-toggles button:focus-visible {
                 color:rgba(255,255,255,1); background:rgba(255,255,255,.105); border-color:rgba(255,255,255,.24);
-                outline:none; box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 16px rgba(0,0,0,.16);
+                outline:none; transform:none !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 16px rgba(0,0,0,.16);
             }
             #mobile-upload { display:inline-flex; cursor:pointer; }
             #export-panel { bottom:calc(100% + 14px); right:0; border-radius:0; }
@@ -426,21 +423,18 @@
             }
 
 
-            /* Use the platform's native cursor and native pointer affordances. */
-            #parallax-cursor { display:none !important; }
-            @media (prefers-reduced-motion:reduce) {
-                #scene-controls button,#mobile-upload,#scene-toggles button { transition:none !important; }
-            }
+            /* Native pointer affordances: grab the scene, use a familiar pointer for controls. */
+            #c { cursor:grab; }
+            #c.drag { cursor:grabbing; }
+            #scene-controls button,#mobile-upload,#scene-toggles button,#export-panel .export-action { cursor:pointer; }
 </style>
 <title>PARALLAX — A Gravitational Lensing Study</title>
     <!-- PARALLAX restored to pre-scroll-page checkpoint -->
-    <!-- Clear-water UI refraction is rendered by the lightweight MIT-inspired WebGL2 overlay below. -->
 </head>
     <body>
 
     <canvas id="c" aria-label="PARALLAX: an interactive particle study of gravitational lensing. Drag to rotate, scroll to zoom."></canvas>
     <canvas id="starfield" aria-hidden="true"></canvas>
-    <canvas id="glass-overlay" aria-hidden="true"></canvas>
     <div id="parallax-bg-wordmark" aria-hidden="true">PARALLAX</div>
     <div id="edge-ui" aria-hidden="true">
         <div class="edge-title">
@@ -3096,39 +3090,18 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
                     key: "screen"
                 })
             }
-            be(),
             I(e),
             t - me > 250 && (me = t,
             de()),
             requestAnimationFrame(ye)
         }
         function ve() {
-            const foreground = te.ink ? "#101012" : "#ecece8";
-            const background = te.ink ? "#f4f4f1" : "#050506";
-            const normal = "<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'>" +
-                "<ellipse cx='20' cy='20' rx='16' ry='6.3' transform='rotate(-29 20 20)' fill='none' stroke='" + foreground + "' stroke-width='1.15' stroke-opacity='.9'/>" +
-                "<path d='M5.2 22.5C9.5 8.8 28.2 5.2 35 16.7' fill='none' stroke='" + foreground + "' stroke-width='1.05' stroke-linecap='round'/>" +
-                "<circle cx='20' cy='20' r='7.1' fill='" + background + "' stroke='" + foreground + "' stroke-width='1.15'/>" +
-                "<path d='M20 1.8v6.3M20 31.9v6.3M1.8 20h6.3M31.9 20h6.3' stroke='" + foreground + "' stroke-width='.9' stroke-linecap='round' opacity='.78'/>" +
-                "<circle cx='32.3' cy='10.6' r='1.55' fill='" + foreground + "'/>" +
-                "<circle cx='20' cy='20' r='1.65' fill='" + foreground + "'/>" +
-                "</svg>";
-            const grabbing = "<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'>" +
-                "<ellipse cx='20' cy='20' rx='17' ry='7.2' transform='rotate(39 20 20)' fill='none' stroke='" + foreground + "' stroke-width='1.35'/>" +
-                "<ellipse cx='20' cy='20' rx='14.5' ry='5.3' transform='rotate(-29 20 20)' fill='none' stroke='" + foreground + "' stroke-width='.9' stroke-opacity='.78'/>" +
-                "<circle cx='20' cy='20' r='5.5' fill='" + background + "' stroke='" + foreground + "' stroke-width='1.2'/>" +
-                "<path d='M20 3.2v5M20 31.8v5M3.2 20h5M31.8 20h5' stroke='" + foreground + "' stroke-width='1.1' stroke-linecap='round'/>" +
-                "<circle cx='20' cy='20' r='1.8' fill='" + foreground + "'/>" +
-                "</svg>";
-            const url = svg => "url(\"data:image/svg+xml," + encodeURIComponent(svg) + "\")";
             document.documentElement.style.setProperty("--cur", "pointer");
-            document.documentElement.style.setProperty("--grab", "grabbing");
         }
         let Me = "";
         function be() {
             const t = te.ink + f.light;
-            t !== Me && (Me = t,
-            ve())
+            t !== Me && (Me = t, ve());
         }
         function ke(t, e) {
             o(t).addEventListener("click", (n => {
@@ -3544,86 +3517,7 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
             setPaper: Tt
         };
     </script>
-<script>
-/* PARALLAX clear Liquid Glass adaptation. Shader geometry is adapted from iyinchao/liquid-glass-studio (MIT, Copyright Charles Yin); visual guidance follows Apple HIG clear-glass principles. */
-(() => {
-  const scene=document.getElementById("c"), stars=document.getElementById("starfield"), canvas=document.getElementById("glass-overlay");
-  if(!scene||!canvas)return;
-  const gl=canvas.getContext("webgl2",{alpha:true,antialias:true,premultipliedAlpha:false,depth:false,stencil:false,powerPreference:"low-power"});
-  if(!gl)return;
-  const vsSource="#version 300 es\nprecision highp float;\nvoid main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.0-1.0,0.0,1.0);}";
-  const fsSource=`#version 300 es
-precision highp float; precision highp int;
-uniform sampler2D uScene; uniform vec2 uResolution; uniform vec2 uPointer; uniform float uPointerActive; uniform int uCount;
-uniform vec4 uRects[12]; uniform vec4 uParams[12]; out vec4 fragColor;
-float roundedRect(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+vec2(r);return length(max(q,0.0))+min(max(q.x,q.y),0.0)-r;}
-void main(){
- vec2 uv=gl_FragCoord.xy/uResolution;
- vec3 base=texture(uScene,uv).rgb;
- vec3 result=base;
- float coverage=0.0;
- for(int i=0;i<12;i++){
-  if(i>=uCount)break;
-  vec4 r=uRects[i],p=uParams[i];
-  vec2 center=vec2(r.x+r.z*.5,uResolution.y-r.y-r.w*.5);
-  vec2 local=gl_FragCoord.xy-center;
-  float radius=min(p.x,min(r.z,r.w)*.5);
-  float d=roundedRect(local,r.zw*.5,radius);
-  if(d<0.0){
-   float inside=-d;
-   vec2 gradient=vec2(dFdx(d),dFdy(d));
-   vec2 normal=gradient/max(length(gradient),.0001);
-   float edge=exp(-inside/28.0);
-   float rim=exp(-inside/max(p.w,1.0));
-   float innerRim=exp(-abs(inside-5.0)/3.2);
-   float ripple=sin(inside*.34+atan(local.y,local.x)*3.0)*.18;
-   float bend=(1.6+6.5*edge+1.8*innerRim+ripple)*p.y;
-   vec2 pointerDelta=gl_FragCoord.xy-uPointer;
-   float pointerInfluence=exp(-dot(pointerDelta,pointerDelta)/7200.0)*uPointerActive;
-   vec2 pointerBend=pointerDelta/max(length(pointerDelta),1.0)*pointerInfluence*5.0;
-   vec2 offset=(normal*bend+pointerBend)/uResolution;
-   float dispersion=p.z*(1.15+3.4*edge+1.8*innerRim);
-   float red=texture(uScene,uv+offset*(1.0+dispersion)).r;
-   float green=texture(uScene,uv+offset).g;
-   float blue=texture(uScene,uv+offset*(1.0-dispersion)).b;
-   vec3 refracted=vec3(red,green,blue);
-   vec2 tangent=vec2(-normal.y,normal.x)*(.55/uResolution);
-   vec3 softened=(texture(uScene,uv+offset+tangent).rgb+texture(uScene,uv+offset-tangent).rgb)*.5;
-   refracted=mix(refracted,softened,.045);
-   result=mix(base,refracted,.96);
-   result*=1.0-.035*edge;
-   float edgeReflection=rim*(.075+.12*pow(1.0-abs(normal.y),2.0));
-   float innerReflection=innerRim*.05;
-   result+=vec3(edgeReflection*.88+innerReflection*.9,edgeReflection*.94+innerReflection*.94,edgeReflection+innerReflection);
-   coverage=1.0;
-  }
- }
- fragColor=vec4(result,coverage);
-}`;
-  function compile(type,source){const sh=gl.createShader(type);if(!sh)throw new Error("shader allocation failed");gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){const msg=gl.getShaderInfoLog(sh)||"shader compile failed";gl.deleteShader(sh);throw new Error(msg);}return sh;}
-  let program,texture,vao,capture,captureContext;
-  try{const vs=compile(gl.VERTEX_SHADER,vsSource),fs=compile(gl.FRAGMENT_SHADER,fsSource);program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program));
-    texture=gl.createTexture();vao=gl.createVertexArray();capture=document.createElement("canvas");captureContext=capture.getContext("2d",{alpha:false,desynchronized:true});if(!texture||!vao||!captureContext)throw new Error("glass resources unavailable");
-    gl.bindVertexArray(vao);gl.useProgram(program);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.uniform1i(gl.getUniformLocation(program,"uScene"),0);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.DEPTH_TEST);
-  }catch(error){console.warn("PARALLAX glass layer unavailable:",error);canvas.style.display="none";return;}
-  const rectLoc=gl.getUniformLocation(program,"uRects[0]"),paramLoc=gl.getUniformLocation(program,"uParams[0]"),resolutionLoc=gl.getUniformLocation(program,"uResolution"),countLoc=gl.getUniformLocation(program,"uCount"),pointerLoc=gl.getUniformLocation(program,"uPointer"),pointerActiveLoc=gl.getUniformLocation(program,"uPointerActive");
-  const rects=new Float32Array(48),params=new Float32Array(48);let dpr=1,w=0,h=0,lastCapture=0,pointerX=0,pointerY=0,pointerActive=0;
-  function trackPointer(event){pointerX=event.clientX;pointerY=event.clientY;pointerActive=1;}
-  function clearPointer(){pointerActive=0;}
-  addEventListener("pointermove",trackPointer,{passive:true});addEventListener("pointerdown",trackPointer,{passive:true});addEventListener("pointerleave",clearPointer,{passive:true});addEventListener("pointerup",clearPointer,{passive:true});
-  function resize(){dpr=Math.min(1.25,Math.max(1,window.devicePixelRatio||1));w=Math.max(1,Math.round(innerWidth*dpr));h=Math.max(1,Math.round(innerHeight*dpr));canvas.width=w;canvas.height=h;capture.width=w;capture.height=h;gl.viewport(0,0,w,h);gl.useProgram(program);gl.uniform2f(resolutionLoc,w,h);}
-  function captureScene(){captureContext.clearRect(0,0,w,h);captureContext.drawImage(scene,0,0,w,h);if(stars&&stars.width&&stars.height)captureContext.drawImage(stars,0,0,w,h);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,capture);}
-  function frame(now){requestAnimationFrame(frame);if(document.hidden)return;if(!w||canvas.width!==Math.round(innerWidth*dpr)||canvas.height!==Math.round(innerHeight*dpr))resize();
-    if(now-lastCapture>42){try{captureScene();}catch(err){canvas.style.display="none";console.warn("PARALLAX glass capture paused:",err);return;}lastCapture=now;}
-    const els=document.querySelectorAll("#scene-controls button,#mobile-upload,#scene-toggles button,#export-panel,#export-panel .export-action");let count=0;
-    for(const el of els){if(count>=12)break;const cs=getComputedStyle(el),r=el.getBoundingClientRect();if(cs.display==="none"||cs.visibility==="hidden"||parseFloat(cs.opacity||"1")<.04||r.width<1||r.height<1)continue;
-      const i=count*4;rects[i]=r.left*dpr;rects[i+1]=r.top*dpr;rects[i+2]=r.width*dpr;rects[i+3]=r.height*dpr;
-      params[i]=Math.min(parseFloat(cs.borderTopLeftRadius)||0,r.width*.5,r.height*.5)*dpr;params[i+1]=.48*dpr;params[i+2]=.12;params[i+3]=4.5*dpr;count++;}
-    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);if(!count)return;gl.useProgram(program);gl.bindVertexArray(vao);gl.uniform1i(countLoc,count);gl.uniform4fv(rectLoc,rects);gl.uniform4fv(paramLoc,params);gl.uniform2f(pointerLoc,pointerX*dpr,h-pointerY*dpr);gl.uniform1f(pointerActiveLoc,pointerActive);gl.drawArrays(gl.TRIANGLES,0,3);
-  }
-  resize();addEventListener("resize",resize,{passive:true});document.addEventListener("visibilitychange",()=>{if(!document.hidden)lastCapture=0;});requestAnimationFrame(frame);
-})();
-</script>
+
 
 </body>
 </html>
