@@ -27,7 +27,7 @@
                 overflow: hidden !important;
                 background: #050506 !important;
             }
-            body > *:not(#c):not(#starfield):not(#glass-overlay):not(#edge-ui):not(#scene-controls):not(#scene-toggles):not(#drop) {
+            body > *:not(#c):not(#starfield):not(#glass-overlay):not(#edge-ui):not(#scene-controls):not(#scene-toggles):not(#drop):not(#parallax-cursor) {
                 display: none !important;
             }
             #c {
@@ -428,8 +428,8 @@
             #parallax-cursor {
                 position:fixed; left:0; top:0; z-index:9999; width:24px; height:24px;
                 pointer-events:none; opacity:0; transform:translate3d(-50%,-50%,0);
-                color:rgba(255,255,255,.9); transition:opacity .18s ease;
-                mix-blend-mode:difference;
+                color:#fff; transition:opacity .18s ease;
+                mix-blend-mode:difference; filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 2px #fff);
             }
             #parallax-cursor::before {
                 content:""; position:absolute; left:50%; top:50%; width:4px; height:4px;
@@ -2307,7 +2307,7 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
                 qt.zoom = cameraTransition.launchZoom + (cameraTransition.targetZoom - cameraTransition.launchZoom) * settleEase;
                 cameraImpulse = .16 * Math.sin(Math.PI * settleProgress) * (1 - settleProgress);
             }
-            if (elapsed >= 1500) {
+            if (elapsed >= 2750) {
                 qt.yaw = 0; qt.pitch = 0; qt.zoom = cameraTransition.targetZoom;
                 cameraTransition = null; cameraImpulse = 0;
             }
