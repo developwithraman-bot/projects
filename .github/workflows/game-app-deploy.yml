@@ -1,4 +1,4 @@
-name: Deploy EMBERFALL to emberfall.ramans.workers.dev
+name: Deploy PARALLAX to parallax.ramans.workers.dev
 
 on:
   push:
@@ -12,12 +12,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: emberfall-worker-shop
+  group: parallax-worker
   cancel-in-progress: true
 
 jobs:
   deploy:
-    name: Deploy EMBERFALL
+    name: Deploy PARALLAX
     runs-on: ubuntu-latest
     defaults:
       run:
