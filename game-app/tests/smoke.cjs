@@ -26,6 +26,9 @@ assert.match(html, /vCol \* a \* 1\.05/, "The renderer must retain the subtle ex
 assert.match(html, /pow\(light, vec3\(0\.94\)\)/, "The renderer must retain the restrained gamma adjustment");
 assert.match(html, /\(l\[t\] - \.5\) \* 1\.1/, "Image-derived depth should keep the modest 3D relief boost");
 assert.match(html, /relief: \.86,/, "Default depth relief should remain slightly enhanced");
+assert.match(html, /Keep each picture's original brightness-derived depth stable/, "Late model readiness must not replace an uploaded image's stable depth map");
+assert.match(html, /Imported pictures deliberately use the stable, image-derived brightness depth/, "Uploaded images must not trigger asynchronous AI depth replacement");
+assert.doesNotMatch(html, /if \(!e\.skipDepthModel\) pt\(e\)/, "Uploaded images must not be reprocessed into a delayed model depth map");
 assert.match(html, /depthMix \+= \(depthTarget - depthMix\)/, "Depth must ease between dimensional and flat modes");
 assert.match(html, /y = c\(\.05, 1\.5, f\.relief\) \* depthMix/, "Depth toggle must scale the original particle relief without replacing the shader");
 assert.match(html, /elapsed \/ 1200/, "Recentering must align the camera in its first animation phase");
