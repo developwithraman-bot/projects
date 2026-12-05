@@ -96,6 +96,7 @@ export default function App() {
         const image = scene.querySelector<HTMLElement>(".scene-image");
         const copy = scene.querySelector<HTMLElement>(".chapter-copy");
         if (!visual || !image || !copy) return;
+        const orbit = scene.querySelector<HTMLElement>(".scene-radial-orbit");
 
         const direction = index % 2 === 0 ? 1 : -1;
         const fullFrame = "inset(0% 0% 0% 0%)";
@@ -104,14 +105,14 @@ export default function App() {
         const revealStart = "top 96%";
         gsap.fromTo(visual,
           {
-            yPercent: index % 2 === 0 ? 4 : -4,
-            xPercent: index % 2 === 0 ? -3 : 3,
-            scale: 1.055,
+            yPercent: index % 2 === 0 ? 5 : -5,
+            xPercent: index % 2 === 0 ? -4 : 4,
+            rotation: index % 2 === 0 ? -.8 : .8,
+            scale: 1.075,
             clipPath: revealFrom,
-            
           },
           {
-            yPercent: 0, xPercent: 0, scale: 1,
+            yPercent: 0, xPercent: 0, rotation: 0, scale: 1,
             clipPath: revealTo,
             ease: "none",
             scrollTrigger: {
@@ -119,9 +120,16 @@ export default function App() {
             }
           }
         );
+        if (orbit) {
+          gsap.fromTo(orbit,
+            { autoAlpha: 0, scale: .42, rotation: index % 2 === 0 ? -24 : 24 },
+            { autoAlpha: .34, scale: 1.72, rotation: index % 2 === 0 ? 22 : -22, ease: "none",
+              scrollTrigger: { trigger: scene, start: "top 94%", end: "top 18%", scrub: 1.1, invalidateOnRefresh: true } }
+          );
+        }
         gsap.fromTo(image,
           {
-            scale: 1.09,
+            scale: 1.12,
             xPercent: -direction * 3,
             yPercent: index % 2 === 0 ? 4 : -4
           },
@@ -226,7 +234,32 @@ export default function App() {
       <div className="gallery-scroll" ref={rootRef} onKeyDown={onKeyDown} aria-label="Vertical cinematic journey through classical mythology">
         {gallery.map((scene, index) => (
           <section className={`chapter-scene ${scene.motion}`} key={scene.id} ref={(el) => { sceneRefs.current[index] = el; }} aria-label={scene.artworkTitle}>
-            <div className={`scene-visual${selectedArtworkId === scene.id ? " is-selected" : ""}`}>
+            <div
+              className={`scene-visual${selectedArtworkId === scene.id ? " is-selected" : ""}`}
+              onPointerMove={(event) => {
+                if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                const bounds = event.currentTarget.getBoundingClientRect();
+                const x = (event.clientX - bounds.left) / bounds.width - .5;
+                const y = (event.clientY - bounds.top) / bounds.height - .5;
+                const artWindow = event.currentTarget.querySelector<HTMLElement>(".scene-art-window");
+                if (artWindow) {
+                  artWindow.style.setProperty("--photo-shift-x", `${x * -12}px`);
+                  artWindow.style.setProperty("--photo-shift-y", `${y * -12}px`);
+                  artWindow.style.setProperty("--photo-tilt-x", `${y * -1.1}deg`);
+                  artWindow.style.setProperty("--photo-tilt-y", `${x * 1.1}deg`);
+                }
+              }}
+              onPointerLeave={(event) => {
+                const artWindow = event.currentTarget.querySelector<HTMLElement>(".scene-art-window");
+                if (artWindow) {
+                  artWindow.style.setProperty("--photo-shift-x", "0px");
+                  artWindow.style.setProperty("--photo-shift-y", "0px");
+                  artWindow.style.setProperty("--photo-tilt-x", "0deg");
+                  artWindow.style.setProperty("--photo-tilt-y", "0deg");
+                }
+              }}
+            >
+              <div className="scene-radial-orbit" aria-hidden="true" />
               <div className="scene-flip-card">
                 <div className="folio-face folio-front" aria-hidden={selectedArtworkId === scene.id} inert={selectedArtworkId === scene.id}>
               <div className="scene-paper-stack" aria-hidden="true">
