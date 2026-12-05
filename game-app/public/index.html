@@ -3418,7 +3418,8 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
                 const light = f.paper === "light";
                 themeScene.querySelector("span").textContent = "Appearance";
                 themeScene.querySelector(".toggle-state").textContent = light ? "LIGHT" : "DARK";
-                themeScene.setAttribute("aria-pressed", String(light));\n                themeScene.setAttribute("aria-label", light ? "Light appearance is active. Switch to dark." : "Dark appearance is active. Switch to light.");
+                themeScene.setAttribute("aria-pressed", String(light));
+                themeScene.setAttribute("aria-label", light ? "Light appearance is active. Switch to dark." : "Dark appearance is active. Switch to light.");
                 themeScene.title = light ? "Switch to dark appearance" : "Switch to light appearance";
             };
             themeScene.addEventListener("click", () => {
