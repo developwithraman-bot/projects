@@ -1,14 +1,17 @@
-# EMBERFALL — Somewhere, endlessly
+# AFTERFORM
 
-A complete rebuild of the EMBERFALL experience as a dark, editorial landscape study. The centerpiece is an infinite horizontal ribbon rendered with Canvas2D; there is no Three.js, WebGL, 3D model, or build step.
+AFTERFORM is a minimal, full-screen interactive 3D artwork experiment from the Emberfall project.
 
 ## Experience
-- Endless landscape ribbon with image-strip rendering and a shared velocity-reactive sine deformation.
-- Inertial drag, touch, trackpad/mouse wheel, arrow keys, previous/next controls and autoplay.
-- Customization panel for up to 20 photographs, image dimensions and ratio, spacing, wave strength/frequency, sensitivity, settling, colors, autoplay and wordmark.
-- Offline HTML export that inlines the page CSS and JavaScript and embeds accessible photographs as data URLs where the original image host permits CORS.
-- Reduced-motion support; no continuous animation loop when reduced motion is enabled.
-- Plain HTML, CSS and browser-native JavaScript; remote default landscape photography is served from Unsplash.
+- A real-time Three.js point sculpture with four morphing forms.
+- Drag to rotate and use the wheel or trackpad to zoom.
+- Morph between forms with the arrow controls or keyboard arrows.
+- Load a photograph to translate its tonal structure and colour into a point-cloud form.
+- Reduced-motion preference disables automatic rotation.
+- Responsive rendering with a capped pixel ratio for performance.
+
+## Stack
+Plain HTML, CSS and vanilla JavaScript. Three.js is loaded from a pinned jsDelivr URL; no build step is required.
 
 ## Deploy
-Cloudflare Worker assets are served from \`public/\`. A push to \`main\` affecting \`game-app/**\` triggers the existing deployment workflow.
+The app is served from `public/` by the existing Cloudflare Worker configuration. Push changes to `main` to run the quality gate and deployment workflow.
