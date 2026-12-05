@@ -251,6 +251,19 @@ export default function App() {
           <section className={`chapter-scene ${scene.motion}`} key={scene.id} ref={(el) => { sceneRefs.current[index] = el; }} aria-label={scene.artworkTitle}>
             <div
               className={`scene-visual${selectedArtworkId === scene.id ? " is-selected" : ""}`}
+              tabIndex={0}
+              aria-label={`${scene.artworkTitle}. Click to ${selectedArtworkId === scene.id ? "return to the artwork" : "turn the artwork over"}.`}
+              onClick={(event) => {
+                if ((event.target as HTMLElement).closest("a, button")) return;
+                toggleFolio(index);
+              }}
+              onKeyDown={(event) => {
+                if (event.target !== event.currentTarget) return;
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  toggleFolio(index);
+                }
+              }}
               onPointerMove={(event) => {
                 if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
                 const bounds = event.currentTarget.getBoundingClientRect();
@@ -305,7 +318,7 @@ export default function App() {
               </article>
               <span className="scene-edge-mark" aria-hidden="true">0{index + 1} <i>—</i> {scene.nav.toUpperCase()}</span>
               <span className="scene-scroll-cue" aria-hidden="true">CLICK THE FOLIO TO TURN <i>↻</i></span>
-              <button type="button" className="artwork-interaction" aria-label={`Turn page to read about ${scene.artworkTitle}`} aria-pressed={selectedArtworkId === scene.id} onClick={() => toggleFolio(index)} />
+
                 </div>
                 <div className="folio-face folio-back" aria-hidden={selectedArtworkId !== scene.id} inert={selectedArtworkId !== scene.id}>
                   <div className="folio-back-inner">
@@ -324,7 +337,7 @@ export default function App() {
                     </div>
                     <div className="folio-back-footer">
                       <a href={scene.source} target="_blank" rel="noreferrer">VIEW ARTWORK RECORD <i>↗</i></a>
-                      <button type="button" onClick={() => toggleFolio(index)}>RETURN TO THE CANVAS <i>↶</i></button>
+
                     </div>
                   </div>
                 </div>
