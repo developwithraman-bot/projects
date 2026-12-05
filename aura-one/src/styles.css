@@ -953,7 +953,7 @@ button { font: inherit; }
   .chapter-copy p { max-width:285px; font-size:13px; }
   .scene-edge-mark { right:5%; top:23%; font-size:6px; }
   .scene-scroll-cue { left:7%; bottom:160px; font-size:6px; }
-   { width:120vw; height:120vw; }
+
 }
 @media (max-width:560px) {
   .museum-header { height:65px; padding:0 17px; }
@@ -1007,7 +1007,7 @@ button { font: inherit; }
   .chapter-copy p { max-width:285px; font-size:13px; }
   .scene-edge-mark { right:5%; top:23%; font-size:6px; }
   .scene-scroll-cue { left:7%; bottom:160px; font-size:6px; }
-   { width:120vw; height:120vw; }
+
 }
 @media (max-width:560px) {
   .museum-header { height:65px; padding:0 17px; }
@@ -2282,35 +2282,6 @@ html { scroll-behavior: smooth; }
   outline: 1px solid rgba(229,195,143,.6);
   outline-offset: 10px;
 }
-.scene-radial-orbit {
-  position: absolute !important;
-  display: block;
-  z-index: 2 !important;
-  left: 50%;
-  top: 50%;
-  width: clamp(520px, 72vw, 1120px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, -50%) scale(.18);
-  transform-origin: center;
-  background:
-    repeating-conic-gradient(from 0deg,
-      transparent 0deg 3.8deg,
-      rgba(229,195,143,.56) 4deg 4.28deg,
-      transparent 4.45deg 8deg),
-    repeating-radial-gradient(circle,
-      transparent 0 38px,
-      rgba(229,195,143,.72) 39px 40px,
-      transparent 41px 78px),
-    radial-gradient(circle, rgba(229,195,143,.24), transparent 66%);
-  -webkit-mask-image: radial-gradient(circle, transparent 0 5%, #000 17% 64%, transparent 79%);
-  mask-image: radial-gradient(circle, transparent 0 5%, #000 17% 64%, transparent 79%);
-  mix-blend-mode: screen;
-  filter: drop-shadow(0 0 18px rgba(207,166,103,.24));
-  will-change: transform, opacity;
-}
 .scene-flip-card { z-index: 1; }
 
 /* A more tactile double-sided folio: bevel, paper edge, and a softer weighted turn. */
@@ -2363,11 +2334,9 @@ html { scroll-behavior: smooth; }
 .scene-scroll-cue { pointer-events: none; }
 @media (max-width: 760px) {
   .scene-visual { overflow: visible !important; }
-  .scene-radial-orbit { width: 132vw; }
   .scene-flip-card { transition-duration: .95s; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .scene-radial-orbit { display: none !important; }
   .scene-flip-card, .scene-visual.is-selected .scene-flip-card {
     transition: none !important;
     transform: none !important;
@@ -2376,5 +2345,14 @@ html { scroll-behavior: smooth; }
 
 
 /* Radial overlays removed to reduce GPU and memory pressure. */
-.scene-radial-orbit,
-.ink-bloom-layer { display: none !important; }
+
+
+/* Reduced motion: keep the folio state usable without animating the turn. */
+@media (prefers-reduced-motion: reduce) {
+  .scene-flip-card { transition: none !important; }
+  .scene-visual:not(.is-selected) .scene-flip-card { transform: none !important; }
+  .scene-visual.is-selected .scene-flip-card {
+    transition: none !important;
+    transform: rotateY(180deg) !important;
+  }
+}
