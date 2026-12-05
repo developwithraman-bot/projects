@@ -218,7 +218,7 @@ export default function App() {
     <main id="top" className="mythos">
       <header className="museum-header">
         <a className="museum-brand" href="#top" aria-label="MYTHOS — back to the beginning">
-          <span className="brand-symbol" aria-hidden="true">✳</span>
+          <span className="brand-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M16 2.8v26.4M2.8 16h26.4M6.7 6.7l18.6 18.6M25.3 6.7 6.7 25.3M16 5.2l2.4 8.4 8.4 2.4-8.4 2.4-2.4 8.4-2.4-8.4-8.4-2.4 8.4-2.4z"/></svg></span>
           <span className="brand-word">MYTHOS</span>
         </a>
         <div className="museum-progress" aria-label={`Chapter ${activeIndex + 1} of ${gallery.length}`}>
