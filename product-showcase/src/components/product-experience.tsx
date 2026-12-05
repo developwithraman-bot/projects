@@ -36,11 +36,12 @@ export default function ProductExperience() {
     const stage = stageRef.current;
     const model = productRef.current;
     if (!story || !stage || !model) return;
-    const baseScale = model.scale.x;
 
+    const baseScale = model.scale.x;
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const ctx = gsap.context(() => {
+        gsap.set(".story-copy", { autoAlpha: 0, y: 18 });
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: story,
@@ -52,16 +53,18 @@ export default function ProductExperience() {
             invalidateOnRefresh: true,
           },
         });
+
+        tl.to(".stage-hero", { autoAlpha: 0, y: -18, duration: 0.22 }, 0.48);
         tl.to(model.rotation, { y: Math.PI * 2.05, x: 0.08, ease: "none", duration: 4 }, 0);
         tl.to(model.position, { y: 0.12, ease: "none", duration: 1 }, 0);
         tl.to(model.position, { y: -0.08, ease: "none", duration: 1 }, 1);
         tl.to(model.scale, { x: baseScale * 1.08, y: baseScale * 1.08, z: baseScale * 1.08, ease: "none", duration: 1 }, 2);
         tl.to(model.scale, { x: baseScale * 0.94, y: baseScale * 0.94, z: baseScale * 0.94, ease: "none", duration: 1 }, 3);
-        gsap.set(".story-copy", { autoAlpha: 0, y: 18 });
+
         chapters.forEach((_, index) => {
-          const start = index;
-          tl.to(`.story-copy[data-index="${index}"]`, { autoAlpha: 1, y: 0, duration: 0.22 }, start + 0.08);
-          tl.to(`.story-copy[data-index="${index}"]`, { autoAlpha: 0, y: -14, duration: 0.18 }, start + 0.82);
+          const start = 0.72 + index * 0.78;
+          tl.to(`.story-copy[data-index="${index}"]`, { autoAlpha: 1, y: 0, duration: 0.2 }, start);
+          tl.to(`.story-copy[data-index="${index}"]`, { autoAlpha: 0, y: -14, duration: 0.16 }, start + 0.62);
         });
       }, story);
       return () => ctx.revert();
@@ -75,8 +78,7 @@ export default function ProductExperience() {
     setSending(true);
     setStatus("");
     const formElement = event.currentTarget;
-    const form = new FormData(formElement);
-    const payload = Object.fromEntries(form.entries());
+    const payload = Object.fromEntries(new FormData(formElement).entries());
     try {
       const response = await fetch("/api/enquiries", {
         method: "POST",
@@ -102,21 +104,18 @@ export default function ProductExperience() {
         <a className="header-link" href="#enquire">Enquire <ArrowUpRight size={13} /></a>
       </header>
 
-      <section className="hero">
-        <div className="hero-copy">
-          <div className="eyebrow">A study in considered design</div>
-          <h1>Less, but <span>better.</span></h1>
-          <div className="hero-bottom">
-            <p>An everyday essential, reimagined through proportion, material and the details you notice over time.</p>
-            <div className="scroll-cue"><i /> Scroll to discover <ArrowDownRight size={14} /></div>
-          </div>
-        </div>
-      </section>
-
       <section className="story" ref={storyRef} aria-label="Product story">
         <div className="story-stage" ref={stageRef}>
           <div className="stage-topline"><span>FORMA / OBJECT 001</span><span>01 — 04 / THE DETAILS</span></div>
           <ProductScene onReady={onModelReady} tone={tone} />
+          <div className="hero-copy stage-hero">
+            <div className="eyebrow">A study in considered design</div>
+            <h1>Less, but <span>better.</span></h1>
+            <div className="hero-bottom">
+              <p>An everyday essential, reimagined through proportion, material and the details you notice over time.</p>
+              <div className="scroll-cue"><i /> Scroll to discover <ArrowDownRight size={14} /></div>
+            </div>
+          </div>
           {chapters.map((chapter, index) => (
             <article className={`story-copy ${chapter.side}`} data-index={index} key={chapter.number}>
               <div className="story-index">{chapter.number}</div>
@@ -144,7 +143,7 @@ export default function ProductExperience() {
         <div className="detail-row">
           <span>04 / Select finish</span>
           <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
-            {[["#c7b59b", "Sand"], ["#8c9691", "Sage"], ["#b4b2ad", "Stone"]].map(([color, label]) => (
+            {[[ "#c7b59b", "Sand" ], [ "#8c9691", "Sage" ], [ "#b4b2ad", "Stone" ]].map(([color, label]) => (
               <button key={color} type="button" onClick={() => setTone(color)} aria-label={`Select ${label} finish`} aria-pressed={tone === color}
                 style={{ width: 24, height: 24, borderRadius: "50%", border: tone === color ? "2px solid #171715" : "1px solid #c9c9c1", background: color, cursor: "pointer", boxShadow: tone === color ? "0 0 0 3px #f7f7f4, 0 0 0 4px #171715" : "none" }} />
             ))}
