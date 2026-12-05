@@ -218,7 +218,7 @@ export default function App() {
     <main id="top" className="mythos">
       <header className="museum-header">
         <a className="museum-brand" href="#top" aria-label="MYTHOS — back to the beginning">
-          <span className="brand-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M16 2.8v26.4M2.8 16h26.4M6.7 6.7l18.6 18.6M25.3 6.7 6.7 25.3M16 5.2l2.4 8.4 8.4 2.4-8.4 2.4-2.4 8.4-2.4-8.4-8.4-2.4 8.4-2.4z"/></svg></span>
+          <span className="brand-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><circle cx="16" cy="16" r="11.5"/><path d="m16 9 2.2 4.8L23 16l-4.8 2.2L16 23l-2.2-4.8L9 16l4.8-2.2z"/></svg></span>
           <span className="brand-word">MYTHOS</span>
         </a>
         <div className="museum-progress" aria-label={`Chapter ${activeIndex + 1} of ${gallery.length}`}>
@@ -293,7 +293,6 @@ export default function App() {
                   <circle cx="450" cy="450" r="315" />
                   <path d="M450 58V842M58 450H842M173 173L727 727M727 173L173 727" />
                 </svg>
-                <span className="ink-spark">✳</span>
               </div>
             )}
           </section>
@@ -334,7 +333,7 @@ export default function App() {
 
       <footer className="museum-outro">
         <div className="outro-copy">
-          <div className="outro-kicker"><span>THE MYTHOS COLLECTION</span><i>✳</i><span>END OF VOLUME I</span></div><h2><span>THE STORIES</span><em>OUTLIVE</em><strong>TIME.</strong></h2>
+          <div className="outro-kicker"><span>THE MYTHOS COLLECTION</span><i aria-hidden="true">—</i><span>END OF VOLUME I</span></div><h2><span>THE STORIES</span><em>OUTLIVE</em><strong>TIME.</strong></h2>
           <p>Four visions. Countless lifetimes. The myths remain — waiting to be seen again.</p><a className="revisit-link" href="#top"><span>TURN BACK TO THE BEGINNING</span><b aria-hidden="true">↗</b></a>
         </div>
         <section className="sculpture-experience" aria-label="Interactive marble sculpture">
@@ -354,8 +353,7 @@ export default function App() {
               onError={() => setSculptureLoadError(true)} />
             {sculptureLoadError && (
               <div className="sculpture-fallback">
-                <iframe title="Interactive marble sculpture viewer" src="https://www.innerscene.com/v/4BV9JnUP71CjaxQnRfT0E3" loading="lazy" allow="fullscreen; xr-spatial-tracking" />
-                <a href="https://www.innerscene.com/v/4BV9JnUP71CjaxQnRfT0E3" target="_blank" rel="noreferrer">OPEN FULL 3D VIEWER <i>↗</i></a>
+                <a href="https://www.innerscene.com/v/4BV9JnUP71CjaxQnRfT0E3" target="_blank" rel="noreferrer">REOPEN 3D STUDY <i>↗</i></a>
               </div>
             )}
             <div className="sculpture-crosshair" aria-hidden="true"><i /><b /></div>
