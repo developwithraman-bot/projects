@@ -12,7 +12,7 @@ assert.match(html, /grid-column:9\/span 4/);
 assert.match(html, /renderFrame\.clientWidth/);
 assert.match(html, /INDEPENDENT DIGITAL STORY STUDIO/);
 assert.match(html, /Find the signal/);
-assert.match(html, /Start a KASANE project/);
+assert.match(html, /Start%20a%20KASANE%20project/);
 assert.match(html, /lang="ja"/);
 assert.match(html, /glyphStem/);
 assert.match(html, /KASANE \/ VISUAL LANGUAGE/);
