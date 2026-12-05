@@ -78,8 +78,9 @@ inlineScripts.forEach(([, , source], index) => {
 });
 
 console.log("PARALLAX renderer smoke test passed.");
-assert.ok(html.includes("#scene-controls {") && html.includes("mix-blend-mode:difference;") && html.includes("#scene-toggles {") && html.includes("#c { cursor:none; }") && !html.includes("cursor:grab") && !html.includes("cursor:grabbing"), "The scene must use only the custom crosshair cursor, without a native fallback");
-assert.ok(html.includes('id="parallax-crosshair"') && html.includes('cursor.classList.add("visible", "hovered")') && html.includes('cursor.classList.add("holding")') && !html.includes('scene.classList.add("drag")'), "The single custom crosshair must show on scene hover and a dot while holding");
+assert.ok(html.includes("html, body, body * { cursor:none !important; }") && html.includes("#parallax-crosshair {") && !html.includes("#c { cursor:grab; }"), "One custom cursor must replace native cursors across the full interface");
+assert.ok(html.includes("parallax-crosshair-turn") && html.includes("rotate(360deg)") && html.includes("8s linear infinite"), "The cursor rotation must make a steady full revolution");
+assert.ok(html.includes('document.addEventListener("pointermove", move') && html.includes('cursor.classList.toggle("hovered", !!target?.closest(interactive))'), "The custom cursor must follow the pointer and enlarge over controls");
 const slashPath = html.match(/<path class="crosshair-slash" d="([^"]+)"/)?.[1] || "";
-assert.strictEqual((slashPath.match(/M/g) || []).length, 4, "The crosshair must have exactly four slash marks");
+assert.strictEqual((slashPath.match(/M/g) || []).length, 4, "The crosshair must have exactly four separated slash marks");
 assert.ok(!html.includes("cursor:var(--cur") && !html.includes("function ve()") && !html.includes("PARALLAX clear Liquid Glass adaptation"), "Unused cursor and overlay code must not ship");
