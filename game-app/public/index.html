@@ -9,7 +9,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="/style.css">
-  <script type="module" src="/shop.js"></script>
+  <script defer src="/shop.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -26,10 +26,6 @@
     <section class="story" id="top" aria-label="The EMBERFALL object story">
       <div class="story-stage">
         <div class="stage-topline"><span>EMBERFALL / OBJECT 001</span><span>FORM STUDY&nbsp; — &nbsp;01 / 04</span></div>
-        <div class="product-visual" aria-label="Three-dimensional product presentation">
-          <canvas id="product-canvas" aria-label="A softly lit sculptural glass vessel, shown in three dimensions"></canvas>
-          <div class="canvas-fallback" aria-hidden="true"><div class="fallback-vessel"><i></i></div></div>
-        </div>
 
         <div class="stage-hero story-panel is-active" data-panel="hero">
           <div class="eyebrow">A study in considered design</div>
@@ -40,28 +36,39 @@
           </div>
         </div>
 
-        <article class="story-copy story-panel left" data-panel="0" aria-live="off">
+        <div class="product-visual" aria-label="Three-dimensional product presentation">
+          <canvas id="product-canvas" aria-label="A sculptural EMBERFALL fragrance object, shown in three dimensions"></canvas>
+          <div class="canvas-fallback" aria-hidden="true">
+            <div class="fallback-flacon"><i class="fallback-cap"></i><i class="fallback-label">EMBERFALL<small>OBJECT 001</small></i></div>
+          </div>
+        </div>
+
+        <article class="story-copy story-panel" data-panel="0">
           <span class="story-index">01 / FORM</span>
           <h2>Made to<br>be noticed.</h2>
           <p>A considered silhouette. Balanced proportions. A quiet object with a presence that does not need to shout.</p>
         </article>
-        <article class="story-copy story-panel right" data-panel="1" aria-live="off">
+        <article class="story-copy story-panel" data-panel="1">
           <span class="story-index">02 / MATERIAL</span>
           <h2>The beauty is<br>in the detail.</h2>
           <p>Soft reflections, tactile surfaces and a finish designed to reward a closer look.</p>
         </article>
-        <article class="story-copy story-panel left" data-panel="2" aria-live="off">
+        <article class="story-copy story-panel" data-panel="2">
           <span class="story-index">03 / CHARACTER</span>
           <h2>A signature<br>of its own.</h2>
           <p>A distinctive shape and a warm, understated palette make the everyday feel intentional.</p>
         </article>
-        <article class="story-copy story-panel right" data-panel="3" aria-live="off">
+        <article class="story-copy story-panel" data-panel="3">
           <span class="story-index">04 / FINISH</span>
           <h2>Nothing<br>left to add.</h2>
           <p>Every element earns its place. The result is simple, complete and unmistakably considered.</p>
         </article>
 
-        <div class="stage-bottomline"><span>Designed for the everyday</span><span class="stage-progress"><i id="progress-bar"></i></span><span id="chapter-count">INTRODUCTION / 04</span></div>
+        <div class="stage-bottomline">
+          <span>Designed for the everyday</span>
+          <span class="stage-progress"><i id="progress-bar"></i></span>
+          <span id="chapter-count">INTRODUCTION / 04</span>
+        </div>
       </div>
     </section>
 
