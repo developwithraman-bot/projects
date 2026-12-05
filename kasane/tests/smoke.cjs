@@ -47,20 +47,20 @@ assert.equal(inlineScripts.length,1,"one application script");
 inlineScripts.forEach(([, ,source],i)=>new vm.Script(source,{filename:"kasane-inline-"+i+".js"}));
 
 const prototype = fs.readFileSync(path.join(__dirname, "../prototype.html"), "utf8");
-assert.match(prototype, /<title>KASANE — After the rain<\\/title>/);
-assert.match(prototype, /images\\.unsplash\\.com\\/photo-1741677844935-b6713329d56d/);
+assert.match(prototype, /<title>KASANE — After the rain<\/title>/);
+assert.match(prototype, /images\.unsplash\.com\/photo-1741677844935-b6713329d56d/);
 assert.match(prototype, /crossorigin="anonymous"/i);
-assert.match(prototype, /new THREE\\.Points/);
-assert.match(prototype, /new THREE\\.ShaderMaterial/);
+assert.match(prototype, /new THREE\.Points/);
+assert.match(prototype, /new THREE\.ShaderMaterial/);
 assert.match(prototype, /aDirection/);
 assert.match(prototype, /uDisperse/);
-assert.match(prototype, /gsap\\.timeline/);
-assert.match(prototype, /scrub:1\\.1/);
-assert.match(prototype, /Math\\.PI\\*2/);
+assert.match(prototype, /gsap\.timeline/);
+assert.match(prototype, /scrub:1\.1/);
+assert.match(prototype, /Math\.PI\*2/);
 assert.match(prototype, /prefers-reduced-motion/);
-assert.match(prototype, /PHOTO: TATSUYA MOMENTS \\/ UNSPLASH/);
-const prototypeScripts=[...prototype.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
-  .filter(([,attrs,source])=>!/\\bsrc\\s*=/.test(attrs)&&source.trim());
+assert.match(prototype, /PHOTO: TATSUYA MOMENTS \/ UNSPLASH/);
+const prototypeScripts=[...prototype.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+  .filter(([,attrs,source])=>!/\bsrc\s*=/.test(attrs)&&source.trim());
 assert.equal(prototypeScripts.length,1,"one prototype application script");
 prototypeScripts.forEach(([, ,source],i)=>new vm.Script(source,{filename:"kasane-prototype-inline-"+i+".js"}));
 
