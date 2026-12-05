@@ -20,7 +20,7 @@ assert.match(html, /PRESS O TO CHANGE IMAGE/, "The visible scene must explain ho
 assert.match(html, /id="export-toggle"/, "The scene must expose export controls");
 assert.match(html, /not\(#export-panel\)/, "The export panel must remain visible to its interaction styles");
 assert.match(html, /id="export-ply"/, "The scene must offer a 3D point-cloud export");
-assert.match(html, /format binary_little_endian 1\\.0/, "The 3D export must use a real binary PLY format");
+assert.ok(html.includes("format binary_little_endian 1.0"), "The 3D export must use a real binary PLY format");
 assert.match(html, /id="export-source"/, "The scene must offer downloadable conversion source code");
 assert.ok(html.includes('<kbd>O</kbd><span>PRESS O TO CHANGE IMAGE</span>'), "The image shortcut must be presented as a prominent key command");
 assert.match(html, /DROP AN IMAGE TO BUILD ITS DEPTH/, "The scene must explain drag-and-drop image import");
