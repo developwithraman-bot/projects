@@ -21,6 +21,7 @@ assert.ok(html.includes("float pointerInfluence=exp(-dot(pointerDelta,pointerDel
 assert.ok(html.includes("float red=texture(uScene,uv+offset"), "The glass shader must use channel-separated refraction for dispersion");
 assert.ok(!html.includes("spectralEdge") && !html.includes("hsvToRgb"), "The glass controls must not introduce a rainbow colour tint");
 assert.ok(html.includes("result+=vec3(edgeReflection*.88+innerReflection*.9"), "Glass edges must retain a neutral monochrome optical reflection");
+assert.ok(html.includes("float edgeReflection=rim*") && html.includes("float innerReflection=innerRim*.05"), "The neutral glass edge reflection terms must be defined before use");
 assert.ok(html.includes("float bend=(3.8+17.0*edge+5.2*innerRim+ripple*2.0)*p.y"), "Liquid glass must visibly warp the scene");
 assert.ok(html.includes("params[i+1]=1.0*dpr;params[i+2]=.42;params[i+3]=6.2*dpr;"), "Liquid-glass controls must have stronger dispersion and a wider optical rim");
 assert.ok(html.includes("background:rgba(8,9,12,.42)") && html.includes("border:1px solid rgba(255,255,255,.16)"), "The sidebar must restore the restrained neutral glass palette");
