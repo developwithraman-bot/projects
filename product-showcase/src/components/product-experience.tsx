@@ -36,6 +36,7 @@ export default function ProductExperience() {
     const stage = stageRef.current;
     const model = productRef.current;
     if (!story || !stage || !model) return;
+    const baseScale = model.scale.x;
 
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -54,8 +55,8 @@ export default function ProductExperience() {
         tl.to(model.rotation, { y: Math.PI * 2.05, x: 0.08, ease: "none", duration: 4 }, 0);
         tl.to(model.position, { y: 0.12, ease: "none", duration: 1 }, 0);
         tl.to(model.position, { y: -0.08, ease: "none", duration: 1 }, 1);
-        tl.to(model.scale, { x: 1.08, y: 1.08, z: 1.08, ease: "none", duration: 1 }, 2);
-        tl.to(model.scale, { x: 0.94, y: 0.94, z: 0.94, ease: "none", duration: 1 }, 3);
+        tl.to(model.scale, { x: baseScale * 1.08, y: baseScale * 1.08, z: baseScale * 1.08, ease: "none", duration: 1 }, 2);
+        tl.to(model.scale, { x: baseScale * 0.94, y: baseScale * 0.94, z: baseScale * 0.94, ease: "none", duration: 1 }, 3);
         gsap.set(".story-copy", { autoAlpha: 0, y: 18 });
         chapters.forEach((_, index) => {
           const start = index;
