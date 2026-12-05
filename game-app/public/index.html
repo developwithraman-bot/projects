@@ -366,11 +366,19 @@
                 cursor:var(--cur,pointer); transition:background .22s ease,border-color .22s ease,opacity .2s ease,transform .22s ease;
                 opacity:.94;
             }
-            #scene-controls button svg,#mobile-upload svg,#scene-toggles button svg {
+            #scene-controls button svg,#mobile-upload svg,#scene-toggles button svg,
+            #export-panel button svg,.export-action svg {
                 display:block; width:19px; height:19px; flex:0 0 19px;
-                fill:none; stroke:currentColor; stroke-width:1.35;
+                fill:none; stroke:#fff; color:#fff; stroke-width:1.35;
                 stroke-linecap:round; stroke-linejoin:round;
+                mix-blend-mode:difference;
             }
+            /* Keep the glyph itself adaptive: white strokes in difference mode invert
+               against both the dark and light interface without adding an accent color. */
+            #scene-controls button,#mobile-upload,#scene-toggles button { opacity:.84; }
+            html[data-paper="light"] #scene-controls button,
+            html[data-paper="light"] #mobile-upload,
+            html[data-paper="light"] #scene-toggles button { opacity:.84; }
             #scene-controls button span,#mobile-upload span,#scene-toggles button span,
             #scene-toggles .toggle-state { display:none !important; }
             #scene-controls button:hover,#scene-controls button:focus-visible,
