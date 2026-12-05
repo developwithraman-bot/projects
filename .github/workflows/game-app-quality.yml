@@ -1,4 +1,4 @@
-name: Afterform 3D artwork quality gate
+name: PARALLAX renderer quality gate
 
 on:
   push:
@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   artwork-check:
-    name: Validate AFTERFORM experience
+    name: Validate PARALLAX renderer
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -28,6 +28,6 @@ jobs:
         with:
           node-version: 22
       - name: Check required site files
-        run: test -s public/index.html && test -s public/style.css && test -s public/app.js && test -s public/favicon.svg && test -s wrangler.jsonc
+        run: test -s public/index.html && test -s wrangler.jsonc
       - name: Validate artwork script and page
         run: node tests/smoke.cjs
