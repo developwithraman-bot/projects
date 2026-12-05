@@ -14,7 +14,7 @@ npm run dev
 Open http://localhost:3000.
 
 ## Enquiry delivery
-The form uses the Next.js Route Handler at `/api/enquiries`. To deliver submissions, configure these server-only environment variables:
+The form uses the Next.js Route Handler at `/api/enquiries`. To deliver submissions, configure these server-only environment variables from `.env.example`:
 
 - `RESEND_API_KEY`
 - `CONTACT_TO_EMAIL`
