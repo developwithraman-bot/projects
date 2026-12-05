@@ -3,31 +3,122 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10100f">
-  <meta name="description" content="EMBERFALL — a new chapter begins.">
-  <title>EMBERFALL — Hello World</title>
+  <meta name="theme-color" content="#f7f7f4">
+  <meta name="description" content="EMBERFALL — considered objects, presented through form, material and detail.">
+  <title>EMBERFALL — Considered by design</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/shop.js"></script>
 </head>
 <body>
-  <main class="landing">
-    <header class="masthead" aria-label="EMBERFALL">
-      <a class="wordmark" href="/" aria-label="EMBERFALL home">EMBERFALL<span class="wordmark-period">.</span></a>
-      <span class="masthead-note">INDEPENDENT DIGITAL EXPERIMENT</span>
-    </header>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="EMBERFALL home">EMBERFALL<span>.</span></a>
+    <span class="header-note">OBJECTS / 2026 COLLECTION</span>
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="#details">The details</a>
+      <a class="header-cta" href="#contact">Enquire <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
 
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-index"><span class="index-line"></span><span>001 — THE BEGINNING</span></div>
-      <h1 id="hero-title">Hello <span>World</span><span class="title-period">.</span></h1>
-      <p class="hero-caption">A NEW CHAPTER STARTS HERE.</p>
+  <main id="main">
+    <section class="story" id="top" aria-label="The EMBERFALL object story">
+      <div class="story-stage">
+        <div class="stage-topline"><span>EMBERFALL / OBJECT 001</span><span>FORM STUDY&nbsp; — &nbsp;01 / 04</span></div>
+        <div class="product-visual" aria-label="Three-dimensional product presentation">
+          <canvas id="product-canvas" aria-label="A softly lit sculptural glass vessel, shown in three dimensions"></canvas>
+          <div class="canvas-fallback" aria-hidden="true"><div class="fallback-vessel"><i></i></div></div>
+        </div>
+
+        <div class="stage-hero story-panel is-active" data-panel="hero">
+          <div class="eyebrow">A study in considered design</div>
+          <h1>Less, but <span>better.</span></h1>
+          <div class="hero-bottom">
+            <p>An everyday essential, reimagined through proportion, material and the details you notice over time.</p>
+            <a class="scroll-cue" href="#details"><span class="scroll-line"></span>Scroll to discover <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <article class="story-copy story-panel left" data-panel="0" aria-live="off">
+          <span class="story-index">01 / FORM</span>
+          <h2>Made to<br>be noticed.</h2>
+          <p>A considered silhouette. Balanced proportions. A quiet object with a presence that does not need to shout.</p>
+        </article>
+        <article class="story-copy story-panel right" data-panel="1" aria-live="off">
+          <span class="story-index">02 / MATERIAL</span>
+          <h2>The beauty is<br>in the detail.</h2>
+          <p>Soft reflections, tactile surfaces and a finish designed to reward a closer look.</p>
+        </article>
+        <article class="story-copy story-panel left" data-panel="2" aria-live="off">
+          <span class="story-index">03 / CHARACTER</span>
+          <h2>A signature<br>of its own.</h2>
+          <p>A distinctive shape and a warm, understated palette make the everyday feel intentional.</p>
+        </article>
+        <article class="story-copy story-panel right" data-panel="3" aria-live="off">
+          <span class="story-index">04 / FINISH</span>
+          <h2>Nothing<br>left to add.</h2>
+          <p>Every element earns its place. The result is simple, complete and unmistakably considered.</p>
+        </article>
+
+        <div class="stage-bottomline"><span>Designed for the everyday</span><span class="stage-progress"><i id="progress-bar"></i></span><span id="chapter-count">INTRODUCTION / 04</span></div>
+      </div>
     </section>
 
-    <footer class="footline">
-      <span>EMBERFALL®</span>
-      <span class="footline-center">BUILT FROM A BLANK CANVAS</span>
-      <span>EST. 2026</span>
-    </footer>
-    <span class="side-index" aria-hidden="true">EF&nbsp; / &nbsp;001</span>
+    <section class="interlude" id="details">
+      <div class="interlude-heading">
+        <div class="eyebrow">The object, up close</div>
+        <h2>Thoughtful by design.<br><span>Timeless by nature.</span></h2>
+      </div>
+      <p>Good design is not about adding more. It is about knowing what to leave out. A clear form, honest materials and details that feel right in the hand.</p>
+    </section>
+
+    <section class="specifications" aria-labelledby="spec-title">
+      <div class="section-heading">
+        <div class="eyebrow">Object specifications</div>
+        <h2 id="spec-title">The essentials.</h2>
+      </div>
+      <div class="spec-list">
+        <div class="spec-row"><span>01 / Silhouette</span><strong>Balanced, sculptural form</strong><span>Designed to feel familiar, never ordinary.</span></div>
+        <div class="spec-row"><span>02 / Finish</span><strong>Soft-touch satin</strong><span>Subtle reflections with a tactile finish.</span></div>
+        <div class="spec-row"><span>03 / Palette</span><strong>Quiet, considered tones</strong><span>A restrained palette, selected with care.</span></div>
+        <div class="spec-row"><span>04 / Edition</span><strong>Object 001</strong><span>First study in the EMBERFALL collection.</span></div>
+      </div>
+
+      <div class="finish-picker">
+        <div>
+          <span class="picker-label">Choose a finish</span>
+          <p id="finish-name" aria-live="polite">01 / Sand</p>
+        </div>
+        <div class="swatches" role="group" aria-label="Product finish">
+          <button class="swatch is-selected" type="button" data-tone="#c7b59b" data-name="01 / Sand" aria-label="Sand finish" aria-pressed="true"><span></span></button>
+          <button class="swatch" type="button" data-tone="#8c9691" data-name="02 / Sage" aria-label="Sage finish" aria-pressed="false"><span></span></button>
+          <button class="swatch" type="button" data-tone="#b4b2ad" data-name="03 / Stone" aria-label="Stone finish" aria-pressed="false"><span></span></button>
+        </div>
+        <span class="picker-note">Select to preview the finish</span>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="contact-copy">
+        <div class="eyebrow">Start a conversation</div>
+        <h2>Make it <span>yours.</span></h2>
+        <p>For product questions, custom orders or a closer look at the collection, prepare an enquiry below.</p>
+      </div>
+      <form class="enquiry-form" id="enquiry-form">
+        <label class="field"><span>Your name</span><input name="name" autocomplete="name" required minlength="2" maxlength="100" placeholder="Name"></label>
+        <label class="field"><span>Email address</span><input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+        <label class="field"><span>What are you looking for?</span><textarea name="message" required minlength="10" maxlength="1500" placeholder="Tell us a little about it..."></textarea></label>
+        <button class="submit-button" type="submit">Prepare enquiry <span aria-hidden="true">↗</span></button>
+        <p class="form-note" id="form-status" role="status" aria-live="polite">Your message is prepared on this device; it is not sent or stored by this page.</p>
+      </form>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <a class="wordmark" href="#top">EMBERFALL<span>.</span></a>
+    <span>Considered in every detail</span>
+    <span>© 2026 EMBERFALL</span>
+  </footer>
 </body>
 </html>
