@@ -21,11 +21,13 @@ export default function ProductExperience() {
   const stageRef = useRef<HTMLDivElement>(null);
   const productRef = useRef<THREE.Group | null>(null);
   const [tone, setTone] = useState("#c7b59b");
+  const [modelReady, setModelReady] = useState(false);
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState("");
 
   const onModelReady = useCallback((object: THREE.Group) => {
     productRef.current = object;
+    setModelReady(true);
   }, []);
 
   useLayoutEffect(() => {
@@ -65,13 +67,14 @@ export default function ProductExperience() {
     });
 
     return () => mm.revert();
-  }, []);
+  }, [modelReady]);
 
   async function submitEnquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSending(true);
     setStatus("");
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const payload = Object.fromEntries(form.entries());
     try {
       const response = await fetch("/api/enquiries", {
@@ -82,7 +85,7 @@ export default function ProductExperience() {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "We couldn't send your enquiry.");
       setStatus("Thank you. Your enquiry has been received.");
-      event.currentTarget.reset();
+      formElement.reset();
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Something went wrong. Please try again.");
     } finally {
