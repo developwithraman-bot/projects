@@ -13,7 +13,7 @@ assert.ok(html.includes('id="glass-overlay"'), "The legacy overlay element may r
 assert.ok(html.includes('#glass-overlay { display:none !important; }'), "The old liquid-glass overlay must be disabled for the new instrument-panel interface");
 assert.ok(html.includes('"IBM Plex Mono"'), "Mission-control labels must use a technical monospaced typeface");
 assert.ok(html.includes('bottom:calc(max(22px,env(safe-area-inset-bottom)) + 52px)'), "The bare import/export icons must sit above the bottom edge text");
-assert.ok(html.includes('border-radius:0;') && html.includes('background:transparent;'), "The controls must avoid rounded frosted button surfaces");
+assert.ok(html.includes('border-radius:3px;') && html.includes('backdrop-filter:blur(9px) saturate(112%)') && html.includes('background:rgba(255,255,255,.055)'), "Controls must use a subtle, sharp-edged monochrome frosted surface");
 assert.ok(html.includes("rgba(245,245,245,.78)") && html.includes("rgba(20,20,20,.76)"), "Control icons must stay strictly monochrome in dark and light appearance");
 assert.ok(html.includes("opacity:.78") && html.includes("width:19px; height:19px"), "The quick-action dock must render as quiet standalone icons");
 assert.ok(html.includes('id="parallax-cursor"') && html.includes('parallax-custom-cursor'), "The desktop precision cursor must be enabled without affecting touch devices");
@@ -61,10 +61,10 @@ assert.doesNotMatch(html, /if \(!e\.skipDepthModel\) pt\(e\)/, "Uploaded images 
 assert.doesNotMatch(html, /function\s+(?:ft|pt)\s*\(/, "Unreachable model startup and delayed reprocessing helpers must stay removed");
 assert.match(html, /depthMix \+= \(depthTarget - depthMix\)/, "Depth must ease between dimensional and flat modes");
 assert.match(html, /y = c\(\.05, 1\.5, f\.relief\) \* depthMix/, "Depth toggle must scale the original particle relief without replacing the shader");
-assert.match(html, /elapsed \/ 650/, "Recentering must align the camera before the launch impulse");
-assert.match(html, /elapsed - 650\) \/ 330/, "Recentering must create a short acceleration burst");
+assert.match(html, /elapsed \/ 800/, "Recentering must slowly align the camera before the launch impulse");
+assert.match(html, /elapsed - 800\) \/ 600/, "Recentering must use a slower, more deliberate zoom-out burst");
 assert.match(html, /launchZoom/, "Recentering must overshoot briefly like a takeoff before settling");
-assert.match(html, /elapsed - 980\) \/ 520/, "Recentering must ease out of the launch into its final camera distance");
+assert.match(html, /elapsed - 1400\) \/ 900/, "Recentering must slowly settle into its final camera distance");
 assert.match(html, /id="mobile-upload"[^>]*for="fileImg"/, "The unified import control must open the native image picker");
 assert.ok(html.indexOf('id="mobile-upload"') < html.indexOf('id="export-toggle"'), "Import and export must be the two actions in the bottom-right dock");
 assert.ok(html.indexOf('id="recenter-scene"') > html.indexOf('id="scene-toggles"') && html.indexOf('id="recenter-scene"') < html.indexOf('id="depth-scene"'), "Recenter must sit in the upper-right control cluster");
