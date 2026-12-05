@@ -17,7 +17,7 @@ assert.ok(html.includes('border-radius:3px;') && html.includes('backdrop-filter:
 assert.ok(html.includes("rgba(245,245,245,.9)") && html.includes("rgba(20,20,20,.84)"), "Control icons must stay strictly monochrome in dark and light appearance");
 assert.ok(html.includes("opacity:.94") && html.includes("width:19px; height:19px"), "The quick-action dock must render as quiet standalone icons");
 assert.ok(html.includes('id="parallax-cursor"') && html.includes('parallax-custom-cursor'), "The desktop precision cursor must be enabled without affecting touch devices");
-assert.ok(html.includes("#parallax-cursor.is-hovering::before") && html.includes('cursor.classList.toggle("is-hovering"'), "The cursor must change from a crosshair to a ring over interactive targets");
+assert.ok(html.includes("#parallax-cursor.is-hovering .reticle-ring") && html.includes('cursor.classList.toggle("is-hovering"'), "The cursor must transition from an orbital crosshair to a ring over interactive targets");
 assert.ok(html.includes("mix-blend-mode:difference") && html.includes('stroke="#050506"') && html.includes('stroke="#fff"'), "The custom cursor must use a high-contrast monochrome double-stroked reticle");
 assert.ok(html.includes("z-index:2147483647 !important") && html.includes('window.addEventListener("pointermove",move') && html.includes("cursor.innerHTML="), "The custom cursor must stay above the scene and render its inline orbital reticle");
 assert.ok(html.includes('id="scene-toggles"') && html.includes('id="depth-scene"'), "Depth and appearance controls must be grouped at the upper right");
