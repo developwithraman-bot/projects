@@ -1741,14 +1741,6 @@ html { scroll-behavior: smooth; }
 }
 
 /* First handoff: a radial pigment bloom with engraved astrolabe rings. */
-.ink-bloom-layer {
-  position: absolute;
-  z-index: 18;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  mix-blend-mode: screen;
-}
 .ink-wash {
   position: absolute;
   inset: -18%;
