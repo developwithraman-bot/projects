@@ -2413,63 +2413,84 @@ THE SOFTWARE IS PROVIDED &quot;AS IS &quot;, WITHOUT WARRANTY OF ANY KIND, EXPRE
                     return q * q * (3 - 2 * q);
                 };
                 return (e, n, o, a, r) => {
-                    // Slightly inclined equatorial plane, matching the long, razor-thin disk.
+                    // A slightly inclined disk, with layered turbulence rather than a flat ring.
                     const x = e * ct - n * st;
                     const y = e * st + n * ct;
                     const radius = Math.hypot(x, y);
                     const angle = Math.atan2(y, x);
                     const plane = y - .018;
-                    const turbulence = .84 + .16 * K(x * 10 + 2, y * 15 - 1, 3);
-                    const filaments = .5 + .5 * Math.sin(x * 27 + K(x * 8, y * 5, 3) * 3);
+                    const noise = K(x * 10 + 2, y * 15 - 1, 4);
+                    const turbulence = .72 + .28 * noise;
+                    const spiral = .5 + .5 * Math.sin(angle * 7 - radius * 43 + K(x * 19, y * 21, 3) * 3.2);
+                    const filaments = .5 + .5 * Math.sin(x * 31 + K(x * 11 + 3, y * 8, 3) * 4.2 + angle * 2);
 
-                    // Broad, very thin copper disk with a white-hot inner edge.
-                    const diskWidth = .018 + .026 * Math.exp(-Math.pow(x / .43, 2));
+                    // Hot, narrow accretion band with a broader veil of turbulent plasma.
+                    const diskWidth = .016 + .024 * Math.exp(-Math.pow(x / .43, 2));
                     const diskCore = Math.exp(-Math.pow(plane / diskWidth, 2));
-                    const diskHalo = Math.exp(-Math.pow(plane / .078, 2));
-                    const diskFade = 1 - smooth(.78, 1.08, Math.abs(x));
-                    const disk = diskCore * diskFade * turbulence;
-                    const warmDust = diskHalo * diskFade * (.22 + .2 * filaments);
+                    const diskHalo = Math.exp(-Math.pow(plane / .082, 2));
+                    const diskFade = 1 - smooth(.76, 1.1, Math.abs(x));
+                    const innerHeat = Math.exp(-Math.pow((Math.abs(x) - .22) / .19, 2));
+                    const disk = diskCore * diskFade * turbulence * (.78 + .32 * spiral);
+                    const warmDust = diskHalo * diskFade * (.16 + .25 * filaments) * (.7 + .3 * noise);
+                    const hotFilaments = diskCore * diskFade * spiral * filaments;
 
-                    // Gravitationally lensed upper photon ring: bright, thick at the crown,
-                    // tapering into the disk at either side.
+                    // The upper and lower arcs are separate lensed images of the far-side disk.
                     const upperR = Math.hypot(x, (y - .205) / .92);
-                    const upperArc = Math.exp(-Math.pow((upperR - .255) / .025, 2)) *
+                    const upperArc = Math.exp(-Math.pow((upperR - .255) / .022, 2)) *
                         smooth(-.02, .12, y) * (1 - smooth(.18, .29, Math.abs(x)));
-                    const upperGlow = Math.exp(-Math.pow((upperR - .255) / .065, 2)) *
-                        smooth(.0, .13, y) * (1 - smooth(.2, .34, Math.abs(x)));
-                    // The far side of the disk appears as a second, lower crescent.
+                    const upperGlow = Math.exp(-Math.pow((upperR - .255) / .071, 2)) *
+                        smooth(0, .13, y) * (1 - smooth(.2, .35, Math.abs(x)));
                     const lowerR = Math.hypot(x, (y + .205) / .86);
-                    const lowerArc = .82 * Math.exp(-Math.pow((lowerR - .255) / .024, 2)) *
-                        smooth(.0, .12, -y) * (1 - smooth(.17, .29, Math.abs(x)));
-                    const lowerGlow = .32 * Math.exp(-Math.pow((lowerR - .255) / .055, 2)) *
-                        smooth(.0, .12, -y);
-                    const photon = Math.exp(-Math.pow((radius - .188) / .012, 2));
-                    const hotRim = Math.exp(-Math.pow((radius - .207) / .025, 2));
-                    const coreShadow = radius < .178 && Math.abs(plane) > .025;
+                    const lowerArc = .86 * Math.exp(-Math.pow((lowerR - .255) / .022, 2)) *
+                        smooth(0, .12, -y) * (1 - smooth(.17, .29, Math.abs(x)));
+                    const lowerGlow = .38 * Math.exp(-Math.pow((lowerR - .255) / .06, 2)) *
+                        smooth(0, .12, -y);
+                    const photon = Math.exp(-Math.pow((radius - .188) / .0105, 2));
+                    const hotRim = Math.exp(-Math.pow((radius - .207) / .024, 2));
 
+                    // Very restrained polar outflow: visible as fine cool-white structure, not solid beams.
+                    const jetY = Math.max(0, Math.abs(y) - .245);
+                    const jetWidth = .012 + jetY * .045;
+                    const jet = Math.exp(-Math.pow(x / jetWidth, 2)) *
+                        (1 - smooth(.58, .94, Math.abs(y))) * smooth(.23, .34, Math.abs(y));
+                    const jetStrands = .55 + .45 * Math.sin(y * 95 + K(x * 70, y * 18, 3) * 5);
+                    const jetLight = jet * jetStrands * .24;
+                    const outerMist = Math.exp(-Math.pow((radius - .34) / .105, 2)) *
+                        (.12 + .12 * K(x * 18 + 8, y * 18 - 4, 3));
+
+                    const coreShadow = radius < .178 && Math.abs(plane) > .025;
                     if (coreShadow) {
-                        r[0] = .0005; r[1] = .0007; r[2] = .0012; r[3] = .004;
+                        r[0] = .0003; r[1] = .0004; r[2] = .0008; r[3] = .003;
                         return;
                     }
 
-                    const white = Math.min(1, upperArc * 1.22 + lowerArc * .92 + photon * .7);
-                    const ivory = [1.0, .96, .87];
-                    const warm = [1.0, .48, .24];
-                    const copper = [ .58, .25, .13 ];
-                    const rim = Math.min(1, hotRim * .85 + upperGlow * .45);
-                    const dust = warmDust * (1 - diskCore * .5);
-                    r[0] = ivory[0] * (upperArc * 1.05 + lowerArc * .8 + photon * .52) +
-                        warm[0] * disk * .58 + copper[0] * dust + ivory[0] * rim * .24 +
-                        ivory[0] * upperGlow * .12 + ivory[0] * lowerGlow * .18;
-                    r[1] = ivory[1] * (upperArc * 1.05 + lowerArc * .8 + photon * .52) +
-                        warm[1] * disk * .58 + copper[1] * dust + ivory[1] * rim * .24 +
-                        ivory[1] * upperGlow * .12 + ivory[1] * lowerGlow * .18;
-                    r[2] = ivory[2] * (upperArc * 1.05 + lowerArc * .8 + photon * .52) +
-                        warm[2] * disk * .58 + copper[2] * dust + ivory[2] * rim * .24 +
-                        ivory[2] * upperGlow * .12 + ivory[2] * lowerGlow * .18;
-                    const diskAlpha = .12 + .7 * disk + .18 * warmDust;
-                    const lensAlpha = .78 * upperArc + .62 * lowerArc + .2 * upperGlow + .12 * lowerGlow;
-                    r[3] = Math.min(1, Math.max(diskAlpha, lensAlpha, .08 + .52 * photon));
+                    const ivory = [1.0, .975, .91];
+                    const hot = [1.0, .78, .52];
+                    const warm = [1.0, .43, .19];
+                    const copper = [.64, .27, .13];
+                    const cool = [.62, .78, 1.0];
+                    const rim = Math.min(1, hotRim * .9 + upperGlow * .42);
+                    const lens = upperArc * 1.12 + lowerArc * .94 + photon * .72;
+                    const dust = warmDust * (1 - diskCore * .42) + outerMist;
+                    const energy = disk * (.7 + .3 * innerHeat);
+                    const fine = hotFilaments * .24;
+
+                    // Slightly lift the highlights while preserving the near-black event horizon.
+                    r[0] = ivory[0] * (upperArc * 1.12 + lowerArc * .9 + photon * .58) +
+                        hot[0] * energy * .72 + warm[0] * fine * .55 + copper[0] * dust +
+                        ivory[0] * rim * .28 + ivory[0] * upperGlow * .13 + ivory[0] * lowerGlow * .2 +
+                        cool[0] * jetLight * .72;
+                    r[1] = ivory[1] * (upperArc * 1.12 + lowerArc * .9 + photon * .58) +
+                        hot[1] * energy * .72 + warm[1] * fine * .55 + copper[1] * dust +
+                        ivory[1] * rim * .28 + ivory[1] * upperGlow * .13 + ivory[1] * lowerGlow * .2 +
+                        cool[1] * jetLight * .82;
+                    r[2] = ivory[2] * (upperArc * 1.12 + lowerArc * .9 + photon * .58) +
+                        hot[2] * energy * .72 + warm[2] * fine * .55 + copper[2] * dust +
+                        ivory[2] * rim * .28 + ivory[2] * upperGlow * .13 + ivory[2] * lowerGlow * .2 +
+                        cool[2] * jetLight;
+                    const diskAlpha = .14 + .76 * disk + .2 * warmDust + .08 * fine;
+                    const lensAlpha = .82 * upperArc + .68 * lowerArc + .22 * upperGlow + .14 * lowerGlow;
+                    r[3] = Math.min(1, Math.max(diskAlpha, lensAlpha, .1 + .58 * photon, jetLight * .75));
                 };
             }
         }, {
