@@ -17,7 +17,7 @@ const imageBytes = Buffer.from(embeddedImage[1], "base64");
 assert.equal(imageBytes.subarray(0, 4).toString("ascii"), "RIFF", "The embedded source must be a valid WebP container");
 assert.equal(imageBytes.subarray(8, 12).toString("ascii"), "WEBP", "The embedded source must use WebP encoding");
 assert.ok(imageBytes.length > 7000, "The embedded Gargantua artwork must retain its full image payload");
-assert.doesNotMatch(html, /const ring = Math\\.exp\\(-Math\\.pow\\(\\(lowerR - \\.255\\) \\/ \\.045, 2\\)\\)/, "The generated artwork must not receive an extra synthetic lower-arc light lift");
+assert.doesNotMatch(html, /const ring = Math\.exp\(-Math\.pow\(\(lowerR - \.255\) \/ \.045, 2\)\)/, "The generated artwork must not receive an extra synthetic lower-arc light lift");
 assert.match(html, /uniform vec4 uBrush\[6\]/, "Pointer and touch distortion must remain available");
 assert.match(html, /webgl2/, "The renderer must retain its WebGL 2 path");
 assert.match(html, /prefers-reduced-motion/, "Reduced-motion support must remain present");
