@@ -137,6 +137,7 @@
           uPointSize: { value: 2.15 },
           uPointerX: { value: 0 },
           uPointerY: { value: 0 },
+          uAspect: { value: window.innerWidth / window.innerHeight },
           uPointerU: { value: 0.5 },
           uPointerV: { value: 0.5 },
           uPointerVelocityX: { value: 0 },
@@ -158,6 +159,7 @@
           uniform float uPointSize;
           uniform float uPointerX;
           uniform float uPointerY;
+          uniform float uAspect;
           uniform float uPointerU;
           uniform float uPointerV;
           uniform float uPointerVelocityX;
@@ -260,25 +262,29 @@
             // follows the pointer rather than leaving a fixed circular hole.
             vec4 cursorProjection = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
             vec2 screenDelta = cursorProjection.xy / cursorProjection.w - vec2(uPointerX, uPointerY);
-            vec2 pointerFlow = vec2(uPointerVelocityX, uPointerVelocityY);
+            // Measure the ripple in pixel-corrected coordinates so its rings stay circular
+            // on widescreen, square, and portrait viewports.
+            vec2 metricDelta = vec2(screenDelta.x * uAspect, screenDelta.y);
+            vec2 pointerFlow = vec2(uPointerVelocityX * uAspect, uPointerVelocityY);
             float pointerSpeed = length(pointerFlow);
             vec2 motionDirection = pointerSpeed > 0.008
               ? pointerFlow / pointerSpeed
               : normalize(vec2(0.72, 0.38));
             vec2 motionTangent = vec2(-motionDirection.y, motionDirection.x);
-            float distanceToCursor = length(screenDelta);
+            float distanceToCursor = length(metricDelta);
             float influence = exp(-distanceToCursor * distanceToCursor * 13.5);
             float speed = min(pointerSpeed, 1.25);
             float radialWave = sin(distanceToCursor * 43.0 - uTime * 3.2 - speed * 2.0);
             float fineWave = sin(distanceToCursor * 79.0 - uTime * 4.6 + radialWave * 0.32);
-            float directional = dot(screenDelta, motionDirection);
+            float directional = dot(metricDelta, motionDirection);
             float wakeField = exp(-abs(directional + 0.12) * 5.2
-              - abs(dot(screenDelta, motionTangent)) * 11.0);
+              - abs(dot(metricDelta, motionTangent)) * 11.0);
             float lensPush = influence * (0.075 + speed * 0.19);
             float ripple = influence * (radialWave * 0.045 + fineWave * 0.018);
             vec2 radialDirection = distanceToCursor > 0.0001
-              ? screenDelta / distanceToCursor
+              ? metricDelta / distanceToCursor
               : vec2(0.0);
+            radialDirection = vec2(radialDirection.x / uAspect, radialDirection.y);
             vec2 liquidDisplacement = radialDirection * (lensPush + ripple)
               + motionDirection * wakeField * (0.045 + speed * 0.12)
               + motionTangent * wakeField * radialWave * 0.025;
@@ -347,6 +353,7 @@
           const width = window.innerWidth;
           const height = window.innerHeight;
           const aspect = width / height;
+          uniforms.uAspect.value = aspect;
           camera.aspect = aspect;
           camera.updateProjectionMatrix();
           const viewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
