@@ -283,7 +283,7 @@ assert.match(html, /document\.documentElement\.style\.setProperty\("--accent", a
 assert.match(html, /progressFill\.style\.backgroundColor = accent/);
 assert.match(html, /document\.documentElement\.style\.setProperty\("--accent-soft", accentSoft\)/);
 assert.match(html, /isMobile \? 8\.35 : 8\.05/);
-assert.ok(html.includes("scrub:isMobile ? 0.36 : 0.96"), "Mobile scroll scrub should respond promptly and retain easing");
+assert.ok(html.includes("scrub:isMobile ? 0.52 : 0.96"), "Mobile scroll scrub should respond promptly and retain easing");
 assert.match(html, /duration:2\.75, ease:"power2\.inOut"/);
 assert.doesNotMatch(html, /const still = document\.querySelector\("#still"\)/);
 assert.match(html, /prefers-reduced-motion: reduce/);
@@ -362,7 +362,7 @@ assert.match(html, /\.chapter-title \{ color:color-mix\(in srgb,var\(--paper-97\
 assert.doesNotMatch(html, /lastMobileFrameAt/, "Mobile rendering should not be hard-capped at 30fps");
 assert.match(html, /The previous 30fps mobile cap made the scene feel visibly choppy/);
 assert.match(html, /mobileCopyLayouts = \[/, "Mobile copy should use distinct art-directed layouts");
-assert.match(html, /#image-world::after/, "Mobile artwork should have its own frame treatment");
+assert.match(html, /#image-world::after \{ content:none !important; display:none !important; \}/, "Mobile artwork must not render a rectangle frame");
 
 
 assert.match(html, /const chapterDuration = 8\.8/);
