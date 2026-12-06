@@ -17,9 +17,9 @@
     :root { color-scheme: dark; background: #000; transition:background-color 520ms cubic-bezier(.22,1,.36,1); }
     * { box-sizing: border-box; }
     html, body { width: 100%; min-height: 100%; margin: 0; background: #000; }
-    html { scrollbar-width: none; }
+    html { scrollbar-width:none; scroll-behavior:auto; }
     html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
-    body { overflow-x: hidden; overscroll-behavior: none; }
+    body { overflow-x:hidden; overscroll-behavior:auto; }
     #experience {
       position: relative;
       width: 100%;
@@ -66,14 +66,34 @@
     @media (hover:none), (pointer:coarse) { #custom-cursor { display: none; } }
 
     :root {
-      --paper: #f3f0e9;
-      --muted: rgba(243,240,233,.56);
-      --accent: #91a8bd;
-      --accent-soft: rgba(145,168,189,.18);
-      --mono: "DM Mono", monospace;
-      --sans: "Manrope", sans-serif;
-      --display: "Space Grotesk", "Manrope", sans-serif;
-      --jp: "Noto Serif JP", serif;
+      --paper:#f3f0e9;
+      --paper-97:rgba(243,240,233,.97); --paper-92:rgba(243,240,233,.92);
+      --paper-70:rgba(243,240,233,.70); --paper-68:rgba(243,240,233,.68);
+      --paper-62:rgba(243,240,233,.62); --paper-58:rgba(243,240,233,.58);
+      --paper-56:rgba(243,240,233,.56); --paper-48:rgba(243,240,233,.48);
+      --paper-46:rgba(243,240,233,.46); --paper-42:rgba(243,240,233,.42);
+      --paper-38:rgba(243,240,233,.38); --paper-30:rgba(243,240,233,.30);
+      --paper-28:rgba(243,240,233,.28); --paper-18:rgba(243,240,233,.18);
+      --paper-14:rgba(243,240,233,.14);
+      --muted:rgba(243,240,233,.56);
+      --panel-bg:rgba(10,10,10,.84); --panel-border:rgba(243,240,233,.18);
+      --accent:#91a8bd; --accent-soft:rgba(145,168,189,.18);
+      --mono:"DM Mono",monospace; --sans:"Manrope",sans-serif;
+      --display:"Space Grotesk","Manrope",sans-serif; --jp:"Noto Serif JP",serif;
+    }
+    body[data-theme="light"] {
+      color-scheme:light;
+      --paper:#191b1f;
+      --paper-97:rgba(25,27,31,.97); --paper-92:rgba(25,27,31,.92);
+      --paper-70:rgba(25,27,31,.70); --paper-68:rgba(25,27,31,.68);
+      --paper-62:rgba(25,27,31,.62); --paper-58:rgba(25,27,31,.58);
+      --paper-56:rgba(25,27,31,.56); --paper-48:rgba(25,27,31,.48);
+      --paper-46:rgba(25,27,31,.46); --paper-42:rgba(25,27,31,.42);
+      --paper-38:rgba(25,27,31,.38); --paper-30:rgba(25,27,31,.30);
+      --paper-28:rgba(25,27,31,.28); --paper-18:rgba(25,27,31,.18);
+      --paper-14:rgba(25,27,31,.14);
+      --muted:rgba(25,27,31,.56);
+      --panel-bg:rgba(248,246,241,.94); --panel-border:rgba(25,27,31,.18);
     }
     #experience { perspective: 1400px; }
     #particles { z-index: 1; }
@@ -85,17 +105,17 @@
     .brand-lockup {
       position: absolute; top: clamp(22px,4.2vh,48px); left: clamp(22px,4.2vw,64px);
       display: flex; align-items: center; gap: 13px; z-index: 8;
-      font: 600 11px/1 var(--display); letter-spacing: .2em; color: rgba(243,240,233,.92);
+      font: 600 11px/1 var(--display); letter-spacing: .2em; color: var(--paper-92);
     }
     .brand-mark {
       min-width: 30px; height: 28px; display: grid; place-items: center;
       font: 500 18px/1 var(--jp); letter-spacing: -.08em; color: var(--paper);
-      border-right: 1px solid rgba(243,240,233,.28); padding-right: 11px;
+      border-right: 1px solid var(--paper-28); padding-right: 11px;
     }
-    .brand-sub { color: rgba(243,240,233,.42); font-size: 8px; letter-spacing: .14em; margin-left: 3px; }
+    .brand-sub { color: var(--paper-42); font-size: 8px; letter-spacing: .14em; margin-left: 3px; }
     .edition {
       position: absolute; top: clamp(25px,4.4vh,50px); right: clamp(22px,4.2vw,64px);
-      color: rgba(243,240,233,.48); font: 9px/1 var(--mono); letter-spacing: .18em;
+      color: var(--paper-48); font: 9px/1 var(--mono); letter-spacing: .18em;
       text-align: right; z-index: 8;
     }
     .edition span { display:block; margin-top: 7px; color: var(--accent); letter-spacing:.12em; }
@@ -159,7 +179,7 @@
     }
     .chapter-title {
       margin:0; max-width:11ch; font:400 clamp(29px,3.8vw,49px)/1.08 var(--display);
-      letter-spacing:-.055em; text-transform:none; color:rgba(243,240,233,.97);
+      letter-spacing:-.055em; text-transform:none; color:var(--paper-97);
       text-wrap:balance;
     }
     /* Chapter 03's line needs enough horizontal room to stay fully readable. */
@@ -181,38 +201,38 @@
       }
     }
     .chapter-description {
-      margin:15px 0 0; max-width:300px; color:rgba(243,240,233,.62);
+      margin:15px 0 0; max-width:300px; color:var(--paper-62);
       font:300 11px/1.85 var(--sans); letter-spacing:.015em;
     }
     .world-whisper,.world-kanji,.world-coordinate,.world-poem {
-      position:absolute; color:rgba(243,240,233,.68); pointer-events:none;
+      position:absolute; color:var(--paper-68); pointer-events:none;
       text-shadow:0 0 24px var(--accent-soft); transform-style:preserve-3d;
     }
     .world-whisper { right:5%; top:13%; width:27%; text-align:right; font:400 10px/1.8 var(--sans); letter-spacing:.025em; }
     .world-whisper strong { display:block; color:var(--accent); font:400 clamp(17px,2vw,25px)/1.7 var(--jp); letter-spacing:.18em; }
     .world-kanji { left:5%; top:12%; writing-mode:vertical-rl; font:400 clamp(17px,2vw,25px)/1.8 var(--jp); letter-spacing:.25em; color:var(--accent); opacity:.86; }
-    .world-coordinate { right:5%; bottom:10%; font:8px/1.8 var(--mono); letter-spacing:.16em; text-align:right; color:rgba(243,240,233,.42); }
-    .world-poem { left:49%; top:15%; max-width:25%; font:400 clamp(10px,1.1vw,14px)/2.1 var(--jp); letter-spacing:.13em; color:rgba(243,240,233,.56); }
+    .world-coordinate { right:5%; bottom:10%; font:8px/1.8 var(--mono); letter-spacing:.16em; text-align:right; color:var(--paper-42); }
+    .world-poem { left:49%; top:15%; max-width:25%; font:400 clamp(10px,1.1vw,14px)/2.1 var(--jp); letter-spacing:.13em; color:var(--paper-56); }
     .chapter-index {
       position:absolute; right:4.5%; bottom:8%; z-index:7; display:flex; align-items:flex-end; gap:10px;
-      color:rgba(243,240,233,.7); font:10px/1 var(--mono); letter-spacing:.12em;
+      color:var(--paper-70); font:10px/1 var(--mono); letter-spacing:.12em;
     }
     .chapter-index strong { color:var(--paper); font-size:25px; font-weight:300; letter-spacing:-.06em; }
     .chapter-index i { width:34px; height:1px; margin-bottom:4px; background:var(--accent); opacity:.75; }
     .side-note {
       position:absolute; right:1%; top:48%; z-index:6;
       writing-mode:vertical-rl; transform:translateY(-50%);
-      color:rgba(243,240,233,.38); font:8px/1 var(--mono); letter-spacing:.24em;
+      color:var(--paper-38); font:8px/1 var(--mono); letter-spacing:.24em;
     }
     .side-note b { color:var(--accent); font-weight:400; }
     .chapter-progress {
       display:none !important; position:absolute; left:clamp(22px,4.2vw,64px); bottom:27px; width:76px; height:1px;
-      background:rgba(243,240,233,.18); z-index:8; overflow:hidden;
+      background:var(--paper-18); z-index:8; overflow:hidden;
     }
     .chapter-progress span { display:block; width:100%; height:100%; background:var(--accent); transform:scaleX(0); transform-origin:left; will-change:transform; }
 
     .archive-toggle,.scene-rail button,.explore-controls button,.archive-close,.archive-share {
-      appearance:none; border:0; color:rgba(243,240,233,.7); background:transparent;
+      appearance:none; border:0; color:var(--paper-70); background:transparent;
       font:9px/1 var(--mono); letter-spacing:.13em; box-shadow:none;
       transition:color 320ms ease,opacity 320ms ease;
     }
@@ -232,11 +252,11 @@
     }
     .explore-controls button { min-width:28px; height:29px; padding:0 5px; cursor:pointer; border-radius:0; }
     .explore-controls .zoom-symbol { min-width:24px; font:18px/1 var(--sans); letter-spacing:0; }
-    #zoom-readout { min-width:40px; text-align:center; color:rgba(243,240,233,.58); font:8px/1 var(--mono); letter-spacing:.08em; }
+    #zoom-readout { min-width:40px; text-align:center; color:var(--paper-58); font:8px/1 var(--mono); letter-spacing:.08em; }
         .mode-toggle { display:flex; align-items:center; gap:9px; padding:0; border:0; background:transparent; }
     .mode-toggle button {
       min-width:0; height:29px; padding:0 2px; cursor:pointer; border:0; border-radius:0;
-      background:transparent; color:rgba(243,240,233,.42);
+      background:transparent; color:var(--paper-42);
       font:8px/1 var(--mono); letter-spacing:.12em; opacity:.72;
       transition:color 320ms ease,opacity 320ms ease;
     }
@@ -256,7 +276,7 @@
     .theme-toggle:hover { opacity:1; color:var(--accent); }
     .tilt-toggle {
       min-width:38px; height:30px; padding:0 5px; cursor:pointer;
-      border:0; color:rgba(243,240,233,.48); background:transparent;
+      border:0; color:var(--paper-48); background:transparent;
       font:8px/1 var(--mono); letter-spacing:.12em; opacity:.72;
       transition:color 320ms ease,opacity 320ms ease;
     }
@@ -265,13 +285,13 @@
     .scroll-hint {
       position:absolute; z-index:8; left:clamp(22px,4.2vw,64px); bottom:18px;
       display:flex; align-items:center; gap:9px; pointer-events:none;
-      color:rgba(243,240,233,.46); font:7px/1 var(--mono); letter-spacing:.19em;
+      color:var(--paper-46); font:7px/1 var(--mono); letter-spacing:.19em;
       opacity:.78; transition:opacity 700ms ease;
     }
     body.is-scrolling .scroll-hint { opacity:.2; }
     .recenter-hint {
       position:absolute; z-index:8; left:clamp(22px,4.2vw,64px); bottom:34px;
-      color:rgba(243,240,233,.3); font:6px/1 var(--mono);
+      color:var(--paper-30); font:6px/1 var(--mono);
       letter-spacing:.17em; pointer-events:none; opacity:.7;
       transition:opacity 500ms ease;
     }
@@ -284,8 +304,8 @@
     }
     .archive-panel {
       position:absolute; z-index:12; top:50%; right:clamp(20px,4vw,64px); width:min(370px,calc(100vw - 40px));
-      padding:24px; color:var(--paper); background:rgba(10,10,10,.84);
-      border:1px solid rgba(243,240,233,.18); backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
+      padding:24px; color:var(--paper); background:var(--panel-bg);
+      border:1px solid var(--panel-border); backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
       transform:translate3d(18px,-50%,0); opacity:0; visibility:hidden; pointer-events:none;
       transition:opacity 420ms cubic-bezier(.22,1,.36,1),transform 520ms cubic-bezier(.22,1,.36,1),visibility 420ms;
     }
@@ -294,8 +314,8 @@
     .archive-close { width:28px; height:28px; cursor:pointer; font:16px/1 var(--sans); }
     .archive-panel h2 { margin:0 0 13px; font:400 clamp(30px,4.2vw,42px)/1.08 var(--display); letter-spacing:-.055em; }
     .archive-panel .archive-jp { margin:0 0 17px; color:var(--accent); font:11px/1.8 var(--jp); letter-spacing:.12em; }
-    .archive-panel p { margin:0; color:rgba(243,240,233,.7); font:300 13px/1.85 var(--sans); letter-spacing:.005em; }
-    .archive-meta { display:flex; justify-content:space-between; gap:12px; margin-top:26px; padding-top:15px; border-top:1px solid rgba(243,240,233,.14); color:rgba(243,240,233,.42); font:8px/1.6 var(--mono); letter-spacing:.1em; }
+    .archive-panel p { margin:0; color:var(--paper-70); font:300 13px/1.85 var(--sans); letter-spacing:.005em; }
+    .archive-meta { display:flex; justify-content:space-between; gap:12px; margin-top:26px; padding-top:15px; border-top:1px solid var(--paper-14); color:var(--paper-42); font:8px/1.6 var(--mono); letter-spacing:.1em; }
     .archive-share { margin-top:20px; padding:11px 13px; cursor:pointer; }
     #archive-status { display:inline-block; margin-left:9px; color:var(--accent); font:8px/1 var(--mono); }
     body.image-dragging #particles { cursor:grabbing; }
@@ -384,7 +404,7 @@
       .chapter-description {
         display:block; max-width:30ch; margin:8px 0 0;
         font-size:9px; line-height:1.55; letter-spacing:.01em;
-        color:rgba(243,240,233,.58);
+        color:var(--paper-58);
       }
       .chapter-index { right:5%; left:auto; top:7%; bottom:auto; gap:6px; }
       .chapter-index strong { font-size:19px; }
@@ -1702,152 +1722,40 @@
             archiveToggle.textContent = open ? "CLOSE NOTES −" : "FIELD NOTES +";
             persistExperienceState(true);
           }
-          const chapterNavigationState = { progress: 0, portal: 0, zoom: 1, uiProgress: 0 };
           let chapterNavigationTween = null;
-          let chapterNavigationActive = false;
+          const chapterScrollState = { y:window.scrollY };
           function cancelChapterNavigation() {
             if (chapterNavigationTween) {
               chapterNavigationTween.kill();
               chapterNavigationTween = null;
-            }
-            if (chapterNavigationActive) {
-              chapterNavigationActive = false;
-              const trigger = sequence.scrollTrigger;
-              if (trigger) {
-                const scrub = trigger.getTween();
-                if (scrub) scrub.kill();
-                // Restore every UI element from the parked scroll position if
-                // the visitor interrupts a chapter handoff with a real scroll.
-                const time = trigger.progress * sequence.duration();
-                const scrollChapter = THREE.MathUtils.clamp(
-                  Math.floor((time + chapterDuration - chapterTransitionOffset) / chapterDuration), 0, 3
-                );
-                activeChapterLast = scrollChapter;
-                setArchiveChapter(scrollChapter);
-                setChapterPalette(scrollChapter);
-                progressFill.style.transform = "scaleX(" + getChapterProgress(time, scrollChapter, sequence.duration()) + ")";
-                trigger.update();
-              }
             }
           }
           function goToChapter(index) {
             const trigger = sequence.scrollTrigger;
             if (!trigger) return;
             const targetIndex = THREE.MathUtils.clamp(Math.round(Number(index) || 0), 0, 3);
-            // Each numbered control lands on the settled frame at the end of
-            // that chapter's portal, never in the middle of its transition.
-            const navigationTarget = getChapterNavigationTarget(targetIndex, sequence.duration());
-            const chapterTime = navigationTarget.time;
-            const targetProgress = navigationTarget.timelineProgress;
-            const targetUiProgress = navigationTarget.chapterProgress;
+            const target = getChapterNavigationTarget(targetIndex, sequence.duration());
+            const destination = trigger.start + (trigger.end - trigger.start) * target.timelineProgress;
             cancelChapterNavigation();
-            const pendingScrub = trigger.getTween();
-            if (pendingScrub) pendingScrub.kill();
-            const currentIndex = THREE.MathUtils.clamp(
-              Math.round(uniforms.uProgress.value >= 0.5 ? uniforms.uTo.value : uniforms.uFrom.value), 0, 3
-            );
-            // Repeated taps may interrupt a text handoff. Kill every old group
-            // tween and restore one deterministic visible group before continuing.
-            chapterGroups.forEach((elements, groupIndex) => {
-              // Do not killTweensOf(elements): they also belong to the master
-              // ScrollTrigger timeline, whose tweens must stay reversible.
-              gsap.set(elements, { autoAlpha:groupIndex === currentIndex ? 1 : 0 });
-            });
-            const currentUiIndex = currentIndex;
-            const currentTime = trigger.progress * sequence.duration();
-            const currentUiProgress = getChapterProgress(currentTime, currentUiIndex, sequence.duration());
-            chapterNavigationActive = true;
-            // The selected chapter, number, and active rail item respond at the
-            // start of the same handoff instead of waiting for its final frame.
-            setArchiveChapter(targetIndex);
-            setChapterPalette(targetIndex);
-            activeChapterLast = targetIndex;
-            chapterNavigationState.uiProgress = currentUiProgress;
+            chapterScrollState.y = window.scrollY;
             history.replaceState(null, "", location.pathname + location.search + "#work-" + String(targetIndex + 1).padStart(2, "0"));
-            if (currentIndex === targetIndex && uniforms.uProgress.value < 0.001) {
-              trigger.scroll(trigger.start + (trigger.end - trigger.start) * targetProgress);
-              sequence.progress(targetProgress);
-              chapterNavigationActive = false;
-              trigger.update();
-              const settledScrub = trigger.getTween();
-              if (settledScrub) settledScrub.kill();
-              setArchiveChapter(targetIndex);
-              setChapterPalette(targetIndex);
-              activeChapterLast = targetIndex;
-              progressFill.style.transform = "scaleX(" + targetUiProgress + ")";
-              persistExperienceState(true, targetProgress);
-              return;
-            }
-            // Chapter buttons use one direct image-to-image handoff. The page
-            // scroll stays parked until completion, so skipped chapters never play.
-            // A navigation lock prevents residual ScrollTrigger scrub frames from
-            // overwriting the selected chapter while the handoff is in progress.
-            // On completion, the scroll timeline is committed to the exact same frame,
-            // keeping the visual and numbered navigation states in sync.
-            // This is the final source checkpoint before the deployment smoke run.
-            uniforms.uFrom.value = currentIndex;
-            uniforms.uTo.value = targetIndex;
-            uniforms.uProgress.value = 0;
-            uniforms.uPortal.value = 0;
-            chapterNavigationState.progress = 0;
-            chapterNavigationState.portal = 0;
-            chapterNavigationState.zoom = Math.max(1, uniforms.uZoom.value);
-            chapterNavigationTween = gsap.timeline({
-              onUpdate: () => {
-                uniforms.uProgress.value = chapterNavigationState.progress;
-                uniforms.uPortal.value = chapterNavigationState.portal;
-                uniforms.uZoom.value = chapterNavigationState.zoom;
-                const uiProgress = THREE.MathUtils.lerp(
-                  chapterNavigationState.uiProgress, targetUiProgress,
-                  THREE.MathUtils.clamp(chapterNavigationState.progress, 0, 1)
-                );
-                progressFill.style.transform = "scaleX(" + uiProgress + ")";
-                startRenderLoop();
+            // Chapter buttons move the same native scroll position as a finger
+            // or wheel. The master timeline alone controls copy, zoom and portal.
+            chapterNavigationTween = gsap.to(chapterScrollState, {
+              y:destination,
+              duration:isMobile ? 1.15 : 1.35,
+              ease:"power2.inOut",
+              overwrite:true,
+              onUpdate:() => {
+                window.scrollTo(0, chapterScrollState.y);
+                ScrollTrigger.update();
               },
-              onComplete: () => {
-                uniforms.uFrom.value = targetIndex;
-                uniforms.uTo.value = targetIndex;
-                uniforms.uProgress.value = 0;
-                uniforms.uPortal.value = 1;
-                uniforms.uImageProgress.value = 0;
-                uniforms.uZoom.value = 1;
-                // Commit the same settled time to the scroll timeline so its
-                // internal tweens, chapter labels and shader uniforms agree.
-                trigger.scroll(trigger.start + (trigger.end - trigger.start) * targetProgress);
-                sequence.progress(targetProgress);
-                chapterNavigationActive = false;
-                trigger.update();
-                const navigationScrub = trigger.getTween();
-                if (navigationScrub) navigationScrub.kill();
+              onComplete:() => {
+                window.scrollTo(0, destination);
+                ScrollTrigger.update();
                 chapterNavigationTween = null;
-                setArchiveChapter(targetIndex);
-                setChapterPalette(targetIndex);
-                activeChapterLast = targetIndex;
-                progressFill.style.transform = "scaleX(" + targetUiProgress + ")";
-                persistExperienceState(true, targetProgress);
-                startRenderLoop();
               }
             });
-            const navigationDuration = isMobile ? 3.6 : 4.0;
-            if (currentUiIndex !== targetIndex) {
-              chapterNavigationTween.to(chapterGroups[currentUiIndex], {
-                autoAlpha:0, duration:navigationDuration * 0.78,
-                ease:"sine.inOut", stagger:0.02
-              }, 0);
-              chapterNavigationTween.fromTo(chapterGroups[targetIndex], { autoAlpha:0 }, {
-                autoAlpha:1, duration:navigationDuration * 0.82,
-                ease:"sine.inOut", stagger:0.035
-              }, navigationDuration * 0.12);
-            }
-            chapterNavigationTween.to(chapterNavigationState, {
-              progress: 1, duration: navigationDuration, ease: "power3.inOut"
-            }, 0);
-            chapterNavigationTween.to(chapterNavigationState, {
-              portal: 1, duration: isMobile ? 4.0 : 4.4, ease: "power3.inOut"
-            }, 0.38);
-            chapterNavigationTween.to(chapterNavigationState, {
-              zoom: 1, duration: isMobile ? 3.65 : 4.05, ease: "sine.inOut"
-            }, 0);
           }
           // A deliberate user scroll takes control back from button navigation.
           window.addEventListener("wheel", cancelChapterNavigation, { passive:true });
@@ -1864,6 +1772,7 @@
             pointer.dragging = false;
             panActive = false;
             gestureZoom.target = 1;
+            gestureZoom.value = 1;
             pointer.smoothVelocityX = 0;
             pointer.smoothVelocityY = 0;
             pointer.velocityX = 0;
@@ -1954,14 +1863,13 @@
             scrollTrigger: {
               trigger: "#experience",
               start: "top top",
-              end: () => `+=${Math.round(window.innerHeight * (isMobile ? 10.45 : 9.35))}`,
-              scrub: isMobile ? 1.15 : 1.55,
-              pin: true,
-              anticipatePin: 1,
+              end: () => `+=${Math.round(window.innerHeight * (isMobile ? 7.15 : 6.85))}`,
+              scrub:isMobile ? 0.42 : 0.58,
+              pin:true,
+              pinSpacing:true,
+              anticipatePin:1,
               invalidateOnRefresh: true,
               onUpdate: (self) => {
-                // A direct numbered navigation owns the scene until its
-                // handoff commits; stale scrub updates must not reselect 02.
                 if (chapterNavigationActive) return;
                 scrollMotionUntil = performance.now() + (isMobile ? 2550 : 3750);
                 startRenderLoop();
@@ -2001,13 +1909,20 @@
             });
             const start = getChapterStart(index);
             if (index > 0) {
+              const copyHandoffAt = start + 2.55;
+              // Both chapter groups fade on the same beat, eliminating the
+              // long period where outgoing and incoming captions overlap.
               sequence.to(chapterGroups[index - 1], {
-                autoAlpha:0, duration:1.1, ease:"sine.inOut", stagger:.025
-              }, start + 2.55);
+                autoAlpha:0, duration:1.28, ease:"sine.inOut", stagger:.025
+              }, copyHandoffAt);
+              sequence.to(elements, {
+                autoAlpha:1, duration:1.28, ease:"sine.inOut", stagger:.025
+              }, copyHandoffAt);
+            } else {
+              sequence.to(elements, {
+                autoAlpha:1, duration:1.15, ease:"sine.inOut", stagger:.025
+              }, 0);
             }
-            sequence.to(elements, {
-              autoAlpha:1, duration:1.55, ease:"sine.inOut", stagger:.035
-            }, index === 0 ? 0 : start - .12);
             if (index === 0) sequence.set(elements, { autoAlpha:1 }, 0);
           });
           // Every word belongs to its artwork and inherits the same camera move.
@@ -2121,21 +2036,9 @@
             ease: "sine.inOut"
           }, finalZoomOutAt);
 
-          let lenis = null;
-          // Phones keep native touch scrolling; Lenis can compete with the
-          // pinned scrub and swallow vertical gestures on mobile browsers.
-          if (window.Lenis && !isMobile) {
-            lenis = new Lenis({
-              lerp: 0.045,
-              wheelMultiplier: 0.8,
-              smoothWheel: true,
-              syncTouch: false
-            });
-            lenis.on("scroll", ScrollTrigger.update);
-            gsap.ticker.add((time) => lenis.raf(time * 1000));
-            gsap.ticker.lagSmoothing(0);
-          }
-          ScrollTrigger.config({ ignoreMobileResize: true, limitCallbacks: true });
+          // Native browser scrolling is the single source of truth for ScrollTrigger.
+          // A second smooth-scroll loop can lag behind touch and wheel input.
+          ScrollTrigger.config({ ignoreMobileResize:true, limitCallbacks:true });
           experienceTrigger = sequence.scrollTrigger;
 
           window.addEventListener("load", () => {
