@@ -192,6 +192,24 @@
       outline-offset:5px;
       border-radius:2px;
     }
+    .jp-note-popover {
+      position:fixed; z-index:30; left:50%; top:50%;
+      width:min(270px,calc(100vw - 32px)); padding:13px 16px 15px;
+      color:var(--paper); background:var(--panel-bg);
+      border:1px solid var(--panel-border);
+      -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+      box-shadow:0 12px 38px rgba(0,0,0,.12);
+      opacity:0; visibility:hidden; transform:translate3d(-50%,8px,0) scale(.985);
+      transform-origin:50% 100%; pointer-events:none;
+      transition:opacity 220ms ease,transform 280ms cubic-bezier(.22,1,.36,1),visibility 220ms;
+    }
+    .jp-note-popover[data-open="true"] {
+      opacity:1; visibility:visible; transform:translate3d(-50%,0,0) scale(1);
+    }
+    .jp-note-kicker { display:block; margin-bottom:9px; color:var(--accent); font:7px/1 var(--mono); letter-spacing:.19em; }
+    .jp-note-title { margin:0 0 5px; color:var(--paper); font:500 15px/1.5 var(--jp); letter-spacing:.08em; }
+    .jp-note-meaning { margin:0; color:var(--paper-62); font:10px/1.65 var(--sans); letter-spacing:.015em; }
+    @media (prefers-reduced-motion:reduce) { .jp-note-popover { transition:none !important; } }
     @media (hover:hover) and (pointer:fine) {
       .jp-interactive:hover { letter-spacing:.17em; }
     }
@@ -271,6 +289,9 @@
     }
     .explore-controls button { min-width:28px; height:29px; padding:0 5px; cursor:pointer; border-radius:0; }
     .explore-controls .zoom-symbol { min-width:24px; font:18px/1 var(--sans); letter-spacing:0; }
+    .explore-controls #recenter-view { min-width:30px; font:16px/1 var(--sans); letter-spacing:0; opacity:.76; }
+    .explore-controls #recenter-view:hover { opacity:1; transform:rotate(-35deg); }
+    .explore-controls #recenter-view { transition:color 320ms ease,opacity 320ms ease,transform 420ms cubic-bezier(.22,1,.36,1); }
     #zoom-readout { min-width:40px; text-align:center; color:var(--paper-58); font:8px/1 var(--mono); letter-spacing:.08em; }
         .mode-toggle { display:flex; align-items:center; gap:9px; padding:0; border:0; background:transparent; }
     .mode-toggle button {
@@ -308,13 +329,6 @@
       opacity:.78; transition:opacity 700ms ease;
     }
     body.is-scrolling .scroll-hint { opacity:.2; }
-    .recenter-hint {
-      position:absolute; z-index:8; left:clamp(22px,4.2vw,64px); bottom:34px;
-      color:var(--paper-30); font:6px/1 var(--mono);
-      letter-spacing:.17em; pointer-events:none; opacity:.7;
-      transition:opacity 500ms ease;
-    }
-    body.is-scrolling .recenter-hint { opacity:.28; }
     body[data-theme="light"],
     body[data-theme="light"] #experience,
     body[data-theme="light"] html { background:#f2efe8; }
@@ -354,6 +368,7 @@
       }
       .explore-controls button { min-width:34px; height:34px; padding:0 7px; }
       .explore-controls .zoom-symbol { min-width:34px; font-size:18px; }
+      .explore-controls #recenter-view { min-width:34px; font-size:17px; }
       #zoom-readout { min-width:35px; }
       .mode-toggle button { min-width:51px; height:28px; padding:0 6px; font-size:7px; }
       .tilt-toggle { height:34px; min-width:38px; }
@@ -500,10 +515,6 @@
       .world-coordinate { left:auto !important; right:1% !important; top:119% !important; text-align:right !important; animation-delay:-3.6s; }
       .world-whisper strong { display:block; color:var(--accent); margin-bottom:2px; }
       .chapter-jp { pointer-events:auto; touch-action:pan-y; }
-      .recenter-hint {
-        left:50%; bottom:calc(119px + env(safe-area-inset-bottom));
-        transform:translateX(-50%); font-size:6px; letter-spacing:.16em;
-      }
     }
     @media (max-height:560px) and (orientation:landscape) and (pointer:coarse) {
       .tilt-toggle { display:inline-flex !important; align-items:center; justify-content:center; }
@@ -595,7 +606,6 @@
       </div>
       <div class="chapter-progress"><span id="chapter-progress-fill"></span></div>
       <div class="scroll-hint" aria-hidden="true"><span>SCROLL TO TRANSFORM</span></div>
-      <div class="recenter-hint" aria-hidden="true">DOUBLE TAP TO RECENTER</div>
       <nav class="scene-rail" id="scene-rail" aria-label="Select an artwork">
         <button type="button" data-go-chapter="0" aria-label="Open artwork one" aria-current="step">01</button>
         <button type="button" data-go-chapter="1" aria-label="Open artwork two">02</button>
@@ -608,6 +618,7 @@
         <button class="zoom-symbol" id="zoom-out" type="button" aria-label="Zoom out">−</button>
         <span id="zoom-readout" aria-live="polite">1.0×</span>
         <button class="zoom-symbol" id="zoom-in" type="button" aria-label="Zoom in">+</button>
+        <button id="recenter-view" type="button" aria-label="Recenter artwork" title="Recenter artwork">↺</button>
         <div class="mode-toggle" id="mode-toggle" role="group" aria-label="Artwork rendering mode">
           <button id="mode-particles" type="button" aria-pressed="true">PARTICLES</button>
           <button id="mode-solid" type="button" aria-pressed="false">SOLID</button>
@@ -621,6 +632,11 @@
         <p id="archive-panel-copy">A study in stillness. Blue tones and softened edges hold a quiet space where the smallest movement becomes visible.</p>
         <div class="archive-meta"><span id="archive-panel-meta">01 / BLUE STUDY</span><span>INTERACTIVE EDITION</span></div>
         <button class="archive-share" id="share-scene" type="button">COPY THIS SCENE LINK ↗</button><span id="archive-status" aria-live="polite"></span>
+      </aside>
+      <aside class="jp-note-popover" id="jp-note-popover" aria-hidden="true" role="status" aria-live="polite" data-open="false">
+        <span class="jp-note-kicker">KASANE / LANGUAGE NOTE</span>
+        <h3 class="jp-note-title" id="jp-note-title"></h3>
+        <p class="jp-note-meaning" id="jp-note-meaning"></p>
       </aside>
       <div class="editorial-grain"></div>
     </div>
@@ -712,6 +728,65 @@
       });
     }
     installJapaneseHoverMotion();
+
+    // One delegated handler keeps click behavior cheap, including for archive text
+    // that is populated later. The note card is reused rather than created per tap.
+    const jpNote = document.querySelector("#jp-note-popover");
+    const jpNoteTitle = document.querySelector("#jp-note-title");
+    const jpNoteMeaning = document.querySelector("#jp-note-meaning");
+    const jpMeanings = new Map([
+      ["風の声を、聴く。","Listen to the voice of the wind."],
+      ["風の記憶","Memory of the wind."],
+      ["青い夢 静かな森","Blue dreams, quiet forest."],
+      ["木漏れ日の中に 小さな奇跡が眠る","A small miracle sleeps in the dappled light."],
+      ["夕暮れは、夢の入口。","Dusk is the doorway to dreams."],
+      ["夕焼け 遠い夏","Sunset, distant summer."],
+      ["帰り道の空に 昨日の夢が浮かぶ","Yesterday’s dream floats in the evening sky."],
+      ["心に、小さな灯を。","A little light within the heart."],
+      ["朱の風 命の灯","Vermilion wind, a living flame."],
+      ["知らない道の先に 新しい空が待っている","A new sky waits beyond the unfamiliar path."],
+      ["静寂の軌道","The orbit of silence."],
+      ["青の余白 静かな軌道","Blue space, quiet orbit."],
+      ["青の余韻","The afterglow of blue."],
+      ["夜空の向こうに まだ見ぬ世界がある","A world yet unseen lies beyond the night sky."],
+      ["青い夢 · 静かな森","Blue dreams · quiet forest."]
+    ]);
+    let jpNoteFrame = 0;
+    function closeJapaneseNote() {
+      jpNote.dataset.open = "false";
+      jpNote.setAttribute("aria-hidden","true");
+    }
+    function openJapaneseNote(element) {
+      const label = (element.getAttribute("aria-label") || element.textContent || "").replace(/\\s+/g," ").trim();
+      const japanese = label.match(/[\\u3040-\\u30ff\\u3400-\\u9fffー・、。]+/g)?.join(" ") || label;
+      jpNoteTitle.textContent = japanese;
+      jpNoteMeaning.textContent = jpMeanings.get(label) || jpMeanings.get(japanese) || "A small fragment from this chapter’s visual language.";
+      jpNote.dataset.open = "true";
+      jpNote.setAttribute("aria-hidden","false");
+      if (jpNoteFrame) cancelAnimationFrame(jpNoteFrame);
+      jpNoteFrame = requestAnimationFrame(() => {
+        jpNoteFrame = 0;
+        const rect = element.getBoundingClientRect();
+        const cardHeight = jpNote.offsetHeight;
+        const x = Math.max(16 + jpNote.offsetWidth / 2, Math.min(innerWidth - 16 - jpNote.offsetWidth / 2, rect.left + rect.width / 2));
+        const above = rect.top - cardHeight - 14;
+        const y = above > 14 ? above : Math.min(innerHeight - cardHeight - 14, rect.bottom + 14);
+        jpNote.style.left = x + "px";
+        jpNote.style.top = Math.max(14,y) + "px";
+      });
+    }
+    document.addEventListener("click", (event) => {
+      const target = event.target.closest(".jp-interactive");
+      if (target) openJapaneseNote(target);
+      else if (!event.target.closest("#jp-note-popover")) closeJapaneseNote();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeJapaneseNote();
+      if ((event.key === "Enter" || event.key === " ") && event.target.matches(".jp-interactive")) {
+        event.preventDefault();
+        openJapaneseNote(event.target);
+      }
+    });
     let applySceneTheme = () => {};
     function setTheme(theme) {
       activeTheme = theme === "light" ? "light" : "dark";
@@ -1494,14 +1569,6 @@
         window.addEventListener("blur", () => {
           pointer.overCanvas = false;
         });
-        // Desktop double-click recentres anywhere on the visual experience,
-        // including the photo/text overlay sitting above the particle canvas.
-        document.addEventListener("dblclick", (event) => {
-          if (!event.target.closest("#experience")) return;
-          if (event.target.closest("button,a,.scene-rail,.explore-controls,.archive-toggle")) return;
-          event.preventDefault();
-          recenterArtwork();
-        });
         let rafId = 0;
         let scrollMotionUntil = 0;
         function render() {
@@ -1860,57 +1927,12 @@
             pointer.lastInteraction = performance.now() / 1000;
             zoomFocusTargetX = 0.5;
             zoomFocusTargetY = 0.5;
-            gsap.to(pointer, { panX:0, panY:0, duration:0.86, ease:"power3.out", overwrite:true });
+            gsap.to(pointer, { panX:0, panY:0, duration:0.92, ease:"power3.out", overwrite:true });
             document.body.classList.remove("image-dragging");
             updateZoomReadout();
             startRenderLoop();
           }
-          let lastTouchTap = { time:0, x:0, y:0 };
-          let touchTapCandidate = null;
-          // Detect completed taps, not pointer-downs: this avoids confusing a
-          // second contact with an in-progress pan or a pinch pointer capture.
-          document.addEventListener("pointerdown", (event) => {
-            if (event.pointerType !== "touch" || !event.isPrimary) return;
-            const experience = event.target.closest("#experience");
-            const control = event.target.closest("button,a,.scene-rail,.explore-controls,.archive-toggle,.archive-panel");
-            if (!experience || control) {
-              touchTapCandidate = null;
-              lastTouchTap.time = 0;
-              return;
-            }
-            touchTapCandidate = {
-              id:event.pointerId, x:event.clientX, y:event.clientY,
-              started:performance.now(), moved:false
-            };
-          }, { capture:true, passive:true });
-          document.addEventListener("pointermove", (event) => {
-            if (!touchTapCandidate || event.pointerId !== touchTapCandidate.id) return;
-            if (Math.hypot(event.clientX - touchTapCandidate.x, event.clientY - touchTapCandidate.y) > 12) {
-              touchTapCandidate.moved = true;
-            }
-          }, { capture:true, passive:true });
-          document.addEventListener("pointerup", (event) => {
-            const tap = touchTapCandidate;
-            if (!tap || event.pointerId !== tap.id) return;
-            touchTapCandidate = null;
-            if (tap.moved || performance.now() - tap.started > 420) {
-              lastTouchTap.time = 0;
-              return;
-            }
-            const tapNow = performance.now();
-            const tapDistance = Math.hypot(event.clientX - lastTouchTap.x, event.clientY - lastTouchTap.y);
-            if (lastTouchTap.time && tapNow - lastTouchTap.time <= 430 && tapDistance <= 48) {
-              lastTouchTap.time = 0;
-              event.preventDefault();
-              recenterArtwork();
-            } else {
-              lastTouchTap = { time:tapNow, x:event.clientX, y:event.clientY };
-            }
-          }, { capture:true, passive:false });
-          document.addEventListener("pointercancel", (event) => {
-            if (touchTapCandidate && event.pointerId === touchTapCandidate.id) touchTapCandidate = null;
-            lastTouchTap.time = 0;
-          }, { capture:true, passive:true });
+          document.querySelector("#recenter-view").addEventListener("click", recenterArtwork);
           document.querySelector("#share-scene").addEventListener("click", async () => {
             const sceneUrl = location.origin + location.pathname + location.search + "#work-" + String(activeChapter + 1).padStart(2, "0");
             try {
