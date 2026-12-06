@@ -404,26 +404,29 @@
           assemblyStartedAt = timeSeconds;
           lastAssemblyTrigger = timeSeconds;
         }
-        // A new entrance starts a complete gather-orbit-reform animation.
-        canvas.addEventListener("pointerenter", (event) => {
-          pointer.overCanvas = true;
-          updatePointer(event.clientX, event.clientY, event.timeStamp);
-          if (isPointerOverImage()) triggerAssembly(performance.now() / 1000);
-        }, { passive: true });
-        canvas.addEventListener("pointermove", (event) => {
+        // Listen at window level so the choreography does not depend on
+        // canvas pointer-enter/move dispatch (which can be unreliable on touch,
+        // pinned scenes, and when the canvas is composited by the browser).
+        window.addEventListener("pointermove", (event) => {
           const previousX = pointer.x;
           const previousY = pointer.y;
-          pointer.overCanvas = true;
+          const hadPointer = pointer.lastX !== null;
           updatePointer(event.clientX, event.clientY, event.timeStamp);
+          const bounds = canvas.getBoundingClientRect();
+          pointer.overCanvas = event.clientX >= bounds.left && event.clientX <= bounds.right
+            && event.clientY >= bounds.top && event.clientY <= bounds.bottom;
           const travel = Math.hypot(pointer.x - previousX, pointer.y - previousY);
           const now = performance.now() / 1000;
-          if (isPointerOverImage() && travel > 0.018 && now - lastAssemblyTrigger > 0.72) {
+          if (pointer.overCanvas && (!hadPointer || travel > 0.012) && now - lastAssemblyTrigger > 0.38) {
             triggerAssembly(now);
           }
         }, { passive: true });
-        canvas.addEventListener("pointerleave", () => {
+        window.addEventListener("pointerleave", () => {
           pointer.overCanvas = false;
         }, { passive: true });
+        window.addEventListener("blur", () => {
+          pointer.overCanvas = false;
+        });
         window.addEventListener("blur", () => {
           pointer.overCanvas = false;
         });
@@ -471,9 +474,11 @@
           // One-shot particle choreography: gather into a cursor orbit, then
           // dissolve the orbit back into the source image over 1.7 seconds.
           const assemblyTime = performance.now() / 1000 - assemblyStartedAt;
-          const assemblyProgress = THREE.MathUtils.clamp(assemblyTime / 1.7, 0, 1);
-          uniforms.uAssembly.value = assemblyTime >= 0 && assemblyTime <= 1.7
-            ? Math.sin(assemblyProgress * Math.PI)
+          const assemblyProgress = THREE.MathUtils.clamp(assemblyTime / 2.4, 0, 1);
+          const assemblyIn = THREE.MathUtils.smoothstep(assemblyProgress, 0.0, 0.32);
+          const assemblyOut = 1.0 - THREE.MathUtils.smoothstep(assemblyProgress, 0.62, 1.0);
+          uniforms.uAssembly.value = assemblyTime >= 0 && assemblyTime <= 2.4
+            ? assemblyIn * assemblyOut
             : 0;
           uniforms.uCursorX.value += (pointer.worldX - uniforms.uCursorX.value) * 0.065;
           uniforms.uCursorY.value += (pointer.worldY - uniforms.uCursorY.value) * 0.065;
