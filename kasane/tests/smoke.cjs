@@ -11,7 +11,7 @@ assert.match(html, /function createConnector/);
 assert.match(html, /function positionCards/);
 assert.match(html, /loopHeight=24\.6/);
 assert.match(html, /scrollTarget=p\*loopHeight\*5\.2/);
-assert.match(html, /scrollOffset\\\+=\\\(scrollTarget-scrollOffset\)\*\.16/);
+assert.match(html, /scrollOffset\+=\(scrollTarget-scrollOffset\)\*\.16/);
 assert.match(html, /velY\*=\.91/);
 assert.match(html, /function recenterSceneView/);
 assert.match(html, /function setZoom/);
