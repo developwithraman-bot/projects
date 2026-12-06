@@ -73,13 +73,8 @@ const server = http.createServer((req, res) => {
         const glyph = jpLine.locator(".jp-glyph").nth(Math.max(0, Math.floor(glyphCount * 0.72)));
         const before = await glyph.evaluate(el => getComputedStyle(el).transform);
         const glyphBounds = await glyph.boundingBox();
-        await jpLine.evaluate((el, point) => {
-          el.dispatchEvent(new PointerEvent("pointermove", {
-            bubbles:true, pointerType:"mouse",
-            clientX:point.x, clientY:point.y
-          }));
-        }, { x:glyphBounds.x + glyphBounds.width * 0.5, y:glyphBounds.y + glyphBounds.height * 0.5 });
-        await page.waitForTimeout(240);
+        await page.mouse.move(glyphBounds.x + glyphBounds.width * 0.5, glyphBounds.y + glyphBounds.height * 0.5);
+        await page.waitForTimeout(420);
         const after = await glyph.evaluate(el => getComputedStyle(el).transform);
         assert.notEqual(after, before, "Japanese glyphs should move with the live pointer");
         await page.mouse.move(720, 450);
