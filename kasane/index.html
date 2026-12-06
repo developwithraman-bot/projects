@@ -671,7 +671,7 @@
         textNodes.forEach((node) => {
           const fragment = document.createDocumentFragment();
           for (const character of node.nodeValue) {
-            if (/\\s/.test(character)) {
+            if (/\s/.test(character)) {
               fragment.append(document.createTextNode(character));
               continue;
             }
@@ -757,8 +757,8 @@
       jpNote.setAttribute("aria-hidden","true");
     }
     function openJapaneseNote(element) {
-      const label = (element.getAttribute("aria-label") || element.textContent || "").replace(/\\s+/g," ").trim();
-      const japanese = label.match(/[\\u3040-\\u30ff\\u3400-\\u9fffー・、。]+/g)?.join(" ") || label;
+      const label = (element.getAttribute("aria-label") || element.textContent || "").replace(/\s+/g," ").trim();
+      const japanese = label.match(/[\u3040-\u30ff\u3400-\u9fffー・、。]+/g)?.join(" ") || label;
       jpNoteTitle.textContent = japanese;
       jpNoteMeaning.textContent = jpMeanings.get(label) || jpMeanings.get(japanese) || "A small fragment from this chapter’s visual language.";
       jpNote.dataset.open = "true";
