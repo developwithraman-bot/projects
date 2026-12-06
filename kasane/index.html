@@ -31,7 +31,7 @@
       width: 100%;
       height: 100%;
       opacity: 0;
-      transition: opacity 900ms ease;
+      transition: opacity 1300ms cubic-bezier(0.22, 1, 0.36, 1);
       outline: 0;
     }
     body.ready #particles { opacity: 1; }
@@ -48,10 +48,10 @@
       pointer-events: none;
     }
     body.fallback #still { opacity: 1; }
-    #custom-cursor { position: fixed; z-index: 20; left: 0; top: 0; width: 26px; height: 26px; pointer-events: none; opacity: 0; transform: translate3d(-100px,-100px,0); transition: opacity 180ms ease; mix-blend-mode: difference; will-change: transform; }
+    #custom-cursor { position: fixed; z-index: 20; left: 0; top: 0; width: 26px; height: 26px; pointer-events: none; opacity: 0; transform: translate3d(-100px,-100px,0); transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1); mix-blend-mode: difference; will-change: transform; }
     body.cursor-ready #custom-cursor { opacity: 1; }
     #custom-cursor .cursor-orbit { position: absolute; inset: 3px; border: 1px solid rgba(255,255,255,.9); border-radius: 50%; }
-    #custom-cursor .cursor-core { position: absolute; width: 3px; height: 3px; left: 50%; top: 50%; border-radius: 50%; background: #fff; transform: translate(-50%,-50%); transition: transform 220ms ease, width 220ms ease, height 220ms ease; }
+    #custom-cursor .cursor-core { position: absolute; width: 3px; height: 3px; left: 50%; top: 50%; border-radius: 50%; background: #fff; transform: translate(-50%,-50%); transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), width 320ms cubic-bezier(0.22, 1, 0.36, 1), height 320ms cubic-bezier(0.22, 1, 0.36, 1); }
     body.cursor-pressed #custom-cursor .cursor-orbit { transform: scale(.84); }
     body.cursor-pressed #custom-cursor .cursor-core { width: 5px; height: 5px; transform: translate(-50%,-50%) scale(1.05); }
     @media (hover:hover) and (pointer:fine) { body.cursor-ready, body.cursor-ready * { cursor: none !important; } }
@@ -464,9 +464,8 @@
         function render() {
           const frameDelta = Math.min(clock.getDelta(), 0.05);
           uniforms.uTime.value = clock.elapsedTime;
-          const pointerEase = 1.0 - Math.exp(-5.4 * frameDelta);
-          uniforms.uPointerX.value += (pointer.x - uniforms.uPointerX.value) * pointerEase;
-          uniforms.uPointerY.value += (pointer.y - uniforms.uPointerY.value) * pointerEase;
+          uniforms.uPointerX.value = damp(uniforms.uPointerX.value, pointer.x, 5.4, frameDelta);
+          uniforms.uPointerY.value = damp(uniforms.uPointerY.value, pointer.y, 5.4, frameDelta);
           const velocityFade = Math.exp(-5.8 * frameDelta);
           pointer.velocityX *= velocityFade;
           pointer.velocityY *= velocityFade;
