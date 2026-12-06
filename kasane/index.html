@@ -157,25 +157,44 @@
             return texture2D(uTex3, coord);
           }
 
+          // Give every image its own organic edge language. The seed is stable
+          // per image, so the silhouette feels intentional rather than flickering.
+          float imageSilhouette(vec2 coord, float seed) {
+            vec2 p = (coord - 0.5) * vec2(1.8, 1.0);
+            float radius = length(p);
+            float angle = atan(p.y, p.x);
+            float a = hash21(vec2(seed + 2.1, 7.3));
+            float b = hash21(vec2(seed + 8.4, 3.7));
+            float c = hash21(vec2(seed + 4.6, 9.2));
+            float lobes = 2.0 + floor(a * 4.0);
+            float wave = sin(angle * lobes + b * 6.2831 + radius * (5.0 + c * 7.0));
+            float fine = sin(angle * (lobes + 2.0) - radius * 13.0 + a * 4.0);
+            float edge = 0.855 + (b - 0.5) * 0.12
+              + wave * (0.025 + c * 0.035)
+              + fine * 0.012;
+            return 1.0 - smoothstep(edge - 0.045, edge + 0.045, radius);
+          }
+
           void main() {
             vec4 fromColor = readImage(uFrom, uv);
             vec4 toColor = readImage(uTo, uv);
+            float imageBlend = smoothstep(0.08, 0.96, uProgress);
+            vec4 color = mix(fromColor, toColor, imageBlend);
 
-            float luminance = dot(fromColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+            float luminance = dot(color.rgb, vec3(0.2126, 0.7152, 0.0722));
             float depthShape = (luminance - 0.42) * 0.24;
             float organicDepth = sin(uv.x * 9.0 + uTime * 0.12) * cos(uv.y * 7.0 - uTime * 0.1) * 0.025;
             vec3 basePosition = vec3((uv.x - 0.5) * 3.05, (uv.y - 0.5) * 1.83, depthShape + organicDepth);
-            // Organic galaxy silhouette: the image dissolves into three slow spiral arms
-            // instead of ending at a hard rectangular plane.
-            vec2 galaxyCoord = (uv - 0.5) * vec2(1.8, 1.0);
-            float galaxyRadius = length(galaxyCoord);
-            float galaxyAngle = atan(galaxyCoord.y, galaxyCoord.x);
-            float armWave = cos(galaxyAngle * 3.0 - galaxyRadius * 10.5 + uTime * 0.045);
-            float arm = pow(max(0.0, armWave), 7.0);
-            float edgeRadius = 0.885
-              + 0.045 * sin(galaxyAngle * 3.0 + galaxyRadius * 9.0)
-              + 0.045 * arm;
-            float galaxyMask = 1.0 - smoothstep(edgeRadius - 0.035, edgeRadius + 0.035, galaxyRadius);
+
+            // Each image owns a different silhouette and depth contour. Blend the
+            // masks during handoff so the outgoing edge cannot ghost into the next.
+            float fromMask = imageSilhouette(uv, uFrom + 1.0);
+            float toMask = imageSilhouette(uv, uTo + 1.0);
+            float galaxyMask = mix(fromMask, toMask, imageBlend);
+            float galaxyAngle = atan((uv.y - 0.5), (uv.x - 0.5));
+            float galaxyRadius = length((uv - 0.5) * vec2(1.8, 1.0));
+            float armWave = sin(galaxyAngle * (2.0 + uTo) - galaxyRadius * 8.0 + uTime * 0.045);
+            float arm = pow(max(0.0, armWave), 7.0) * (0.35 + 0.65 * galaxyMask);
             float spiralBend = arm * smoothstep(0.12, 0.9, galaxyRadius);
             basePosition.xy += vec2(cos(galaxyAngle + 1.1), sin(galaxyAngle + 1.1)) * spiralBend * 0.065;
             basePosition.z += arm * 0.11;
@@ -194,17 +213,16 @@
             vec3 portalOpen = basePosition;
             vec3 destination = mix(portalSeed, portalOpen, smoothstep(0.0, 1.0, uPortal));
             vec2 randomDirection = hash22(uv + 0.37) - 0.5;
-            vec3 cloud = vec3(randomDirection * vec2(3.3, 2.0), (hash21(uv + 8.4) - 0.5) * 2.8);
+            vec3 cloud = vec3(randomDirection * vec2(2.05, 1.2), (hash21(uv + 8.4) - 0.5) * 1.45);
             cloud += vec3(uPointerX, uPointerY, 0.0) * 0.035;
 
             float formation = smoothstep(0.02, 0.98, uProgress);
-            float cloudEnvelope = sin(uProgress * 3.14159265) * uScatter;
+            float cloudEnvelope = sin(uProgress * 3.14159265) * smoothstep(0.0, 1.0, uScatter) * 0.62;
             vec3 position = mix(zoomPosition, destination, formation) + cloud * cloudEnvelope;
             position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.018;
             position.z += sin(uv.x * 18.0 + uTime * 0.22) * cos(uv.y * 13.0) * 0.012;
             position.z += arm * 0.045;
 
-            vec4 color = mix(fromColor, toColor, smoothstep(0.08, 0.96, uProgress));
             vColor = color.rgb * (1.04 + arm * 0.12);
             vAlpha = color.a * galaxyMask;
 
@@ -385,15 +403,15 @@
 
             sequence.to(uniforms.uScatter, {
               value: 1,
-              duration: 0.92,
+              duration: 1.48,
               ease: "sine.inOut"
-            }, portalAt + 0.22);
+            }, portalAt + 0.18);
 
             sequence.to(uniforms.uScatter, {
               value: 0,
-              duration: 1.12,
+              duration: 1.72,
               ease: "sine.inOut"
-            }, portalAt + 1.08);
+            }, portalAt + 0.92);
 
             // The new image now owns the scene at its own full-frame scale.
             // This reset is hidden inside the portal handoff and is reversible.
