@@ -676,7 +676,7 @@
         font:6px/1 var(--mono); letter-spacing:.13em;
       }
       .explore-controls {
-        left:50%; right:auto; bottom:calc(46px + env(safe-area-inset-bottom));
+        left:50%; right:auto; bottom:calc(60px + env(safe-area-inset-bottom));
         transform:translateX(-50%); gap:3px; width:max-content;
       }
       .explore-controls button { min-width:31px; height:31px; padding:0 5px; }
@@ -1195,7 +1195,6 @@
           uPointerX: { value: 0 },
           uPointerY: { value: 0 },
           uPointerPresence: { value: 0 },
-          uPointerIdle: { value: 0 },
           uPointerVelocity: { value: new THREE.Vector2(0, 0) },
           uAspect: { value: window.innerWidth / window.innerHeight }
         };
@@ -1220,7 +1219,6 @@
           uniform float uPointerX;
           uniform float uPointerY;
           uniform float uPointerPresence;
-          uniform float uPointerIdle;
           uniform vec2 uPointerVelocity;
           uniform float uAspect;
           uniform sampler2D uTex0;
@@ -1356,67 +1354,36 @@
               vec2 radialDirection = distanceToCursor > 0.0001
                 ? metricDelta / distanceToCursor
                 : vec2(0.0);
+
+              // Keep the original single circular ripple. Pointer speed smoothly
+              // morphs its distance field into a velocity-aligned parabola.
               vec2 velocityMetric = vec2(uPointerVelocity.x * uAspect, uPointerVelocity.y);
               float velocityMagnitude = min(length(velocityMetric), 1.8);
               vec2 velocityDirection = velocityMagnitude > 0.0001
                 ? velocityMetric / velocityMagnitude
-                : vec2(0.0);
-              float flowStrength = smoothstep(0.05, 0.62, velocityMagnitude);
-              float movementBlend = 1.0 - uPointerIdle;
-              float cursorAngle = atan(metricDelta.y, metricDelta.x + 0.00001);
+                : vec2(1.0, 0.0);
+              vec2 acrossDirection = vec2(-velocityDirection.y, velocityDirection.x);
+              float alongMotion = dot(metricDelta, velocityDirection);
+              float acrossMotion = dot(metricDelta, acrossDirection);
+              float movementBlend = smoothstep(0.035, 0.30, velocityMagnitude);
+              float parabolaCurvature = 0.82;
+              float parabolicDistance = abs(acrossMotion)
+                - parabolaCurvature * alongMotion * alongMotion;
+              float waveDistance = mix(distanceToCursor, parabolicDistance, movementBlend);
+              vec2 parabolicGradient = velocityDirection * (-2.0 * parabolaCurvature * alongMotion)
+                + acrossDirection * (acrossMotion < 0.0 ? -1.0 : 1.0);
+              vec2 parabolicNormal = parabolicGradient / max(length(parabolicGradient), 0.0001);
+              vec2 rippleDirection = mix(radialDirection, parabolicNormal, movementBlend);
+              rippleDirection /= max(length(rippleDirection), 0.0001);
 
-              // While moving, angular currents shear the wavefront into a
-              // fluid surface. As the pointer rests, the distortion eases
-              // away and leaves a clean expanding circular ripple.
-              float fluidWarp =
-                sin(cursorAngle * 2.7 + distanceToCursor * 8.5 - uTime * 0.92) * 0.014
-                + sin(cursorAngle * 4.3 - distanceToCursor * 5.8 + uTime * 0.71) * 0.007;
-              float fluidDistance = max(0.0,
-                distanceToCursor + fluidWarp * (0.7 + flowStrength * 0.3) * movementBlend);
-              float fluidEnvelope = exp(-fluidDistance * fluidDistance * 15.5) * particleMorph;
-              float deepEnvelope = exp(-fluidDistance * fluidDistance * 7.2) * particleMorph;
-              float wavePhase = fluidDistance * 22.0 - uTime * 2.05
-                + sin(cursorAngle * 2.0 + uTime * 0.55) * 0.42 * movementBlend;
-              float surfaceWave = sin(wavePhase) * fluidEnvelope * 0.015;
-              float pressure = deepEnvelope * (0.010 + flowStrength * 0.008);
-              float curlWave = cos(wavePhase * 0.62 + cursorAngle * 2.2)
-                * fluidEnvelope * 0.009;
-
-              // Movement leaves a tapered wake behind the pointer. Its length,
-              // shear and lateral curl follow the actual pointer velocity.
-              float alongFlow = dot(metricDelta, velocityDirection);
-              float acrossFlow = metricDelta.x * velocityDirection.y - metricDelta.y * velocityDirection.x;
-              float wakeOffset = alongFlow + 0.12;
-              float wakeEnvelope = exp(-(wakeOffset * wakeOffset) * 12.0
-                - acrossFlow * acrossFlow * 30.0) * flowStrength * particleMorph;
-              float wakeShear = sin(alongFlow * 18.0 - uTime * 2.2 + acrossFlow * 9.0)
-                * wakeEnvelope * 0.006;
-
-              // Idle waves travel outward in two soft, staggered rings. The
-              // pulse envelope fades near the edge before its phase restarts,
-              // avoiding a visible snap back to the cursor centre.
-              float idleCycleA = fract(uTime * 0.22);
-              float idleRadiusA = 0.018 + idleCycleA * 0.37;
-              float idleFadeA = 1.0 - smoothstep(0.78, 1.0, idleCycleA);
-              float idlePulseA = exp(-pow((distanceToCursor - idleRadiusA) * 38.0, 2.0)) * idleFadeA;
-              float idleCycleB = fract(idleCycleA + 0.48);
-              float idleRadiusB = 0.018 + idleCycleB * 0.37;
-              float idleFadeB = 1.0 - smoothstep(0.78, 1.0, idleCycleB);
-              float idlePulseB = exp(-pow((distanceToCursor - idleRadiusB) * 38.0, 2.0)) * idleFadeB;
-              float idleRipple = clamp(idlePulseA + idlePulseB * 0.42, 0.0, 1.0);
-              float idlePressure = exp(-distanceToCursor * distanceToCursor * 20.0) * 0.002;
-
-              vec2 tangentDirection = vec2(-radialDirection.y, radialDirection.x);
-              vec2 fluidDrift = tangentDirection * curlWave
-                + velocityDirection * (wakeEnvelope * (0.008 + velocityMagnitude * 0.002) + wakeShear);
-              vec2 radialDrift = radialDirection * (pressure + surfaceWave);
-              vec2 movementDrift = (radialDrift + fluidDrift) * movementBlend;
-              vec2 idleDrift = radialDirection * (idleRipple * 0.012 + idlePressure);
-              vec2 totalDrift = mix(movementDrift, idleDrift, uPointerIdle);
-              position.xy += vec2(totalDrift.x / uAspect, totalDrift.y);
-              position.z += (deepEnvelope * (0.018 + flowStrength * 0.008)
-                + wakeEnvelope * 0.016 + surfaceWave * 0.5 + curlWave * 0.4) * movementBlend
-                + idleRipple * 0.014 + idlePressure * 1.5;
+              float influence = exp(-waveDistance * waveDistance * 23.0) * particleMorph;
+              float radialWave = sin(waveDistance * 31.0 - uTime * 2.35);
+              float ripple = influence * radialWave * 0.038;
+              float pressure = influence * (0.012 + velocityMagnitude * 0.008);
+              vec2 flow = velocityDirection * influence * velocityMagnitude * 0.0045;
+              position.xy += vec2(rippleDirection.x / uAspect, rippleDirection.y) * (ripple + pressure)
+                + vec2(flow.x / uAspect, flow.y);
+              position.z += influence * (0.022 + velocityMagnitude * 0.012) + ripple * 0.55;
             }
 
             position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.036 * particleMorph;
@@ -1967,14 +1934,8 @@
           const viewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
           const viewWidth = viewHeight * camera.aspect;
           const interactionAge = performance.now() / 1000 - pointer.lastInteraction;
-          const pointerSpeed = Math.hypot(pointer.smoothVelocityX, pointer.smoothVelocityY);
           const pointerPresenceTarget = pointer.dragging || pointer.overCanvas ? 1 : 0;
           uniforms.uPointerPresence.value = damp(uniforms.uPointerPresence.value, pointerPresenceTarget, 8.5, frameDelta);
-          const idleRippleTarget = pointer.overCanvas && !pointer.dragging
-            ? THREE.MathUtils.smoothstep(interactionAge, 0.24, 0.82)
-              * (1.0 - THREE.MathUtils.smoothstep(pointerSpeed, 0.035, 0.19))
-            : 0;
-          uniforms.uPointerIdle.value = damp(uniforms.uPointerIdle.value, idleRippleTarget, 2.6, frameDelta);
           const idleReturn = THREE.MathUtils.smoothstep(interactionAge, 0.85, 2.15);
           // During a drag, the pointer is only the hand input. Do not also
           // apply cursor-follow translation or the artwork appears to recenter.
