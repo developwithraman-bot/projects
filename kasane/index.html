@@ -1749,7 +1749,6 @@
           pointer.localPositionDirty = true;
         }
         const clock = new THREE.Clock();
-        let modeRequestId = 0;
         const touchPointers = new Map();
         const renderModeState = { blend: 0 };
         let renderModeTarget = 0;
@@ -2423,7 +2422,6 @@
                 const activeChapter = THREE.MathUtils.clamp(
                   Math.floor((time + chapterDuration - chapterTransitionOffset) / chapterDuration), 0, 3
                 );
-                const localProgress = getChapterProgress(time, activeChapter, sequence.duration());
                 if (activeChapter !== activeChapterLast) {
                   activeChapterLast = activeChapter;
                   setArchiveChapter(activeChapter);
@@ -2594,7 +2592,6 @@
               if (deepLink) goToChapter(Number(deepLink[1]) - 1);
             });
           }, { once:true });
-          window.addEventListener("pagehide", () => persistExperienceState(true), { capture:true });
         }
 
         document.body.classList.add("ready");
