@@ -443,7 +443,6 @@
     const photoState = document.querySelector("#photo-state");
     const photoIncoming = document.querySelector("#photo-incoming");
     const editorialWorld = document.querySelector(".editorial-world");
-    const still = document.querySelector("#still");
     const customCursor = document.querySelector("#custom-cursor");
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (finePointer) {
@@ -1265,7 +1264,7 @@
             startRenderLoop();
             modeTween = gsap.to(renderModeState, {
               blend: nextMode === "solid" ? 1 : 0,
-              duration:1.85,
+              duration:2.05,
               ease:"power2.inOut",
               overwrite:true,
               onComplete:() => {
@@ -1312,17 +1311,17 @@
           });
           let activeChapterLast = 0;
           const chapterZoom = 2.15;
-          const zoomInDuration = 2.75;
-          const zoomOutDuration = 4.05;
-          const chapterDuration = 6.9;
+          const zoomInDuration = 2.9;
+          const zoomOutDuration = 4.45;
+          const chapterDuration = 7.6;
 
           const sequence = gsap.timeline({
             defaults: { ease: "none" },
             scrollTrigger: {
               trigger: "#experience",
               start: "top top",
-              end: () => `+=${Math.round(window.innerHeight * (isMobile ? 9.5 : 8.5))}`,
-              scrub: isMobile ? 2.15 : 3.25,
+              end: () => `+=${Math.round(window.innerHeight * (isMobile ? 10.45 : 9.35))}`,
+              scrub: isMobile ? 2.4 : 3.6,
               pin: true,
               anticipatePin: isMobile ? 0 : 1,
               pinType: isMobile ? "fixed" : undefined,
@@ -1370,12 +1369,12 @@
             if (index > 0) {
               sequence.to(chapterGroups[index - 1], {
                 autoAlpha:0, y:-14, z:-55, rotateY:-5,
-                duration:.85, ease:"sine.inOut", stagger:.035
+                duration:.95, ease:"sine.inOut", stagger:.035
               }, start + 2.6);
             }
             sequence.to(elements, {
               autoAlpha:1, y:0, z:0, rotateY:0,
-              duration:1.32, ease:"power3.out", stagger:.065
+              duration:1.45, ease:"power3.out", stagger:.065
             }, index === 0 ? 0 : start - .16);
             // Different arrival vectors give every chapter a distinct reveal.
             const arrivalVectors = [
@@ -1388,7 +1387,7 @@
               rotationZ: arrivalX * 2.2
             }, {
               x:0, y:0, rotationZ:0,
-              duration:1.75, ease:"power3.out", stagger:.075
+              duration:1.95, ease:"power3.out", stagger:.075
             }, index === 0 ? 0 : start - .2);
             if (index === 0) sequence.set(elements, { autoAlpha:1 }, 0);
           });
@@ -1436,10 +1435,10 @@
             const spatialRoutes = [[-0.075,0.035],[0.075,-0.045],[-0.055,-0.06],[0.065,0.04]];
             const [routeX, routeY] = spatialRoutes[index];
             sequence.to(motion, {
-              travelX:routeX, travelY:routeY, duration:1.6, ease:"power2.inOut"
+              travelX:routeX, travelY:routeY, duration:1.85, ease:"power2.inOut"
             }, portalAt + 0.08);
             sequence.to(motion, {
-              travelX:0, travelY:0, duration:1.55, ease:"power3.out"
+              travelX:0, travelY:0, duration:1.8, ease:"power3.out"
             }, portalAt + 1.78);
             sequence.fromTo(chapterGroups[index], {
               x: exitX * window.innerWidth * 0.48 / chapterZoom,
@@ -1469,7 +1468,7 @@
             // independent; only the image's portal origin is cursor-anchored.
             sequence.to(uniforms.uProgress, {
               value: 1,
-              duration: 2.82,
+              duration: 3.15,
               ease: "power2.inOut"
             }, portalAt);
 
@@ -1477,16 +1476,16 @@
             // unfold it outward from that exact point into its full frame.
             sequence.to(uniforms.uPortal, {
               value: 1,
-              duration: 3.08,
+              duration: 3.45,
               ease: "power2.inOut"
-            }, portalAt + 0.62);
+            }, portalAt + 0.68);
 
             // The new image now owns the scene at its own full-frame scale.
             // This reset is hidden inside the portal handoff and is reversible.
             sequence.set(uniforms.uFrom, { value: index + 1 }, nextAt);
             sequence.set(uniforms.uTo, { value: index + 1 }, nextAt);
             sequence.set(uniforms.uProgress, { value: 0 }, nextAt);
-           sequence.set(uniforms.uImageProgress, { value: 0 }, nextAt);
+            sequence.set(uniforms.uImageProgress, { value: 0 }, nextAt);
             // Zoom already reaches its neutral value before the chapter boundary.
 
           }
