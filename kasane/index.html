@@ -13,7 +13,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505' stroke='%23c98d65' stroke-opacity='.65'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='serif' font-size='43' fill='%23f4f1e9'%3E%E9%87%8D%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root { color-scheme: dark; background: #000; }
     * { box-sizing: border-box; }
@@ -73,6 +73,7 @@
       --accent-soft: rgba(145,168,189,.18);
       --mono: "DM Mono", monospace;
       --sans: "Manrope", sans-serif;
+      --display: "Space Grotesk", "Manrope", sans-serif;
       --jp: "Noto Serif JP", serif;
     }
     #experience { perspective: 1400px; }
@@ -85,7 +86,7 @@
     .brand-lockup {
       position: absolute; top: clamp(22px,4.2vh,48px); left: clamp(22px,4.2vw,64px);
       display: flex; align-items: center; gap: 13px; z-index: 8;
-      font: 500 10px/1 var(--mono); letter-spacing: .22em; color: rgba(243,240,233,.88);
+      font: 600 11px/1 var(--display); letter-spacing: .2em; color: rgba(243,240,233,.92);
     }
     .brand-mark {
       min-width: 30px; height: 28px; display: grid; place-items: center;
@@ -110,6 +111,16 @@
       pointer-events:none; will-change:opacity,transform,filter;
     }
     #photo-incoming { opacity:0; }
+    #image-world::before {
+      content:""; position:absolute; z-index:0; inset:5% 4%;
+      background:radial-gradient(ellipse at 50% 52%, rgba(255,255,255,.055) 0%, var(--accent-soft) 36%, transparent 76%);
+      filter:blur(30px); opacity:0; pointer-events:none;
+      transition:opacity 900ms cubic-bezier(.22,1,.36,1);
+    }
+    body[data-render-mode="solid"] #image-world::before { opacity:.9; }
+    #photo-state,#photo-incoming {
+      filter:drop-shadow(0 24px 46px rgba(0,0,0,.32));
+    }
     .chapter-copy {
       position:absolute; left:4.5%; bottom:7%; width:min(42%,430px); min-width:0;
       opacity:0; transform-style:preserve-3d; transform:translate3d(0,20px,-60px) rotateY(7deg);
@@ -121,24 +132,24 @@
     }
     .chapter-kicker:before { content:""; width:25px; height:1px; background:var(--accent); opacity:.8; }
     .chapter-jp {
-      margin:0 0 9px; font:400 10px/1.7 var(--jp);
-      letter-spacing:.16em; color:var(--accent); opacity:.92;
+      margin:0 0 11px; font:500 11px/1.8 var(--jp);
+      letter-spacing:.11em; color:var(--accent); opacity:.94;
       white-space:normal; text-wrap:pretty;
     }
     .chapter-title {
-      margin:0; max-width:13ch; font:300 clamp(23px,3.05vw,39px)/1.18 var(--sans);
-      letter-spacing:-.045em; text-transform:none; color:rgba(243,240,233,.96);
+      margin:0; max-width:11ch; font:400 clamp(29px,3.8vw,49px)/1.08 var(--display);
+      letter-spacing:-.055em; text-transform:none; color:rgba(243,240,233,.97);
       text-wrap:balance;
     }
     .chapter-description {
-      margin:13px 0 0; max-width:290px; color:rgba(243,240,233,.58);
-      font:300 10px/1.9 var(--sans); letter-spacing:.055em;
+      margin:15px 0 0; max-width:300px; color:rgba(243,240,233,.62);
+      font:300 11px/1.85 var(--sans); letter-spacing:.015em;
     }
     .world-whisper,.world-kanji,.world-coordinate,.world-poem {
       position:absolute; color:rgba(243,240,233,.68); pointer-events:none;
       text-shadow:0 0 24px var(--accent-soft); transform-style:preserve-3d;
     }
-    .world-whisper { right:5%; top:13%; width:27%; text-align:right; font:9px/2 var(--mono); letter-spacing:.13em; }
+    .world-whisper { right:5%; top:13%; width:27%; text-align:right; font:400 10px/1.8 var(--sans); letter-spacing:.025em; }
     .world-whisper strong { display:block; color:var(--accent); font:400 clamp(17px,2vw,25px)/1.7 var(--jp); letter-spacing:.18em; }
     .world-kanji { left:5%; top:12%; writing-mode:vertical-rl; font:400 clamp(17px,2vw,25px)/1.8 var(--jp); letter-spacing:.25em; color:var(--accent); opacity:.86; }
     .world-coordinate { right:5%; bottom:10%; font:8px/1.8 var(--mono); letter-spacing:.16em; text-align:right; color:rgba(243,240,233,.42); }
@@ -210,9 +221,9 @@
     .archive-panel[data-open="true"] { opacity:1; visibility:visible; pointer-events:auto; transform:translate3d(0,-50%,0); }
     .archive-panel-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:34px; color:var(--accent); font:8px/1 var(--mono); letter-spacing:.18em; }
     .archive-close { width:28px; height:28px; cursor:pointer; font:16px/1 var(--sans); }
-    .archive-panel h2 { margin:0 0 13px; font:300 clamp(28px,4vw,38px)/1.1 var(--sans); letter-spacing:-.045em; }
+    .archive-panel h2 { margin:0 0 13px; font:400 clamp(30px,4.2vw,42px)/1.08 var(--display); letter-spacing:-.055em; }
     .archive-panel .archive-jp { margin:0 0 17px; color:var(--accent); font:11px/1.8 var(--jp); letter-spacing:.12em; }
-    .archive-panel p { margin:0; color:rgba(243,240,233,.68); font:300 12px/1.9 var(--sans); }
+    .archive-panel p { margin:0; color:rgba(243,240,233,.7); font:300 13px/1.85 var(--sans); letter-spacing:.005em; }
     .archive-meta { display:flex; justify-content:space-between; gap:12px; margin-top:26px; padding-top:15px; border-top:1px solid rgba(243,240,233,.14); color:rgba(243,240,233,.42); font:8px/1.6 var(--mono); letter-spacing:.1em; }
     .archive-share { margin-top:20px; padding:11px 13px; cursor:pointer; }
     #archive-status { display:inline-block; margin-left:9px; color:var(--accent); font:8px/1 var(--mono); }
@@ -261,8 +272,8 @@
         text-align:left !important;
       }
       .chapter-kicker { gap:7px; margin-bottom:9px; font-size:8px; letter-spacing:.14em; }
-      .chapter-jp { margin-bottom:6px; font-size:9px; }
-      .chapter-title { max-width:12ch; font-size:clamp(22px,6vw,31px); letter-spacing:-.04em; }
+      .chapter-jp { margin-bottom:7px; font-size:10px; }
+      .chapter-title { max-width:12ch; font-size:clamp(23px,6vw,32px); line-height:1.1; letter-spacing:-.045em; }
       .chapter-description { display:none; }
       .chapter-index { right:5%; left:auto; top:7%; bottom:auto; gap:6px; }
       .chapter-index strong { font-size:19px; }
@@ -432,9 +443,11 @@
           uFrom: { value: 0 },
           uTo: { value: 1 },
           uProgress: { value: 0 },
+          uImageProgress: { value: 0 },
           uZoom: { value: 1 },
           uGestureZoom: { value: 1 },
           uParticleMorph: { value: 1 },
+          uSolidMode: { value: 0 },
           uPortal: { value: 1 },
           uFocusX: { value: 0.5 },
           uFocusY: { value: 0.5 },
@@ -453,9 +466,11 @@
           uniform float uFrom;
           uniform float uTo;
           uniform float uProgress;
+          uniform float uImageProgress;
           uniform float uZoom;
           uniform float uGestureZoom;
           uniform float uParticleMorph;
+          uniform float uSolidMode;
           uniform float uPortal;
           uniform float uFocusX;
           uniform float uFocusY;
@@ -515,7 +530,7 @@
             vec4 toColor = readImage(uTo, uv);
             // One shared eased handoff curve drives color, silhouette, depth,
             // and particle formation so no layer gets ahead of another.
-            float imageBlend = smoothstep(0.02, 0.98, uProgress);
+            float imageBlend = smoothstep(0.02, 0.98, uImageProgress);
             vec4 color = mix(fromColor, toColor, imageBlend);
 
             float luminance = dot(color.rgb, vec3(0.2126, 0.7152, 0.0722));
@@ -555,7 +570,8 @@
             // the outgoing image. Keeping zoomPosition on both sides of the
             // texture blend prevents the zoom-out from disappearing at uProgress=1.
             vec3 portalOpen = zoomPosition;
-            vec3 destination = mix(portalSeed, portalOpen, smoothstep(0.0, 1.0, uPortal));
+            float portalProgress = mix(uPortal, 1.0, uSolidMode);
+            vec3 destination = mix(portalSeed, portalOpen, smoothstep(0.0, 1.0, portalProgress));
             vec2 randomDirection = hash22(uv + 0.37) - 0.5;
             vec3 cloud = vec3(randomDirection * vec2(2.05, 1.2), (hash21(uv + 8.4) - 0.5) * 1.45);
 
@@ -663,24 +679,38 @@
             image.src = source;
           }
         }
+        function smoothRange(value, start, end) {
+          const t = THREE.MathUtils.clamp((value - start) / (end - start), 0, 1);
+          return t * t * (3 - 2 * t);
+        }
         function syncArtworkPhotos() {
           const fromIndex = Math.round(THREE.MathUtils.clamp(uniforms.uFrom.value, 0, 3));
           const toIndex = Math.round(THREE.MathUtils.clamp(uniforms.uTo.value, 0, 3));
           assignPhotoSource(photoState, fromIndex);
           assignPhotoSource(photoIncoming, toIndex);
-          const rawBlend = THREE.MathUtils.clamp((uniforms.uProgress.value - 0.02) / 0.96, 0, 1);
-          const imageBlend = rawBlend * rawBlend * (3 - 2 * rawBlend);
-          const gatherT = THREE.MathUtils.clamp((uniforms.uProgress.value - 0.02) / 0.28, 0, 1);
-          const gatherBlend = gatherT * gatherT * (3 - 2 * gatherT);
-          const unfoldT = THREE.MathUtils.clamp((uniforms.uPortal.value - 0.62) / 0.36, 0, 1);
-          const unfoldBlend = unfoldT * unfoldT * (3 - 2 * unfoldT);
-          // In SOLID mode every chapter handoff briefly becomes a 3D particle graph,
-          // then resolves back into the next photograph. PARTICLES stays a graph.
-          const chapterGraph = gatherBlend * (1 - unfoldBlend);
+
+          const handoff = THREE.MathUtils.clamp(uniforms.uProgress.value, 0, 1);
+          // Stage 1: the outgoing photo breaks into a full 3D particle graph.
+          const disintegration = smoothRange(handoff, 0.06, 0.32);
+          // Stage 2: the particles carry the image data from the old painting to the new one.
+          const imageMorph = smoothRange(handoff, 0.34, 0.68);
+          // Stage 3: the graph gathers and resolves into the incoming photograph.
+          const reassembly = smoothRange(handoff, 0.72, 0.98);
+          const chapterGraph = disintegration * (1 - reassembly);
+
           const isSameImage = fromIndex === toIndex;
           const solidBlend = THREE.MathUtils.clamp(renderModeState.blend * (1 - chapterGraph), 0, 1);
+          const solidImageProgress = renderModeState.blend > 0.001 ? imageMorph : handoff;
+          uniforms.uImageProgress.value = solidImageProgress;
+
+          const rawBlend = THREE.MathUtils.clamp((solidImageProgress - 0.02) / 0.96, 0, 1);
+          const imageBlend = rawBlend * rawBlend * (3 - 2 * rawBlend);
           photoState.style.opacity = String(solidBlend * (isSameImage ? 1 : 1 - imageBlend));
           photoIncoming.style.opacity = String(solidBlend * (isSameImage ? 0 : imageBlend));
+
+          // SOLID gets a full-frame particle disintegration; PARTICLES retains its
+          // cursor-anchored portal handoff. Crossfading modes interpolate naturally.
+          uniforms.uSolidMode.value = renderModeState.blend;
           uniforms.uParticleMorph.value = 1 - solidBlend;
           canvas.style.opacity = String(1 - solidBlend);
         }
@@ -1358,7 +1388,7 @@
             // independent; only the image's portal origin is cursor-anchored.
             sequence.to(uniforms.uProgress, {
               value: 1,
-              duration: 1.45,
+              duration: 2.55,
               ease: "sine.inOut"
             }, portalAt);
 
@@ -1368,13 +1398,14 @@
               value: 1,
               duration: 2.9,
               ease: "sine.inOut"
-            }, portalAt + 0.85);
+            }, portalAt + 0.45);
 
             // The new image now owns the scene at its own full-frame scale.
             // This reset is hidden inside the portal handoff and is reversible.
             sequence.set(uniforms.uFrom, { value: index + 1 }, nextAt);
             sequence.set(uniforms.uTo, { value: index + 1 }, nextAt);
             sequence.set(uniforms.uProgress, { value: 0 }, nextAt);
+           sequence.set(uniforms.uImageProgress, { value: 0 }, nextAt);
             // Zoom already reaches its neutral value before the chapter boundary.
 
           }
