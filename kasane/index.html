@@ -346,7 +346,7 @@
         const pointer = {
           x: 0, y: 0, u: 0.5, v: 0.5, worldX: 0, worldY: 0,
           lastX: null, lastY: null, lastTime: 0, velocityX: 0, velocityY: 0,
-          smoothVelocityX: 0, smoothVelocityY: 0
+          smoothVelocityX: 0, smoothVelocityY: 0, overCanvas: false
         };
         function updatePointer(clientX, clientY, eventTime = performance.now()) {
           if (pointer.lastX !== null && pointer.lastTime > 0) {
@@ -369,7 +369,17 @@
           pointer.worldX = pointer.x * (viewWidth * 0.5) / motion.scale;
           pointer.worldY = pointer.y * (viewHeight * 0.5) / motion.scale;
         }
-        window.addEventListener("pointermove", (event) => updatePointer(event.clientX, event.clientY, event.timeStamp), { passive: true });
+        // Track the pointer only while it is over the rendered experience.
+        canvas.addEventListener("pointermove", (event) => {
+          pointer.overCanvas = true;
+          updatePointer(event.clientX, event.clientY, event.timeStamp);
+        }, { passive: true });
+        canvas.addEventListener("pointerleave", () => {
+          pointer.overCanvas = false;
+        }, { passive: true });
+        window.addEventListener("blur", () => {
+          pointer.overCanvas = false;
+        });
         const clock = new THREE.Clock();
         let rafId = 0;
         function render() {
@@ -387,10 +397,25 @@
           pointer.smoothVelocityY += (pointer.velocityY - pointer.smoothVelocityY) * 0.22;
           // Reduce cursor-driven framing travel slightly; the pointer still leads the
           // focus, but the image feels calmer and less twitchy.
-          const focusU = pointer.u;
-          const focusV = pointer.v;
-          uniforms.uFocusX.value += (focusU - uniforms.uFocusX.value) * 0.065;
-          uniforms.uFocusY.value += (focusV - uniforms.uFocusY.value) * 0.065;
+          // Test against the currently zoomed image bounds, not the viewport.
+          // The focal point stays pinned while the cursor is over the image,
+          // even when the image is enlarged and offset from page centre.
+          const viewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
+          const viewWidth = viewHeight * camera.aspect;
+          const zoom = uniforms.uZoom.value;
+          const halfImageX = (3.05 * motion.scale) / viewWidth;
+          const halfImageY = (1.83 * motion.scale) / viewHeight;
+          const imageCenterX = -(uniforms.uFocusX.value - 0.5) * 2 * halfImageX * (zoom - 1.0);
+          const imageCenterY = -(uniforms.uFocusY.value - 0.5) * 2 * halfImageY * (zoom - 1.0);
+          const overImage = pointer.overCanvas
+            && Math.abs(pointer.x - imageCenterX) <= halfImageX * zoom
+            && Math.abs(pointer.y - imageCenterY) <= halfImageY * zoom;
+          const focusU = overImage ? pointer.u : 0.5;
+          const focusV = overImage ? pointer.v : 0.5;
+          // Release is independent of scroll: it eases back to neutral framing.
+          const focusEase = overImage ? 0.065 : 0.022;
+          uniforms.uFocusX.value += (focusU - uniforms.uFocusX.value) * focusEase;
+          uniforms.uFocusY.value += (focusV - uniforms.uFocusY.value) * focusEase;
           uniforms.uCursorX.value += (pointer.worldX - uniforms.uCursorX.value) * 0.065;
           uniforms.uCursorY.value += (pointer.worldY - uniforms.uCursorY.value) * 0.065;
           // Velocity-driven parallax: the image leans against the cursor sweep,
