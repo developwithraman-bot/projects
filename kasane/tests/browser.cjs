@@ -44,6 +44,21 @@ const server = http.createServer((req, res) => {
       assert.equal(await page.locator("#recenter-view").count(), 1, device.name + ": RECENTER control missing");
       assert.equal(await page.getByText("DOUBLE TAP TO RECENTER", { exact:true }).count(), 0, device.name + ": obsolete double-tap instruction is still visible");
       assert.equal(await page.locator("#theme-toggle").isVisible(), true, device.name + ": theme toggle missing");
+      const particleReadout = page.locator("#particle-stat");
+      if (!(device.isMobile && device.viewport.width > device.viewport.height)) {
+        assert.ok(await particleReadout.isVisible(), device.name + ": particle count should be visible");
+        const particleReadoutStyle = await particleReadout.evaluate(el => ({
+          fontSize:parseFloat(getComputedStyle(el).fontSize),
+          whiteSpace:getComputedStyle(el).whiteSpace,
+          text:el.innerText.replace(/\\s+/g," ").trim(),
+          bounds:el.getBoundingClientRect().toJSON()
+        }));
+        assert.ok(particleReadoutStyle.fontSize <= 7.5, device.name + ": particle readout should be tiny like the scene controls");
+        assert.equal(particleReadoutStyle.whiteSpace, "nowrap", device.name + ": particle readout should stay on one line");
+        assert.match(particleReadoutStyle.text, /PARTICLES GENERATED/);
+        const firstParticleValue = await page.locator("#particle-count").textContent();
+        await page.waitForFunction(previous => document.querySelector("#particle-count")?.textContent !== previous, firstParticleValue, { timeout:2600 });
+      }
       const progressRail = await page.locator(".chapter-index").boundingBox();
       const progressTrack = await page.locator(".chapter-progress-track").boundingBox();
       assert.ok(progressRail && progressRail.x >= 0 && progressRail.x < device.viewport.width * 0.08
