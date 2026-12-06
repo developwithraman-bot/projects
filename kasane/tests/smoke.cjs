@@ -32,7 +32,12 @@ assert.match(html, /DOUBLE TAP TO RECENTER/);
 assert.match(html, /tapNow - lastTouchTap\\.time < 340/);
 assert.doesNotMatch(html, /sequence\\.fromTo\\(chapterGroups\\[index\\]/, "Text should not fly in from off-screen");
 assert.doesNotMatch(html, /PHOTO 04|PEXELS|12673867/i);
-assert.match(html, /trigger\.scroll\(trigger\.start \+ \(trigger\.end - trigger\.start\) \* savedProgress\)/);
+assert.match(html, /window\\.scrollTo\\(0, 0\\)/);
+assert.doesNotMatch(html, /pinType: isMobile/);
+assert.match(html, /DOUBLE TAP TO RECENTER/);
+assert.match(html, /tapNow - lastTouchTap\\.time < 340/);
+assert.doesNotMatch(html, /sequence\\.fromTo\\(chapterGroups\\[index\\]/, "Text should not fly in from off-screen");
+assert.doesNotMatch(html, /PHOTO 04|PEXELS|12673867/i);
 assert.match(html, /persistExperienceState\(true\)/);
 assert.match(html, /const renderModeState = \{ blend: 0 \};\s*let renderModeTarget = 0;\s*let renderMode = "particles"/);
 assert.match(html, /id="mode-particles"/);
@@ -246,8 +251,6 @@ assert.ok(fastPathStart >= 0 && fastPathEnd > fastPathStart, "Missing same-chapt
 assert.ok(html.slice(fastPathStart, fastPathEnd).includes("chapterNavigationActive = false;"), "Fast path must release the navigation lock");
 
 assert.match(html, /window\.addEventListener\("wheel", cancelChapterNavigation/);
-assert.doesNotMatch(html, /id="recenter-view"/);
-assert.doesNotMatch(html, /id="recenter-view"/);
 assert.match(html, /id="theme-toggle"[^>]*>☼/);
 assert.match(html, /id="archive-toggle"[^>]*>FIELD NOTES \+/);
 assert.match(html, /right:clamp\(22px,4\.2vw,64px\); z-index:9; padding:11px 0/);
