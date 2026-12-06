@@ -268,7 +268,7 @@ assert.equal(chapterProgressAt(finalTimelineTime, 3, finalTimelineTime), 1, "Fin
 assert.match(html, /document\.documentElement\.style\.setProperty\("--accent", accent\)/);
 assert.match(html, /progressFill\.style\.backgroundColor = accent/);
 assert.match(html, /document\.documentElement\.style\.setProperty\("--accent-soft", accentSoft\)/);
-assert.match(html, /isMobile \? 10\.45 : 9\.35/);
+assert.match(html, /isMobile \? 7\.15 : 6\.85/);
 assert.ok(html.includes("scrub: isMobile ? 1.15 : 1.55"), "Scroll scrub should respond without excessive lag");
 assert.match(html, /duration:1\.85, ease:"power2\.inOut"/);
 assert.doesNotMatch(html, /const still = document\.querySelector\("#still"\)/);
