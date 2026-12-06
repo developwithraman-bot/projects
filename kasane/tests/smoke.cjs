@@ -250,7 +250,7 @@ assert.match(html, /window\.addEventListener\("wheel", cancelChapterNavigation/)
 assert.match(html, /id="theme-toggle"[^>]*>☼/);
 assert.match(html, /id="archive-toggle"[^>]*>FIELD NOTES \+/);
 assert.match(html, /right:clamp\(22px,4\.2vw,64px\); z-index:9; padding:11px 0/);
-assert.match(html, /document\.querySelector\("#recenter-view"\)\.addEventListener\("click"/);
+assert.match(html, /function recenterArtwork/);
 assert.match(html, /pointer\.panX = 0/);
 assert.match(html, /pointer\.panY = 0/);
 assert.match(html, /gestureZoom\.target = 1/);
