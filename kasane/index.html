@@ -1355,7 +1355,7 @@
 
               // Original single circular cursor ripple — no velocity shaping or directional trail.
               // Soft radial falloff keeps the particle response smooth at the circle's edge.
-              float influence = exp(-rippleDistance * rippleDistance * 23.0) * particleMorph;
+              float influence = exp(-rippleDistance * rippleDistance * 39.0) * particleMorph;
               float radialWave = sin(rippleDistance * 31.0 - uTime * 2.35);
               float ripple = influence * radialWave * 0.038;
               float pressure = influence * 0.012;
