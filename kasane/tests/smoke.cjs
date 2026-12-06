@@ -27,7 +27,7 @@ assert.match(html, /float influence = exp\(-distanceToCursor \* distanceToCursor
 assert.match(html, /float ripple = influence \* \(radialWave \* 0\.034 \+ fineWave \* 0\.009\)/);
 assert.match(html, /const portalAt = chapterAt \+ 2\.2/);
 assert.match(html, /duration: 2\.0,[\s\S]*?\}, chapterAt \+ 0\.08\)/);
-assert.match(html, /finalChapterAt \+ 2\.35/);
+assert.match(html, /finalChapterAt \+ 2\.4/);
 assert.match(html, /vec2 metricDelta = vec2\(screenDelta\.x \* uAspect, screenDelta\.y\)/);
 assert.doesNotMatch(html, /brushHistory|uBrush|brushPush|vortexShear/);
 assert.doesNotMatch(html, /uPointerVelocityX|uPointerVelocityY|uPointerU|uPointerV/);
