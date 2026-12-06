@@ -1356,14 +1356,20 @@
                 ? velocityMetric / velocityMagnitude
                 : vec2(1.0, 0.0);
 
-              // The wavefront stays circular. Motion only carries its centre
-              // a little ahead of the pointer, like a ripple travelling forward.
+              // Keep the original circle centred on the pointer. Motion adds
+              // only a small forward-facing parabolic cap: y = x^2 in the
+              // perpendicular axis, fading to zero at both shoulders.
               float forwardBlend = smoothstep(0.025, 0.24, velocityMagnitude);
-              float forwardTravel = forwardBlend * 0.022;
-              vec2 rippleDelta = metricDelta - velocityDirection * forwardTravel;
-              float waveDistance = length(rippleDelta);
-              vec2 rippleDirection = waveDistance > 0.0001
-                ? rippleDelta / waveDistance
+              vec2 rippleDelta = metricDelta;
+              float alongMotion = dot(rippleDelta, velocityDirection);
+              float acrossMotion = dot(rippleDelta, vec2(-velocityDirection.y, velocityDirection.x));
+              float parabolaX = clamp(acrossMotion / 0.15, -1.0, 1.0);
+              float parabolaProfile = max(1.0 - parabolaX * parabolaX, 0.0);
+              float forwardGate = smoothstep(-0.025, 0.075, alongMotion);
+              float parabolicCap = forwardBlend * 0.010 * parabolaProfile * forwardGate;
+              float waveDistance = max(length(rippleDelta) - parabolicCap, 0.0);
+              vec2 rippleDirection = length(rippleDelta) > 0.0001
+                ? normalize(rippleDelta)
                 : vec2(0.0);
 
               float influence = exp(-waveDistance * waveDistance * 23.0) * particleMorph;
