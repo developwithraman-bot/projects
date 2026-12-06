@@ -763,6 +763,46 @@
           const chapterGroups = [0, 1, 2, 3].map((index) =>
             [...imageWorld.querySelectorAll('[data-chapter="' + index + '"]')]
           );
+          // Each artwork gets its own editorial constellation. The placements
+          // are intentionally asymmetric, but deterministic so every scroll
+          // direction reproduces the same composition.
+          const chapterLayouts = [
+            {
+              ".chapter-copy": { left:"5%", right:"auto", top:"auto", bottom:"7%", width:"42%", textAlign:"left" },
+              ".world-kanji": { left:"5%", right:"auto", top:"12%", bottom:"auto" },
+              ".world-whisper": { left:"auto", right:"5%", top:"13%", bottom:"auto", width:"27%", textAlign:"right" },
+              ".world-poem": { left:"49%", right:"auto", top:"15%", bottom:"auto", maxWidth:"25%" },
+              ".world-coordinate": { left:"auto", right:"5%", top:"auto", bottom:"10%", textAlign:"right" }
+            },
+            {
+              ".chapter-copy": { left:"auto", right:"5%", top:"auto", bottom:"8%", width:"43%", textAlign:"right" },
+              ".world-kanji": { left:"auto", right:"7%", top:"14%", bottom:"auto" },
+              ".world-whisper": { left:"5%", right:"auto", top:"17%", bottom:"auto", width:"29%", textAlign:"left" },
+              ".world-poem": { left:"17%", right:"auto", top:"auto", bottom:"24%", maxWidth:"26%" },
+              ".world-coordinate": { left:"5%", right:"auto", top:"auto", bottom:"9%", textAlign:"left" }
+            },
+            {
+              ".chapter-copy": { left:"7%", right:"auto", top:"17%", bottom:"auto", width:"43%", textAlign:"left" },
+              ".world-kanji": { left:"auto", right:"6%", top:"12%", bottom:"auto" },
+              ".world-whisper": { left:"auto", right:"7%", top:"auto", bottom:"24%", width:"28%", textAlign:"right" },
+              ".world-poem": { left:"45%", right:"auto", top:"auto", bottom:"12%", maxWidth:"28%" },
+              ".world-coordinate": { left:"7%", right:"auto", top:"auto", bottom:"8%", textAlign:"left" }
+            },
+            {
+              ".chapter-copy": { left:"auto", right:"6%", top:"18%", bottom:"auto", width:"40%", textAlign:"right" },
+              ".world-kanji": { left:"6%", right:"auto", top:"auto", bottom:"19%" },
+              ".world-whisper": { left:"7%", right:"auto", top:"12%", bottom:"auto", width:"28%", textAlign:"left" },
+              ".world-poem": { left:"auto", right:"18%", top:"auto", bottom:"25%", maxWidth:"25%" },
+              ".world-coordinate": { left:"auto", right:"6%", top:"auto", bottom:"8%", textAlign:"right" }
+            }
+          ];
+          chapterGroups.forEach((elements, index) => {
+            const layout = chapterLayouts[index];
+            Object.entries(layout).forEach(([selector, styles]) => {
+              const element = imageWorld.querySelector(selector + '[data-chapter="' + index + '"]');
+              if (element) Object.assign(element.style, styles);
+            });
+          });
           const chapterNumber = document.querySelector("#chapter-number");
           const progressFill = document.querySelector("#chapter-progress-fill");
           const chapterPalettes = [
@@ -778,9 +818,9 @@
             world.style.setProperty("--accent-soft", palette.soft);
             chapterNumber.textContent = String(index + 1).padStart(2, "0");
           }
-          const chapterZoom = 2.35;
+          const chapterZoom = 2.15;
           const zoomInDuration = 2.75;
-          const zoomOutDuration = 3.95;
+          const zoomOutDuration = 3.75;
           const chapterDuration = 6.9;
 
           const sequence = gsap.timeline({
@@ -839,6 +879,19 @@
               autoAlpha:1, y:0, z:0, rotateY:0,
               duration:1.15, ease:"power2.out", stagger:.045
             }, index === 0 ? 0 : start - .16);
+            // Different arrival vectors give every chapter a distinct reveal.
+            const arrivalVectors = [
+              [-1, 1], [1, -1], [-1, -1], [1, 1]
+            ];
+            const [arrivalX, arrivalY] = arrivalVectors[index];
+            sequence.fromTo(elements, {
+              x: arrivalX * window.innerWidth * 0.14 / chapterZoom,
+              y: arrivalY * window.innerHeight * 0.12 / chapterZoom,
+              rotationZ: arrivalX * 2.2
+            }, {
+              x:0, y:0, rotationZ:0,
+              duration:1.75, ease:"power3.out", stagger:.075
+            }, index === 0 ? 0 : start - .2);
             if (index === 0) sequence.set(elements, { autoAlpha:1 }, 0);
           });
           // Every word belongs to its artwork and inherits the same camera move.
@@ -872,6 +925,23 @@
               value: 1,
               duration: zoomOutDuration,
               ease: "sine.inOut"
+            }, zoomOutAt);
+
+            // As the frame recedes, its typography travels in from beyond the
+            // viewport edges. Dividing by the zoom keeps the first movement
+            // outside the visible frame; the parent image plane carries it
+            // inward smoothly as the camera returns to 1x.
+            const exitVectors = [
+              [-1, 0.55], [1, -0.42], [-0.78, -0.62], [0.9, 0.5]
+            ];
+            const [exitX, exitY] = exitVectors[index];
+            sequence.fromTo(chapterGroups[index], {
+              x: exitX * window.innerWidth * 0.48 / chapterZoom,
+              y: exitY * window.innerHeight * 0.36 / chapterZoom,
+              rotationZ: exitX * 3.5
+            }, {
+              x:0, y:0, rotationZ:0,
+              duration:zoomOutDuration, ease:"power2.inOut", stagger:.055
             }, zoomOutAt);
 
             sequence.to(motion, {
