@@ -1421,14 +1421,17 @@
           if (syncArtworkTextPalette) {
             syncArtworkTextPalette(fromIndex, toIndex, textPaletteBlend);
           }
-          photoState.style.opacity = String(solidBlend * (isSameImage ? 1 : 1 - imageBlend));
-          photoIncoming.style.opacity = String(solidBlend * (isSameImage ? 0 : imageBlend));
+          const stateOpacity = String(solidBlend * (isSameImage ? 1 : 1 - imageBlend));
+          const incomingOpacity = String(solidBlend * (isSameImage ? 0 : imageBlend));
+          if (photoState.style.opacity !== stateOpacity) photoState.style.opacity = stateOpacity;
+          if (photoIncoming.style.opacity !== incomingOpacity) photoIncoming.style.opacity = incomingOpacity;
 
           // SOLID gets a full-frame particle disintegration; PARTICLES retains its
           // cursor-anchored portal handoff. Crossfading modes interpolate naturally.
           uniforms.uSolidMode.value = renderModeState.blend;
           uniforms.uParticleMorph.value = 1 - solidBlend;
-          canvas.style.opacity = String(1 - solidBlend);
+          const canvasOpacity = String(1 - solidBlend);
+          if (canvas.style.opacity !== canvasOpacity) canvas.style.opacity = canvasOpacity;
         }
 
         function resize() {
