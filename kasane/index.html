@@ -222,6 +222,36 @@
     }
     .jp-note-popover[data-open="true"] {
       opacity:1; visibility:visible; transform:translate3d(-50%,0,0) scale(1);
+      animation:jp-note-materialize 520ms cubic-bezier(.16,1,.3,1) both;
+    }
+    /* A restrained burst of tiny flecks gives the note a particle-assembly feel.
+       It is CSS-only, short-lived, and never adds a render-loop workload. */
+    .jp-note-popover::after {
+      content:""; position:absolute; inset:-7px; pointer-events:none;
+      opacity:0; border-radius:inherit;
+      background:
+        radial-gradient(circle at 8% 24%,var(--accent) 0 1px,transparent 1.7px),
+        radial-gradient(circle at 91% 18%,var(--paper-72) 0 1px,transparent 1.8px),
+        radial-gradient(circle at 18% 88%,var(--accent) 0 1px,transparent 1.7px),
+        radial-gradient(circle at 84% 82%,var(--paper-72) 0 1px,transparent 1.8px),
+        radial-gradient(circle at 52% 4%,var(--accent) 0 1px,transparent 1.7px);
+      transform:scale(.94) translate3d(0,5px,0);
+    }
+    .jp-note-popover[data-open="true"]::after {
+      animation:jp-note-particles 560ms cubic-bezier(.16,1,.3,1) both;
+    }
+    @keyframes jp-note-materialize {
+      0% { filter:blur(2px); clip-path:inset(9% 4% 7% 4%); transform:translate3d(-50%,7px,0) scale(.975) skewX(-.7deg); }
+      42% { filter:blur(.35px); clip-path:inset(1% 0 2% 0); transform:translate3d(-50%,-1px,0) scale(1.006); }
+      100% { filter:blur(0); clip-path:inset(0); transform:translate3d(-50%,0,0) scale(1); }
+    }
+    @keyframes jp-note-particles {
+      0% { opacity:0; transform:scale(.94) translate3d(0,5px,0); }
+      24% { opacity:.48; }
+      100% { opacity:0; transform:scale(1.035) translate3d(0,-5px,0); }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .jp-note-popover[data-open="true"],.jp-note-popover[data-open="true"]::after { animation:none; }
     }
     .jp-note-kicker { display:block; margin-bottom:9px; color:var(--accent); font:7px/1 var(--mono); letter-spacing:.19em; }
     .jp-note-title { margin:0 0 5px; color:var(--paper); font:500 15px/1.5 var(--jp); letter-spacing:.08em; }
@@ -795,16 +825,32 @@
       jpNote.dataset.open = "true";
       jpNote.setAttribute("aria-hidden","false");
     }
+    let activeJapaneseNote = null;
+    function toggleJapaneseNote(element) {
+      if (activeJapaneseNote === element && jpNote.dataset.open === "true") {
+        closeJapaneseNote();
+        activeJapaneseNote = null;
+        return;
+      }
+      activeJapaneseNote = element;
+      openJapaneseNote(element);
+    }
     document.addEventListener("click", (event) => {
       const target = event.target.closest(".jp-interactive");
-      if (target) openJapaneseNote(target);
-      else if (!event.target.closest("#jp-note-popover")) closeJapaneseNote();
+      if (target) toggleJapaneseNote(target);
+      else if (!event.target.closest("#jp-note-popover")) {
+        closeJapaneseNote();
+        activeJapaneseNote = null;
+      }
     });
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") closeJapaneseNote();
+      if (event.key === "Escape") {
+        closeJapaneseNote();
+        activeJapaneseNote = null;
+      }
       if ((event.key === "Enter" || event.key === " ") && event.target.matches(".jp-interactive")) {
         event.preventDefault();
-        openJapaneseNote(event.target);
+        toggleJapaneseNote(event.target);
       }
     });
     let applySceneTheme = () => {};
