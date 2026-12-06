@@ -139,7 +139,8 @@ assert.equal(chapterProgressAt(0, 0, finalTimelineTime), 0, "First chapter begin
 assert.equal(chapterProgressAt(2.3, 0, finalTimelineTime), 1, "First chapter completes at its actual handoff");
 assert.equal(chapterProgressAt(2.3, 1, finalTimelineTime), 0, "Second chapter starts empty");
 assert.equal(chapterProgressAt(9.9, 1, finalTimelineTime), 1, "Second chapter completes at its handoff");
-assert.equal(chapterProgressAt(17.5, 2, finalTimelineTime), 0, "Third chapter starts empty");
+assert.equal(chapterProgressAt(9.9, 2, finalTimelineTime), 0, "Third chapter starts empty");
+assert.equal(chapterProgressAt(17.5, 2, finalTimelineTime), 1, "Third chapter completes at its handoff");
 assert.equal(chapterProgressAt(17.5, 3, finalTimelineTime), 0, "Final chapter starts empty at its incoming handoff");
 assert.ok(chapterProgressAt(25.1, 3, finalTimelineTime) > 0.5 && chapterProgressAt(25.1, 3, finalTimelineTime) < 1, "Final chapter must not finish early");
 assert.equal(chapterProgressAt(finalTimelineTime, 3, finalTimelineTime), 1, "Final chapter completes only at the end of the full timeline");
