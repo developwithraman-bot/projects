@@ -872,8 +872,8 @@
             if (index > 0) {
               sequence.to(chapterGroups[index - 1], {
                 autoAlpha:0, y:-14, z:-55, rotateY:-5,
-                duration:.9, ease:"sine.inOut", stagger:.035
-              }, start - .42);
+                duration:.85, ease:"sine.inOut", stagger:.035
+              }, start + 2.6);
             }
             sequence.to(elements, {
               autoAlpha:1, y:0, z:0, rotateY:0,
@@ -925,7 +925,7 @@
               value: 1,
               duration: zoomOutDuration,
               ease: "sine.inOut"
-            }, zoomOutAt);
+            }, portalAt);
 
             // As the frame recedes, its typography travels in from beyond the
             // viewport edges. Dividing by the zoom keeps the first movement
@@ -942,7 +942,7 @@
             }, {
               x:0, y:0, rotationZ:0,
               duration:zoomOutDuration, ease:"power2.inOut", stagger:.055
-            }, zoomOutAt);
+            }, portalAt);
 
             sequence.to(motion, {
               tiltX: index % 2 === 0 ? 0.052 : -0.048,
