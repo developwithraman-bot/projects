@@ -1762,11 +1762,11 @@
           });
           let activeChapterLast = 0;
           const chapterZoom = 2.15;
+          const chapterDuration = 7.6;
           const zoomInDuration = 3.15;
           // Leave a short settled beat at full magnification before returning.
           // Both tweens control the same uniform, so their ranges must not overlap.
           const zoomOutDuration = chapterDuration - zoomInDuration - 0.1;
-          const chapterDuration = 7.6;
           const chapterTransitionOffset = 2.3;
 
           function getChapterStart(index) {
