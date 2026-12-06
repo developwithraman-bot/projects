@@ -403,7 +403,7 @@
           // After a short pause, its target glides back to the viewport centre.
           const viewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
           const viewWidth = viewHeight * camera.aspect;
-          const interactionAge = cinematicTime - pointer.lastInteraction;
+          const interactionAge = performance.now() / 1000 - pointer.lastInteraction;
           const idleReturn = THREE.MathUtils.smoothstep(interactionAge, 0.72, 1.9);
           const frameFollow = pointer.overCanvas ? 1.0 - idleReturn : 0.0;
           const frameTargetX = pointer.x * viewWidth * 0.5 * frameFollow;
@@ -420,8 +420,6 @@
           // Test against the currently zoomed image bounds, including the live frame offset.
           // The focal point stays pinned while the cursor is over the image,
           // even when the image is enlarged and offset from page centre.
-          const viewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
-          const viewWidth = viewHeight * camera.aspect;
           const zoom = uniforms.uZoom.value;
           const halfImageX = (3.05 * motion.scale) / viewWidth;
           const halfImageY = (1.83 * motion.scale) / viewHeight;
