@@ -396,7 +396,7 @@ assert.match(html, /#image-world \{ transform-style:flat !important; \}/);
 assert.match(html, /return Math\.sign\(deadZoned\) \* Math\.pow\(normalized, 1\.08\) \* \(isMobile \? 0\.065 : 0\.09\)/);
 assert.match(html, /const cursorTiltLimit = isMobile \? 0\.018 : 0\.035/);
 assert.match(html, /scrub:isMobile \? 0\.52 : 0\.96/);
-assert.match(html, /top:calc\(88px \+ env\(safe-area-inset-top\)\) !important/);
+assert.match(html, /bottom:calc\(10px \+ env\(safe-area-inset-bottom\)\) !important/);
 
 console.log("KASANE particle scene smoke test passed");
 
