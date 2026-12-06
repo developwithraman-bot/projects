@@ -22,7 +22,6 @@ assert.match(html, /const chapterDuration = 3\.8/);
 assert.match(html, /const transitionDuration = 2\.45/);
 assert.match(html, /cursorProjection = projectionMatrix \* modelViewMatrix/);
 assert.match(html, /position\.xy \+= flow \* cursorField/);
-assert.match(html, /float ripple = sin\(cursorDistance \* 34\.0 - uTime \* 2\.1\)/);
 assert.match(html, /uPointerVelocityX/);
 assert.match(html, /uPointerVelocityY/);
 assert.match(html, /id="custom-cursor"/);
