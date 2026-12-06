@@ -1177,6 +1177,9 @@
         function render() {
           const frameDelta = Math.min(clock.getDelta(), 0.05);
           renderModeState.blend = damp(renderModeState.blend, renderModeTarget, 3.2, frameDelta);
+          if (Math.abs(renderModeState.blend - renderModeTarget) < 0.0005) {
+            renderModeState.blend = renderModeTarget;
+          }
           uniforms.uTime.value = clock.elapsedTime;
           uniforms.uPointerX.value = damp(uniforms.uPointerX.value, pointer.x, 5.4, frameDelta);
           uniforms.uPointerY.value = damp(uniforms.uPointerY.value, pointer.y, 5.4, frameDelta);
@@ -1289,13 +1292,16 @@
           }
           portalWasOpening = portalOpening;
           updateZoomReadout();
-          if (renderMode === "particles" || uniforms.uParticleMorph.value > 0.015 || uniforms.uProgress.value > 0.001) {
+          // Keep the artwork/photo crossfade alive for the entire mode transition.
+          // Gating this on particle opacity caused SOLID to stop short of its final state.
+          const modeTransitioning = Math.abs(renderModeState.blend - renderModeTarget) > 0.0005;
+          if (renderMode === "particles" || modeTransitioning || uniforms.uProgress.value > 0.001) {
             syncArtworkPhotos(frameDelta);
           }
-          const webglActive = renderMode === "particles" || uniforms.uParticleMorph.value > 0.015;
+          const webglActive = renderMode === "particles" || uniforms.uParticleMorph.value > 0.0005;
           if (webglActive) renderer.render(scene, camera);
           const keepRenderLoop = webglActive
-            || Math.abs(renderModeState.blend - renderModeTarget) > 0.001
+            || modeTransitioning
             || uniforms.uProgress.value > 0.001
             || interactionAge < 2.35
             || performance.now() < scrollMotionUntil;
