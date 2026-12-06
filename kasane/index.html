@@ -181,15 +181,17 @@
             basePosition.z += arm * 0.11;
 
             vec3 focusPosition = vec3((uFocusX - 0.5) * 3.05, (uFocusY - 0.5) * 1.83, 0.0);
-            // The selected pixel travels to screen centre. This is a true focal-point
-            // zoom, not a scale from the image's midpoint.
-            vec3 zoomPosition = (basePosition - focusPosition) * uZoom;
+            // Keep the resting composition untouched, then progressively pull the
+            // selected pixel to screen centre as the camera enters the image.
+            float focusPull = smoothstep(1.0, 1.92, uZoom);
+            vec3 zoomPosition = basePosition * uZoom
+              - focusPosition * (uZoom - 1.0 + focusPull);
 
             // Each incoming image first exists as a compact portal centred at the
             // actual screen-space cursor, then unfolds into the focused image-space.
             vec3 cursorAnchor = vec3(uCursorX, uCursorY, 0.0);
             vec3 portalSeed = cursorAnchor + basePosition * 0.115;
-            vec3 portalOpen = basePosition - focusPosition;
+            vec3 portalOpen = basePosition;
             vec3 destination = mix(portalSeed, portalOpen, smoothstep(0.0, 1.0, uPortal));
             vec2 randomDirection = hash22(uv + 0.37) - 0.5;
             vec3 cloud = vec3(randomDirection * vec2(3.3, 2.0), (hash21(uv + 8.4) - 0.5) * 2.8);
