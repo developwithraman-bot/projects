@@ -105,20 +105,12 @@
       aspect-ratio: 3.05 / 1.83; z-index:5; pointer-events:none; overflow:visible;
       transform-style:preserve-3d; translate:-50% -50%; will-change:transform;
     }
-    #photo-state {
+    #photo-state,#photo-incoming {
       position:absolute; inset:0; z-index:0; display:block; width:100%; height:100%;
-      object-fit:fill; opacity:0; filter:blur(14px); transform:scale(1.055);
-      pointer-events:none; will-change:opacity,filter,transform;
+      object-fit:fill; opacity:0; filter:none; transform:scale(1);
+      pointer-events:none; will-change:opacity,transform,filter;
     }
-    #image-world.photo-mode .chapter-copy,
-    #image-world.photo-mode .world-kanji,
-    #image-world.photo-mode .world-whisper,
-    #image-world.photo-mode .world-poem,
-    #image-world.photo-mode .world-coordinate,
-    #image-world.photo-mode .chapter-index,
-    #image-world.photo-mode .side-note {
-      opacity:0 !important; visibility:hidden !important;
-    }
+    #photo-incoming { opacity:0; }
     .chapter-copy {
       position:absolute; left:4.5%; bottom:7%; width:min(42%,430px); min-width:0;
       opacity:0; transform-style:preserve-3d; transform:translate3d(0,20px,-60px) rotateY(7deg);
@@ -194,7 +186,21 @@
     #pan-toggle[aria-pressed="true"] { color:var(--paper); border-color:var(--accent); background:var(--accent-soft); }
     .explore-controls .zoom-symbol { min-width:29px; font:16px/1 var(--sans); letter-spacing:0; }
     #zoom-readout { min-width:40px; text-align:center; color:rgba(243,240,233,.58); font:8px/1 var(--mono); letter-spacing:.08em; }
-    #zoom-reset { font-size:8px; }
+        .mode-toggle {
+      display:flex; align-items:center; gap:2px; padding:2px;
+      border:1px solid rgba(243,240,233,.2); border-radius:2px;
+      background:rgba(8,8,8,.54); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    }
+    .mode-toggle button {
+      min-width:57px; height:25px; padding:0 8px; cursor:pointer;
+      border:0; border-radius:1px; background:transparent;
+      color:rgba(243,240,233,.48); font:8px/1 var(--mono); letter-spacing:.12em;
+      transition:color 260ms ease, background 260ms ease, box-shadow 260ms ease;
+    }
+    .mode-toggle button[aria-pressed="true"] {
+      color:var(--paper); background:var(--accent-soft);
+      box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent);
+    }
     .archive-panel {
       position:absolute; z-index:12; top:50%; right:clamp(20px,4vw,64px); width:min(370px,calc(100vw - 40px));
       padding:24px; color:var(--paper); background:rgba(10,10,10,.84);
@@ -226,7 +232,7 @@
       .explore-controls button { min-width:34px; height:34px; padding:0 7px; }
       .explore-controls .zoom-symbol { min-width:34px; font-size:18px; }
       #zoom-readout { min-width:35px; }
-      #zoom-reset { min-width:48px; }
+      .mode-toggle button { min-width:51px; height:28px; padding:0 6px; font-size:7px; }
       #pan-toggle { min-width:44px; }
       .chapter-progress { display:none; }
       .archive-panel { top:auto; right:12px; bottom:12px; width:calc(100vw - 24px); padding:20px; transform:translate3d(0,16px,0); }
@@ -290,6 +296,7 @@
       <div class="edition">FOUR VISUAL STUDIES<span>FORM / LIGHT / MEMORY</span></div>
       <div id="image-world">
         <img id="photo-state" alt="" decoding="async" draggable="false">
+        <img id="photo-incoming" alt="" decoding="async" draggable="false">
         <div class="chapter-copy" data-chapter="0">
           <div class="chapter-kicker">01 / BLUE STUDY</div>
           <div class="chapter-jp">風の声を、聴く。</div>
@@ -348,7 +355,10 @@
         <button class="zoom-symbol" id="zoom-out" type="button" aria-label="Zoom out">−</button>
         <span id="zoom-readout" aria-live="polite">1.0×</span>
         <button class="zoom-symbol" id="zoom-in" type="button" aria-label="Zoom in">+</button>
-        <button id="zoom-reset" type="button" aria-label="Reset to original photo">RESET</button>
+        <div class="mode-toggle" role="group" aria-label="Artwork rendering mode">
+          <button id="mode-solid" type="button" aria-pressed="false">SOLID</button>
+          <button id="mode-particles" type="button" aria-pressed="true">PARTICLES</button>
+        </div>
         <button id="pan-toggle" type="button" aria-pressed="false" aria-label="Toggle free pan mode">PAN</button>
       </div>
       <aside class="archive-panel" id="archive-panel" role="dialog" aria-modal="false" aria-labelledby="archive-panel-title" aria-hidden="true" data-open="false">
@@ -376,6 +386,7 @@
     const canvas = document.querySelector("#particles");
     const imageWorld = document.querySelector("#image-world");
     const photoState = document.querySelector("#photo-state");
+    const photoIncoming = document.querySelector("#photo-incoming");
     const editorialWorld = document.querySelector(".editorial-world");
     const still = document.querySelector("#still");
     const customCursor = document.querySelector("#custom-cursor");
@@ -424,6 +435,7 @@
           uProgress: { value: 0 },
           uZoom: { value: 1 },
           uGestureZoom: { value: 1 },
+          uParticleMorph: { value: 1 },
           uPortal: { value: 1 },
           uFocusX: { value: 0.5 },
           uFocusY: { value: 0.5 },
@@ -444,6 +456,7 @@
           uniform float uProgress;
           uniform float uZoom;
           uniform float uGestureZoom;
+          uniform float uParticleMorph;
           uniform float uPortal;
           uniform float uFocusX;
           uniform float uFocusY;
@@ -550,14 +563,18 @@
             // The particle positions follow the exact same handoff curve.
             // Scatter is a restrained pulse, not an independently animated state.
             float cloudEnvelope = sin(imageBlend * 3.14159265) * 0.12;
-            vec3 position = mix(zoomPosition, destination, imageBlend) + cloud * cloudEnvelope;
-              // One damped radial wave keeps the cursor field cohesive.
-            // Velocity adds a small directional push without creating an orbit.
+            vec3 solidPosition = mix(zoomPosition, destination, imageBlend) + cloud * cloudEnvelope;
+            vec3 position = solidPosition;
+            float particleMorph = clamp(uParticleMorph, 0.0, 1.0);
+
+            // The flat artwork is the source surface. As SOLID becomes PARTICLES,
+            // its points lift into depth, briefly breathe outward, then settle into
+            // the live image graph. The cursor field only exists during that morph.
             vec4 cursorProjection = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
             vec2 screenDelta = cursorProjection.xy / cursorProjection.w - vec2(uPointerX, uPointerY);
             vec2 metricDelta = vec2(screenDelta.x * uAspect, screenDelta.y);
             float distanceToCursor = length(metricDelta);
-            float influence = exp(-distanceToCursor * distanceToCursor * 23.0);
+            float influence = exp(-distanceToCursor * distanceToCursor * 23.0) * particleMorph;
             vec2 radialDirection = distanceToCursor > 0.0001
               ? metricDelta / distanceToCursor
               : vec2(0.0);
@@ -574,17 +591,22 @@
               + vec2(flow.x / uAspect, flow.y);
             position.z += influence * (0.022 + velocityMagnitude * 0.012) + ripple * 0.55;
 
-            position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.018;
-            position.z += sin(uv.x * 18.0 + uTime * 0.22) * cos(uv.y * 13.0) * 0.012;
-            position.z += arm * 0.045;
+            position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.018 * particleMorph;
+            position.z += sin(uv.x * 18.0 + uTime * 0.22) * cos(uv.y * 13.0) * 0.012 * particleMorph;
+            position.z += arm * 0.045 * particleMorph;
 
-            vColor = color.rgb * (1.04 + arm * 0.12);
-            vAlpha = color.a * galaxyMask;
+            float graphBreath = sin(particleMorph * 3.14159265);
+            position += cloud * graphBreath * 0.2;
+            position = mix(solidPosition, position, smoothstep(0.0, 1.0, particleMorph));
+
+            vColor = color.rgb * (1.04 + arm * 0.12 * particleMorph);
+            vAlpha = color.a * galaxyMask * smoothstep(0.015, 0.2, particleMorph);
 
             vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
             gl_Position = projectionMatrix * mvPosition;
             float perspectiveSize = 5.8 / max(1.0, -mvPosition.z);
-            gl_PointSize = uPointSize * (0.82 + hash21(uv) * 0.52) * perspectiveSize;
+            gl_PointSize = uPointSize * (0.82 + hash21(uv) * 0.52)
+              * mix(0.72, 1.0, sqrt(max(0.001, particleMorph))) * perspectiveSize;
           }
         `;
 
@@ -630,6 +652,32 @@
         [uniforms.uTex0, uniforms.uTex1, uniforms.uTex2, uniforms.uTex3].forEach((uniform, index) => {
           uniform.value = textures[index];
         });
+        photoState.src = imagePaths[0];
+        photoState.dataset.source = imagePaths[0];
+        photoIncoming.src = imagePaths[1];
+        photoIncoming.dataset.source = imagePaths[1];
+
+        function assignPhotoSource(image, index) {
+          const source = imagePaths[THREE.MathUtils.clamp(index, 0, imagePaths.length - 1)];
+          if (image.dataset.source !== source) {
+            image.dataset.source = source;
+            image.src = source;
+          }
+        }
+        function syncArtworkPhotos() {
+          const fromIndex = Math.round(THREE.MathUtils.clamp(uniforms.uFrom.value, 0, 3));
+          const toIndex = Math.round(THREE.MathUtils.clamp(uniforms.uTo.value, 0, 3));
+          assignPhotoSource(photoState, fromIndex);
+          assignPhotoSource(photoIncoming, toIndex);
+          const rawBlend = THREE.MathUtils.clamp((uniforms.uProgress.value - 0.02) / 0.96, 0, 1);
+          const imageBlend = rawBlend * rawBlend * (3 - 2 * rawBlend);
+          const isSameImage = fromIndex === toIndex;
+          const solidBlend = THREE.MathUtils.clamp(renderModeState.blend, 0, 1);
+          photoState.style.opacity = String(solidBlend * (isSameImage ? 1 : 1 - imageBlend));
+          photoIncoming.style.opacity = String(solidBlend * (isSameImage ? 0 : imageBlend));
+          uniforms.uParticleMorph.value = 1 - solidBlend;
+          canvas.style.opacity = String(1 - solidBlend);
+        }
 
         function resize() {
           const width = window.innerWidth;
@@ -674,9 +722,10 @@
         const clock = new THREE.Clock();
         const gestureZoom = { value: 1, target: 1 };
         const touchPointers = new Map();
-        let photoMode = false;
-        let photoTransitioning = false;
-        let photoScrollTarget = null;
+        const renderModeState = { blend: 0 };
+        let renderMode = "particles";
+        let modeTransitioning = false;
+        let modeTween = null;
         let pinchStart = null;
         let panMode = false;
         // Frame-rate independent damping keeps cursor, camera and portal motion coherent.
@@ -945,8 +994,9 @@
           }
           portalWasOpening = portalOpening;
           updateZoomReadout();
-          renderer.render(scene, camera);
-          rafId = (!photoMode || photoTransitioning) ? requestAnimationFrame(render) : 0;
+          syncArtworkPhotos();
+          if (renderMode === "particles" || modeTransitioning) renderer.render(scene, camera);
+          rafId = requestAnimationFrame(render);
         }
         function startRenderLoop() {
           if (!rafId && !document.hidden) {
@@ -961,7 +1011,7 @@
             return;
           }
           clock.getDelta();
-          if (!photoMode || photoTransitioning) rafId = requestAnimationFrame(render);
+          rafId = requestAnimationFrame(render);
         }
         document.addEventListener("visibilitychange", handleVisibilityChange);
         render();
@@ -1055,108 +1105,67 @@
             archiveToggle.setAttribute("aria-expanded", String(open));
             archiveToggle.textContent = open ? "CLOSE NOTES −" : "FIELD NOTES +";
           }
-          function goToChapter(index, photoReset = false) {
+          function goToChapter(index) {
             const trigger = sequence.scrollTrigger;
             if (!trigger) return;
-            const chapterTime = index * chapterDuration + (photoReset ? 0.02 : 0.7);
+            const chapterTime = index * chapterDuration + 0.7;
             const progress = THREE.MathUtils.clamp(chapterTime / sequence.duration(), 0, 0.999);
-            if (photoMode && !photoReset) leavePhotoState();
-            if (photoReset) photoScrollTarget = progress;
             trigger.scroll(trigger.start + (trigger.end - trigger.start) * progress);
             setArchiveChapter(index);
             history.replaceState(null, "", location.pathname + location.search + "#work-" + String(index + 1).padStart(2, "0"));
           }
-          function leavePhotoState() {
-            if (!photoMode) return;
-            photoMode = false;
-            photoTransitioning = false;
-            photoScrollTarget = null;
-            imageWorld.classList.remove("photo-mode");
-            gsap.killTweensOf(photoState);
-            gsap.killTweensOf(canvas);
-            canvas.style.transition = "none";
-            gsap.to(photoState, {
-              opacity:0, filter:"blur(14px)", scale:1.055,
-              duration:0.9, ease:"power2.inOut",
-              onComplete:() => { if (!photoMode) photoState.removeAttribute("src"); }
-            });
-            gsap.to(canvas, { opacity:1, duration:0.95, ease:"power2.inOut" });
-            startRenderLoop();
+          const solidButton = document.querySelector("#mode-solid");
+          const particleButton = document.querySelector("#mode-particles");
+          function updateModeControls(mode) {
+            solidButton.setAttribute("aria-pressed", String(mode === "solid"));
+            particleButton.setAttribute("aria-pressed", String(mode === "particles"));
+            document.body.dataset.renderMode = mode;
           }
-          async function returnToPhotoState() {
-            const index = activeChapter;
-            photoState.src = imagePaths[index];
-            try { if (photoState.decode) await photoState.decode(); } catch {}
-            if (!photoState.naturalWidth) return;
-            photoMode = true;
-            photoTransitioning = true;
-            imageWorld.classList.add("photo-mode");
-            setArchiveOpen(false);
-            pointer.dragging = false;
-            pointer.panX = 0;
-            pointer.panY = 0;
-            pointer.x = 0;
-            pointer.y = 0;
-            pointer.overCanvas = false;
-            pointer.velocityX = 0;
-            pointer.velocityY = 0;
-            pointer.smoothVelocityX = 0;
-            pointer.smoothVelocityY = 0;
-            pointer.lastInteraction = -Infinity;
-            motion.tiltX = 0;
-            motion.tiltY = 0;
-            motion.roll = 0;
-            motion.travelX = 0;
-            motion.travelY = 0;
-            gestureZoom.target = 1;
-            uniforms.uPointerVelocity.value.set(0, 0);
-            uniforms.uFocusX.value = 0.5;
-            uniforms.uFocusY.value = 0.5;
-            document.body.classList.remove("image-dragging","pan-mode");
-            panMode = false;
-            panToggle.setAttribute("aria-pressed","false");
-            panToggle.textContent = "PAN";
-            photoState.style.opacity = "0";
-            photoState.style.filter = "blur(14px)";
-            photoState.style.transform = "scale(1.055)";
-            canvas.style.transition = "none";
-            canvas.style.opacity = "1";
-            startRenderLoop();
-            goToChapter(index, true);
-            gsap.killTweensOf(photoState);
-            gsap.killTweensOf(canvas);
-            gsap.timeline({
-              onComplete:() => {
-                photoTransitioning = false;
-                if (rafId) cancelAnimationFrame(rafId);
-                rafId = 0;
+          async function prepareSolidArtwork() {
+            const fromIndex = Math.round(THREE.MathUtils.clamp(uniforms.uFrom.value, 0, 3));
+            const toIndex = Math.round(THREE.MathUtils.clamp(uniforms.uTo.value, 0, 3));
+            assignPhotoSource(photoState, fromIndex);
+            assignPhotoSource(photoIncoming, toIndex);
+            await Promise.all([photoState, photoIncoming].map(async (image) => {
+              if (image.decode && (!image.complete || !image.naturalWidth)) {
+                try { await image.decode(); } catch {}
               }
-            })
-              .to(photoState, {
-                opacity:1, filter:"blur(0px)", scale:1,
-                duration:2.2, ease:"power3.inOut"
-              }, 0)
-              .to(canvas, {
-                opacity:0, duration:2.05, ease:"power2.inOut"
-              }, 0.12)
-              .to(gestureZoom, {
-                value:1, target:1, duration:1.25, ease:"power3.out"
-              }, 0);
+            }));
+          }
+          async function setRenderMode(nextMode) {
+            if (nextMode !== "solid" && nextMode !== "particles") return;
+            if (nextMode === renderMode && !modeTransitioning) return;
+            if (modeTween) modeTween.kill();
+            modeTransitioning = true;
+            if (nextMode === "solid") await prepareSolidArtwork();
+            renderMode = nextMode;
+            updateModeControls(nextMode);
+            startRenderLoop();
+            modeTween = gsap.to(renderModeState, {
+              blend: nextMode === "solid" ? 1 : 0,
+              duration:1.85,
+              ease:"power2.inOut",
+              overwrite:true,
+              onComplete:() => {
+                renderModeState.blend = nextMode === "solid" ? 1 : 0;
+                modeTransitioning = false;
+                modeTween = null;
+                syncArtworkPhotos();
+              }
+            });
           }
           document.querySelectorAll("#scene-rail [data-go-chapter]").forEach((button) => {
             button.addEventListener("click", () => goToChapter(Number(button.dataset.goChapter)));
           });
           archiveToggle.addEventListener("click", () => setArchiveOpen(archivePanel.dataset.open !== "true"));
           document.querySelector("#archive-close").addEventListener("click", () => setArchiveOpen(false));
-          document.querySelector("#zoom-in").addEventListener("click", () => { leavePhotoState(); setZoomBy(0.35); });
-          document.querySelector("#zoom-out").addEventListener("click", () => { leavePhotoState(); setZoomBy(-0.35); });
-          document.querySelector("#zoom-reset").addEventListener("click", returnToPhotoState);
-          canvas.addEventListener("pointerdown", leavePhotoState, { capture:true });
-          window.addEventListener("wheel", () => { if (photoMode) leavePhotoState(); }, { passive:true });
-          window.addEventListener("touchmove", () => { if (photoMode) leavePhotoState(); }, { passive:true });
+          document.querySelector("#zoom-in").addEventListener("click", () => setZoomBy(0.35));
+          document.querySelector("#zoom-out").addEventListener("click", () => setZoomBy(-0.35));
+          solidButton.addEventListener("click", () => setRenderMode("solid"));
+          particleButton.addEventListener("click", () => setRenderMode("particles"));
+          updateModeControls("particles");
           const panToggle = document.querySelector("#pan-toggle");
           panToggle.addEventListener("click", () => {
-            leavePhotoState();
             panMode = !panMode;
             if (panMode && effectiveZoom() < 1.12) setZoomBy(0.35);
             panToggle.setAttribute("aria-pressed", String(panMode));
@@ -1175,8 +1184,8 @@
           });
           window.addEventListener("keydown", (event) => {
             if (event.key === "Escape") setArchiveOpen(false);
-            if (event.key === "+" || event.key === "=") { leavePhotoState(); setZoomBy(0.25); }
-            if (event.key === "-") { leavePhotoState(); setZoomBy(-0.25); }
+            if (event.key === "+" || event.key === "=") setZoomBy(0.25);
+            if (event.key === "-") setZoomBy(-0.25);
           });
           let activeChapterLast = 0;
           const chapterZoom = 2.15;
@@ -1202,7 +1211,6 @@
                 );
                 const chapterStart = activeChapter === 0 ? 0 : (activeChapter - 1) * chapterDuration + 2.3;
                 const localProgress = THREE.MathUtils.clamp((time - chapterStart) / chapterDuration, 0, 1);
-                if (photoMode && photoScrollTarget !== null && Math.abs(self.progress - photoScrollTarget) > 0.001) leavePhotoState();
                 const palette = chapterPalettes[activeChapter];
                 if (activeChapter !== activeChapterLast) {
                   activeChapterLast = activeChapter;
