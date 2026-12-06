@@ -118,18 +118,17 @@
     }
     body[data-render-mode="solid"] #image-world::before { opacity:.9; }
     body[data-chapter="3"] #image-world::before { opacity:0 !important; }
-    #photo-state[src*="taijitu-no-border"], #photo-incoming[src*="taijitu-no-border"] {
-      filter:none; object-fit:contain; image-rendering:auto;
-    }
     #photo-state,#photo-incoming {
       filter:drop-shadow(0 24px 46px rgba(0,0,0,.32));
     }
+    .photo-credit { position:absolute; right:22px; bottom:18px; z-index:12; color:rgba(243,240,233,.42); font:8px/1 var(--mono); letter-spacing:.15em; text-decoration:none; opacity:0; pointer-events:none; transition:opacity 700ms ease; }
+    body[data-chapter="3"] .photo-credit { opacity:1; pointer-events:auto; }
     .chapter-copy {
       position:absolute; left:4.5%; bottom:7%; width:min(42%,430px); min-width:0;
       opacity:0; transform-style:preserve-3d; transform:translate3d(0,20px,-60px) rotateY(7deg);
       will-change:transform,opacity; color:var(--paper);
     }
-    /* The fourth study uses clear negative space above the symbol for its title. */
+    /* Chapter four is a wide portrait study; keep the image dominant and copy in its left-side negative space. */
     .world-kanji[data-chapter="3"],
     .world-whisper[data-chapter="3"],
     .world-poem[data-chapter="3"],
@@ -391,6 +390,7 @@
     @media (max-height:560px) and (orientation:landscape) {
       .chapter-copy { bottom:5%; }
       .chapter-index { bottom:5%; }
+      .photo-credit { right:14px; bottom:calc(102px + env(safe-area-inset-bottom)); font-size:7px; }
       .chapter-description { display:none; }
       .world-poem { display:none; }
     }
@@ -454,10 +454,10 @@
         <div class="world-coordinate" data-chapter="2">FIELD NOTE 003<br>VERMILION PATH / 旅</div>
 
         <div class="chapter-copy" data-chapter="3">
-          <div class="chapter-kicker">04 / YIN–YANG STUDY</div>
-          <div class="chapter-jp">陰陽 · 静けさの均衡</div>
-          <div class="chapter-title">The Quiet Balance</div>
-          <div class="chapter-description">Two opposing forms share one continuous circle. Light and shadow meet in a quiet study of balance, duality and interdependence.</div>
+          <div class="chapter-kicker">04 / PORTRAIT STUDY</div>
+          <div class="chapter-jp">静寂の中のまなざし</div>
+          <div class="chapter-title">A Quiet Presence</div>
+          <div class="chapter-description">A close portrait held in a wider frame. Reflections and stillness soften the boundary between the subject and the world around her.</div>
         </div>
         <div class="world-kanji" data-chapter="3">青の余白<br>静かな軌道</div>
         <div class="world-whisper" data-chapter="3"><strong>青の余韻</strong>Stillness holds<br>its own gravity.</div>
@@ -468,6 +468,7 @@
       </div>
       <div class="chapter-progress"><span id="chapter-progress-fill"></span></div>
       <div class="scroll-hint" aria-hidden="true"><span>SCROLL</span><i></i><span>TO TRANSFORM</span></div>
+      <a class="photo-credit" href="https://www.pexels.com/photo/close-up-shot-of-a-woman-12673867/" target="_blank" rel="noopener noreferrer">PHOTO 04 · PEXELS</a>
       <nav class="scene-rail" id="scene-rail" aria-label="Select an artwork">
         <button type="button" data-go-chapter="0" aria-label="Open artwork one" aria-current="step">01</button>
         <button type="button" data-go-chapter="1" aria-label="Open artwork two">02</button>
@@ -536,7 +537,7 @@
       "./photos/silueta-azul-v20261005.webp",
       "./photos/retrato-ambar-v20261005.webp",
       "./photos/silueta-naranja-v20261005.webp",
-      "./photos/taijitu-no-border.svg"
+      "https://images.pexels.com/photos/12673867/pexels-photo-12673867.jpeg?auto=compress&cs=tinysrgb&w=1600&h=900&fit=crop"
     ];
 
     const canvas = document.querySelector("#particles");
@@ -1460,11 +1461,11 @@
               ".world-coordinate": { left:"7%", right:"auto", top:"auto", bottom:"8%", textAlign:"left" }
             },
             {
-              ".chapter-copy": { left:"auto", right:"6%", top:"18%", bottom:"auto", width:"40%", textAlign:"right" },
-              ".world-kanji": { left:"6%", right:"auto", top:"auto", bottom:"19%" },
-              ".world-whisper": { left:"7%", right:"auto", top:"12%", bottom:"auto", width:"28%", textAlign:"left" },
-              ".world-poem": { left:"auto", right:"18%", top:"auto", bottom:"25%", maxWidth:"25%" },
-              ".world-coordinate": { left:"auto", right:"6%", top:"auto", bottom:"8%", textAlign:"right" }
+              ".chapter-copy": { left:"5%", right:"auto", top:"auto", bottom:"7%", width:"min(38%,440px)", textAlign:"left" },
+              ".world-kanji": { left:"auto", right:"6%", top:"12%", bottom:"auto" },
+              ".world-whisper": { left:"auto", right:"6%", top:"auto", bottom:"16%", width:"25%", textAlign:"right" },
+              ".world-poem": { left:"auto", right:"18%", top:"12%", bottom:"auto", maxWidth:"24%" },
+              ".world-coordinate": { left:"auto", right:"6%", top:"auto", bottom:"7%", textAlign:"right" }
             }
           ];
           chapterGroups.forEach((elements, index) => {
@@ -1489,7 +1490,7 @@
             new THREE.Color("#91a8bd"),
             new THREE.Color("#d5a06b"),
             new THREE.Color("#e0784d"),
-            new THREE.Color("#c7cbd0")
+            new THREE.Color("#aebdca")
           ];
           const mixedChapterColor = new THREE.Color();
           const editorialWorldElement = document.querySelector(".editorial-world");
@@ -1547,7 +1548,7 @@
             { title:"The Quiet Between", jp:"青い夢 · 静かな森", meta:"01 / BLUE STUDY", copy:"A study in stillness. Blue tones and softened edges hold a quiet space where the smallest movement becomes visible." },
             { title:"A Memory of Summer", jp:"夕焼け · 遠い夏", meta:"02 / AMBER STUDY", copy:"An amber recollection of late summer. Warm light lingers at the edge of the frame, turning an ordinary moment into something remembered." },
             { title:"The Unfamiliar Path", jp:"朱の風 · 命の灯", meta:"03 / VERMILION STUDY", copy:"A vivid passage through the unknown. Vermilion accents suggest curiosity, motion and the courage to follow a new direction." },
-            { title:"The Quiet Balance", jp:"陰陽 · 静けさの均衡", meta:"04 / YIN–YANG STUDY", copy:"Two opposing forms share one continuous circle. Light and shadow meet in a quiet study of balance, duality and interdependence." }
+            { title:"A Quiet Presence", jp:"静寂の中のまなざし", meta:"04 / PORTRAIT STUDY", copy:"A close portrait held in a wider frame. Reflections and stillness soften the boundary between the subject and the world around her. Photograph via Pexels." }
           ];
           let activeChapter = 0;
           const archivePanel = document.querySelector("#archive-panel");
@@ -1568,7 +1569,7 @@
             archiveToggle.textContent = open ? "CLOSE NOTES −" : "FIELD NOTES +";
             persistExperienceState(true);
           }
-          const chapterNavigationState = { progress: 0 };
+          const chapterNavigationState = { progress: 0, portal: 0, zoom: 1 };
           let chapterNavigationTween = null;
           function cancelChapterNavigation() {
             if (!chapterNavigationTween) return;
@@ -1578,40 +1579,69 @@
           function goToChapter(index) {
             const trigger = sequence.scrollTrigger;
             if (!trigger) return;
-            // Drive the pinned scroll position over time, rather than setting it
-            // once. Each frame completes ScrollTrigger's scrub catch-up so the
-            // particle shader receives the same continuous progress as a real
-            // scroll gesture (including the disintegration / portal / rebuild).
-            const chapterTime = index * chapterDuration;
+            const targetIndex = THREE.MathUtils.clamp(index, 0, 3);
+            const chapterTime = targetIndex * chapterDuration;
             const targetProgress = THREE.MathUtils.clamp(chapterTime / sequence.duration(), 0, 0.999);
+            const currentIndex = THREE.MathUtils.clamp(
+              Math.round(uniforms.uProgress.value >= 0.5 ? uniforms.uTo.value : uniforms.uFrom.value), 0, 3
+            );
             cancelChapterNavigation();
-            chapterNavigationState.progress = trigger.progress;
-            chapterNavigationTween = gsap.to(chapterNavigationState, {
-              progress: targetProgress,
-              duration: isMobile ? 2.75 : 3.25,
-              ease: "power2.inOut",
-              overwrite: true,
+            setArchiveChapter(targetIndex);
+            history.replaceState(null, "", location.pathname + location.search + "#work-" + String(targetIndex + 1).padStart(2, "0"));
+            if (currentIndex === targetIndex && uniforms.uProgress.value < 0.001) {
+              trigger.scroll(trigger.start + (trigger.end - trigger.start) * targetProgress);
+              trigger.update();
+              const settledScrub = trigger.getTween();
+              if (settledScrub) settledScrub.progress(1);
+              setChapterPalette(targetIndex);
+              activeChapterLast = targetIndex;
+              persistExperienceState(true, targetProgress);
+              return;
+            }
+            // Chapter buttons use one direct image-to-image handoff. The page
+            // scroll stays parked until completion, so skipped chapters never play.
+            uniforms.uFrom.value = currentIndex;
+            uniforms.uTo.value = targetIndex;
+            uniforms.uProgress.value = 0;
+            uniforms.uPortal.value = 0;
+            chapterNavigationState.progress = 0;
+            chapterNavigationState.portal = 0;
+            chapterNavigationState.zoom = Math.max(1, uniforms.uZoom.value);
+            chapterNavigationTween = gsap.timeline({
               onUpdate: () => {
-                trigger.scroll(trigger.start + (trigger.end - trigger.start) * chapterNavigationState.progress);
-                trigger.update();
-                const navigationScrub = trigger.getTween();
-                if (navigationScrub) navigationScrub.progress(1);
+                uniforms.uProgress.value = chapterNavigationState.progress;
+                uniforms.uPortal.value = chapterNavigationState.portal;
+                uniforms.uZoom.value = chapterNavigationState.zoom;
                 startRenderLoop();
               },
               onComplete: () => {
+                uniforms.uFrom.value = targetIndex;
+                uniforms.uTo.value = targetIndex;
+                uniforms.uProgress.value = 0;
+                uniforms.uPortal.value = 1;
+                uniforms.uImageProgress.value = 0;
+                uniforms.uZoom.value = 1;
                 trigger.scroll(trigger.start + (trigger.end - trigger.start) * targetProgress);
                 trigger.update();
                 const navigationScrub = trigger.getTween();
                 if (navigationScrub) navigationScrub.progress(1);
                 chapterNavigationTween = null;
-                setArchiveChapter(index);
-                setChapterPalette(index);
-                activeChapterLast = index;
+                setArchiveChapter(targetIndex);
+                setChapterPalette(targetIndex);
+                activeChapterLast = targetIndex;
                 persistExperienceState(true, targetProgress);
+                startRenderLoop();
               }
             });
-            setArchiveChapter(index);
-            history.replaceState(null, "", location.pathname + location.search + "#work-" + String(index + 1).padStart(2, "0"));
+            chapterNavigationTween.to(chapterNavigationState, {
+              progress: 1, duration: isMobile ? 2.65 : 3.05, ease: "power2.inOut"
+            }, 0);
+            chapterNavigationTween.to(chapterNavigationState, {
+              portal: 1, duration: isMobile ? 3.0 : 3.35, ease: "power2.inOut"
+            }, 0.42);
+            chapterNavigationTween.to(chapterNavigationState, {
+              zoom: 1, duration: isMobile ? 2.9 : 3.25, ease: "sine.inOut"
+            }, 0);
           }
           // A deliberate user scroll takes control back from button navigation.
           window.addEventListener("wheel", cancelChapterNavigation, { passive:true });
@@ -1658,8 +1688,8 @@
           });
           let activeChapterLast = 0;
           const chapterZoom = 2.15;
-          const zoomInDuration = 2.9;
-          const zoomOutDuration = 4.45;
+          const zoomInDuration = 3.15;
+          const zoomOutDuration = 5.05;
           const chapterDuration = 7.6;
           const chapterTransitionOffset = 2.3;
 
@@ -1686,7 +1716,7 @@
               trigger: "#experience",
               start: "top top",
               end: () => `+=${Math.round(window.innerHeight * (isMobile ? 10.45 : 9.35))}`,
-              scrub: isMobile ? 2.4 : 3.6,
+              scrub: isMobile ? 2.8 : 4.15,
               pin: true,
               anticipatePin: isMobile ? 0 : 1,
               pinType: isMobile ? "fixed" : undefined,
@@ -1837,7 +1867,7 @@
             // independent; only the image's portal origin is cursor-anchored.
             sequence.to(uniforms.uProgress, {
               value: 1,
-              duration: 3.85,
+              duration: 4.25,
               ease: "power2.inOut"
             }, portalAt);
 
@@ -1845,7 +1875,7 @@
             // unfold it outward from that exact point into its full frame.
             sequence.to(uniforms.uPortal, {
               value: 1,
-              duration: 4.2,
+              duration: 4.65,
               ease: "power2.inOut"
             }, portalAt + 0.78);
 
