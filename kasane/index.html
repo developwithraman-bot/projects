@@ -867,6 +867,8 @@
         }
         let portalWasOpening = false;
         let zoomFocusActive = false;
+        let zoomFocusTargetX = 0.5;
+        let zoomFocusTargetY = 0.5;
         const effectiveZoom = () => THREE.MathUtils.clamp(uniforms.uZoom.value * gestureZoom.value, 1, 3.6);
         let lastZoomReadout = "";
         const updateZoomReadout = () => {
@@ -1100,14 +1102,17 @@
             pointer.localPositionDirty = false;
           }
           if (zoomingImage && !zoomFocusActive) {
-            uniforms.uFocusX.value = THREE.MathUtils.clamp(0.5 + pointer.worldX / 3.05, 0.02, 0.98);
-            uniforms.uFocusY.value = THREE.MathUtils.clamp(0.5 + pointer.worldY / 1.83, 0.02, 0.98);
+            // Capture the live pointer once per zoom, then ease the focal
+            // origin onto it instead of shifting the projection in one frame.
+            zoomFocusTargetX = THREE.MathUtils.clamp(0.5 + pointer.worldX / 3.05, 0.02, 0.98);
+            zoomFocusTargetY = THREE.MathUtils.clamp(0.5 + pointer.worldY / 1.83, 0.02, 0.98);
+          } else if (!zoomingImage) {
+            zoomFocusTargetX = 0.5;
+            zoomFocusTargetY = 0.5;
           }
-          if (!zoomingImage) {
-            const focusEase = 1.0 - Math.exp(-1.85 * frameDelta);
-            uniforms.uFocusX.value += (0.5 - uniforms.uFocusX.value) * focusEase;
-            uniforms.uFocusY.value += (0.5 - uniforms.uFocusY.value) * focusEase;
-          }
+          const focusEase = 1.0 - Math.exp(-(zoomingImage ? 4.8 : 2.6) * frameDelta);
+          uniforms.uFocusX.value += (zoomFocusTargetX - uniforms.uFocusX.value) * focusEase;
+          uniforms.uFocusY.value += (zoomFocusTargetY - uniforms.uFocusY.value) * focusEase;
           zoomFocusActive = zoomingImage;
 
           // The portal uses the same true image-space pointer coordinate.
@@ -1468,7 +1473,7 @@
               value: chapterZoom,
               duration: zoomInDuration,
               ease: "sine.inOut"
-            }, chapterAt + 0.08);
+            }, index === 0 ? chapterAt + 0.08 : chapterAt);
 
             // Begin the return just after the image reaches its zoomed pose.
             // This camera move continues across the portal and finishes only
@@ -1552,7 +1557,7 @@
             value: chapterZoom,
             duration: zoomInDuration,
             ease: "sine.inOut"
-          }, finalChapterAt + 0.08);
+          }, finalChapterAt);
 
           const finalZoomOutAt = finalChapterAt + chapterDuration - zoomOutDuration;
           sequence.to(uniforms.uZoom, {
