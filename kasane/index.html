@@ -410,8 +410,8 @@
         <span id="zoom-readout" aria-live="polite">1.0×</span>
         <button class="zoom-symbol" id="zoom-in" type="button" aria-label="Zoom in">+</button>
         <div class="mode-toggle" role="group" aria-label="Artwork rendering mode">
-          <button id="mode-solid" type="button" aria-pressed="false">SOLID</button>
-          <button id="mode-particles" type="button" aria-pressed="true">PARTICLES</button>
+          <button id="mode-solid" type="button" aria-pressed="true">SOLID</button>
+          <button id="mode-particles" type="button" aria-pressed="false">PARTICLES</button>
         </div>
       </div>
       <aside class="archive-panel" id="archive-panel" role="dialog" aria-modal="false" aria-labelledby="archive-panel-title" aria-hidden="true" data-open="false">
@@ -842,8 +842,8 @@
         let modeRequestId = 0;
         const gestureZoom = { value: 1, target: 1 };
         const touchPointers = new Map();
-        const renderModeState = { blend: 0 };
-        let renderMode = "particles";
+        const renderModeState = { blend: 1 };
+        let renderMode = "solid";
         let modeTransitioning = false;
         let modeTween = null;
         let pinchStart = null;
@@ -1396,7 +1396,7 @@
           document.querySelector("#zoom-out").addEventListener("click", () => setZoomBy(-0.35));
           solidButton.addEventListener("click", () => setRenderMode("solid"));
           particleButton.addEventListener("click", () => setRenderMode("particles"));
-          updateModeControls("particles");
+          updateModeControls("solid");
           document.querySelector("#share-scene").addEventListener("click", async () => {
             const sceneUrl = location.origin + location.pathname + location.search + "#work-" + String(activeChapter + 1).padStart(2, "0");
             try {
