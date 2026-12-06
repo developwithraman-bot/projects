@@ -121,8 +121,6 @@
     #photo-state,#photo-incoming {
       filter:drop-shadow(0 24px 46px rgba(0,0,0,.32));
     }
-    .photo-credit { position:absolute; right:22px; bottom:18px; z-index:12; color:rgba(243,240,233,.42); font:8px/1 var(--mono); letter-spacing:.15em; text-decoration:none; opacity:0; pointer-events:none; transition:opacity 700ms ease; }
-    body[data-chapter="3"] .photo-credit { opacity:1; pointer-events:auto; }
     .chapter-copy {
       position:absolute; left:4.5%; bottom:7%; width:min(42%,430px); min-width:0;
       opacity:0; transform-style:preserve-3d; transform:translate3d(0,20px,-60px) rotateY(7deg);
@@ -271,17 +269,6 @@
       opacity:.78; transition:opacity 700ms ease;
     }
     body.is-scrolling .scroll-hint { opacity:.2; }
-    .recenter-toggle {
-      position:absolute; z-index:10; right:clamp(20px,4.2vw,64px); bottom:64px;
-      display:flex; align-items:center; justify-content:flex-end; min-width:82px; height:30px; padding:0;
-      border:0; color:rgba(243,240,233,.58); background:transparent;
-      font:8px/1 var(--mono); letter-spacing:.16em; cursor:pointer; pointer-events:auto;
-      transition:color 320ms ease,opacity 320ms ease; opacity:.78;
-    }
-    .recenter-toggle:hover { color:var(--accent); opacity:1; }
-    @media (max-width:700px) {
-      .recenter-toggle { right:16px; bottom:calc(105px + env(safe-area-inset-bottom)); min-width:78px; height:32px; }
-    }
     body[data-theme="light"],
     body[data-theme="light"] #experience,
     body[data-theme="light"] html { background:#f2efe8; }
@@ -400,7 +387,6 @@
     @media (max-height:560px) and (orientation:landscape) {
       .chapter-copy { bottom:5%; }
       .chapter-index { bottom:5%; }
-      .photo-credit { right:14px; bottom:calc(102px + env(safe-area-inset-bottom)); font-size:7px; }
       .chapter-description { display:none; }
       .world-poem { display:none; }
     }
@@ -511,10 +497,10 @@
         <div class="world-coordinate" data-chapter="2">FIELD NOTE 003<br>VERMILION PATH / 旅</div>
 
         <div class="chapter-copy" data-chapter="3">
-          <div class="chapter-kicker">04 / PORTRAIT STUDY</div>
-          <div class="chapter-jp">静寂の中のまなざし</div>
-          <div class="chapter-title">A Quiet Presence</div>
-          <div class="chapter-description">A close portrait held in a wider frame. Reflections and stillness soften the boundary between the subject and the world around her.</div>
+          <div class="chapter-kicker">04 / ORBITAL STUDY</div>
+          <div class="chapter-jp">静寂の軌道</div>
+          <div class="chapter-title">A Form in Quiet Motion</div>
+          <div class="chapter-description">A sculptural form drifts through a field of light, where balance and motion become one quiet gesture.</div>
         </div>
         <div class="world-kanji" data-chapter="3">青の余白<br>静かな軌道</div>
         <div class="world-whisper" data-chapter="3"><strong>青の余韻</strong>Stillness holds<br>its own gravity.</div>
@@ -525,7 +511,7 @@
       </div>
       <div class="chapter-progress"><span id="chapter-progress-fill"></span></div>
       <div class="scroll-hint" aria-hidden="true"><span>SCROLL TO TRANSFORM</span></div>
-      <a class="photo-credit" href="https://www.pexels.com/photo/close-up-shot-of-a-woman-12673867/" target="_blank" rel="noopener noreferrer">PHOTO 04 · PEXELS</a>
+      <div class="recenter-hint" aria-hidden="true">DOUBLE TAP TO RECENTER</div>
       <nav class="scene-rail" id="scene-rail" aria-label="Select an artwork">
         <button type="button" data-go-chapter="0" aria-label="Open artwork one" aria-current="step">01</button>
         <button type="button" data-go-chapter="1" aria-label="Open artwork two">02</button>
@@ -534,7 +520,6 @@
       </nav>
       <button class="archive-toggle" id="archive-toggle" type="button" aria-expanded="false" aria-controls="archive-panel">FIELD NOTES +</button>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">☼</button>
-      <button class="recenter-toggle" id="recenter-view" type="button" aria-label="Recenter artwork" title="Recenter artwork">RECENTER</button>
       <div class="explore-controls" aria-label="Artwork and appearance controls">
         <button class="zoom-symbol" id="zoom-out" type="button" aria-label="Zoom out">−</button>
         <span id="zoom-readout" aria-live="polite">1.0×</span>
@@ -560,7 +545,7 @@
   <script type="module">
     import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
 
-    const experienceStorageKey = "kasane:experience:v2";
+    const experienceStorageKey = "kasane:experience:v3";
     const themeStorageKey = "kasane:theme:v1";
     let activeTheme = (() => {
       try { return localStorage.getItem(themeStorageKey) === "light" ? "light" : "dark"; }
@@ -656,16 +641,16 @@
     const savedExperienceState = (() => {
       try {
         const value = JSON.parse(localStorage.getItem(experienceStorageKey) || "null");
-        return value && value.version === 2 ? value : null;
+        return value && value.version === 3 ? value : null;
       } catch { return null; }
     })();
-    try { history.scrollRestoration = "manual"; } catch {}
+    try { history.scrollRestoration = "manual"; window.scrollTo(0, 0); } catch {}
 
     const imagePaths = [
       "./photos/silueta-azul-v20261005.webp",
       "./photos/retrato-ambar-v20261005.webp",
       "./photos/silueta-naranja-v20261005.webp",
-      "https://images.pexels.com/photos/12673867/pexels-photo-12673867.jpeg?auto=compress&cs=tinysrgb&w=1600&h=900&fit=crop"
+      "./photos/escultura-orbital-v20261005.webp"
     ];
 
     const canvas = document.querySelector("#particles");
@@ -1174,13 +1159,10 @@
           lastExperienceSave = now;
           try {
             localStorage.setItem(experienceStorageKey, JSON.stringify({
-              version: 2,
-              progress: Number.isFinite(progressOverride) ? progressOverride : trigger.progress,
-              mode: "particles",
+              version: 3,
               zoom: gestureZoom.target,
               panX: pointer.panX,
-              panY: pointer.panY,
-              archiveOpen: archivePanel?.dataset.open === "true"
+              panY: pointer.panY
             }));
           } catch {}
         }
@@ -1699,7 +1681,7 @@
             { title:"The Quiet Between", jp:"青い夢 · 静かな森", meta:"01 / BLUE STUDY", copy:"A study in stillness. Blue tones and softened edges hold a quiet space where the smallest movement becomes visible." },
             { title:"A Memory of Summer", jp:"夕焼け · 遠い夏", meta:"02 / AMBER STUDY", copy:"An amber recollection of late summer. Warm light lingers at the edge of the frame, turning an ordinary moment into something remembered." },
             { title:"The Unfamiliar Path", jp:"朱の風 · 命の灯", meta:"03 / VERMILION STUDY", copy:"A vivid passage through the unknown. Vermilion accents suggest curiosity, motion and the courage to follow a new direction." },
-            { title:"A Quiet Presence", jp:"静寂の中のまなざし", meta:"04 / PORTRAIT STUDY", copy:"A close portrait held in a wider frame. Reflections and stillness soften the boundary between the subject and the world around her. Photograph via Pexels." }
+            { title:"A Form in Quiet Motion", jp:"静寂の軌道", meta:"04 / ORBITAL STUDY", copy:"A sculptural form drifts through a field of light, where balance and motion become one quiet gesture." }
           ];
           let activeChapter = 0;
           const archivePanel = document.querySelector("#archive-panel");
@@ -1959,10 +1941,9 @@
               trigger: "#experience",
               start: "top top",
               end: () => `+=${Math.round(window.innerHeight * (isMobile ? 10.45 : 9.35))}`,
-              scrub: isMobile ? 2.8 : 4.15,
+              scrub: isMobile ? 1.15 : 1.55,
               pin: true,
-              anticipatePin: isMobile ? 0 : 1,
-              pinType: isMobile ? "fixed" : undefined,
+              anticipatePin: 1,
               invalidateOnRefresh: true,
               onUpdate: (self) => {
                 // A direct numbered navigation owns the scene until its
@@ -1982,7 +1963,6 @@
                 }
                 setChapterNumber(activeChapter);
                 progressFill.style.transform = "scaleX(" + localProgress + ")";
-                persistExperienceState(false, self.progress);
               }
             }
           });
