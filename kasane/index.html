@@ -1318,11 +1318,9 @@
         let zoomFocusTargetY = 0.5;
         const effectiveZoom = () => THREE.MathUtils.clamp(uniforms.uZoom.value * gestureZoom.value, 1, 3.6);
         let lastZoomReadout = "";
-        const updateZoomReadout = (useTarget = false) => {
+        const updateZoomReadout = () => {
           const readout = document.querySelector("#zoom-readout");
-          const zoomValue = useTarget
-            ? THREE.MathUtils.clamp(uniforms.uZoom.value * gestureZoom.target, 1, 3.6)
-            : effectiveZoom();
+          const zoomValue = THREE.MathUtils.clamp(uniforms.uZoom.value * gestureZoom.target, 1, 3.6);
           const value = zoomValue.toFixed(1) + "×";
           if (readout && value !== lastZoomReadout) {
             readout.textContent = value;
@@ -1333,7 +1331,7 @@
           const baseZoom = Math.max(1, uniforms.uZoom.value);
           const currentZoom = THREE.MathUtils.clamp(baseZoom * gestureZoom.target, baseZoom, 3.6);
           gestureZoom.target = THREE.MathUtils.clamp(currentZoom + delta, baseZoom, 3.6) / baseZoom;
-          updateZoomReadout(true);
+          updateZoomReadout();
           pointer.overCanvas = true;
           pointer.lastInteraction = performance.now() / 1000;
           zoomFocusActive = false;
