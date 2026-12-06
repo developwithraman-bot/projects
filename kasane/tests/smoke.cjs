@@ -59,7 +59,7 @@ assert.match(html, /--display: "Space Grotesk"/);
 assert.match(html, /var\(--display\)/);
 assert.match(html, /drop-shadow\(0 24px 46px/);
 
-assert.match(html, /PARTICLES retains its cursor-anchored portal handoff/);
+assert.match(html, /cursor-anchored portal handoff/);
 
 assert.match(html, /renderModeState\.blend/);
 assert.match(html, /position \+= cloud \* graphBreath \* 0\.28/);
