@@ -93,7 +93,10 @@ const server = http.createServer((req, res) => {
       if (!device.isMobile && supportsHover) {
         const restingSpacing = await jpLine.evaluate(el => getComputedStyle(el).letterSpacing);
         await jpLine.hover({ force:true });
-        await page.waitForTimeout(650);
+        await page.waitForFunction(({ selector, resting }) => {
+          const el = document.querySelector(selector);
+          return el && getComputedStyle(el).letterSpacing !== resting;
+        }, { selector:'.chapter-copy[data-chapter="0"] .chapter-jp', resting:restingSpacing }, { timeout:1400 });
         const hoverSpacing = await jpLine.evaluate(el => getComputedStyle(el).letterSpacing);
         assert.notEqual(hoverSpacing, restingSpacing, "Japanese chapter typography hover did not activate");
         await page.mouse.move(720, 450);
