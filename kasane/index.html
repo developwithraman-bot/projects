@@ -354,7 +354,8 @@
           x: 0, y: 0, worldX: 0, worldY: 0,
           lastX: null, lastY: null, lastTime: 0, velocityX: 0, velocityY: 0,
           smoothVelocityX: 0, smoothVelocityY: 0, overCanvas: false,
-          lastInteraction: -Infinity
+          lastInteraction: -Infinity, dragging: false, dragLastX: 0, dragLastY: 0,
+          panX: 0, panY: 0
         };
         function updatePointer(clientX, clientY, eventTime = performance.now()) {
           if (pointer.lastX !== null && pointer.lastTime > 0) {
@@ -403,7 +404,44 @@
           pointer.overCanvas = event.clientX >= bounds.left && event.clientX <= bounds.right
             && event.clientY >= bounds.top && event.clientY <= bounds.bottom;
           if (pointer.overCanvas) pointer.lastInteraction = performance.now() / 1000;
+
+          if (pointer.dragging) {
+            const viewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
+            const viewWidth = viewHeight * camera.aspect;
+            pointer.panX += ((event.clientX - pointer.dragLastX) / window.innerWidth) * viewWidth;
+            pointer.panY -= ((event.clientY - pointer.dragLastY) / window.innerHeight) * viewHeight;
+            pointer.dragLastX = event.clientX;
+            pointer.dragLastY = event.clientY;
+            const maxPanX = Math.max(0, (3.05 * motion.scale * uniforms.uZoom.value - viewWidth) * 0.5);
+            const maxPanY = Math.max(0, (1.83 * motion.scale * uniforms.uZoom.value - viewHeight) * 0.5);
+            pointer.panX = THREE.MathUtils.clamp(pointer.panX, -maxPanX, maxPanX);
+            pointer.panY = THREE.MathUtils.clamp(pointer.panY, -maxPanY, maxPanY);
+          }
         }, { passive: true });
+        canvas.addEventListener("pointerdown", (event) => {
+          const canPan = event.pointerType === "mouse" || event.pointerType === "pen";
+          if (!canPan || event.button !== 0 || uniforms.uZoom.value < 1.04) return;
+          pointer.dragging = true;
+          pointer.dragLastX = event.clientX;
+          pointer.dragLastY = event.clientY;
+          pointer.lastInteraction = performance.now() / 1000;
+          canvas.setPointerCapture(event.pointerId);
+          document.body.classList.add("image-dragging");
+          event.preventDefault();
+        });
+
+        function stopImageDrag(event) {
+          if (!pointer.dragging) return;
+          pointer.dragging = false;
+          document.body.classList.remove("image-dragging");
+          if (event && canvas.hasPointerCapture(event.pointerId)) {
+            canvas.releasePointerCapture(event.pointerId);
+          }
+        }
+        canvas.addEventListener("pointerup", stopImageDrag);
+        canvas.addEventListener("pointercancel", stopImageDrag);
+        canvas.addEventListener("lostpointercapture", stopImageDrag);
+
         window.addEventListener("pointerleave", () => {
           pointer.overCanvas = false;
         }, { passive: true });
@@ -436,19 +474,33 @@
           const interactionAge = performance.now() / 1000 - pointer.lastInteraction;
           const idleReturn = THREE.MathUtils.smoothstep(interactionAge, 0.85, 2.15);
           const frameFollow = pointer.overCanvas ? 1.0 - idleReturn : 0.0;
+          const zoomPan = THREE.MathUtils.smoothstep(uniforms.uZoom.value, 1.02, 1.2);
+          const maxPanX = Math.max(0, (3.05 * motion.scale * uniforms.uZoom.value - viewWidth) * 0.5);
+          const maxPanY = Math.max(0, (1.83 * motion.scale * uniforms.uZoom.value - viewHeight) * 0.5);
+          pointer.panX = THREE.MathUtils.clamp(pointer.panX, -maxPanX, maxPanX);
+          pointer.panY = THREE.MathUtils.clamp(pointer.panY, -maxPanY, maxPanY);
+          if (uniforms.uZoom.value <= 1.025 && !pointer.dragging) {
+            pointer.panX = 0;
+            pointer.panY = 0;
+          }
+
           const frameTargetX = pointer.x * viewWidth * 0.035 * frameFollow
-            - pointer.smoothVelocityX * viewWidth * 0.0035;
+            - pointer.smoothVelocityX * viewWidth * 0.0035
+            + pointer.panX * zoomPan;
           const frameTargetY = pointer.y * viewHeight * 0.035 * frameFollow
-            + pointer.smoothVelocityY * viewHeight * 0.0035;
-          const frameRate = frameFollow > 0.02 ? 2.6 : 1.65;
+            + pointer.smoothVelocityY * viewHeight * 0.0035
+            + pointer.panY * zoomPan;
+          const frameRate = pointer.dragging ? 8.0 : (frameFollow > 0.02 ? 2.6 : 1.65);
           const frameEase = 1.0 - Math.exp(-frameRate * frameDelta);
           particles.position.x += (frameTargetX - particles.position.x) * frameEase;
           particles.position.y += (frameTargetY - particles.position.y) * frameEase;
 
-          // Velocity-driven parallax: the image leans against the cursor sweep,
-          // with a small capped angle and a damped return to the scroll pose.
-          const cursorTiltY = THREE.MathUtils.clamp(-pointer.smoothVelocityX * 0.082, -0.105, 0.105);
-          const cursorTiltX = THREE.MathUtils.clamp(pointer.smoothVelocityY * 0.042, -0.065, 0.065);
+          // The image tilts opposite to the cursor's position: left pulls the
+          // image's yaw right, and right pulls it left. The motion is subtle and
+          // returns smoothly to neutral when the pointer leaves the image.
+          const cursorPresence = pointer.overCanvas ? 1.0 : 0.0;
+          const cursorTiltY = THREE.MathUtils.clamp(-pointer.x * 0.036 * cursorPresence, -0.036, 0.036);
+          const cursorTiltX = THREE.MathUtils.clamp(pointer.y * 0.024 * cursorPresence, -0.024, 0.024);
           const transformEase = 1.0 - Math.exp(-3.2 * frameDelta);
           particles.rotation.x += (motion.tiltX + cursorTiltX - particles.rotation.x) * transformEase;
           particles.rotation.y += (motion.tiltY + cursorTiltY - particles.rotation.y) * transformEase;
@@ -517,9 +569,9 @@
           // Four chapters, each with its own local zoom range. A transition is a
           // reversible portal: the next image appears compactly under the cursor,
           // unfolds into the frame, then becomes the next world to explore.
-          const chapterZoom = 1.68;
-          const zoomInDuration = 2.75;
-          const zoomOutDuration = 2.55;
+          const chapterZoom = 1.5;
+          const zoomInDuration = 2.55;
+          const zoomOutDuration = 3.05;
           const chapterDuration = 5.7;
 
           // Begin with the first image fully framed and ready to explore.
