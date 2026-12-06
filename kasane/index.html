@@ -722,8 +722,8 @@
       .chapter-copy .chapter-description { display:none; }
     }
 
-    /* Final mobile composition: clean art edges, light typography depth,
-       and a dedicated upper-side chapter index that never collides with copy. */
+    /* Final mobile composition: clean art edges, quiet typography depth,
+       and a bottom-edge chapter index clear of the editorial copy. */
     @media (max-width:700px) {
       #image-world::after { content:none !important; display:none !important; border:0 !important; }
       .editorial-world { perspective:none !important; transform-style:flat !important; }
@@ -739,35 +739,49 @@
         50% { translate:0 -2px; }
       }
       .editorial-grain { opacity:.035; }
+      .jp-note-popover {
+        width:min(224px,calc(100vw - 36px));
+        max-height:min(150px,calc(100dvh - 24px));
+        overflow:auto; overscroll-behavior:contain;
+        padding:10px 12px 11px;
+        -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+        box-shadow:0 8px 24px rgba(0,0,0,.12);
+      }
+      .jp-note-kicker { margin-bottom:6px; font-size:6px; }
+      .jp-note-title { margin-bottom:4px; font-size:12px; line-height:1.4; }
+      .jp-note-meaning { font-size:9px; line-height:1.55; }
+      .jp-note-popover::after { inset:-5px; }
       .scene-rail {
-        left:12px !important; right:auto !important;
-        top:calc(88px + env(safe-area-inset-top)) !important; bottom:auto !important;
-        display:flex !important; flex-direction:column !important;
-        align-items:flex-start !important; gap:3px !important;
-        padding:5px 4px !important; transform:none !important;
-        border-left:1px solid var(--paper-18);
-        background:linear-gradient(90deg,var(--panel-bg),transparent);
+        left:14px !important; right:auto !important;
+        top:auto !important; bottom:calc(12px + env(safe-area-inset-bottom)) !important;
+        display:flex !important; flex-direction:row !important;
+        align-items:center !important; gap:3px !important;
+        padding:7px 8px 6px !important; transform:none !important;
+        border-left:0; border-top:1px solid var(--paper-18);
+        background:linear-gradient(180deg,var(--panel-bg),transparent);
         -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
       }
       .scene-rail::before {
-        content:"INDEX" !important; display:block !important; margin:0 0 2px 3px;
+        content:"INDEX" !important; display:block !important; margin:0 7px 0 0;
         color:var(--paper-38); font:6px/1 var(--mono); letter-spacing:.13em;
       }
-      .scene-rail::after {
-        content:"SCROLL" !important; display:block !important; margin:5px 0 0 3px;
-        writing-mode:vertical-rl; color:var(--paper-38);
-        font:6px/1 var(--mono); letter-spacing:.13em;
-      }
+      .scene-rail::after { content:none !important; display:none !important; }
       .scene-rail button {
-        min-width:24px !important; width:25px !important; height:21px !important;
-        padding:0 0 0 5px !important; border-left:1px solid var(--paper-18);
-        text-align:left; font-size:7px; line-height:1;
+        min-width:23px !important; width:23px !important; height:22px !important;
+        padding:0 !important; border-left:0; border-bottom:1px solid var(--paper-18);
+        text-align:center; font-size:7px; line-height:1;
       }
+      .scene-rail button[aria-current="step"] { border-bottom-color:var(--accent); }
       .scroll-hint { display:none !important; }
     }
     @media (max-width:360px) and (orientation:portrait) {
-      .scene-rail { left:7px !important; top:calc(82px + env(safe-area-inset-top)) !important; gap:2px !important; }
-      .scene-rail button { width:22px !important; min-width:22px !important; height:20px !important; }
+      .scene-rail {
+        left:8px !important; top:auto !important;
+        bottom:calc(10px + env(safe-area-inset-bottom)) !important;
+        gap:2px !important; padding:6px !important;
+      }
+      .scene-rail::before { margin-right:4px; }
+      .scene-rail button { width:21px !important; min-width:21px !important; height:20px !important; }
     }
 
   </style>
@@ -1104,7 +1118,7 @@
           powerPreference: "low-power"
         });
         const isMobile = matchMedia("(max-width: 700px), (pointer: coarse)").matches;
-        const pixelRatioCap = isMobile ? 0.84 : 1.15;
+        const pixelRatioCap = isMobile ? 0.84 : 1.25;
         const mobileTextureMaxEdge = 1024;
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelRatioCap));
         renderer.setClearColor(activeTheme === "light" ? 0xf2efe8 : 0x000000, 1);
@@ -1363,7 +1377,7 @@
         });
 
         // Increase point sampling by roughly one third without an excessive mobile GPU load.
-        const grid = isMobile ? { x: 144, y: 86 } : { x: 306, y: 184 };
+        const grid = isMobile ? { x: 144, y: 86 } : { x: 316, y: 190 };
         const geometry = new THREE.PlaneGeometry(3.05, 1.83, grid.x, grid.y);
         const particles = new THREE.Points(geometry, material);
         scene.add(particles);
@@ -1372,9 +1386,10 @@
         const textures = await Promise.all(imagePaths.map((path) => new Promise((resolve, reject) => {
           loader.load(path, (texture) => {
             texture.colorSpace = THREE.SRGBColorSpace;
-            texture.minFilter = THREE.LinearFilter;
+            texture.minFilter = isMobile ? THREE.LinearFilter : THREE.LinearMipmapLinearFilter;
             texture.magFilter = THREE.LinearFilter;
-            texture.generateMipmaps = false;
+            texture.generateMipmaps = !isMobile;
+            texture.anisotropy = isMobile ? 1 : Math.min(4, renderer.capabilities.getMaxAnisotropy());
             if (isMobile) {
               const sourceImage = texture.image;
               const sourceWidth = sourceImage.naturalWidth || sourceImage.width;
@@ -1534,7 +1549,7 @@
             const normalized = THREE.MathUtils.clamp(Math.abs(deadZoned) / 28, 0, 1);
             // Keep device tilt as a quiet hint of depth; the zoom and image
             // transform remain the primary motion language.
-            return Math.sign(deadZoned) * Math.pow(normalized, 1.08) * (isMobile ? 0.045 : 0.09);
+            return Math.sign(deadZoned) * Math.pow(normalized, 1.08) * (isMobile ? 0.065 : 0.09);
           };
           sensorTilt.targetY = sensorResponse(horizontal);
           sensorTilt.targetX = sensorResponse(vertical);
@@ -1905,7 +1920,7 @@
           // like a physical plane staying aligned with the viewer's changing angle.
           // Translation and rotation share the same direction; neither is cursor-locked.
           const cursorPresence = pointer.overCanvas ? 1.0 : 0.0;
-          const cursorTiltLimit = isMobile ? 0.012 : 0.035;
+          const cursorTiltLimit = isMobile ? 0.018 : 0.035;
           const cursorTiltY = THREE.MathUtils.clamp(pointer.x * cursorTiltLimit * cursorPresence, -cursorTiltLimit, cursorTiltLimit);
           const cursorTiltX = THREE.MathUtils.clamp(pointer.y * cursorTiltLimit * cursorPresence, -cursorTiltLimit, cursorTiltLimit);
           const sensorEase = 1.0 - Math.exp(-7.2 * frameDelta);
