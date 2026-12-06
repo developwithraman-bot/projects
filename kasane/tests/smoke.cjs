@@ -46,6 +46,10 @@ assert.match(html, /role="group" aria-label="Artwork rendering mode"/);
 assert.match(html, /uParticleMorph/);
 assert.match(html, /function syncArtworkPhotos\(\)/);
 assert.match(html, /async function setRenderMode\(nextMode\)/);
+assert.match(html, /const chapterGraph = gatherBlend \* \(1 - unfoldBlend\)/);
+assert.match(html, /uniforms\.uParticleMorph\.value > 0\.015/);
+assert.match(html, /PARTICLES stays a graph/);
+
 assert.match(html, /renderModeState\.blend/);
 assert.match(html, /position \+= cloud \* graphBreath \* 0\.28/);
 assert.match(html, /photoState\.style\.opacity = String\(solidBlend/);
