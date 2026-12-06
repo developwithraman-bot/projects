@@ -44,6 +44,15 @@ const server = http.createServer((req, res) => {
       assert.equal(await page.locator("#recenter-view").count(), 1, device.name + ": RECENTER control missing");
       assert.equal(await page.getByText("DOUBLE TAP TO RECENTER", { exact:true }).count(), 0, device.name + ": obsolete double-tap instruction is still visible");
       assert.equal(await page.locator("#theme-toggle").isVisible(), true, device.name + ": theme toggle missing");
+      const progressRail = await page.locator(".chapter-index").boundingBox();
+      const progressTrack = await page.locator(".chapter-progress-track").boundingBox();
+      assert.ok(progressRail && progressRail.x >= 0 && progressRail.x < device.viewport.width * 0.08
+        && progressRail.y > device.viewport.height * 0.2 && progressRail.y + progressRail.height < device.viewport.height * 0.82,
+        device.name + ": scroll progress should be a slim fixed side rail " + JSON.stringify(progressRail));
+      assert.ok(progressTrack && progressTrack.width <= 2 && progressTrack.height >= 78,
+        device.name + ": vertical scroll progress track should remain thin and legible " + JSON.stringify(progressTrack));
+      assert.equal(await page.locator(".chapter-index").evaluate(el => !!el.closest("#image-world")), false,
+        device.name + ": scroll progress must stay outside the transforming artwork plane");
       const japaneseTargets = page.locator(".chapter-jp,.world-kanji,.world-whisper strong,.world-poem,.world-coordinate,.archive-jp");
       assert.ok(await japaneseTargets.count() >= 20, device.name + ": expected all Japanese editorial annotations to be interactive");
       assert.equal(await japaneseTargets.evaluateAll(nodes => nodes.every(el => el.classList.contains("jp-interactive") && el.hasAttribute("tabindex"))), true, device.name + ": Japanese text glow/focus interaction was not installed consistently");
@@ -140,6 +149,8 @@ const server = http.createServer((req, res) => {
       const scrollSpan = Math.max(1, pinSpacerHeight - device.viewport.height);
       await page.evaluate(distance => window.scrollTo(0, distance), scrollSpan * 0.085);
       await page.waitForTimeout(4700);
+      const globalProgressTransform = await page.locator("#chapter-progress-fill").evaluate(el => el.style.transform);
+      assert.match(globalProgressTransform, /scaleY\\(/, device.name + ": scroll progress should fill vertically from the top");
       const zoomInScale = await page.locator("#image-world").evaluate(el => {
         const match = el.style.transform.match(/scale\(([-0-9.]+)\)/);
         return match ? Number(match[1]) : 1;
@@ -179,6 +190,16 @@ const server = http.createServer((req, res) => {
         const editorialBleedAllowance = device.isMobile ? 1 : 4;
         assert.ok(copyBounds.left >= -editorialBleedAllowance && copyBounds.right <= device.viewport.width + 1, device.name + ": chapter copy is clipped horizontally beyond its intended editorial bleed " + JSON.stringify(copyBounds));
         assert.ok(copyBounds.top >= -1 && copyBounds.bottom <= device.viewport.height + 1, device.name + ": chapter copy is clipped vertically " + JSON.stringify(copyBounds));
+        if (index === 1) {
+          const sideProgress = await page.locator(".chapter-index").boundingBox();
+          const progressRight = sideProgress ? sideProgress.x + sideProgress.width : 0;
+          const progressBottom = sideProgress ? sideProgress.y + sideProgress.height : 0;
+          const overlapsChapterTwo = !!sideProgress && sideProgress.x < copyBounds.right
+            && progressRight > copyBounds.left && sideProgress.y < copyBounds.bottom
+            && progressBottom > copyBounds.top;
+          assert.equal(overlapsChapterTwo, false,
+            device.name + ": side progress rail must not overlap chapter two copy " + JSON.stringify({sideProgress,copyBounds}));
+        }
         if (device.isMobile && device.viewport.width < device.viewport.height && index === 1) {
           const railBounds = await page.locator(".scene-rail").boundingBox();
           const railRight = railBounds ? railBounds.x + railBounds.width : 0;
