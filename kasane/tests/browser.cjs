@@ -156,8 +156,8 @@ const server = http.createServer((req, res) => {
       assert.ok(pageThreeTitle.scrollWidth <= pageThreeTitle.clientWidth + 1, device.name + ": page three title is clipped " + JSON.stringify(pageThreeTitle));
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), device.name + ": page has horizontal overflow");
 
-      await page.locator("#theme-toggle").click();
       const darkTextColor = await page.locator(".chapter-copy[data-chapter=\"0\"] .chapter-title").evaluate(el => getComputedStyle(el).color);
+      await page.locator("#theme-toggle").click();
       assert.equal(await page.locator("body").getAttribute("data-theme"), "light", device.name + ": light theme toggle failed");
       const lightTextColor = await page.locator(".chapter-copy[data-chapter=\"0\"] .chapter-title").evaluate(el => getComputedStyle(el).color);
       assert.notEqual(lightTextColor, darkTextColor, device.name + ": light mode must recolor the white editorial text");
