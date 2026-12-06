@@ -42,6 +42,13 @@ assert.ok(html.includes("vec3 portalSeed = cursorAnchor + basePosition * 0.115")
 assert.match(html, /const focusU = THREE\.MathUtils\.clamp/);
 assert.match(html, /const focusV = THREE\.MathUtils\.clamp/);
 assert.match(html, /const focusEase = overImage \? 0\.12 : 0\.018/);
+assert.match(html, /lastInteraction: -Infinity/);
+assert.match(html, /pointer\.lastInteraction = performance\.now\(\) \/ 1000/);
+assert.match(html, /const idleReturn = THREE\.MathUtils\.smoothstep\(interactionAge, 0\.72, 1\.9\)/);
+assert.match(html, /particles\.position\.x \+= \(frameTargetX - particles\.position\.x\) \* frameEase/);
+assert.match(html, /particles\.position\.y \+= \(frameTargetY - particles\.position\.y\) \* frameEase/);
+assert.match(html, /imageCenterX = \(particles\.position\.x \* 2 \/ viewWidth\)/);
+assert.match(html, /pointer\.worldX = \(pointer\.x \* viewWidth \* 0\.5 - particles\.position\.x\)/);
 assert.match(html, /window\.addEventListener\("pointermove"/);
 assert.match(html, /function updatePointer\([\s\S]*?const viewWidth = viewHeight \* camera\.aspect/);
 assert.match(html, /window\.addEventListener\("pointerleave"/);
