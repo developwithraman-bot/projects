@@ -23,7 +23,7 @@ assert.match(html, /const chapterDuration = 5\.7/);
 assert.match(html, /const transitionDuration = 3\.35/);
 assert.ok(html.includes("duration: 1.25"));
 assert.ok(html.includes("duration: 2.55"));
-assert.match(html, /Capture the pointer\x27s actual image-space coordinate at zoom start/);
+assert.match(html, /Resolve the pointer against the transformed particle plane/);
 assert.match(html, /cursorProjection = projectionMatrix \* modelViewMatrix/);
 assert.match(html, /position\.xy \+= vec2\(radialDirection\.x \/ uAspect, radialDirection\.y\)/);
 assert.match(html, /float influence = exp\(-distanceToCursor \* distanceToCursor \* 23\.0\)/);
