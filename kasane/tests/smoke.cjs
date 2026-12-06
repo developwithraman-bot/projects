@@ -113,7 +113,7 @@ assert.match(html, /textPaletteBlend \+= \(imageBlend - textPaletteBlend\) \* pa
 assert.match(html, /syncArtworkPhotos\(frameDelta\)/);
 assert.match(html, /let syncArtworkTextPalette = null/);
 assert.match(html, /syncArtworkTextPalette\(fromIndex, toIndex, textPaletteBlend\)/);
-assert.match(html, /const chapterPaletteColors = \[\s*new THREE\.Color\("#91a8bd"\),\s*new THREE\.Color\("#d5a06b"\),\s*new THREE\.Color\("#e0784d"\),\s*new THREE\.Color\("#c7cbd0"\)\s*\]/);
+assert.match(html, /const chapterPaletteColors = \[\s*new THREE\.Color\("#91a8bd"\),\s*new THREE\.Color\("#d5a06b"\),\s*new THREE\.Color\("#e0784d"\),\s*new THREE\.Color\("#aebdca"\)\s*\]/);
 assert.match(html, /mixedChapterColor\.copy\(fromColor\)\.lerp\(toColor, THREE\.MathUtils\.clamp\(blend, 0, 1\)\)/);
 assert.match(html, /mixedChapterColor\.convertLinearToSRGB\(\)/);
 assert.match(html, /const red = \(mixedChapterColor\.r \* 255\)\.toFixed\(2\)/);
