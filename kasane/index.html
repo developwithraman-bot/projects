@@ -1276,10 +1276,13 @@
             const accent = "rgb(" + red + "," + green + "," + blue + ")";
             const accentSoft = "rgba(" + red + "," + green + "," + blue + ",.2)";
             if (accent !== lastChapterAccent) {
+              document.documentElement.style.setProperty("--accent", accent);
               editorialWorldElement.style.setProperty("--accent", accent);
+              progressFill.style.backgroundColor = accent;
               lastChapterAccent = accent;
             }
             if (accentSoft !== lastChapterAccentSoft) {
+              document.documentElement.style.setProperty("--accent-soft", accentSoft);
               editorialWorldElement.style.setProperty("--accent-soft", accentSoft);
               lastChapterAccentSoft = accentSoft;
             }
@@ -1333,7 +1336,9 @@
           function goToChapter(index) {
             const trigger = sequence.scrollTrigger;
             if (!trigger) return;
-            const chapterTime = index * chapterDuration + 0.7;
+            const chapterStart = getChapterStart(index);
+            const chapterEnd = getChapterEnd(index, sequence.duration());
+            const chapterTime = chapterStart + Math.min(0.7, (chapterEnd - chapterStart) * 0.25);
             const progress = THREE.MathUtils.clamp(chapterTime / sequence.duration(), 0, 0.999);
             trigger.scroll(trigger.start + (trigger.end - trigger.start) * progress);
             setArchiveChapter(index);
@@ -1411,6 +1416,21 @@
           const zoomInDuration = 2.9;
           const zoomOutDuration = 4.45;
           const chapterDuration = 7.6;
+          const chapterTransitionOffset = 2.3;
+
+          function getChapterStart(index) {
+            return index === 0 ? 0 : (index - 1) * chapterDuration + chapterTransitionOffset;
+          }
+          function getChapterEnd(index, totalDuration) {
+            if (index === 0) return chapterTransitionOffset;
+            if (index === 3) return totalDuration;
+            return index * chapterDuration + chapterTransitionOffset;
+          }
+          function getChapterProgress(time, index, totalDuration) {
+            const start = getChapterStart(index);
+            const end = getChapterEnd(index, totalDuration);
+            return THREE.MathUtils.clamp((time - start) / Math.max(0.001, end - start), 0, 1);
+          }
 
           const sequence = gsap.timeline({
             defaults: { ease: "none" },
@@ -1428,10 +1448,9 @@
                 startRenderLoop();
                 const time = self.progress * sequence.duration();
                 const activeChapter = THREE.MathUtils.clamp(
-                  Math.floor((time + chapterDuration - 2.3) / chapterDuration), 0, 3
+                  Math.floor((time + chapterDuration - chapterTransitionOffset) / chapterDuration), 0, 3
                 );
-                const chapterStart = activeChapter === 0 ? 0 : (activeChapter - 1) * chapterDuration + 2.3;
-                const localProgress = THREE.MathUtils.clamp((time - chapterStart) / chapterDuration, 0, 1);
+                const localProgress = getChapterProgress(time, activeChapter, sequence.duration());
                 if (activeChapter !== activeChapterLast) {
                   activeChapterLast = activeChapter;
                   setArchiveChapter(activeChapter);
@@ -1460,7 +1479,7 @@
           });
           setChapterPalette(0);
           chapterGroups.forEach((elements, index) => {
-            const start = index === 0 ? 0 : (index - 1) * chapterDuration + 2.3;
+            const start = getChapterStart(index);
             if (index > 0) {
               sequence.to(chapterGroups[index - 1], {
                 autoAlpha:0, y:-14, z:-55, rotateY:-5,
@@ -1498,7 +1517,7 @@
 
           for (let index = 0; index < 3; index += 1) {
             const chapterAt = index * chapterDuration;
-            const portalAt = chapterAt + 2.3;
+            const portalAt = chapterAt + chapterTransitionOffset;
             const nextAt = chapterAt + chapterDuration;
             const zoomOutAt = nextAt - zoomOutDuration;
 
