@@ -197,7 +197,7 @@ assert.match(html, /function installJapaneseHoverMotion\(\)/);
 assert.match(html, /--jp-x/);
 assert.match(html, /\.jp-glyph/);
 assert.ok(html.includes('.chapter-copy[data-chapter="2"] .chapter-title'), "Chapter 03 title must have a dedicated responsive fit rule");
-assert.ok(html.includes("max-width:19ch; font-size:clamp(22px,5.45vw,30px)"), "Chapter 03 heading must fit on narrow screens");
+assert.match(html, /\.chapter-copy\[data-chapter="2"\] \.chapter-title \{ max-width:18ch; \}/, "Chapter 03 heading must fit on narrow screens");
 assert.match(html, /sensorResponse\(horizontal\)/);
 assert.match(html, /sensorResponse\(vertical\)/);
 assert.match(html, /sensorTilt\.y \* viewWidth \* 0\.44/);
