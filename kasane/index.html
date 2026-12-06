@@ -1332,15 +1332,6 @@
           pointer.lastInteraction = performance.now() / 1000;
           startRenderLoop();
           if (event.pointerType === "touch") {
-            const tapNow = performance.now();
-            const tapDistance = Math.hypot(event.clientX - lastTouchTap.x, event.clientY - lastTouchTap.y);
-            if (touchPointers.size === 0 && tapNow - lastTouchTap.time < 340 && tapDistance < 42) {
-              lastTouchTap.time = 0;
-              event.preventDefault();
-              recenterArtwork();
-              return;
-            }
-            lastTouchTap = { time:tapNow, x:event.clientX, y:event.clientY };
             touchPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
             canvas.setPointerCapture(event.pointerId);
             const pair = touchPair();
@@ -1405,8 +1396,12 @@
         window.addEventListener("blur", () => {
           pointer.overCanvas = false;
         });
-        // Desktop double-click mirrors the phone double-tap recenter gesture.
-        canvas.addEventListener("dblclick", (event) => {
+        // Desktop double-click mirrors the phone double-tap gesture on the artwork surface.
+        document.addEventListener("dblclick", (event) => {
+          if (event.target.closest("button,a,.scene-rail,.explore-controls,.archive-toggle")) return;
+          const bounds = canvas.getBoundingClientRect();
+          if (event.clientX < bounds.left || event.clientX > bounds.right ||
+              event.clientY < bounds.top || event.clientY > bounds.bottom) return;
           event.preventDefault();
           recenterArtwork();
         });
@@ -1882,6 +1877,27 @@
             startRenderLoop();
           }
           let lastTouchTap = { time:0, x:0, y:0 };
+          // Capture before the canvas drag handler so a second tap is not mistaken for a pan.
+          document.addEventListener("pointerdown", (event) => {
+            if (event.pointerType !== "touch") return;
+            if (event.target.closest("button,a,.scene-rail,.explore-controls,.archive-toggle")) {
+              lastTouchTap.time = 0;
+              return;
+            }
+            const bounds = canvas.getBoundingClientRect();
+            if (event.clientX < bounds.left || event.clientX > bounds.right ||
+                event.clientY < bounds.top || event.clientY > bounds.bottom) return;
+            const tapNow = performance.now();
+            const tapDistance = Math.hypot(event.clientX - lastTouchTap.x, event.clientY - lastTouchTap.y);
+            if (touchPointers.size === 0 && tapNow - lastTouchTap.time < 340 && tapDistance < 42) {
+              lastTouchTap.time = 0;
+              event.preventDefault();
+              event.stopPropagation();
+              recenterArtwork();
+              return;
+            }
+            lastTouchTap = { time:tapNow, x:event.clientX, y:event.clientY };
+          }, { capture:true, passive:false });
           document.querySelector("#share-scene").addEventListener("click", async () => {
             const sceneUrl = location.origin + location.pathname + location.search + "#work-" + String(activeChapter + 1).padStart(2, "0");
             try {
