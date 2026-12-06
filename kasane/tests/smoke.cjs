@@ -36,7 +36,7 @@ assert.match(html, /imageWorld\.style\.transform =/);
 assert.match(html, /const chapterGroups = \[0, 1, 2, 3\]/);
 assert.match(html, /風の声を、聴く。/);
 assert.match(html, /夕暮れは、夢の入口。/);
-assert.match(html, /すべては、星になる。/);
+assert.match(html, /光は、また始まる。/);
 assert.match(html, /gsap\.timeline/);
 assert.match(html, /ScrollTrigger/);
 assert.match(html, /function render\(\)/);
