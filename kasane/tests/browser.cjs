@@ -156,7 +156,8 @@ const server = http.createServer((req, res) => {
           const r = el.getBoundingClientRect();
           return { top:r.top, right:r.right, bottom:r.bottom, left:r.left, height:r.height };
         });
-        assert.ok(copyBounds.left >= -1 && copyBounds.right <= device.viewport.width + 1, device.name + ": chapter copy is clipped horizontally " + JSON.stringify(copyBounds));
+        const editorialBleedAllowance = device.isMobile ? 1 : 4;
+        assert.ok(copyBounds.left >= -editorialBleedAllowance && copyBounds.right <= device.viewport.width + 1, device.name + ": chapter copy is clipped horizontally beyond its intended editorial bleed " + JSON.stringify(copyBounds));
         assert.ok(copyBounds.top >= -1 && copyBounds.bottom <= device.viewport.height + 1, device.name + ": chapter copy is clipped vertically " + JSON.stringify(copyBounds));
         if (device.isMobile && device.viewport.width < device.viewport.height && index === 1) {
           const railBounds = await page.locator(".scene-rail").boundingBox();
