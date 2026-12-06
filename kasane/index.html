@@ -444,7 +444,7 @@
       "./photos/silueta-azul-v20261005.webp",
       "./photos/retrato-ambar-v20261005.webp",
       "./photos/silueta-naranja-v20261005.webp",
-      "./photos/esfera-cobalto-v20261005.webp"
+      "./photos/yin-yang-study.jpg"
     ];
 
     const canvas = document.querySelector("#particles");
@@ -702,7 +702,8 @@
           blending: THREE.NormalBlending
         });
 
-        const grid = isMobile ? { x: 126, y: 76 } : { x: 268, y: 160 };
+        // Increase point sampling by roughly one third without an excessive mobile GPU load.
+        const grid = isMobile ? { x: 144, y: 86 } : { x: 306, y: 184 };
         const geometry = new THREE.PlaneGeometry(3.05, 1.83, grid.x, grid.y);
         const particles = new THREE.Points(geometry, material);
         scene.add(particles);
@@ -1292,7 +1293,7 @@
             new THREE.Color("#91a8bd"),
             new THREE.Color("#d5a06b"),
             new THREE.Color("#e0784d"),
-            new THREE.Color("#83add8")
+            new THREE.Color("#c7cbd0")
           ];
           const mixedChapterColor = new THREE.Color();
           const editorialWorldElement = document.querySelector(".editorial-world");
@@ -1349,7 +1350,7 @@
             { title:"The Quiet Between", jp:"青い夢 · 静かな森", meta:"01 / BLUE STUDY", copy:"A study in stillness. Blue tones and softened edges hold a quiet space where the smallest movement becomes visible." },
             { title:"A Memory of Summer", jp:"夕焼け · 遠い夏", meta:"02 / AMBER STUDY", copy:"An amber recollection of late summer. Warm light lingers at the edge of the frame, turning an ordinary moment into something remembered." },
             { title:"The Unfamiliar Path", jp:"朱の風 · 命の灯", meta:"03 / VERMILION STUDY", copy:"A vivid passage through the unknown. Vermilion accents suggest curiosity, motion and the courage to follow a new direction." },
-            { title:"Where Light Begins", jp:"光の庭 · ひかりの記憶", meta:"04 / HIKARI STUDY", copy:"A quiet field of light opens in the dark. Pale gold and soft illumination turn the final study into a moment of renewal." }
+            { title:"The Quiet Balance", jp:"陰陽 · 静けさの均衡", meta:"04 / YIN–YANG STUDY", copy:"Two opposing forms share one continuous circle. Light and shadow meet in a quiet study of balance, duality and interdependence." }
           ];
           let activeChapter = 0;
           const archivePanel = document.querySelector("#archive-panel");
