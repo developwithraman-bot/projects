@@ -218,10 +218,10 @@
       box-shadow:0 12px 38px rgba(0,0,0,.12);
       opacity:0; visibility:hidden; transform:translate3d(-50%,8px,0) scale(.985);
       transform-origin:50% 100%; pointer-events:none;
-      transition:opacity 340ms cubic-bezier(.22,1,.36,1),
-        transform 420ms cubic-bezier(.16,1,.3,1),
-        left 280ms cubic-bezier(.22,1,.36,1),
-        top 280ms cubic-bezier(.22,1,.36,1),visibility 340ms;
+      transition:opacity 440ms cubic-bezier(.22,1,.36,1),
+        transform 560ms cubic-bezier(.16,1,.3,1),
+        left 360ms cubic-bezier(.22,1,.36,1),
+        top 360ms cubic-bezier(.22,1,.36,1),visibility 440ms;
       will-change:opacity,transform;
     }
     .jp-note-popover[data-side="below"]:not([data-open="true"]) {
@@ -230,7 +230,7 @@
     }
     .jp-note-popover[data-open="true"] {
       opacity:1; visibility:visible; transform:translate3d(-50%,0,0) scale(1);
-      animation:jp-note-materialize 520ms cubic-bezier(.16,1,.3,1) both;
+      animation:jp-note-materialize 680ms cubic-bezier(.16,1,.3,1) both;
     }
     /* A restrained burst of tiny flecks gives the note a particle-assembly feel.
        It is CSS-only, short-lived, and never adds a render-loop workload. */
@@ -238,25 +238,32 @@
       content:""; position:absolute; inset:-7px; pointer-events:none;
       opacity:0; border-radius:inherit;
       background:
-        radial-gradient(circle at 8% 24%,var(--accent) 0 1px,transparent 1.7px),
-        radial-gradient(circle at 91% 18%,var(--paper-72) 0 1px,transparent 1.8px),
-        radial-gradient(circle at 18% 88%,var(--accent) 0 1px,transparent 1.7px),
-        radial-gradient(circle at 84% 82%,var(--paper-72) 0 1px,transparent 1.8px),
-        radial-gradient(circle at 52% 4%,var(--accent) 0 1px,transparent 1.7px);
-      transform:scale(.94) translate3d(0,5px,0);
+        radial-gradient(circle at 4% 22%,var(--accent) 0 1.25px,transparent 1.9px),
+        radial-gradient(circle at 14% 72%,var(--paper-72) 0 1px,transparent 1.8px),
+        radial-gradient(circle at 27% 8%,var(--accent) 0 1px,transparent 1.8px),
+        radial-gradient(circle at 42% 96%,var(--paper-72) 0 1.2px,transparent 2px),
+        radial-gradient(circle at 57% 3%,var(--accent) 0 1.15px,transparent 1.9px),
+        radial-gradient(circle at 73% 91%,var(--paper-72) 0 1px,transparent 1.8px),
+        radial-gradient(circle at 88% 24%,var(--accent) 0 1.25px,transparent 1.9px),
+        radial-gradient(circle at 97% 68%,var(--paper-72) 0 1px,transparent 1.8px),
+        radial-gradient(circle at 52% 48%,var(--accent) 0 .8px,transparent 1.6px);
+      transform:scale(.9) translate3d(0,7px,0);
+      filter:blur(.25px);
     }
     .jp-note-popover[data-open="true"]::after {
-      animation:jp-note-particles 560ms cubic-bezier(.16,1,.3,1) both;
+      animation:jp-note-particles 760ms cubic-bezier(.16,1,.3,1) both;
     }
     @keyframes jp-note-materialize {
-      0% { filter:blur(2px); clip-path:inset(9% 4% 7% 4%); transform:translate3d(-50%,7px,0) scale(.975) skewX(-.7deg); }
-      42% { filter:blur(.35px); clip-path:inset(1% 0 2% 0); transform:translate3d(-50%,-1px,0) scale(1.006); }
+      0% { filter:blur(2.8px); clip-path:inset(13% 7% 11% 5%); transform:translate3d(-50%,10px,0) scale(.965) skewX(-1deg); }
+      38% { filter:blur(.7px); clip-path:inset(2% 1% 3% 1%); transform:translate3d(-50%,-2px,0) scale(1.008); }
+      72% { filter:blur(.12px); clip-path:inset(0); transform:translate3d(-50%,1px,0) scale(.998); }
       100% { filter:blur(0); clip-path:inset(0); transform:translate3d(-50%,0,0) scale(1); }
     }
     @keyframes jp-note-particles {
-      0% { opacity:0; transform:scale(.94) translate3d(0,5px,0); }
-      24% { opacity:.48; }
-      100% { opacity:0; transform:scale(1.035) translate3d(0,-5px,0); }
+      0% { opacity:0; transform:scale(.88) translate3d(0,8px,0); filter:blur(1px); }
+      22% { opacity:.72; }
+      58% { opacity:.46; transform:scale(1.02) translate3d(0,-2px,0); filter:blur(0); }
+      100% { opacity:0; transform:scale(1.12) translate3d(0,-9px,0); filter:blur(.5px); }
     }
     @media (prefers-reduced-motion:reduce) {
       .jp-note-popover[data-open="true"],.jp-note-popover[data-open="true"]::after { animation:none; }
@@ -2021,7 +2028,7 @@
             // or wheel. The master timeline alone controls copy, zoom and portal.
             chapterNavigationTween = gsap.to(chapterScrollState, {
               y:destination,
-              duration:isMobile ? 1.28 : 1.48,
+              duration:isMobile ? 1.9 : 2.15,
               ease:"power2.inOut",
               overwrite:true,
               onUpdate:() => {
@@ -2058,7 +2065,7 @@
             // This makes recenter visibly travel back to 1.0× instead of only
             // changing the pan position or snapping the zoom readout.
             gsap.to(gestureZoom, {
-              target:fullFrameGestureZoom, duration:0.88, ease:"power3.out",
+              target:fullFrameGestureZoom, duration:1.55, ease:"power2.inOut",
               overwrite:true,
               onUpdate:() => { updateZoomReadout(); startRenderLoop(); }
             });
@@ -2070,7 +2077,7 @@
             pointer.lastInteraction = performance.now() / 1000;
             zoomFocusTargetX = 0.5;
             zoomFocusTargetY = 0.5;
-            gsap.to(pointer, { panX:0, panY:0, duration:0.92, ease:"power3.out", overwrite:true });
+            gsap.to(pointer, { panX:0, panY:0, duration:1.6, ease:"power2.inOut", overwrite:true });
             document.body.classList.remove("image-dragging");
             updateZoomReadout();
             startRenderLoop();
@@ -2092,8 +2099,8 @@
           });
           let activeChapterLast = 0;
           const chapterZoom = 2.15;
-          const chapterDuration = 7.6;
-          const zoomInDuration = 3.15;
+          const chapterDuration = 8.8;
+          const zoomInDuration = 3.35;
           // Leave a short settled beat at full magnification before returning.
           // Both tweens control the same uniform, so their ranges must not overlap.
           const zoomOutDuration = chapterDuration - zoomInDuration - 0.1;
@@ -2132,8 +2139,8 @@
             scrollTrigger: {
               trigger: "#experience",
               start: "top top",
-              end: () => `+=${Math.round(window.innerHeight * (isMobile ? 7.15 : 6.85))}`,
-              scrub:isMobile ? 0.42 : 0.58,
+              end: () => `+=${Math.round(window.innerHeight * (isMobile ? 8.35 : 8.05))}`,
+              scrub:isMobile ? 0.82 : 0.96,
               pin:true,
               pinSpacing:true,
               anticipatePin:1,
@@ -2181,7 +2188,7 @@
               // Both chapter groups fade on the same beat, eliminating the
               // long period where outgoing and incoming captions overlap.
               sequence.to(chapterGroups[index - 1], {
-                autoAlpha:0, duration:1.46, ease:"sine.inOut", stagger:.025
+                autoAlpha:0, duration:1.9, ease:"sine.inOut", stagger:.025
               }, copyHandoffAt);
               sequence.to(elements, {
                 autoAlpha:1, duration:1.46, ease:"sine.inOut", stagger:.025
@@ -2231,17 +2238,17 @@
             const spatialRoutes = [[-0.075,0.035],[0.075,-0.045],[-0.055,-0.06],[0.065,0.04]];
             const [routeX, routeY] = spatialRoutes[index];
             sequence.to(motion, {
-              travelX:routeX, travelY:routeY, duration:2.0, ease:"power2.inOut"
+              travelX:routeX, travelY:routeY, duration:2.75, ease:"power2.inOut"
             }, portalAt + 0.08);
             sequence.to(motion, {
-              travelX:0, travelY:0, duration:1.95, ease:"power3.out"
+              travelX:0, travelY:0, duration:2.55, ease:"power2.inOut"
             }, portalAt + 1.78);
 
             sequence.to(motion, {
               tiltX: index % 2 === 0 ? 0.052 : -0.048,
               tiltY: index % 2 === 0 ? -0.072 : 0.068,
               roll: index % 2 === 0 ? -0.011 : 0.011,
-              duration: 2.7,
+              duration: 3.5,
               ease: "sine.inOut"
             }, chapterAt + 0.12);
 
@@ -2256,16 +2263,16 @@
             // independent; only the image's portal origin is cursor-anchored.
             sequence.to(uniforms.uProgress, {
               value: 1,
-              duration: 4.25,
-              ease: "power2.inOut"
+              duration: 5.15,
+              ease: "sine.inOut"
             }, portalAt);
 
             // Phase two: after the new image has gathered beneath the cursor,
             // unfold it outward from that exact point into its full frame.
             sequence.to(uniforms.uPortal, {
               value: 1,
-              duration: 4.65,
-              ease: "power2.inOut"
+              duration: 5.7,
+              ease: "sine.inOut"
             }, portalAt + 0.78);
 
             // The new image now owns the scene at its own full-frame scale.
