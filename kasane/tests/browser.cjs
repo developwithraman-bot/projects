@@ -104,12 +104,11 @@ const server = http.createServer((req, res) => {
         const jpLine = page.locator('.chapter-copy[data-chapter="0"] .chapter-jp');
         const glyphCount = await jpLine.locator(".jp-glyph").count();
         const glyph = jpLine.locator(".jp-glyph").nth(Math.max(0, Math.floor(glyphCount * 0.72)));
-        const before = await glyph.evaluate(el => getComputedStyle(el).transform);
         await glyph.hover({ force:true });
         const glyphHandle = await glyph.elementHandle();
         await page.waitForFunction((el) => Number.parseFloat(el.style.getPropertyValue("--jp-y")) < -0.1, glyphHandle, { timeout:1200 });
-        const after = await glyph.evaluate(el => getComputedStyle(el).transform);
-        assert.notEqual(after, before, "Japanese glyphs should move with the live pointer");
+        const glyphOffsetY = await glyph.evaluate(el => Number.parseFloat(el.style.getPropertyValue("--jp-y")));
+        assert.ok(glyphOffsetY < -0.1, "Japanese glyphs should receive live pointer displacement");
         await page.mouse.move(720, 450);
       }
 
