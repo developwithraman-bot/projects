@@ -39,9 +39,8 @@
       width: 100%;
       height: 100%;
       opacity: 0;
-      transition: opacity 1300ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: none;
       outline: 0;
-      touch-action: pan-y;
       touch-action: pan-y;
     }
     body.ready #particles { opacity: 1; }
@@ -591,12 +590,12 @@
               + vec2(flow.x / uAspect, flow.y);
             position.z += influence * (0.022 + velocityMagnitude * 0.012) + ripple * 0.55;
 
-            position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.018 * particleMorph;
-            position.z += sin(uv.x * 18.0 + uTime * 0.22) * cos(uv.y * 13.0) * 0.012 * particleMorph;
-            position.z += arm * 0.045 * particleMorph;
+            position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.028 * particleMorph;
+            position.z += sin(uv.x * 18.0 + uTime * 0.22) * cos(uv.y * 13.0) * 0.018 * particleMorph;
+            position.z += arm * 0.065 * particleMorph;
 
             float graphBreath = sin(particleMorph * 3.14159265);
-            position += cloud * graphBreath * 0.2;
+            position += cloud * graphBreath * 0.28;
             position = mix(solidPosition, position, smoothstep(0.0, 1.0, particleMorph));
 
             vColor = color.rgb * (1.04 + arm * 0.12 * particleMorph);
@@ -720,6 +719,7 @@
           pointer.y = (0.5 - clientY / window.innerHeight) * 2;
         }
         const clock = new THREE.Clock();
+        let modeRequestId = 0;
         const gestureZoom = { value: 1, target: 1 };
         const touchPointers = new Map();
         const renderModeState = { blend: 0 };
@@ -1135,9 +1135,11 @@
           async function setRenderMode(nextMode) {
             if (nextMode !== "solid" && nextMode !== "particles") return;
             if (nextMode === renderMode && !modeTransitioning) return;
+            const requestId = ++modeRequestId;
             if (modeTween) modeTween.kill();
             modeTransitioning = true;
             if (nextMode === "solid") await prepareSolidArtwork();
+            if (requestId !== modeRequestId) return;
             renderMode = nextMode;
             updateModeControls(nextMode);
             startRenderLoop();
@@ -1147,6 +1149,7 @@
               ease:"power2.inOut",
               overwrite:true,
               onComplete:() => {
+                if (requestId !== modeRequestId) return;
                 renderModeState.blend = nextMode === "solid" ? 1 : 0;
                 modeTransitioning = false;
                 modeTween = null;
