@@ -59,6 +59,15 @@ assert.match(html, /Space\+Grotesk/);
 assert.match(html, /--display: "Space Grotesk"/);
 assert.match(html, /var\(--display\)/);
 assert.match(html, /drop-shadow\(0 24px 46px/);
+assert.match(html, /@keyframes kasane-text-float/);
+assert.match(html, /@keyframes kasane-number-arrive/);
+assert.match(html, /setActiveChapterMotion\(index\)/);
+assert.match(html, /chapter-copy\.is-active > \.chapter-title/);
+assert.match(html, /scene-rail button\[aria-current="step"\]::after/);
+assert.match(html, /duration: 2\.82/);
+assert.match(html, /duration: 3\.08/);
+assert.match(html, /const zoomOutDuration = 4\.05/);
+assert.match(html, /prefers-reduced-motion: reduce/);
 
 assert.match(html, /cursor-anchored portal handoff/);
 
