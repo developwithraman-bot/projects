@@ -136,12 +136,20 @@ const server = http.createServer((req, res) => {
       }));
       assert.ok(rapidCopy.opacity > 0.8 && rapidCopy.visibility === "visible", device.name + ": rapid navigation left chapter text hidden " + JSON.stringify(rapidCopy));
       assert.ok(rapidCopy.scrollWidth <= rapidCopy.clientWidth + 1, device.name + ": chapter text overflows its own layout box " + JSON.stringify(rapidCopy));
+      if (device.isMobile && device.viewport.width < device.viewport.height) {
+        const textBounds = await page.locator('.chapter-copy[data-chapter="2"]').boundingBox();
+        const artworkBounds = await page.locator("#image-world").boundingBox();
+        assert.ok(textBounds.bottom < artworkBounds.y + 18, device.name + ": chapter three copy overlaps the main artwork " + JSON.stringify({textBounds,artworkBounds}));
+      }
       const pageThreeTitle = await page.locator('.chapter-copy[data-chapter="2"] .chapter-title').evaluate(el => ({ scrollWidth:el.scrollWidth, clientWidth:el.clientWidth }));
       assert.ok(pageThreeTitle.scrollWidth <= pageThreeTitle.clientWidth + 1, device.name + ": page three title is clipped " + JSON.stringify(pageThreeTitle));
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), device.name + ": page has horizontal overflow");
 
       await page.locator("#theme-toggle").click();
+      const darkTextColor = await page.locator(".chapter-copy[data-chapter=\"0\"] .chapter-title").evaluate(el => getComputedStyle(el).color);
       assert.equal(await page.locator("body").getAttribute("data-theme"), "light", device.name + ": light theme toggle failed");
+      const lightTextColor = await page.locator(".chapter-copy[data-chapter=\"0\"] .chapter-title").evaluate(el => getComputedStyle(el).color);
+      assert.notEqual(lightTextColor, darkTextColor, device.name + ": light mode must recolor the white editorial text");
       await page.locator("#theme-toggle").click();
       assert.equal(await page.locator("body").getAttribute("data-theme"), "dark", device.name + ": dark theme toggle failed");
       await page.locator("#mode-solid").click();
