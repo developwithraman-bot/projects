@@ -48,6 +48,11 @@ const server = http.createServer((req, res) => {
       assert.ok(await japaneseTargets.count() >= 20, device.name + ": expected all Japanese editorial annotations to be interactive");
       assert.equal(await japaneseTargets.evaluateAll(nodes => nodes.every(el => el.classList.contains("jp-interactive") && el.hasAttribute("tabindex"))), true, device.name + ": Japanese text glow/focus interaction was not installed consistently");
       assert.ok(await page.locator(".world-coordinate .jp-glyph").count() > 0, device.name + ": Japanese field-note characters were not included in the glyph interaction");
+      await page.locator(".chapter-copy[data-chapter='0'] .chapter-jp").click();
+      await page.waitForFunction(() => document.querySelector("#jp-note-popover")?.dataset.open === "true", { timeout:1200 });
+      assert.equal((await page.locator("#jp-note-meaning").textContent()).trim(), "Listen to the voice of the wind.", device.name + ": Japanese text click did not reveal its language note");
+      await page.locator("#experience").click({ position:{x:8,y:8} });
+      assert.equal(await page.locator("#jp-note-popover").getAttribute("aria-hidden"), "true", device.name + ": language note did not dismiss on outside click");
       const finalArtworkAspect = await page.evaluate(async () => {
         const image = new Image();
         image.src = "./photos/escultura-orbital-v20261005.webp";
