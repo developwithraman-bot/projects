@@ -620,7 +620,7 @@
 
             // The particle positions follow the exact same handoff curve.
             // Scatter is a restrained pulse, not an independently animated state.
-            float cloudEnvelope = sin(imageBlend * 3.14159265) * 0.12;
+            float cloudEnvelope = sin(imageBlend * 3.14159265) * 0.22;
             vec3 solidPosition = mix(zoomPosition, destination, imageBlend) + cloud * cloudEnvelope;
             vec3 position = solidPosition;
             float particleMorph = clamp(uParticleMorph, 0.0, 1.0);
@@ -649,12 +649,12 @@
               + vec2(flow.x / uAspect, flow.y);
             position.z += influence * (0.022 + velocityMagnitude * 0.012) + ripple * 0.55;
 
-            position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.028 * particleMorph;
-            position.z += sin(uv.x * 18.0 + uTime * 0.22) * cos(uv.y * 13.0) * 0.018 * particleMorph;
+            position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.036 * particleMorph;
+            position.z += sin(uv.x * 18.0 + uTime * 0.22) * cos(uv.y * 13.0) * 0.024 * particleMorph;
             position.z += arm * 0.065 * particleMorph;
 
             float graphBreath = sin(particleMorph * 3.14159265);
-            position += cloud * graphBreath * 0.28;
+            position += cloud * graphBreath * 0.42;
             position = mix(solidPosition, position, smoothstep(0.0, 1.0, particleMorph));
 
             vColor = color.rgb * (1.04 + arm * 0.12 * particleMorph);
@@ -1585,7 +1585,7 @@
             // independent; only the image's portal origin is cursor-anchored.
             sequence.to(uniforms.uProgress, {
               value: 1,
-              duration: 3.15,
+              duration: 3.55,
               ease: "power2.inOut"
             }, portalAt);
 
@@ -1593,9 +1593,9 @@
             // unfold it outward from that exact point into its full frame.
             sequence.to(uniforms.uPortal, {
               value: 1,
-              duration: 3.45,
+              duration: 3.9,
               ease: "power2.inOut"
-            }, portalAt + 0.68);
+            }, portalAt + 0.78);
 
             // The new image now owns the scene at its own full-frame scale.
             // This reset is hidden inside the portal handoff and is reversible.
