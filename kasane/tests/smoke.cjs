@@ -383,4 +383,10 @@ assert.match(html, /imageWorld\.style\.width = \(3\.05 \* motion\.scale/);
 assert.match(html, /if \(reducedMotion \|\| coarsePointer\) return/);
 assert.doesNotMatch(html, /lenis@1\.3\.11/);
 
+
+assert.match(html, /const stateOpacity = String\(solidBlend/);
+assert.match(html, /if \(photoState\.style\.opacity !== stateOpacity\)/);
+assert.match(html, /if \(photoIncoming\.style\.opacity !== incomingOpacity\)/);
+assert.match(html, /if \(canvas\.style\.opacity !== canvasOpacity\)/);
+
 console.log("KASANE particle scene smoke test passed");
