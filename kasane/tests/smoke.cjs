@@ -53,7 +53,7 @@ assert.match(html, /PARTICLES stays a graph/);
 assert.match(html, /renderModeState\.blend/);
 assert.match(html, /position \+= cloud \* graphBreath \* 0\.28/);
 assert.match(html, /photoState\.style\.opacity = String\(solidBlend/);
-assert.match(html, /if \(renderMode === "particles" \|\| modeTransitioning\) renderer\.render\(scene, camera\)/);
+assert.match(html, /renderMode === "particles" \|\| modeTransitioning \|\| uniforms\.uParticleMorph\.value > 0\.015/);
 assert.match(html, /modeRequestId/);
 assert.doesNotMatch(html, /id="zoom-reset"/);
 assert.doesNotMatch(html, /returnToPhotoState/);
