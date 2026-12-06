@@ -246,7 +246,7 @@
             // Each incoming image first exists as a compact portal centred at the
             // actual screen-space cursor, then unfolds into the focused image-space.
             vec3 cursorAnchor = vec3(uCursorX, uCursorY, 0.0);
-            vec3 portalSeed = cursorAnchor + basePosition * 0.115;
+            vec3 portalSeed = cursorAnchor + (basePosition - focusPosition) * 0.115;
             // The incoming image inherits the selected coordinate as its origin.
             // Its own image centre is deliberately irrelevant to this handoff.
             vec3 portalOpen = basePosition - focusPosition;
