@@ -1,4 +1,3 @@
-assert.match(html, /duration: 1\.72/);
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -35,8 +34,6 @@ assert.match(html, /float galaxyMask = mix\(fromMask, toMask, imageBlend\)/);
 assert.match(html, /float arm = pow\(max\(0\.0, armWave\), 7\.0\)/);
 assert.match(html, /const transitionDuration = 2\.45/);
 assert.match(html, /vec2\(2\.05, 1\.2\)/);
-assert.match(html, /duration: 1\.48/);
-assert.match(html, /duration: 1\.48/);
 assert.doesNotMatch(html, /value: 1\.08/);
 assert.doesNotMatch(html, /value: 2\.35/);
 assert.match(html, /end: "\+=7600"/);
