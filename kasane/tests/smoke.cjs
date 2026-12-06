@@ -46,7 +46,7 @@ assert.match(html, /imageWidth = \(3\.05 \* motion\.scale\)/);
 assert.match(html, /pointer\.velocityX/);
 assert.match(html, /pointer\.smoothVelocityX/);
 assert.match(html, /uPointerU/);
-assert.match(html, /uPointerV/);
+assert.match(html, /uPointerV/);\nassert.match(html, /cursorProjection = projectionMatrix \\* modelViewMatrix/);\nassert.match(html, /screenDelta = cursorProjection\\.xy \\/ cursorProjection\\.w - vec2\\(uPointerX, uPointerY\\)/);
 assert.match(html, /float cursorField = exp\(-cursorDistance \* 24\.0\)/);
 assert.match(html, /position\.xy \+= \(cursorDirection \* 0\.105 \+ cursorTangent \* 0\.018\) \* cursorField/);
 assert.match(html, /pointer\.u - 0\.5\) \* 0\.84/);
