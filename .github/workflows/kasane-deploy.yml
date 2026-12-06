@@ -28,6 +28,7 @@ jobs:
           mkdir -p public
           cp index.html public/index.html
           cp -R photos public/photos
+          cp ../hikari-luz-v20261005.webp public/photos/hikari-luz-v20261005.webp
       - name: Explain missing Cloudflare credentials
         if: ${{ env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == '' }}
         run: echo "::notice::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID as repository Actions secrets, then run this workflow again."
