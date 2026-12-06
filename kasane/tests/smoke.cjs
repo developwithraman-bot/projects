@@ -144,7 +144,7 @@ assert.match(html, /object-fit:contain/);
 assert.doesNotMatch(html, /object-fit:fill/);
 assert.match(html, /uTextureAspect/);
 assert.match(html, /uniforms\.uTextureAspect\.value\.set/);
-assert.match(html, /const frameAspect = 3\.05 \/ 1\.83/);
+assert.match(html, /frameAspect = 3\.05 \/ 1\.83/);
 assert.match(html, /float visibleWidth = imageAspect \/ frameAspect/);
 assert.match(html, /float visibleHeight = frameAspect \/ imageAspect/);
 const chapterProgressSource = html.match(/function getChapterStart\(index\) \{[\s\S]*?function getChapterProgress\(time, index, totalDuration\) \{[\s\S]*?\n          \}/);
