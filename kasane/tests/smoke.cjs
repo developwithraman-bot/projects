@@ -31,8 +31,8 @@ assert.match(html, /particleModeButton\.addEventListener\("click", \(\) => setRe
 assert.match(html, /solidModeButton\.addEventListener\("click", \(\) => setRenderMode\("solid"\)\)/);
 assert.match(html, /renderModeState\.blend = damp\(renderModeState\.blend, renderModeTarget, 3\.2, frameDelta\)/);
 assert.match(html, /Math\\.abs\\(renderModeState\\.blend - renderModeTarget\\) < 0\\.0005/);
-assert.match(html, /const modeTransitioning = Math\\.abs\\(renderModeState\\.blend - renderModeTarget\\) > 0\\.0005/);
-assert.match(html, /renderMode === "particles" \\|\\| modeTransitioning \\|\\| uniforms\\.uProgress\\.value > 0\\.001/);
+assert.match(html, /const modeTransitioning = Math\.abs\(renderModeState\.blend - renderModeTarget\) > 0\.0005/);
+assert.match(html, /renderMode === "particles" \|\| modeTransitioning \|\| uniforms\.uProgress\.value > 0\.001/);
 assert.match(html, /04 \/ YIN–YANG STUDY/);
 assert.match(html, /The Quiet Balance/);
 assert.match(html, /yin-yang-study\.jpg/);
