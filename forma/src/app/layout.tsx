@@ -2,19 +2,15 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "dear you ♡ — a little corner of love",
-  description: "A tiny pink corner of the internet, made with love, teddy bears and little surprises.",
+  title: "miles apart, close at heart ♡",
+  description: "A little sunshine-filled storybook, with hugs and love sent across the miles.",
   openGraph: {
-    title: "dear you ♡ — a little corner of love",
-    description: "A little website to remind you how very loved you are.",
+    title: "miles apart, close at heart ♡",
+    description: "A little storybook for someone very loved.",
     type: "website",
   },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return (
-    <html lang="en">
-      <body>{children}</body>
-    </html>
-  );
+  return <html lang="en"><body>{children}</body></html>;
 }
