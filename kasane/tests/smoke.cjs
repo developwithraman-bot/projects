@@ -34,7 +34,7 @@ assert.match(html, /cursor-core/);
 assert.match(html, /vec3 portalOpen = basePosition/);
 assert.ok(html.includes("vec3 portalSeed = cursorAnchor + basePosition * 0.115"));
 assert.match(html, /const focusU = pointer\.u/);
-assert.match(html, /float influence = exp\(-distanceToCursor \* distanceToCursor \* 13\.5\)/);
+assert.match(html, /float brushInfluence = exp\(-dot\(brushDelta, brushDelta\) \* 19\.0\)/);
 assert.doesNotMatch(html, /cursor-stroke|cursorDistance/);
 assert.match(html, /cursor-pressed/);
 assert.match(html, /const grid = isMobile \? \{ x: 190, y: 114 \}/);
