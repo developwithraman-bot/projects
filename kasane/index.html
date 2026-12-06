@@ -112,6 +112,13 @@
       font: 500 18px/1 var(--jp); letter-spacing: -.08em; color: var(--paper);
       border-right: 1px solid var(--paper-28); padding-right: 11px;
     }
+    .brand-name { color: var(--paper-92); }
+    .brand-ne {
+      color: var(--brand-ne);
+      transition: color 680ms cubic-bezier(.22,1,.36,1);
+    }
+    body[data-theme="light"] { --brand-ne: #a34f3d; }
+    body:not([data-theme="light"]) { --brand-ne: #91a8bd; }
     .brand-sub { color: var(--paper-42); font-size: 8px; letter-spacing: .14em; margin-left: 3px; }
     .edition {
       position: absolute; top: clamp(25px,4.4vh,50px); right: clamp(22px,4.2vw,64px);
@@ -532,7 +539,7 @@
     <canvas id="particles" aria-hidden="true"></canvas>
     <img id="still" src="./photos/silueta-azul-v20261005.webp" alt="">
     <div class="editorial-world" aria-label="KASANE interactive visual archive">
-      <div class="brand-lockup"><span class="brand-mark">重ね</span><span>KASANE <span class="brand-sub">/ INTERACTIVE VISUAL ARCHIVE</span></span></div>
+      <div class="brand-lockup"><span class="brand-mark">重ね</span><span class="brand-name">KASA<span class="brand-ne">NE</span> <span class="brand-sub">/ INTERACTIVE VISUAL ARCHIVE</span></span></div>
       <div class="edition">FOUR VISUAL STUDIES<span>FORM / LIGHT / MEMORY</span></div>
       <div id="image-world">
         <img id="photo-state" alt="" decoding="async" draggable="false">
