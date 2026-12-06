@@ -23,7 +23,7 @@ assert.match(html, /uZoom/);
 assert.match(html, /PerspectiveCamera/);
 assert.match(html, /depthShape = \(luminance - 0\.42\) \* 0\.24/);
 assert.match(html, /vec3 destination = mix\(portalSeed, portalOpen/);
-assert.match(html, /vec3 zoomPosition = \(basePosition - focusPosition\) \* uZoom/);
+assert.match(html, /float focusPull = smoothstep\(1\.0, 1\.92, uZoom\)/);
 assert.match(html, /uCursorX/);
 assert.match(html, /pointer\.worldX/);
 assert.match(html, /const chapterZoom = 1\.92/);
