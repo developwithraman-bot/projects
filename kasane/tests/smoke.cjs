@@ -27,7 +27,7 @@ assert.match(html, /uPointerVelocityY/);
 assert.match(html, /id="custom-cursor"/);
 assert.match(html, /cursor-stroke/);
 assert.match(html, /cursor-core/);
-assert.match(html, /float cursorField = exp\\(-abs\\(along\\) \* 23\.0 - abs\\(across\\) \* 48\.0\\)/);
+assert.match(html, /float cursorField = exp\(-abs\(along\) \* 23\.0 - abs\(across\) \* 48\.0\)/);
 assert.doesNotMatch(html, /cursor-ring|cursor-dot|cursorDistance/);
 assert.match(html, /cursor-pressed/);
 assert.match(html, /const grid = isMobile \? \{ x: 190, y: 114 \}/);
