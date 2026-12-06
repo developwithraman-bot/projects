@@ -1620,6 +1620,7 @@
             // overwriting the selected chapter while the handoff is in progress.
             // On completion, the scroll timeline is committed to the exact same frame,
             // keeping the visual and numbered navigation states in sync.
+            // This is the final source checkpoint before the deployment smoke run.
             uniforms.uFrom.value = currentIndex;
             uniforms.uTo.value = targetIndex;
             uniforms.uProgress.value = 0;
