@@ -466,7 +466,8 @@
           powerPreference: "low-power"
         });
         const isMobile = matchMedia("(max-width: 700px), (pointer: coarse)").matches;
-        const pixelRatioCap = isMobile ? 0.92 : 1.15;
+        const pixelRatioCap = isMobile ? 0.84 : 1.15;
+        const mobileTextureMaxEdge = 1024;
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelRatioCap));
         renderer.setClearColor(0x000000, 1);
         renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -691,7 +692,7 @@
           blending: THREE.NormalBlending
         });
 
-        const grid = isMobile ? { x: 118, y: 70 } : { x: 226, y: 136 };
+        const grid = isMobile ? { x: 108, y: 64 } : { x: 226, y: 136 };
         const geometry = new THREE.PlaneGeometry(3.05, 1.83, grid.x, grid.y);
         const particles = new THREE.Points(geometry, material);
         scene.add(particles);
@@ -703,6 +704,25 @@
             texture.minFilter = THREE.LinearFilter;
             texture.magFilter = THREE.LinearFilter;
             texture.generateMipmaps = false;
+            if (isMobile) {
+              const sourceImage = texture.image;
+              const sourceWidth = sourceImage.naturalWidth || sourceImage.width;
+              const sourceHeight = sourceImage.naturalHeight || sourceImage.height;
+              const resizeScale = Math.min(1, mobileTextureMaxEdge / Math.max(sourceWidth, sourceHeight));
+              if (resizeScale < 1) {
+                const resizedImage = document.createElement("canvas");
+                resizedImage.width = Math.max(1, Math.round(sourceWidth * resizeScale));
+                resizedImage.height = Math.max(1, Math.round(sourceHeight * resizeScale));
+                const resizeContext = resizedImage.getContext("2d", { alpha: false });
+                if (resizeContext) {
+                  resizeContext.imageSmoothingEnabled = true;
+                  resizeContext.imageSmoothingQuality = "high";
+                  resizeContext.drawImage(sourceImage, 0, 0, resizedImage.width, resizedImage.height);
+                  texture.image = resizedImage;
+                  texture.needsUpdate = true;
+                }
+              }
+            }
             resolve(texture);
           }, undefined, reject);
         })));
@@ -854,11 +874,10 @@
           const baseZoom = Math.max(1, uniforms.uZoom.value);
           const currentZoom = THREE.MathUtils.clamp(baseZoom * gestureZoom.target, baseZoom, 3.6);
           gestureZoom.target = THREE.MathUtils.clamp(currentZoom + delta, baseZoom, 3.6) / baseZoom;
-          pointer.x = 0;
-          pointer.y = 0;
           pointer.overCanvas = true;
           pointer.lastInteraction = performance.now() / 1000;
           zoomFocusActive = false;
+          startRenderLoop();
         }
         function touchPair() {
           const values = [...touchPointers.values()];
@@ -911,8 +930,15 @@
             pointer.panX = THREE.MathUtils.clamp(pointer.panX, -maxPanX, maxPanX);
             pointer.panY = THREE.MathUtils.clamp(pointer.panY, -maxPanY, maxPanY);
           }
+          startRenderLoop();
         }, { passive: true });
         canvas.addEventListener("pointerdown", (event) => {
+          // Capture the contact point immediately; a stationary first tap must
+          // still define the next zoom origin before any pointermove occurs.
+          updatePointer(event.clientX, event.clientY, event.timeStamp);
+          pointer.overCanvas = true;
+          pointer.lastInteraction = performance.now() / 1000;
+          startRenderLoop();
           if (event.pointerType === "touch") {
             touchPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
             canvas.setPointerCapture(event.pointerId);
@@ -975,6 +1001,7 @@
           window.scrollTo({ top: 0, behavior: "smooth" });
         });
         let rafId = 0;
+        let scrollMotionUntil = 0;
         function render() {
           const frameDelta = Math.min(clock.getDelta(), 0.05);
           uniforms.uTime.value = clock.elapsedTime;
@@ -1090,10 +1117,13 @@
           if (renderMode === "particles" || modeTransitioning || uniforms.uParticleMorph.value > 0.015 || uniforms.uProgress.value > 0.001) {
             syncArtworkPhotos();
           }
-          if (renderMode === "particles" || modeTransitioning || uniforms.uParticleMorph.value > 0.015) {
-            renderer.render(scene, camera);
-          }
-          rafId = requestAnimationFrame(render);
+          const webglActive = renderMode === "particles" || modeTransitioning || uniforms.uParticleMorph.value > 0.015;
+          if (webglActive) renderer.render(scene, camera);
+          const keepRenderLoop = webglActive
+            || uniforms.uProgress.value > 0.001
+            || interactionAge < 2.35
+            || performance.now() < scrollMotionUntil;
+          rafId = keepRenderLoop ? requestAnimationFrame(render) : 0;
         }
         function startRenderLoop() {
           if (!rafId && !document.hidden) {
@@ -1326,6 +1356,8 @@
               pinType: isMobile ? "fixed" : undefined,
               invalidateOnRefresh: true,
               onUpdate: (self) => {
+                scrollMotionUntil = performance.now() + (isMobile ? 2550 : 3750);
+                startRenderLoop();
                 const time = self.progress * sequence.duration();
                 const activeChapter = THREE.MathUtils.clamp(
                   Math.floor((time + chapterDuration - 2.3) / chapterDuration), 0, 3
