@@ -393,31 +393,37 @@
           // Keep the projection stable while the image framing follows the cursor.
           camera.position.set(0, 0, 5.8 + Math.sin(cinematicTime * 0.19) * 0.025);
           camera.lookAt(0, 0, 0);
-          uniforms.uPointerX.value += (pointer.x - uniforms.uPointerX.value) * 0.24;
-          uniforms.uPointerY.value += (pointer.y - uniforms.uPointerY.value) * 0.24;
-          pointer.velocityX *= 0.91;
-          pointer.velocityY *= 0.91;
-          pointer.smoothVelocityX += (pointer.velocityX - pointer.smoothVelocityX) * 0.22;
-          pointer.smoothVelocityY += (pointer.velocityY - pointer.smoothVelocityY) * 0.22;
-          // The image frame follows the pointer while it is actively moving.
-          // After a short pause, its target glides back to the viewport centre.
+          const pointerEase = 1.0 - Math.exp(-9.0 * frameDelta);
+          uniforms.uPointerX.value += (pointer.x - uniforms.uPointerX.value) * pointerEase;
+          uniforms.uPointerY.value += (pointer.y - uniforms.uPointerY.value) * pointerEase;
+          const velocityFade = Math.exp(-7.0 * frameDelta);
+          pointer.velocityX *= velocityFade;
+          pointer.velocityY *= velocityFade;
+          const velocityEase = 1.0 - Math.exp(-7.5 * frameDelta);
+          pointer.smoothVelocityX += (pointer.velocityX - pointer.smoothVelocityX) * velocityEase;
+          pointer.smoothVelocityY += (pointer.velocityY - pointer.smoothVelocityY) * velocityEase;
+          // Subtle cursor-led parallax: the image only leans a little toward the
+          // cursor's intent. It never locks its centre to the cursor.
+          // After the pointer rests, this small offset eases back to neutral.
           const viewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
           const viewWidth = viewHeight * camera.aspect;
           const interactionAge = performance.now() / 1000 - pointer.lastInteraction;
-          const idleReturn = THREE.MathUtils.smoothstep(interactionAge, 0.72, 1.9);
+          const idleReturn = THREE.MathUtils.smoothstep(interactionAge, 0.85, 2.15);
           const frameFollow = pointer.overCanvas ? 1.0 - idleReturn : 0.0;
-          const frameTargetX = pointer.x * viewWidth * 0.5 * frameFollow;
-          const frameTargetY = pointer.y * viewHeight * 0.5 * frameFollow;
-          const frameRate = frameFollow > 0.02 ? 14.0 : 3.2;
+          const frameTargetX = pointer.x * viewWidth * 0.035 * frameFollow
+            - pointer.smoothVelocityX * viewWidth * 0.0035;
+          const frameTargetY = pointer.y * viewHeight * 0.035 * frameFollow
+            + pointer.smoothVelocityY * viewHeight * 0.0035;
+          const frameRate = frameFollow > 0.02 ? 4.0 : 2.5;
           const frameEase = 1.0 - Math.exp(-frameRate * frameDelta);
           particles.position.x += (frameTargetX - particles.position.x) * frameEase;
           particles.position.y += (frameTargetY - particles.position.y) * frameEase;
 
-          // Recompute the pointer's local coordinates after the camera frame moves.
+          // Keep the cursor's local portal anchor aligned with the gently offset image.
           pointer.worldX = (pointer.x * viewWidth * 0.5 - particles.position.x) / motion.scale;
           pointer.worldY = (pointer.y * viewHeight * 0.5 - particles.position.y) / motion.scale;
 
-          // Test against the currently zoomed image bounds, including the live frame offset.
+          // Test against the currently zoomed image bounds, including the subtle frame offset.
           // The focal point stays pinned while the cursor is over the image,
           // even when the image is enlarged and offset from page centre.
           const zoom = uniforms.uZoom.value;
@@ -438,20 +444,22 @@
           const focusV = THREE.MathUtils.clamp(
             0.5 + (pointer.y - imageCenterY) / (2 * halfImageY * zoom), 0.02, 0.98
           );
-          const focusEase = overImage ? 0.12 : 0.018;
+          const focusEase = overImage ? 0.065 : 0.012;
           uniforms.uFocusX.value += ((overImage ? focusU : 0.5) - uniforms.uFocusX.value) * focusEase;
           uniforms.uFocusY.value += ((overImage ? focusV : 0.5) - uniforms.uFocusY.value) * focusEase;
 
-          uniforms.uCursorX.value += (pointer.worldX - uniforms.uCursorX.value) * 0.18;
-          uniforms.uCursorY.value += (pointer.worldY - uniforms.uCursorY.value) * 0.18;
+          const portalEase = 1.0 - Math.exp(-7.0 * frameDelta);
+          uniforms.uCursorX.value += (pointer.worldX - uniforms.uCursorX.value) * portalEase;
+          uniforms.uCursorY.value += (pointer.worldY - uniforms.uCursorY.value) * portalEase;
           // Velocity-driven parallax: the image leans against the cursor sweep,
           // with a small capped angle and a damped return to the scroll pose.
           const cursorTiltY = THREE.MathUtils.clamp(-pointer.smoothVelocityX * 0.082, -0.105, 0.105);
           const cursorTiltX = THREE.MathUtils.clamp(pointer.smoothVelocityY * 0.042, -0.065, 0.065);
-          particles.rotation.x += (motion.tiltX + cursorTiltX - particles.rotation.x) * 0.055;
-          particles.rotation.y += (motion.tiltY + cursorTiltY - particles.rotation.y) * 0.055;
-          particles.rotation.z += (motion.roll - particles.rotation.z) * 0.045;
-          particles.scale.setScalar(particles.scale.x + (motion.scale - particles.scale.x) * 0.045);
+          const transformEase = 1.0 - Math.exp(-4.0 * frameDelta);
+          particles.rotation.x += (motion.tiltX + cursorTiltX - particles.rotation.x) * transformEase;
+          particles.rotation.y += (motion.tiltY + cursorTiltY - particles.rotation.y) * transformEase;
+          particles.rotation.z += (motion.roll - particles.rotation.z) * transformEase;
+          particles.scale.setScalar(particles.scale.x + (motion.scale - particles.scale.x) * transformEase);
           renderer.render(scene, camera);
           rafId = requestAnimationFrame(render);
         }
@@ -466,7 +474,7 @@
               trigger: "#experience",
               start: "top top",
               end: () => `+=${Math.round(window.innerHeight * (isMobile ? 9.5 : 8.5))}`,
-              scrub: isMobile ? 1.05 : 1.65,
+              scrub: isMobile ? 1.25 : 1.9,
               pin: true,
               anticipatePin: isMobile ? 0 : 1,
               pinType: isMobile ? "fixed" : undefined,
@@ -478,8 +486,8 @@
           // reversible portal: the next image appears compactly under the cursor,
           // unfolds into the frame, then becomes the next world to explore.
           const chapterZoom = 3.6;
-          const transitionDuration = 2.95;
-          const chapterDuration = 5.45;
+          const transitionDuration = 3.15;
+          const chapterDuration = 5.7;
 
           // Begin with the first image fully framed and ready to explore.
           sequence.set(uniforms.uFrom, { value: 0 }, 0);
@@ -490,14 +498,14 @@
 
           for (let index = 0; index < 3; index += 1) {
             const chapterAt = index * chapterDuration;
-            const portalAt = chapterAt + 2.2;
+            const portalAt = chapterAt + 2.3;
             const nextAt = chapterAt + chapterDuration;
 
             // Explore the current image. Reversing this portion zooms back out
             // to the complete current image, not to the opening image.
             sequence.to(uniforms.uZoom, {
               value: chapterZoom,
-              duration: 2.0,
+              duration: 2.15,
               ease: "sine.inOut"
             }, chapterAt + 0.08);
 
@@ -523,7 +531,7 @@
 
             sequence.to(uniforms.uPortal, {
               value: 1,
-              duration: 2.45,
+              duration: 2.6,
               ease: "sine.inOut"
             }, portalAt + 0.12);
 
@@ -541,15 +549,15 @@
           const finalChapterAt = 3 * chapterDuration;
           sequence.to(uniforms.uZoom, {
             value: chapterZoom,
-            duration: 2.0,
+            duration: 2.15,
             ease: "sine.inOut"
           }, finalChapterAt + 0.08);
 
           sequence.to(uniforms.uZoom, {
             value: 1,
-            duration: 2.0,
+            duration: 2.15,
             ease: "sine.inOut"
-          }, finalChapterAt + 2.4);
+          }, finalChapterAt + 2.55);
 
           sequence.to(motion, {
             tiltX: 0,
@@ -557,14 +565,14 @@
             roll: 0,
             duration: 1.28,
             ease: "sine.inOut"
-          }, finalChapterAt + 2.4);
+          }, finalChapterAt + 2.55);
 
           let lenis = null;
           // Phones keep native touch scrolling; Lenis can compete with the
           // pinned scrub and swallow vertical gestures on mobile browsers.
           if (window.Lenis && !isMobile) {
             lenis = new Lenis({
-              lerp: 0.075,
+              lerp: 0.06,
               wheelMultiplier: 0.86,
               smoothWheel: true,
               syncTouch: false
