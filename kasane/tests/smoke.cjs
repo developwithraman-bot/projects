@@ -26,15 +26,21 @@ assert.match(html, /風の声を、聴く。/);
 assert.match(html, /夕暮れは、夢の入口。/);
 assert.match(html, /すべては、星になる。/);
 assert.doesNotMatch(html, /orbit-type|orbit-path|<circle cx=/);
+assert.match(html, /const chapterLayouts = \[/);
+assert.match(html, /arrivalVectors = \[/);
+assert.match(html, /exitVectors = \[/);
+assert.match(html, /Dividing by the zoom keeps the first movement/);
+assert.match(html, /duration:zoomOutDuration, ease:"power2.inOut"/);
+
 
 assert.match(html, /float imageBlend = smoothstep\(0\.02, 0\.98, uProgress\)/);
 assert.ok(html.includes("vec3 focusPosition = vec3((uFocusX - 0.5) * 3.05, (uFocusY - 0.5) * 1.83, 0.0)"));
 assert.ok(html.includes("- focusPosition * (uZoom - 1.0)"));
 assert.match(html, /vec3 destination = mix\(portalSeed, portalOpen/);
-assert.ok(html.includes("const chapterZoom = 2.35"));
+assert.ok(html.includes("const chapterZoom = 2.15"));
 assert.match(html, /const chapterDuration = 6\.9/);
 assert.ok(html.includes("const zoomInDuration = 2.75"));
-assert.ok(html.includes("const zoomOutDuration = 3.95"));
+assert.ok(html.includes("const zoomOutDuration = 3.75"));
 assert.ok(html.includes("duration: 1.45"));
 assert.ok(html.includes("duration: 2.9"));
 assert.match(html, /Resolve the pointer against the transformed particle plane/);
