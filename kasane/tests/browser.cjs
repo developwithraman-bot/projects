@@ -62,6 +62,10 @@ const server = http.createServer((req, res) => {
       assert.ok(noteMotion.opacity.split(",").some(value => parseFloat(value) >= 0.3), device.name + ": language note entrance should use a smooth transition");
       assert.ok(noteMotion.animation.includes("jp-note-materialize"), device.name + ": language note should use the subtle particle-materialize entrance");
       assert.ok(noteMotion.rect.left >= 0 && noteMotion.rect.right <= noteMotion.viewportWidth + 1, device.name + ": language note escaped the viewport");
+      if (device.isMobile) {
+        assert.ok(noteMotion.rect.width <= 226, device.name + ": mobile language note should stay compact");
+        assert.ok(noteMotion.rect.height <= 152, device.name + ": mobile language note should not dominate the screen");
+      }
       await jpLine.click({ force:true });
       assert.equal(await page.locator("#jp-note-popover").getAttribute("aria-hidden"), "true", device.name + ": clicking the same Japanese text should close its note");
       await jpLine.click({ force:true });
@@ -79,7 +83,12 @@ const server = http.createServer((req, res) => {
         assert.ok(mobileArtwork.frameDisplay === "none" || mobileArtwork.frameContent === "none", device.name + ": mobile rectangle frame should be removed");
         assert.equal(parseFloat(mobileArtwork.frameBorder), 0, device.name + ": mobile artwork pseudo-frame still has a border");
         const mobileRail = await page.locator(".scene-rail").boundingBox();
-        assert.ok(mobileRail && mobileRail.left >= 0 && mobileRail.top < device.viewport.height * 0.4 && mobileRail.bottom < device.viewport.height * 0.45, device.name + ": scene index should be a compact upper-side rail");
+        assert.ok(mobileRail && mobileRail.left >= 0 && mobileRail.left < device.viewport.width * 0.15
+          && mobileRail.top > device.viewport.height * 0.8 && mobileRail.bottom <= device.viewport.height + 1,
+          device.name + ": scene index should be a compact bottom-left rail");
+        const mobileControls = await page.locator(".explore-controls").boundingBox();
+        assert.ok(mobileControls && (mobileRail.bottom <= mobileControls.top || mobileControls.bottom <= mobileRail.top),
+          device.name + ": chapter index should not overlap zoom and render controls");
         assert.equal(await page.locator(".scroll-hint").isVisible(), false, device.name + ": mobile should use the integrated INDEX/SCROLL rail instead of a separate overlapping hint");
         const mobileDepth = await page.locator(".chapter-copy[data-chapter='0']").evaluate(el => ({
           transform:getComputedStyle(el).transform,
