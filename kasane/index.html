@@ -1359,27 +1359,33 @@
               // Keep the original circle centred on the pointer. Motion adds
               // only a small forward-facing parabolic cap: y = x^2 in the
               // perpendicular axis, fading to zero at both shoulders.
-              float forwardBlend = smoothstep(0.025, 0.24, velocityMagnitude);
+              float forwardBlend = smoothstep(0.018, 0.15, velocityMagnitude);
               vec2 rippleDelta = metricDelta;
               float alongMotion = dot(rippleDelta, velocityDirection);
               float acrossMotion = dot(rippleDelta, vec2(-velocityDirection.y, velocityDirection.x));
-              float parabolaX = clamp(acrossMotion / 0.15, -1.0, 1.0);
+              // A compact x^2 cap grows from the circle's leading hemisphere.
+              // Its narrow width and bounded height keep the overall footprint small.
+              float parabolaX = clamp(acrossMotion / 0.105, -1.0, 1.0);
               float parabolaProfile = max(1.0 - parabolaX * parabolaX, 0.0);
-              float forwardGate = smoothstep(-0.025, 0.075, alongMotion);
-              float parabolicCap = forwardBlend * 0.010 * parabolaProfile * forwardGate;
+              float forwardGate = smoothstep(-0.018, 0.052, alongMotion);
+              float parabolicCap = forwardBlend * 0.026 * parabolaProfile * forwardGate;
               float waveDistance = max(length(rippleDelta) - parabolicCap, 0.0);
               vec2 rippleDirection = length(rippleDelta) > 0.0001
                 ? normalize(rippleDelta)
                 : vec2(0.0);
 
-              float influence = exp(-waveDistance * waveDistance * 23.0) * particleMorph;
-              float radialWave = sin(waveDistance * 31.0 - uTime * 2.35);
-              float ripple = influence * radialWave * 0.038;
-              float pressure = influence * (0.012 + forwardBlend * 0.006);
-              vec2 flow = velocityDirection * influence * forwardBlend * 0.003;
+              // Tighter Gaussian = smaller footprint; stronger impulse = clearer
+              // particle lift and radial pressure without enlarging the ripple.
+              float influence = exp(-waveDistance * waveDistance * 39.0) * particleMorph;
+              float radialWave = sin(waveDistance * 39.0 - uTime * 2.8);
+              float ripple = influence * radialWave * 0.064;
+              float pressure = influence * (0.020 + forwardBlend * 0.014);
+              vec2 flow = velocityDirection * influence * forwardBlend * 0.010;
+              float lateralShear = acrossMotion * influence * forwardBlend * 0.055;
               position.xy += vec2(rippleDirection.x / uAspect, rippleDirection.y) * (ripple + pressure)
-                + vec2(flow.x / uAspect, flow.y);
-              position.z += influence * (0.022 + forwardBlend * 0.008) + ripple * 0.55;
+                + vec2((flow.x - velocityDirection.y * lateralShear) / uAspect,
+                  flow.y + velocityDirection.x * lateralShear);
+              position.z += influence * (0.036 + forwardBlend * 0.024) + ripple * 0.72;
             }
 
             position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.036 * particleMorph;
@@ -2000,7 +2006,7 @@
             "rotateZ(" + particles.rotation.z + "rad) " +
             "scale(" + zoomNow + ")";
 
-          uniforms.uPointerVelocity.value.set(pointer.smoothVelocityX * 0.22, -pointer.smoothVelocityY * 0.22);
+          uniforms.uPointerVelocity.value.set(pointer.smoothVelocityX * 0.34, -pointer.smoothVelocityY * 0.34);
           const zoomingImage = zoomNow > 1.015;
           const portalOpening = uniforms.uPortal.value < 0.995;
           // Ray/plane projection is only needed after pointer input, when a zoom
