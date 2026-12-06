@@ -183,7 +183,7 @@ assert.match(html, /const navigationScrub = trigger\.getTween\(\)/);
 assert.match(html, /let chapterNavigationActive = false/);
 assert.ok(html.includes("if (chapterNavigationActive) return;"));
 assert.ok(html.includes("sequence.progress(targetProgress)"));
-assert.match(html, /if (pendingScrub) pendingScrub.kill()/);
+assert.ok(html.includes("if (pendingScrub) pendingScrub.kill();"));
 assert.match(html, /window\.addEventListener\("wheel", cancelChapterNavigation/);
 assert.match(html, /id="recenter-view"/);
 assert.match(html, /document\.querySelector\("#recenter-view"\)\.addEventListener\("click"/);
