@@ -103,12 +103,12 @@
       try {
         const renderer = new THREE.WebGLRenderer({
           canvas,
-          antialias: true,
+          antialias: false,
           alpha: false,
-          powerPreference: "high-performance"
+          powerPreference: "low-power"
         });
-        const isMobile = matchMedia('(max-width: 700px), (pointer: coarse)').matches;
-        const pixelRatioCap = isMobile ? 1.2 : 1.6;
+        const isMobile = matchMedia("(max-width: 700px), (pointer: coarse)").matches;
+        const pixelRatioCap = isMobile ? 1.0 : 1.35;
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelRatioCap));
         renderer.setClearColor(0x000000, 1);
         renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -117,6 +117,7 @@
         scene.background = new THREE.Color(0x000000);
         const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 40);
         camera.position.set(0, 0, 5.8);
+        camera.lookAt(0, 0, 0);
         const motion = { tiltX: 0, tiltY: 0, roll: 0, scale: 1 };
 
         const uniforms = {
@@ -245,36 +246,33 @@
             vec3 destination = mix(portalSeed, portalOpen, smoothstep(0.0, 1.0, uPortal));
             vec2 randomDirection = hash22(uv + 0.37) - 0.5;
             vec3 cloud = vec3(randomDirection * vec2(2.05, 1.2), (hash21(uv + 8.4) - 0.5) * 1.45);
-            cloud += vec3(uPointerX, uPointerY, 0.0) * 0.035;
 
             // The particle positions follow the exact same handoff curve.
             // Scatter is a restrained pulse, not an independently animated state.
             float cloudEnvelope = sin(imageBlend * 3.14159265) * 0.12;
             vec3 position = mix(zoomPosition, destination, imageBlend) + cloud * cloudEnvelope;
-            // Cursor force field: a compact radial pressure wave plus a tiny
-          // velocity-led displacement. Both decay smoothly with distance and
-          // pointer speed, so particles deform and settle instead of orbiting.
-          vec4 cursorProjection = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-          vec2 screenDelta = cursorProjection.xy / cursorProjection.w
-            - vec2(uPointerX, uPointerY);
-          vec2 metricDelta = vec2(screenDelta.x * uAspect, screenDelta.y);
-          float distanceToCursor = length(metricDelta);
-          float influence = exp(-distanceToCursor * distanceToCursor * 23.0);
-          vec2 radialDirection = distanceToCursor > 0.0001
-            ? metricDelta / distanceToCursor
-            : vec2(0.0);
-          vec2 velocityMetric = vec2(uPointerVelocity.x * uAspect, uPointerVelocity.y);
-          float velocityMagnitude = min(length(velocityMetric), 1.8);
-          vec2 velocityDirection = velocityMagnitude > 0.0001
-            ? velocityMetric / velocityMagnitude
-            : vec2(0.0);
-          float radialWave = sin(distanceToCursor * 31.0 - uTime * 2.35);
-          float fineWave = sin(distanceToCursor * 48.0 - uTime * 2.9 + radialWave * 0.18);
-          float ripple = influence * (radialWave * 0.038 + fineWave * 0.009);
-          float pressure = influence * (0.012 + velocityMagnitude * 0.008);
-          vec2 flow = velocityDirection * influence * velocityMagnitude * 0.0045;
-          position.xy += vec2(radialDirection.x / uAspect, radialDirection.y) * (ripple + pressure) + vec2(flow.x / uAspect, flow.y);
-          position.z += influence * (0.022 + velocityMagnitude * 0.012) + ripple * 0.55;
+              // One damped radial wave keeps the cursor field cohesive.
+            // Velocity adds a small directional push without creating an orbit.
+            vec4 cursorProjection = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            vec2 screenDelta = cursorProjection.xy / cursorProjection.w - vec2(uPointerX, uPointerY);
+            vec2 metricDelta = vec2(screenDelta.x * uAspect, screenDelta.y);
+            float distanceToCursor = length(metricDelta);
+            float influence = exp(-distanceToCursor * distanceToCursor * 23.0);
+            vec2 radialDirection = distanceToCursor > 0.0001
+              ? metricDelta / distanceToCursor
+              : vec2(0.0);
+            vec2 velocityMetric = vec2(uPointerVelocity.x * uAspect, uPointerVelocity.y);
+            float velocityMagnitude = min(length(velocityMetric), 1.8);
+            vec2 velocityDirection = velocityMagnitude > 0.0001
+              ? velocityMetric / velocityMagnitude
+              : vec2(0.0);
+            float radialWave = sin(distanceToCursor * 31.0 - uTime * 2.35);
+            float ripple = influence * radialWave * 0.038;
+            float pressure = influence * (0.012 + velocityMagnitude * 0.008);
+            vec2 flow = velocityDirection * influence * velocityMagnitude * 0.0045;
+            position.xy += vec2(radialDirection.x / uAspect, radialDirection.y) * (ripple + pressure)
+              + vec2(flow.x / uAspect, flow.y);
+            position.z += influence * (0.022 + velocityMagnitude * 0.012) + ripple * 0.55;
 
             position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.018;
             position.z += sin(uv.x * 18.0 + uTime * 0.22) * cos(uv.y * 13.0) * 0.012;
@@ -313,7 +311,7 @@
           blending: THREE.NormalBlending
         });
 
-        const grid = isMobile ? { x: 190, y: 114 } : { x: 340, y: 204 };
+        const grid = isMobile ? { x: 145, y: 87 } : { x: 260, y: 156 };
         const geometry = new THREE.PlaneGeometry(3.05, 1.83, grid.x, grid.y);
         const particles = new THREE.Points(geometry, material);
         scene.add(particles);
@@ -353,7 +351,7 @@
         window.addEventListener("resize", resize, { passive: true });
 
         const pointer = {
-          x: 0, y: 0, u: 0.5, v: 0.5, worldX: 0, worldY: 0,
+          x: 0, y: 0, worldX: 0, worldY: 0,
           lastX: null, lastY: null, lastTime: 0, velocityX: 0, velocityY: 0,
           smoothVelocityX: 0, smoothVelocityY: 0, overCanvas: false,
           lastInteraction: -Infinity
@@ -369,9 +367,6 @@
           pointer.lastTime = eventTime;
           pointer.x = (clientX / window.innerWidth - 0.5) * 2;
           pointer.y = (0.5 - clientY / window.innerHeight) * 2;
-          const viewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
-          const viewWidth = viewHeight * camera.aspect;
-
         }
         const clock = new THREE.Clock();
         const pointerNdc = new THREE.Vector3();
@@ -383,7 +378,6 @@
         const pointerRay = new THREE.Ray();
         const pointerQuaternion = new THREE.Quaternion();
         function updatePointerLocalPosition() {
-          camera.updateMatrixWorld();
           particles.updateMatrixWorld(true);
           pointerNdc.set(pointer.x, pointer.y, 0.5).unproject(camera);
           pointerRayDirection.copy(pointerNdc).sub(camera.position).normalize();
@@ -425,10 +419,6 @@
         function render() {
           const frameDelta = Math.min(clock.getDelta(), 0.05);
           uniforms.uTime.value = clock.elapsedTime;
-          const cinematicTime = uniforms.uTime.value;
-          // Keep the projection stable while the image framing follows the cursor.
-          camera.position.set(0, 0, 5.8 + Math.sin(cinematicTime * 0.19) * 0.025);
-          camera.lookAt(0, 0, 0);
           const pointerEase = 1.0 - Math.exp(-7.0 * frameDelta);
           uniforms.uPointerX.value += (pointer.x - uniforms.uPointerX.value) * pointerEase;
           uniforms.uPointerY.value += (pointer.y - uniforms.uPointerY.value) * pointerEase;
@@ -455,12 +445,11 @@
           particles.position.x += (frameTargetX - particles.position.x) * frameEase;
           particles.position.y += (frameTargetY - particles.position.y) * frameEase;
 
-          // Cursor-space zoom and portal logic is applied after the object transform below.
           // Velocity-driven parallax: the image leans against the cursor sweep,
           // with a small capped angle and a damped return to the scroll pose.
           const cursorTiltY = THREE.MathUtils.clamp(-pointer.smoothVelocityX * 0.082, -0.105, 0.105);
           const cursorTiltX = THREE.MathUtils.clamp(pointer.smoothVelocityY * 0.042, -0.065, 0.065);
-          const transformEase = 1.0 - Math.exp(-2.8 * frameDelta);
+          const transformEase = 1.0 - Math.exp(-3.2 * frameDelta);
           particles.rotation.x += (motion.tiltX + cursorTiltX - particles.rotation.x) * transformEase;
           particles.rotation.y += (motion.tiltY + cursorTiltY - particles.rotation.y) * transformEase;
           particles.rotation.z += (motion.roll - particles.rotation.z) * transformEase;
@@ -497,6 +486,15 @@
           renderer.render(scene, camera);
           rafId = requestAnimationFrame(render);
         }
+        function handleVisibilityChange() {
+          if (document.hidden) {
+            cancelAnimationFrame(rafId);
+            return;
+          }
+          clock.getDelta();
+          rafId = requestAnimationFrame(render);
+        }
+        document.addEventListener("visibilitychange", handleVisibilityChange);
         render();
 
         if (window.gsap && window.ScrollTrigger) {
@@ -508,7 +506,7 @@
               trigger: "#experience",
               start: "top top",
               end: () => `+=${Math.round(window.innerHeight * (isMobile ? 9.5 : 8.5))}`,
-              scrub: isMobile ? 1.5 : 2.2,
+              scrub: isMobile ? 1.7 : 2.4,
               pin: true,
               anticipatePin: isMobile ? 0 : 1,
               pinType: isMobile ? "fixed" : undefined,
@@ -519,8 +517,9 @@
           // Four chapters, each with its own local zoom range. A transition is a
           // reversible portal: the next image appears compactly under the cursor,
           // unfolds into the frame, then becomes the next world to explore.
-          const chapterZoom = 2.35;
-          const transitionDuration = 3.35;
+          const chapterZoom = 1.68;
+          const zoomInDuration = 2.75;
+          const zoomOutDuration = 2.55;
           const chapterDuration = 5.7;
 
           // Begin with the first image fully framed and ready to explore.
@@ -539,9 +538,17 @@
             // to the complete current image, not to the opening image.
             sequence.to(uniforms.uZoom, {
               value: chapterZoom,
-              duration: 3.35,
+              duration: zoomInDuration,
               ease: "sine.inOut"
             }, chapterAt + 0.08);
+
+            // Ease back to the full image as the portal unfolds. The zoom-out
+            // finishes on the same frame as the handoff, avoiding a hard reset.
+            sequence.to(uniforms.uZoom, {
+              value: 1,
+              duration: zoomOutDuration,
+              ease: "sine.inOut"
+            }, nextAt - zoomOutDuration);
 
             sequence.to(motion, {
               tiltX: index % 2 === 0 ? 0.052 : -0.048,
@@ -579,7 +586,7 @@
             sequence.set(uniforms.uFrom, { value: index + 1 }, nextAt);
             sequence.set(uniforms.uTo, { value: index + 1 }, nextAt);
             sequence.set(uniforms.uProgress, { value: 0 }, nextAt);
-            sequence.set(uniforms.uZoom, { value: 1 }, nextAt);
+            // Zoom already reaches its neutral value before the chapter boundary.
 
           }
 
@@ -588,15 +595,15 @@
           const finalChapterAt = 3 * chapterDuration;
           sequence.to(uniforms.uZoom, {
             value: chapterZoom,
-            duration: 2.85,
+            duration: zoomInDuration,
             ease: "sine.inOut"
           }, finalChapterAt + 0.08);
 
           sequence.to(uniforms.uZoom, {
             value: 1,
-            duration: 2.85,
+            duration: zoomOutDuration,
             ease: "sine.inOut"
-          }, finalChapterAt + 2.55);
+          }, finalChapterAt + chapterDuration - zoomOutDuration);
 
           sequence.to(motion, {
             tiltX: 0,
@@ -628,6 +635,7 @@
         document.body.classList.add("ready");
         window.addEventListener("pagehide", () => {
           cancelAnimationFrame(rafId);
+          document.removeEventListener("visibilitychange", handleVisibilityChange);
           textures.forEach((texture) => texture.dispose());
           geometry.dispose();
           material.dispose();
