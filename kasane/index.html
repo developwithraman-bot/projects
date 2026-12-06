@@ -16,7 +16,7 @@
   <style>
     :root {
       color-scheme:dark; background:#000;
-      --brand-spectrum:linear-gradient(112deg,#91a8bd 0%,#d5a06b 34%,#e0784d 67%,#aebdca 100%);
+      --brand-spectrum:linear-gradient(112deg,#91a8bd 0%,var(--accent) 22%,#d5a06b 42%,#e0784d 68%,#aebdca 100%);
       transition:background-color 520ms cubic-bezier(.22,1,.36,1);
     }
     * { box-sizing: border-box; }
@@ -90,7 +90,7 @@
     }
     body[data-theme="light"] {
       color-scheme:light;
-      --brand-spectrum:linear-gradient(112deg,#577c9b 0%,#b77b3e 34%,#c65e3d 67%,#778e9f 100%);
+      --brand-spectrum:linear-gradient(112deg,#577c9b 0%,var(--accent) 22%,#b77b3e 42%,#c65e3d 68%,#778e9f 100%);
       --paper:#191b1f;
       --paper-97:rgba(25,27,31,.97); --paper-92:rgba(25,27,31,.92);
       --paper-70:rgba(25,27,31,.70); --paper-68:rgba(25,27,31,.68);
@@ -119,10 +119,22 @@
       min-width: 34px; height: 32px; display: grid; place-items: center;
       font: 500 27px/1 var(--jp); letter-spacing: -.08em;
       background-image:var(--brand-spectrum);
+      background-size:240% 240%;
+      background-position:0% 50%;
       -webkit-background-clip:text; background-clip:text;
       color:transparent; -webkit-text-fill-color:transparent;
       border-right: 1px solid var(--paper-28); padding-right: 11px;
+      filter:drop-shadow(0 0 7px color-mix(in srgb,var(--accent) 28%,transparent));
+      animation:brand-spectrum-flow 8s cubic-bezier(.45,0,.55,1) infinite alternate;
       transition:filter 680ms cubic-bezier(.22,1,.36,1);
+    }
+    @keyframes brand-spectrum-flow {
+      0% { background-position:0% 50%; }
+      50% { background-position:65% 42%; }
+      100% { background-position:100% 50%; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .brand-mark { animation:none; background-position:50% 50%; }
     }
     .brand-name { color: var(--paper-92); }
     .brand-ne {
