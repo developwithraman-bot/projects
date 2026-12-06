@@ -186,7 +186,7 @@ assert.ok(html.includes("sequence.progress(targetProgress)"));
 assert.ok(html.includes("if (pendingScrub) pendingScrub.kill();"));
 assert.ok(html.includes("setChapterPalette(targetIndex);"));
 assert.ok(html.includes("activeChapterLast = targetIndex;"));
-assert.ok(html.includes("progressFill.style.transform = \"scaleX(\" + uiProgress + \" )\"") === false, "Progress fill is driven by navigation interpolation");
+assert.ok(html.includes('progressFill.style.transform = "scaleX(" + uiProgress + ")"'), "Progress fill is driven by navigation interpolation");
 assert.ok(html.includes("THREE.MathUtils.lerp(") && html.includes("chapterNavigationState.uiProgress"));
 assert.match(html, /chapterNavigationTween\.fromTo\(chapterGroups\[targetIndex\]/);
 assert.match(html, /duration: isMobile \? 4\.0 : 4\.4/);
@@ -222,7 +222,7 @@ assert.deepEqual(navigationTargets.map((target) => target.index), [0, 1, 2, 3], 
 assert.deepEqual(navigationTargets.map((target) => Number(target.time.toFixed(2))), [0, 7.6, 15.2, 22.8], "Each chapter must land on its own settled timeline position");
 assert.deepEqual(navigationTargets.map((target) => Number(target.timelineProgress.toFixed(2))), [0, 0.25, 0.5, 0.75], "Timeline destinations must increase monotonically");
 assert.ok(navigationTargets.every((target) => target.chapterProgress >= 0 && target.chapterProgress <= 1), "Every chapter slider destination must remain within bounds");
-assert.ok(navigationTargets[1].chapterProgress > 0 && navigationTargets[2].chapterProgress > navigationTargets[1].chapterProgress, "Middle chapter progress destinations must be distinct");
+assert.deepEqual(navigationTargets.map((target) => Number(target.chapterProgress.toFixed(3))), [0, 0.697, 0.697, 0.411], "Each chapter must expose the correct local progress destination");
 
 const finalTimelineTime = 4 * 7.6;
 assert.equal(chapterProgressAt(0, 0, finalTimelineTime), 0, "First chapter begins empty");
