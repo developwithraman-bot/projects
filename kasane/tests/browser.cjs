@@ -46,14 +46,14 @@ const server = http.createServer((req, res) => {
       await page.evaluate(distance => window.scrollTo(0, distance), scrollSpan * 0.085);
       await page.waitForTimeout(4700);
       const zoomInScale = await page.locator("#image-world").evaluate(el => {
-        const match = getComputedStyle(el).transform.match(/scale\(([-0-9.]+)\)/);
+        const match = el.style.transform.match(/scale\(([-0-9.]+)\)/);
         return match ? Number(match[1]) : 1;
       });
       assert.ok(zoomInScale > 1.55, device.name + ": scroll did not drive the artwork zoom-in " + zoomInScale);
       await page.evaluate(distance => window.scrollTo(0, distance), scrollSpan * 0.2);
       await page.waitForTimeout(4700);
       const zoomOutScale = await page.locator("#image-world").evaluate(el => {
-        const match = getComputedStyle(el).transform.match(/scale\(([-0-9.]+)\)/);
+        const match = el.style.transform.match(/scale\(([-0-9.]+)\)/);
         return match ? Number(match[1]) : 1;
       });
       assert.ok(zoomOutScale < zoomInScale - 0.15 && zoomOutScale > 1.05, device.name + ": scroll did not return the artwork zoom " + zoomInScale + " -> " + zoomOutScale);
@@ -121,12 +121,12 @@ const server = http.createServer((req, res) => {
         await page.evaluate(() => {
           window.dispatchEvent(new DeviceOrientationEvent("deviceorientation", { beta:10, gamma:8 }));
         });
-        const beforeTilt = await page.locator("#image-world").evaluate(el => getComputedStyle(el).transform);
+        const beforeTilt = await page.locator("#image-world").evaluate(el => el.style.transform);
         await page.evaluate(() => {
           window.dispatchEvent(new DeviceOrientationEvent("deviceorientation", { beta:34, gamma:28 }));
         });
         await page.waitForTimeout(700);
-        const afterTilt = await page.locator("#image-world").evaluate(el => getComputedStyle(el).transform);
+        const afterTilt = await page.locator("#image-world").evaluate(el => el.style.transform);
         assert.notEqual(afterTilt, beforeTilt, "mobile device orientation did not move the artwork");
         assert.equal(await page.locator("#tilt-toggle").isVisible(), true, "mobile TILT control missing");
       }
