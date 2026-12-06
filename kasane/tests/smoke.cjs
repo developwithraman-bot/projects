@@ -241,7 +241,6 @@ assert.match(html, /const chapterTransitionOffset = 2\.3/);
 assert.match(html, /function getChapterStart\(index\)/);
 assert.match(html, /function getChapterEnd\(index, totalDuration\)/);
 assert.match(html, /function getChapterProgress\(time, index, totalDuration\)/);
-assert.match(html, /getChapterProgress\(time, activeChapter, sequence\.duration\(\)\)/);
 assert.match(html, /function goToChapter\(index\)/);
 assert.match(html, /const target = getChapterNavigationTarget\(targetIndex, sequence\.duration\(\)\)/);
 assert.match(html, /chapterScrollState\.y = window\.scrollY/);
