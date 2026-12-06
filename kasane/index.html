@@ -123,10 +123,10 @@
     }
     .chapter-copy {
       position:absolute; left:4.5%; bottom:7%; width:min(42%,430px); min-width:0;
-      opacity:0; transform-style:preserve-3d; transform:translate3d(0,20px,-60px) rotateY(7deg);
-      will-change:transform,opacity; color:var(--paper);
+      opacity:0; transform:none; transform-style:flat;
+      will-change:opacity; color:var(--paper);
     }
-    /* Chapter four is a wide portrait study; keep the image dominant and copy in its left-side negative space. */
+    /* Chapter four is a wide landscape study; keep the image dominant and copy in its left-side negative space. */
     .world-kanji[data-chapter="3"],
     .world-whisper[data-chapter="3"],
     .world-poem[data-chapter="3"],
@@ -2029,14 +2029,8 @@
               ease: "sine.inOut"
             }, zoomOutAt);
 
-            // As the frame recedes, its typography travels in from beyond the
-            // viewport edges. Dividing by the zoom keeps the first movement
-            // outside the visible frame; the parent image plane carries it
-            // inward smoothly as the camera returns to 1x.
-            const exitVectors = [
-              [-1, 0.55], [1, -0.42], [-0.78, -0.62], [0.9, 0.5]
-            ];
-            const [exitX, exitY] = exitVectors[index];
+            // Artwork retains its subtle spatial route; editorial copy stays
+            // anchored and cross-fades independently without flying across the frame.
             const spatialRoutes = [[-0.075,0.035],[0.075,-0.045],[-0.055,-0.06],[0.065,0.04]];
             const [routeX, routeY] = spatialRoutes[index];
             sequence.to(motion, {
@@ -2045,14 +2039,6 @@
             sequence.to(motion, {
               travelX:0, travelY:0, duration:1.8, ease:"power3.out"
             }, portalAt + 1.78);
-            sequence.fromTo(chapterGroups[index], {
-              x: exitX * window.innerWidth * 0.48 / chapterZoom,
-              y: exitY * window.innerHeight * 0.36 / chapterZoom,
-              rotationZ: exitX * 3.5
-            }, {
-              x:0, y:0, rotationZ:0,
-              duration:zoomOutDuration, ease:"power3.inOut", stagger:.075
-            }, portalAt);
 
             sequence.to(motion, {
               tiltX: index % 2 === 0 ? 0.052 : -0.048,
