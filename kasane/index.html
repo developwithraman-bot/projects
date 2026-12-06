@@ -1531,6 +1531,7 @@
           // A deliberate user scroll takes control back from button navigation.
           window.addEventListener("wheel", cancelChapterNavigation, { passive:true });
           window.addEventListener("touchstart", cancelChapterNavigation, { passive:true });
+          window.addEventListener("keydown", cancelChapterNavigation);
           document.querySelectorAll("#scene-rail [data-go-chapter]").forEach((button) => {
             button.addEventListener("click", () => goToChapter(Number(button.dataset.goChapter)));
           });
