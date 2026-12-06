@@ -69,7 +69,6 @@ const server = http.createServer((req, res) => {
       if (!device.isMobile) {
         const jpLine = page.locator('.chapter-copy[data-chapter="0"] .chapter-jp');
         const restingSpacing = await jpLine.evaluate(el => getComputedStyle(el).letterSpacing);
-        const jpBounds = await jpLine.boundingBox();
         await jpLine.hover({ force:true });
         await page.waitForTimeout(650);
         const hoverSpacing = await jpLine.evaluate(el => getComputedStyle(el).letterSpacing);
