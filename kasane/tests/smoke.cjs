@@ -228,6 +228,7 @@ assert.match(html, /--jp-x/);
 assert.match(html, /\.jp-glyph/);
 assert.ok(html.includes('.chapter-copy[data-chapter="2"] .chapter-title'), "Chapter 03 title must have a dedicated responsive fit rule");
 assert.match(html, /\.chapter-copy\[data-chapter="2"\] \.chapter-title \{ max-width:18ch; \}/, "Chapter 03 heading must fit on narrow screens");
+assert.match(html, /@media \(max-width:360px\) and \(orientation:portrait\) \{\s*\.chapter-copy\[data-chapter="2"\] \{ top:-50% !important; \}/, "Chapter 03 copy must clear the artwork on compact portrait phones");
 assert.match(html, /sensorResponse\(horizontal\)/);
 assert.match(html, /sensorResponse\(vertical\)/);
 assert.match(html, /sensorTilt\.y \* viewWidth \* sensorTranslationGain/);
