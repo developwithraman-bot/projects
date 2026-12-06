@@ -1429,7 +1429,7 @@
           function getChapterProgress(time, index, totalDuration) {
             const start = getChapterStart(index);
             const end = getChapterEnd(index, totalDuration);
-            return THREE.MathUtils.clamp((time - start) / Math.max(0.001, end - start), 0, 1);
+            return Math.max(0, Math.min(1, (time - start) / Math.max(0.001, end - start)));
           }
 
           const sequence = gsap.timeline({
