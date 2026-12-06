@@ -1,0 +1,43 @@
+name: Deploy FORMA to projects.ramans.workers.dev
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "forma/**"
+      - ".github/workflows/projects-deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: projects-worker
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Build and deploy FORMA
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: forma
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: forma/package.json
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build static site
+        run: npm run build
+      - name: Deploy to projects.ramans.workers.dev
+        run: npx --yes wrangler@latest deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.DEVELOPWITHRAMAN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
