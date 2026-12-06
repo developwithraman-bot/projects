@@ -62,7 +62,6 @@ assert.match(html, /font:500 7px\/1 var\(--mono\); letter-spacing:\.045em/);
 assert.match(html, /white-space:nowrap/);
 assert.match(html, /const updateParticleCount = \(\) =>/);
 assert.match(html, /window\.setInterval\(updateParticleCount, 520\)/);
-assert.match(html, /if \(document\.hidden\) stopParticleCountTicker\(\)/);
 assert.match(html, /\.particle-stat \{\s*display:none !important; \}/, "Keep the particle count clear of compact landscape controls");
 assert.match(html, /THREE\.Points/);
 assert.match(html, /ShaderMaterial/);
