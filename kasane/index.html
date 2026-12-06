@@ -544,7 +544,7 @@
       }
       .chapter-copy {
         top:-39% !important; bottom:auto !important;
-        left:-1.5% !important; right:auto !important;
+        left:5% !important; right:auto !important;
         width:86% !important; max-width:390px !important;
         padding:0 !important; text-align:left !important;
         transform:translate3d(0,0,18px) rotateY(-1.35deg) rotateX(1deg) !important;
@@ -559,7 +559,7 @@
         transform-origin:right bottom; animation-delay:-2.1s;
       }
       .chapter-copy[data-chapter="2"] {
-        left:0 !important; right:auto !important; top:-37% !important;
+        left:5% !important; right:auto !important; top:-37% !important;
         width:91% !important; text-align:left !important; animation-delay:-3.4s;
       }
       .chapter-copy[data-chapter="3"] {
@@ -2004,9 +2004,9 @@
                 Object.assign(element.style, styles);
                 if (isMobile && selector === ".chapter-copy") {
                   const mobileCopyLayouts = [
-                    { left:"-1.5%", right:"auto", top:"-39%", bottom:"auto", width:"86%", textAlign:"left" },
+                    { left:"5%", right:"auto", top:"-39%", bottom:"auto", width:"86%", textAlign:"left" },
                     { left:"auto", right:"-1.5%", top:"-41%", bottom:"auto", width:"86%", textAlign:"right" },
-                    { left:"0%", right:"auto", top:"-37%", bottom:"auto", width:"91%", textAlign:"left" },
+                    { left:"5%", right:"auto", top:"-37%", bottom:"auto", width:"86%", textAlign:"left" },
                     { left:"auto", right:"0%", top:"-39%", bottom:"auto", width:"86%", textAlign:"right" }
                   ];
                   Object.assign(element.style, mobileCopyLayouts[index]);
