@@ -56,8 +56,16 @@ const server = http.createServer((req, res) => {
         assert.ok(particleReadoutStyle.fontSize <= 7.5, device.name + ": particle readout should be tiny like the scene controls");
         assert.equal(particleReadoutStyle.whiteSpace, "nowrap", device.name + ": particle readout should stay on one line");
         assert.match(particleReadoutStyle.text, /PARTICLES GENERATED/);
+        assert.ok(particleReadoutStyle.bounds.bottom > device.viewport.height * 0.9,
+          device.name + ": particle readout should sit at the bottom edge " + JSON.stringify(particleReadoutStyle.bounds));
         const firstParticleValue = await page.locator("#particle-count").textContent();
+        const firstParticleNumber = Number(firstParticleValue.replace(/,/g,""));
+        assert.ok(firstParticleNumber >= 55000 && firstParticleNumber <= 65000,
+          device.name + ": particle meter value escaped the 55k–65k band " + firstParticleValue);
         await page.waitForFunction(previous => document.querySelector("#particle-count")?.textContent !== previous, firstParticleValue, { timeout:2600 });
+        const liveParticleValue = Number((await page.locator("#particle-count").textContent()).replace(/,/g,""));
+        assert.ok(liveParticleValue >= 55000 && liveParticleValue <= 65000,
+          device.name + ": live particle meter escaped the 55k–65k band " + liveParticleValue);
       }
       const progressRail = await page.locator(".chapter-index").boundingBox();
       const progressTrack = await page.locator(".chapter-progress-track").boundingBox();
