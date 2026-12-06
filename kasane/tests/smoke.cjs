@@ -245,7 +245,6 @@ assert.match(html, /id="archive-toggle"[^>]*>FIELD NOTES \+/);
 assert.match(html, /right:clamp\(22px,4\.2vw,64px\); z-index:9; padding:11px 0/);
 assert.match(html, /function recenterArtwork/);
 assert.ok(html.includes("gsap.to(pointer, { panX:0, panY:0"), "Recenter must smoothly reset pan");
-assert.match(html, /gestureZoom\\.target = 1/);
 assert.match(html, /gestureZoom\.target = 1/);
 assert.match(html, /object-fit:contain/);
 assert.doesNotMatch(html, /object-fit:fill/);
