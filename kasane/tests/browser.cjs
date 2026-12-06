@@ -82,21 +82,16 @@ const server = http.createServer((req, res) => {
         assert.ok(mobileArtwork.width > device.viewport.width * 0.78, device.name + ": mobile artwork scale is too small");
         assert.ok(mobileArtwork.frameDisplay === "none" || mobileArtwork.frameContent === "none", device.name + ": mobile rectangle frame should be removed");
         assert.equal(parseFloat(mobileArtwork.frameBorder), 0, device.name + ": mobile artwork pseudo-frame still has a border");
-        const mobileRailLocator = page.locator(".scene-rail");
-        const mobileRail = await mobileRailLocator.boundingBox();
-        const mobileRailStyle = await mobileRailLocator.evaluate(el => {
-          const style = getComputedStyle(el);
-          const rect = el.getBoundingClientRect();
-          return { rect:rect.toJSON(), left:style.left, right:style.right, top:style.top, bottom:style.bottom,
-            position:style.position, display:style.display, transform:style.transform, viewport:{width:innerWidth,height:innerHeight} };
-        });
-        console.log("KASANE mobile rail geometry " + device.name + " " + JSON.stringify(mobileRailStyle));
-        assert.ok(mobileRail && mobileRail.left >= 0 && mobileRail.left < device.viewport.width * 0.15
-          && mobileRail.top > device.viewport.height * 0.8 && mobileRail.bottom <= device.viewport.height + 1,
-          device.name + ": scene index should be a compact bottom-left rail " + JSON.stringify(mobileRailStyle));
+        const mobileRail = await page.locator(".scene-rail").boundingBox();
+        assert.ok(mobileRail && mobileRail.x >= 0 && mobileRail.x < device.viewport.width * 0.15
+          && mobileRail.y > device.viewport.height * 0.8
+          && mobileRail.y + mobileRail.height <= device.viewport.height + 1,
+          device.name + ": scene index should be a compact bottom-left rail " + JSON.stringify(mobileRail));
         const mobileControls = await page.locator(".explore-controls").boundingBox();
-        assert.ok(mobileControls && (mobileRail.bottom <= mobileControls.top || mobileControls.bottom <= mobileRail.top),
-          device.name + ": chapter index should not overlap zoom and render controls");
+        const railBottom = mobileRail.y + mobileRail.height;
+        const controlsBottom = mobileControls ? mobileControls.y + mobileControls.height : 0;
+        assert.ok(mobileControls && (railBottom <= mobileControls.y || controlsBottom <= mobileRail.y),
+          device.name + ": chapter index should not overlap zoom and render controls " + JSON.stringify({mobileRail,mobileControls}));
         assert.equal(await page.locator(".scroll-hint").isVisible(), false, device.name + ": mobile should use the integrated INDEX/SCROLL rail instead of a separate overlapping hint");
         const mobileDepth = await page.locator(".chapter-copy[data-chapter='0']").evaluate(el => ({
           transform:getComputedStyle(el).transform,
