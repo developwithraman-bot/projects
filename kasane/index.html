@@ -164,6 +164,24 @@
       letter-spacing:-.055em; text-transform:none; color:rgba(243,240,233,.97);
       text-wrap:balance;
     }
+    /* Chapter 03's line needs enough horizontal room to stay fully readable. */
+    .chapter-copy[data-chapter="2"] { width:min(50%,540px); }
+    .chapter-copy[data-chapter="2"] .chapter-title {
+      width:100%; max-width:17ch; font-size:clamp(27px,3.45vw,44px);
+      line-height:1.1; text-wrap:pretty; overflow-wrap:normal;
+    }
+    .jp-glyph {
+      display:inline-block;
+      transform:translate3d(var(--jp-x,0px),var(--jp-y,0px),0) rotate(var(--jp-r,0deg));
+      transition:transform 190ms cubic-bezier(.2,.8,.2,1);
+      will-change:transform;
+    }
+    @media (hover:hover) and (pointer:fine) {
+      .chapter-copy[data-chapter="2"] .chapter-title { max-width:18ch; }
+      .chapter-jp:hover,.world-kanji:hover,.world-whisper strong:hover,.world-poem:hover,.archive-jp:hover {
+        text-shadow:0 0 18px var(--accent-soft),0 0 38px var(--accent-soft);
+      }
+    }
     .chapter-description {
       margin:15px 0 0; max-width:300px; color:rgba(243,240,233,.62);
       font:300 11px/1.85 var(--sans); letter-spacing:.015em;
@@ -321,6 +339,8 @@
       .chapter-copy { left:4% !important; right:auto !important; top:10% !important; bottom:auto !important; width:min(31%,280px) !important; text-align:left !important; }
       .chapter-copy { transform:translate3d(0,12px,34px) !important; }
       .chapter-title { max-width:13ch; font-size:clamp(20px,3.4vw,29px); }
+      .chapter-copy[data-chapter="2"] { width:min(42%,360px) !important; }
+      .chapter-copy[data-chapter="2"] .chapter-title { max-width:100%; font-size:clamp(19px,3vw,26px); }
       .chapter-description { display:block; max-width:28ch; font-size:8px; line-height:1.45; }
       .chapter-jp { font-size:9px; margin-bottom:5px; }
       .chapter-kicker { margin-bottom:6px; }
@@ -363,6 +383,11 @@
       .chapter-kicker { gap:7px; margin-bottom:8px; font-size:7px; letter-spacing:.16em; }
       .chapter-jp { margin:0 0 5px; font-size:10px; line-height:1.65; }
       .chapter-title { max-width:16ch; font-size:clamp(22px,5.7vw,30px); line-height:1.04; letter-spacing:-.05em; text-wrap:balance; }
+      .chapter-copy[data-chapter="2"] { left:4%; right:auto; width:92%; max-width:520px; }
+      .chapter-copy[data-chapter="2"] .chapter-title {
+        width:100%; max-width:100%; font-size:clamp(23px,6vw,30px);
+        line-height:1.08; letter-spacing:-.045em; text-wrap:balance;
+      }
       .chapter-description {
         display:block; max-width:30ch; margin:8px 0 0;
         font-size:9px; line-height:1.55; letter-spacing:.01em;
@@ -493,6 +518,74 @@
       catch { return "dark"; }
     })();
     const themeToggle = document.querySelector("#theme-toggle");
+
+    // Japanese lettering reacts to the live pointer position, one glyph at a time.
+    // The small offsets are isolated to inner spans so GSAP can keep owning scene transforms.
+    function installJapaneseHoverMotion() {
+      if (!matchMedia("(hover:hover) and (pointer:fine)").matches ||
+          matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const selector = ".chapter-jp,.world-kanji,.world-whisper strong,.world-poem,.archive-jp";
+      document.querySelectorAll(selector).forEach((element) => {
+        if (element.dataset.jpMotionReady === "true") return;
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        const textNodes = [];
+        while (walker.nextNode()) {
+          if (walker.currentNode.nodeValue.trim()) textNodes.push(walker.currentNode);
+        }
+        const label = element.textContent;
+        textNodes.forEach((node) => {
+          const fragment = document.createDocumentFragment();
+          for (const character of node.nodeValue) {
+            if (/\\s/.test(character)) {
+              fragment.append(document.createTextNode(character));
+              continue;
+            }
+            const glyph = document.createElement("span");
+            glyph.className = "jp-glyph";
+            glyph.textContent = character;
+            glyph.setAttribute("aria-hidden", "true");
+            fragment.append(glyph);
+          }
+          node.replaceWith(fragment);
+        });
+        if (!element.hasAttribute("aria-label")) element.setAttribute("aria-label", label);
+        element.dataset.jpMotionReady = "true";
+        const glyphs = [...element.querySelectorAll(".jp-glyph")];
+        let frame = 0;
+        let point = null;
+        const settle = () => glyphs.forEach((glyph) => {
+          glyph.style.setProperty("--jp-x", "0px");
+          glyph.style.setProperty("--jp-y", "0px");
+          glyph.style.setProperty("--jp-r", "0deg");
+        });
+        element.addEventListener("pointermove", (event) => {
+          if (event.pointerType === "touch") return;
+          point = { x:event.clientX, y:event.clientY };
+          if (frame) return;
+          frame = requestAnimationFrame(() => {
+            frame = 0;
+            if (!point) return;
+            glyphs.forEach((glyph) => {
+              const rect = glyph.getBoundingClientRect();
+              const dx = point.x - (rect.left + rect.width / 2);
+              const dy = point.y - (rect.top + rect.height / 2);
+              const distance = Math.hypot(dx, dy);
+              const influence = Math.max(0, 1 - distance / 105);
+              glyph.style.setProperty("--jp-x", (dx * 0.055 * influence).toFixed(2) + "px");
+              glyph.style.setProperty("--jp-y", (-3.8 * influence - dy * 0.025 * influence).toFixed(2) + "px");
+              glyph.style.setProperty("--jp-r", (dx * 0.025 * influence).toFixed(2) + "deg");
+            });
+          });
+        });
+        element.addEventListener("pointerleave", () => {
+          point = null;
+          if (frame) cancelAnimationFrame(frame);
+          frame = 0;
+          settle();
+        });
+      });
+    }
+    installJapaneseHoverMotion();
     let applySceneTheme = () => {};
     function setTheme(theme) {
       activeTheme = theme === "light" ? "light" : "dark";
