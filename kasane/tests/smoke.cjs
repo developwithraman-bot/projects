@@ -295,7 +295,7 @@ assert.match(html, /sin\(imageBlend \* 3\.14159265\) \* 0\.22/);
 assert.match(html, /position \+= cloud \* graphBreath \* 0\.42/);
 assert.match(html, /\* 0\.036 \* particleMorph/);
 assert.match(html, /\* 0\.024 \* particleMorph/);
-assert.match(html, /photoState\.style\.opacity = String\(solidBlend/);
+assert.match(html, /if \(photoState\.style\.opacity !== stateOpacity\)/);
 assert.doesNotMatch(html, /id="zoom-reset"/);
 assert.doesNotMatch(html, /returnToPhotoState/);
 assert.doesNotMatch(html, /photo-mode/);
