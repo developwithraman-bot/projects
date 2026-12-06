@@ -1,8 +1,29 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-assert.match(html, /<title>Hello World<\/title>/);
-assert.match(html, /<h1>Hello World<\/h1>/);
-assert.doesNotMatch(html, /three\.js|gsap|ScrollTrigger|Lenis|canvas|photos|KASANE/i);
-console.log("KASANE minimal Hello World smoke test passed.");
+
+const root = path.join(__dirname, "..");
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const deploy = fs.readFileSync(path.join(root, "../.github/workflows/kasane-deploy.yml"), "utf8");
+
+for (const asset of [
+  "silueta-azul-v20261005.webp",
+  "retrato-ambar-v20261005.webp",
+  "silueta-naranja-v20261005.webp",
+  "escultura-orbital-v20261005.webp"
+]) {
+  assert.ok(fs.existsSync(path.join(root, "photos", asset)), `Missing photo: ${asset}`);
+  assert.ok(html.includes(`./photos/${asset}`), `Photo not referenced: ${asset}`);
+}
+
+assert.match(html, /THREE\.Points/);
+assert.match(html, /ShaderMaterial/);
+assert.match(html, /uScatter/);
+assert.match(html, /uZoom/);
+assert.match(html, /ScrollTrigger/);
+assert.match(html, /Lenis/);
+assert.match(html, /prefers-reduced-motion/);
+assert.doesNotMatch(html, /<h[1-6]\b|<p\b|<button\b|Hello World/i);
+assert.match(deploy, /cp -R photos public\/photos/);
+
+console.log("KASANE cinematic particle sequence smoke test passed.");
