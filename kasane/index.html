@@ -90,16 +90,16 @@ init();motion();bindControls();
 <script>
 (()=>{const root=document.getElementById("photo-orbit");if(!root)return;
 const images=[
-{src:"../campo-marfil-v20261005.webp",label:"MARFIL / 01"},
-{src:"../cobalto-aa-v20261005.webp",label:"COBALTO / 02"},
-{src:"../escultura-orbital-v20261005.webp",label:"ORBITAL / 03"},
-{src:"../esfera-cobalto-v20261005.webp",label:"ESFERA / 04"},
-{src:"../hikari-luz-v20261005.webp",label:"HIKARI / 05"},
-{src:"../noir-specimen-v20261005.webp",label:"NOIR / 06"},
-{src:"../retrato-ambar-v20261005.webp",label:"ÁMBAR / 07"},
-{src:"../silueta-azul-v20261005.webp",label:"AZUL / 08"},
-{src:"../silueta-naranja-v20261005.webp",label:"NARANJA / 09"},
-{src:"../yohaku-espacio-v20261005.webp",label:"YŌHAKU / 10"}
+{src:"/photos/campo-marfil-v20261005.webp",label:"MARFIL / 01"},
+{src:"/photos/cobalto-aa-v20261005.webp",label:"COBALTO / 02"},
+{src:"/photos/escultura-orbital-v20261005.webp",label:"ORBITAL / 03"},
+{src:"/photos/esfera-cobalto-v20261005.webp",label:"ESFERA / 04"},
+{src:"/photos/hikari-luz-v20261005.webp",label:"HIKARI / 05"},
+{src:"/photos/noir-specimen-v20261005.webp",label:"NOIR / 06"},
+{src:"/photos/retrato-ambar-v20261005.webp",label:"ÁMBAR / 07"},
+{src:"/photos/silueta-azul-v20261005.webp",label:"AZUL / 08"},
+{src:"/photos/silueta-naranja-v20261005.webp",label:"NARANJA / 09"},
+{src:"/photos/yohaku-espacio-v20261005.webp",label:"YŌHAKU / 10"}
 ];
 const cards=images.map((item,i)=>{const card=document.createElement("figure");card.className="orbit-photo";card.dataset.label=item.label;card.innerHTML='<img loading="eager" decoding="async" referrerpolicy="no-referrer" alt="'+item.label+'" src="'+item.src+'"><span class="orbit-no">0'+(i+1)+'</span>';root.appendChild(card);return card});
 let scroll=0,px=0,py=0,tx=0,ty=0,last=performance.now();
