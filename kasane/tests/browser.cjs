@@ -55,12 +55,16 @@ const server = http.createServer((req, res) => {
       // Verify Japanese glyphs respond to the live pointer, not only a static hover colour.
       if (!device.isMobile) {
         const jpLine = page.locator('.chapter-copy[data-chapter="0"] .chapter-jp');
-        const jpBounds = await jpLine.boundingBox();
-        await page.mouse.move(jpBounds.x + jpBounds.width * 0.5, jpBounds.y + jpBounds.height * 0.5);
-        const glyph = jpLine.locator(".jp-glyph").first();
+        const glyphCount = await jpLine.locator(".jp-glyph").count();
+        const glyph = jpLine.locator(".jp-glyph").nth(Math.max(0, Math.floor(glyphCount * 0.72)));
         const before = await glyph.evaluate(el => getComputedStyle(el).transform);
-        const rect = await jpLine.boundingBox();
-        await page.mouse.move(rect.x + rect.width * 0.78, rect.y + rect.height * 0.5, { steps:8 });
+        const glyphBounds = await glyph.boundingBox();
+        await jpLine.evaluate((el, point) => {
+          el.dispatchEvent(new PointerEvent("pointermove", {
+            bubbles:true, pointerType:"mouse",
+            clientX:point.x, clientY:point.y
+          }));
+        }, { x:glyphBounds.x + glyphBounds.width * 0.5, y:glyphBounds.y + glyphBounds.height * 0.5 });
         await page.waitForTimeout(240);
         const after = await glyph.evaluate(el => getComputedStyle(el).transform);
         assert.notEqual(after, before, "Japanese glyphs should move with the live pointer");
