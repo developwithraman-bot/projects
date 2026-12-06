@@ -105,6 +105,20 @@
       aspect-ratio: 3.05 / 1.83; z-index:5; pointer-events:none; overflow:visible;
       transform-style:preserve-3d; translate:-50% -50%; will-change:transform;
     }
+    #photo-state {
+      position:absolute; inset:0; z-index:0; display:block; width:100%; height:100%;
+      object-fit:fill; opacity:0; filter:blur(14px); transform:scale(1.055);
+      pointer-events:none; will-change:opacity,filter,transform;
+    }
+    #image-world.photo-mode .chapter-copy,
+    #image-world.photo-mode .world-kanji,
+    #image-world.photo-mode .world-whisper,
+    #image-world.photo-mode .world-poem,
+    #image-world.photo-mode .world-coordinate,
+    #image-world.photo-mode .chapter-index,
+    #image-world.photo-mode .side-note {
+      opacity:0 !important; visibility:hidden !important;
+    }
     .chapter-copy {
       position:absolute; left:4.5%; bottom:7%; width:min(42%,430px); min-width:0;
       opacity:0; transform-style:preserve-3d; transform:translate3d(0,20px,-60px) rotateY(7deg);
@@ -199,22 +213,33 @@
     #archive-status { display:inline-block; margin-left:9px; color:var(--accent); font:8px/1 var(--mono); }
     body.image-dragging #particles { cursor:grabbing; }
     @media (max-width:700px) {
-      .archive-toggle { top:65px; right:20px; padding:9px 11px; }
-      .scene-rail { bottom:72px; gap:4px; }
-      .scene-rail button { min-width:30px; height:25px; padding:0 7px; font-size:8px; }
-      .explore-controls { right:20px; bottom:22px; }
+      .archive-toggle { top:64px; right:16px; padding:9px 11px; }
+      .scene-rail {
+        left:50%; bottom:calc(12px + env(safe-area-inset-bottom)); gap:5px;
+        transform:translateX(-50%);
+      }
+      .scene-rail button { min-width:34px; height:29px; padding:0 8px; font-size:8px; }
+      .explore-controls {
+        left:50%; right:auto; bottom:calc(54px + env(safe-area-inset-bottom));
+        transform:translateX(-50%); gap:4px; width:max-content;
+      }
       .explore-controls button { min-width:34px; height:34px; padding:0 7px; }
       .explore-controls .zoom-symbol { min-width:34px; font-size:18px; }
-      #zoom-readout { min-width:38px; }
+      #zoom-readout { min-width:35px; }
+      #zoom-reset { min-width:48px; }
+      #pan-toggle { min-width:44px; }
+      .chapter-progress { display:none; }
       .archive-panel { top:auto; right:12px; bottom:12px; width:calc(100vw - 24px); padding:20px; transform:translate3d(0,16px,0); }
       .archive-panel[data-open="true"] { transform:translate3d(0,0,0); }
       .archive-panel-head { margin-bottom:22px; }
       .archive-panel h2 { font-size:30px; }
+      .brand-sub { display:none; }
+      .edition { top:27px; right:16px; font-size:7px; letter-spacing:.12em; }
     }
     @media (max-height:560px) and (orientation:landscape) {
       .archive-toggle { top:58px; }
-      .scene-rail { bottom:12px; }
-      .explore-controls { bottom:9px; }
+      .scene-rail { bottom:calc(8px + env(safe-area-inset-bottom)); }
+      .explore-controls { bottom:calc(45px + env(safe-area-inset-bottom)); }
     }
 
     .editorial-grain {
@@ -223,22 +248,21 @@
       mix-blend-mode:soft-light;
     }
     @media (max-width:700px) {
-      .brand-lockup { top:22px; left:20px; }
-      .edition { top:25px; right:20px; font-size:8px; }
-      #image-world { width:88vw; }
-      .chapter-copy { left:4%; bottom:6%; width:65%; }
-      .chapter-jp { font-size:9px; }
+      .brand-lockup { top:20px; left:16px; }
+      .edition { top:27px; right:16px; font-size:7px; }
+      #image-world { width:94vw; }
+      .chapter-copy {
+        left:6%; right:auto; bottom:10%; top:auto; width:78%;
+        text-align:left !important;
+      }
+      .chapter-kicker { gap:7px; margin-bottom:9px; font-size:8px; letter-spacing:.14em; }
+      .chapter-jp { margin-bottom:6px; font-size:9px; }
       .chapter-title { max-width:12ch; font-size:clamp(22px,6vw,31px); letter-spacing:-.04em; }
-      .chapter-description { max-width:210px; font-size:8px; }
-      .chapter-index { right:4%; bottom:7%; gap:6px; }
+      .chapter-description { display:none; }
+      .chapter-index { right:5%; left:auto; top:7%; bottom:auto; gap:6px; }
       .chapter-index strong { font-size:19px; }
       .chapter-index i { width:15px; }
-      .world-whisper { right:3%; top:10%; width:32%; font-size:7px; }
-      .world-kanji { left:3%; top:9%; font-size:17px; }
-      .world-poem { left:48%; top:12%; max-width:29%; font-size:9px; }
-      .world-coordinate { right:3%; bottom:5%; font-size:7px; }
-      .side-note { right:0; font-size:6px; }
-      .chapter-progress { left:21px; bottom:27px; }
+      .world-whisper,.world-kanji,.world-poem,.world-coordinate,.side-note { display:none !important; }
     }
     @media (max-height:560px) and (orientation:landscape) {
       .chapter-copy { bottom:5%; }
@@ -265,6 +289,7 @@
       <div class="brand-lockup"><span class="brand-mark">重ね</span><span>KASANE <span class="brand-sub">/ INTERACTIVE VISUAL ARCHIVE</span></span></div>
       <div class="edition">FOUR VISUAL STUDIES<span>FORM / LIGHT / MEMORY</span></div>
       <div id="image-world">
+        <img id="photo-state" alt="" decoding="async" draggable="false">
         <div class="chapter-copy" data-chapter="0">
           <div class="chapter-kicker">01 / BLUE STUDY</div>
           <div class="chapter-jp">風の声を、聴く。</div>
@@ -323,7 +348,7 @@
         <button class="zoom-symbol" id="zoom-out" type="button" aria-label="Zoom out">−</button>
         <span id="zoom-readout" aria-live="polite">1.0×</span>
         <button class="zoom-symbol" id="zoom-in" type="button" aria-label="Zoom in">+</button>
-        <button id="zoom-reset" type="button" aria-label="Reset zoom">RESET</button>
+        <button id="zoom-reset" type="button" aria-label="Reset to original photo">RESET</button>
         <button id="pan-toggle" type="button" aria-pressed="false" aria-label="Toggle free pan mode">PAN</button>
       </div>
       <aside class="archive-panel" id="archive-panel" role="dialog" aria-modal="false" aria-labelledby="archive-panel-title" aria-hidden="true" data-open="false">
@@ -350,6 +375,7 @@
 
     const canvas = document.querySelector("#particles");
     const imageWorld = document.querySelector("#image-world");
+    const photoState = document.querySelector("#photo-state");
     const editorialWorld = document.querySelector(".editorial-world");
     const still = document.querySelector("#still");
     const customCursor = document.querySelector("#custom-cursor");
@@ -648,6 +674,9 @@
         const clock = new THREE.Clock();
         const gestureZoom = { value: 1, target: 1 };
         const touchPointers = new Map();
+        let photoMode = false;
+        let photoTransitioning = false;
+        let photoScrollTarget = null;
         let pinchStart = null;
         let panMode = false;
         // Frame-rate independent damping keeps cursor, camera and portal motion coherent.
@@ -925,7 +954,13 @@
           portalWasOpening = portalOpening;
           updateZoomReadout();
           renderer.render(scene, camera);
-          rafId = requestAnimationFrame(render);
+          rafId = (!photoMode || photoTransitioning) ? requestAnimationFrame(render) : 0;
+        }
+        function startRenderLoop() {
+          if (!rafId && !document.hidden) {
+            clock.getDelta();
+            rafId = requestAnimationFrame(render);
+          }
         }
         function handleVisibilityChange() {
           if (document.hidden) {
@@ -933,7 +968,7 @@
             return;
           }
           clock.getDelta();
-          rafId = requestAnimationFrame(render);
+          if (!photoMode || photoTransitioning) rafId = requestAnimationFrame(render);
         }
         document.addEventListener("visibilitychange", handleVisibilityChange);
         render();
@@ -1027,25 +1062,108 @@
             archiveToggle.setAttribute("aria-expanded", String(open));
             archiveToggle.textContent = open ? "CLOSE NOTES −" : "FIELD NOTES +";
           }
-          function goToChapter(index) {
+          function goToChapter(index, photoReset = false) {
             const trigger = sequence.scrollTrigger;
             if (!trigger) return;
-            const chapterTime = index * chapterDuration + 0.7;
+            const chapterTime = index * chapterDuration + (photoReset ? 0.02 : 0.7);
             const progress = THREE.MathUtils.clamp(chapterTime / sequence.duration(), 0, 0.999);
+            if (photoMode && !photoReset) leavePhotoState();
+            if (photoReset) photoScrollTarget = progress;
             trigger.scroll(trigger.start + (trigger.end - trigger.start) * progress);
             setArchiveChapter(index);
             history.replaceState(null, "", location.pathname + location.search + "#work-" + String(index + 1).padStart(2, "0"));
+          }
+          function leavePhotoState() {
+            if (!photoMode) return;
+            photoMode = false;
+            photoTransitioning = false;
+            photoScrollTarget = null;
+            imageWorld.classList.remove("photo-mode");
+            gsap.killTweensOf(photoState);
+            gsap.killTweensOf(canvas);
+            canvas.style.transition = "none";
+            gsap.to(photoState, {
+              opacity:0, filter:"blur(14px)", scale:1.055,
+              duration:0.9, ease:"power2.inOut",
+              onComplete:() => { if (!photoMode) photoState.removeAttribute("src"); }
+            });
+            gsap.to(canvas, { opacity:1, duration:0.95, ease:"power2.inOut" });
+            startRenderLoop();
+          }
+          async function returnToPhotoState() {
+            const index = activeChapter;
+            photoState.src = imagePaths[index];
+            try { if (photoState.decode) await photoState.decode(); } catch {}
+            if (!photoState.naturalWidth) return;
+            photoMode = true;
+            photoTransitioning = true;
+            imageWorld.classList.add("photo-mode");
+            setArchiveOpen(false);
+            pointer.dragging = false;
+            pointer.panX = 0;
+            pointer.panY = 0;
+            pointer.x = 0;
+            pointer.y = 0;
+            pointer.overCanvas = false;
+            pointer.velocityX = 0;
+            pointer.velocityY = 0;
+            pointer.smoothVelocityX = 0;
+            pointer.smoothVelocityY = 0;
+            pointer.lastInteraction = -Infinity;
+            motion.tiltX = 0;
+            motion.tiltY = 0;
+            motion.roll = 0;
+            motion.travelX = 0;
+            motion.travelY = 0;
+            gestureZoom.target = 1;
+            uniforms.uPointerVelocity.value.set(0, 0);
+            uniforms.uFocusX.value = 0.5;
+            uniforms.uFocusY.value = 0.5;
+            document.body.classList.remove("image-dragging","pan-mode");
+            panMode = false;
+            panToggle.setAttribute("aria-pressed","false");
+            panToggle.textContent = "PAN";
+            photoState.style.opacity = "0";
+            photoState.style.filter = "blur(14px)";
+            photoState.style.transform = "scale(1.055)";
+            canvas.style.transition = "none";
+            canvas.style.opacity = "1";
+            startRenderLoop();
+            goToChapter(index, true);
+            gsap.killTweensOf(photoState);
+            gsap.killTweensOf(canvas);
+            gsap.timeline({
+              onComplete:() => {
+                photoTransitioning = false;
+                if (rafId) cancelAnimationFrame(rafId);
+                rafId = 0;
+              }
+            })
+              .to(photoState, {
+                opacity:1, filter:"blur(0px)", scale:1,
+                duration:2.2, ease:"power3.inOut"
+              }, 0)
+              .to(canvas, {
+                opacity:0, duration:2.05, ease:"power2.inOut"
+              }, 0.12)
+              .to(gestureZoom, {
+                value:1, target:1, duration:1.25, ease:"power3.out"
+              }, 0);
           }
           document.querySelectorAll("#scene-rail [data-go-chapter]").forEach((button) => {
             button.addEventListener("click", () => goToChapter(Number(button.dataset.goChapter)));
           });
           archiveToggle.addEventListener("click", () => setArchiveOpen(archivePanel.dataset.open !== "true"));
           document.querySelector("#archive-close").addEventListener("click", () => setArchiveOpen(false));
-          document.querySelector("#zoom-in").addEventListener("click", () => setZoomBy(0.35));
-          document.querySelector("#zoom-out").addEventListener("click", () => setZoomBy(-0.35));
-          document.querySelector("#zoom-reset").addEventListener("click", resetGestureZoom);
+          document.querySelector("#zoom-in").addEventListener("click", () => { leavePhotoState(); setZoomBy(0.35); });
+          document.querySelector("#zoom-out").addEventListener("click", () => { leavePhotoState(); setZoomBy(-0.35); });
+          document.querySelector("#zoom-reset").addEventListener("click", returnToPhotoState);
+          canvas.addEventListener("pointerdown", leavePhotoState, { capture:true });
+          window.addEventListener("wheel", () => { if (photoMode) leavePhotoState(); }, { passive:true });
+          window.addEventListener("touchmove", () => { if (photoMode) leavePhotoState(); }, { passive:true });
           const panToggle = document.querySelector("#pan-toggle");
           panToggle.addEventListener("click", () => {
+            leavePhotoState();
             panMode = !panMode;
             if (panMode && effectiveZoom() < 1.12) setZoomBy(0.35);
             panToggle.setAttribute("aria-pressed", String(panMode));
@@ -1091,6 +1209,7 @@
                 );
                 const chapterStart = activeChapter === 0 ? 0 : (activeChapter - 1) * chapterDuration + 2.3;
                 const localProgress = THREE.MathUtils.clamp((time - chapterStart) / chapterDuration, 0, 1);
+                if (photoMode && photoScrollTarget !== null && Math.abs(self.progress - photoScrollTarget) > 0.001) leavePhotoState();
                 const palette = chapterPalettes[activeChapter];
                 if (activeChapter !== activeChapterLast) {
                   activeChapterLast = activeChapter;
