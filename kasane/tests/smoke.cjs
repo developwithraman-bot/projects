@@ -10,11 +10,23 @@ for (const asset of [
   "silueta-azul-v20261005.webp",
   "retrato-ambar-v20261005.webp",
   "silueta-naranja-v20261005.webp",
-  "escultura-orbital-v20261005.webp"
+  "hikari-luz-v20261005.webp"
 ]) {
-  assert.ok(fs.existsSync(path.join(root, "photos", asset)), `Missing photo: ${asset}`);
+  assert.ok(fs.existsSync(path.join(root, "photos", asset)) || fs.existsSync(path.join(root, "..", asset)), `Missing photo: ${asset}`);
   assert.ok(html.includes(`./photos/${asset}`), `Photo not referenced: ${asset}`);
 }
+assert.match(html, /const experienceStorageKey = "kasane:experience:v2"/);
+assert.match(html, /localStorage\.getItem\(experienceStorageKey/);
+assert.match(html, /localStorage\.setItem\(experienceStorageKey/);
+assert.match(html, /history\.scrollRestoration = "manual"/);
+assert.match(html, /trigger\.scroll\(trigger\.start \+ \(trigger\.end - trigger\.start\) \* savedProgress\)/);
+assert.match(html, /persistExperienceState\(true\)/);
+assert.match(html, /const renderModeState = \{ blend: 0 \};\s*let renderMode = "particles"/);
+assert.match(html, /PARTICLES ONLY/);
+assert.doesNotMatch(html, /id="mode-solid"|id="mode-particles"|SOLID<\/button>/);
+assert.match(html, /04 \/ HIKARI STUDY/);
+assert.match(html, /Where light begins again/);
+assert.match(html, /hikari-luz-v20261005\.webp/);
 assert.match(html, /THREE\.Points/);
 assert.match(html, /ShaderMaterial/);
 assert.match(html, /PerspectiveCamera/);
@@ -57,13 +69,6 @@ assert.match(html, /pointer\.dragging && !\(event\.pointerType === "touch" && to
 assert.match(html, /body\.image-dragging #custom-cursor \.cursor-orbit/);
 assert.match(html, /id="photo-state"/);
 assert.match(html, /id="photo-incoming"/);
-assert.match(html, /id="mode-solid"/);
-assert.match(html, /id="mode-particles"/);
-assert.match(html, /<button id="mode-solid" type="button" aria-pressed="true">SOLID<\/button>/);
-assert.match(html, /<button id="mode-particles" type="button" aria-pressed="false">PARTICLES<\/button>/);
-assert.match(html, /const renderModeState = \{ blend: 1 \};\s*let renderMode = "solid"/);
-assert.match(html, /updateModeControls\("solid"\)/);
-assert.match(html, /role="group" aria-label="Artwork rendering mode"/);
 assert.match(html, /uParticleMorph/);
 assert.match(html, /function syncArtworkPhotos\(frameDelta = 1 \/ 60\)/);
 assert.match(html, /let textPaletteBlend = 0/);
@@ -74,7 +79,7 @@ assert.match(html, /textPaletteBlend \+= \(imageBlend - textPaletteBlend\) \* pa
 assert.match(html, /syncArtworkPhotos\(frameDelta\)/);
 assert.match(html, /let syncArtworkTextPalette = null/);
 assert.match(html, /syncArtworkTextPalette\(fromIndex, toIndex, textPaletteBlend\)/);
-assert.match(html, /const chapterPaletteColors = \[\s*new THREE\.Color\("#91a8bd"\),\s*new THREE\.Color\("#d5a06b"\),\s*new THREE\.Color\("#e0784d"\),\s*new THREE\.Color\("#b5a4d1"\)\s*\]/);
+assert.match(html, /const chapterPaletteColors = \[\s*new THREE\.Color\("#91a8bd"\),\s*new THREE\.Color\("#d5a06b"\),\s*new THREE\.Color\("#e0784d"\),\s*new THREE\.Color\("#e8c987"\)\s*\]/);
 assert.match(html, /mixedChapterColor\.copy\(fromColor\)\.lerp\(toColor, THREE\.MathUtils\.clamp\(blend, 0, 1\)\)/);
 assert.match(html, /mixedChapterColor\.convertLinearToSRGB\(\)/);
 assert.match(html, /const red = \(mixedChapterColor\.r \* 255\)\.toFixed\(2\)/);
@@ -90,7 +95,6 @@ const scrollPaletteUpdateStart = html.indexOf("onUpdate: (self) =>");
 const scrollPaletteUpdateEnd = html.indexOf("\n              }", scrollPaletteUpdateStart);
 assert.ok(scrollPaletteUpdateStart >= 0 && scrollPaletteUpdateEnd > scrollPaletteUpdateStart, "Missing scroll update handler");
 assert.doesNotMatch(html.slice(scrollPaletteUpdateStart, scrollPaletteUpdateEnd), /chapterPalettes\[activeChapter\]|setProperty\("--accent"/);
-assert.match(html, /async function setRenderMode\(nextMode\)/);
 assert.match(html, /const disintegration = smoothRange\(handoff, 0\.06, 0\.32\)/);
 assert.match(html, /const imageMorph = smoothRange\(handoff, 0\.34, 0\.68\)/);
 assert.match(html, /const reassembly = smoothRange\(handoff, 0\.72, 0\.98\)/);
@@ -165,8 +169,6 @@ assert.match(html, /position \+= cloud \* graphBreath \* 0\.42/);
 assert.match(html, /\* 0\.036 \* particleMorph/);
 assert.match(html, /\* 0\.024 \* particleMorph/);
 assert.match(html, /photoState\.style\.opacity = String\(solidBlend/);
-assert.match(html, /renderMode === "particles" \|\| modeTransitioning \|\| uniforms\.uParticleMorph\.value > 0\.015/);
-assert.match(html, /modeRequestId/);
 assert.doesNotMatch(html, /id="zoom-reset"/);
 assert.doesNotMatch(html, /returnToPhotoState/);
 assert.doesNotMatch(html, /photo-mode/);
