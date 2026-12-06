@@ -31,6 +31,8 @@ assert.match(html, /function render\(\)/);
 assert.match(html, /renderer\.render\(scene, camera\)/);
 assert.match(html, /body\.fallback #still/);
 assert.match(html, /KASANE — Interactive Visual Archive/);
+assert.equal((html.match(/<meta name="theme-color"/g) || []).length, 1, "Keep a single canonical theme color");
+assert.equal(new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1])).size, (html.match(/\bid="[^"]+"/g) || []).length, "HTML IDs must be unique");
 assert.match(html, /重ね/);
 assert.match(html, /id="scene-rail"/);
 assert.match(html, /id="archive-panel"/);
