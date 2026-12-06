@@ -79,6 +79,8 @@ assert.match(html, /ScrollTrigger/);
 assert.match(html, /function render\(\)/);
 assert.match(html, /renderer\.render\(scene, camera\)/);
 assert.match(html, /body\.fallback #still/);
+assert.match(html, /if \(event\.persisted\) return/, "Do not dispose WebGL resources when entering the back-forward cache");
+assert.match(html, /window\.addEventListener\("pageshow", \(event\) => \{\s*if \(event\.persisted\) startRenderLoop\(\)/, "Resume the existing render loop after a back-forward cache restore");
 assert.match(html, /id="theme-toggle"/);
 assert.match(html, /id="tilt-toggle"/);
 assert.match(html, /DeviceOrientationEvent\.requestPermission/);
