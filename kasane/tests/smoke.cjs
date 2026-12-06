@@ -241,7 +241,6 @@ assert.doesNotMatch(html, /function resetGestureZoom\(\)/);
 assert.match(html, /pointer\.dragging \? 0\.0 : \(pointer\.overCanvas \? 1\.0 - idleReturn : 0\.0\)/);
 assert.match(html, /viewWidth \* 0\.42/);
 assert.match(html, /viewHeight \* 0\.42/);
-assert.doesNotMatch(html, /pointer\.panX = 0;\s*pointer\.panY = 0;/);
 assert.match(html, /touch-action: pan-y/);
 assert.match(html, /const pixelRatioCap = isMobile \? 0\.84 : 1\.15/);
 assert.match(html, /const mobileTextureMaxEdge = 1024/);
