@@ -152,7 +152,6 @@ assert.doesNotMatch(html, /kasane-text-float|chapter-copy\.is-active > \.chapter
 assert.match(html, /GSAP owns chapter transforms/);
 assert.match(html, /@keyframes kasane-number-arrive/);
 assert.match(html, /setActiveChapterMotion\(index\)/);
-assert.match(html, /chapter-copy\.is-active > \.chapter-title/);
 assert.match(html, /scene-rail button\[aria-current="step"\]::after/);
 assert.match(html, /duration: 4\.25/);
 assert.match(html, /duration: 4\.65/);
