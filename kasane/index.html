@@ -1406,6 +1406,12 @@
             const chapterTime = index * chapterDuration;
             const progress = THREE.MathUtils.clamp(chapterTime / sequence.duration(), 0, 0.999);
             trigger.scroll(trigger.start + (trigger.end - trigger.start) * progress);
+            trigger.update();
+            // ScrollTrigger's scrub smoothing is ideal for wheel/touch input,
+            // but it leaves chapter-button jumps visually stranded mid-morph.
+            // Complete only the pending scrub tween after the target is applied.
+            const navigationScrub = trigger.getTween();
+            if (navigationScrub) navigationScrub.progress(1);
             setArchiveChapter(index);
             history.replaceState(null, "", location.pathname + location.search + "#work-" + String(index + 1).padStart(2, "0"));
           }
