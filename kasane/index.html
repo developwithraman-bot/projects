@@ -269,6 +269,13 @@
       opacity:.78; transition:opacity 700ms ease;
     }
     body.is-scrolling .scroll-hint { opacity:.2; }
+    .recenter-hint {
+      position:absolute; z-index:8; left:clamp(22px,4.2vw,64px); bottom:34px;
+      color:rgba(243,240,233,.3); font:6px/1 var(--mono);
+      letter-spacing:.17em; pointer-events:none; opacity:.7;
+      transition:opacity 500ms ease;
+    }
+    body.is-scrolling .recenter-hint { opacity:.28; }
     body[data-theme="light"],
     body[data-theme="light"] #experience,
     body[data-theme="light"] html { background:#f2efe8; }
@@ -398,56 +405,48 @@
       #still { opacity: 1; }
     }
 
-    /* Shared editorial rhythm on phones: preserve the desktop hierarchy without clipping the floating copy. */
+    /* Stable mobile text grid: copy stays readable and never animates position. */
     @media (max-width:700px) {
       .chapter-copy {
-        top:clamp(92px,13.5vh,128px) !important;
-        bottom:auto !important;
-        left:5% !important;
-        right:5% !important;
-        width:90% !important;
-        max-width:540px;
-        padding:0 0 3px;
-        transform-origin:left top;
+        top:clamp(82px,11.5vh,104px) !important;
+        bottom:auto !important; left:5% !important; right:5% !important;
+        width:90% !important; max-width:540px; padding:0 0 3px;
+        transform:none !important; transform-origin:top left;
+        filter:drop-shadow(0 8px 18px rgba(0,0,0,.3));
       }
-      .chapter-copy .chapter-kicker { margin-bottom:9px; font-size:7px; }
-      .chapter-copy .chapter-jp { margin-bottom:6px; font-size:clamp(9px,2.5vw,11px); line-height:1.7; }
+      .chapter-copy .chapter-kicker { margin-bottom:7px; font-size:7px; line-height:1.4; }
+      .chapter-copy .chapter-jp { margin-bottom:5px; font-size:clamp(9px,2.5vw,11px); line-height:1.55; }
       .chapter-copy .chapter-title {
-        width:100%; max-width:20ch;
-        font-size:clamp(23px,6vw,34px);
-        line-height:1.08; letter-spacing:-.05em;
-        overflow-wrap:break-word; text-wrap:balance;
+        width:100%; max-width:19ch; font-size:clamp(22px,5.6vw,31px);
+        line-height:1.08; letter-spacing:-.045em;
+        overflow-wrap:normal; word-break:normal; hyphens:auto; text-wrap:balance;
       }
-      .chapter-copy[data-chapter="2"] { width:90% !important; max-width:540px; }
+      .chapter-copy[data-chapter="2"] {
+        top:clamp(82px,11.5vh,104px) !important;
+        left:5% !important; right:5% !important;
+        width:90% !important; max-width:560px; text-align:left !important;
+      }
       .chapter-copy[data-chapter="2"] .chapter-title {
-        max-width:100%; font-size:clamp(22px,5.8vw,32px);
+        max-width:19ch; font-size:clamp(22px,5.45vw,30px);
+        line-height:1.07; letter-spacing:-.05em;
       }
       .chapter-copy .chapter-description {
-        max-width:34ch; margin-top:8px;
-        font-size:clamp(9px,2.7vw,11px); line-height:1.6;
+        max-width:34ch; margin-top:7px;
+        font-size:clamp(9px,2.5vw,10px); line-height:1.5;
       }
       .chapter-jp { pointer-events:auto; touch-action:pan-y; }
-    }
-    @media (max-height:560px) and (orientation:landscape) {
-      .chapter-copy {
-        top:clamp(72px,14vh,92px) !important;
-        left:4% !important; right:auto !important;
-        width:min(42%,400px) !important;
-        max-width:400px;
+      .recenter-hint {
+        left:50%; bottom:calc(119px + env(safe-area-inset-bottom));
+        transform:translateX(-50%); font-size:6px; letter-spacing:.16em;
       }
-      .chapter-copy[data-chapter="2"] { width:min(44%,420px) !important; }
-      .chapter-copy .chapter-title { max-width:18ch; font-size:clamp(19px,3.2vw,27px); }
-      .chapter-copy[data-chapter="2"] .chapter-title { max-width:100%; font-size:clamp(19px,3vw,26px); }
-    }
-    @media (hover:none), (pointer:coarse) {
-      .chapter-jp { pointer-events:auto; touch-action:pan-y; }
     }
     @media (max-height:560px) and (orientation:landscape) and (pointer:coarse) {
       .tilt-toggle { display:inline-flex !important; align-items:center; justify-content:center; }
       .explore-controls { left:50%; right:auto; bottom:calc(45px + env(safe-area-inset-bottom)); transform:translateX(-50%); }
       .scene-rail { bottom:calc(8px + env(safe-area-inset-bottom)); }
     }
-\n  </style>
+
+  </style>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
@@ -1335,6 +1334,15 @@
           pointer.lastInteraction = performance.now() / 1000;
           startRenderLoop();
           if (event.pointerType === "touch") {
+            const tapNow = performance.now();
+            const tapDistance = Math.hypot(event.clientX - lastTouchTap.x, event.clientY - lastTouchTap.y);
+            if (tapNow - lastTouchTap.time < 340 && tapDistance < 42) {
+              lastTouchTap.time = 0;
+              event.preventDefault();
+              recenterArtwork();
+              return;
+            }
+            lastTouchTap = { time:tapNow, x:event.clientX, y:event.clientY };
             touchPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
             canvas.setPointerCapture(event.pointerId);
             const pair = touchPair();
@@ -1399,10 +1407,10 @@
         window.addEventListener("blur", () => {
           pointer.overCanvas = false;
         });
-        // Double-click smoothly rewinds the pinned experience to its opening frame.
-        canvas.addEventListener("dblclick", () => {
-          pointer.lastInteraction = performance.now() / 1000;
-          window.scrollTo({ top: 0, behavior: "smooth" });
+        // Desktop double-click mirrors the phone double-tap recenter gesture.
+        canvas.addEventListener("dblclick", (event) => {
+          event.preventDefault();
+          recenterArtwork();
         });
         let rafId = 0;
         let scrollMotionUntil = 0;
@@ -2131,30 +2139,12 @@
           experienceTrigger = sequence.scrollTrigger;
 
           window.addEventListener("load", () => {
-            ScrollTrigger.refresh();
-            const deepLink = location.hash.match(/^#work-(0[1-4])$/);
-            if (deepLink) {
-              goToChapter(Number(deepLink[1]) - 1);
-            } else if (savedExperienceState && Number.isFinite(savedExperienceState.progress)) {
-              requestAnimationFrame(() => {
-                ScrollTrigger.refresh();
-                const trigger = sequence.scrollTrigger;
-                if (!trigger) return;
-                const savedProgress = THREE.MathUtils.clamp(savedExperienceState.progress, 0, 1);
-                trigger.scroll(trigger.start + (trigger.end - trigger.start) * savedProgress);
-                const restoredTime = savedProgress * sequence.duration();
-                const restoredChapter = THREE.MathUtils.clamp(
-                  Math.floor((restoredTime + chapterDuration - chapterTransitionOffset) / chapterDuration), 0, 3
-                );
-                activeChapterLast = restoredChapter;
-                setArchiveChapter(restoredChapter);
-                setChapterPalette(restoredChapter);
-                setChapterNumber(restoredChapter);
-                setArchiveOpen(savedExperienceState.archiveOpen === true);
-                requestAnimationFrame(() => persistExperienceState(true, savedProgress));
-              });
-            }
-          }, { once: true });
+            requestAnimationFrame(() => {
+              ScrollTrigger.refresh();
+              const deepLink = location.hash.match(/^#work-(0[1-4])$/);
+              if (deepLink) goToChapter(Number(deepLink[1]) - 1);
+            });
+          }, { once:true });
           window.addEventListener("pagehide", () => persistExperienceState(true), { capture:true });
         }
 
