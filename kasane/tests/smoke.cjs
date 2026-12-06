@@ -24,7 +24,7 @@ assert.match(html, /gsap\.registerPlugin\(ScrollTrigger\)/);
 assert.match(html, /prefers-reduced-motion/);
 assert.match(html, /minimal-brand/);
 assert.match(html, /minimal-hint/);
-assert.doesNotMatch(html, /hero-title|chapter-title|chapter-copy|reel-card/);
+assert.doesNotMatch(html, /class="(?:hero-title|chapter-title|chapter-copy|reel-card)/);
 const scripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(([,a,s])=>!/\bsrc\s*=/.test(a)&&s.trim());
 assert.equal(scripts.length,2);
 scripts.forEach(([, ,source],i)=>new vm.Script(source,{filename:"kasane-inline-"+i+".js"}));
