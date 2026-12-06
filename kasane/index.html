@@ -361,7 +361,7 @@
       background:var(--accent); transform:scaleX(0); transform-origin:center;
       transition:transform 650ms cubic-bezier(.22,1,.36,1);
     }
-    .scene-rail button[aria-current="step"] { transform:translate3d(0,-3px,0); letter-spacing:.18em; }
+    .scene-rail button[aria-current="step"] { transform:translate3d(0,-4px,0) scale(1.07); letter-spacing:.18em; }
     .scene-rail button[aria-current="step"]::after { transform:scaleX(1); }
     @media (max-width:700px) {
       .brand-lockup { top:20px; left:16px; }
@@ -1569,7 +1569,7 @@
             archiveToggle.textContent = open ? "CLOSE NOTES −" : "FIELD NOTES +";
             persistExperienceState(true);
           }
-          const chapterNavigationState = { progress: 0, portal: 0, zoom: 1 };
+          const chapterNavigationState = { progress: 0, portal: 0, zoom: 1, uiProgress: 0 };
           let chapterNavigationTween = null;
           let chapterNavigationActive = false;
           function cancelChapterNavigation() {
@@ -1583,6 +1583,16 @@
               if (trigger) {
                 const scrub = trigger.getTween();
                 if (scrub) scrub.kill();
+                // Restore every UI element from the parked scroll position if
+                // the visitor interrupts a chapter handoff with a real scroll.
+                const time = trigger.progress * sequence.duration();
+                const scrollChapter = THREE.MathUtils.clamp(
+                  Math.floor((time + chapterDuration - chapterTransitionOffset) / chapterDuration), 0, 3
+                );
+                activeChapterLast = scrollChapter;
+                setArchiveChapter(scrollChapter);
+                setChapterPalette(scrollChapter);
+                progressFill.style.transform = "scaleX(" + getChapterProgress(time, scrollChapter, sequence.duration()) + ")";
                 trigger.update();
               }
             }
@@ -1593,16 +1603,25 @@
             const targetIndex = THREE.MathUtils.clamp(Math.round(Number(index) || 0), 0, 3);
             // Each numbered control lands on the settled frame at the end of
             // that chapter's portal, never in the middle of its transition.
-            const chapterTime = targetIndex * chapterDuration;
-            const targetProgress = THREE.MathUtils.clamp(chapterTime / sequence.duration(), 0, 1);
+            const navigationTarget = getChapterNavigationTarget(targetIndex, sequence.duration());
+            const chapterTime = navigationTarget.time;
+            const targetProgress = navigationTarget.timelineProgress;
+            const targetUiProgress = navigationTarget.chapterProgress;
             const currentIndex = THREE.MathUtils.clamp(
               Math.round(uniforms.uProgress.value >= 0.5 ? uniforms.uTo.value : uniforms.uFrom.value), 0, 3
             );
+            const currentUiIndex = THREE.MathUtils.clamp(activeChapterLast, 0, 3);
+            const currentTime = trigger.progress * sequence.duration();
+            const currentUiProgress = getChapterProgress(currentTime, currentUiIndex, sequence.duration());
             cancelChapterNavigation();
             const pendingScrub = trigger.getTween();
             if (pendingScrub) pendingScrub.kill();
             chapterNavigationActive = true;
+            // The selected chapter, number, and active rail item respond at the
+            // start of the same handoff instead of waiting for its final frame.
             setArchiveChapter(targetIndex);
+            setChapterPalette(targetIndex);
+            chapterNavigationState.uiProgress = currentUiProgress;
             history.replaceState(null, "", location.pathname + location.search + "#work-" + String(targetIndex + 1).padStart(2, "0"));
             if (currentIndex === targetIndex && uniforms.uProgress.value < 0.001) {
               trigger.scroll(trigger.start + (trigger.end - trigger.start) * targetProgress);
@@ -1611,6 +1630,7 @@
               if (settledScrub) settledScrub.progress(1);
               setChapterPalette(targetIndex);
               activeChapterLast = targetIndex;
+              progressFill.style.transform = "scaleX(" + targetUiProgress + ")";
               persistExperienceState(true, targetProgress);
               return;
             }
@@ -1633,6 +1653,11 @@
                 uniforms.uProgress.value = chapterNavigationState.progress;
                 uniforms.uPortal.value = chapterNavigationState.portal;
                 uniforms.uZoom.value = chapterNavigationState.zoom;
+                const uiProgress = THREE.MathUtils.lerp(
+                  chapterNavigationState.uiProgress, targetUiProgress,
+                  THREE.MathUtils.clamp(chapterNavigationState.progress, 0, 1)
+                );
+                progressFill.style.transform = "scaleX(" + uiProgress + ")";
                 startRenderLoop();
               },
               onComplete: () => {
@@ -1654,18 +1679,32 @@
                 setArchiveChapter(targetIndex);
                 setChapterPalette(targetIndex);
                 activeChapterLast = targetIndex;
+                progressFill.style.transform = "scaleX(" + targetUiProgress + ")";
                 persistExperienceState(true, targetProgress);
                 startRenderLoop();
               }
             });
+            const navigationDuration = isMobile ? 3.6 : 4.0;
+            if (currentUiIndex !== targetIndex) {
+              chapterNavigationTween.to(chapterGroups[currentUiIndex], {
+                autoAlpha: 0, y: -14, z: -55, rotateY: -5,
+                duration: navigationDuration * 0.54, ease: "power2.in", stagger: 0.025
+              }, 0);
+              chapterNavigationTween.fromTo(chapterGroups[targetIndex], {
+                autoAlpha: 0, y: 18, z: -45, rotateY: 5
+              }, {
+                autoAlpha: 1, y: 0, z: 0, rotateY: 0,
+                duration: navigationDuration * 0.66, ease: "power3.out", stagger: 0.045
+              }, navigationDuration * 0.31);
+            }
             chapterNavigationTween.to(chapterNavigationState, {
-              progress: 1, duration: isMobile ? 3.15 : 3.55, ease: "power3.inOut"
+              progress: 1, duration: navigationDuration, ease: "power3.inOut"
             }, 0);
             chapterNavigationTween.to(chapterNavigationState, {
-              portal: 1, duration: isMobile ? 3.55 : 3.95, ease: "power3.inOut"
-            }, 0.42);
+              portal: 1, duration: isMobile ? 4.0 : 4.4, ease: "power3.inOut"
+            }, 0.38);
             chapterNavigationTween.to(chapterNavigationState, {
-              zoom: 1, duration: isMobile ? 3.2 : 3.6, ease: "sine.inOut"
+              zoom: 1, duration: isMobile ? 3.65 : 4.05, ease: "sine.inOut"
             }, 0);
           }
           // A deliberate user scroll takes control back from button navigation.
@@ -1733,6 +1772,17 @@
             if (progress < 0.000001) return 0;
             if (progress > 0.999999) return 1;
             return progress;
+          }
+          function getChapterNavigationTarget(index, totalDuration) {
+            const safeIndex = Math.max(0, Math.min(3, Math.round(Number(index) || 0)));
+            const time = safeIndex * chapterDuration;
+            const timelineProgress = Math.max(0, Math.min(1, time / Math.max(0.001, totalDuration)));
+            return {
+              index: safeIndex,
+              time,
+              timelineProgress,
+              chapterProgress: getChapterProgress(time, safeIndex, totalDuration)
+            };
           }
 
           const sequence = gsap.timeline({
