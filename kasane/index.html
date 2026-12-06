@@ -105,7 +105,6 @@
           uProgress: { value: 0 },
           uZoom: { value: 1 },
           uPortal: { value: 1 },
-          uScatter: { value: 0 },
           uFocusX: { value: 0.5 },
           uFocusY: { value: 0.5 },
           uCursorX: { value: 0 },
@@ -123,7 +122,6 @@
           uniform float uProgress;
           uniform float uZoom;
           uniform float uPortal;
-          uniform float uScatter;
           uniform float uFocusX;
           uniform float uFocusY;
           uniform float uCursorX;
@@ -182,8 +180,8 @@
             vec4 color = mix(fromColor, toColor, imageBlend);
 
             float luminance = dot(color.rgb, vec3(0.2126, 0.7152, 0.0722));
-            float depthShape = (luminance - 0.42) * 0.24;
-            float organicDepth = sin(uv.x * 9.0 + uTime * 0.12) * cos(uv.y * 7.0 - uTime * 0.1) * 0.025;
+            float depthShape = (luminance - 0.42) * 0.18;
+            float organicDepth = sin(uv.x * 9.0 + uTime * 0.12) * cos(uv.y * 7.0 - uTime * 0.1) * 0.016;
             vec3 basePosition = vec3((uv.x - 0.5) * 3.05, (uv.y - 0.5) * 1.83, depthShape + organicDepth);
 
             // Each image owns a different silhouette and depth contour. Blend the
@@ -193,7 +191,10 @@
             float galaxyMask = mix(fromMask, toMask, imageBlend);
             float galaxyAngle = atan((uv.y - 0.5), (uv.x - 0.5));
             float galaxyRadius = length((uv - 0.5) * vec2(1.8, 1.0));
-            float armWave = sin(galaxyAngle * (2.0 + uTo) - galaxyRadius * 8.0 + uTime * 0.045);
+            // Morph the depth structure with the image blend; never snap the
+            // spiral frequency to the incoming image at the start of a handoff.
+            float armFrequency = mix(2.0 + uFrom, 2.0 + uTo, imageBlend);
+            float armWave = sin(galaxyAngle * armFrequency - galaxyRadius * 8.0 + uTime * 0.045);
             float arm = pow(max(0.0, armWave), 7.0) * (0.35 + 0.65 * galaxyMask);
             float spiralBend = arm * smoothstep(0.12, 0.9, galaxyRadius);
             basePosition.xy += vec2(cos(galaxyAngle + 1.1), sin(galaxyAngle + 1.1)) * spiralBend * 0.065;
@@ -217,7 +218,9 @@
             cloud += vec3(uPointerX, uPointerY, 0.0) * 0.035;
 
             float formation = smoothstep(0.02, 0.98, uProgress);
-            float cloudEnvelope = sin(uProgress * 3.14159265) * smoothstep(0.0, 1.0, uScatter) * 0.62;
+            // A restrained, continuous scatter envelope peaks midway through
+            // the same eased blend, then settles without competing tweens.
+            float cloudEnvelope = sin(imageBlend * 3.14159265) * 0.12;
             vec3 position = mix(zoomPosition, destination, formation) + cloud * cloudEnvelope;
             position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.018;
             position.z += sin(uv.x * 18.0 + uTime * 0.22) * cos(uv.y * 13.0) * 0.012;
@@ -293,8 +296,20 @@
         resize();
         window.addEventListener("resize", resize, { passive: true });
 
-        const pointer = { x: 0, y: 0, u: 0.5, v: 0.5, worldX: 0, worldY: 0 };
-        function updatePointer(clientX, clientY) {
+        const pointer = {
+          x: 0, y: 0, u: 0.5, v: 0.5, worldX: 0, worldY: 0,
+          lastX: null, lastY: null, lastTime: 0, velocityX: 0, velocityY: 0,
+          smoothVelocityX: 0, smoothVelocityY: 0
+        };
+        function updatePointer(clientX, clientY, eventTime = performance.now()) {
+          if (pointer.lastX !== null && pointer.lastTime > 0) {
+            const elapsed = Math.max(8, eventTime - pointer.lastTime) / 1000;
+            pointer.velocityX = THREE.MathUtils.clamp(((clientX - pointer.lastX) / window.innerWidth) / elapsed, -1.6, 1.6);
+            pointer.velocityY = THREE.MathUtils.clamp(((clientY - pointer.lastY) / window.innerHeight) / elapsed, -1.6, 1.6);
+          }
+          pointer.lastX = clientX;
+          pointer.lastY = clientY;
+          pointer.lastTime = eventTime;
           pointer.x = (clientX / window.innerWidth - 0.5) * 2;
           pointer.y = (0.5 - clientY / window.innerHeight) * 2;
           const viewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
@@ -307,7 +322,7 @@
           pointer.worldX = pointer.x * (viewWidth * 0.5) / motion.scale;
           pointer.worldY = pointer.y * (viewHeight * 0.5) / motion.scale;
         }
-        window.addEventListener("pointermove", (event) => updatePointer(event.clientX, event.clientY), { passive: true });
+        window.addEventListener("pointermove", (event) => updatePointer(event.clientX, event.clientY, event.timeStamp), { passive: true });
         window.addEventListener("touchmove", (event) => {
           if (event.touches.length) updatePointer(event.touches[0].clientX, event.touches[0].clientY);
         }, { passive: true });
@@ -316,16 +331,24 @@
         let rafId = 0;
         function render() {
           uniforms.uTime.value = clock.getElapsedTime();
-          uniforms.uPointerX.value += (pointer.x - uniforms.uPointerX.value) * 0.035;
+          uniforms.uPointerX.value += (pointer.x - uniforms.uPointerX.value) * 0.045;
           uniforms.uPointerY.value += (pointer.y - uniforms.uPointerY.value) * 0.045;
+          pointer.velocityX *= 0.88;
+          pointer.velocityY *= 0.88;
+          pointer.smoothVelocityX += (pointer.velocityX - pointer.smoothVelocityX) * 0.16;
+          pointer.smoothVelocityY += (pointer.velocityY - pointer.smoothVelocityY) * 0.16;
           uniforms.uFocusX.value += (pointer.u - uniforms.uFocusX.value) * 0.055;
           uniforms.uFocusY.value += (pointer.v - uniforms.uFocusY.value) * 0.055;
           uniforms.uCursorX.value += (pointer.worldX - uniforms.uCursorX.value) * 0.065;
           uniforms.uCursorY.value += (pointer.worldY - uniforms.uCursorY.value) * 0.065;
-          particles.rotation.x += (motion.tiltX + pointer.y * 0.035 - particles.rotation.x) * 0.035;
-          particles.rotation.y += (motion.tiltY + pointer.x * 0.05 - particles.rotation.y) * 0.035;
-          particles.rotation.z += (motion.roll - particles.rotation.z) * 0.035;
-          particles.scale.setScalar(particles.scale.x + (motion.scale - particles.scale.x) * 0.035);
+          // Velocity-driven parallax: the image leans against the cursor sweep,
+          // with a small capped angle and a damped return to the scroll pose.
+          const cursorTiltY = THREE.MathUtils.clamp(-pointer.smoothVelocityX * 0.038, -0.055, 0.055);
+          const cursorTiltX = THREE.MathUtils.clamp(pointer.smoothVelocityY * 0.026, -0.038, 0.038);
+          particles.rotation.x += (motion.tiltX + cursorTiltX - particles.rotation.x) * 0.055;
+          particles.rotation.y += (motion.tiltY + cursorTiltY - particles.rotation.y) * 0.055;
+          particles.rotation.z += (motion.roll - particles.rotation.z) * 0.045;
+          particles.scale.setScalar(particles.scale.x + (motion.scale - particles.scale.x) * 0.045);
           renderer.render(scene, camera);
           rafId = requestAnimationFrame(render);
         }
@@ -340,7 +363,7 @@
               trigger: "#experience",
               start: "top top",
               end: "+=7600",
-              scrub: 1.15,
+              scrub: 1.5,
               pin: true,
               anticipatePin: 1,
               invalidateOnRefresh: true
@@ -387,7 +410,6 @@
             sequence.set(uniforms.uTo, { value: index + 1 }, portalAt);
             sequence.set(uniforms.uProgress, { value: 0 }, portalAt);
             sequence.set(uniforms.uPortal, { value: 0 }, portalAt);
-            sequence.set(uniforms.uScatter, { value: 0 }, portalAt);
 
             sequence.to(uniforms.uProgress, {
               value: 1,
@@ -400,18 +422,6 @@
               duration: 1.9,
               ease: "power2.inOut"
             }, portalAt + 0.12);
-
-            sequence.to(uniforms.uScatter, {
-              value: 1,
-              duration: 1.48,
-              ease: "sine.inOut"
-            }, portalAt + 0.18);
-
-            sequence.to(uniforms.uScatter, {
-              value: 0,
-              duration: 1.72,
-              ease: "sine.inOut"
-            }, portalAt + 0.92);
 
             // The new image now owns the scene at its own full-frame scale.
             // This reset is hidden inside the portal handoff and is reversible.
