@@ -48,7 +48,8 @@ const server = http.createServer((req, res) => {
       assert.ok(await japaneseTargets.count() >= 20, device.name + ": expected all Japanese editorial annotations to be interactive");
       assert.equal(await japaneseTargets.evaluateAll(nodes => nodes.every(el => el.classList.contains("jp-interactive") && el.hasAttribute("tabindex"))), true, device.name + ": Japanese text glow/focus interaction was not installed consistently");
       assert.ok(await page.locator(".world-coordinate .jp-glyph").count() > 0, device.name + ": Japanese field-note characters were not included in the glyph interaction");
-      await page.locator(".chapter-copy[data-chapter='0'] .chapter-jp").click();
+      const jpLine = page.locator(".chapter-copy[data-chapter='0'] .chapter-jp");
+      await jpLine.click();
       await page.waitForFunction(() => document.querySelector("#jp-note-popover")?.dataset.open === "true", { timeout:1200 });
       assert.equal((await page.locator("#jp-note-meaning").textContent()).trim(), "Listen to the voice of the wind.", device.name + ": Japanese text click did not reveal its language note");
       const noteMotion = await page.locator("#jp-note-popover").evaluate(el => ({
@@ -65,6 +66,17 @@ const server = http.createServer((req, res) => {
       assert.equal(await page.locator("#jp-note-popover").getAttribute("aria-hidden"), "false", device.name + ": Japanese note should reopen on the next click");
       await page.locator("#experience").click({ position:{x:8,y:8} });
       assert.equal(await page.locator("#jp-note-popover").getAttribute("aria-hidden"), "true", device.name + ": language note did not dismiss on outside click");
+
+      if (device.isMobile && device.viewport.width < device.viewport.height) {
+        const mobileFrame = await page.locator("#image-world").evaluate(el => {
+          const r = el.getBoundingClientRect();
+          const frame = getComputedStyle(el, "::after");
+          return { x:r.x, y:r.y, width:r.width, height:r.height, border:frame.borderTopWidth };
+        });
+        assert.ok(mobileFrame.width > device.viewport.width * 0.78, device.name + ": mobile artwork frame is too small");
+        assert.ok(parseFloat(mobileFrame.border) >= 1, device.name + ": mobile artwork frame treatment missing");
+      }
+
       const finalArtworkAspect = await page.evaluate(async () => {
         const image = new Image();
         image.src = "./photos/escultura-orbital-v20261005.webp";
@@ -73,7 +85,6 @@ const server = http.createServer((req, res) => {
       });
       assert.ok(finalArtworkAspect > 1.15, device.name + ": page four artwork must be landscape, got aspect " + finalArtworkAspect.toFixed(3));
       if (!device.isMobile) {
-        const jpLine = page.locator('.chapter-copy[data-chapter="0"] .chapter-jp');
         const restingSpacing = await jpLine.evaluate(el => getComputedStyle(el).letterSpacing);
         await jpLine.hover({ force:true });
         await page.waitForTimeout(650);
