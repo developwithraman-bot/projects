@@ -174,73 +174,62 @@
     }
     .side-note b { color:var(--accent); font-weight:400; }
     .chapter-progress {
-      position:absolute; left:clamp(22px,4.2vw,64px); bottom:27px; width:76px; height:1px;
+      display:none !important; position:absolute; left:clamp(22px,4.2vw,64px); bottom:27px; width:76px; height:1px;
       background:rgba(243,240,233,.18); z-index:8; overflow:hidden;
     }
     .chapter-progress span { display:block; width:100%; height:100%; background:var(--accent); transform:scaleX(0); transform-origin:left; will-change:transform; }
 
     .archive-toggle,.scene-rail button,.explore-controls button,.archive-close,.archive-share {
-      appearance:none; border:1px solid rgba(243,240,233,.2); color:rgba(243,240,233,.78);
-      background:rgba(8,8,8,.54); font:9px/1 var(--mono); letter-spacing:.13em;
-      backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
-      transition:color 240ms ease,border-color 240ms ease,background 240ms ease,transform 240ms ease;
+      appearance:none; border:0; color:rgba(243,240,233,.7); background:transparent;
+      font:9px/1 var(--mono); letter-spacing:.13em; box-shadow:none;
+      transition:color 320ms ease,opacity 320ms ease;
     }
     .archive-toggle:hover,.scene-rail button:hover,.explore-controls button:hover,.archive-close:hover,.archive-share:hover {
-      color:var(--paper); border-color:var(--accent); background:rgba(255,255,255,.07);
+      color:var(--accent); background:transparent; opacity:1;
     }
-    .archive-toggle { position:absolute; top:clamp(64px,8vh,82px); right:clamp(62px,8vw,106px); z-index:9; padding:11px 13px; pointer-events:auto; cursor:pointer; }
+    .archive-toggle { position:absolute; top:clamp(64px,8vh,82px); right:clamp(22px,4.2vw,64px); z-index:9; padding:11px 0; pointer-events:auto; cursor:pointer; }
     .scene-rail {
       position:absolute; z-index:9; left:50%; bottom:25px; transform:translateX(-50%);
       display:flex; align-items:center; gap:6px; pointer-events:auto;
     }
-    .scene-rail button { min-width:34px; height:27px; padding:0 9px; cursor:pointer; border-radius:2px; }
-    .scene-rail button[aria-current="step"] { color:var(--paper); border-color:var(--accent); background:var(--accent-soft); }
+    .scene-rail button { min-width:30px; height:27px; padding:0 5px; cursor:pointer; border-radius:0; opacity:.48; }
+    .scene-rail button[aria-current="step"] { color:var(--accent); opacity:1; background:transparent; }
     .explore-controls {
       position:absolute; z-index:9; right:clamp(20px,4.2vw,64px); bottom:18px;
       display:flex; align-items:center; gap:5px; pointer-events:auto;
     }
-    .explore-controls button { min-width:33px; height:29px; padding:0 8px; cursor:pointer; border-radius:2px; }
-    .explore-controls .zoom-symbol { min-width:29px; font:16px/1 var(--sans); letter-spacing:0; }
+    .explore-controls button { min-width:28px; height:29px; padding:0 5px; cursor:pointer; border-radius:0; }
+    .explore-controls .zoom-symbol { min-width:24px; font:18px/1 var(--sans); letter-spacing:0; }
     #zoom-readout { min-width:40px; text-align:center; color:rgba(243,240,233,.58); font:8px/1 var(--mono); letter-spacing:.08em; }
-        .mode-toggle {
-      display:flex; align-items:center; gap:2px; padding:2px;
-      border:1px solid rgba(243,240,233,.2); border-radius:2px;
-      background:rgba(8,8,8,.54); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
-    }
+        .mode-toggle { display:flex; align-items:center; gap:9px; padding:0; border:0; background:transparent; }
     .mode-toggle button {
-      min-width:57px; height:25px; padding:0 8px; cursor:pointer;
-      border:0; border-radius:1px; background:transparent;
-      color:rgba(243,240,233,.48); font:8px/1 var(--mono); letter-spacing:.12em;
-      transition:color 260ms ease, background 260ms ease, box-shadow 260ms ease;
+      min-width:0; height:29px; padding:0 2px; cursor:pointer; border:0; border-radius:0;
+      background:transparent; color:rgba(243,240,233,.42);
+      font:8px/1 var(--mono); letter-spacing:.12em; opacity:.72;
+      transition:color 320ms ease,opacity 320ms ease;
     }
-    .mode-toggle button[aria-pressed="true"] {
-      color:var(--paper); background:var(--accent-soft);
-      box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent);
-    }
+    .mode-toggle button[aria-pressed="true"] { color:var(--accent); opacity:1; background:transparent; box-shadow:none; }
     .mode-current {
       display:block; padding:7px 10px; color:var(--paper);
       font:8px/1 var(--mono); letter-spacing:.12em;
       background:var(--accent-soft);
     }
     .theme-toggle {
-      position:absolute; top:clamp(64px,8vh,82px); right:clamp(22px,4.2vw,64px);
-      display:grid; place-items:center; width:31px; min-width:31px; height:29px;
-      padding:0; border:1px solid rgba(243,240,233,.2); border-radius:2px;
-      color:var(--paper); background:rgba(8,8,8,.54);
-      font:15px/1 var(--sans); cursor:pointer;
-      backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
-      transition:color 420ms ease,border-color 420ms ease,background 420ms ease,transform 520ms cubic-bezier(.22,1,.36,1);
+      position:absolute; top:clamp(64px,8vh,82px); right:calc(clamp(22px,4.2vw,64px) + 126px);
+      display:grid; place-items:center; width:24px; min-width:24px; height:24px;
+      padding:0; border:0; color:var(--paper); background:transparent;
+      font:17px/1 var(--sans); cursor:pointer; opacity:.72;
+      transition:opacity 420ms ease,color 420ms ease;
     }
-    .theme-toggle:hover { transform:translateY(-2px); border-color:var(--accent); }
+    .theme-toggle:hover { opacity:1; color:var(--accent); }
     .tilt-toggle {
-      min-width:42px; height:29px; padding:0 9px; cursor:pointer;
-      border:1px solid rgba(243,240,233,.2); border-radius:2px;
-      color:rgba(243,240,233,.56); background:rgba(8,8,8,.54);
-      font:8px/1 var(--mono); letter-spacing:.14em;
-      backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
-      transition:color 260ms ease,border-color 260ms ease,background 260ms ease;
+      min-width:38px; height:30px; padding:0 5px; cursor:pointer;
+      border:0; color:rgba(243,240,233,.48); background:transparent;
+      font:8px/1 var(--mono); letter-spacing:.12em; opacity:.72;
+      transition:color 320ms ease,opacity 320ms ease;
     }
-    .tilt-toggle[aria-pressed="true"] { color:var(--paper); border-color:var(--accent); background:var(--accent-soft); }
+    .tilt-toggle[aria-pressed="true"] { color:var(--accent); opacity:1; }
+    @media (min-width:701px) { .tilt-toggle { display:none !important; } }
     .scroll-hint {
       position:absolute; z-index:8; left:clamp(22px,4.2vw,64px); bottom:18px;
       display:flex; align-items:center; gap:9px; pointer-events:none;
@@ -250,13 +239,12 @@
     body.is-scrolling .scroll-hint { opacity:.2; }
     .recenter-toggle {
       position:absolute; z-index:10; right:clamp(20px,4.2vw,64px); bottom:64px;
-      display:grid; place-items:center; min-width:82px; height:32px; padding:0 11px;
-      border:1px solid rgba(243,240,233,.22); border-radius:2px;
-      color:var(--paper); background:rgba(8,8,8,.54); font:8px/1 var(--mono); letter-spacing:.15em;
-      cursor:pointer; pointer-events:auto; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
-      transition:color 300ms ease,border-color 300ms ease,background 300ms ease,transform 500ms cubic-bezier(.22,1,.36,1);
+      display:flex; align-items:center; justify-content:flex-end; min-width:82px; height:30px; padding:0;
+      border:0; color:rgba(243,240,233,.58); background:transparent;
+      font:8px/1 var(--mono); letter-spacing:.16em; cursor:pointer; pointer-events:auto;
+      transition:color 320ms ease,opacity 320ms ease; opacity:.78;
     }
-    .recenter-toggle:hover { border-color:var(--accent); transform:translateY(-2px) rotate(45deg); }
+    .recenter-toggle:hover { color:var(--accent); opacity:1; }
     @media (max-width:700px) {
       .recenter-toggle { right:16px; bottom:calc(105px + env(safe-area-inset-bottom)); min-width:78px; height:32px; }
     }
@@ -286,13 +274,13 @@
     body.image-dragging #custom-cursor .cursor-orbit { transform:scale(.72); border-width:2px; }
     body.image-dragging #custom-cursor .cursor-core { width:5px; height:5px; }
     @media (max-width:700px) {
-      .archive-toggle { top:64px; right:57px; padding:9px 10px; }
-      .theme-toggle { top:64px; right:16px; width:32px; height:30px; }
+      .archive-toggle { top:64px; right:16px; padding:9px 0; }
+      .theme-toggle { top:66px; right:116px; width:24px; height:24px; }
       .scene-rail {
         left:50%; bottom:calc(12px + env(safe-area-inset-bottom)); gap:5px;
         transform:translateX(-50%);
       }
-      .scene-rail button { min-width:34px; height:29px; padding:0 8px; font-size:8px; }
+      .scene-rail button { min-width:34px; height:29px; padding:0 5px; font-size:8px; }
       .explore-controls {
         left:50%; right:auto; bottom:calc(54px + env(safe-area-inset-bottom));
         transform:translateX(-50%); gap:4px; width:max-content;
@@ -301,9 +289,9 @@
       .explore-controls .zoom-symbol { min-width:34px; font-size:18px; }
       #zoom-readout { min-width:35px; }
       .mode-toggle button { min-width:51px; height:28px; padding:0 6px; font-size:7px; }
-      .tilt-toggle { height:34px; min-width:43px; }
+      .tilt-toggle { height:34px; min-width:38px; }
       .scroll-hint { left:50%; bottom:calc(137px + env(safe-area-inset-bottom)); transform:translateX(-50%); gap:8px; font-size:6px; letter-spacing:.17em; }
-      .chapter-progress { left:50%; bottom:calc(96px + env(safe-area-inset-bottom)); width:76px; transform:translateX(-50%); }
+      .chapter-progress { display:none !important; }
       .archive-panel { top:auto; right:12px; bottom:12px; width:calc(100vw - 24px); padding:20px; transform:translate3d(0,16px,0); }
       .archive-panel[data-open="true"] { transform:translate3d(0,0,0); }
       .archive-panel-head { margin-bottom:22px; }
@@ -341,15 +329,10 @@
     .chapter-number-arrive { animation:kasane-number-arrive 780ms cubic-bezier(.22,1,.36,1) both; }
     .scene-rail button {
       position:relative; transform:translateZ(0);
-      transition:color 420ms ease,border-color 420ms ease,background 420ms ease,transform 650ms cubic-bezier(.22,1,.36,1),letter-spacing 650ms ease;
+      transition:color 520ms cubic-bezier(.22,1,.36,1),opacity 520ms cubic-bezier(.22,1,.36,1);
     }
-    .scene-rail button::after {
-      content:""; position:absolute; left:8px; right:8px; bottom:4px; height:1px;
-      background:var(--accent); transform:scaleX(0); transform-origin:center;
-      transition:transform 650ms cubic-bezier(.22,1,.36,1);
-    }
-    .scene-rail button[aria-current="step"] { transform:translate3d(0,-4px,0) scale(1.07); letter-spacing:.18em; }
-    .scene-rail button[aria-current="step"]::after { transform:scaleX(1); }
+    .scene-rail button::after { display:none; }
+    .scene-rail button[aria-current="step"] { transform:none; letter-spacing:.13em; }
     @media (max-width:700px) {
       .brand-lockup { top:20px; left:16px; }
       .edition { top:27px; right:16px; font-size:7px; }
@@ -470,7 +453,7 @@
           <button id="mode-particles" type="button" aria-pressed="true">PARTICLES</button>
           <button id="mode-solid" type="button" aria-pressed="false">SOLID</button>
         </div>
-        <button class="tilt-toggle" id="tilt-toggle" type="button" aria-label="Enable phone motion perspective" aria-pressed="false" title="Phone motion perspective">MOTION</button>
+        <button class="tilt-toggle" id="tilt-toggle" type="button" aria-label="Enable phone motion perspective" aria-pressed="false" title="Phone motion perspective">TILT</button>
       </div>
       <aside class="archive-panel" id="archive-panel" role="dialog" aria-modal="false" aria-labelledby="archive-panel-title" aria-hidden="true" data-open="false">
         <div class="archive-panel-head"><span>KASANE / FIELD ARCHIVE</span><button class="archive-close" id="archive-close" type="button" aria-label="Close field notes">×</button></div>
@@ -951,9 +934,10 @@
           if (angle === 90) { horizontal = beta; vertical = -gamma; }
           else if (angle === -90 || angle === 270) { horizontal = -beta; vertical = gamma; }
           else if (angle === 180) { horizontal = -gamma; vertical = -beta; }
-          // A small phone rotation should create a visible but comfortable camera response.
-          sensorTilt.targetY = THREE.MathUtils.clamp(horizontal * 0.0031, -0.105, 0.105);
-          sensorTilt.targetX = THREE.MathUtils.clamp(vertical * 0.0031, -0.105, 0.105);
+          // A perceptible head-tracked response, capped for comfortable viewing.
+          const wrapAngle = (value) => ((value + 180) % 360 + 360) % 360 - 180;
+          sensorTilt.targetY = THREE.MathUtils.clamp(wrapAngle(horizontal) * 0.0042, -0.14, 0.14);
+          sensorTilt.targetX = THREE.MathUtils.clamp(wrapAngle(vertical) * 0.0042, -0.14, 0.14);
           startRenderLoop();
         }
         async function setDeviceTiltEnabled(enabled) {
@@ -984,7 +968,7 @@
             tiltButton.title = error && error.message ? error.message : "Motion permission unavailable";
           }
         }
-        tiltButton.textContent = "MOTION";
+        tiltButton.textContent = "TILT";
         tiltButton.setAttribute("aria-label", "Enable phone motion perspective");
         tiltButton.title = "Phone motion perspective";
         // Auto-start on browsers that do not gate sensor access. iOS still
@@ -1326,7 +1310,7 @@
           const cursorPresence = pointer.overCanvas ? 1.0 : 0.0;
           const cursorTiltY = THREE.MathUtils.clamp(pointer.x * 0.087 * cursorPresence, -0.087, 0.087);
           const cursorTiltX = THREE.MathUtils.clamp(pointer.y * 0.087 * cursorPresence, -0.087, 0.087);
-          const sensorEase = 1.0 - Math.exp(-4.8 * frameDelta);
+          const sensorEase = 1.0 - Math.exp(-5.6 * frameDelta);
           sensorTilt.x += (sensorTilt.targetX - sensorTilt.x) * sensorEase;
           sensorTilt.y += (sensorTilt.targetY - sensorTilt.y) * sensorEase;
           const transformEase = 1.0 - Math.exp(-2.55 * frameDelta);
@@ -1610,7 +1594,8 @@
             // Repeated taps may interrupt a text handoff. Kill every old group
             // tween and restore one deterministic visible group before continuing.
             chapterGroups.forEach((elements, groupIndex) => {
-              gsap.killTweensOf(elements);
+              // Do not killTweensOf(elements): they also belong to the master
+              // ScrollTrigger timeline, whose tweens must stay reversible.
               gsap.set(elements, {
                 autoAlpha: groupIndex === currentIndex ? 1 : 0,
                 y: groupIndex === currentIndex ? 0 : 18,
@@ -1696,15 +1681,15 @@
             const navigationDuration = isMobile ? 3.6 : 4.0;
             if (currentUiIndex !== targetIndex) {
               chapterNavigationTween.to(chapterGroups[currentUiIndex], {
-                autoAlpha: 0, y: -14, z: -55, rotateY: -5,
-                duration: navigationDuration * 0.54, ease: "power2.in", stagger: 0.025
+                autoAlpha: 0, y: -10, z: -38, rotateY: -2.5,
+                duration: navigationDuration * 0.64, ease: "power2.inOut", stagger: 0.035
               }, 0);
               chapterNavigationTween.fromTo(chapterGroups[targetIndex], {
-                autoAlpha: 0, y: 18, z: -45, rotateY: 5
+                autoAlpha: 0, y: 16, z: -34, rotateY: 2.5
               }, {
                 autoAlpha: 1, y: 0, z: 0, rotateY: 0,
-                duration: navigationDuration * 0.66, ease: "power3.out", stagger: 0.045
-              }, navigationDuration * 0.31);
+                duration: navigationDuration * 0.76, ease: "power3.out", stagger: 0.055
+              }, navigationDuration * 0.22);
             }
             chapterNavigationTween.to(chapterNavigationState, {
               progress: 1, duration: navigationDuration, ease: "power3.inOut"
@@ -1859,7 +1844,7 @@
               }, start + 2.6);
             }
             sequence.to(elements, {
-              autoAlpha:1, y:0, z:0, rotateY:0,
+              autoAlpha:1, z:0, rotateY:0,
               duration:1.45, ease:"power3.out", stagger:.065
             }, index === 0 ? 0 : start - .16);
             // Different arrival vectors give every chapter a distinct reveal.
