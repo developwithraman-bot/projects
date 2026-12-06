@@ -30,6 +30,8 @@ assert.match(html, /const chapterZoom = 1\.92/);
 assert.match(html, /value: 1,\s*duration: 1\.28/);
 assert.match(html, /const chapterDuration = 3\.8/);
 assert.match(html, /float imageSilhouette\(vec2 coord, float seed\)/);
+assert.match(html, /float imageBlend = smoothstep\(0\.02, 0\.98, uProgress\)/);
+assert.match(html, /mix\(zoomPosition, destination, imageBlend\)/);
 assert.match(html, /float galaxyMask = mix\(fromMask, toMask, imageBlend\)/);
 assert.match(html, /float armFrequency = mix\(2\.0 \+ uFrom, 2\.0 \+ uTo, imageBlend\)/);
 assert.match(html, /float arm = pow\(max\(0\.0, armWave\), 7\.0\)/);
