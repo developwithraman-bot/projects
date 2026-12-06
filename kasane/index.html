@@ -255,26 +255,36 @@
             // Scatter is a restrained pulse, not an independently animated state.
             float cloudEnvelope = sin(imageBlend * 3.14159265) * 0.12;
             vec3 position = mix(zoomPosition, destination, imageBlend) + cloud * cloudEnvelope;
-            // A compact directional lift replaces the old circular cursor field.
-            // The field is a narrow, tapered wake aligned to pointer movement:
-            // no radial rim, no hollow centre, and no hole punched through the art.
+            // Cursor-responsive liquid lens: a broad, soft field bends the actual
+            // particle image, with a travelling wake and layered ripples. The field
+            // follows the pointer rather than leaving a fixed circular hole.
             vec4 cursorProjection = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
             vec2 screenDelta = cursorProjection.xy / cursorProjection.w - vec2(uPointerX, uPointerY);
             vec2 pointerFlow = vec2(uPointerVelocityX, uPointerVelocityY);
             float pointerSpeed = length(pointerFlow);
-            vec2 motionDirection = pointerSpeed > 0.012
+            vec2 motionDirection = pointerSpeed > 0.008
               ? pointerFlow / pointerSpeed
               : normalize(vec2(0.72, 0.38));
             vec2 motionTangent = vec2(-motionDirection.y, motionDirection.x);
-            float along = dot(screenDelta, motionDirection);
-            float across = dot(screenDelta, motionTangent);
-            float cursorField = exp(-abs(along) * 17.0 - abs(across) * 34.0);
-            float flowPulse = sin(along * 54.0 - uTime * 2.6) * 0.5 + 0.5;
-            float lift = cursorField * (0.075 + min(pointerSpeed, 0.85) * 0.13);
-            float wake = cursorField * min(pointerSpeed, 0.85);
-            position.xy += motionDirection * lift * (0.62 + flowPulse * 0.28)
-              + motionTangent * wake * (0.025 + flowPulse * 0.012);
-            position.z += lift * (1.7 + flowPulse * 0.55);
+            float distanceToCursor = length(screenDelta);
+            float influence = exp(-distanceToCursor * distanceToCursor * 13.5);
+            float speed = min(pointerSpeed, 1.25);
+            float radialWave = sin(distanceToCursor * 43.0 - uTime * 3.2 - speed * 2.0);
+            float fineWave = sin(distanceToCursor * 79.0 - uTime * 4.6 + radialWave * 0.32);
+            float directional = dot(screenDelta, motionDirection);
+            float wakeField = exp(-abs(directional + 0.12) * 5.2
+              - abs(dot(screenDelta, motionTangent)) * 11.0);
+            float lensPush = influence * (0.075 + speed * 0.19);
+            float ripple = influence * (radialWave * 0.045 + fineWave * 0.018);
+            vec2 radialDirection = distanceToCursor > 0.0001
+              ? screenDelta / distanceToCursor
+              : vec2(0.0);
+            vec2 liquidDisplacement = radialDirection * (lensPush + ripple)
+              + motionDirection * wakeField * (0.045 + speed * 0.12)
+              + motionTangent * wakeField * radialWave * 0.025;
+            position.xy += liquidDisplacement;
+            position.z += influence * (0.12 + speed * 0.24)
+              + ripple * 1.8 + wakeField * (0.045 + speed * 0.09);
 
             position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.018;
             position.z += sin(uv.x * 18.0 + uTime * 0.22) * cos(uv.y * 13.0) * 0.012;
@@ -389,28 +399,33 @@
         let rafId = 0;
         function render() {
           uniforms.uTime.value = clock.getElapsedTime();
-          uniforms.uPointerX.value += (pointer.x - uniforms.uPointerX.value) * 0.18;
-          uniforms.uPointerY.value += (pointer.y - uniforms.uPointerY.value) * 0.18;
-          pointer.velocityX *= 0.88;
-          pointer.velocityY *= 0.88;
-          pointer.smoothVelocityX += (pointer.velocityX - pointer.smoothVelocityX) * 0.16;
-          pointer.smoothVelocityY += (pointer.velocityY - pointer.smoothVelocityY) * 0.16;
+          const cinematicTime = uniforms.uTime.value;
+          camera.position.x = Math.sin(cinematicTime * 0.17) * 0.018;
+          camera.position.y = Math.cos(cinematicTime * 0.13) * 0.012;
+          camera.position.z = 5.8 + Math.sin(cinematicTime * 0.19) * 0.025;
+          camera.lookAt(0, 0, 0);
+          uniforms.uPointerX.value += (pointer.x - uniforms.uPointerX.value) * 0.24;
+          uniforms.uPointerY.value += (pointer.y - uniforms.uPointerY.value) * 0.24;
+          pointer.velocityX *= 0.91;
+          pointer.velocityY *= 0.91;
+          pointer.smoothVelocityX += (pointer.velocityX - pointer.smoothVelocityX) * 0.22;
+          pointer.smoothVelocityY += (pointer.velocityY - pointer.smoothVelocityY) * 0.22;
           // Reduce cursor-driven framing travel slightly; the pointer still leads the
           // focus, but the image feels calmer and less twitchy.
           const focusU = pointer.u;
           const focusV = pointer.v;
-          uniforms.uFocusX.value += (focusU - uniforms.uFocusX.value) * 0.04;
-          uniforms.uFocusY.value += (focusV - uniforms.uFocusY.value) * 0.04;
+          uniforms.uFocusX.value += (focusU - uniforms.uFocusX.value) * 0.065;
+          uniforms.uFocusY.value += (focusV - uniforms.uFocusY.value) * 0.065;
           uniforms.uPointerU.value += (pointer.u - uniforms.uPointerU.value) * 0.075;
           uniforms.uPointerV.value += (pointer.v - uniforms.uPointerV.value) * 0.075;
-          uniforms.uPointerVelocityX.value += (pointer.smoothVelocityX - uniforms.uPointerVelocityX.value) * 0.12;
-          uniforms.uPointerVelocityY.value += (-pointer.smoothVelocityY - uniforms.uPointerVelocityY.value) * 0.12;
+          uniforms.uPointerVelocityX.value += (pointer.smoothVelocityX - uniforms.uPointerVelocityX.value) * 0.18;
+          uniforms.uPointerVelocityY.value += (-pointer.smoothVelocityY - uniforms.uPointerVelocityY.value) * 0.18;
           uniforms.uCursorX.value += (pointer.worldX - uniforms.uCursorX.value) * 0.065;
           uniforms.uCursorY.value += (pointer.worldY - uniforms.uCursorY.value) * 0.065;
           // Velocity-driven parallax: the image leans against the cursor sweep,
           // with a small capped angle and a damped return to the scroll pose.
-          const cursorTiltY = THREE.MathUtils.clamp(-pointer.smoothVelocityX * 0.065, -0.085, 0.085);
-          const cursorTiltX = THREE.MathUtils.clamp(pointer.smoothVelocityY * 0.032, -0.05, 0.05);
+          const cursorTiltY = THREE.MathUtils.clamp(-pointer.smoothVelocityX * 0.082, -0.105, 0.105);
+          const cursorTiltX = THREE.MathUtils.clamp(pointer.smoothVelocityY * 0.042, -0.065, 0.065);
           particles.rotation.x += (motion.tiltX + cursorTiltX - particles.rotation.x) * 0.055;
           particles.rotation.y += (motion.tiltY + cursorTiltY - particles.rotation.y) * 0.055;
           particles.rotation.z += (motion.roll - particles.rotation.z) * 0.045;
@@ -429,7 +444,7 @@
               trigger: "#experience",
               start: "top top",
               end: () => `+=${Math.round(window.innerHeight * (isMobile ? 9.5 : 8.5))}`,
-              scrub: isMobile ? 0.7 : 1.1,
+              scrub: isMobile ? 0.9 : 1.35,
               pin: true,
               anticipatePin: isMobile ? 0 : 1,
               pinType: isMobile ? "fixed" : undefined,
@@ -440,9 +455,9 @@
           // Four chapters, each with its own local zoom range. A transition is a
           // reversible portal: the next image appears compactly under the cursor,
           // unfolds into the frame, then becomes the next world to explore.
-          const chapterZoom = 2.2;
-          const transitionDuration = 2.45;
-          const chapterDuration = 3.8;
+          const chapterZoom = 2.25;
+          const transitionDuration = 2.9;
+          const chapterDuration = 4.35;
 
           // Begin with the first image fully framed and ready to explore.
           sequence.set(uniforms.uFrom, { value: 0 }, 0);
@@ -453,14 +468,14 @@
 
           for (let index = 0; index < 3; index += 1) {
             const chapterAt = index * chapterDuration;
-            const portalAt = chapterAt + 1.18;
+            const portalAt = chapterAt + 1.42;
             const nextAt = chapterAt + chapterDuration;
 
             // Explore the current image. Reversing this portion zooms back out
             // to the complete current image, not to the opening image.
             sequence.to(uniforms.uZoom, {
               value: chapterZoom,
-              duration: 1.18,
+              duration: 1.55,
               ease: "sine.inOut"
             }, chapterAt + 0.08);
 
@@ -486,8 +501,8 @@
 
             sequence.to(uniforms.uPortal, {
               value: 1,
-              duration: 1.9,
-              ease: "power2.inOut"
+              duration: 2.25,
+              ease: "sine.inOut"
             }, portalAt + 0.12);
 
             // The new image now owns the scene at its own full-frame scale.
@@ -500,7 +515,7 @@
             // Continue deeper into this image before the next portal opens.
             sequence.to(uniforms.uZoom, {
               value: chapterZoom,
-              duration: 1.05,
+              duration: 1.5,
               ease: "sine.inOut"
             }, nextAt + 0.12);
           }
@@ -510,7 +525,7 @@
           const finalChapterAt = 3 * chapterDuration;
           sequence.to(uniforms.uZoom, {
             value: 1,
-            duration: 1.28,
+            duration: 1.55,
             ease: "sine.inOut"
           }, finalChapterAt + 1.18);
 
