@@ -303,7 +303,6 @@
             sequence.set(uniforms.uFrom, { value: index }, at);
             sequence.set(uniforms.uTo, { value: index + 1 }, at);
             sequence.set(uniforms.uProgress, { value: 0 }, at);
-            sequence.set(uniforms.uZoom, { value: 1 }, at);
             sequence.set(uniforms.uScatter, { value: 0 }, at);
             // Keep one continuous camera rig: never snap the frame to a new scale or angle.
             sequence.to(motion, {
