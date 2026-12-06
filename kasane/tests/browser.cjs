@@ -40,6 +40,26 @@ const server = http.createServer((req, res) => {
       assert.equal(await page.locator("#recenter-view").isVisible(), true, device.name + ": RECENTER missing");
       assert.equal(await page.locator("#theme-toggle").isVisible(), true, device.name + ": theme toggle missing");
 
+      // Verify that scroll scrubbing drives the camera zoom in and back out.
+      const pinSpacerHeight = await page.locator(".pin-spacer").evaluate(el => el.getBoundingClientRect().height);
+      const scrollSpan = Math.max(1, pinSpacerHeight - device.viewport.height);
+      await page.evaluate(distance => window.scrollTo(0, distance), scrollSpan * 0.085);
+      await page.waitForTimeout(2200);
+      const zoomInScale = await page.locator("#image-world").evaluate(el => {
+        const match = getComputedStyle(el).transform.match(/scale\(([-0-9.]+)\)/);
+        return match ? Number(match[1]) : 1;
+      });
+      assert.ok(zoomInScale > 1.55, device.name + ": scroll did not drive the artwork zoom-in " + zoomInScale);
+      await page.evaluate(distance => window.scrollTo(0, distance), scrollSpan * 0.2);
+      await page.waitForTimeout(2400);
+      const zoomOutScale = await page.locator("#image-world").evaluate(el => {
+        const match = getComputedStyle(el).transform.match(/scale\(([-0-9.]+)\)/);
+        return match ? Number(match[1]) : 1;
+      });
+      assert.ok(zoomOutScale < zoomInScale - 0.15 && zoomOutScale > 1.05, device.name + ": scroll did not return the artwork zoom " + zoomInScale + " -> " + zoomOutScale);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(900);
+
       // Exercise every chapter, then interrupt transitions rapidly and settle again.
       for (const index of [1,2,3,0,2,3]) {
         await page.locator('#scene-rail [data-go-chapter="' + index + '"]').click();
