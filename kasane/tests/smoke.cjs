@@ -111,13 +111,16 @@ assert.match(html, /prefers-reduced-motion/);
 assert.doesNotMatch(html, /<h[1-6]\b|<p\b|<button\b|Hello World/i);
 assert.match(deploy, /cp -R photos public\/photos/);
 
-const moduleScript = html.match(/<script type="module">([\\s\\S]*?)<\\/script>/);
-assert.ok(moduleScript, "Missing interactive module script");
+const moduleOpen = '<script type="module">';
+const moduleStart = html.indexOf(moduleOpen);
+const moduleEnd = html.indexOf("</script>", moduleStart + moduleOpen.length);
+assert.ok(moduleStart >= 0 && moduleEnd > moduleStart, "Missing interactive module script");
+const moduleSource = html.slice(moduleStart + moduleOpen.length, moduleEnd);
 const temporaryModule = path.join(os.tmpdir(), `kasane-module-${process.pid}.mjs`);
 try {
-  fs.writeFileSync(temporaryModule, moduleScript[1]);
+  fs.writeFileSync(temporaryModule, moduleSource);
   const syntax = spawnSync(process.execPath, ["--check", temporaryModule], { encoding: "utf8" });
-  assert.equal(syntax.status, 0, `Invalid module syntax:\\n${syntax.stderr || syntax.stdout}`);
+  assert.equal(syntax.status, 0, `Invalid module syntax:\n${syntax.stderr || syntax.stdout}`);
 } finally {
   fs.rmSync(temporaryModule, { force: true });
 }
