@@ -41,8 +41,8 @@ const server = http.createServer((req, res) => {
       assert.ok(await page.evaluate(() => window.scrollY <= 1), device.name + ": stale saved scroll offset caused an initial page jump");
       assert.equal(await page.locator("#scene-rail [data-go-chapter]").count(), 4, device.name + ": expected four chapter controls");
       assert.equal(await page.locator("#tilt-toggle").isVisible(), device.isMobile, device.name + ": TILT visibility is wrong");
-      assert.equal(await page.locator("#recenter-view").count(), 0, device.name + ": obsolete RECENTER button must be removed");
-      assert.equal(await page.getByText("DOUBLE TAP TO RECENTER", { exact:true }).count(), 1, device.name + ": double-tap hint missing");
+      assert.equal(await page.locator("#recenter-view").count(), 1, device.name + ": RECENTER control missing");
+      assert.equal(await page.getByText("DOUBLE TAP TO RECENTER", { exact:true }).count(), 0, device.name + ": obsolete double-tap instruction is still visible");
       assert.equal(await page.locator("#theme-toggle").isVisible(), true, device.name + ": theme toggle missing");
       const japaneseTargets = page.locator(".chapter-jp,.world-kanji,.world-whisper strong,.world-poem,.world-coordinate,.archive-jp");
       assert.ok(await japaneseTargets.count() >= 20, device.name + ": expected all Japanese editorial annotations to be interactive");
@@ -167,19 +167,9 @@ const server = http.createServer((req, res) => {
       await page.locator("#zoom-in").click();
       await page.waitForFunction(() => document.querySelector("#zoom-readout")?.textContent.trim() !== "1.0×", { timeout:1800 });
       assert.notEqual((await page.locator("#zoom-readout").textContent()).trim(), "1.0×", device.name + ": zoom control did not respond");
-      if (device.isMobile) {
-        const canvasBox = await page.locator("#particles").boundingBox();
-        const tapX = canvasBox.x + canvasBox.width * 0.52;
-        const tapY = canvasBox.y + canvasBox.height * 0.52;
-        await page.touchscreen.tap(tapX, tapY);
-        await page.waitForTimeout(90);
-        await page.touchscreen.tap(tapX, tapY);
-      } else {
-        const canvasBox = await page.locator("#particles").boundingBox();
-        await page.mouse.dblclick(canvasBox.x + canvasBox.width * 0.52, canvasBox.y + canvasBox.height * 0.52);
-      }
-      await page.waitForTimeout(900);
-      assert.equal((await page.locator("#zoom-readout").textContent()).trim(), "1.0×", device.name + ": double tap/click did not recenter the view");
+      await page.locator("#recenter-view").click();
+      await page.waitForFunction(() => document.querySelector("#zoom-readout")?.textContent.trim() === "1.0×", { timeout:1800 });
+      assert.equal((await page.locator("#zoom-readout").textContent()).trim(), "1.0×", device.name + ": RECENTER control did not reset the view");
       await page.locator("#archive-toggle").click();
       assert.equal(await page.locator("#archive-panel").getAttribute("data-open"), "true", device.name + ": field notes did not open");
       assert.ok(await page.locator("#archive-panel-jp .jp-glyph").count() >= 5, device.name + ": dynamic archive Japanese title lost its interactive glyphs");
