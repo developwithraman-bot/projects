@@ -382,10 +382,11 @@ assert.match(html, /clip-path:inset\(13% 7% 11% 5%\)/);
 
 assert.match(html, /uPointerPresence/);
 assert.match(html, /if \(uPointerPresence > 0\.001\)/);
-assert.match(html, /float radialWave = sin\(waveDistance \* 31\.0 - uTime \* 2\.35\)/, "The original single expanding ripple should remain the only wave source");
-assert.match(html, /float parabolicDistance = abs\(acrossMotion\)[\s\S]*?parabolaCurvature \* alongMotion \* alongMotion/, "Pointer motion should deform the circular field into a parabola");
-assert.match(html, /float movementBlend = smoothstep\(0\.035, 0\.30, velocityMagnitude\)/, "The circle-to-parabola morph should follow smoothed pointer velocity");
-assert.match(html, /vec2 parabolicNormal = parabolicGradient \/ max\(length\(parabolicGradient\), 0\.0001\)/, "Particle displacement should follow the parabolic wavefront normal");
+assert.match(html, /float radialWave = sin\(waveDistance \* 31\.0 - uTime \* 2\.35\)/, "The original single expanding circular ripple should remain the only wave source");
+assert.match(html, /vec2 rippleDelta = metricDelta - velocityDirection \* forwardTravel/, "The circular ripple should travel slightly ahead of pointer motion");
+assert.match(html, /float waveDistance = length\(rippleDelta\)/, "The ripple radius must remain circular at every pointer speed");
+assert.match(html, /float forwardTravel = forwardBlend \* 0\.022/, "Forward travel should remain subtle and bounded");
+assert.match(html, /vec2 rippleDirection = waveDistance > 0\.0001[\s\S]*?rippleDelta \/ waveDistance/, "Particle displacement should follow the circular wavefront");
 assert.match(html, /const pointerPresenceTarget = pointer\.dragging \|\| pointer\.overCanvas \? 1 : 0/);
 assert.match(html, /uniforms\.uPointerVelocity\.value\.set\(pointer\.smoothVelocityX \* 0\.22, -pointer\.smoothVelocityY \* 0\.22\)/);
 assert.doesNotMatch(html, /uPointerIdle|idleCycleA|idleRippleTarget|fluidWarp|wakeEnvelope|idlePulse/, "Only the original circle ripple should remain");
