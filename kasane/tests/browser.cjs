@@ -49,6 +49,20 @@ const server = http.createServer((req, res) => {
         await page.mouse.move(720, 450);
       }
 
+      // Verify Japanese glyphs respond to the live pointer, not only a static hover colour.
+      if (!device.isMobile) {
+        const jpLine = page.locator('.chapter-copy[data-chapter="0"] .chapter-jp');
+        await jpLine.hover();
+        const glyph = jpLine.locator(".jp-glyph").first();
+        const before = await glyph.evaluate(el => getComputedStyle(el).transform);
+        const rect = await jpLine.boundingBox();
+        await page.mouse.move(rect.x + rect.width * 0.78, rect.y + rect.height * 0.5, { steps:8 });
+        await page.waitForTimeout(240);
+        const after = await glyph.evaluate(el => getComputedStyle(el).transform);
+        assert.notEqual(after, before, "Japanese glyphs should move with the live pointer");
+        await page.mouse.move(720, 450);
+      }
+
       // Verify that scroll scrubbing drives the camera zoom in and back out.
       const pinSpacerHeight = await page.locator(".pin-spacer").evaluate(el => el.getBoundingClientRect().height);
       const scrollSpan = Math.max(1, pinSpacerHeight - device.viewport.height);
