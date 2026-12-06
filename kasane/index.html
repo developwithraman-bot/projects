@@ -2595,15 +2595,22 @@
         }
 
         document.body.classList.add("ready");
-        window.addEventListener("pagehide", () => {
+        window.addEventListener("pagehide", (event) => {
           persistExperienceState(true);
           cancelAnimationFrame(rafId);
+          rafId = 0;
+          // A page entering the back-forward cache is paused, not destroyed.
+          // Keep its WebGL resources and visibility handler intact for restore.
+          if (event.persisted) return;
           document.removeEventListener("visibilitychange", handleVisibilityChange);
           textures.forEach((texture) => texture.dispose());
           geometry.dispose();
           material.dispose();
           renderer.dispose();
-        }, { once: true });
+        });
+        window.addEventListener("pageshow", (event) => {
+          if (event.persisted) startRenderLoop();
+        });
       } catch (error) {
         console.error("Particle scene unavailable:", error);
         document.body.classList.add("fallback");
