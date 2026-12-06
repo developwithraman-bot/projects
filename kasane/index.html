@@ -155,7 +155,10 @@
             vec4 fromColor = readImage(uFrom, uv);
             vec4 toColor = readImage(uTo, uv);
 
-            vec3 basePosition = vec3((uv.x - 0.5) * 3.05, (uv.y - 0.5) * 1.83, 0.0);
+            float luminance = dot(fromColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+            float depthShape = (luminance - 0.42) * 0.24;
+            float organicDepth = sin(uv.x * 9.0 + uTime * 0.12) * cos(uv.y * 7.0 - uTime * 0.1) * 0.025;
+            vec3 basePosition = vec3((uv.x - 0.5) * 3.05, (uv.y - 0.5) * 1.83, depthShape + organicDepth);
             vec3 focusPosition = vec3((uFocusX - 0.5) * 3.05, (uFocusY - 0.5) * 1.83, 0.0);
             vec3 zoomPosition = focusPosition + (basePosition - focusPosition) * uZoom;
 
@@ -168,6 +171,7 @@
             float cloudEnvelope = sin(uProgress * 3.14159265) * uScatter;
             vec3 position = mix(zoomPosition, destination, formation) + cloud * cloudEnvelope;
             position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.018;
+            position.z += sin(uv.x * 18.0 + uTime * 0.22) * cos(uv.y * 13.0) * 0.012;
 
             vec4 color = mix(fromColor, toColor, smoothstep(0.32, 0.98, uProgress));
             vColor = color.rgb * 1.08;
