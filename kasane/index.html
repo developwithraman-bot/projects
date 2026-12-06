@@ -104,9 +104,12 @@
           uTo: { value: 1 },
           uProgress: { value: 0 },
           uZoom: { value: 1 },
+          uPortal: { value: 1 },
           uScatter: { value: 0 },
           uFocusX: { value: 0.5 },
           uFocusY: { value: 0.5 },
+          uCursorX: { value: 0 },
+          uCursorY: { value: 0 },
           uTime: { value: 0 },
           uPointSize: { value: 2.15 },
           uPointerX: { value: 0 },
@@ -119,9 +122,12 @@
           uniform float uTo;
           uniform float uProgress;
           uniform float uZoom;
+          uniform float uPortal;
           uniform float uScatter;
           uniform float uFocusX;
           uniform float uFocusY;
+          uniform float uCursorX;
+          uniform float uCursorY;
           uniform float uTime;
           uniform float uPointSize;
           uniform float uPointerX;
@@ -175,32 +181,35 @@
             basePosition.z += arm * 0.11;
 
             vec3 focusPosition = vec3((uFocusX - 0.5) * 3.05, (uFocusY - 0.5) * 1.83, 0.0);
-            // The cursor point is pulled toward the camera's center as the zoom deepens.
-            // At rest the composition is untouched; once travelling, the cursor becomes the portal.
-            float focusPull = smoothstep(1.0, 1.42, uZoom);
-            vec3 zoomPosition = basePosition * uZoom
-              - focusPosition * (uZoom - 1.0 + focusPull);
+            // The selected pixel travels to screen centre. This is a true focal-point
+            // zoom, not a scale from the image's midpoint.
+            vec3 zoomPosition = (basePosition - focusPosition) * uZoom;
 
-            // Incoming images inherit the exact same focused, zoomed world-space.
-            vec3 destination = zoomPosition;
+            // Each incoming image first exists as a compact portal centred at the
+            // actual screen-space cursor, then unfolds into the focused image-space.
+            vec3 cursorAnchor = vec3(uCursorX, uCursorY, 0.0);
+            vec3 portalSeed = cursorAnchor + basePosition * 0.115;
+            vec3 portalOpen = basePosition - focusPosition;
+            vec3 destination = mix(portalSeed, portalOpen, smoothstep(0.0, 1.0, uPortal));
             vec2 randomDirection = hash22(uv + 0.37) - 0.5;
             vec3 cloud = vec3(randomDirection * vec2(3.3, 2.0), (hash21(uv + 8.4) - 0.5) * 2.8);
             cloud += vec3(uPointerX, uPointerY, 0.0) * 0.035;
 
-            float formation = smoothstep(0.34, 1.0, uProgress);
+            float formation = smoothstep(0.02, 0.98, uProgress);
             float cloudEnvelope = sin(uProgress * 3.14159265) * uScatter;
             vec3 position = mix(zoomPosition, destination, formation) + cloud * cloudEnvelope;
             position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.018;
             position.z += sin(uv.x * 18.0 + uTime * 0.22) * cos(uv.y * 13.0) * 0.012;
             position.z += arm * 0.045;
 
-            vec4 color = mix(fromColor, toColor, smoothstep(0.32, 0.98, uProgress));
+            vec4 color = mix(fromColor, toColor, smoothstep(0.08, 0.96, uProgress));
             vColor = color.rgb * (1.04 + arm * 0.12);
             vAlpha = color.a * galaxyMask;
 
             vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
             gl_Position = projectionMatrix * mvPosition;
-            gl_PointSize = uPointSize * (0.82 + hash21(uv) * 0.52);
+            float perspectiveSize = 5.8 / max(1.0, -mvPosition.z);
+            gl_PointSize = uPointSize * (0.82 + hash21(uv) * 0.52) * perspectiveSize;
           }
         `;
 
@@ -264,7 +273,7 @@
         resize();
         window.addEventListener("resize", resize, { passive: true });
 
-        const pointer = { x: 0, y: 0, u: 0.5, v: 0.5 };
+        const pointer = { x: 0, y: 0, u: 0.5, v: 0.5, worldX: 0, worldY: 0 };
         function updatePointer(clientX, clientY) {
           pointer.x = (clientX / window.innerWidth - 0.5) * 2;
           pointer.y = (0.5 - clientY / window.innerHeight) * 2;
@@ -273,6 +282,10 @@
           const imageHeight = (1.83 * motion.scale) / viewHeight;
           pointer.u = THREE.MathUtils.clamp(0.5 + (clientX / window.innerWidth - 0.5) / imageWidth, 0.02, 0.98);
           pointer.v = THREE.MathUtils.clamp(0.5 - (clientY / window.innerHeight - 0.5) / imageHeight, 0.02, 0.98);
+          // Convert the cursor's screen position into the particle group's local space.
+          // This keeps the incoming mini-world pinned precisely beneath the pointer.
+          pointer.worldX = pointer.x * (viewWidth * 0.5) / motion.scale;
+          pointer.worldY = pointer.y * (viewHeight * 0.5) / motion.scale;
         }
         window.addEventListener("pointermove", (event) => updatePointer(event.clientX, event.clientY), { passive: true });
         window.addEventListener("touchmove", (event) => {
@@ -287,6 +300,8 @@
           uniforms.uPointerY.value += (pointer.y - uniforms.uPointerY.value) * 0.045;
           uniforms.uFocusX.value += (pointer.u - uniforms.uFocusX.value) * 0.055;
           uniforms.uFocusY.value += (pointer.v - uniforms.uFocusY.value) * 0.055;
+          uniforms.uCursorX.value += (pointer.worldX - uniforms.uCursorX.value) * 0.065;
+          uniforms.uCursorY.value += (pointer.worldY - uniforms.uCursorY.value) * 0.065;
           particles.rotation.x += (motion.tiltX + pointer.y * 0.035 - particles.rotation.x) * 0.035;
           particles.rotation.y += (motion.tiltY + pointer.x * 0.05 - particles.rotation.y) * 0.035;
           particles.rotation.z += (motion.roll - particles.rotation.z) * 0.035;
@@ -304,7 +319,7 @@
             scrollTrigger: {
               trigger: "#experience",
               start: "top top",
-              end: "+=5000",
+              end: "+=7600",
               scrub: 1.15,
               pin: true,
               anticipatePin: 1,
@@ -312,60 +327,104 @@
             }
           });
 
-          const transitionDuration = 2.6;
-          // Each chapter travels deeper into one continuous image-space.
-          const zoomDepths = [1.9, 2.55, 3.15];
+          // Four chapters, each with its own local zoom range. A transition is a
+          // reversible portal: the next image appears compactly under the cursor,
+          // unfolds into the frame, then becomes the next world to explore.
+          const chapterZoom = 1.92;
+          const transitionDuration = 2.45;
+          const chapterDuration = 3.25;
 
-          zoomDepths.forEach((zoomDepth, index) => {
-            const at = index * transitionDuration;
-            sequence.set(uniforms.uFrom, { value: index }, at);
-            sequence.set(uniforms.uTo, { value: index + 1 }, at);
-            sequence.set(uniforms.uProgress, { value: 0 }, at);
-            sequence.set(uniforms.uScatter, { value: 0 }, at);
-            // Keep one continuous camera rig: never snap the frame to a new scale or angle.
-            sequence.to(motion, {
-              tiltX: index % 2 === 0 ? 0.018 : -0.018,
-              tiltY: index % 2 === 0 ? -0.025 : 0.025,
-              roll: index % 2 === 0 ? -0.004 : 0.004,
-              duration: 0.55,
-              ease: "sine.inOut"
-            }, at);
+          // Begin with the first image fully framed and ready to explore.
+          sequence.set(uniforms.uFrom, { value: 0 }, 0);
+          sequence.set(uniforms.uTo, { value: 0 }, 0);
+          sequence.set(uniforms.uProgress, { value: 0 }, 0);
+          sequence.set(uniforms.uPortal, { value: 1 }, 0);
+          sequence.set(uniforms.uZoom, { value: 1 }, 0);
 
-            // Continue forward from the current depth; never reset between images.
+          for (let index = 0; index < 3; index += 1) {
+            const chapterAt = index * chapterDuration;
+            const portalAt = chapterAt + 1.18;
+            const nextAt = chapterAt + chapterDuration;
+
+            // Explore the current image. Reversing this portion zooms back out
+            // to the complete current image, not to the opening image.
             sequence.to(uniforms.uZoom, {
-              value: zoomDepth,
-              duration: 2.05,
+              value: chapterZoom,
+              duration: 1.08,
               ease: "sine.inOut"
-            }, at + 0.08);
+            }, chapterAt + 0.08);
 
-            // A restrained camera orbit adds parallax without turning the frame into a spin.
             sequence.to(motion, {
-              tiltX: index % 2 === 0 ? 0.055 : -0.05,
-              tiltY: index % 2 === 0 ? -0.075 : 0.07,
-              roll: index % 2 === 0 ? -0.012 : 0.012,
-              duration: 2.05,
+              tiltX: index % 2 === 0 ? 0.052 : -0.048,
+              tiltY: index % 2 === 0 ? -0.072 : 0.068,
+              roll: index % 2 === 0 ? -0.011 : 0.011,
+              duration: 1.35,
               ease: "sine.inOut"
-            }, at + 0.18);
+            }, chapterAt + 0.12);
 
-            sequence.to(uniforms.uScatter, {
-              value: 1,
-              duration: 1.05,
-              ease: "sine.inOut"
-            }, at + 0.92);
+            // Open the next image as a cursor-anchored miniature portal.
+            sequence.set(uniforms.uFrom, { value: index }, portalAt);
+            sequence.set(uniforms.uTo, { value: index + 1 }, portalAt);
+            sequence.set(uniforms.uProgress, { value: 0 }, portalAt);
+            sequence.set(uniforms.uPortal, { value: 0 }, portalAt);
+            sequence.set(uniforms.uScatter, { value: 0 }, portalAt);
 
             sequence.to(uniforms.uProgress, {
               value: 1,
-              duration: 1.48,
+              duration: transitionDuration,
               ease: "sine.inOut"
-            }, at + 1.08);
+            }, portalAt);
+
+            sequence.to(uniforms.uPortal, {
+              value: 1,
+              duration: 1.9,
+              ease: "power2.inOut"
+            }, portalAt + 0.12);
+
+            sequence.to(uniforms.uScatter, {
+              value: 1,
+              duration: 0.92,
+              ease: "sine.inOut"
+            }, portalAt + 0.22);
 
             sequence.to(uniforms.uScatter, {
               value: 0,
-              duration: 0.72,
+              duration: 1.12,
               ease: "sine.inOut"
-            }, at + 1.92);
+            }, portalAt + 1.08);
 
-          });
+            // The new image now owns the scene at its own full-frame scale.
+            // This reset is hidden inside the portal handoff and is reversible.
+            sequence.set(uniforms.uFrom, { value: index + 1 }, nextAt);
+            sequence.set(uniforms.uTo, { value: index + 1 }, nextAt);
+            sequence.set(uniforms.uProgress, { value: 0 }, nextAt);
+            sequence.set(uniforms.uZoom, { value: 1 }, nextAt);
+
+            // Continue deeper into this image before the next portal opens.
+            sequence.to(uniforms.uZoom, {
+              value: chapterZoom,
+              duration: 0.95,
+              ease: "sine.inOut"
+            }, nextAt + 0.12);
+          }
+
+          // The final chapter has a deliberate local exit: scroll back to its
+          // complete image before leaving the pinned world.
+          const finalChapterAt = 3 * chapterDuration;
+          sequence.to(uniforms.uZoom, {
+            value: 1,
+            duration: 1.28,
+            ease: "sine.inOut"
+          }, finalChapterAt + 1.18);
+
+          sequence.to(motion, {
+            tiltX: 0,
+            tiltY: 0,
+            roll: 0,
+            duration: 1.28,
+            ease: "sine.inOut"
+          }, finalChapterAt + 1.18);
+
           let lenis = null;
           if (window.Lenis) {
             lenis = new Lenis({
