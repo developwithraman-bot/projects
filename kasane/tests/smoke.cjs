@@ -222,7 +222,7 @@ assert.match(html, /copyHandoffAt = start \+ 2\.55/);
 assert.match(html, /autoAlpha:0, duration:1\.9, ease:"sine\.inOut"/);
 assert.match(html, /autoAlpha:1, duration:1\.9, ease:"sine\.inOut"/);
 assert.doesNotMatch(html, /new Lenis|Lenis\.raf/);
-assert.match(html, /scrub:isMobile \? 0\.36 : 0\.96/);
+assert.match(html, /scrub:isMobile \? 0\.52 : 0\.96/);
 assert.match(html, /isMobile \? 8\.35 : 8\.05/);
 assert.match(html, /pinSpacing:true/);
 assert.match(html, /window\.addEventListener\("wheel", cancelChapterNavigation/);
@@ -367,7 +367,7 @@ assert.match(html, /#image-world::after \{ content:none !important; display:none
 
 assert.match(html, /const chapterDuration = 8\.8/);
 assert.match(html, /const zoomInDuration = 3\.35/);
-assert.match(html, /scrub:isMobile \? 0\.36 : 0\.96/);
+assert.match(html, /scrub:isMobile \? 0\.52 : 0\.96/);
 assert.match(html, /isMobile \? 8\.35 : 8\.05/);
 assert.match(html, /target:fullFrameGestureZoom, duration:1\.55/);
 assert.match(html, /panX:0, panY:0, duration:1\.6/);
