@@ -39,7 +39,7 @@ assert.match(html, /float cloudEnvelope = sin\(imageBlend \* 3\.14159265\) \* 0\
 assert.match(html, /const transitionDuration = 2\.45/);
 assert.match(html, /vec2\(2\.05, 1\.2\)/);
 assert.match(html, /end: "\+=7600"/);
-assert.match(html, /pointer\.u - uniforms\.uFocusX/);
+assert.match(html, /const focusU = 0\.5 \+ \(pointer\.u - 0\.5\) \* 0\.84/);
 assert.match(html, /scrub: 1\.5/);
 assert.match(html, /lerp: 0\.085/);
 assert.match(html, /imageWidth = \(3\.05 \* motion\.scale\)/);
