@@ -193,6 +193,10 @@ const server = http.createServer((req, res) => {
       const darkTextColor = await page.locator(".chapter-copy[data-chapter=\"0\"] .chapter-title").evaluate(el => getComputedStyle(el).color);
       await page.locator("#theme-toggle").click();
       assert.equal(await page.locator("body").getAttribute("data-theme"), "light", device.name + ": light theme toggle failed");
+      await page.waitForFunction(({ selector, previous }) => {
+        const el = document.querySelector(selector);
+        return el && getComputedStyle(el).color !== previous;
+      }, { selector:'.chapter-copy[data-chapter="0"] .chapter-title', previous:darkTextColor }, { timeout:1400 });
       const lightTextColor = await page.locator(".chapter-copy[data-chapter=\"0\"] .chapter-title").evaluate(el => getComputedStyle(el).color);
       assert.notEqual(lightTextColor, darkTextColor, device.name + ": light mode must recolor the white editorial text");
       await page.locator("#theme-toggle").click();
