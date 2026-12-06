@@ -331,11 +331,11 @@ assert.match(html, /pointer\.dragging \? 0\.0 : \(pointer\.overCanvas \? 1\.0 - 
 assert.match(html, /viewWidth \* 0\.42/);
 assert.match(html, /viewHeight \* 0\.42/);
 assert.match(html, /touch-action: pan-y/);
-assert.match(html, /const pixelRatioCap = isMobile \? 0\.84 : 1\.15/);
-assert.match(html, /const mobileTextureMaxEdge = 1024/);
+assert.match(html, /const pixelRatioCap = isMobile \? 0\.72 : 1\.15/);
+assert.match(html, /const mobileTextureMaxEdge = 768/);
 assert.match(html, /texture\.image = resizedImage/);
 assert.match(html, /texture\.needsUpdate = true/);
-assert.match(html, /const grid = isMobile \? \{ x: 144, y: 86 \} : \{ x: 306, y: 184 \}/);
+assert.match(html, /const grid = isMobile \? \{ x: 112, y: 67 \} : \{ x: 306, y: 184 \}/);
 assert.match(html, /spatialRoutes = \[/);
 assert.match(html, /travelX:routeX, travelY:routeY, duration:2\.0/);
 assert.match(html, /#work-\(0\[1-4\]\)/);
@@ -353,4 +353,13 @@ try {
 } finally {
   fs.rmSync(temp, { force: true });
 }
+
+assert.match(html, /KASA<span class="brand-colon">:<\/span><span class="brand-ne">NE<\/span>/, "Brand lockup must read KASA:NE");
+assert.match(html, /\.brand-colon,\.brand-ne \{ color:var\(--accent\)/, "Brand lettering must follow the active chapter accent");
+assert.match(html, /\.chapter-title \{ color:color-mix\(in srgb,var\(--paper-97\) 76%,var\(--accent\) 24%\)/, "Main heading must pick up the live chapter palette");
+assert.match(html, /let lastMobileFrameAt = 0/, "Mobile rendering should be frame-capped");
+assert.match(html, /timestamp - lastMobileFrameAt < 1000 \/ 30/, "Mobile renderer should cap at 30fps");
+assert.match(html, /mobileCopyLayouts = \[/, "Mobile copy should use distinct art-directed layouts");
+assert.match(html, /#image-world::after/, "Mobile artwork should have its own frame treatment");
+
 console.log("KASANE particle scene smoke test passed");
