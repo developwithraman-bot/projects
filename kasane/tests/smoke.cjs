@@ -58,7 +58,7 @@ assert.match(html, /夕暮れは、夢の入口。/);
 assert.match(html, /静寂の軌道/);
 assert.match(html, /gsap\.timeline/);
 assert.match(html, /ScrollTrigger/);
-assert.match(html, /function render\(timestamp = performance\.now\(\)\)/);
+assert.match(html, /function render\(\)/);
 assert.match(html, /renderer\.render\(scene, camera\)/);
 assert.match(html, /body\.fallback #still/);
 assert.match(html, /id="theme-toggle"/);
@@ -242,7 +242,7 @@ assert.match(html, /@keyframes jp-note-materialize/, "Japanese note should mater
 assert.match(html, /@keyframes jp-note-particles/, "Japanese note should use a short-lived particle fleck accent");
 assert.match(html, /function toggleJapaneseNote\(element\)/, "Japanese note should toggle closed when the same text is clicked again");
 assert.match(html, /activeJapaneseNote === element && jpNote\.dataset\.open === "true"/, "Same-target click should dismiss the active Japanese note");
-assert.match(html, /top:-49% !important/, "Mobile editorial copy should sit clear of the image frame");
+assert.match(html, /top:-39% !important/, "Mobile editorial copy should straddle the upper image edge");
 assert.match(html, /jpMeanings = new Map/, "Japanese note meanings should be reused from a static lookup");
 assert.match(html, /document.addEventListener\("click", \(event\) => \{/, "Japanese note clicks should use one delegated handler");
 assert.ok(html.includes("gsap.to(pointer, { panX:0, panY:0"), "Recenter must smoothly reset pan");
@@ -282,9 +282,9 @@ assert.equal(chapterProgressAt(finalTimelineTime, 3, finalTimelineTime), 1, "Fin
 assert.match(html, /document\.documentElement\.style\.setProperty\("--accent", accent\)/);
 assert.match(html, /progressFill\.style\.backgroundColor = accent/);
 assert.match(html, /document\.documentElement\.style\.setProperty\("--accent-soft", accentSoft\)/);
-assert.match(html, /isMobile \? 7\.15 : 6\.85/);
+assert.match(html, /isMobile \? 8\.35 : 8\.05/);
 assert.ok(html.includes("scrub:isMobile ? 0.36 : 0.96"), "Mobile scroll scrub should respond promptly and retain easing");
-assert.match(html, /duration:2\.0, ease:"power2\.inOut"/);
+assert.match(html, /duration:2\.75, ease:"power2\.inOut"/);
 assert.doesNotMatch(html, /const still = document\.querySelector\("#still"\)/);
 assert.match(html, /prefers-reduced-motion: reduce/);
 
@@ -367,7 +367,7 @@ assert.match(html, /#image-world::after/, "Mobile artwork should have its own fr
 
 assert.match(html, /const chapterDuration = 8\.8/);
 assert.match(html, /const zoomInDuration = 3\.35/);
-assert.match(html, /scrub:isMobile \? 0\.82 : 0\.96/);
+assert.match(html, /scrub:isMobile \? 0\.36 : 0\.96/);
 assert.match(html, /isMobile \? 8\.35 : 8\.05/);
 assert.match(html, /target:fullFrameGestureZoom, duration:1\.55/);
 assert.match(html, /panX:0, panY:0, duration:1\.6/);
