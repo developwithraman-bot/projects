@@ -486,7 +486,7 @@
           // reversible portal: the next image appears compactly under the cursor,
           // unfolds into the frame, then becomes the next world to explore.
           const chapterZoom = 3.6;
-          const transitionDuration = 3.15;
+          const transitionDuration = 3.35;
           const chapterDuration = 5.7;
 
           // Begin with the first image fully framed and ready to explore.
@@ -523,17 +523,22 @@
             sequence.set(uniforms.uProgress, { value: 0 }, portalAt);
             sequence.set(uniforms.uPortal, { value: 0 }, portalAt);
 
+            // Phase one: resolve the incoming image into a compact formation
+            // whose centre is the live cursor position. Keep the cursor itself
+            // independent; only the image's portal origin is cursor-anchored.
             sequence.to(uniforms.uProgress, {
               value: 1,
-              duration: transitionDuration,
+              duration: 1.25,
               ease: "sine.inOut"
             }, portalAt);
 
+            // Phase two: after the new image has gathered beneath the cursor,
+            // unfold it outward from that exact point into its full frame.
             sequence.to(uniforms.uPortal, {
               value: 1,
-              duration: 2.6,
+              duration: 2.55,
               ease: "sine.inOut"
-            }, portalAt + 0.12);
+            }, portalAt + 0.8);
 
             // The new image now owns the scene at its own full-frame scale.
             // This reset is hidden inside the portal handoff and is reversible.
