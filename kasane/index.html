@@ -657,7 +657,7 @@
           }
           node.replaceWith(fragment);
         });
-        if (!element.hasAttribute("aria-label")) element.setAttribute("aria-label", label);
+        element.setAttribute("aria-label", label);
         element.dataset.jpMotionReady = "true";
         element.dataset.jpMotionText = label;
         if (!element.hasAttribute("tabindex")) element.setAttribute("tabindex", "0");
