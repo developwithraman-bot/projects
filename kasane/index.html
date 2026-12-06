@@ -17,7 +17,9 @@
       position: relative;
       width: 100%;
       height: 100svh;
+      height: 100dvh;
       min-height: 100vh;
+      min-height: 100dvh;
       overflow: hidden;
       background: #000;
       isolation: isolate;
@@ -85,7 +87,9 @@
           alpha: false,
           powerPreference: "high-performance"
         });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+        const isMobile = matchMedia('(max-width: 700px), (pointer: coarse)').matches;
+        const pixelRatioCap = isMobile ? 1.2 : 1.6;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelRatioCap));
         renderer.setClearColor(0x000000, 1);
         renderer.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -114,7 +118,9 @@
           uPointerX: { value: 0 },
           uPointerY: { value: 0 },
           uPointerU: { value: 0.5 },
-          uPointerV: { value: 0.5 }
+          uPointerV: { value: 0.5 },
+          uPointerVelocityX: { value: 0 },
+          uPointerVelocityY: { value: 0 }
         };
 
         const vertexShader = `
@@ -134,6 +140,8 @@
           uniform float uPointerY;
           uniform float uPointerU;
           uniform float uPointerV;
+          uniform float uPointerVelocityX;
+          uniform float uPointerVelocityY;
           uniform sampler2D uTex0;
           uniform sampler2D uTex1;
           uniform sampler2D uTex2;
@@ -233,11 +241,19 @@
             vec4 cursorProjection = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
             vec2 screenDelta = cursorProjection.xy / cursorProjection.w - vec2(uPointerX, uPointerY);
             float cursorDistance = length(screenDelta);
-            float cursorField = exp(-cursorDistance * 13.0);
+            // A broad, continuous flow field curls, stretches and ripples the
+            // particle image around the pointer. The centre stays populated:
+            // particles flow through it instead of being punched out.
+            float cursorField = exp(-cursorDistance * 7.2);
             vec2 cursorDirection = screenDelta / max(cursorDistance, 0.0001);
             vec2 cursorTangent = vec2(-cursorDirection.y, cursorDirection.x);
-            position.xy += (cursorDirection * 0.16 + cursorTangent * 0.035) * cursorField;
-            position.z += cursorField * 0.12;
+            float ripple = sin(cursorDistance * 34.0 - uTime * 2.1) * 0.035;
+            vec2 pointerFlow = vec2(uPointerVelocityX, uPointerVelocityY);
+            vec2 flow = cursorDirection * (0.11 + ripple)
+              + cursorTangent * (0.19 + ripple * 0.7)
+              + pointerFlow * 0.075;
+            position.xy += flow * cursorField;
+            position.z += cursorField * (0.09 + ripple * 1.8);
 
             position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.018;
             position.z += sin(uv.x * 18.0 + uTime * 0.22) * cos(uv.y * 13.0) * 0.012;
@@ -276,7 +292,8 @@
           blending: THREE.NormalBlending
         });
 
-        const geometry = new THREE.PlaneGeometry(3.05, 1.83, 340, 204);
+        const grid = isMobile ? { x: 190, y: 114 } : { x: 340, y: 204 };
+        const geometry = new THREE.PlaneGeometry(3.05, 1.83, grid.x, grid.y);
         const particles = new THREE.Points(geometry, material);
         scene.add(particles);
 
@@ -340,6 +357,9 @@
           pointer.worldY = pointer.y * (viewHeight * 0.5) / motion.scale;
         }
         window.addEventListener("pointermove", (event) => updatePointer(event.clientX, event.clientY, event.timeStamp), { passive: true });
+        window.addEventListener("touchstart", (event) => {
+          if (event.touches.length) updatePointer(event.touches[0].clientX, event.touches[0].clientY);
+        }, { passive: true });
         window.addEventListener("touchmove", (event) => {
           if (event.touches.length) updatePointer(event.touches[0].clientX, event.touches[0].clientY);
         }, { passive: true });
@@ -362,6 +382,8 @@
           uniforms.uFocusY.value += (focusV - uniforms.uFocusY.value) * 0.04;
           uniforms.uPointerU.value += (pointer.u - uniforms.uPointerU.value) * 0.075;
           uniforms.uPointerV.value += (pointer.v - uniforms.uPointerV.value) * 0.075;
+          uniforms.uPointerVelocityX.value += (pointer.smoothVelocityX - uniforms.uPointerVelocityX.value) * 0.12;
+          uniforms.uPointerVelocityY.value += (-pointer.smoothVelocityY - uniforms.uPointerVelocityY.value) * 0.12;
           uniforms.uCursorX.value += (pointer.worldX - uniforms.uCursorX.value) * 0.065;
           uniforms.uCursorY.value += (pointer.worldY - uniforms.uCursorY.value) * 0.065;
           // Velocity-driven parallax: the image leans against the cursor sweep,
@@ -385,10 +407,11 @@
             scrollTrigger: {
               trigger: "#experience",
               start: "top top",
-              end: "+=7600",
-              scrub: 1.5,
+              end: () => `+=${Math.round(window.innerHeight * (isMobile ? 9.5 : 8.5))}`,
+              scrub: isMobile ? 0.7 : 1.1,
               pin: true,
-              anticipatePin: 1,
+              anticipatePin: isMobile ? 0 : 1,
+              pinType: isMobile ? "fixed" : undefined,
               invalidateOnRefresh: true
             }
           });
@@ -479,18 +502,20 @@
           }, finalChapterAt + 1.18);
 
           let lenis = null;
-          if (window.Lenis) {
+          // Phones keep native touch scrolling; Lenis can compete with the
+          // pinned scrub and swallow vertical gestures on mobile browsers.
+          if (window.Lenis && !isMobile) {
             lenis = new Lenis({
               lerp: 0.085,
               wheelMultiplier: 0.9,
-              touchMultiplier: 1.0,
-              smoothWheel: true
+              smoothWheel: true,
+              syncTouch: false
             });
             lenis.on("scroll", ScrollTrigger.update);
-            ScrollTrigger.config({ ignoreMobileResize: true });
             gsap.ticker.add((time) => lenis.raf(time * 1000));
             gsap.ticker.lagSmoothing(0);
           }
+          ScrollTrigger.config({ ignoreMobileResize: true, limitCallbacks: true });
 
           window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
         }
