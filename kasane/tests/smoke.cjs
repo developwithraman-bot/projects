@@ -73,7 +73,7 @@ assert.match(html, /top:"-55%"/);
 assert.match(html, /orientation:landscape/);
 assert.match(html, /\.scroll-hint \{ left:16px; bottom:calc\(14px \+ env\(safe-area-inset-bottom\)\); transform:none; \}/);
 assert.doesNotMatch(html, /\.scroll-hint i|scroll-hint-pulse/, "Scroll instruction must not contain a decorative bar");
-assert.match(html, /chapter-copy \{ transform:translate3d\(0,12px,34px\) !important; \}/);
+assert.doesNotMatch(html, /chapter-copy \{ transform:translate3d\(0,12px,34px\) !important; \}/, "Mobile text transforms must remain under GSAP control");
 assert.match(html, /Switch to light mode/);
 assert.match(html, /Switch to dark mode/);
 assert.match(html, /const themeStorageKey = "kasane:theme:v1"/);
