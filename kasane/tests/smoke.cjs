@@ -63,6 +63,7 @@ assert.match(html, /id="tilt-toggle"[^>]*>TILT/);
 assert.match(html, /TO TRANSFORM/);
 assert.match(html, /top:"-55%"/);
 assert.match(html, /orientation:landscape/);
+assert.match(html, /\.scroll-hint \{ left:16px; bottom:calc\(14px \+ env\(safe-area-inset-bottom\)\); transform:none; \}/);
 assert.match(html, /chapter-copy \{ transform:translate3d\(0,12px,34px\) !important; \}/);
 assert.match(html, /Switch to light mode/);
 assert.match(html, /Switch to dark mode/);
