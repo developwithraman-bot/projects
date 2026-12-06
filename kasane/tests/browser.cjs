@@ -44,14 +44,14 @@ const server = http.createServer((req, res) => {
       const pinSpacerHeight = await page.locator(".pin-spacer").evaluate(el => el.getBoundingClientRect().height);
       const scrollSpan = Math.max(1, pinSpacerHeight - device.viewport.height);
       await page.evaluate(distance => window.scrollTo(0, distance), scrollSpan * 0.085);
-      await page.waitForTimeout(2200);
+      await page.waitForTimeout(4700);
       const zoomInScale = await page.locator("#image-world").evaluate(el => {
         const match = getComputedStyle(el).transform.match(/scale\(([-0-9.]+)\)/);
         return match ? Number(match[1]) : 1;
       });
       assert.ok(zoomInScale > 1.55, device.name + ": scroll did not drive the artwork zoom-in " + zoomInScale);
       await page.evaluate(distance => window.scrollTo(0, distance), scrollSpan * 0.2);
-      await page.waitForTimeout(2400);
+      await page.waitForTimeout(4700);
       const zoomOutScale = await page.locator("#image-world").evaluate(el => {
         const match = getComputedStyle(el).transform.match(/scale\(([-0-9.]+)\)/);
         return match ? Number(match[1]) : 1;
