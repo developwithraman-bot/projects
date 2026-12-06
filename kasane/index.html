@@ -746,8 +746,9 @@
             pointer.panY -= ((event.clientY - pointer.dragLastY) / window.innerHeight) * viewHeight;
             pointer.dragLastX = event.clientX;
             pointer.dragLastY = event.clientY;
-            const maxPanX = Math.max(0, (3.05 * motion.scale * uniforms.uZoom.value - viewWidth) * 0.5);
-            const maxPanY = Math.max(0, (1.83 * motion.scale * uniforms.uZoom.value - viewHeight) * 0.5);
+            const zoomForPan = effectiveZoom();
+            const maxPanX = Math.max(0, (3.05 * motion.scale * zoomForPan - viewWidth) * 0.5);
+            const maxPanY = Math.max(0, (1.83 * motion.scale * zoomForPan - viewHeight) * 0.5);
             pointer.panX = THREE.MathUtils.clamp(pointer.panX, -maxPanX, maxPanX);
             pointer.panY = THREE.MathUtils.clamp(pointer.panY, -maxPanY, maxPanY);
           }
