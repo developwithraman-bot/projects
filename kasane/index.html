@@ -783,6 +783,20 @@
       .scene-rail::before { margin-right:4px; }
       .scene-rail button { width:21px !important; min-width:21px !important; height:20px !important; }
     }
+    @media (min-width:701px) and (pointer:coarse) {
+      .jp-note-popover {
+        width:min(224px,calc(100vw - 36px));
+        max-height:min(150px,calc(100dvh - 24px));
+        overflow:auto; overscroll-behavior:contain;
+        padding:10px 12px 11px;
+        -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+        box-shadow:0 8px 24px rgba(0,0,0,.12);
+      }
+      .jp-note-kicker { margin-bottom:6px; font-size:6px; }
+      .jp-note-title { margin-bottom:4px; font-size:12px; line-height:1.4; }
+      .jp-note-meaning { font-size:9px; line-height:1.55; }
+      .jp-note-popover::after { inset:-5px; }
+    }
 
   </style>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
