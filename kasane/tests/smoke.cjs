@@ -1,5 +1,3 @@
-assert.match(html, /two-column editorial composition/);
-assert.match(html, /#image-world \{\s*width:60vw !important; height:auto !important;/);
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -79,6 +77,8 @@ assert.match(html, /motion\.tiltX \+ sensorTilt\.x \+ cursorTiltX/);
 assert.match(html, /id="tilt-toggle"[^>]*>TILT/);
 assert.match(html, /TO TRANSFORM/);
 assert.ok(html.includes("top:calc(82px - 50vh + 28.2vw) !important"), "Mobile chapter copy must stay above the central artwork");
+assert.match(html, /two-column editorial composition/);
+assert.match(html, /#image-world \{\s*width:60vw !important; height:auto !important;/);
 assert.match(html, /orientation:landscape/);
 assert.match(html, /\.scroll-hint \{ left:16px; bottom:calc\(14px \+ env\(safe-area-inset-bottom\)\); transform:none; \}/);
 assert.doesNotMatch(html, /\.scroll-hint i|scroll-hint-pulse/, "Scroll instruction must not contain a decorative bar");
