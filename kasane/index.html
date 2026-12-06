@@ -457,6 +457,11 @@
     @media (hover:none), (pointer:coarse) {
       .chapter-jp { pointer-events:auto; touch-action:pan-y; }
     }
+    @media (max-height:560px) and (orientation:landscape) and (pointer:coarse) {
+      .tilt-toggle { display:inline-flex !important; align-items:center; justify-content:center; }
+      .explore-controls { left:50%; right:auto; bottom:calc(45px + env(safe-area-inset-bottom)); transform:translateX(-50%); }
+      .scene-rail { bottom:calc(8px + env(safe-area-inset-bottom)); }
+    }
 \n  </style>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"></script>
