@@ -37,6 +37,8 @@ assert.match(html, /id="archive-panel"/);
 assert.match(html, /COPY THIS SCENE LINK/);
 assert.match(html, /uGestureZoom/);
 assert.match(html, /pinchStart\.zoom/);
+assert.match(html, /id="pan-toggle"/);
+assert.match(html, /panMode = !panMode/);
 assert.match(html, /canvas\.style\.touchAction = "pan-y"/);
 assert.match(html, /const pixelRatioCap = isMobile \? 0\.92 : 1\.15/);
 assert.match(html, /const grid = isMobile \? \{ x: 118, y: 70 \} : \{ x: 226, y: 136 \}/);
