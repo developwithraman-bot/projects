@@ -141,7 +141,8 @@
           uPointerU: { value: 0.5 },
           uPointerV: { value: 0.5 },
           uPointerVelocityX: { value: 0 },
-          uPointerVelocityY: { value: 0 }
+          uPointerVelocityY: { value: 0 },
+          uBrush: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) }
         };
 
         const vertexShader = `
@@ -164,6 +165,7 @@
           uniform float uPointerV;
           uniform float uPointerVelocityX;
           uniform float uPointerVelocityY;
+          uniform vec4 uBrush[6];
           uniform sampler2D uTex0;
           uniform sampler2D uTex1;
           uniform sampler2D uTex2;
@@ -257,41 +259,28 @@
             // Scatter is a restrained pulse, not an independently animated state.
             float cloudEnvelope = sin(imageBlend * 3.14159265) * 0.12;
             vec3 position = mix(zoomPosition, destination, imageBlend) + cloud * cloudEnvelope;
-            // Cursor-responsive liquid lens: a broad, soft field bends the actual
-            // particle image, with a travelling wake and layered ripples. The field
-            // follows the pointer rather than leaving a fixed circular hole.
+            // PARALLAX-style particle wake: each recent pointer pass leaves a
+            // short-lived directional force. The field pushes grains sideways and
+            // slightly out of plane, then lets them spring back into the image.
             vec4 cursorProjection = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-            vec2 screenDelta = cursorProjection.xy / cursorProjection.w - vec2(uPointerX, uPointerY);
-            // Measure the ripple in pixel-corrected coordinates so its rings stay circular
-            // on widescreen, square, and portrait viewports.
-            vec2 metricDelta = vec2(screenDelta.x * uAspect, screenDelta.y);
-            vec2 pointerFlow = vec2(uPointerVelocityX * uAspect, uPointerVelocityY);
-            float pointerSpeed = length(pointerFlow);
-            vec2 motionDirection = pointerSpeed > 0.008
-              ? pointerFlow / pointerSpeed
-              : normalize(vec2(0.72, 0.38));
-            vec2 motionTangent = vec2(-motionDirection.y, motionDirection.x);
-            float distanceToCursor = length(metricDelta);
-            float influence = exp(-distanceToCursor * distanceToCursor * 13.5);
-            float speed = min(pointerSpeed, 1.25);
-            float radialWave = sin(distanceToCursor * 43.0 - uTime * 3.2 - speed * 2.0);
-            float fineWave = sin(distanceToCursor * 79.0 - uTime * 4.6 + radialWave * 0.32);
-            float directional = dot(metricDelta, motionDirection);
-            float wakeField = exp(-abs(directional + 0.12) * 5.2
-              - abs(dot(metricDelta, motionTangent)) * 11.0);
-            // Keep the lens continuous: no central push/pull that can open
-            // a dark void. A restrained travelling wave bends the image surface.
-            float ripple = influence * (radialWave * 0.022 + fineWave * 0.007);
-            vec2 radialDirection = distanceToCursor > 0.0001
-              ? metricDelta / distanceToCursor
-              : vec2(0.0);
-            radialDirection = vec2(radialDirection.x / uAspect, radialDirection.y);
-            vec2 liquidDisplacement = radialDirection * ripple
-              + motionDirection * wakeField * (0.022 + speed * 0.065)
-              + motionTangent * wakeField * radialWave * 0.012;
-            position.xy += liquidDisplacement;
-            position.z += influence * (0.015 + speed * 0.045)
-              + ripple * 0.9 + wakeField * (0.02 + speed * 0.035);
+            vec2 screenDelta = cursorProjection.xy / cursorProjection.w;
+            vec2 brushPush = vec2(0.0);
+            float grainA = hash21(uv + 2.7);
+            float grainB = hash21(uv + 8.1);
+            for (int brushIndex = 0; brushIndex < 6; brushIndex++) {
+              vec2 brushDelta = (screenDelta - uBrush[brushIndex].xy) * vec2(uAspect, 1.0);
+              vec2 brushForce = uBrush[brushIndex].zw;
+              vec2 grainShear = vec2(-brushForce.y, brushForce.x) * (grainA - 0.5) * 0.85;
+              float brushInfluence = exp(-dot(brushDelta, brushDelta) * 19.0);
+              brushPush += (brushForce + grainShear) * brushInfluence * (0.55 + grainB * 0.75);
+            }
+            // A faint, non-radial surface ripple remains underneath the physical wake.
+            float wakeEnergy = length(brushPush);
+            position.xy += brushPush * vec2(1.0 / uAspect, 1.0) * 0.24;
+            position.z += min(0.16, wakeEnergy * 0.42);
+            float softFlow = sin(dot(screenDelta * vec2(uAspect, 1.0), vec2(5.7, 4.3))
+              - uTime * 1.4 + grainA * 2.0);
+            position.xy += vec2(softFlow, -softFlow) * wakeEnergy * 0.012;
 
             position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.018;
             position.z += sin(uv.x * 18.0 + uTime * 0.22) * cos(uv.y * 13.0) * 0.012;
@@ -383,6 +372,7 @@
           pointer.lastX = clientX;
           pointer.lastY = clientY;
           pointer.lastTime = eventTime;
+          recordBrush(clientX, clientY, eventTime);
           pointer.x = (clientX / window.innerWidth - 0.5) * 2;
           pointer.y = (0.5 - clientY / window.innerHeight) * 2;
           const viewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
@@ -403,6 +393,21 @@
           if (event.touches.length) updatePointer(event.touches[0].clientX, event.touches[0].clientY);
         }, { passive: true });
 
+        const brushHistory = [];
+        function recordBrush(clientX, clientY, eventTime = performance.now()) {
+          if (pointer.lastX === null || pointer.lastTime <= 0) return;
+          const speed = Math.hypot(pointer.velocityX, pointer.velocityY);
+          if (speed < 0.08) return;
+          brushHistory.unshift({
+            x: (clientX / window.innerWidth - 0.5) * 2,
+            y: (0.5 - clientY / window.innerHeight) * 2,
+            dx: pointer.velocityX / Math.max(speed, 0.0001),
+            dy: -pointer.velocityY / Math.max(speed, 0.0001),
+            strength: THREE.MathUtils.clamp(speed * 0.035, 0.018, 0.095),
+            time: eventTime / 1000
+          });
+          if (brushHistory.length > 6) brushHistory.length = 6;
+        }
         const clock = new THREE.Clock();
         let rafId = 0;
         function render() {
@@ -428,6 +433,16 @@
           uniforms.uPointerV.value += (pointer.v - uniforms.uPointerV.value) * 0.075;
           uniforms.uPointerVelocityX.value += (pointer.smoothVelocityX - uniforms.uPointerVelocityX.value) * 0.18;
           uniforms.uPointerVelocityY.value += (-pointer.smoothVelocityY - uniforms.uPointerVelocityY.value) * 0.18;
+          const brushNow = uniforms.uTime.value;
+          uniforms.uBrush.value.forEach((brush, index) => {
+            const sample = brushHistory[index];
+            if (!sample) {
+              brush.set(0, 0, 0, 0);
+              return;
+            }
+            const fade = Math.exp(-Math.max(0, brushNow - sample.time) / 0.34);
+            brush.set(sample.x, sample.y, sample.dx * sample.strength * fade, sample.dy * sample.strength * fade);
+          });
           uniforms.uCursorX.value += (pointer.worldX - uniforms.uCursorX.value) * 0.065;
           uniforms.uCursorY.value += (pointer.worldY - uniforms.uCursorY.value) * 0.065;
           // Velocity-driven parallax: the image leans against the cursor sweep,
