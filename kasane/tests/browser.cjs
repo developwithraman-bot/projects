@@ -150,7 +150,7 @@ const server = http.createServer((req, res) => {
       await page.evaluate(distance => window.scrollTo(0, distance), scrollSpan * 0.085);
       await page.waitForTimeout(4700);
       const globalProgressTransform = await page.locator("#chapter-progress-fill").evaluate(el => el.style.transform);
-      assert.match(globalProgressTransform, /scaleY\\(/, device.name + ": scroll progress should fill vertically from the top");
+      assert.ok(globalProgressTransform.includes("scaleY("), device.name + ": scroll progress should fill vertically from the top");
       const zoomInScale = await page.locator("#image-world").evaluate(el => {
         const match = el.style.transform.match(/scale\(([-0-9.]+)\)/);
         return match ? Number(match[1]) : 1;
