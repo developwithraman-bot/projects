@@ -86,7 +86,7 @@ assert.match(html, /pointer\.localPositionDirty/);
 assert.match(html, /Eye-follow perspective/);
 assert.match(html, /pointer\.x \* 0\.087 \* cursorPresence/);
 assert.doesNotMatch(html, /-pointer\.x \* 0\.036 \* cursorPresence/);
-assert.match(html, /pointer\.y \* 0\.030 \* cursorPresence/);
+assert.match(html, /pointer\.y \* 0\.087 \* cursorPresence/);
 assert.match(html, /portalOpening && !portalWasOpening/);
 assert.match(html, /value !== lastZoomReadout/);
 assert.match(html, /uniforms\.uProgress\.value > 0\.001/);
