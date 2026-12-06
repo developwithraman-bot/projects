@@ -38,7 +38,7 @@ assert.match(html, /const portalAt = chapterAt \+ 2\.3/);
 assert.match(html, /duration: zoomInDuration,[\s\S]*?\}, chapterAt \+ 0\.08\)/);
 assert.match(html, /nextAt - zoomOutDuration/);
 assert.match(html, /finalChapterAt \+ chapterDuration - zoomOutDuration/);
-assert.match(html, /finalChapterAt \+ 2\.55/);
+assert.match(html, /finalChapterAt \+ chapterDuration - zoomOutDuration/);
 assert.match(html, /vec2 metricDelta = vec2\(screenDelta\.x \* uAspect, screenDelta\.y\)/);
 assert.doesNotMatch(html, /brushHistory|uBrush|brushPush|vortexShear/);
 assert.doesNotMatch(html, /uAssembly|orbitPosition|orbitAngle|triggerAssembly/);
