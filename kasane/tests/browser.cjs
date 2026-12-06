@@ -70,13 +70,14 @@ const server = http.createServer((req, res) => {
       assert.equal(await page.locator("#jp-note-popover").getAttribute("aria-hidden"), "true", device.name + ": language note did not dismiss on outside click");
 
       if (device.isMobile && device.viewport.width < device.viewport.height) {
-        const mobileFrame = await page.locator("#image-world").evaluate(el => {
+        const mobileArtwork = await page.locator("#image-world").evaluate(el => {
           const r = el.getBoundingClientRect();
           const frame = getComputedStyle(el, "::after");
-          return { x:r.x, y:r.y, width:r.width, height:r.height, border:frame.borderTopWidth };
+          return { width:r.width, frameDisplay:frame.display, frameContent:frame.content, frameBorder:frame.borderTopWidth };
         });
-        assert.ok(mobileFrame.width > device.viewport.width * 0.78, device.name + ": mobile artwork frame is too small");
-        assert.ok(parseFloat(mobileFrame.border) >= 1, device.name + ": mobile artwork frame treatment missing");
+        assert.ok(mobileArtwork.width > device.viewport.width * 0.78, device.name + ": mobile artwork scale is too small");
+        assert.ok(mobileArtwork.frameDisplay === "none" || mobileArtwork.frameContent === "none", device.name + ": mobile rectangle frame should be removed");
+        assert.equal(parseFloat(mobileArtwork.frameBorder), 0, device.name + ": mobile artwork pseudo-frame still has a border");
         const mobileRail = await page.locator(".scene-rail").boundingBox();
         assert.ok(mobileRail && mobileRail.left >= 0 && mobileRail.top < device.viewport.height * 0.4 && mobileRail.bottom < device.viewport.height * 0.45, device.name + ": scene index should be a compact upper-side rail");
         assert.equal(await page.locator(".scroll-hint").isVisible(), false, device.name + ": mobile should use the integrated INDEX/SCROLL rail instead of a separate overlapping hint");
