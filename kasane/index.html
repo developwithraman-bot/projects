@@ -279,18 +279,19 @@
             float directional = dot(metricDelta, motionDirection);
             float wakeField = exp(-abs(directional + 0.12) * 5.2
               - abs(dot(metricDelta, motionTangent)) * 11.0);
-            float lensPush = influence * (0.075 + speed * 0.19);
-            float ripple = influence * (radialWave * 0.045 + fineWave * 0.018);
+            // Keep the lens continuous: no central push/pull that can open
+            // a dark void. A restrained travelling wave bends the image surface.
+            float ripple = influence * (radialWave * 0.022 + fineWave * 0.007);
             vec2 radialDirection = distanceToCursor > 0.0001
               ? metricDelta / distanceToCursor
               : vec2(0.0);
             radialDirection = vec2(radialDirection.x / uAspect, radialDirection.y);
-            vec2 liquidDisplacement = radialDirection * (lensPush + ripple)
-              + motionDirection * wakeField * (0.045 + speed * 0.12)
-              + motionTangent * wakeField * radialWave * 0.025;
+            vec2 liquidDisplacement = radialDirection * ripple
+              + motionDirection * wakeField * (0.022 + speed * 0.065)
+              + motionTangent * wakeField * radialWave * 0.012;
             position.xy += liquidDisplacement;
-            position.z += influence * (0.12 + speed * 0.24)
-              + ripple * 1.8 + wakeField * (0.045 + speed * 0.09);
+            position.z += influence * (0.015 + speed * 0.045)
+              + ripple * 0.9 + wakeField * (0.02 + speed * 0.035);
 
             position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.018;
             position.z += sin(uv.x * 18.0 + uTime * 0.22) * cos(uv.y * 13.0) * 0.012;
