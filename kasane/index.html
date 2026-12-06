@@ -385,6 +385,11 @@
         window.addEventListener("blur", () => {
           pointer.overCanvas = false;
         });
+        // Double-click smoothly rewinds the pinned experience to its opening frame.
+        canvas.addEventListener("dblclick", () => {
+          pointer.lastInteraction = performance.now() / 1000;
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
         let rafId = 0;
         function render() {
           const frameDelta = Math.min(clock.getDelta(), 0.05);
@@ -393,7 +398,7 @@
           // Keep the projection stable while the image framing follows the cursor.
           camera.position.set(0, 0, 5.8 + Math.sin(cinematicTime * 0.19) * 0.025);
           camera.lookAt(0, 0, 0);
-          const pointerEase = 1.0 - Math.exp(-9.0 * frameDelta);
+          const pointerEase = 1.0 - Math.exp(-7.0 * frameDelta);
           uniforms.uPointerX.value += (pointer.x - uniforms.uPointerX.value) * pointerEase;
           uniforms.uPointerY.value += (pointer.y - uniforms.uPointerY.value) * pointerEase;
           const velocityFade = Math.exp(-7.0 * frameDelta);
@@ -414,7 +419,7 @@
             - pointer.smoothVelocityX * viewWidth * 0.0035;
           const frameTargetY = pointer.y * viewHeight * 0.035 * frameFollow
             + pointer.smoothVelocityY * viewHeight * 0.0035;
-          const frameRate = frameFollow > 0.02 ? 4.0 : 2.5;
+          const frameRate = frameFollow > 0.02 ? 2.6 : 1.65;
           const frameEase = 1.0 - Math.exp(-frameRate * frameDelta);
           particles.position.x += (frameTargetX - particles.position.x) * frameEase;
           particles.position.y += (frameTargetY - particles.position.y) * frameEase;
@@ -444,7 +449,7 @@
           const focusV = THREE.MathUtils.clamp(
             0.5 + (pointer.y - imageCenterY) / (2 * halfImageY * zoom), 0.02, 0.98
           );
-          const focusEase = overImage ? 0.065 : 0.012;
+          const focusEase = overImage ? 0.032 : 0.007;
           uniforms.uFocusX.value += ((overImage ? focusU : 0.5) - uniforms.uFocusX.value) * focusEase;
           uniforms.uFocusY.value += ((overImage ? focusV : 0.5) - uniforms.uFocusY.value) * focusEase;
 
@@ -455,7 +460,7 @@
           // with a small capped angle and a damped return to the scroll pose.
           const cursorTiltY = THREE.MathUtils.clamp(-pointer.smoothVelocityX * 0.082, -0.105, 0.105);
           const cursorTiltX = THREE.MathUtils.clamp(pointer.smoothVelocityY * 0.042, -0.065, 0.065);
-          const transformEase = 1.0 - Math.exp(-4.0 * frameDelta);
+          const transformEase = 1.0 - Math.exp(-2.8 * frameDelta);
           particles.rotation.x += (motion.tiltX + cursorTiltX - particles.rotation.x) * transformEase;
           particles.rotation.y += (motion.tiltY + cursorTiltY - particles.rotation.y) * transformEase;
           particles.rotation.z += (motion.roll - particles.rotation.z) * transformEase;
@@ -485,7 +490,7 @@
           // Four chapters, each with its own local zoom range. A transition is a
           // reversible portal: the next image appears compactly under the cursor,
           // unfolds into the frame, then becomes the next world to explore.
-          const chapterZoom = 3.6;
+          const chapterZoom = 3.0;
           const transitionDuration = 3.35;
           const chapterDuration = 5.7;
 
@@ -505,7 +510,7 @@
             // to the complete current image, not to the opening image.
             sequence.to(uniforms.uZoom, {
               value: chapterZoom,
-              duration: 2.15,
+              duration: 2.85,
               ease: "sine.inOut"
             }, chapterAt + 0.08);
 
@@ -554,13 +559,13 @@
           const finalChapterAt = 3 * chapterDuration;
           sequence.to(uniforms.uZoom, {
             value: chapterZoom,
-            duration: 2.15,
+            duration: 2.85,
             ease: "sine.inOut"
           }, finalChapterAt + 0.08);
 
           sequence.to(uniforms.uZoom, {
             value: 1,
-            duration: 2.15,
+            duration: 2.85,
             ease: "sine.inOut"
           }, finalChapterAt + 2.55);
 
