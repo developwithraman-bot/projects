@@ -337,7 +337,7 @@ assert.match(html, /texture\.image = resizedImage/);
 assert.match(html, /texture\.needsUpdate = true/);
 assert.match(html, /const grid = isMobile \? \{ x: 112, y: 67 \} : \{ x: 306, y: 184 \}/);
 assert.match(html, /spatialRoutes = \[/);
-assert.match(html, /travelX:routeX, travelY:routeY, duration:2\.0/);
+assert.match(html, /travelX:routeX, travelY:routeY, duration:2\.75/);
 assert.match(html, /#work-\(0\[1-4\]\)/);
 assert.equal((html.match(/<div\b/g) || []).length, (html.match(/<\/div>/g) || []).length, "Unbalanced div containers");
 
@@ -361,5 +361,17 @@ assert.match(html, /let lastMobileFrameAt = 0/, "Mobile rendering should be fram
 assert.match(html, /timestamp - lastMobileFrameAt < 1000 \/ 30/, "Mobile renderer should cap at 30fps");
 assert.match(html, /mobileCopyLayouts = \[/, "Mobile copy should use distinct art-directed layouts");
 assert.match(html, /#image-world::after/, "Mobile artwork should have its own frame treatment");
+
+
+assert.match(html, /const chapterDuration = 8\.8/);
+assert.match(html, /const zoomInDuration = 3\.35/);
+assert.match(html, /scrub:isMobile \? 0\.82 : 0\.96/);
+assert.match(html, /isMobile \? 8\.35 : 8\.05/);
+assert.match(html, /target:fullFrameGestureZoom, duration:1\.55/);
+assert.match(html, /panX:0, panY:0, duration:1\.6/);
+assert.match(html, /jp-note-materialize 680ms/);
+assert.match(html, /jp-note-particles 760ms/);
+assert.match(html, /radial-gradient\(circle at 97% 68%/);
+assert.match(html, /clip-path:inset\(13% 7% 11% 5%\)/);
 
 console.log("KASANE particle scene smoke test passed");
