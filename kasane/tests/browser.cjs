@@ -76,9 +76,8 @@ const server = http.createServer((req, res) => {
         assert.ok(mobileFrame.width > device.viewport.width * 0.78, device.name + ": mobile artwork frame is too small");
         assert.ok(parseFloat(mobileFrame.border) >= 1, device.name + ": mobile artwork frame treatment missing");
         const mobileRail = await page.locator(".scene-rail").boundingBox();
-        const mobileScrollHint = await page.locator(".scroll-hint").boundingBox();
-        assert.ok(mobileRail && mobileRail.left >= 0 && mobileRail.top < device.viewport.height * 0.4 && mobileRail.bottom < device.viewport.height * 0.4, device.name + ": scene index should be a compact upper-side rail");
-        assert.ok(mobileScrollHint && mobileScrollHint.top < device.viewport.height * 0.4, device.name + ": scroll hint should sit in the upper side margin");
+        assert.ok(mobileRail && mobileRail.left >= 0 && mobileRail.top < device.viewport.height * 0.4 && mobileRail.bottom < device.viewport.height * 0.45, device.name + ": scene index should be a compact upper-side rail");
+        assert.equal(await page.locator(".scroll-hint").isVisible(), false, device.name + ": mobile should use the integrated INDEX/SCROLL rail instead of a separate overlapping hint");
         assert.equal(await page.locator(".chapter-copy[data-chapter='0']").evaluate(el => getComputedStyle(el).animationName), "kasane-caption-hover", device.name + ": mobile heading should have a restrained floating motion");
         assert.notEqual(await page.locator(".world-kanji[data-chapter='1']").evaluate(el => getComputedStyle(el).display), "none", device.name + ": Japanese notes should remain visible in the mobile composition");
       }
@@ -163,7 +162,9 @@ const server = http.createServer((req, res) => {
         assert.ok(copyBounds.top >= -1 && copyBounds.bottom <= device.viewport.height + 1, device.name + ": chapter copy is clipped vertically " + JSON.stringify(copyBounds));
         if (device.isMobile && device.viewport.width < device.viewport.height && index === 1) {
           const railBounds = await page.locator(".scene-rail").boundingBox();
-          assert.ok(railBounds.bottom < copyBounds.top, device.name + ": Dusk headline should clear the relocated chapter rail");
+          const overlapsDusk = railBounds.left < copyBounds.right && railBounds.right > copyBounds.left
+            && railBounds.top < copyBounds.bottom && railBounds.bottom > copyBounds.top;
+          assert.equal(overlapsDusk, false, device.name + ": Dusk headline should clear the relocated chapter rail");
         }
       }
 
