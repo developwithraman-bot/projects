@@ -46,8 +46,19 @@ assert.match(html, /role="group" aria-label="Artwork rendering mode"/);
 assert.match(html, /uParticleMorph/);
 assert.match(html, /function syncArtworkPhotos\(\)/);
 assert.match(html, /async function setRenderMode\(nextMode\)/);
-assert.match(html, /const chapterGraph = gatherBlend \* \(1 - unfoldBlend\)/);
+assert.match(html, /const disintegration = smoothRange\(handoff, 0\.06, 0\.32\)/);
+assert.match(html, /const imageMorph = smoothRange\(handoff, 0\.34, 0\.68\)/);
+assert.match(html, /const reassembly = smoothRange\(handoff, 0\.72, 0\.98\)/);
+assert.match(html, /const chapterGraph = disintegration \* \(1 - reassembly\)/);
+assert.match(html, /uImageProgress/);
+assert.match(html, /uSolidMode/);
+assert.match(html, /portalProgress = mix\(uPortal, 1\.0, uSolidMode\)/);
 assert.match(html, /uniforms\.uParticleMorph\.value > 0\.015/);
+assert.match(html, /Space\+Grotesk/);
+assert.match(html, /--display: "Space Grotesk"/);
+assert.match(html, /var\(--display\)/);
+assert.match(html, /drop-shadow\(0 24px 46px/);
+
 assert.match(html, /PARTICLES stays a graph/);
 
 assert.match(html, /renderModeState\.blend/);
