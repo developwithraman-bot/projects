@@ -143,6 +143,22 @@
       letter-spacing:.11em; color:var(--accent); opacity:.94;
       white-space:normal; text-wrap:pretty;
     }
+    /* Quiet pointer response; GSAP remains the sole owner of text transforms. */
+    @media (hover:hover) and (pointer:fine) {
+      .chapter-jp,.world-kanji,.world-whisper,.world-whisper strong,.world-poem,.archive-jp {
+        pointer-events:auto;
+        transition:color 460ms cubic-bezier(.22,1,.36,1),
+          letter-spacing 560ms cubic-bezier(.22,1,.36,1),
+          text-shadow 560ms cubic-bezier(.22,1,.36,1),
+          opacity 460ms ease,filter 560ms cubic-bezier(.22,1,.36,1);
+      }
+      .chapter-jp:hover,.world-kanji:hover,.world-whisper:hover,.world-whisper strong:hover,
+      .world-poem:hover,.archive-jp:hover {
+        color:var(--paper); letter-spacing:.17em;
+        text-shadow:0 0 16px var(--accent-soft),0 0 34px var(--accent-soft);
+        filter:drop-shadow(0 0 8px var(--accent-soft)); opacity:1;
+      }
+    }
     .chapter-title {
       margin:0; max-width:11ch; font:400 clamp(29px,3.8vw,49px)/1.08 var(--display);
       letter-spacing:-.055em; text-transform:none; color:rgba(243,240,233,.97);
@@ -1747,7 +1763,9 @@
           let activeChapterLast = 0;
           const chapterZoom = 2.15;
           const zoomInDuration = 3.15;
-          const zoomOutDuration = 5.05;
+          // Leave a short settled beat at full magnification before returning.
+          // Both tweens control the same uniform, so their ranges must not overlap.
+          const zoomOutDuration = chapterDuration - zoomInDuration - 0.1;
           const chapterDuration = 7.6;
           const chapterTransitionOffset = 2.3;
 
