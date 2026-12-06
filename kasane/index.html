@@ -700,10 +700,11 @@
 
           const isSameImage = fromIndex === toIndex;
           const solidBlend = THREE.MathUtils.clamp(renderModeState.blend * (1 - chapterGraph), 0, 1);
-          const solidImageProgress = renderModeState.blend > 0.001 ? imageMorph : handoff;
-          uniforms.uImageProgress.value = solidImageProgress;
+          const solidImageProgress = imageMorph;
+          const imageProgress = handoff + (solidImageProgress - handoff) * renderModeState.blend;
+          uniforms.uImageProgress.value = imageProgress;
 
-          const rawBlend = THREE.MathUtils.clamp((solidImageProgress - 0.02) / 0.96, 0, 1);
+          const rawBlend = THREE.MathUtils.clamp((imageProgress - 0.02) / 0.96, 0, 1);
           const imageBlend = rawBlend * rawBlend * (3 - 2 * rawBlend);
           photoState.style.opacity = String(solidBlend * (isSameImage ? 1 : 1 - imageBlend));
           photoIncoming.style.opacity = String(solidBlend * (isSameImage ? 0 : imageBlend));
