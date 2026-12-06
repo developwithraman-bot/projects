@@ -728,7 +728,21 @@
               pin: true,
               anticipatePin: isMobile ? 0 : 1,
               pinType: isMobile ? "fixed" : undefined,
-              invalidateOnRefresh: true
+              invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                const time = self.progress * sequence.duration();
+                const activeChapter = THREE.MathUtils.clamp(
+                  Math.floor((time + chapterDuration - 2.3) / chapterDuration), 0, 3
+                );
+                const chapterStart = activeChapter === 0 ? 0 : activeChapter * chapterDuration + 2.3;
+                const localProgress = THREE.MathUtils.clamp((time - chapterStart) / chapterDuration, 0, 1);
+                const palette = chapterPalettes[activeChapter];
+                const world = document.querySelector(".editorial-world");
+                world.style.setProperty("--accent", palette.accent);
+                world.style.setProperty("--accent-soft", palette.soft);
+                chapterNumber.textContent = String(activeChapter + 1).padStart(2, "0");
+                progressFill.style.transform = "scaleX(" + localProgress + ")";
+              }
             }
           });
 
@@ -754,18 +768,8 @@
             gsap.set(copy, { autoAlpha: index === 0 ? 1 : 0, y: index === 0 ? 0 : 22, rotateY: index === 0 ? 0 : 8, z: index === 0 ? 0 : -80 });
           });
           setChapterPalette(0);
-          sequence.to({}, { duration: 0.001, onUpdate: () => {
-            const progress = sequence.progress();
-            const activeChapter = Math.min(3, Math.floor(progress * 4));
-            const withinChapter = progress * 4 - activeChapter;
-            progressFill.style.transform = "scaleX(" + THREE.MathUtils.clamp(withinChapter, 0, 1) + ")";
-            const currentPalette = chapterPalettes[activeChapter];
-            document.querySelector(".editorial-world").style.setProperty("--accent", currentPalette.accent);
-            document.querySelector(".editorial-world").style.setProperty("--accent-soft", currentPalette.soft);
-            chapterNumber.textContent = String(activeChapter + 1).padStart(2, "0");
-          } }, 0);
           chapterCopies.forEach((copy, index) => {
-            const start = index * chapterDuration;
+            const start = index === 0 ? 0 : (index - 1) * chapterDuration + 2.3;
             if (index > 0) {
               sequence.to(chapterCopies[index - 1], { autoAlpha:0, y:-18, z:-90, rotateY:-7, duration:.9, ease:"sine.inOut" }, start - .42);
             }
