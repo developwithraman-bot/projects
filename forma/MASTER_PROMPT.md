@@ -1,5 +1,35 @@
-# MASTER BUILD PROMPT — PREMIUM SCROLL-DRIVEN PRODUCT PORTFOLIO
+# FORMA — LOVE NOTE WEBSITE
 
+## Creative direction
+
+Build a warm, playful, romantic microsite that feels like a handwritten note translated into a small interactive world. Use soft blush pink, warm cream, dusty rose and a hint of lilac. Typography should combine a gentle editorial serif with a handwritten accent. Keep the page simple, sweet and responsive rather than turning it into a heavy 3D showcase.
+
+## Experience
+
+1. A friendly hero with a large affectionate headline and original teddy-bear illustration.
+2. A small introduction and a photo collage of plush toys.
+3. Three short appreciation cards.
+4. A tap-to-send-heart interaction.
+5. An openable letter with a personal message.
+6. A hug button that cycles through playful supportive messages.
+7. A soft footer with image credits.
+
+## Stack and motion
+
+- Next.js App Router, React and TypeScript.
+- GSAP + ScrollTrigger for gentle reveal animations and restrained floating motion.
+- Native browser scrolling; do not add scroll-jacking.
+- CSS and inline SVG for original decorative artwork.
+- Lucide React for small interface icons.
+- No WebGL requirement, database requirement or secret configuration for the page to render.
+
+## Accessibility and performance
+
+Keep native scrolling, semantic sections, meaningful image alt text, keyboard focus styles and touch-friendly controls. Respect the prefers-reduced-motion preference. Avoid continuous expensive effects, oversized particle systems and unnecessary client-side state. Optimize images and keep the layout stable while images load.
+
+## Asset rules
+
+Use only original illustrations or image assets whose usage terms are suitable for a public website. Credit external photography. Do not embed unlicensed Disney or Sanrio character artwork. If a licensed character is requested later, use only artwork with explicit permission or a valid license.
 ## Role
 Act as a senior creative developer, digital art director, motion designer and full-stack engineer. Build a production-quality, responsive product-showcase website that can be used as a flagship portfolio piece and adapted to pitch websites to independent shops, product brands and small businesses.
 
