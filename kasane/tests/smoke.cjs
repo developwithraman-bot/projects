@@ -10,7 +10,7 @@ for (const asset of [
   "silueta-azul-v20261005.webp",
   "retrato-ambar-v20261005.webp",
   "silueta-naranja-v20261005.webp",
-  "hikari-luz-v20261005.webp"
+  "esfera-cobalto-v20261005.webp"
 ]) {
   assert.ok(fs.existsSync(path.join(root, "photos", asset)) || fs.existsSync(path.join(root, "..", asset)), `Missing photo: ${asset}`);
   assert.ok(html.includes(`./photos/${asset}`), `Photo not referenced: ${asset}`);
@@ -24,9 +24,9 @@ assert.match(html, /persistExperienceState\(true\)/);
 assert.match(html, /const renderModeState = \{ blend: 0 \};\s*let renderMode = "particles"/);
 assert.match(html, /PARTICLES ONLY/);
 assert.doesNotMatch(html, /id="mode-solid"|id="mode-particles"|SOLID<\/button>/);
-assert.match(html, /04 \/ HIKARI STUDY/);
-assert.match(html, /Where light begins again/);
-assert.match(html, /hikari-luz-v20261005\.webp/);
+assert.match(html, /04 \/ COBALT STUDY/);
+assert.match(html, /Cobalt Stillness/);
+assert.match(html, /esfera-cobalto-v20261005\.webp/);
 assert.match(html, /THREE\.Points/);
 assert.match(html, /ShaderMaterial/);
 assert.match(html, /PerspectiveCamera/);
@@ -36,7 +36,7 @@ assert.match(html, /imageWorld\.style\.transform =/);
 assert.match(html, /const chapterGroups = \[0, 1, 2, 3\]/);
 assert.match(html, /風の声を、聴く。/);
 assert.match(html, /夕暮れは、夢の入口。/);
-assert.match(html, /光は、また始まる。/);
+assert.match(html, /青の静寂。/);
 assert.match(html, /gsap\.timeline/);
 assert.match(html, /ScrollTrigger/);
 assert.match(html, /function render\(\)/);
@@ -79,7 +79,7 @@ assert.match(html, /textPaletteBlend \+= \(imageBlend - textPaletteBlend\) \* pa
 assert.match(html, /syncArtworkPhotos\(frameDelta\)/);
 assert.match(html, /let syncArtworkTextPalette = null/);
 assert.match(html, /syncArtworkTextPalette\(fromIndex, toIndex, textPaletteBlend\)/);
-assert.match(html, /const chapterPaletteColors = \[\s*new THREE\.Color\("#91a8bd"\),\s*new THREE\.Color\("#d5a06b"\),\s*new THREE\.Color\("#e0784d"\),\s*new THREE\.Color\("#e8c987"\)\s*\]/);
+assert.match(html, /const chapterPaletteColors = \[\s*new THREE\.Color\("#91a8bd"\),\s*new THREE\.Color\("#d5a06b"\),\s*new THREE\.Color\("#e0784d"\),\s*new THREE\.Color\("#83add8"\)\s*\]/);
 assert.match(html, /mixedChapterColor\.copy\(fromColor\)\.lerp\(toColor, THREE\.MathUtils\.clamp\(blend, 0, 1\)\)/);
 assert.match(html, /mixedChapterColor\.convertLinearToSRGB\(\)/);
 assert.match(html, /const red = \(mixedChapterColor\.r \* 255\)\.toFixed\(2\)/);
@@ -209,7 +209,7 @@ assert.match(html, /const pixelRatioCap = isMobile \? 0\.84 : 1\.15/);
 assert.match(html, /const mobileTextureMaxEdge = 1024/);
 assert.match(html, /texture\.image = resizedImage/);
 assert.match(html, /texture\.needsUpdate = true/);
-assert.match(html, /const grid = isMobile \? \{ x: 108, y: 64 \} : \{ x: 226, y: 136 \}/);
+assert.match(html, /const grid = isMobile \? \{ x: 126, y: 76 \} : \{ x: 268, y: 160 \}/);
 assert.match(html, /spatialRoutes = \[/);
 assert.match(html, /travelX:routeX, travelY:routeY/);
 assert.match(html, /#work-\(0\[1-4\]\)/);
