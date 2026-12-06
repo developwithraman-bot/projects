@@ -724,14 +724,6 @@
           pointer.lastInteraction = performance.now() / 1000;
           zoomFocusActive = false;
         }
-        function resetGestureZoom() {
-          gestureZoom.target = 1;
-          pointer.x = 0;
-          pointer.y = 0;
-          pointer.overCanvas = true;
-          pointer.lastInteraction = performance.now() / 1000;
-          zoomFocusActive = false;
-        }
         function touchPair() {
           const values = [...touchPointers.values()];
           return values.length >= 2 ? values.slice(0, 2) : null;
@@ -965,6 +957,7 @@
         function handleVisibilityChange() {
           if (document.hidden) {
             cancelAnimationFrame(rafId);
+            rafId = 0;
             return;
           }
           clock.getDelta();
@@ -1182,8 +1175,8 @@
           });
           window.addEventListener("keydown", (event) => {
             if (event.key === "Escape") setArchiveOpen(false);
-            if (event.key === "+" || event.key === "=") setZoomBy(0.25);
-            if (event.key === "-") setZoomBy(-0.25);
+            if (event.key === "+" || event.key === "=") { leavePhotoState(); setZoomBy(0.25); }
+            if (event.key === "-") { leavePhotoState(); setZoomBy(-0.25); }
           });
           let activeChapterLast = 0;
           const chapterZoom = 2.15;
