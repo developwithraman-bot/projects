@@ -121,10 +121,9 @@
     .world-whisper { right:7%; top:18%; width:25%; max-width:230px; text-align:right; font:10px/1.8 var(--sans); letter-spacing:.035em; transform:translateZ(26px); }
     .world-whisper strong { display:block; margin-bottom:7px; color:var(--accent); font:500 9px/1 var(--mono); letter-spacing:.2em; }
     .world-coordinate { right:7%; bottom:10%; font:8px/1.8 var(--mono); letter-spacing:.14em; text-align:right; color:rgba(243,240,233,.38); transform:translateZ(10px); }
-    .chapter-index { position:absolute; right:4.5%; bottom:8%; z-index:7; display:flex; align-items:flex-end; gap:10px; color:rgba(243,240,233,.7); font:10px/1 var(--mono); letter-spacing:.12em; transform:translateZ(18px); }
+    .chapter-index { position:absolute; right:clamp(22px,4.2vw,64px); bottom:28px; z-index:10; display:flex; align-items:flex-end; gap:10px; color:rgba(243,240,233,.7); font:10px/1 var(--mono); letter-spacing:.12em; }
     .chapter-index strong { color:var(--paper); font-size:25px; font-weight:300; letter-spacing:-.06em; }
     .chapter-index i { width:34px; height:1px; margin-bottom:4px; background:var(--accent); opacity:.75; }
-    .side-note { position:absolute; right:1%; top:48%; z-index:6; writing-mode:vertical-rl; transform:translateY(-50%); color:rgba(243,240,233,.34); font:8px/1 var(--mono); letter-spacing:.24em; }
     .scroll-meter { position:absolute; z-index:12; right:clamp(22px,4.2vw,64px); top:50%; width:34px; height:190px; transform:translateY(-50%); pointer-events:none; display:flex; flex-direction:column; align-items:center; justify-content:space-between; color:rgba(243,240,233,.48); font:8px/1 var(--mono); letter-spacing:.16em; }
     .scroll-meter-caption { writing-mode:vertical-rl; }
     .scroll-meter-track { position:relative; width:1px; height:126px; background:rgba(243,240,233,.2); }
@@ -146,7 +145,7 @@
       .chapter-title { font-size:7px; letter-spacing:.1em; } .chapter-description { max-width:230px; font-size:9px; }
       .chapter-index { right:4%; bottom:6%; gap:6px; } .chapter-index strong { font-size:19px; } .chapter-index i { width:15px; }
       .world-whisper { right:6%; top:14%; width:31%; font-size:8px; } .world-coordinate { right:6%; bottom:4%; font-size:6px; }
-      .side-note { right:0; font-size:6px; } .scroll-meter { right:13px; height:150px; } .scroll-meter-track { height:92px; }
+      .scroll-meter { right:13px; height:150px; } .scroll-meter-track { height:92px; }
     }
     @media (max-height:560px) and (orientation:landscape) {
       .chapter-copy { bottom:5%; } .chapter-description,.world-whisper { display:none; }
@@ -218,9 +217,9 @@
         <div class="world-whisper" data-chapter="3"><strong>STRUCTURE</strong>Every layer changes what comes next.</div>
         
         <div class="world-coordinate" data-chapter="3">VISUAL STUDY 04 / FORM</div>
-        <div class="chapter-index"><strong id="chapter-number">01</strong><i></i><span>04</span></div>
-        <div class="side-note">KASANE / LAYERS IN MOTION</div>
-      </div>
+        
+              </div>
+      <div class="chapter-index"><strong id="chapter-number">01</strong><i></i><span>04</span></div>
       <div class="scroll-meter" aria-hidden="true"><span class="scroll-meter-caption">SCROLL</span><div class="scroll-meter-track"><span id="scroll-meter-fill"></span><i id="scroll-meter-thumb"></i><b style="top:0%"></b><b style="top:33.333%"></b><b style="top:66.666%"></b><b style="top:100%"></b></div><span id="scroll-percent">00%</span></div>
       <div class="editorial-grain"></div>
     </div>
@@ -797,7 +796,6 @@
                   Math.floor((time + chapterDuration - 2.3) / chapterDuration), 0, 3
                 );
                 const chapterStart = activeChapter === 0 ? 0 : (activeChapter - 1) * chapterDuration + 2.3;
-                const localProgress = THREE.MathUtils.clamp((time - chapterStart) / chapterDuration, 0, 1);
                 const palette = chapterPalettes[activeChapter];
                 const world = document.querySelector(".editorial-world");
                 world.style.setProperty("--accent", palette.accent);
