@@ -263,6 +263,39 @@
       background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");
       mix-blend-mode:soft-light;
     }
+    @keyframes kasane-text-float {
+      0%,100% { transform:translate3d(0,0,0); }
+      50% { transform:translate3d(0,-2.5px,7px); }
+    }
+    @keyframes kasane-number-arrive {
+      0% { opacity:.35; transform:translate3d(0,7px,0) scale(.94); filter:blur(3px); }
+      65% { opacity:1; transform:translate3d(0,-1px,0) scale(1.035); filter:blur(0); }
+      100% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0); }
+    }
+    .chapter-copy.is-active > .chapter-kicker,
+    .chapter-copy.is-active > .chapter-jp,
+    .chapter-copy.is-active > .chapter-title,
+    .chapter-copy.is-active > .chapter-description,
+    .world-kanji.is-active,.world-whisper.is-active,.world-poem.is-active,.world-coordinate.is-active {
+      animation:kasane-text-float 7.8s ease-in-out infinite;
+      backface-visibility:hidden;
+    }
+    .chapter-copy.is-active > .chapter-kicker { animation-delay:-.8s; }
+    .chapter-copy.is-active > .chapter-jp { animation-delay:-1.35s; }
+    .chapter-copy.is-active > .chapter-title { animation-delay:-.45s; }
+    .chapter-copy.is-active > .chapter-description { animation-delay:-1.8s; }
+    .chapter-number-arrive { animation:kasane-number-arrive 780ms cubic-bezier(.22,1,.36,1) both; }
+    .scene-rail button {
+      position:relative; transform:translateZ(0);
+      transition:color 420ms ease,border-color 420ms ease,background 420ms ease,transform 650ms cubic-bezier(.22,1,.36,1),letter-spacing 650ms ease;
+    }
+    .scene-rail button::after {
+      content:""; position:absolute; left:8px; right:8px; bottom:4px; height:1px;
+      background:var(--accent); transform:scaleX(0); transform-origin:center;
+      transition:transform 650ms cubic-bezier(.22,1,.36,1);
+    }
+    .scene-rail button[aria-current="step"] { transform:translate3d(0,-3px,0); letter-spacing:.18em; }
+    .scene-rail button[aria-current="step"]::after { transform:scaleX(1); }
     @media (max-width:700px) {
       .brand-lockup { top:20px; left:16px; }
       .edition { top:27px; right:16px; font-size:7px; }
@@ -295,6 +328,11 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .chapter-copy.is-active > *, .world-kanji.is-active, .world-whisper.is-active,
+      .world-poem.is-active, .world-coordinate.is-active, .chapter-number-arrive {
+        animation:none !important;
+      }
+      .scene-rail button { transition:none !important; }
       #particles { display: none; }
       #still { opacity: 1; }
     }
@@ -1135,12 +1173,25 @@
             { accent:"#e0784d", soft:"rgba(224,120,77,.2)" },
             { accent:"#b5a4d1", soft:"rgba(181,164,209,.2)" }
           ];
+          function setChapterNumber(index) {
+            const next = String(index + 1).padStart(2, "0");
+            if (chapterNumber.textContent === next) return;
+            chapterNumber.textContent = next;
+            chapterNumber.classList.remove("chapter-number-arrive");
+            requestAnimationFrame(() => chapterNumber.classList.add("chapter-number-arrive"));
+          }
+          function setActiveChapterMotion(index) {
+            chapterGroups.forEach((elements, groupIndex) => {
+              elements.forEach((element) => element.classList.toggle("is-active", groupIndex === index));
+            });
+          }
           function setChapterPalette(index) {
             const palette = chapterPalettes[index];
             const world = document.querySelector(".editorial-world");
             world.style.setProperty("--accent", palette.accent);
             world.style.setProperty("--accent-soft", palette.soft);
-            chapterNumber.textContent = String(index + 1).padStart(2, "0");
+            setChapterNumber(index);
+            setActiveChapterMotion(index);
             document.querySelectorAll("#scene-rail [data-go-chapter]").forEach((button) => {
               if (Number(button.dataset.goChapter) === index) button.setAttribute("aria-current", "step");
               else button.removeAttribute("aria-current");
@@ -1258,7 +1309,7 @@
           let activeChapterLast = 0;
           const chapterZoom = 2.15;
           const zoomInDuration = 2.75;
-          const zoomOutDuration = 3.75;
+          const zoomOutDuration = 4.05;
           const chapterDuration = 6.9;
 
           const sequence = gsap.timeline({
@@ -1288,7 +1339,8 @@
                 const world = document.querySelector(".editorial-world");
                 world.style.setProperty("--accent", palette.accent);
                 world.style.setProperty("--accent-soft", palette.soft);
-                chapterNumber.textContent = String(activeChapter + 1).padStart(2, "0");
+                setChapterNumber(activeChapter);
+                setActiveChapterMotion(activeChapter);
                 progressFill.style.transform = "scaleX(" + localProgress + ")";
               }
             }
@@ -1320,7 +1372,7 @@
             }
             sequence.to(elements, {
               autoAlpha:1, y:0, z:0, rotateY:0,
-              duration:1.15, ease:"power2.out", stagger:.045
+              duration:1.32, ease:"power3.out", stagger:.065
             }, index === 0 ? 0 : start - .16);
             // Different arrival vectors give every chapter a distinct reveal.
             const arrivalVectors = [
@@ -1392,7 +1444,7 @@
               rotationZ: exitX * 3.5
             }, {
               x:0, y:0, rotationZ:0,
-              duration:zoomOutDuration, ease:"power2.inOut", stagger:.055
+              duration:zoomOutDuration, ease:"power3.inOut", stagger:.075
             }, portalAt);
 
             sequence.to(motion, {
@@ -1414,17 +1466,17 @@
             // independent; only the image's portal origin is cursor-anchored.
             sequence.to(uniforms.uProgress, {
               value: 1,
-              duration: 2.55,
-              ease: "sine.inOut"
+              duration: 2.82,
+              ease: "power2.inOut"
             }, portalAt);
 
             // Phase two: after the new image has gathered beneath the cursor,
             // unfold it outward from that exact point into its full frame.
             sequence.to(uniforms.uPortal, {
               value: 1,
-              duration: 2.9,
-              ease: "sine.inOut"
-            }, portalAt + 0.45);
+              duration: 3.08,
+              ease: "power2.inOut"
+            }, portalAt + 0.62);
 
             // The new image now owns the scene at its own full-frame scale.
             // This reset is hidden inside the portal handoff and is reversible.
