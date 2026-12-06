@@ -81,6 +81,14 @@ const server = http.createServer((req, res) => {
         const mobileRail = await page.locator(".scene-rail").boundingBox();
         assert.ok(mobileRail && mobileRail.left >= 0 && mobileRail.top < device.viewport.height * 0.4 && mobileRail.bottom < device.viewport.height * 0.45, device.name + ": scene index should be a compact upper-side rail");
         assert.equal(await page.locator(".scroll-hint").isVisible(), false, device.name + ": mobile should use the integrated INDEX/SCROLL rail instead of a separate overlapping hint");
+        const mobileDepth = await page.locator(".chapter-copy[data-chapter='0']").evaluate(el => ({
+          transform:getComputedStyle(el).transform,
+          filter:getComputedStyle(el).filter,
+          perspective:getComputedStyle(document.querySelector(".editorial-world")).perspective
+        }));
+        assert.equal(mobileDepth.transform, "none", device.name + ": mobile headline should not use 3D transforms");
+        assert.equal(mobileDepth.filter, "none", device.name + ": mobile headline should not pay for a drop-shadow filter");
+        assert.equal(mobileDepth.perspective, "none", device.name + ": mobile editorial plane should remain flat");
         assert.equal(await page.locator(".chapter-copy[data-chapter='0']").evaluate(el => getComputedStyle(el).animationName), "kasane-caption-hover", device.name + ": mobile heading should have a restrained floating motion");
         assert.notEqual(await page.locator(".world-kanji[data-chapter='1']").evaluate(el => getComputedStyle(el).display), "none", device.name + ": Japanese notes should remain visible in the mobile composition");
       }
