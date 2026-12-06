@@ -28,7 +28,7 @@ assert.match(html, /uCursorX/);
 assert.match(html, /pointer\.worldX/);
 assert.match(html, /const chapterZoom = 1\.92/);
 assert.match(html, /value: 1,\s*duration: 1\.28/);
-assert.match(html, /float focusPull = smoothstep\(1\.0, 1\.42, uZoom\)/);
+assert.match(html, /const chapterDuration = 3\.8/);
 assert.match(html, /float galaxyMask = 1\.0 - smoothstep/);
 assert.match(html, /float arm = pow\(max\(0\.0, armWave\), 7\.0\)/);
 assert.match(html, /const transitionDuration = 2\.45/);
