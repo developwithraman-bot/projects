@@ -51,4 +51,6 @@ assert.match(html, /prefers-reduced-motion/);
 assert.doesNotMatch(html, /<h[1-6]\b|<p\b|<button\b|Hello World/i);
 assert.match(deploy, /cp -R photos public\/photos/);
 
+assert.match(html, /duration: 1\.48/);
+assert.match(html, /duration: 1\.72/);
 console.log("KASANE cinematic particle sequence smoke test passed.");
