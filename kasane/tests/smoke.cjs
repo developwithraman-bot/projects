@@ -185,6 +185,11 @@ assert.ok(html.indexOf("const chapterDuration = 7.6;") < html.indexOf("const zoo
 assert.match(html, /Both tweens control the same uniform, so their ranges must not overlap/);
 assert.match(html, /\.chapter-jp:hover/);
 assert.match(html, /\.world-kanji:hover/);
+assert.match(html, /function installJapaneseHoverMotion\(\)/);
+assert.match(html, /--jp-x/);
+assert.match(html, /\.jp-glyph/);
+assert.match(html, /data-chapter="2" \\.chapter-title/);
+assert.match(html, /max-width:100%; font-size:clamp\(23px,6vw,30px\)/);
 assert.match(html, /letter-spacing:\.17em/);
 assert.match(html, /const chapterDuration = 7\.6/);
 assert.match(html, /const chapterTransitionOffset = 2\.3/);
