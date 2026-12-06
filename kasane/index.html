@@ -1336,7 +1336,7 @@
           if (event.pointerType === "touch") {
             const tapNow = performance.now();
             const tapDistance = Math.hypot(event.clientX - lastTouchTap.x, event.clientY - lastTouchTap.y);
-            if (tapNow - lastTouchTap.time < 340 && tapDistance < 42) {
+            if (touchPointers.size === 0 && tapNow - lastTouchTap.time < 340 && tapDistance < 42) {
               lastTouchTap.time = 0;
               event.preventDefault();
               recenterArtwork();
