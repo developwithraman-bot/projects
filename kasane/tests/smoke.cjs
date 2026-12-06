@@ -387,6 +387,16 @@ assert.match(html, /float fluidEnvelope = exp\(-fluidDistance \* fluidDistance \
 assert.match(html, /float curlWave = cos\(wavePhase \* 0\.62 \+ cursorAngle \* 2\.2\)/);
 assert.match(html, /float wakeEnvelope = exp\(-\(wakeOffset \* wakeOffset\) \* 12\.0/);
 assert.match(html, /vec2 fluidDrift = tangentDirection \* curlWave/);
+assert.match(html, /uPointerIdle: \{ value: 0 \}/, "Idle ripple blend uniform should be initialized");
+assert.match(html, /uniform float uPointerIdle;/, "Idle ripple blend must reach the vertex shader");
+assert.match(html, /float idleCycleA = fract\(uTime \* 0\.22\)/, "Idle waves should expand continuously from the pointer");
+assert.match(html, /float idlePulseA = exp\(-pow\(\(distanceToCursor - idleRadiusA\) \* 38\.0, 2\.0\)\)/, "Idle wavefront should remain circular");
+assert.match(html, /float idlePulseB = exp\(-pow\(\(distanceToCursor - idleRadiusB\) \* 38\.0, 2\.0\)\)/, "Idle waves should use a second staggered ring");
+assert.match(html, /const pointerSpeed = Math\.hypot\(pointer\.smoothVelocityX, pointer\.smoothVelocityY\)/);
+assert.match(html, /const idleRippleTarget = pointer\.overCanvas && !pointer\.dragging/);
+assert.match(html, /uniforms\.uPointerIdle\.value = damp\(uniforms\.uPointerIdle\.value, idleRippleTarget, 2\.6, frameDelta\)/);
+assert.match(html, /const pointerPresenceTarget = pointer\.dragging \|\| pointer\.overCanvas \? 1 : 0/);
+assert.doesNotMatch(html, /pointer\.overCanvas && interactionAge < 1\.65/, "Pointer influence should not disappear while idle over the artwork");
 assert.doesNotMatch(html, /float radialWave = sin\(distanceToCursor/);
 
 assert.match(html, /imageWorld\.style\.width = \(3\.05 \* motion\.scale/);
