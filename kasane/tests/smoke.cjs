@@ -48,7 +48,7 @@ assert.match(html, /imageWorld\.style\.transform =/);
 assert.match(html, /const chapterGroups = \[0, 1, 2, 3\]/);
 assert.match(html, /風の声を、聴く。/);
 assert.match(html, /夕暮れは、夢の入口。/);
-assert.match(html, /陰陽 · 静けさの均衡/);
+assert.match(html, /静寂の中のまなざし/);
 assert.match(html, /gsap\.timeline/);
 assert.match(html, /ScrollTrigger/);
 assert.match(html, /function render\(\)/);
