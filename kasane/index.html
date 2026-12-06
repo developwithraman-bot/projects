@@ -176,7 +176,9 @@
           void main() {
             vec4 fromColor = readImage(uFrom, uv);
             vec4 toColor = readImage(uTo, uv);
-            float imageBlend = smoothstep(0.08, 0.96, uProgress);
+            // One shared eased handoff curve drives color, silhouette, depth,
+            // and particle formation so no layer gets ahead of another.
+            float imageBlend = smoothstep(0.02, 0.98, uProgress);
             vec4 color = mix(fromColor, toColor, imageBlend);
 
             float luminance = dot(color.rgb, vec3(0.2126, 0.7152, 0.0722));
@@ -217,11 +219,10 @@
             vec3 cloud = vec3(randomDirection * vec2(2.05, 1.2), (hash21(uv + 8.4) - 0.5) * 1.45);
             cloud += vec3(uPointerX, uPointerY, 0.0) * 0.035;
 
-            float formation = smoothstep(0.02, 0.98, uProgress);
-            // A restrained, continuous scatter envelope peaks midway through
-            // the same eased blend, then settles without competing tweens.
+            // The particle positions follow the exact same handoff curve.
+            // Scatter is a restrained pulse, not an independently animated state.
             float cloudEnvelope = sin(imageBlend * 3.14159265) * 0.12;
-            vec3 position = mix(zoomPosition, destination, formation) + cloud * cloudEnvelope;
+            vec3 position = mix(zoomPosition, destination, imageBlend) + cloud * cloudEnvelope;
             position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.018;
             position.z += sin(uv.x * 18.0 + uTime * 0.22) * cos(uv.y * 13.0) * 0.012;
             position.z += arm * 0.045;
