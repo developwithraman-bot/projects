@@ -235,6 +235,10 @@ assert.match(html, /--brand-spectrum:linear-gradient\(112deg,#91a8bd 0%,#d5a06b 
 assert.match(html, /%E3%81%AD%3C\/text%3E/, "Favicon should use the hiragana ne mark");
 assert.match(html, /id="jp-note-popover"/, "Japanese text note popover must exist");
 assert.match(html, /transform 420ms cubic-bezier\(\.16,1,\.3,1\)/, "Japanese note should use a smooth eased entrance");
+assert.match(html, /@keyframes jp-note-materialize/, "Japanese note should materialize with a subtle particle-like distortion");
+assert.match(html, /@keyframes jp-note-particles/, "Japanese note should use a short-lived particle fleck accent");
+assert.match(html, /function toggleJapaneseNote\(element\)/, "Japanese note should toggle closed when the same text is clicked again");
+assert.match(html, /activeJapaneseNote === element && jpNote\.dataset\.open === "true"/, "Same-target click should dismiss the active Japanese note");
 assert.match(html, /top:-65% !important/, "Mobile editorial copy should sit clear of the image frame");
 assert.match(html, /jpMeanings = new Map/, "Japanese note meanings should be reused from a static lookup");
 assert.match(html, /document.addEventListener\("click", \(event\) => \{/, "Japanese note clicks should use one delegated handler");
