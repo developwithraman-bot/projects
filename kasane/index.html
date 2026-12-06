@@ -746,7 +746,10 @@
           return t * t * (3 - 2 * t);
         }
         let syncArtworkTextPalette = null;
-        function syncArtworkPhotos() {
+        let textPaletteBlend = 0;
+        let textPaletteFromIndex = -1;
+        let textPaletteToIndex = -1;
+        function syncArtworkPhotos(frameDelta = 1 / 60) {
           const fromIndex = Math.round(THREE.MathUtils.clamp(uniforms.uFrom.value, 0, 3));
           const toIndex = Math.round(THREE.MathUtils.clamp(uniforms.uTo.value, 0, 3));
           assignPhotoSource(photoState, fromIndex);
@@ -769,11 +772,19 @@
 
           const rawBlend = THREE.MathUtils.clamp((imageProgress - 0.02) / 0.96, 0, 1);
           const imageBlend = rawBlend * rawBlend * (3 - 2 * rawBlend);
-          // Match editorial accent colors to the exact texture blend used by
-          // the shader and solid-photo crossfade. The outgoing palette remains
-          // untouched until the incoming artwork itself begins to appear.
+          // Reset only when the artwork pair changes, then let the editorial
+          // palette follow the image blend with its own slow, frame-rate-
+          // independent easing. This avoids visible 8-bit stepping and abrupt
+          // color changes while keeping the outgoing palette at the start.
+          if (fromIndex !== textPaletteFromIndex || toIndex !== textPaletteToIndex) {
+            textPaletteBlend = 0;
+            textPaletteFromIndex = fromIndex;
+            textPaletteToIndex = toIndex;
+          }
+          const paletteEase = 1 - Math.exp(-2.15 * Math.min(frameDelta, 0.05));
+          textPaletteBlend += (imageBlend - textPaletteBlend) * paletteEase;
           if (syncArtworkTextPalette) {
-            syncArtworkTextPalette(fromIndex, toIndex, imageBlend);
+            syncArtworkTextPalette(fromIndex, toIndex, textPaletteBlend);
           }
           photoState.style.opacity = String(solidBlend * (isSameImage ? 1 : 1 - imageBlend));
           photoIncoming.style.opacity = String(solidBlend * (isSameImage ? 0 : imageBlend));
@@ -1156,7 +1167,7 @@
           portalWasOpening = portalOpening;
           updateZoomReadout();
           if (renderMode === "particles" || modeTransitioning || uniforms.uParticleMorph.value > 0.015 || uniforms.uProgress.value > 0.001) {
-            syncArtworkPhotos();
+            syncArtworkPhotos(frameDelta);
           }
           const webglActive = renderMode === "particles" || modeTransitioning || uniforms.uParticleMorph.value > 0.015;
           if (webglActive) renderer.render(scene, camera);
@@ -1255,10 +1266,14 @@
             const fromColor = chapterPaletteColors[THREE.MathUtils.clamp(fromIndex, 0, 3)];
             const toColor = chapterPaletteColors[THREE.MathUtils.clamp(toIndex, 0, 3)];
             mixedChapterColor.copy(fromColor).lerp(toColor, THREE.MathUtils.clamp(blend, 0, 1));
-            const accent = "#" + mixedChapterColor.getHexString();
-            const red = Number.parseInt(accent.slice(1, 3), 16);
-            const green = Number.parseInt(accent.slice(3, 5), 16);
-            const blue = Number.parseInt(accent.slice(5, 7), 16);
+            // THREE.Color stores linear RGB internally. Convert to display
+            // space and keep fractional channels so CSS never stair-steps
+            // through rounded 8-bit hex values on successive frames.
+            mixedChapterColor.convertLinearToSRGB();
+            const red = (mixedChapterColor.r * 255).toFixed(2);
+            const green = (mixedChapterColor.g * 255).toFixed(2);
+            const blue = (mixedChapterColor.b * 255).toFixed(2);
+            const accent = "rgb(" + red + "," + green + "," + blue + ")";
             const accentSoft = "rgba(" + red + "," + green + "," + blue + ",.2)";
             if (accent !== lastChapterAccent) {
               editorialWorldElement.style.setProperty("--accent", accent);
