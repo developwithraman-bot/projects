@@ -1616,6 +1616,8 @@
             }
             // Chapter buttons use one direct image-to-image handoff. The page
             // scroll stays parked until completion, so skipped chapters never play.
+            // A navigation lock prevents residual ScrollTrigger scrub frames from
+            // overwriting the selected chapter while the handoff is in progress.
             uniforms.uFrom.value = currentIndex;
             uniforms.uTo.value = targetIndex;
             uniforms.uProgress.value = 0;
