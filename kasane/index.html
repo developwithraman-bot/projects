@@ -279,8 +279,8 @@
             scrollTrigger: {
               trigger: "#experience",
               start: "top top",
-              end: "+=7800",
-              scrub: 2.1,
+              end: "+=5000",
+              scrub: 1.15,
               pin: true,
               anticipatePin: 1,
               invalidateOnRefresh: true
@@ -301,26 +301,28 @@
             sequence.set(uniforms.uProgress, { value: 0 }, at);
             sequence.set(uniforms.uZoom, { value: 1 }, at);
             sequence.set(uniforms.uScatter, { value: 0 }, at);
-            sequence.set(motion, {
-              tiltX: 0,
-              tiltY: 0,
-              roll: 0,
-              scale: index === 0 ? motion.scale : motion.scale * 0.86
+            // Keep one continuous camera rig: never snap the frame to a new scale or angle.
+            sequence.to(motion, {
+              tiltX: index % 2 === 0 ? 0.018 : -0.018,
+              tiltY: index % 2 === 0 ? -0.025 : 0.025,
+              roll: index % 2 === 0 ? -0.004 : 0.004,
+              duration: 0.55,
+              ease: "sine.inOut"
             }, at);
 
             // The push-in is deliberately long and anchored to the live pointer.
             sequence.to(uniforms.uZoom, {
-              value: 2.85,
-              duration: 1.48,
-              ease: "power1.inOut"
+              value: 2.35,
+              duration: 1.55,
+              ease: "sine.inOut"
             }, at);
 
             // A restrained camera orbit adds parallax without turning the frame into a spin.
             sequence.to(motion, {
-              tiltX: index % 2 === 0 ? 0.075 : -0.065,
-              tiltY: index % 2 === 0 ? -0.11 : 0.095,
-              roll: index % 2 === 0 ? -0.018 : 0.018,
-              duration: 1.65,
+              tiltX: index % 2 === 0 ? 0.055 : -0.05,
+              tiltY: index % 2 === 0 ? -0.075 : 0.07,
+              roll: index % 2 === 0 ? -0.012 : 0.012,
+              duration: 2.05,
               ease: "sine.inOut"
             }, at + 0.18);
 
@@ -337,9 +339,10 @@
             }, at + 1.08);
 
             // Let the new frame settle smaller, then release the camera for the next push.
+            // No hard recenter or scale reset: the next image settles into the same camera space.
             sequence.to(uniforms.uZoom, {
-              value: 1,
-              duration: 0.88,
+              value: 1.08,
+              duration: 0.58,
               ease: "sine.inOut"
             }, at + 2.02);
 
@@ -350,19 +353,18 @@
             }, at + 1.92);
 
             sequence.to(motion, {
-              tiltX: 0,
-              tiltY: 0,
-              roll: 0,
-              scale: motion.scale * 0.86,
-              duration: 0.88,
+              tiltX: index % 2 === 0 ? 0.018 : -0.018,
+              tiltY: index % 2 === 0 ? -0.025 : 0.025,
+              roll: index % 2 === 0 ? -0.004 : 0.004,
+              duration: 0.58,
               ease: "sine.inOut"
             }, at + 2.02);
           });
           let lenis = null;
           if (window.Lenis) {
             lenis = new Lenis({
-              lerp: 0.065,
-              wheelMultiplier: 0.78,
+              lerp: 0.085,
+              wheelMultiplier: 0.9,
               touchMultiplier: 1.0,
               smoothWheel: true
             });
