@@ -1,42 +1,31 @@
-# FORMA
+# FORMA — dear you ♡
 
-A premium, scroll-driven 3D product presentation built as a reusable client-pitch demo. FORMA tells a product story through movement, material, detail and a persistent 3D stage.
+A small, scrollable love-note website: soft pink editorial styling, hand-drawn hearts, an original teddy-bear illustration, plush-toy photography, gentle scroll reveals and a few tiny interactive surprises.
 
 ## Stack
 
-Next.js App Router, React, TypeScript, Tailwind CSS, GSAP ScrollTrigger, Three.js, React Three Fiber, Drei, Zod and Lucide React.
+- Next.js App Router, React and TypeScript
+- GSAP + ScrollTrigger for lightweight scroll reveals and gentle floating motion
+- CSS illustrations and responsive layouts
+- Lucide React icons
+
+The experience intentionally uses native scrolling and does not require a WebGL scene, database, API credentials or a heavy animation runtime. It respects reduced-motion preferences and keeps the interactions keyboard-accessible.
 
 ## Local development
 
-```bash
-cd forma
-npm install
-npm run dev
-```
+From the repository root, run: cd forma && npm install && npm run dev
 
 Open http://localhost:3000.
 
-## Enquiry delivery
+## Images and character artwork
 
-The form uses the Next.js Route Handler at `/api/enquiries`. To deliver submissions, configure these server-only environment variables from `.env.example`:
+The teddy-bear sticker is an original inline SVG illustration created for this site. Photography is embedded from Unsplash and credited in the footer:
 
-- `RESEND_API_KEY`
-- `CONTACT_TO_EMAIL`
-- `CONTACT_FROM_EMAIL`
+- [Minha Baek — pink and white bear plush toy](https://unsplash.com/photos/pink-and-white-bear-plush-toy-QXqBcIsbgiw)
+- [Jason Leung — colourful assortment of stuffed toys](https://unsplash.com/photos/a-colorful-assortment-of-cute-stuffed-toys-gGaupc9rcZ4)
 
-The endpoint validates input and returns a clear configuration error until these values are present. Do not expose the API key with a `NEXT_PUBLIC_` prefix.
-
-## Product model
-
-The initial scene uses procedural Three.js geometry so the demo works without a supplied asset. Replace the procedural product in `src/components/product-scene.tsx` with an optimized GLB/glTF model when adapting the site for a client.
-
-## Motion and performance
-
-GSAP ScrollTrigger pins one persistent product stage and scrubs the model's rotation and scale. The scene uses a capped device-pixel ratio and simple studio lighting. Reduced-motion users receive the non-scrubbed layout.
+The site does not use Hello Kitty or Disney's Winnie-the-Pooh artwork. It uses an original bear illustration instead, avoiding unlicensed character assets in a publicly shareable website.
 
 ## Quality checks
 
-```bash
-npm run typecheck
-npm run build
-```
+Run npm run typecheck and npm run build from the forma directory.
