@@ -99,9 +99,11 @@ assert.equal((html.match(/<meta name="theme-color"/g) || []).length, 1, "Keep a 
 assert.equal(new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1])).size, (html.match(/\bid="[^"]+"/g) || []).length, "HTML IDs must be unique");
 assert.match(html, /重ね/);
 assert.match(html, /id="scene-rail"/);
-assert.match(html, /chapter-progress span \{ display:block; width:100%;/);
-assert.match(html, /\.chapter-progress \{\s*display:none !important;/);
-assert.match(html, /\.chapter-progress \{\s*display:none !important;/);
+assert.match(html, /class="chapter-index" aria-label="Overall scroll progress"/);
+assert.match(html, /class="chapter-progress-track"/);
+assert.match(html, /chapter-index \.chapter-progress-track span \{/);
+assert.match(html, /position:absolute; left:clamp\(12px,1\.7vw,24px\) !important/);
+assert.match(html, /progressFill\.style\.transform = "scaleY\(" \+ self\.progress \+ "\)"/);
 assert.match(html, /id="archive-panel"/);
 assert.match(html, /COPY THIS SCENE LINK/);
 assert.match(html, /uGestureZoom/);
@@ -379,6 +381,13 @@ assert.match(html, /clip-path:inset\(13% 7% 11% 5%\)/);
 
 assert.match(html, /uPointerPresence/);
 assert.match(html, /if \(uPointerPresence > 0\.001\)/);
+assert.match(html, /float fluidWarp =/);
+assert.match(html, /float fluidEnvelope = exp\(-fluidDistance \* fluidDistance \* 15\.5\)/);
+assert.match(html, /float curlWave = cos\(wavePhase \* 0\.62 \+ cursorAngle \* 2\.2\)/);
+assert.match(html, /float wakeEnvelope = exp\(-\(wakeOffset \* wakeOffset\) \* 12\.0/);
+assert.match(html, /vec2 fluidDrift = tangentDirection \* curlWave/);
+assert.doesNotMatch(html, /float radialWave = sin\(distanceToCursor/);
+
 assert.match(html, /imageWorld\.style\.width = \(3\.05 \* motion\.scale/);
 assert.match(html, /if \(reducedMotion \|\| coarsePointer\) return/);
 assert.doesNotMatch(html, /lenis@1\.3\.11/);
