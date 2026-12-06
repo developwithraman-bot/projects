@@ -1046,6 +1046,7 @@
           const panToggle = document.querySelector("#pan-toggle");
           panToggle.addEventListener("click", () => {
             panMode = !panMode;
+            if (panMode && effectiveZoom() < 1.12) setZoomBy(0.35);
             panToggle.setAttribute("aria-pressed", String(panMode));
             panToggle.textContent = panMode ? "PAN ON" : "PAN";
             canvas.style.touchAction = panMode ? "none" : "pan-y";
@@ -1090,7 +1091,11 @@
                 const chapterStart = activeChapter === 0 ? 0 : (activeChapter - 1) * chapterDuration + 2.3;
                 const localProgress = THREE.MathUtils.clamp((time - chapterStart) / chapterDuration, 0, 1);
                 const palette = chapterPalettes[activeChapter];
-                if (activeChapter !== activeChapterLast) { activeChapterLast = activeChapter; setArchiveChapter(activeChapter); }
+                if (activeChapter !== activeChapterLast) {
+                  activeChapterLast = activeChapter;
+                  setArchiveChapter(activeChapter);
+                  setChapterPalette(activeChapter);
+                }
                 const world = document.querySelector(".editorial-world");
                 world.style.setProperty("--accent", palette.accent);
                 world.style.setProperty("--accent-soft", palette.soft);
