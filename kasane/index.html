@@ -1027,7 +1027,7 @@
           // like a physical plane staying aligned with the viewer's changing angle.
           // Translation and rotation share the same direction; neither is cursor-locked.
           const cursorPresence = pointer.overCanvas ? 1.0 : 0.0;
-          const cursorTiltY = THREE.MathUtils.clamp(pointer.x * 0.044 * cursorPresence, -0.044, 0.044);
+          const cursorTiltY = THREE.MathUtils.clamp(pointer.x * 0.087 * cursorPresence, -0.087, 0.087);
           const cursorTiltX = THREE.MathUtils.clamp(pointer.y * 0.030 * cursorPresence, -0.030, 0.030);
           const transformEase = 1.0 - Math.exp(-2.9 * frameDelta);
           particles.rotation.x += (motion.tiltX + cursorTiltX - particles.rotation.x) * transformEase;
