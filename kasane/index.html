@@ -378,6 +378,7 @@
           pointer.x = (clientX / window.innerWidth - 0.5) * 2;
           pointer.y = (0.5 - clientY / window.innerHeight) * 2;
           const viewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
+          const viewWidth = viewHeight * camera.aspect;
           // Cursor UVs are calculated every frame from the currently zoomed and
           // offset image bounds, not from the unzoomed viewport.
           // Convert the cursor's screen position into the particle group's local space.
@@ -424,9 +425,6 @@
         window.addEventListener("pointerleave", () => {
           pointer.overCanvas = false;
         }, { passive: true });
-        window.addEventListener("blur", () => {
-          pointer.overCanvas = false;
-        });
         window.addEventListener("blur", () => {
           pointer.overCanvas = false;
         });
