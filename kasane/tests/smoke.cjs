@@ -181,7 +181,7 @@ assert.match(html, /ease: "power3\.inOut"/);
 assert.match(html, /chapterNavigationTween\.to\(chapterNavigationState, \{\s*progress: 1, duration: isMobile \? 3\.15 : 3\.55/);
 assert.match(html, /const navigationScrub = trigger\.getTween\(\)/);
 assert.match(html, /let chapterNavigationActive = false/);
-assert.match(html, /if (chapterNavigationActive) return/);
+assert.ok(html.includes("if (chapterNavigationActive) return;"));
 assert.match(html, /sequence.progress(targetProgress)/);
 assert.match(html, /if (pendingScrub) pendingScrub.kill()/);
 assert.match(html, /window\.addEventListener\("wheel", cancelChapterNavigation/);
