@@ -34,12 +34,15 @@ const server = http.createServer((req, res) => {
       const page = await context.newPage();
       page.on("pageerror", error => failures.push(device.name + " uncaught: " + error.stack));
       page.on("console", message => { if (message.type() === "error" && !/favicon|net::ERR_ABORTED/i.test(message.text())) failures.push(device.name + " console: " + message.text()); });
+      await context.addInitScript(() => localStorage.setItem("kasane:experience:v3", JSON.stringify({ version:3, progress:0.94, zoom:1, panX:0, panY:0 })));
       await page.goto("http://127.0.0.1:4173/", { waitUntil:"domcontentloaded", timeout:45000 });
       await page.waitForFunction(() => document.body.classList.contains("ready") || document.body.classList.contains("fallback"), { timeout:60000 });
       assert.ok(await page.locator("body").evaluate(el => el.classList.contains("ready")), device.name + ": particle scene did not initialize");
+      assert.ok(await page.evaluate(() => window.scrollY <= 1), device.name + ": stale saved scroll offset caused an initial page jump");
       assert.equal(await page.locator("#scene-rail [data-go-chapter]").count(), 4, device.name + ": expected four chapter controls");
       assert.equal(await page.locator("#tilt-toggle").isVisible(), device.isMobile, device.name + ": TILT visibility is wrong");
-      assert.equal(await page.locator("#recenter-view").isVisible(), true, device.name + ": RECENTER missing");
+      assert.equal(await page.locator("#recenter-view").count(), 0, device.name + ": obsolete RECENTER button must be removed");
+      assert.equal(await page.getByText("DOUBLE TAP TO RECENTER", { exact:true }).count(), 1, device.name + ": double-tap hint missing");
       assert.equal(await page.locator("#theme-toggle").isVisible(), true, device.name + ": theme toggle missing");
       if (!device.isMobile) {
         const jpLine = page.locator('.chapter-copy[data-chapter="0"] .chapter-jp');
@@ -148,7 +151,19 @@ const server = http.createServer((req, res) => {
       await page.locator("#zoom-in").click();
       await page.waitForTimeout(500);
       assert.notEqual((await page.locator("#zoom-readout").textContent()).trim(), "1.0×", device.name + ": zoom control did not respond");
-      await page.locator("#recenter-view").click();
+      if (device.isMobile) {
+        const canvasBox = await page.locator("#particles").boundingBox();
+        const tapX = canvasBox.x + canvasBox.width * 0.52;
+        const tapY = canvasBox.y + canvasBox.height * 0.52;
+        await page.touchscreen.tap(tapX, tapY);
+        await page.waitForTimeout(90);
+        await page.touchscreen.tap(tapX, tapY);
+      } else {
+        const canvasBox = await page.locator("#particles").boundingBox();
+        await page.mouse.dblclick(canvasBox.x + canvasBox.width * 0.52, canvasBox.y + canvasBox.height * 0.52);
+      }
+      await page.waitForTimeout(900);
+      assert.equal((await page.locator("#zoom-readout").textContent()).trim(), "1.0×", device.name + ": double tap/click did not recenter the view");
       await page.locator("#archive-toggle").click();
       assert.equal(await page.locator("#archive-panel").getAttribute("data-open"), "true", device.name + ": field notes did not open");
       await page.locator("#archive-close").click();
