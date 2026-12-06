@@ -70,7 +70,7 @@ const server = http.createServer((req, res) => {
         const jpLine = page.locator('.chapter-copy[data-chapter="0"] .chapter-jp');
         const restingSpacing = await jpLine.evaluate(el => getComputedStyle(el).letterSpacing);
         const jpBounds = await jpLine.boundingBox();
-        await page.mouse.move(jpBounds.x + jpBounds.width * 0.5, jpBounds.y + jpBounds.height * 0.5);
+        await jpLine.hover({ force:true });
         await page.waitForTimeout(650);
         const hoverSpacing = await jpLine.evaluate(el => getComputedStyle(el).letterSpacing);
         assert.notEqual(hoverSpacing, restingSpacing, "Japanese chapter typography hover did not activate");
