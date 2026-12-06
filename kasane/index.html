@@ -390,15 +390,15 @@
         <div class="world-coordinate" data-chapter="2">FIELD NOTE 003<br>VERMILION PATH / 旅</div>
 
         <div class="chapter-copy" data-chapter="3">
-          <div class="chapter-kicker">04 / HIKARI STUDY</div>
-          <div class="chapter-jp">光は、また始まる。</div>
-          <div class="chapter-title">Where light begins again</div>
-          <div class="chapter-description">A quiet field of light opens in the dark, leaving a soft golden trace that feels like a beginning.</div>
+          <div class="chapter-kicker">04 / COBALT STUDY</div>
+          <div class="chapter-jp">青の静寂。</div>
+          <div class="chapter-title">Cobalt Stillness</div>
+          <div class="chapter-description">A solitary blue sphere holds its place in the dark, surrounded by cool cobalt light and a quiet sense of depth.</div>
         </div>
-        <div class="world-kanji" data-chapter="3">光の庭<br>ひかりの記憶</div>
-        <div class="world-whisper" data-chapter="3"><strong>ひかりの余韻</strong>Every ending<br>opens another sky.</div>
+        <div class="world-kanji" data-chapter="3">青の余白<br>静かな軌道</div>
+        <div class="world-whisper" data-chapter="3"><strong>青の余韻</strong>Stillness holds<br>its own gravity.</div>
         <div class="world-poem" data-chapter="3">夜空の向こうに<br>まだ見ぬ世界がある</div>
-        <div class="world-coordinate" data-chapter="3">FIELD NOTE 004<br>HIKARI LIGHT / 光</div>
+        <div class="world-coordinate" data-chapter="3">FIELD NOTE 004<br>COBALT STUDY / 青</div>
         <div class="chapter-index"><strong id="chapter-number">01</strong><i></i><span>04</span></div>
         <div class="side-note"><b>重ね</b> &nbsp; LAYERS / 余韻</div>
       </div>
@@ -444,7 +444,7 @@
       "./photos/silueta-azul-v20261005.webp",
       "./photos/retrato-ambar-v20261005.webp",
       "./photos/silueta-naranja-v20261005.webp",
-      "./photos/hikari-luz-v20261005.webp"
+      "./photos/esfera-cobalto-v20261005.webp"
     ];
 
     const canvas = document.querySelector("#particles");
@@ -508,7 +508,7 @@
           uCursorX: { value: 0 },
           uCursorY: { value: 0 },
           uTime: { value: 0 },
-          uPointSize: { value: 2.15 },
+          uPointSize: { value: 1.98 },
           uPointerX: { value: 0 },
           uPointerY: { value: 0 },
           uPointerVelocity: { value: new THREE.Vector2(0, 0) },
@@ -702,7 +702,7 @@
           blending: THREE.NormalBlending
         });
 
-        const grid = isMobile ? { x: 108, y: 64 } : { x: 226, y: 136 };
+        const grid = isMobile ? { x: 126, y: 76 } : { x: 268, y: 160 };
         const geometry = new THREE.PlaneGeometry(3.05, 1.83, grid.x, grid.y);
         const particles = new THREE.Points(geometry, material);
         scene.add(particles);
@@ -1292,7 +1292,7 @@
             new THREE.Color("#91a8bd"),
             new THREE.Color("#d5a06b"),
             new THREE.Color("#e0784d"),
-            new THREE.Color("#e8c987")
+            new THREE.Color("#83add8")
           ];
           const mixedChapterColor = new THREE.Color();
           const editorialWorldElement = document.querySelector(".editorial-world");
