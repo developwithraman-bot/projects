@@ -77,7 +77,7 @@ assert.match(html, /particles\.position\.x \+= \(frameTargetX - particles\.posit
 assert.match(html, /const frameTargetX = pointer\.x \* viewWidth \* 0\.035 \* frameFollow/);
 assert.match(html, /const frameTargetY = pointer\.y \* viewHeight \* 0\.035 \* frameFollow/);
 assert.doesNotMatch(html, /pointer\.x \* viewWidth \* 0\.5 \* frameFollow/);
-assert.match(html, /const frameRate = frameFollow > 0\.02 \? 2\.6 : 1\.65/);
+assert.match(html, /const frameRate = pointer\.dragging \? 8\.0 : \(frameFollow > 0\.02 \? 2\.6 : 1\.65\)/);
 assert.match(html, /const pointerEase = 1\.0 - Math\.exp\(-7\.0 \* frameDelta\)/);
 assert.match(html, /const transformEase = 1\.0 - Math\.exp\(-3\.2 \* frameDelta\)/);
 assert.match(html, /updatePointerLocalPosition\(\)/);
