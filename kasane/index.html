@@ -270,6 +270,8 @@
     ];
 
     const canvas = document.querySelector("#particles");
+    const imageWorld = document.querySelector("#image-world");
+    const editorialWorld = document.querySelector(".editorial-world");
     const still = document.querySelector("#still");
     const customCursor = document.querySelector("#custom-cursor");
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -766,11 +768,11 @@
         if (window.gsap && window.ScrollTrigger) {
           gsap.registerPlugin(ScrollTrigger);
 
-          const chapterCopies = [...document.querySelectorAll(".chapter-copy")];
+          const chapterGroups = [0, 1, 2, 3].map((index) =>
+            [...imageWorld.querySelectorAll('[data-chapter="' + index + '"]')]
+          );
           const chapterNumber = document.querySelector("#chapter-number");
           const progressFill = document.querySelector("#chapter-progress-fill");
-          const imageWorld = document.querySelector("#image-world");
-          const editorialWorld = document.querySelector(".editorial-world");
           const chapterPalettes = [
             { accent:"#91a8bd", soft:"rgba(145,168,189,.2)" },
             { accent:"#d5a06b", soft:"rgba(213,160,107,.2)" },
@@ -824,17 +826,28 @@
           // The zoom-in retains its original depth. The return is a separate,
           // longer camera move that stays active throughout the complete handoff.
 
-          chapterCopies.forEach((copy, index) => {
-            gsap.set(copy, { autoAlpha: index === 0 ? 1 : 0, y: index === 0 ? 0 : 22, rotateY: index === 0 ? 0 : 8, z: index === 0 ? 0 : -80 });
+          chapterGroups.forEach((elements, index) => {
+            gsap.set(elements, {
+              autoAlpha: index === 0 ? 1 : 0,
+              y: index === 0 ? 0 : 18,
+              rotateY: index === 0 ? 0 : 5,
+              z: index === 0 ? 0 : -45
+            });
           });
           setChapterPalette(0);
-          chapterCopies.forEach((copy, index) => {
+          chapterGroups.forEach((elements, index) => {
             const start = index === 0 ? 0 : (index - 1) * chapterDuration + 2.3;
             if (index > 0) {
-              sequence.to(chapterCopies[index - 1], { autoAlpha:0, y:-18, z:-90, rotateY:-7, duration:.9, ease:"sine.inOut" }, start - .42);
+              sequence.to(chapterGroups[index - 1], {
+                autoAlpha:0, y:-14, z:-55, rotateY:-5,
+                duration:.9, ease:"sine.inOut", stagger:.035
+              }, start - .42);
             }
-            sequence.to(copy, { autoAlpha:1, y:0, z:0, rotateY:0, duration:1.15, ease:"power2.out" }, index === 0 ? 0 : start - .16);
-            if (index === 0) sequence.set(copy, { autoAlpha:1 }, 0);
+            sequence.to(elements, {
+              autoAlpha:1, y:0, z:0, rotateY:0,
+              duration:1.15, ease:"power2.out", stagger:.045
+            }, index === 0 ? 0 : start - .16);
+            if (index === 0) sequence.set(elements, { autoAlpha:1 }, 0);
           });
           // Every word belongs to its artwork and inherits the same camera move.
 
