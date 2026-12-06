@@ -465,6 +465,26 @@
       .explore-controls { left:50%; right:auto; bottom:calc(45px + env(safe-area-inset-bottom)); transform:translateX(-50%); }
       .scene-rail { bottom:calc(8px + env(safe-area-inset-bottom)); }
     }
+    /* Landscape phones use a two-column editorial composition: copy left,
+       artwork right. This keeps the title clear of the image instead of
+       stacking both into the same narrow horizontal band. */
+    @media (max-height:560px) and (orientation:landscape) and (pointer:coarse) {
+      #image-world {
+        width:60vw !important; height:auto !important;
+        left:60% !important; top:50% !important;
+      }
+      .chapter-copy {
+        left:-38% !important; right:auto !important; top:10% !important;
+        bottom:auto !important; width:34% !important; max-width:260px;
+        text-align:left !important;
+      }
+      .chapter-copy[data-chapter="2"] { width:40% !important; max-width:300px; }
+      .chapter-copy .chapter-title {
+        max-width:16ch; font-size:clamp(17px,2.8vw,24px);
+        line-height:1.08;
+      }
+      .chapter-copy .chapter-description { display:none; }
+    }
 
   </style>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
