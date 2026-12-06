@@ -1023,13 +1023,13 @@
           particles.position.x += (frameTargetX - particles.position.x) * frameEase;
           particles.position.y += (frameTargetY - particles.position.y) * frameEase;
 
-          // The image tilts opposite to the cursor's position: left pulls the
-          // image's yaw right, and right pulls it left. The motion is subtle and
-          // returns smoothly to neutral when the pointer leaves the image.
+          // Eye-follow perspective: the artwork gently turns toward the pointer,
+          // like a physical plane staying aligned with the viewer's changing angle.
+          // Translation and rotation share the same direction; neither is cursor-locked.
           const cursorPresence = pointer.overCanvas ? 1.0 : 0.0;
-          const cursorTiltY = THREE.MathUtils.clamp(-pointer.x * 0.036 * cursorPresence, -0.036, 0.036);
-          const cursorTiltX = THREE.MathUtils.clamp(pointer.y * 0.024 * cursorPresence, -0.024, 0.024);
-          const transformEase = 1.0 - Math.exp(-2.45 * frameDelta);
+          const cursorTiltY = THREE.MathUtils.clamp(pointer.x * 0.044 * cursorPresence, -0.044, 0.044);
+          const cursorTiltX = THREE.MathUtils.clamp(pointer.y * 0.030 * cursorPresence, -0.030, 0.030);
+          const transformEase = 1.0 - Math.exp(-2.9 * frameDelta);
           particles.rotation.x += (motion.tiltX + cursorTiltX - particles.rotation.x) * transformEase;
           particles.rotation.y += (motion.tiltY + cursorTiltY - particles.rotation.y) * transformEase;
           particles.rotation.z += (motion.roll - particles.rotation.z) * transformEase;
