@@ -228,6 +228,18 @@
       transition:color 420ms ease,border-color 420ms ease,background 420ms ease,transform 520ms cubic-bezier(.22,1,.36,1);
     }
     .theme-toggle:hover { transform:translateY(-2px); border-color:var(--accent); }
+    .recenter-toggle {
+      position:absolute; z-index:10; right:clamp(20px,4.2vw,64px); bottom:64px;
+      display:grid; place-items:center; width:34px; height:34px; padding:0;
+      border:1px solid rgba(243,240,233,.22); border-radius:2px;
+      color:var(--paper); background:rgba(8,8,8,.54); font:20px/1 var(--sans);
+      cursor:pointer; pointer-events:auto; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+      transition:color 300ms ease,border-color 300ms ease,background 300ms ease,transform 500ms cubic-bezier(.22,1,.36,1);
+    }
+    .recenter-toggle:hover { border-color:var(--accent); transform:translateY(-2px) rotate(45deg); }
+    @media (max-width:700px) {
+      .recenter-toggle { right:16px; bottom:calc(105px + env(safe-area-inset-bottom)); width:36px; height:36px; }
+    }
     body[data-theme="light"],
     body[data-theme="light"] #experience,
     body[data-theme="light"] html { background:#f2efe8; }
@@ -430,6 +442,7 @@
         <button type="button" data-go-chapter="3" aria-label="Open artwork four">04</button>
       </nav>
       <button class="archive-toggle" id="archive-toggle" type="button" aria-expanded="false" aria-controls="archive-panel">FIELD NOTES +</button>
+      <button class="recenter-toggle" id="recenter-view" type="button" aria-label="Recenter artwork" title="Recenter artwork">◎</button>
       <div class="explore-controls" aria-label="Artwork and appearance controls">
         <button class="zoom-symbol" id="zoom-out" type="button" aria-label="Zoom out">−</button>
         <span id="zoom-readout" aria-live="polite">1.0×</span>
@@ -1470,24 +1483,54 @@
             archiveToggle.textContent = open ? "CLOSE NOTES −" : "FIELD NOTES +";
             persistExperienceState(true);
           }
+          const chapterNavigationState = { progress: 0 };
+          let chapterNavigationTween = null;
+          function cancelChapterNavigation() {
+            if (!chapterNavigationTween) return;
+            chapterNavigationTween.kill();
+            chapterNavigationTween = null;
+          }
           function goToChapter(index) {
             const trigger = sequence.scrollTrigger;
             if (!trigger) return;
-            // Chapter navigation should land on the fully resolved, normal
-            // composition. The previous chapter's portal begins earlier, so
-            // using getChapterStart() would strand the viewer mid-transition.
+            // Drive the pinned scroll position over time, rather than setting it
+            // once. Each frame completes ScrollTrigger's scrub catch-up so the
+            // particle shader receives the same continuous progress as a real
+            // scroll gesture (including the disintegration / portal / rebuild).
             const chapterTime = index * chapterDuration;
-            const progress = THREE.MathUtils.clamp(chapterTime / sequence.duration(), 0, 0.999);
-            trigger.scroll(trigger.start + (trigger.end - trigger.start) * progress);
-            trigger.update();
-            // ScrollTrigger's scrub smoothing is ideal for wheel/touch input,
-            // but it leaves chapter-button jumps visually stranded mid-morph.
-            // Complete only the pending scrub tween after the target is applied.
-            const navigationScrub = trigger.getTween();
-            if (navigationScrub) navigationScrub.progress(1);
+            const targetProgress = THREE.MathUtils.clamp(chapterTime / sequence.duration(), 0, 0.999);
+            cancelChapterNavigation();
+            chapterNavigationState.progress = trigger.progress;
+            chapterNavigationTween = gsap.to(chapterNavigationState, {
+              progress: targetProgress,
+              duration: isMobile ? 2.35 : 2.85,
+              ease: "power2.inOut",
+              overwrite: true,
+              onUpdate: () => {
+                trigger.scroll(trigger.start + (trigger.end - trigger.start) * chapterNavigationState.progress);
+                trigger.update();
+                const navigationScrub = trigger.getTween();
+                if (navigationScrub) navigationScrub.progress(1);
+                startRenderLoop();
+              },
+              onComplete: () => {
+                trigger.scroll(trigger.start + (trigger.end - trigger.start) * targetProgress);
+                trigger.update();
+                const navigationScrub = trigger.getTween();
+                if (navigationScrub) navigationScrub.progress(1);
+                chapterNavigationTween = null;
+                setArchiveChapter(index);
+                setChapterPalette(index);
+                activeChapterLast = index;
+                persistExperienceState(true, targetProgress);
+              }
+            });
             setArchiveChapter(index);
             history.replaceState(null, "", location.pathname + location.search + "#work-" + String(index + 1).padStart(2, "0"));
           }
+          // A deliberate user scroll takes control back from button navigation.
+          window.addEventListener("wheel", cancelChapterNavigation, { passive:true });
+          window.addEventListener("touchstart", cancelChapterNavigation, { passive:true });
           document.querySelectorAll("#scene-rail [data-go-chapter]").forEach((button) => {
             button.addEventListener("click", () => goToChapter(Number(button.dataset.goChapter)));
           });
@@ -1495,6 +1538,24 @@
           document.querySelector("#archive-close").addEventListener("click", () => setArchiveOpen(false));
           document.querySelector("#zoom-in").addEventListener("click", () => setZoomBy(0.35));
           document.querySelector("#zoom-out").addEventListener("click", () => setZoomBy(-0.35));
+          document.querySelector("#recenter-view").addEventListener("click", () => {
+            pointer.panX = 0;
+            pointer.panY = 0;
+            pointer.dragging = false;
+            panActive = false;
+            gestureZoom.target = 1;
+            pointer.smoothVelocityX = 0;
+            pointer.smoothVelocityY = 0;
+            pointer.velocityX = 0;
+            pointer.velocityY = 0;
+            pointer.overCanvas = false;
+            pointer.lastInteraction = 0;
+            zoomFocusTargetX = 0.5;
+            zoomFocusTargetY = 0.5;
+            document.body.classList.remove("image-dragging");
+            goToChapter(activeChapter);
+            startRenderLoop();
+          });
           document.querySelector("#share-scene").addEventListener("click", async () => {
             const sceneUrl = location.origin + location.pathname + location.search + "#work-" + String(activeChapter + 1).padStart(2, "0");
             try {
