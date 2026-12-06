@@ -41,6 +41,9 @@
       transition: none;
       outline: 0;
       touch-action: pan-y;
+      /* Keep the artwork's sampled RGB values identical in both themes. */
+      filter: none !important;
+      mix-blend-mode: normal !important;
     }
     body.ready #particles { opacity: 1; }
     #still {
