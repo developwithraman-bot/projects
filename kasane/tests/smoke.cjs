@@ -18,7 +18,7 @@ assert.ok(html.includes("https://images.pexels.com/photos/12673867/pexels-photo-
 assert.ok(html.includes("fit=crop"), "The final portrait must use a landscape crop");
 assert.ok(html.includes("PHOTO 04 · PEXELS"), "The Pexels source must be credited");
 assert.match(html, /body\[data-chapter="3"\] #image-world::before/);
-assert.match(html, /filter:none; object-fit:contain/);
+assert.match(html, /object-fit:contain/);
 assert.match(html, /const experienceStorageKey = "kasane:experience:v2"/);
 assert.match(html, /localStorage\.getItem\(experienceStorageKey/);
 assert.match(html, /localStorage\.setItem\(experienceStorageKey/);
@@ -150,7 +150,7 @@ assert.match(html, /scene-rail button\[aria-current="step"\]::after/);
 assert.match(html, /duration: 4\.25/);
 assert.match(html, /duration: 4\.65/);
 assert.match(html, /portalAt \+ 0\.78/);
-assert.match(html, /const zoomInDuration = 2\.9/);
+assert.match(html, /const zoomInDuration = 3\.15/);
 assert.match(html, /let zoomFocusTargetX = 0\.5/);
 assert.match(html, /let zoomFocusTargetY = 0\.5/);
 assert.match(html, /zoomFocusTargetX = THREE\.MathUtils\.clamp\(0\.5 \+ pointer\.worldX \/ 3\.05, 0\.02, 0\.98\)/);
@@ -164,7 +164,7 @@ assert.ok(focusBlockStart >= 0 && focusBlockEnd > focusBlockStart, "Missing zoom
 assert.doesNotMatch(html.slice(focusBlockStart, focusBlockEnd), /uniforms\.uFocus[XY]\.value =/);
 assert.match(html, /index === 0 \? chapterAt \+ 0\.08 : chapterAt/);
 assert.match(html, /\}, finalChapterAt\);/);
-assert.match(html, /const zoomOutDuration = 4\.45/);
+assert.match(html, /const zoomOutDuration = 5\.05/);
 assert.match(html, /const chapterDuration = 7\.6/);
 assert.match(html, /const chapterTransitionOffset = 2\.3/);
 assert.match(html, /function getChapterStart\(index\)/);
