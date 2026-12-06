@@ -51,6 +51,7 @@ assert.match(html, /const imageMorph = smoothRange\(handoff, 0\.34, 0\.68\)/);
 assert.match(html, /const reassembly = smoothRange\(handoff, 0\.72, 0\.98\)/);
 assert.match(html, /const chapterGraph = disintegration \* \(1 - reassembly\)/);
 assert.match(html, /uImageProgress/);
+assert.match(html, /handoff \+ \(solidImageProgress - handoff\) \* renderModeState\.blend/);
 assert.match(html, /uSolidMode/);
 assert.match(html, /portalProgress = mix\(uPortal, 1\.0, uSolidMode\)/);
 assert.match(html, /uniforms\.uParticleMorph\.value > 0\.015/);
