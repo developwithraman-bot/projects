@@ -232,6 +232,24 @@
       transition:color 420ms ease,border-color 420ms ease,background 420ms ease,transform 520ms cubic-bezier(.22,1,.36,1);
     }
     .theme-toggle:hover { transform:translateY(-2px); border-color:var(--accent); }
+    .tilt-toggle {
+      min-width:42px; height:29px; padding:0 9px; cursor:pointer;
+      border:1px solid rgba(243,240,233,.2); border-radius:2px;
+      color:rgba(243,240,233,.56); background:rgba(8,8,8,.54);
+      font:8px/1 var(--mono); letter-spacing:.14em;
+      backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+      transition:color 260ms ease,border-color 260ms ease,background 260ms ease;
+    }
+    .tilt-toggle[aria-pressed="true"] { color:var(--paper); border-color:var(--accent); background:var(--accent-soft); }
+    .scroll-hint {
+      position:absolute; z-index:8; left:clamp(22px,4.2vw,64px); bottom:18px;
+      display:flex; align-items:center; gap:9px; pointer-events:none;
+      color:rgba(243,240,233,.46); font:7px/1 var(--mono); letter-spacing:.19em;
+      opacity:.78; transition:opacity 700ms ease;
+    }
+    .scroll-hint i { display:block; width:25px; height:1px; background:var(--accent); transform-origin:left; animation:scroll-hint-pulse 2.8s ease-in-out infinite; }
+    @keyframes scroll-hint-pulse { 0%,100% { opacity:.35; transform:scaleX(.55); } 50% { opacity:1; transform:scaleX(1); } }
+    body.is-scrolling .scroll-hint { opacity:.2; }
     .recenter-toggle {
       position:absolute; z-index:10; right:clamp(20px,4.2vw,64px); bottom:64px;
       display:grid; place-items:center; width:34px; height:34px; padding:0;
@@ -284,6 +302,9 @@
       .explore-controls .zoom-symbol { min-width:34px; font-size:18px; }
       #zoom-readout { min-width:35px; }
       .mode-toggle button { min-width:51px; height:28px; padding:0 6px; font-size:7px; }
+      .tilt-toggle { height:34px; min-width:43px; }
+      .scroll-hint { left:50%; bottom:calc(137px + env(safe-area-inset-bottom)); transform:translateX(-50%); gap:8px; font-size:6px; letter-spacing:.17em; }
+      .scroll-hint i { width:18px; }
       .chapter-progress { left:50%; bottom:calc(96px + env(safe-area-inset-bottom)); width:76px; transform:translateX(-50%); }
       .archive-panel { top:auto; right:12px; bottom:12px; width:calc(100vw - 24px); padding:20px; transform:translate3d(0,16px,0); }
       .archive-panel[data-open="true"] { transform:translate3d(0,0,0); }
@@ -294,6 +315,12 @@
     }
     @media (max-height:560px) and (orientation:landscape) {
       .archive-toggle { top:58px; }
+      .scroll-hint { left:50%; bottom:calc(8px + env(safe-area-inset-bottom)); transform:translateX(-50%); }
+      .chapter-copy { left:4% !important; right:auto !important; top:10% !important; bottom:auto !important; width:min(31%,280px) !important; text-align:left !important; }
+      .chapter-title { max-width:13ch; font-size:clamp(20px,3.4vw,29px); }
+      .chapter-description { display:block; max-width:28ch; font-size:8px; line-height:1.45; }
+      .chapter-jp { font-size:9px; margin-bottom:5px; }
+      .chapter-kicker { margin-bottom:6px; }
       .scene-rail { bottom:calc(8px + env(safe-area-inset-bottom)); }
       .explore-controls { bottom:calc(45px + env(safe-area-inset-bottom)); }
     }
@@ -439,6 +466,7 @@
         <div class="side-note"><b>重ね</b> &nbsp; LAYERS / 余韻</div>
       </div>
       <div class="chapter-progress"><span id="chapter-progress-fill"></span></div>
+      <div class="scroll-hint" aria-hidden="true"><span>SCROLL</span><i></i><span>TO TRANSFORM</span></div>
       <nav class="scene-rail" id="scene-rail" aria-label="Select an artwork">
         <button type="button" data-go-chapter="0" aria-label="Open artwork one" aria-current="step">01</button>
         <button type="button" data-go-chapter="1" aria-label="Open artwork two">02</button>
@@ -455,6 +483,7 @@
           <button id="mode-particles" type="button" aria-pressed="true">PARTICLES</button>
           <button id="mode-solid" type="button" aria-pressed="false">SOLID</button>
         </div>
+        <button class="tilt-toggle" id="tilt-toggle" type="button" aria-label="Enable phone motion tilt" aria-pressed="false" title="Enable phone motion tilt">TILT</button>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">☼</button>
       </div>
       <aside class="archive-panel" id="archive-panel" role="dialog" aria-modal="false" aria-labelledby="archive-panel-title" aria-hidden="true" data-open="false">
@@ -923,6 +952,52 @@
         resize();
         window.addEventListener("resize", resize, { passive: true });
 
+        const sensorTilt = { x:0, y:0, targetX:0, targetY:0, baselineBeta:null, baselineGamma:null, enabled:false };
+        const tiltButton = document.querySelector("#tilt-toggle");
+        function applyDeviceOrientation(event) {
+          if (!sensorTilt.enabled || !Number.isFinite(event.beta) || !Number.isFinite(event.gamma)) return;
+          if (sensorTilt.baselineBeta === null) { sensorTilt.baselineBeta = event.beta; sensorTilt.baselineGamma = event.gamma; }
+          const beta = event.beta - sensorTilt.baselineBeta;
+          const gamma = event.gamma - sensorTilt.baselineGamma;
+          const angle = ((screen.orientation && screen.orientation.angle) || window.orientation || 0);
+          let horizontal = gamma;
+          let vertical = beta;
+          if (angle === 90) { horizontal = beta; vertical = -gamma; }
+          else if (angle === -90 || angle === 270) { horizontal = -beta; vertical = gamma; }
+          else if (angle === 180) { horizontal = -gamma; vertical = -beta; }
+          sensorTilt.targetY = THREE.MathUtils.clamp(horizontal * 0.00145, -0.055, 0.055);
+          sensorTilt.targetX = THREE.MathUtils.clamp(vertical * 0.00145, -0.055, 0.055);
+          startRenderLoop();
+        }
+        async function setDeviceTiltEnabled(enabled) {
+          if (!enabled) {
+            sensorTilt.enabled = false; sensorTilt.targetX = 0; sensorTilt.targetY = 0;
+            sensorTilt.baselineBeta = null; sensorTilt.baselineGamma = null;
+            window.removeEventListener("deviceorientation", applyDeviceOrientation);
+            tiltButton.setAttribute("aria-pressed", "false");
+            tiltButton.setAttribute("aria-label", "Enable phone motion tilt");
+            tiltButton.title = "Enable phone motion tilt";
+            startRenderLoop(); return;
+          }
+          if (!("DeviceOrientationEvent" in window) || !window.isSecureContext) {
+            tiltButton.title = "Motion sensors require a supported secure browser"; return;
+          }
+          try {
+            if (typeof DeviceOrientationEvent.requestPermission === "function") {
+              const permission = await DeviceOrientationEvent.requestPermission();
+              if (permission !== "granted") throw new Error("Motion permission was not granted");
+            }
+            sensorTilt.enabled = true; sensorTilt.baselineBeta = null; sensorTilt.baselineGamma = null;
+            window.addEventListener("deviceorientation", applyDeviceOrientation, { passive:true });
+            tiltButton.setAttribute("aria-pressed", "true");
+            tiltButton.setAttribute("aria-label", "Disable phone motion tilt");
+            tiltButton.title = "Phone motion tilt is on"; startRenderLoop();
+          } catch (error) {
+            sensorTilt.enabled = false; tiltButton.setAttribute("aria-pressed", "false");
+            tiltButton.title = error && error.message ? error.message : "Motion permission unavailable";
+          }
+        }
+        tiltButton.addEventListener("click", () => setDeviceTiltEnabled(!sensorTilt.enabled));
         const pointer = {
           x: 0, y: 0, worldX: 0, worldY: 0,
           lastX: null, lastY: null, lastTime: 0, velocityX: 0, velocityY: 0,
@@ -1240,10 +1315,10 @@
           const cursorVelocityY = pointer.dragging ? 0 : pointer.smoothVelocityY;
           const frameTargetX = pointer.x * viewWidth * 0.035 * frameFollow
             - cursorVelocityX * viewWidth * 0.0035
-            + pointer.panX * zoomPan + motion.travelX * viewWidth;
+            + pointer.panX * zoomPan + motion.travelX * viewWidth + sensorTilt.y * viewWidth * 0.16;
           const frameTargetY = pointer.y * viewHeight * 0.035 * frameFollow
             + cursorVelocityY * viewHeight * 0.0035
-            + pointer.panY * zoomPan + motion.travelY * viewHeight;
+            + pointer.panY * zoomPan + motion.travelY * viewHeight - sensorTilt.x * viewHeight * 0.16;
           const frameRate = pointer.dragging ? 6.8 : (frameFollow > 0.02 ? 2.15 : 1.35);
           const frameEase = 1.0 - Math.exp(-frameRate * frameDelta);
           particles.position.x += (frameTargetX - particles.position.x) * frameEase;
@@ -1255,9 +1330,12 @@
           const cursorPresence = pointer.overCanvas ? 1.0 : 0.0;
           const cursorTiltY = THREE.MathUtils.clamp(pointer.x * 0.087 * cursorPresence, -0.087, 0.087);
           const cursorTiltX = THREE.MathUtils.clamp(pointer.y * 0.087 * cursorPresence, -0.087, 0.087);
+          const sensorEase = 1.0 - Math.exp(-3.8 * frameDelta);
+          sensorTilt.x += (sensorTilt.targetX - sensorTilt.x) * sensorEase;
+          sensorTilt.y += (sensorTilt.targetY - sensorTilt.y) * sensorEase;
           const transformEase = 1.0 - Math.exp(-2.55 * frameDelta);
-          particles.rotation.x += (motion.tiltX + cursorTiltX - particles.rotation.x) * transformEase;
-          particles.rotation.y += (motion.tiltY + cursorTiltY - particles.rotation.y) * transformEase;
+          particles.rotation.x += (motion.tiltX + sensorTilt.x + cursorTiltX - particles.rotation.x) * transformEase;
+          particles.rotation.y += (motion.tiltY + sensorTilt.y + cursorTiltY - particles.rotation.y) * transformEase;
           particles.rotation.z += (motion.roll - particles.rotation.z) * transformEase;
           particles.scale.setScalar(particles.scale.x + (motion.scale - particles.scale.x) * transformEase);
 
@@ -1396,8 +1474,9 @@
                 Object.assign(element.style, styles);
                 if (isMobile && selector === ".chapter-copy") {
                   Object.assign(element.style, {
-                    left:"4%", right:"auto", top:"-39%", bottom:"auto",
-                    width:"88%", textAlign:"left"
+                    left:"50%", right:"auto", top:"-55%", bottom:"auto",
+                    width:"min(88vw, 440px)", textAlign:"center",
+                    transform:"translate3d(-50%,0,34px)"
                   });
                 }
               }
@@ -1648,6 +1727,12 @@
           });
           setChapterPalette(0);
           chapterGroups.forEach((elements, index) => {
+            elements.forEach((element) => {
+              if (element.classList.contains("chapter-copy")) {
+                element.style.zIndex = "4";
+                element.style.pointerEvents = "none";
+              }
+            });
             const start = getChapterStart(index);
             if (index > 0) {
               sequence.to(chapterGroups[index - 1], {
