@@ -37,7 +37,7 @@ const server = http.createServer((req, res) => {
       await context.addInitScript(() => localStorage.setItem("kasane:experience:v3", JSON.stringify({ version:3, progress:0.94, zoom:1, panX:0, panY:0 })));
       await page.goto("http://127.0.0.1:4173/", { waitUntil:"domcontentloaded", timeout:45000 });
       await page.waitForFunction(() => document.body.classList.contains("ready") || document.body.classList.contains("fallback"), { timeout:60000 });
-      assert.ok(await page.locator("body").evaluate(el => el.classList.contains("ready")), device.name + ": particle scene did not initialize");
+      assert.ok(await page.locator("body").evaluate(el => el.classList.contains("ready")), device.name + ": particle scene did not initialize; runtime: " + failures.join(" | "));
       assert.ok(await page.evaluate(() => window.scrollY <= 1), device.name + ": stale saved scroll offset caused an initial page jump");
       assert.equal(await page.locator("#scene-rail [data-go-chapter]").count(), 4, device.name + ": expected four chapter controls");
       assert.equal(await page.locator("#tilt-toggle").isVisible(), device.isMobile, device.name + ": TILT visibility is wrong");
