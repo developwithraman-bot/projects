@@ -30,6 +30,9 @@ assert.ok(html.includes("const IDLE_ROTATION_PERIOD = 60;") && html.includes("co
 assert.ok(html.includes("const idleRotationTarget = t > userInteractionUntil && !cameraTransition ? 1 : 0;") && html.includes("idleRotationBlend") && html.includes("Math.exp(-Math.min(.1, Math.max(0, a)) * idleRotationRate)"), "Idle rotation must ease in after inactivity and ease out around interaction and camera transitions");
 assert.ok(html.includes("const fullTurn = Math.PI * 2;") && html.includes("qt.yaw = ((nextYaw % fullTurn) + fullTurn) % fullTurn;"), "Full-turn yaw must wrap without accumulating unbounded angles or snapping the view");
 assert.match(html, /function renderOrbitalField\(timestamp\)/, "Orbital stars must animate with the scene frame loop");
+assert.ok(html.includes("let orbitalFieldOpacity=1, orbitalFieldLastFrame=0;") && html.includes("const hasUploadedImage=f.pics.some(picture=>!picture.demo);") && html.includes("const fadeTarget=hasUploadedImage?0:1;"), "Orbital stars must detect uploaded images and target a fade-out only while one is present");
+assert.ok(html.includes("Math.exp(-fadeDelta/1.15)") && html.includes(")*orbitalFieldOpacity") && html.includes("*orbitalFieldOpacity,streak="), "Orbital stars and rings must fade smoothly without an abrupt visibility toggle");
+assert.ok(html.includes("if(orbitalFieldOpacity<.001)return;") && html.includes("(.28+.72*orbitalFieldOpacity)"), "The orbital field should stop drawing when fully faded and gently ease its motion during the transition");
 assert.match(html, /id="recenter-scene"/, "The scene must expose a recenter control");
 assert.match(html, /id="theme-scene"/, "The scene must expose its appearance toggle");
 assert.ok(html.includes('class="theme-symbol" viewBox="0 0 24 24"') && html.includes('class="theme-moon"') && html.includes('class="theme-sun"'), "The appearance toggle must use monochrome vector sun and moon icons");
