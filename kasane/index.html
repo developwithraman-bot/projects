@@ -146,6 +146,38 @@
       text-align: right; z-index: 8;
     }
     .edition span { display:block; margin-top: 7px; color: var(--accent); letter-spacing:.12em; }
+    .particle-stat {
+      position:absolute; z-index:7; right:clamp(34px,5.2vw,76px); top:49%;
+      width:118px; display:grid; justify-items:end; gap:5px;
+      color:var(--paper-68); text-align:right; pointer-events:none;
+      opacity:0; transform:translate3d(0,7px,0);
+      transition:opacity 850ms cubic-bezier(.22,1,.36,1),transform 850ms cubic-bezier(.22,1,.36,1);
+      font-variant-numeric:tabular-nums lining-nums;
+    }
+    .particle-stat.is-visible { opacity:.92; transform:translate3d(0,0,0); }
+    .particle-stat-label {
+      display:flex; align-items:center; justify-content:flex-end; gap:7px;
+      color:var(--accent); font:7px/1 var(--mono); letter-spacing:.17em;
+    }
+    .particle-stat-mark {
+      width:13px; height:9px; display:block; flex:none; opacity:.9;
+      background:
+        radial-gradient(circle,var(--accent) 0 1px,transparent 1.35px) 0 0/5px 5px,
+        radial-gradient(circle,var(--paper-68) 0 .8px,transparent 1.2px) 2.5px 2.5px/5px 5px;
+      mask-image:linear-gradient(90deg,#000,transparent);
+    }
+    .particle-stat-value {
+      display:block; color:var(--paper-92);
+      font:300 clamp(21px,2.15vw,29px)/1 var(--mono);
+      letter-spacing:-.075em;
+    }
+    .particle-stat-unit {
+      display:flex; align-items:center; justify-content:flex-end; gap:6px;
+      color:var(--paper-42); font:6px/1 var(--mono); letter-spacing:.16em;
+    }
+    .particle-stat-unit::before {
+      content:""; width:15px; height:1px; background:var(--accent); opacity:.72;
+    }
     #image-world {
       position:absolute; left:50%; top:50%; width: min(88vw, 78vh * 1.67); height:auto;
       aspect-ratio: 3.05 / 1.83; z-index:5; pointer-events:none; overflow:visible;
@@ -456,6 +488,7 @@
       .edition { top:27px; right:16px; font-size:7px; letter-spacing:.12em; }
     }
     @media (max-height:560px) and (orientation:landscape) {
+      .particle-stat { display:none !important; }
       .archive-toggle { top:58px; }
       .scroll-hint { left:16px; bottom:calc(14px + env(safe-area-inset-bottom)); transform:none; }
       .chapter-copy { left:4% !important; right:auto !important; top:10% !important; bottom:auto !important; width:min(31%,280px) !important; text-align:left !important; }
@@ -541,6 +574,13 @@
       .brand-mark { min-width:29px; height:29px; font-size:24px; padding-right:8px; }
       .brand-lockup .brand-name { font-size:10px; letter-spacing:.16em; }
       .edition { top:calc(23px + env(safe-area-inset-top)); right:15px; font-size:6px; line-height:1.5; letter-spacing:.1em; }
+      .particle-stat {
+        top:auto; right:13px; bottom:calc(145px + env(safe-area-inset-bottom));
+        width:104px; gap:4px;
+      }
+      .particle-stat-label { font-size:5.5px; letter-spacing:.13em; }
+      .particle-stat-value { font-size:18px; }
+      .particle-stat-unit { font-size:5px; letter-spacing:.12em; }
       .archive-toggle { top:58px; right:15px; font-size:8px; }
       .theme-toggle { top:59px; right:106px; }
       #image-world {
@@ -829,6 +869,11 @@
     <div class="editorial-world" aria-label="KASANE interactive visual archive">
       <div class="brand-lockup"><span class="brand-mark" aria-label="ne">ね</span><span class="brand-name">KASA<span class="brand-colon">:</span><span class="brand-ne">NE</span> <span class="brand-sub">/ INTERACTIVE VISUAL ARCHIVE</span></span></div>
       <div class="edition">FOUR VISUAL STUDIES<span>FORM / LIGHT / MEMORY</span></div>
+      <div class="particle-stat" id="particle-stat" aria-label="Particle field count" aria-hidden="true">
+        <span class="particle-stat-label"><span class="particle-stat-mark" aria-hidden="true"></span>FIELD / NODES</span>
+        <strong class="particle-stat-value" id="particle-count">—</strong>
+        <span class="particle-stat-unit">PARTICLES GENERATED</span>
+      </div>
       <div id="image-world">
         <img id="photo-state" alt="" decoding="async" draggable="false">
         <img id="photo-incoming" alt="" decoding="async" draggable="false">
@@ -1130,6 +1175,8 @@
     const photoState = document.querySelector("#photo-state");
     const photoIncoming = document.querySelector("#photo-incoming");
     const editorialWorld = document.querySelector(".editorial-world");
+    const particleStat = document.querySelector("#particle-stat");
+    const particleCountDisplay = document.querySelector("#particle-count");
     const customCursor = document.querySelector("#custom-cursor");
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (finePointer) {
@@ -1410,6 +1457,14 @@
         // Increase point sampling by roughly one third without an excessive mobile GPU load.
         const grid = isMobile ? { x: 144, y: 86 } : { x: 316, y: 190 };
         const geometry = new THREE.PlaneGeometry(3.05, 1.83, grid.x, grid.y);
+        const particleCount = geometry.attributes.position.count;
+        if (particleStat && particleCountDisplay) {
+          const formattedParticleCount = particleCount.toLocaleString("en-US");
+          particleCountDisplay.textContent = formattedParticleCount;
+          particleStat.setAttribute("aria-label", formattedParticleCount + " particles generated in the KASANE field");
+          particleStat.setAttribute("aria-hidden", "false");
+          requestAnimationFrame(() => particleStat.classList.add("is-visible"));
+        }
         const particles = new THREE.Points(geometry, material);
         scene.add(particles);
 
