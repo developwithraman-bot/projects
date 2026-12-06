@@ -23,7 +23,7 @@ assert.match(html, /const chapterDuration = 5\.7/);
 assert.match(html, /const transitionDuration = 3\.35/);
 assert.ok(html.includes("duration: 1.25"));
 assert.ok(html.includes("duration: 2.55"));
-assert.match(html, /starting point, but it does not pull the image around while zooming/);
+assert.match(html, /The focal point stays fixed during that zoom/);
 assert.match(html, /cursorProjection = projectionMatrix \* modelViewMatrix/);
 assert.match(html, /position\.xy \+= radialDirection \* ripple/);
 assert.match(html, /float influence = exp\(-distanceToCursor \* distanceToCursor \* 17\.0\)/);
