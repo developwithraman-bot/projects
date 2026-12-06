@@ -262,17 +262,18 @@
             for (int brushIndex = 0; brushIndex < 6; brushIndex++) {
               vec2 brushDelta = (screenDelta - uBrush[brushIndex].xy) * vec2(uAspect, 1.0);
               vec2 brushForce = uBrush[brushIndex].zw;
-              vec2 grainShear = vec2(-brushForce.y, brushForce.x) * (grainA - 0.5) * 0.95;
-              float brushInfluence = exp(-dot(brushDelta, brushDelta) * 19.0);
-              brushPush += (brushForce + grainShear) * brushInfluence * (0.55 + grainB * 0.75);
+              vec2 grainShear = vec2(-brushForce.y, brushForce.x) * (grainA - 0.5) * 1.55;
+              vec2 vortexShear = vec2(-brushDelta.y, brushDelta.x) * 0.72;
+              float brushInfluence = exp(-dot(brushDelta, brushDelta) * 11.5);
+              brushPush += (brushForce * 1.35 + grainShear + vortexShear) * brushInfluence * (0.8 + grainB * 1.1);
             }
             // A faint, non-radial surface ripple remains underneath the physical wake.
             float wakeEnergy = length(brushPush);
-            position.xy += brushPush * vec2(1.0 / uAspect, 1.0) * 0.31;
-            position.z += min(0.2, wakeEnergy * 0.52);
+            position.xy += brushPush * vec2(1.0 / uAspect, 1.0) * 0.78;
+            position.z += min(0.42, wakeEnergy * 0.9);
             float softFlow = sin(dot(screenDelta * vec2(uAspect, 1.0), vec2(5.7, 4.3))
               - uTime * 1.4 + grainA * 2.0);
-            position.xy += vec2(softFlow, -softFlow) * wakeEnergy * 0.012;
+            position.xy += vec2(softFlow, -softFlow) * wakeEnergy * 0.026;
 
             position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.018;
             position.z += sin(uv.x * 18.0 + uTime * 0.22) * cos(uv.y * 13.0) * 0.012;
@@ -388,7 +389,7 @@
             y: (0.5 - clientY / window.innerHeight) * 2,
             dx: pointer.velocityX / Math.max(speed, 0.0001),
             dy: -pointer.velocityY / Math.max(speed, 0.0001),
-            strength: THREE.MathUtils.clamp(speed * 0.05, 0.02, 0.12),
+            strength: THREE.MathUtils.clamp(speed * 0.075, 0.035, 0.18),
             time: eventTime / 1000
           });
           if (brushHistory.length > 6) brushHistory.length = 6;
@@ -421,7 +422,7 @@
               brush.set(0, 0, 0, 0);
               return;
             }
-            const fade = Math.exp(-Math.max(0, brushNow - sample.time) / 0.42);
+            const fade = Math.exp(-Math.max(0, brushNow - sample.time) / 0.58);
             brush.set(sample.x, sample.y, sample.dx * sample.strength * fade, sample.dy * sample.strength * fade);
           });
           uniforms.uCursorX.value += (pointer.worldX - uniforms.uCursorX.value) * 0.065;
@@ -459,9 +460,9 @@
           // Four chapters, each with its own local zoom range. A transition is a
           // reversible portal: the next image appears compactly under the cursor,
           // unfolds into the frame, then becomes the next world to explore.
-          const chapterZoom = 2.25;
-          const transitionDuration = 3.15;
-          const chapterDuration = 4.6;
+          const chapterZoom = 3.0;
+          const transitionDuration = 2.7;
+          const chapterDuration = 5.2;
 
           // Begin with the first image fully framed and ready to explore.
           sequence.set(uniforms.uFrom, { value: 0 }, 0);
@@ -472,14 +473,14 @@
 
           for (let index = 0; index < 3; index += 1) {
             const chapterAt = index * chapterDuration;
-            const portalAt = chapterAt + 1.42;
+            const portalAt = chapterAt + 2.05;
             const nextAt = chapterAt + chapterDuration;
 
             // Explore the current image. Reversing this portion zooms back out
             // to the complete current image, not to the opening image.
             sequence.to(uniforms.uZoom, {
               value: chapterZoom,
-              duration: 1.7,
+              duration: 1.85,
               ease: "sine.inOut"
             }, chapterAt + 0.08);
 
@@ -516,22 +517,22 @@
             sequence.set(uniforms.uProgress, { value: 0 }, nextAt);
             sequence.set(uniforms.uZoom, { value: 1 }, nextAt);
 
-            // Continue deeper into this image before the next portal opens.
-            sequence.to(uniforms.uZoom, {
-              value: chapterZoom,
-              duration: 1.65,
-              ease: "sine.inOut"
-            }, nextAt + 0.12);
           }
 
           // The final chapter has a deliberate local exit: scroll back to its
           // complete image before leaving the pinned world.
           const finalChapterAt = 3 * chapterDuration;
           sequence.to(uniforms.uZoom, {
-            value: 1,
-            duration: 1.55,
+            value: chapterZoom,
+            duration: 1.85,
             ease: "sine.inOut"
-          }, finalChapterAt + 1.18);
+          }, finalChapterAt + 0.08);
+
+          sequence.to(uniforms.uZoom, {
+            value: 1,
+            duration: 1.9,
+            ease: "sine.inOut"
+          }, finalChapterAt + 2.35);
 
           sequence.to(motion, {
             tiltX: 0,
@@ -539,7 +540,7 @@
             roll: 0,
             duration: 1.28,
             ease: "sine.inOut"
-          }, finalChapterAt + 1.18);
+          }, finalChapterAt + 2.35);
 
           let lenis = null;
           // Phones keep native touch scrolling; Lenis can compete with the
