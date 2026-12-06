@@ -227,15 +227,17 @@
             // Scatter is a restrained pulse, not an independently animated state.
             float cloudEnvelope = sin(imageBlend * 3.14159265) * 0.12;
             vec3 position = mix(zoomPosition, destination, imageBlend) + cloud * cloudEnvelope;
-            // Cursor field: particles gently push away from the pointer and curl around it,
-            // recreating the tactile Parallax-style response without disturbing the image.
-            vec2 cursorDelta = (uv - vec2(uPointerU, uPointerV)) * vec2(1.0, 0.72);
-            float cursorDistance = length(cursorDelta);
-            float cursorField = exp(-cursorDistance * 24.0);
-            vec2 cursorDirection = cursorDelta / max(cursorDistance, 0.001);
+            // Compute the field in projected screen space, not texture UV space.
+            // This keeps the distortion directly beneath the cursor while the image
+            // zooms, tilts, changes scale, or moves through a portal.
+            vec4 cursorProjection = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            vec2 screenDelta = cursorProjection.xy / cursorProjection.w - vec2(uPointerX, uPointerY);
+            float cursorDistance = length(screenDelta);
+            float cursorField = exp(-cursorDistance * 13.0);
+            vec2 cursorDirection = screenDelta / max(cursorDistance, 0.0001);
             vec2 cursorTangent = vec2(-cursorDirection.y, cursorDirection.x);
-            position.xy += (cursorDirection * 0.105 + cursorTangent * 0.018) * cursorField;
-            position.z += cursorField * 0.105;
+            position.xy += (cursorDirection * 0.16 + cursorTangent * 0.035) * cursorField;
+            position.z += cursorField * 0.12;
 
             position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.018;
             position.z += sin(uv.x * 18.0 + uTime * 0.22) * cos(uv.y * 13.0) * 0.012;
@@ -346,8 +348,8 @@
         let rafId = 0;
         function render() {
           uniforms.uTime.value = clock.getElapsedTime();
-          uniforms.uPointerX.value += (pointer.x - uniforms.uPointerX.value) * 0.045;
-          uniforms.uPointerY.value += (pointer.y - uniforms.uPointerY.value) * 0.045;
+          uniforms.uPointerX.value += (pointer.x - uniforms.uPointerX.value) * 0.18;
+          uniforms.uPointerY.value += (pointer.y - uniforms.uPointerY.value) * 0.18;
           pointer.velocityX *= 0.88;
           pointer.velocityY *= 0.88;
           pointer.smoothVelocityX += (pointer.velocityX - pointer.smoothVelocityX) * 0.16;
