@@ -118,7 +118,7 @@
     .brand-mark {
       min-width: 34px; height: 32px; display: grid; place-items: center;
       font: 500 27px/1 var(--jp); letter-spacing: -.08em;
-      background-image:var(--brand-spectrum);
+      background-image:linear-gradient(125deg,var(--accent) 8%,color-mix(in srgb,var(--accent) 48%,var(--paper)) 58%,var(--accent) 100%);
       background-size:240% 240%;
       background-position:0% 50%;
       -webkit-background-clip:text; background-clip:text;
@@ -137,12 +137,8 @@
       .brand-mark { animation:none; background-position:50% 50%; }
     }
     .brand-name { color: var(--paper-92); }
-    .brand-ne {
-      color: var(--brand-ne);
-      transition: color 680ms cubic-bezier(.22,1,.36,1);
-    }
-    body[data-theme="light"] { --brand-ne: #a34f3d; }
-    body:not([data-theme="light"]) { --brand-ne: #91a8bd; }
+    .brand-colon,.brand-ne { color:var(--accent); transition:color 520ms cubic-bezier(.22,1,.36,1); }
+    .chapter-title { color:color-mix(in srgb,var(--paper-97) 76%,var(--accent) 24%); transition:color 520ms cubic-bezier(.22,1,.36,1); }
     .brand-sub { color: var(--paper-42); font-size: 8px; letter-spacing: .14em; margin-left: 3px; }
     .edition {
       position: absolute; top: clamp(25px,4.4vh,50px); right: clamp(22px,4.2vw,64px);
@@ -518,62 +514,110 @@
       #still { opacity: 1; }
     }
 
-    /* Mobile keeps the desktop editorial hierarchy, but gives every annotation
-       a bounded orbit around the artwork instead of laying type over the image. */
-    @keyframes kasane-type-orbit {
-      0%,100% { transform:translate3d(0,0,0) rotateX(0deg) rotateY(0deg); }
-      50% { transform:translate3d(0,-3px,9px) rotateX(2deg) rotateY(-1.5deg); }
-    }
+    /* Portrait is a deliberately art-directed composition, not a scaled desktop layout. */
     @media (max-width:700px) {
-      #image-world { width:88vw !important; }
-      .chapter-copy {
-        top:-65% !important; bottom:auto !important;
-        left:2% !important; right:2% !important;
-        width:96% !important; max-width:540px; padding:0 0 3px;
-        transform:translate3d(0,0,22px) rotateX(1.2deg) !important;
-        transform-origin:bottom left;
-        filter:drop-shadow(0 8px 18px rgba(0,0,0,.3));
+      #experience { min-height:100dvh; }
+      .brand-lockup { top:calc(17px + env(safe-area-inset-top)); left:16px; gap:9px; }
+      .brand-mark { min-width:29px; height:29px; font-size:24px; padding-right:8px; }
+      .brand-lockup .brand-name { font-size:10px; letter-spacing:.16em; }
+      .edition { top:calc(23px + env(safe-area-inset-top)); right:15px; font-size:6px; line-height:1.5; letter-spacing:.1em; }
+      .archive-toggle { top:58px; right:15px; font-size:8px; }
+      .theme-toggle { top:59px; right:106px; }
+      #image-world {
+        width:min(90vw,560px) !important; height:auto !important;
+        left:50% !important; top:53% !important;
+        translate:-50% -50%; aspect-ratio:3.05 / 1.83;
       }
-      .chapter-copy .chapter-kicker { margin-bottom:6px; font-size:7px; line-height:1.4; }
+      #image-world::after {
+        content:""; position:absolute; inset:-9px -7px; z-index:2;
+        border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);
+        pointer-events:none; opacity:.62;
+        transition:border-color 520ms cubic-bezier(.22,1,.36,1);
+      }
+      .chapter-copy {
+        top:-49% !important; bottom:auto !important;
+        left:2% !important; right:auto !important;
+        width:88% !important; max-width:420px !important;
+        padding:0 !important; text-align:left !important;
+        transform:none !important; filter:none !important;
+        transform-origin:initial; will-change:opacity;
+      }
+      .chapter-copy[data-chapter="1"] {
+        left:auto !important; right:2% !important; top:-51% !important;
+        text-align:right !important;
+      }
+      .chapter-copy[data-chapter="2"] {
+        left:3% !important; right:auto !important; top:-48% !important;
+        width:92% !important; text-align:left !important;
+      }
+      .chapter-copy[data-chapter="3"] {
+        left:auto !important; right:2% !important; top:-49% !important;
+        text-align:right !important;
+      }
+      .chapter-copy .chapter-kicker {
+        justify-content:inherit; gap:7px; margin:0 0 6px;
+        font-size:7px; line-height:1.3; letter-spacing:.15em;
+      }
       .chapter-copy .chapter-jp {
         display:block; width:fit-content; max-width:100%;
-        margin:0 0 7px; padding:3px 9px 4px;
-        font-size:clamp(10px,2.8vw,12px); line-height:1.6;
-        border-left:1px solid var(--accent);
-        background:linear-gradient(90deg,rgba(0,0,0,.22),transparent);
-        transform-style:preserve-3d; will-change:transform;
-        animation:kasane-type-orbit 6.8s ease-in-out infinite;
+        margin:0 0 6px; padding:2px 0 3px;
+        font-size:clamp(10px,2.8vw,12px); line-height:1.55;
+        border:0; background:none; color:var(--accent);
+        animation:none !important; will-change:auto;
       }
+      .chapter-copy[data-chapter="1"] .chapter-jp,
+      .chapter-copy[data-chapter="3"] .chapter-jp { margin-left:auto; }
       .chapter-copy .chapter-title {
-        width:100%; max-width:19ch; font-size:clamp(22px,5.6vw,31px);
-        line-height:1.08; letter-spacing:-.045em;
-        overflow-wrap:normal; word-break:normal; hyphens:auto; text-wrap:balance;
+        width:100%; max-width:17ch;
+        font-size:clamp(23px,6.1vw,31px); line-height:1.04;
+        letter-spacing:-.052em; text-wrap:balance;
+        overflow-wrap:normal; word-break:normal; hyphens:none;
       }
-      .chapter-copy .chapter-description {
-        max-width:34ch; margin-top:6px;
-        font-size:clamp(9px,2.5vw,10px); line-height:1.45;
+      .chapter-copy[data-chapter="1"] .chapter-title,
+      .chapter-copy[data-chapter="3"] .chapter-title { margin-left:auto; }
+      .chapter-copy[data-chapter="2"] .chapter-title { max-width:18ch; }
+      .chapter-copy .chapter-description { display:none !important; }
+      .chapter-index {
+        right:5%; left:auto; top:6%; bottom:auto; gap:5px;
+        font-size:8px; opacity:.8;
       }
-      .chapter-copy[data-chapter="2"] { top:-65% !important; }
-      .chapter-copy[data-chapter="2"] .chapter-title {
-        max-width:19ch; font-size:clamp(22px,5.45vw,30px);
-        line-height:1.07; letter-spacing:-.05em;
+      .chapter-index strong { font-size:18px; }
+      .chapter-index i { width:13px; }
+      /* One clean focal caption per page; desktop's extra marginalia is omitted
+         on narrow screens to protect the artwork and the control safe-area. */
+      .world-whisper,.world-kanji,.world-poem,.world-coordinate,.side-note { display:none !important; }
+      .editorial-grain { opacity:.055; }
+      .scene-rail {
+        left:50%; bottom:calc(9px + env(safe-area-inset-bottom));
+        gap:4px; transform:translateX(-50%);
       }
-      .world-kanji,.world-whisper,.world-poem,.world-coordinate {
-        display:block !important; position:absolute !important;
-        top:105% !important; bottom:auto !important;
-        width:46% !important; max-width:46% !important;
-        font-size:clamp(8px,2.2vw,10px) !important;
-        line-height:1.55 !important; letter-spacing:.08em;
-        opacity:.9; overflow-wrap:anywhere;
-        transform-style:preserve-3d; will-change:transform;
-        animation:kasane-type-orbit 7.4s ease-in-out infinite;
+      .scene-rail button { min-width:32px; height:27px; font-size:7px; }
+      .explore-controls {
+        left:50%; right:auto; bottom:calc(46px + env(safe-area-inset-bottom));
+        transform:translateX(-50%); gap:3px; width:max-content;
       }
-      .world-kanji { left:1% !important; right:auto !important; text-align:left !important; }
-      .world-whisper { left:auto !important; right:1% !important; text-align:right !important; animation-delay:-1.2s; }
-      .world-poem { left:1% !important; right:auto !important; top:119% !important; text-align:left !important; animation-delay:-2.4s; }
-      .world-coordinate { left:auto !important; right:1% !important; top:119% !important; text-align:right !important; animation-delay:-3.6s; }
-      .world-whisper strong { display:block; color:var(--accent); margin-bottom:2px; }
-      .chapter-jp { pointer-events:auto; touch-action:pan-y; }
+      .explore-controls button { min-width:31px; height:31px; padding:0 5px; }
+      .explore-controls .zoom-symbol { min-width:30px; font-size:17px; }
+      .explore-controls #recenter-view { min-width:30px; font-size:16px; }
+      #zoom-readout { min-width:33px; font-size:7px; }
+      .mode-toggle { gap:6px; }
+      .mode-toggle button { min-width:43px; height:25px; padding:0 4px; font-size:6px; }
+      .tilt-toggle { height:30px; min-width:34px; }
+      .scroll-hint { display:none !important; }
+      .archive-panel {
+        top:auto; right:10px; bottom:calc(10px + env(safe-area-inset-bottom));
+        width:calc(100vw - 20px); max-height:78dvh; overflow:auto; padding:18px;
+      }
+      .archive-panel-head { margin-bottom:16px; }
+      .archive-panel h2 { font-size:26px; }
+      .brand-sub { display:none; }
+    }
+    @media (max-width:360px) and (orientation:portrait) {
+      .chapter-copy { top:-54% !important; width:94% !important; }
+      .chapter-copy[data-chapter="1"],.chapter-copy[data-chapter="3"] { top:-55% !important; }
+      .chapter-copy .chapter-title { font-size:clamp(21px,6vw,25px); max-width:16ch; }
+      #image-world { width:88vw !important; top:54% !important; }
+      .explore-controls { bottom:calc(43px + env(safe-area-inset-bottom)); }
     }
     @media (max-height:560px) and (orientation:landscape) and (pointer:coarse) {
       .tilt-toggle { display:inline-flex !important; align-items:center; justify-content:center; }
@@ -612,7 +656,7 @@
     <canvas id="particles" aria-hidden="true"></canvas>
     <img id="still" src="./photos/silueta-azul-v20261005.webp" alt="">
     <div class="editorial-world" aria-label="KASANE interactive visual archive">
-      <div class="brand-lockup"><span class="brand-mark" aria-label="ne">ね</span><span class="brand-name">KASA<span class="brand-ne">NE</span> <span class="brand-sub">/ INTERACTIVE VISUAL ARCHIVE</span></span></div>
+      <div class="brand-lockup"><span class="brand-mark" aria-label="ne">ね</span><span class="brand-name">KASA<span class="brand-colon">:</span><span class="brand-ne">NE</span> <span class="brand-sub">/ INTERACTIVE VISUAL ARCHIVE</span></span></div>
       <div class="edition">FOUR VISUAL STUDIES<span>FORM / LIGHT / MEMORY</span></div>
       <div id="image-world">
         <img id="photo-state" alt="" decoding="async" draggable="false">
@@ -927,8 +971,8 @@
           powerPreference: "low-power"
         });
         const isMobile = matchMedia("(max-width: 700px), (pointer: coarse)").matches;
-        const pixelRatioCap = isMobile ? 0.84 : 1.15;
-        const mobileTextureMaxEdge = 1024;
+        const pixelRatioCap = isMobile ? 0.72 : 1.15;
+        const mobileTextureMaxEdge = 768;
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelRatioCap));
         renderer.setClearColor(activeTheme === "light" ? 0xf2efe8 : 0x000000, 1);
         renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -1180,7 +1224,7 @@
         });
 
         // Increase point sampling by roughly one third without an excessive mobile GPU load.
-        const grid = isMobile ? { x: 144, y: 86 } : { x: 306, y: 184 };
+        const grid = isMobile ? { x: 112, y: 67 } : { x: 306, y: 184 };
         const geometry = new THREE.PlaneGeometry(3.05, 1.83, grid.x, grid.y);
         const particles = new THREE.Points(geometry, material);
         scene.add(particles);
@@ -1649,7 +1693,15 @@
         });
         let rafId = 0;
         let scrollMotionUntil = 0;
-        function render() {
+        let lastMobileFrameAt = 0;
+        function render(timestamp = performance.now()) {
+          // Cap mobile WebGL work to 30fps. Scroll and touch remain native;
+          // desktop keeps its full refresh-rate rendering path.
+          if (isMobile && timestamp - lastMobileFrameAt < 1000 / 30) {
+            rafId = requestAnimationFrame(render);
+            return;
+          }
+          if (isMobile) lastMobileFrameAt = timestamp;
           const frameDelta = Math.min(clock.getDelta(), 0.05);
           renderModeState.blend = damp(renderModeState.blend, renderModeTarget, 3.2, frameDelta);
           if (Math.abs(renderModeState.blend - renderModeTarget) < 0.0005) {
@@ -1851,10 +1903,13 @@
               if (element) {
                 Object.assign(element.style, styles);
                 if (isMobile && selector === ".chapter-copy") {
-                  Object.assign(element.style, {
-                    left:"2%", right:"2%", top:"-65%", bottom:"auto",
-                    width:"96%", textAlign:"left"
-                  });
+                  const mobileCopyLayouts = [
+                    { left:"2%", right:"auto", top:"-49%", bottom:"auto", width:"88%", textAlign:"left" },
+                    { left:"auto", right:"2%", top:"-51%", bottom:"auto", width:"88%", textAlign:"right" },
+                    { left:"3%", right:"auto", top:"-48%", bottom:"auto", width:"92%", textAlign:"left" },
+                    { left:"auto", right:"2%", top:"-49%", bottom:"auto", width:"88%", textAlign:"right" }
+                  ];
+                  Object.assign(element.style, mobileCopyLayouts[index]);
                 }
               }
             });
