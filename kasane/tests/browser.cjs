@@ -39,6 +39,15 @@ const server = http.createServer((req, res) => {
       assert.equal(await page.locator("#tilt-toggle").isVisible(), device.isMobile, device.name + ": TILT visibility is wrong");
       assert.equal(await page.locator("#recenter-view").isVisible(), true, device.name + ": RECENTER missing");
       assert.equal(await page.locator("#theme-toggle").isVisible(), true, device.name + ": theme toggle missing");
+      if (!device.isMobile) {
+        const jpLine = page.locator('.chapter-copy[data-chapter="0"] .chapter-jp');
+        const restingSpacing = await jpLine.evaluate(el => getComputedStyle(el).letterSpacing);
+        await jpLine.hover();
+        await page.waitForTimeout(650);
+        const hoverSpacing = await jpLine.evaluate(el => getComputedStyle(el).letterSpacing);
+        assert.notEqual(hoverSpacing, restingSpacing, "Japanese chapter typography hover did not activate");
+        await page.mouse.move(720, 450);
+      }
 
       // Verify that scroll scrubbing drives the camera zoom in and back out.
       const pinSpacerHeight = await page.locator(".pin-spacer").evaluate(el => el.getBoundingClientRect().height);
