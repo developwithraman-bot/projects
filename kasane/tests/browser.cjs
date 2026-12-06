@@ -26,7 +26,9 @@ const server = http.createServer((req, res) => {
   try {
     for (const device of [
       { name:"desktop", viewport:{ width:1440,height:900 }, isMobile:false, hasTouch:false },
-      { name:"mobile", viewport:{ width:390,height:844 }, isMobile:true, hasTouch:true }
+      { name:"mobile", viewport:{ width:390,height:844 }, isMobile:true, hasTouch:true },
+      { name:"compact-mobile", viewport:{ width:320,height:568 }, isMobile:true, hasTouch:true },
+      { name:"mobile-landscape", viewport:{ width:844,height:390 }, isMobile:true, hasTouch:true }
     ]) {
       const context = await browser.newContext({ viewport:device.viewport, isMobile:device.isMobile, hasTouch:device.hasTouch, deviceScaleFactor:device.isMobile ? 2 : 1, reducedMotion:"no-preference" });
       const page = await context.newPage();
@@ -42,7 +44,8 @@ const server = http.createServer((req, res) => {
       if (!device.isMobile) {
         const jpLine = page.locator('.chapter-copy[data-chapter="0"] .chapter-jp');
         const restingSpacing = await jpLine.evaluate(el => getComputedStyle(el).letterSpacing);
-        await jpLine.hover();
+        const jpBounds = await jpLine.boundingBox();
+        await page.mouse.move(jpBounds.x + jpBounds.width * 0.5, jpBounds.y + jpBounds.height * 0.5);
         await page.waitForTimeout(650);
         const hoverSpacing = await jpLine.evaluate(el => getComputedStyle(el).letterSpacing);
         assert.notEqual(hoverSpacing, restingSpacing, "Japanese chapter typography hover did not activate");
@@ -52,7 +55,8 @@ const server = http.createServer((req, res) => {
       // Verify Japanese glyphs respond to the live pointer, not only a static hover colour.
       if (!device.isMobile) {
         const jpLine = page.locator('.chapter-copy[data-chapter="0"] .chapter-jp');
-        await jpLine.hover();
+        const jpBounds = await jpLine.boundingBox();
+        await page.mouse.move(jpBounds.x + jpBounds.width * 0.5, jpBounds.y + jpBounds.height * 0.5);
         const glyph = jpLine.locator(".jp-glyph").first();
         const before = await glyph.evaluate(el => getComputedStyle(el).transform);
         const rect = await jpLine.boundingBox();
@@ -100,6 +104,12 @@ const server = http.createServer((req, res) => {
         });
         assert.ok(visibleCopy.opacity > 0.8 && visibleCopy.visibility === "visible", device.name + ": chapter copy did not resolve " + JSON.stringify(visibleCopy));
         assert.ok(visibleCopy.width > 0 && visibleCopy.height > 0, device.name + ": chapter copy has zero layout size");
+        const copyBounds = await page.locator('.chapter-copy[data-chapter="' + index + '"]').evaluate(el => {
+          const r = el.getBoundingClientRect();
+          return { top:r.top, right:r.right, bottom:r.bottom, left:r.left, height:r.height };
+        });
+        assert.ok(copyBounds.left >= -1 && copyBounds.right <= device.viewport.width + 1, device.name + ": chapter copy is clipped horizontally " + JSON.stringify(copyBounds));
+        assert.ok(copyBounds.top >= -1 && copyBounds.bottom <= device.viewport.height + 1, device.name + ": chapter copy is clipped vertically " + JSON.stringify(copyBounds));
       }
 
       // Stress interruption handling: several chapter requests before the
