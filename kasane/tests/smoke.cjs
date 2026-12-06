@@ -383,7 +383,7 @@ assert.match(html, /clip-path:inset\(13% 7% 11% 5%\)/);
 assert.match(html, /uPointerPresence/);
 assert.match(html, /if \(uPointerPresence > 0\.001\)/);
 assert.match(html, /float rippleDistance = length\(metricDelta\)/, "Cursor ripple should remain a true circle");
-assert.match(html, /float influence = exp\(-rippleDistance \* rippleDistance \* 23\.0\) \* particleMorph/, "Restore the original soft circular influence");
+assert.match(html, /float influence = exp\(-rippleDistance \* rippleDistance \* 39\.0\) \* particleMorph/, "Keep the tighter circular ripple radius");
 assert.match(html, /float radialWave = sin\(rippleDistance \* 31\.0 - uTime \* 2\.35\)/, "Keep the original circular ripple wave timing");
 assert.match(html, /float ripple = influence \* radialWave \* 0\.038/, "Keep the original ripple displacement scale");
 assert.match(html, /float pressure = influence \* 0\.012/, "Keep the original radial pressure");
