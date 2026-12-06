@@ -1,5 +1,5 @@
-import ProductExperience from "@/components/product-experience";
+import LoveNoteExperience from "@/components/love-note-experience";
 
 export default function HomePage() {
-  return <ProductExperience />;
+  return <LoveNoteExperience />;
 }
