@@ -18,7 +18,7 @@ for (const asset of [
 
 assert.match(html, /THREE\.Points/);
 assert.match(html, /ShaderMaterial/);
-assert.match(html, /uScatter/);
+assert.doesNotMatch(html, /uScatter/);
 assert.match(html, /uZoom/);
 assert.match(html, /PerspectiveCamera/);
 assert.match(html, /depthShape = \(luminance - 0\.42\) \* 0\.24/);
