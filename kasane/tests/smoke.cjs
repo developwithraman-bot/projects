@@ -37,7 +37,7 @@ assert.ok(html.includes("const modeTransitioning = Math.abs(renderModeState.blen
 assert.ok(html.includes('renderMode === "particles" || modeTransitioning || uniforms.uProgress.value > 0.001'));
 assert.match(html, /04 \/ YIN–YANG STUDY/);
 assert.match(html, /The Quiet Balance/);
-assert.match(html, /yin-yang-study\.jpg/);
+assert.match(html, /taijitu-no-border\.svg/);
 assert.match(html, /THREE\.Points/);
 assert.match(html, /ShaderMaterial/);
 assert.match(html, /PerspectiveCamera/);
