@@ -230,7 +230,7 @@ assert.doesNotMatch(html, /gsap\.killTweensOf\(elements\)/, "Chapter navigation 
 assert.match(html, /Do not killTweensOf\(elements\)/);
 const chapterArrivalTween = html.match(/sequence\.to\(elements, \{\s*autoAlpha:1,([^}]+)\}/);
 assert.ok(chapterArrivalTween && !/\by:/.test(chapterArrivalTween[1]), "The master timeline must not animate chapter Y in two overlapping tweens");
-assert.match(html, /duration: navigationDuration \* 0\.76, ease: "power3\.out", stagger: 0\.055/);
+assert.match(html, /duration: navigationDuration \* 0\.82, ease: "sine\.inOut", stagger: 0\.035/);
 assert.match(html, /const currentUiIndex = currentIndex/, "Navigation must rebase the text group to the actual visible artwork");
 assert.match(html, /duration: isMobile \? 4\.0 : 4\.4/);
 assert.match(html, /chapterNavigationActive = false;[\s\S]{0,160}trigger\.update\(\)/);
