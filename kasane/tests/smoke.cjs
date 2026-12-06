@@ -18,6 +18,9 @@ for (const asset of [
 assert.match(html, /body\[data-chapter="3"\] #image-world::before/);
 assert.match(html, /object-fit:contain/);
 assert.match(html, /const experienceStorageKey = "kasane:experience:v3"/);
+const restoredZoomInit = html.indexOf("const gestureZoom = { value:restoredGestureZoom");
+const pointerInit = html.indexOf("const pointer = {");
+assert.ok(restoredZoomInit >= 0 && pointerInit > restoredZoomInit, "Saved zoom must initialize before pointer setup");
 assert.match(html, /localStorage\.getItem\(experienceStorageKey/);
 assert.match(html, /localStorage\.setItem\(experienceStorageKey/);
 assert.match(html, /history\.scrollRestoration = "manual"/);
