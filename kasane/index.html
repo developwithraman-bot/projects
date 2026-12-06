@@ -106,7 +106,7 @@
     }
     #photo-state,#photo-incoming {
       position:absolute; inset:0; z-index:0; display:block; width:100%; height:100%;
-      object-fit:fill; opacity:0; filter:none; transform:scale(1);
+      object-fit:contain; opacity:0; filter:none; transform:scale(1);
       pointer-events:none; will-change:opacity,transform,filter;
     }
     #photo-incoming { opacity:0; }
@@ -390,10 +390,10 @@
         <div class="world-coordinate" data-chapter="2">FIELD NOTE 003<br>VERMILION PATH / 旅</div>
 
         <div class="chapter-copy" data-chapter="3">
-          <div class="chapter-kicker">04 / COBALT STUDY</div>
-          <div class="chapter-jp">青の静寂。</div>
-          <div class="chapter-title">Cobalt Stillness</div>
-          <div class="chapter-description">A solitary blue sphere holds its place in the dark, surrounded by cool cobalt light and a quiet sense of depth.</div>
+          <div class="chapter-kicker">04 / YIN–YANG STUDY</div>
+          <div class="chapter-jp">陰陽 · 静けさの均衡</div>
+          <div class="chapter-title">The Quiet Balance</div>
+          <div class="chapter-description">Two opposing forms share one continuous circle. Light and shadow meet in a quiet study of balance, duality and interdependence.</div>
         </div>
         <div class="world-kanji" data-chapter="3">青の余白<br>静かな軌道</div>
         <div class="world-whisper" data-chapter="3"><strong>青の余韻</strong>Stillness holds<br>its own gravity.</div>
@@ -494,6 +494,7 @@
           uTex1: { value: null },
           uTex2: { value: null },
           uTex3: { value: null },
+          uTextureAspect: { value: new THREE.Vector4(1, 1, 1, 1) },
           uFrom: { value: 0 },
           uTo: { value: 1 },
           uProgress: { value: 0 },
@@ -540,6 +541,7 @@
           uniform sampler2D uTex1;
           uniform sampler2D uTex2;
           uniform sampler2D uTex3;
+          uniform vec4 uTextureAspect;
           varying vec3 vColor;
           varying float vAlpha;
 
@@ -555,10 +557,29 @@
           }
 
           vec4 readImage(float index, vec2 coord) {
-            if (index < 0.5) return texture2D(uTex0, coord);
-            if (index < 1.5) return texture2D(uTex1, coord);
-            if (index < 2.5) return texture2D(uTex2, coord);
-            return texture2D(uTex3, coord);
+            float imageAspect = index < 0.5 ? uTextureAspect.x
+              : index < 1.5 ? uTextureAspect.y
+              : index < 2.5 ? uTextureAspect.z : uTextureAspect.w;
+            const float frameAspect = 3.05 / 1.83;
+            vec2 sampleCoord = coord;
+            float insideImage = 1.0;
+            if (imageAspect > frameAspect) {
+              float visibleHeight = frameAspect / imageAspect;
+              float edge = (1.0 - visibleHeight) * 0.5;
+              sampleCoord.y = (coord.y - edge) / visibleHeight;
+              insideImage = step(edge, coord.y) * step(coord.y, 1.0 - edge);
+            } else {
+              float visibleWidth = imageAspect / frameAspect;
+              float edge = (1.0 - visibleWidth) * 0.5;
+              sampleCoord.x = (coord.x - edge) / visibleWidth;
+              insideImage = step(edge, coord.x) * step(coord.x, 1.0 - edge);
+            }
+            vec4 sampled = index < 0.5 ? texture2D(uTex0, sampleCoord)
+              : index < 1.5 ? texture2D(uTex1, sampleCoord)
+              : index < 2.5 ? texture2D(uTex2, sampleCoord)
+              : texture2D(uTex3, sampleCoord);
+            sampled.a *= insideImage;
+            return sampled;
           }
 
           // Give every image its own organic edge language. The seed is stable
@@ -741,6 +762,11 @@
         [uniforms.uTex0, uniforms.uTex1, uniforms.uTex2, uniforms.uTex3].forEach((uniform, index) => {
           uniform.value = textures[index];
         });
+        uniforms.uTextureAspect.value.set(...textures.map((texture) => {
+          const width = texture.image.naturalWidth || texture.image.width || 1;
+          const height = texture.image.naturalHeight || texture.image.height || 1;
+          return width / height;
+        }));
         photoState.src = imagePaths[0];
         photoState.dataset.source = imagePaths[0];
         photoIncoming.src = imagePaths[1];
@@ -1374,9 +1400,10 @@
           function goToChapter(index) {
             const trigger = sequence.scrollTrigger;
             if (!trigger) return;
-            const chapterStart = getChapterStart(index);
-            const chapterEnd = getChapterEnd(index, sequence.duration());
-            const chapterTime = chapterStart + Math.min(0.7, (chapterEnd - chapterStart) * 0.25);
+            // Chapter navigation should land on the fully resolved, normal
+            // composition. The previous chapter's portal begins earlier, so
+            // using getChapterStart() would strand the viewer mid-transition.
+            const chapterTime = index * chapterDuration;
             const progress = THREE.MathUtils.clamp(chapterTime / sequence.duration(), 0, 0.999);
             trigger.scroll(trigger.start + (trigger.end - trigger.start) * progress);
             setArchiveChapter(index);
