@@ -313,22 +313,33 @@
     .world-coordinate { right:5%; bottom:10%; font:8px/1.8 var(--mono); letter-spacing:.16em; text-align:right; color:var(--paper-42); }
     .world-poem { left:49%; top:15%; max-width:25%; font:400 clamp(10px,1.1vw,14px)/2.1 var(--jp); letter-spacing:.13em; color:var(--paper-56); }
     .chapter-index {
-      position:absolute; right:4.5%; bottom:8%; z-index:7; display:flex; align-items:flex-end; gap:10px;
-      color:var(--paper-70); font:10px/1 var(--mono); letter-spacing:.12em;
+      position:absolute; left:clamp(12px,1.7vw,24px) !important; right:auto !important;
+      top:50% !important; bottom:auto !important; transform:translateY(-50%) !important;
+      z-index:10; display:flex; flex-direction:column; align-items:center; gap:8px;
+      color:var(--paper-70); font:8px/1 var(--mono); letter-spacing:.12em;
+      pointer-events:none;
     }
-    .chapter-index strong { color:var(--paper); font-size:25px; font-weight:300; letter-spacing:-.06em; }
-    .chapter-index i { width:34px; height:1px; margin-bottom:4px; background:var(--accent); opacity:.75; }
+    .chapter-index strong {
+      color:var(--paper); font:400 12px/1 var(--mono); letter-spacing:-.04em;
+    }
+    .chapter-index .chapter-progress-track {
+      position:relative; display:block; width:1px !important;
+      height:clamp(104px,18vh,156px) !important; margin:0 !important;
+      background:var(--paper-18); opacity:.9; overflow:hidden;
+    }
+    .chapter-index .chapter-progress-track span {
+      position:absolute; inset:0; display:block; width:100%; height:100%;
+      background:var(--accent); transform:scaleY(0); transform-origin:top;
+      will-change:transform; box-shadow:0 0 8px var(--accent-soft);
+    }
+    .chapter-index-total { color:var(--paper-38); font:7px/1 var(--mono); letter-spacing:.1em; }
     .side-note {
       position:absolute; right:1%; top:48%; z-index:6;
       writing-mode:vertical-rl; transform:translateY(-50%);
       color:var(--paper-38); font:8px/1 var(--mono); letter-spacing:.24em;
     }
     .side-note b { color:var(--accent); font-weight:400; }
-    .chapter-progress {
-      display:none !important; position:absolute; left:clamp(22px,4.2vw,64px); bottom:27px; width:76px; height:1px;
-      background:var(--paper-18); z-index:8; overflow:hidden;
-    }
-    .chapter-progress span { display:block; width:100%; height:100%; background:var(--accent); transform:scaleX(0); transform-origin:left; will-change:transform; }
+    /* The scroll indicator now lives in the fixed chapter-index rail. */
 
     .archive-toggle,.scene-rail button,.explore-controls button,.archive-close,.archive-share {
       appearance:none; border:0; color:var(--paper-70); background:transparent;
@@ -739,6 +750,13 @@
         50% { translate:0 -2px; }
       }
       .editorial-grain { opacity:.035; }
+      .chapter-index {
+        left:8px !important; right:auto !important; top:50% !important; bottom:auto !important;
+        transform:translateY(-50%) !important; gap:7px !important;
+      }
+      .chapter-index strong { font-size:10px !important; }
+      .chapter-index .chapter-progress-track { height:clamp(82px,15vh,118px) !important; }
+      .chapter-index-total { font-size:6px; }
       .jp-note-popover {
         width:min(224px,calc(100vw - 36px));
         max-height:min(150px,calc(100dvh - 24px));
@@ -856,10 +874,13 @@
         <div class="world-whisper" data-chapter="3"><strong>青の余韻</strong>Stillness holds<br>its own gravity.</div>
         <div class="world-poem" data-chapter="3">夜空の向こうに<br>まだ見ぬ世界がある</div>
         <div class="world-coordinate" data-chapter="3">FIELD NOTE 004<br>COBALT STUDY / 青</div>
-        <div class="chapter-index"><strong id="chapter-number">01</strong><i></i><span>04</span></div>
         <div class="side-note"><b>重ね</b> &nbsp; LAYERS / 余韻</div>
       </div>
-      <div class="chapter-progress"><span id="chapter-progress-fill"></span></div>
+      <div class="chapter-index" aria-label="Overall scroll progress">
+        <strong id="chapter-number">01</strong>
+        <i class="chapter-progress-track" aria-hidden="true"><span id="chapter-progress-fill"></span></i>
+        <span class="chapter-index-total">04</span>
+      </div>
       <div class="scroll-hint" aria-hidden="true"><span>SCROLL TO TRANSFORM</span></div>
       <nav class="scene-rail" id="scene-rail" aria-label="Select an artwork">
         <button type="button" data-go-chapter="0" aria-label="Open artwork one" aria-current="step">01</button>
@@ -1339,13 +1360,41 @@
               vec2 velocityDirection = velocityMagnitude > 0.0001
                 ? velocityMetric / velocityMagnitude
                 : vec2(0.0);
-              float radialWave = sin(distanceToCursor * 31.0 - uTime * 2.35);
-              float ripple = influence * radialWave * 0.038;
-              float pressure = influence * (0.012 + velocityMagnitude * 0.008);
-              vec2 flow = velocityDirection * influence * velocityMagnitude * 0.0045;
-              position.xy += vec2(radialDirection.x / uAspect, radialDirection.y) * (ripple + pressure)
-                + vec2(flow.x / uAspect, flow.y);
-              position.z += influence * (0.022 + velocityMagnitude * 0.012) + ripple * 0.55;
+              float flowStrength = smoothstep(0.05, 0.62, velocityMagnitude);
+              float cursorAngle = atan(metricDelta.y, metricDelta.x);
+
+              // A pair of slowly shifting angular currents warps the wavefront,
+              // breaking the perfect ring into a soft, liquid edge.
+              float fluidWarp =
+                sin(cursorAngle * 2.7 + distanceToCursor * 8.5 - uTime * 0.92) * 0.014
+                + sin(cursorAngle * 4.3 - distanceToCursor * 5.8 + uTime * 0.71) * 0.007;
+              float fluidDistance = max(0.0, distanceToCursor + fluidWarp * (0.7 + flowStrength * 0.3));
+              float fluidEnvelope = exp(-fluidDistance * fluidDistance * 15.5) * particleMorph;
+              float deepEnvelope = exp(-fluidDistance * fluidDistance * 7.2) * particleMorph;
+              float wavePhase = fluidDistance * 22.0 - uTime * 2.05
+                + sin(cursorAngle * 2.0 + uTime * 0.55) * 0.42;
+              float surfaceWave = sin(wavePhase) * fluidEnvelope * 0.015;
+              float pressure = deepEnvelope * (0.010 + flowStrength * 0.008);
+              float curlWave = cos(wavePhase * 0.62 + cursorAngle * 2.2)
+                * fluidEnvelope * 0.009;
+
+              // Movement leaves a tapered wake behind the pointer. Its length,
+              // shear and lateral curl follow the actual pointer velocity.
+              float alongFlow = dot(metricDelta, velocityDirection);
+              float acrossFlow = metricDelta.x * velocityDirection.y - metricDelta.y * velocityDirection.x;
+              float wakeEnvelope = exp(-pow(alongFlow + 0.12, 2.0) * 12.0
+                - acrossFlow * acrossFlow * 30.0) * flowStrength * particleMorph;
+              float wakeShear = sin(alongFlow * 18.0 - uTime * 2.2 + acrossFlow * 9.0)
+                * wakeEnvelope * 0.006;
+
+              vec2 tangentDirection = vec2(-radialDirection.y, radialDirection.x);
+              vec2 fluidDrift = tangentDirection * curlWave
+                + velocityDirection * (wakeEnvelope * (0.008 + velocityMagnitude * 0.002) + wakeShear);
+              vec2 radialDrift = radialDirection * (pressure + surfaceWave);
+              vec2 totalDrift = radialDrift + fluidDrift;
+              position.xy += vec2(totalDrift.x / uAspect, totalDrift.y);
+              position.z += deepEnvelope * (0.018 + flowStrength * 0.008)
+                + wakeEnvelope * 0.016 + surfaceWave * 0.5 + curlWave * 0.4;
             }
 
             position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.036 * particleMorph;
@@ -2330,7 +2379,7 @@
                   setChapterPalette(activeChapter);
                 }
                 setChapterNumber(activeChapter);
-                progressFill.style.transform = "scaleX(" + localProgress + ")";
+                progressFill.style.transform = "scaleY(" + self.progress + ")";
               }
             }
           });
