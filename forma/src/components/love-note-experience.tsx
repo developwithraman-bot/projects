@@ -5,11 +5,12 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const surprises = [
-  "If distance had a shape, I'd fold it into a paper plane and send it straight to you.",
-  "Somewhere, someone is smiling at their phone because they thought of you. (It's me.)",
-  "I wish this screen had a hug button. So I made the next best thing.",
-  "You are my favourite plot twist, and I'd reread our story forever.",
-  "If I could teleport one thing to you, it would be me. Hug included. ♡",
+  "I miss playing Roblox with you. I miss our little worlds, our silly adventures, and having you there beside me.",
+  "I'm so good at chess, yet you still choose to play with me. Thank you for entertaining my confidence and choosing to spend that time with me. ♡",
+  "I know the pain has made it harder for us to talk lately. I really hope you feel better soon. I wish I could be right there beside you.",
+  "I wish I could hug you, kiss you, and make the distance disappear for a little while. Until then, you're in my thoughts every single time.",
+  "I miss you more and more. I wish I could fall asleep in your arms, babe, and wake up with you right there.",
+  "If I could teleport one thing to you, it would be me: one very long hug, a kiss, and all the love I've been saving up. ♡",
 ];
 const reasons = [
   ["your mind", "I love the way you see the world. I could listen to you talk about the tiniest things for hours."],
@@ -37,7 +38,7 @@ function Butterfly() {
 export default function LoveNoteExperience() {
   const [heartCount, setHeartCount] = useState(0);
   const [hugCount, setHugCount] = useState(0);
-  const [surprise, setSurprise] = useState("");
+  const [surpriseIndex, setSurpriseIndex] = useState(-1);
   const [letterOpen, setLetterOpen] = useState(false);
   const [reasonIndex, setReasonIndex] = useState(-1);
   const bookSection = useRef<HTMLElement>(null);
@@ -62,9 +63,12 @@ export default function LoveNoteExperience() {
       gsap.to(".drift", { y: -14, rotate: 3, duration: 2.8, ease: "sine.inOut", repeat: -1, yoyo: true });
       if (bookSection.current && bookCover.current && butterflyRef.current) {
         const timeline = gsap.timeline({ scrollTrigger: { trigger: bookSection.current, start: "top top", end: "bottom bottom", scrub: 1.1 } });
-        timeline.to(bookCover.current, { rotateY: -158, ease: "none" }, 0);
-        timeline.to(butterflyRef.current, { y: -155, x: 120, rotate: 13, autoAlpha: 1, scale: 1.12, ease: "none" }, .52);
-        timeline.to(".book-glow", { opacity: .9, scale: 1.3, ease: "none" }, .45);
+        timeline.to(".book", { rotateX: 3, rotateZ: -1.2, y: -8, ease: "none" }, 0);
+        timeline.to(bookCover.current, { rotateY: -166, ease: "power1.inOut" }, 0);
+        timeline.to(".page-turn", { rotateY: -166, ease: "power1.inOut" }, .34);
+        timeline.to(butterflyRef.current, { y: -175, x: 135, rotate: 18, autoAlpha: 1, scale: 1.18, ease: "power2.out" }, .68);
+        timeline.to(".book-glow", { opacity: .95, scale: 1.4, ease: "none" }, .52);
+        timeline.to(".book-pages", { y: 2, ease: "none" }, .2);
       }
     });
     return () => ctx.revert();
@@ -92,8 +96,8 @@ export default function LoveNoteExperience() {
     <section className="book-section" ref={bookSection}>
       <div className="book-sticky"><div className="book-intro reveal"><p className="section-kicker"><span>02</span> / a story with my favourite person</p><h2>if i could, i'd<br/><em>write us into</em><br/>every chapter.</h2><p>Keep scrolling to open a little book. I tucked something inside for you.</p></div>
         <div className="book-stage"><div className="book-glow"/><div className="book" aria-label="A golden storybook opening to reveal a butterfly and love notes">
-          <div className="book-pages"><div className="book-page page-left"><span className="page-number">♡ 07</span><p className="page-script">the best part<br/>of every story<br/>is you.</p><span className="page-flower">✿</span></div><div className="book-page page-right"><span className="page-number">08 ♡</span><div className="butterfly-wrap" ref={butterflyRef}><Butterfly/></div><p className="page-message">somewhere between<br/>hello and forever,<br/><b>you became home.</b></p></div></div>
-          <div className="book-cover" ref={bookCover}><span className="cover-corner">✦</span><span className="cover-title">our little<br/><em>infinite</em><br/>story</span><span className="cover-rule">──────── ♡ ────────</span><span className="cover-author">written with love, by me</span><span className="cover-corner cover-bottom">✿</span></div><div className="book-spine"/>
+          <div className="book-pages"><div className="page-stack" aria-hidden="true"/><div className="book-page page-left"><span className="page-number">♡ 07</span><p className="page-script">the best part<br/>of every story<br/>is you.</p><span className="page-flower">✿</span></div><div className="book-page page-right"><span className="page-number">08 ♡</span><div className="butterfly-wrap" ref={butterflyRef}><Butterfly/></div><p className="page-message">somewhere between<br/>hello and forever,<br/><b>you became home.</b></p></div><div className="page-turn" aria-hidden="true"><div className="page-turn-front"><span>psst…</span><p>one more little<br/>reason to smile</p><small>turn this page ♡</small></div><div className="page-turn-back"><span>♡</span><p>the next chapter<br/>is ours.</p></div></div></div>
+          <div className="book-cover" ref={bookCover}><div className="cover-front"><span className="cover-corner">✦</span><span className="cover-title">our little<br/><em>infinite</em><br/>story</span><span className="cover-rule">──────── ♡ ────────</span><span className="cover-author">written with love, by me</span><span className="cover-corner cover-bottom">✿</span></div><div className="cover-back"><span>save me a seat</span><b>beside you.</b><small>always, always ♡</small></div></div><div className="book-spine"/>
         </div><p className="book-caption">keep scrolling to turn the page <span>↓</span></p></div>
       </div>
     </section>
@@ -101,9 +105,9 @@ export default function LoveNoteExperience() {
       <div className="reason-grid">{reasons.map(([title, copy], i) => <button className={"reason-card " + (reasonIndex === i ? "reason-active" : "")} key={title} onClick={() => setReasonIndex(reasonIndex === i ? -1 : i)} aria-expanded={reasonIndex === i}><span className="card-number">0{i+1}</span><span className="card-icon">{["☁","✿","☼","♡"][i]}</span><strong>{title}</strong><span className="reason-copy">{reasonIndex === i ? copy : "there's a little note here. tap to read it."}</span><span className="reason-more">{reasonIndex === i ? "close note ↑" : "read my note ↗"}</span></button>)}</div>
     </section>
     <section className="heart-section"><div className="heart-copy reveal"><div className="section-kicker"><span>04</span> / a little something you can keep</div><h2>one tap,<br/><em>one heart.</em></h2><p>Every time you tap, imagine me sending you a tiny reminder that I love you. As many as you need.</p></div><div className="heart-action reveal"><button className="big-heart-button" type="button" onClick={() => setHeartCount((n) => n+1)} aria-label="Send a heart"><Heart size={58} strokeWidth={1.35} fill="#eaa0a0"/><span>send love</span></button><p className="heart-counter" aria-live="polite">{heartCount === 0 ? "your heart button is waiting ♡" : heartCount.toLocaleString() + " little hearts, all for you ♡"}</p><span className="heart-spark spark-left">✧</span><span className="heart-spark spark-right">♡</span></div></section>
-    <section className="surprise-section" id="surprise"><div className="surprise-card reveal"><span className="surprise-icon"><Sparkles size={25}/></span><p className="section-kicker">05 / a pocket-sized surprise</p><h2>a little note<br/><em>from my heart.</em></h2><p className="surprise-copy">{surprise || "There's a tiny surprise waiting. Press the button whenever you need a smile."}</p><button className="sun-button" onClick={() => setSurprise(surprises[Math.floor(Math.random()*surprises.length)])}>open a surprise <Sparkles size={15}/></button><span className="surprise-sun">☼</span></div></section>
+    <section className="surprise-section" id="surprise"><div className="surprise-card reveal"><span className="surprise-icon"><Sparkles size={25}/></span><p className="section-kicker">05 / a pocket-sized surprise</p><h2>a little note<br/><em>from my heart.</em></h2><p className="surprise-copy" key={surpriseIndex} aria-live="polite">{surpriseIndex < 0 ? "I tucked a few memories and things I've been wanting to tell you in here. Open one whenever you need a little piece of me." : surprises[surpriseIndex]}</p><button className="sun-button" onClick={() => setSurpriseIndex((index) => (index + 1) % surprises.length)}>{surpriseIndex < 0 ? "open your first note" : "another little memory"} <Sparkles size={15}/></button><span className="surprise-sun">☼</span></div></section>
     <section className="letter-section"><div className="letter-card reveal"><span className="letter-stamp">sealed with sunshine</span><p className="section-kicker"><span>06</span> / read whenever you miss me</p><h2>one more<br/><em>thing, love.</em></h2><p className="letter-hint">A little letter for the days when the distance feels extra long.</p><button className="open-letter" onClick={() => setLetterOpen((open) => !open)} aria-expanded={letterOpen}>{letterOpen ? "fold my letter" : "open my letter"} <Mail size={15}/></button>
-      {letterOpen && <div className="hidden-letter"><p>Hey, my favourite human,</p><p>I know I can't be right there beside you right now. I can't steal a hug, hold your hand, or sit with you while you read your favourite book. And I miss all of that more than I can explain.</p><p>But distance doesn't make you any less present in my day. You're in the songs I hear, the things I wish I could show you, and every little moment I save to tell you later.</p><p>Until the next hello, please remember: you are loved, you are missed, and you are worth every mile between us.</p><p className="letter-love">all my love, always. ♡</p></div>}
+      {letterOpen && <div className="hidden-letter"><p>Hey babe,</p><p>I miss playing Roblox with you. I miss our little adventures and the way even an ordinary game feels special when I'm playing it with you. And honestly, I'm so good at chess, yet you still choose to play with me. Thank you for that. I love that you keep choosing those little moments with me.</p><p>I know recently the pain has made it harder for us to talk. I really hope you start feeling better soon. I wish I could be there with you, look after you, hold you close, and remind you that you don't have to feel alone. I wish I could hug you and kiss you, but the distance won't let me just yet.</p><p>Still, you're in my thoughts every single time. I miss you so much, more and more. I wish I could just fall asleep in your arms, babe, and forget about all these miles between us.</p><p>Until I can finally do that for real, imagine me wrapping my arms around you and holding on for a little longer. I love you so, so much.</p><p className="letter-love">all my love, always. ♡ — raman</p></div>}
     </div></section>
     <section className="hug-section"><div className="hug-inner reveal"><Sparkles className="hug-sparkle" size={24}/><p className="section-kicker">07 / the hug i've been saving for you</p><h2>come here, you.</h2><p className="hug-message" aria-live="polite">{hugCount === 0 ? "I can't reach through the screen, but I can send the biggest virtual squeeze." : hugCount === 1 ? "squeeze! imagine my arms around you. stay here a little longer. ♡" : hugCount + " hugs sent. none of them are as good as the real one I'm saving for you."}</p><div className="hug-bear-wrap" ref={hugRef}><Teddy hugging/><span className="hug-burst burst-one">♡</span><span className="hug-burst burst-two">✦</span><span className="hug-burst burst-three">♡</span></div><button className="hug-button" onClick={sendHug}>squeeze for a hug <Heart size={15} fill="currentColor"/></button></div></section>
     <footer className="love-footer"><div className="footer-teddy drift"><Teddy/></div><p>until i see you again...</p><h2>you're my favourite place. <span>♡</span></h2><span className="footer-small">same moon · same stars · one very loved girl</span><div className="made-by">made with love by <b>raman</b> <span>♡</span></div></footer>
