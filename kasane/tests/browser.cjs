@@ -47,7 +47,7 @@ const server = http.createServer((req, res) => {
       const japaneseTargets = page.locator(".chapter-jp,.world-kanji,.world-whisper strong,.world-poem,.world-coordinate,.archive-jp");
       assert.ok(await japaneseTargets.count() >= 20, device.name + ": expected all Japanese editorial annotations to be interactive");
       assert.equal(await japaneseTargets.evaluateAll(nodes => nodes.every(el => el.classList.contains("jp-interactive") && el.hasAttribute("tabindex"))), true, device.name + ": Japanese text glow/focus interaction was not installed consistently");
-      assert.ok(await page.locator(".world-coordinate .jp-glyph").count() > 0, device.name + ": Japanese field-note characters were not included in the glyph interaction");
+      if (!device.isMobile) assert.ok(await page.locator(".world-coordinate .jp-glyph").count() > 0, device.name + ": desktop Japanese field-note glyphs were not included in the pointer interaction");
       const jpLine = page.locator(".chapter-copy[data-chapter='0'] .chapter-jp");
       await jpLine.click();
       await page.waitForFunction(() => document.querySelector("#jp-note-popover")?.dataset.open === "true", { timeout:1200 });
@@ -75,6 +75,12 @@ const server = http.createServer((req, res) => {
         });
         assert.ok(mobileFrame.width > device.viewport.width * 0.78, device.name + ": mobile artwork frame is too small");
         assert.ok(parseFloat(mobileFrame.border) >= 1, device.name + ": mobile artwork frame treatment missing");
+        const mobileRail = await page.locator(".scene-rail").boundingBox();
+        const mobileScrollHint = await page.locator(".scroll-hint").boundingBox();
+        assert.ok(mobileRail && mobileRail.left >= 0 && mobileRail.top < device.viewport.height * 0.4 && mobileRail.bottom < device.viewport.height * 0.4, device.name + ": scene index should be a compact upper-side rail");
+        assert.ok(mobileScrollHint && mobileScrollHint.top < device.viewport.height * 0.4, device.name + ": scroll hint should sit in the upper side margin");
+        assert.equal(await page.locator(".chapter-copy[data-chapter='0']").evaluate(el => getComputedStyle(el).animationName), "kasane-caption-hover", device.name + ": mobile heading should have a restrained floating motion");
+        assert.notEqual(await page.locator(".world-kanji[data-chapter='1']").evaluate(el => getComputedStyle(el).display), "none", device.name + ": Japanese notes should remain visible in the mobile composition");
       }
 
       const finalArtworkAspect = await page.evaluate(async () => {
@@ -155,6 +161,10 @@ const server = http.createServer((req, res) => {
         });
         assert.ok(copyBounds.left >= -1 && copyBounds.right <= device.viewport.width + 1, device.name + ": chapter copy is clipped horizontally " + JSON.stringify(copyBounds));
         assert.ok(copyBounds.top >= -1 && copyBounds.bottom <= device.viewport.height + 1, device.name + ": chapter copy is clipped vertically " + JSON.stringify(copyBounds));
+        if (device.isMobile && device.viewport.width < device.viewport.height && index === 1) {
+          const railBounds = await page.locator(".scene-rail").boundingBox();
+          assert.ok(railBounds.bottom < copyBounds.top, device.name + ": Dusk headline should clear the relocated chapter rail");
+        }
       }
 
       // Stress interruption handling: several chapter requests before the
@@ -209,7 +219,11 @@ const server = http.createServer((req, res) => {
       assert.equal((await page.locator("#zoom-readout").textContent()).trim(), "1.0×", device.name + ": RECENTER control did not reset the view");
       await page.locator("#archive-toggle").click();
       assert.equal(await page.locator("#archive-panel").getAttribute("data-open"), "true", device.name + ": field notes did not open");
-      assert.ok(await page.locator("#archive-panel-jp .jp-glyph").count() >= 5, device.name + ": dynamic archive Japanese title lost its interactive glyphs");
+      if (!device.isMobile) {
+        assert.ok(await page.locator("#archive-panel-jp .jp-glyph").count() >= 5, device.name + ": dynamic archive Japanese title lost its desktop glyph interaction");
+      } else {
+        assert.ok((await page.locator("#archive-panel-jp").textContent()).trim().length >= 5, device.name + ": archive Japanese title text was lost on touch");
+      }
       await page.locator("#archive-close").click();
       assert.equal(await page.locator("#archive-panel").getAttribute("data-open"), "false", device.name + ": field notes did not close");
 
