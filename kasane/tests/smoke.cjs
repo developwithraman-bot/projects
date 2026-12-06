@@ -84,7 +84,7 @@ assert.match(html, /top:-39%; bottom:auto; width:88%/);
 assert.match(html, /chapter-description \{\s*display:block; max-width:30ch/);
 assert.match(html, /pointer\.localPositionDirty/);
 assert.match(html, /Eye-follow perspective/);
-assert.match(html, /pointer\.x \* 0\.044 \* cursorPresence/);
+assert.match(html, /pointer\.x \* 0\.087 \* cursorPresence/);
 assert.doesNotMatch(html, /-pointer\.x \* 0\.036 \* cursorPresence/);
 assert.match(html, /pointer\.y \* 0\.030 \* cursorPresence/);
 assert.match(html, /portalOpening && !portalWasOpening/);
