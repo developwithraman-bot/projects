@@ -42,6 +42,7 @@ assert.match(html, /const focusU = THREE\.MathUtils\.clamp/);
 assert.match(html, /const focusV = THREE\.MathUtils\.clamp/);
 assert.match(html, /const focusEase = overImage \? 0\.12 : 0\.018/);
 assert.match(html, /window\.addEventListener\("pointermove"/);
+assert.match(html, /function updatePointer\([\s\S]*?const viewWidth = viewHeight \* camera\.aspect/);
 assert.match(html, /function triggerAssembly\(timeSeconds\)/);
 assert.match(html, /uniform float uAssembly/);
 assert.match(html, /vec3 orbitPosition = vec3\(/);
