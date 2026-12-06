@@ -1350,61 +1350,20 @@
               vec4 cursorProjection = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
               vec2 screenDelta = cursorProjection.xy / cursorProjection.w - vec2(uPointerX, uPointerY);
               vec2 metricDelta = vec2(screenDelta.x * uAspect, screenDelta.y);
-              vec2 velocityMetric = vec2(uPointerVelocity.x * uAspect, uPointerVelocity.y);
-              float velocityMagnitude = min(length(velocityMetric), 1.8);
-              vec2 velocityDirection = velocityMagnitude > 0.0001
-                ? velocityMetric / velocityMagnitude
-                : vec2(1.0, 0.0);
-
-              // Still pointer = the original circular ripple at its original scale.
-              // As velocity rises, the circle resolves into a single forward half-parabola.
-              // The curve is evaluated in a local coordinate frame aligned to pointer motion.
-              float forwardBlend = smoothstep(0.018, 0.13, velocityMagnitude);
-              vec2 motionPerpendicular = vec2(-velocityDirection.y, velocityDirection.x);
-              float alongMotion = dot(metricDelta, velocityDirection);
-              float acrossMotion = dot(metricDelta, motionPerpendicular);
-
-              // One arm of y = x^2, beginning at the pointer and bending with its travel.
-              // Its length and height stay inside the old circular influence footprint.
-              float curveLength = 0.28;
-              float curveHeight = 0.095;
-              float curveT = clamp(alongMotion / curveLength, 0.0, 1.0);
-              float curveAlong = curveT * curveLength;
-              float curveAcross = curveHeight * curveT * curveT;
-              float curveSlope = (2.0 * curveHeight * curveT) / curveLength;
-              vec2 curveTangentLocal = normalize(vec2(1.0, curveSlope));
-              vec2 curveNormalLocal = vec2(-curveTangentLocal.y, curveTangentLocal.x);
-              vec2 curveDelta = vec2(alongMotion - curveAlong, acrossMotion - curveAcross);
-              float curveDistance = dot(curveDelta, curveNormalLocal);
-              float halfParabolaGate = smoothstep(-0.035, 0.02, alongMotion)
-                * (1.0 - smoothstep(curveLength - 0.045, curveLength + 0.02, alongMotion));
-
-              // Preserve the old circular radius when idle; moving switches the field
-              // into a curved ribbon whose particle displacement follows its normal.
-              float circleDistance = length(metricDelta);
-              float circleInfluence = exp(-circleDistance * circleDistance * 23.0);
-              float parabolaInfluence = exp(-curveDistance * curveDistance * 23.0) * halfParabolaGate;
-              float influence = mix(circleInfluence, parabolaInfluence, forwardBlend) * particleMorph;
-              float waveDistance = mix(circleDistance, abs(curveDistance), forwardBlend);
-              float radialWave = sin(waveDistance * 31.0 - uTime * 2.35);
-              float ripple = influence * radialWave * 0.038;
-              float pressure = influence * (0.012 + forwardBlend * 0.006);
-
-              vec2 circleDirection = circleDistance > 0.0001
-                ? metricDelta / circleDistance
+              float rippleDistance = length(metricDelta);
+              vec2 rippleDirection = rippleDistance > 0.0001
+                ? metricDelta / rippleDistance
                 : vec2(0.0);
-              vec2 curveNormalMetric = velocityDirection * curveNormalLocal.x
-                + motionPerpendicular * curveNormalLocal.y;
-              vec2 displacementDirection = normalize(
-                mix(circleDirection, curveNormalMetric, forwardBlend) + vec2(0.000001, 0.0)
-              );
-              vec2 curveTangentMetric = velocityDirection * curveTangentLocal.x
-                + motionPerpendicular * curveTangentLocal.y;
-              vec2 motionFlow = curveTangentMetric * influence * forwardBlend * 0.004;
 
-              position.xy += vec2(displacementDirection.x / uAspect, displacementDirection.y) * (ripple + pressure)
-                + vec2(motionFlow.x / uAspect, motionFlow.y);
-              position.z += influence * (0.022 + forwardBlend * 0.008) + ripple * 0.55;
+              // Original single circular cursor ripple — no velocity shaping or directional trail.
+              // Soft radial falloff keeps the particle response smooth at the circle's edge.
+              float influence = exp(-rippleDistance * rippleDistance * 23.0) * particleMorph;
+              float radialWave = sin(rippleDistance * 31.0 - uTime * 2.35);
+              float ripple = influence * radialWave * 0.038;
+              float pressure = influence * 0.012;
+
+              position.xy += vec2(rippleDirection.x / uAspect, rippleDirection.y) * (ripple + pressure);
+              position.z += influence * 0.022 + ripple * 0.55;
             }
 
             position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.036 * particleMorph;
@@ -2025,7 +1984,6 @@
             "rotateZ(" + particles.rotation.z + "rad) " +
             "scale(" + zoomNow + ")";
 
-          uniforms.uPointerVelocity.value.set(pointer.smoothVelocityX * 0.22, -pointer.smoothVelocityY * 0.22);
           const zoomingImage = zoomNow > 1.015;
           const portalOpening = uniforms.uPortal.value < 0.995;
           // Ray/plane projection is only needed after pointer input, when a zoom
