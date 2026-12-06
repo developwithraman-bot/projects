@@ -412,7 +412,53 @@
       #particles { display: none; }
       #still { opacity: 1; }
     }
-  </style>
+
+    /* Shared editorial rhythm on phones: preserve the desktop hierarchy without clipping the floating copy. */
+    @media (max-width:700px) {
+      .chapter-copy {
+        top:clamp(92px,13.5vh,128px) !important;
+        bottom:auto !important;
+        left:5% !important;
+        right:5% !important;
+        width:90% !important;
+        max-width:540px;
+        padding:0 0 3px;
+        transform:translate3d(0,8px,34px) rotateY(-2deg) !important;
+        transform-origin:left top;
+      }
+      .chapter-copy .chapter-kicker { margin-bottom:9px; font-size:7px; }
+      .chapter-copy .chapter-jp { margin-bottom:6px; font-size:clamp(9px,2.5vw,11px); line-height:1.7; }
+      .chapter-copy .chapter-title {
+        width:100%; max-width:20ch;
+        font-size:clamp(23px,6vw,34px);
+        line-height:1.08; letter-spacing:-.05em;
+        overflow-wrap:break-word; text-wrap:balance;
+      }
+      .chapter-copy[data-chapter="2"] { width:90% !important; max-width:540px; }
+      .chapter-copy[data-chapter="2"] .chapter-title {
+        max-width:100%; font-size:clamp(22px,5.8vw,32px);
+      }
+      .chapter-copy .chapter-description {
+        max-width:34ch; margin-top:8px;
+        font-size:clamp(9px,2.7vw,11px); line-height:1.6;
+      }
+      .chapter-jp { pointer-events:auto; touch-action:pan-y; }
+    }
+    @media (max-height:560px) and (orientation:landscape) {
+      .chapter-copy {
+        top:clamp(72px,14vh,92px) !important;
+        left:4% !important; right:auto !important;
+        width:min(42%,400px) !important;
+        max-width:400px;
+      }
+      .chapter-copy[data-chapter="2"] { width:min(44%,420px) !important; }
+      .chapter-copy .chapter-title { max-width:18ch; font-size:clamp(19px,3.2vw,27px); }
+      .chapter-copy[data-chapter="2"] .chapter-title { max-width:100%; font-size:clamp(19px,3vw,26px); }
+    }
+    @media (hover:none), (pointer:coarse) {
+      .chapter-jp { pointer-events:auto; touch-action:pan-y; }
+    }
+\n  </style>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
@@ -522,8 +568,7 @@
     // Japanese lettering reacts to the live pointer position, one glyph at a time.
     // The small offsets are isolated to inner spans so GSAP can keep owning scene transforms.
     function installJapaneseHoverMotion() {
-      if (!matchMedia("(hover:hover) and (pointer:fine)").matches ||
-          matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const selector = ".chapter-jp,.world-kanji,.world-whisper strong,.world-poem,.archive-jp";
       document.querySelectorAll(selector).forEach((element) => {
         if (element.dataset.jpMotionReady === "true") return;
@@ -558,8 +603,7 @@
           glyph.style.setProperty("--jp-y", "0px");
           glyph.style.setProperty("--jp-r", "0deg");
         });
-        element.addEventListener("pointermove", (event) => {
-          if (event.pointerType === "touch") return;
+        const moveGlyphsWithPointer = (event) => {
           point = { x:event.clientX, y:event.clientY };
           if (frame) return;
           frame = requestAnimationFrame(() => {
@@ -571,18 +615,23 @@
               const dy = point.y - (rect.top + rect.height / 2);
               const distance = Math.hypot(dx, dy);
               const influence = Math.max(0, 1 - distance / 105);
-              glyph.style.setProperty("--jp-x", (dx * 0.055 * influence).toFixed(2) + "px");
-              glyph.style.setProperty("--jp-y", (-3.8 * influence - dy * 0.025 * influence).toFixed(2) + "px");
-              glyph.style.setProperty("--jp-r", (dx * 0.025 * influence).toFixed(2) + "deg");
+              glyph.style.setProperty("--jp-x", (dx * 0.075 * influence).toFixed(2) + "px");
+              glyph.style.setProperty("--jp-y", (-5.2 * influence - dy * 0.03 * influence).toFixed(2) + "px");
+              glyph.style.setProperty("--jp-r", (dx * 0.035 * influence).toFixed(2) + "deg");
             });
           });
-        });
-        element.addEventListener("pointerleave", () => {
+        };
+        element.addEventListener("pointermove", moveGlyphsWithPointer, { passive:true });
+        element.addEventListener("pointerdown", moveGlyphsWithPointer, { passive:true });
+        const releaseGlyphs = () => {
           point = null;
           if (frame) cancelAnimationFrame(frame);
           frame = 0;
           settle();
-        });
+        };
+        element.addEventListener("pointerup", releaseGlyphs, { passive:true });
+        element.addEventListener("pointercancel", releaseGlyphs, { passive:true });
+        element.addEventListener("pointerleave", releaseGlyphs, { passive:true });
       });
     }
     installJapaneseHoverMotion();
@@ -1032,6 +1081,14 @@
 
         const sensorTilt = { x:0, y:0, targetX:0, targetY:0, baselineBeta:null, baselineGamma:null, enabled:false };
         const tiltButton = document.querySelector("#tilt-toggle");
+        const sensorOrientationTarget = screen.orientation || window;
+        const sensorOrientationEvent = screen.orientation ? "change" : "orientationchange";
+        function resetSensorBaseline() {
+          sensorTilt.baselineBeta = null;
+          sensorTilt.baselineGamma = null;
+          sensorTilt.targetX = 0;
+          sensorTilt.targetY = 0;
+        }
         function applyDeviceOrientation(event) {
           if (!sensorTilt.enabled || !Number.isFinite(event.beta) || !Number.isFinite(event.gamma)) return;
           if (sensorTilt.baselineBeta === null) { sensorTilt.baselineBeta = event.beta; sensorTilt.baselineGamma = event.gamma; }
@@ -1043,10 +1100,11 @@
           if (angle === 90) { horizontal = beta; vertical = -gamma; }
           else if (angle === -90 || angle === 270) { horizontal = -beta; vertical = gamma; }
           else if (angle === 180) { horizontal = -gamma; vertical = -beta; }
-          // A perceptible head-tracked response, capped for comfortable viewing.
+          // A stronger, still bounded response makes small phone movements visible.
+          // The baseline is relative, so holding the phone at rest never causes drift.
           const wrapAngle = (value) => ((value + 180) % 360 + 360) % 360 - 180;
-          sensorTilt.targetY = THREE.MathUtils.clamp(wrapAngle(horizontal) * 0.0042, -0.14, 0.14);
-          sensorTilt.targetX = THREE.MathUtils.clamp(wrapAngle(vertical) * 0.0042, -0.14, 0.14);
+          sensorTilt.targetY = THREE.MathUtils.clamp(wrapAngle(horizontal) * 0.0062, -0.22, 0.22);
+          sensorTilt.targetX = THREE.MathUtils.clamp(wrapAngle(vertical) * 0.0062, -0.22, 0.22);
           startRenderLoop();
         }
         async function setDeviceTiltEnabled(enabled) {
@@ -1054,6 +1112,7 @@
             sensorTilt.enabled = false; sensorTilt.targetX = 0; sensorTilt.targetY = 0;
             sensorTilt.baselineBeta = null; sensorTilt.baselineGamma = null;
             window.removeEventListener("deviceorientation", applyDeviceOrientation);
+            sensorOrientationTarget.removeEventListener(sensorOrientationEvent, resetSensorBaseline);
             tiltButton.setAttribute("aria-pressed", "false");
             tiltButton.setAttribute("aria-label", "Enable phone motion tilt");
             tiltButton.title = "Enable phone motion tilt";
@@ -1068,7 +1127,9 @@
               if (permission !== "granted") throw new Error("Motion permission was not granted");
             }
             sensorTilt.enabled = true; sensorTilt.baselineBeta = null; sensorTilt.baselineGamma = null;
+            resetSensorBaseline();
             window.addEventListener("deviceorientation", applyDeviceOrientation, { passive:true });
+            sensorOrientationTarget.addEventListener(sensorOrientationEvent, resetSensorBaseline, { passive:true });
             tiltButton.setAttribute("aria-pressed", "true");
             tiltButton.setAttribute("aria-label", "Disable phone motion tilt");
             tiltButton.title = "Phone motion tilt is on"; startRenderLoop();
@@ -1404,10 +1465,10 @@
           const cursorVelocityY = pointer.dragging ? 0 : pointer.smoothVelocityY;
           const frameTargetX = pointer.x * viewWidth * 0.035 * frameFollow
             - cursorVelocityX * viewWidth * 0.0035
-            + pointer.panX * zoomPan + motion.travelX * viewWidth + sensorTilt.y * viewWidth * 0.28;
+            + pointer.panX * zoomPan + motion.travelX * viewWidth + sensorTilt.y * viewWidth * 0.44;
           const frameTargetY = pointer.y * viewHeight * 0.035 * frameFollow
             + cursorVelocityY * viewHeight * 0.0035
-            + pointer.panY * zoomPan + motion.travelY * viewHeight - sensorTilt.x * viewHeight * 0.28;
+            + pointer.panY * zoomPan + motion.travelY * viewHeight - sensorTilt.x * viewHeight * 0.44;
           const frameRate = pointer.dragging ? 6.8 : (frameFollow > 0.02 ? 2.15 : 1.35);
           const frameEase = 1.0 - Math.exp(-frameRate * frameDelta);
           particles.position.x += (frameTargetX - particles.position.x) * frameEase;
@@ -1419,10 +1480,10 @@
           const cursorPresence = pointer.overCanvas ? 1.0 : 0.0;
           const cursorTiltY = THREE.MathUtils.clamp(pointer.x * 0.087 * cursorPresence, -0.087, 0.087);
           const cursorTiltX = THREE.MathUtils.clamp(pointer.y * 0.087 * cursorPresence, -0.087, 0.087);
-          const sensorEase = 1.0 - Math.exp(-5.6 * frameDelta);
+          const sensorEase = 1.0 - Math.exp(-7.2 * frameDelta);
           sensorTilt.x += (sensorTilt.targetX - sensorTilt.x) * sensorEase;
           sensorTilt.y += (sensorTilt.targetY - sensorTilt.y) * sensorEase;
-          const transformEase = 1.0 - Math.exp(-2.55 * frameDelta);
+          const transformEase = 1.0 - Math.exp(-2.9 * frameDelta);
           particles.rotation.x += (motion.tiltX + sensorTilt.x + cursorTiltX - particles.rotation.x) * transformEase;
           particles.rotation.y += (motion.tiltY + sensorTilt.y + cursorTiltY - particles.rotation.y) * transformEase;
           particles.rotation.z += (motion.roll - particles.rotation.z) * transformEase;
