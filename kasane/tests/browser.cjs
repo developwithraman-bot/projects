@@ -170,7 +170,7 @@ const server = http.createServer((req, res) => {
       await page.waitForTimeout(1200);
       assert.equal(await page.locator("#mode-particles").getAttribute("aria-pressed"), "true", device.name + ": PARTICLES mode toggle failed");
       await page.locator("#zoom-in").click();
-      await page.waitForTimeout(500);
+      await page.waitForFunction(() => document.querySelector("#zoom-readout")?.textContent.trim() !== "1.0×", { timeout:1800 });
       assert.notEqual((await page.locator("#zoom-readout").textContent()).trim(), "1.0×", device.name + ": zoom control did not respond");
       if (device.isMobile) {
         const canvasBox = await page.locator("#particles").boundingBox();
