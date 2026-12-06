@@ -9,12 +9,13 @@ const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 for (const asset of [
   "silueta-azul-v20261005.webp",
   "retrato-ambar-v20261005.webp",
-  "silueta-naranja-v20261005.webp",
-  "esfera-cobalto-v20261005.webp"
+  "silueta-naranja-v20261005.webp"
 ]) {
   assert.ok(fs.existsSync(path.join(root, "photos", asset)) || fs.existsSync(path.join(root, "..", asset)), `Missing photo: ${asset}`);
   assert.ok(html.includes(`./photos/${asset}`), `Photo not referenced: ${asset}`);
 }
+assert.ok(fs.existsSync(path.join(root, "..", "images (3).jpg")), "Missing uploaded yin-yang artwork source");
+assert.ok(html.includes("./photos/yin-yang-study.jpg"), "Uploaded yin-yang artwork must be the final chapter image");
 assert.match(html, /const experienceStorageKey = "kasane:experience:v2"/);
 assert.match(html, /localStorage\.getItem\(experienceStorageKey/);
 assert.match(html, /localStorage\.setItem\(experienceStorageKey/);
@@ -24,9 +25,9 @@ assert.match(html, /persistExperienceState\(true\)/);
 assert.match(html, /const renderModeState = \{ blend: 0 \};\s*let renderMode = "particles"/);
 assert.match(html, /PARTICLES ONLY/);
 assert.doesNotMatch(html, /id="mode-solid"|id="mode-particles"|SOLID<\/button>/);
-assert.match(html, /04 \/ COBALT STUDY/);
-assert.match(html, /Cobalt Stillness/);
-assert.match(html, /esfera-cobalto-v20261005\.webp/);
+assert.match(html, /04 \/ YIN–YANG STUDY/);
+assert.match(html, /The Quiet Balance/);
+assert.match(html, /yin-yang-study\.jpg/);
 assert.match(html, /THREE\.Points/);
 assert.match(html, /ShaderMaterial/);
 assert.match(html, /PerspectiveCamera/);
@@ -79,7 +80,7 @@ assert.match(html, /textPaletteBlend \+= \(imageBlend - textPaletteBlend\) \* pa
 assert.match(html, /syncArtworkPhotos\(frameDelta\)/);
 assert.match(html, /let syncArtworkTextPalette = null/);
 assert.match(html, /syncArtworkTextPalette\(fromIndex, toIndex, textPaletteBlend\)/);
-assert.match(html, /const chapterPaletteColors = \[\s*new THREE\.Color\("#91a8bd"\),\s*new THREE\.Color\("#d5a06b"\),\s*new THREE\.Color\("#e0784d"\),\s*new THREE\.Color\("#83add8"\)\s*\]/);
+assert.match(html, /const chapterPaletteColors = \[\s*new THREE\.Color\("#91a8bd"\),\s*new THREE\.Color\("#d5a06b"\),\s*new THREE\.Color\("#e0784d"\),\s*new THREE\.Color\("#c7cbd0"\)\s*\]/);
 assert.match(html, /mixedChapterColor\.copy\(fromColor\)\.lerp\(toColor, THREE\.MathUtils\.clamp\(blend, 0, 1\)\)/);
 assert.match(html, /mixedChapterColor\.convertLinearToSRGB\(\)/);
 assert.match(html, /const red = \(mixedChapterColor\.r \* 255\)\.toFixed\(2\)/);
