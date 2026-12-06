@@ -382,22 +382,14 @@ assert.match(html, /clip-path:inset\(13% 7% 11% 5%\)/);
 
 assert.match(html, /uPointerPresence/);
 assert.match(html, /if \(uPointerPresence > 0\.001\)/);
-assert.match(html, /float fluidWarp =/);
-assert.match(html, /float fluidEnvelope = exp\(-fluidDistance \* fluidDistance \* 15\.5\)/);
-assert.match(html, /float curlWave = cos\(wavePhase \* 0\.62 \+ cursorAngle \* 2\.2\)/);
-assert.match(html, /float wakeEnvelope = exp\(-\(wakeOffset \* wakeOffset\) \* 12\.0/);
-assert.match(html, /vec2 fluidDrift = tangentDirection \* curlWave/);
-assert.match(html, /uPointerIdle: \{ value: 0 \}/, "Idle ripple blend uniform should be initialized");
-assert.match(html, /uniform float uPointerIdle;/, "Idle ripple blend must reach the vertex shader");
-assert.match(html, /float idleCycleA = fract\(uTime \* 0\.22\)/, "Idle waves should expand continuously from the pointer");
-assert.match(html, /float idlePulseA = exp\(-pow\(\(distanceToCursor - idleRadiusA\) \* 38\.0, 2\.0\)\)/, "Idle wavefront should remain circular");
-assert.match(html, /float idlePulseB = exp\(-pow\(\(distanceToCursor - idleRadiusB\) \* 38\.0, 2\.0\)\)/, "Idle waves should use a second staggered ring");
-assert.match(html, /const pointerSpeed = Math\.hypot\(pointer\.smoothVelocityX, pointer\.smoothVelocityY\)/);
-assert.match(html, /const idleRippleTarget = pointer\.overCanvas && !pointer\.dragging/);
-assert.match(html, /uniforms\.uPointerIdle\.value = damp\(uniforms\.uPointerIdle\.value, idleRippleTarget, 2\.6, frameDelta\)/);
+assert.match(html, /float radialWave = sin\(waveDistance \* 31\.0 - uTime \* 2\.35\)/, "The original single expanding ripple should remain the only wave source");
+assert.match(html, /float parabolicDistance = abs\(acrossMotion\)[\s\S]*?parabolaCurvature \* alongMotion \* alongMotion/, "Pointer motion should deform the circular field into a parabola");
+assert.match(html, /float movementBlend = smoothstep\(0\.035, 0\.30, velocityMagnitude\)/, "The circle-to-parabola morph should follow smoothed pointer velocity");
+assert.match(html, /vec2 parabolicNormal = parabolicGradient \/ max\(length\(parabolicGradient\), 0\.0001\)/, "Particle displacement should follow the parabolic wavefront normal");
 assert.match(html, /const pointerPresenceTarget = pointer\.dragging \|\| pointer\.overCanvas \? 1 : 0/);
+assert.match(html, /uniforms\.uPointerVelocity\.value\.set\(pointer\.smoothVelocityX \* 0\.22, -pointer\.smoothVelocityY \* 0\.22\)/);
+assert.doesNotMatch(html, /uPointerIdle|idleCycleA|idleRippleTarget|fluidWarp|wakeEnvelope|idlePulse/, "Only the original circle ripple should remain");
 assert.doesNotMatch(html, /pointer\.overCanvas && interactionAge < 1\.65/, "Pointer influence should not disappear while idle over the artwork");
-assert.doesNotMatch(html, /float radialWave = sin\(distanceToCursor/);
 
 assert.match(html, /imageWorld\.style\.width = \(3\.05 \* motion\.scale/);
 assert.match(html, /if \(reducedMotion \|\| coarsePointer\) return/);
