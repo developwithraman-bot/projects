@@ -373,6 +373,10 @@
           pointer.y = (0.5 - clientY / window.innerHeight) * 2;
         }
         const clock = new THREE.Clock();
+        // Frame-rate independent damping keeps cursor, camera and portal motion coherent.
+        const damp = (current, target, rate, delta) =>
+          target + (current - target) * Math.exp(-rate * delta);
+
         const pointerNdc = new THREE.Vector3();
         const pointerRayDirection = new THREE.Vector3();
         const pointerWorld = new THREE.Vector3();
@@ -460,13 +464,13 @@
         function render() {
           const frameDelta = Math.min(clock.getDelta(), 0.05);
           uniforms.uTime.value = clock.elapsedTime;
-          const pointerEase = 1.0 - Math.exp(-7.0 * frameDelta);
+          const pointerEase = 1.0 - Math.exp(-5.4 * frameDelta);
           uniforms.uPointerX.value += (pointer.x - uniforms.uPointerX.value) * pointerEase;
           uniforms.uPointerY.value += (pointer.y - uniforms.uPointerY.value) * pointerEase;
-          const velocityFade = Math.exp(-7.0 * frameDelta);
+          const velocityFade = Math.exp(-5.8 * frameDelta);
           pointer.velocityX *= velocityFade;
           pointer.velocityY *= velocityFade;
-          const velocityEase = 1.0 - Math.exp(-7.5 * frameDelta);
+          const velocityEase = 1.0 - Math.exp(-6.0 * frameDelta);
           pointer.smoothVelocityX += (pointer.velocityX - pointer.smoothVelocityX) * velocityEase;
           pointer.smoothVelocityY += (pointer.velocityY - pointer.smoothVelocityY) * velocityEase;
           // Subtle cursor-led parallax: the image only leans a little toward the
@@ -493,7 +497,7 @@
           const frameTargetY = pointer.y * viewHeight * 0.035 * frameFollow
             + pointer.smoothVelocityY * viewHeight * 0.0035
             + pointer.panY * zoomPan;
-          const frameRate = pointer.dragging ? 8.0 : (frameFollow > 0.02 ? 2.6 : 1.65);
+          const frameRate = pointer.dragging ? 6.8 : (frameFollow > 0.02 ? 2.15 : 1.35);
           const frameEase = 1.0 - Math.exp(-frameRate * frameDelta);
           particles.position.x += (frameTargetX - particles.position.x) * frameEase;
           particles.position.y += (frameTargetY - particles.position.y) * frameEase;
@@ -504,7 +508,7 @@
           const cursorPresence = pointer.overCanvas ? 1.0 : 0.0;
           const cursorTiltY = THREE.MathUtils.clamp(-pointer.x * 0.036 * cursorPresence, -0.036, 0.036);
           const cursorTiltX = THREE.MathUtils.clamp(pointer.y * 0.024 * cursorPresence, -0.024, 0.024);
-          const transformEase = 1.0 - Math.exp(-3.2 * frameDelta);
+          const transformEase = 1.0 - Math.exp(-2.45 * frameDelta);
           particles.rotation.x += (motion.tiltX + cursorTiltX - particles.rotation.x) * transformEase;
           particles.rotation.y += (motion.tiltY + cursorTiltY - particles.rotation.y) * transformEase;
           particles.rotation.z += (motion.roll - particles.rotation.z) * transformEase;
@@ -521,7 +525,7 @@
             uniforms.uFocusY.value = THREE.MathUtils.clamp(0.5 + pointer.worldY / 1.83, 0.02, 0.98);
           }
           if (!zoomingImage) {
-            const focusEase = 1.0 - Math.exp(-2.4 * frameDelta);
+            const focusEase = 1.0 - Math.exp(-1.85 * frameDelta);
             uniforms.uFocusX.value += (0.5 - uniforms.uFocusX.value) * focusEase;
             uniforms.uFocusY.value += (0.5 - uniforms.uFocusY.value) * focusEase;
           }
@@ -533,7 +537,7 @@
             uniforms.uCursorX.value = pointer.worldX;
             uniforms.uCursorY.value = pointer.worldY;
           } else if (!portalOpening) {
-            const portalEase = 1.0 - Math.exp(-4.8 * frameDelta);
+            const portalEase = 1.0 - Math.exp(-3.6 * frameDelta);
             uniforms.uCursorX.value += (pointer.worldX - uniforms.uCursorX.value) * portalEase;
             uniforms.uCursorY.value += (pointer.worldY - uniforms.uCursorY.value) * portalEase;
           }
@@ -561,7 +565,7 @@
               trigger: "#experience",
               start: "top top",
               end: () => `+=${Math.round(window.innerHeight * (isMobile ? 9.5 : 8.5))}`,
-              scrub: isMobile ? 1.7 : 2.4,
+              scrub: isMobile ? 2.0 : 3.0,
               pin: true,
               anticipatePin: isMobile ? 0 : 1,
               pinType: isMobile ? "fixed" : undefined,
@@ -576,8 +580,8 @@
           // longer camera move that stays active throughout the complete handoff.
           const chapterZoom = 2.35;
           const zoomInDuration = 2.75;
-          const zoomOutDuration = 3.55;
-          const chapterDuration = 6.5;
+          const zoomOutDuration = 3.95;
+          const chapterDuration = 6.9;
 
           // Begin with the first image fully framed and ready to explore.
           sequence.set(uniforms.uFrom, { value: 0 }, 0);
@@ -613,7 +617,7 @@
               tiltX: index % 2 === 0 ? 0.052 : -0.048,
               tiltY: index % 2 === 0 ? -0.072 : 0.068,
               roll: index % 2 === 0 ? -0.011 : 0.011,
-              duration: 2.1,
+              duration: 2.7,
               ease: "sine.inOut"
             }, chapterAt + 0.12);
 
@@ -628,7 +632,7 @@
             // independent; only the image's portal origin is cursor-anchored.
             sequence.to(uniforms.uProgress, {
               value: 1,
-              duration: 1.25,
+              duration: 1.45,
               ease: "sine.inOut"
             }, portalAt);
 
@@ -636,9 +640,9 @@
             // unfold it outward from that exact point into its full frame.
             sequence.to(uniforms.uPortal, {
               value: 1,
-              duration: 2.55,
+              duration: 2.9,
               ease: "sine.inOut"
-            }, portalAt + 0.8);
+            }, portalAt + 0.85);
 
             // The new image now owns the scene at its own full-frame scale.
             // This reset is hidden inside the portal handoff and is reversible.
@@ -680,8 +684,8 @@
           // pinned scrub and swallow vertical gestures on mobile browsers.
           if (window.Lenis && !isMobile) {
             lenis = new Lenis({
-              lerp: 0.06,
-              wheelMultiplier: 0.86,
+              lerp: 0.045,
+              wheelMultiplier: 0.8,
               smoothWheel: true,
               syncTouch: false
             });
