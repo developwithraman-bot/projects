@@ -425,35 +425,61 @@
       #still { opacity: 1; }
     }
 
-    /* Stable mobile text grid: copy stays readable and never animates position. */
+    /* Mobile keeps the desktop editorial hierarchy, but gives every annotation
+       a bounded orbit around the artwork instead of laying type over the image. */
+    @keyframes kasane-type-orbit {
+      0%,100% { transform:translate3d(0,0,0) rotateX(0deg) rotateY(0deg); }
+      50% { transform:translate3d(0,-3px,9px) rotateX(2deg) rotateY(-1.5deg); }
+    }
     @media (max-width:700px) {
+      #image-world { width:88vw !important; }
       .chapter-copy {
-        top:calc(82px - 50vh + 28.2vw) !important;
-        bottom:auto !important; left:5% !important; right:5% !important;
-        width:90% !important; max-width:540px; padding:0 0 3px;
-        transform:none !important; transform-origin:top left;
+        top:-57% !important; bottom:auto !important;
+        left:2% !important; right:2% !important;
+        width:96% !important; max-width:540px; padding:0 0 3px;
+        transform:translate3d(0,0,22px) rotateX(1.2deg) !important;
+        transform-origin:bottom left;
         filter:drop-shadow(0 8px 18px rgba(0,0,0,.3));
       }
-      .chapter-copy .chapter-kicker { margin-bottom:7px; font-size:7px; line-height:1.4; }
-      .chapter-copy .chapter-jp { margin-bottom:5px; font-size:clamp(9px,2.5vw,11px); line-height:1.55; }
+      .chapter-copy .chapter-kicker { margin-bottom:6px; font-size:7px; line-height:1.4; }
+      .chapter-copy .chapter-jp {
+        display:block; width:fit-content; max-width:100%;
+        margin:0 0 7px; padding:3px 9px 4px;
+        font-size:clamp(10px,2.8vw,12px); line-height:1.6;
+        border-left:1px solid var(--accent);
+        background:linear-gradient(90deg,rgba(0,0,0,.22),transparent);
+        transform-style:preserve-3d; will-change:transform;
+        animation:kasane-type-orbit 6.8s ease-in-out infinite;
+      }
       .chapter-copy .chapter-title {
         width:100%; max-width:19ch; font-size:clamp(22px,5.6vw,31px);
         line-height:1.08; letter-spacing:-.045em;
         overflow-wrap:normal; word-break:normal; hyphens:auto; text-wrap:balance;
       }
-      .chapter-copy[data-chapter="2"] {
-        top:clamp(82px,11.5vh,104px) !important;
-        left:5% !important; right:5% !important;
-        width:90% !important; max-width:560px; text-align:left !important;
+      .chapter-copy .chapter-description {
+        max-width:34ch; margin-top:6px;
+        font-size:clamp(9px,2.5vw,10px); line-height:1.45;
       }
+      .chapter-copy[data-chapter="2"] { top:-57% !important; }
       .chapter-copy[data-chapter="2"] .chapter-title {
         max-width:19ch; font-size:clamp(22px,5.45vw,30px);
         line-height:1.07; letter-spacing:-.05em;
       }
-      .chapter-copy .chapter-description {
-        max-width:34ch; margin-top:7px;
-        font-size:clamp(9px,2.5vw,10px); line-height:1.5;
+      .world-kanji,.world-whisper,.world-poem,.world-coordinate {
+        display:block !important; position:absolute !important;
+        top:105% !important; bottom:auto !important;
+        width:46% !important; max-width:46% !important;
+        font-size:clamp(8px,2.2vw,10px) !important;
+        line-height:1.55 !important; letter-spacing:.08em;
+        opacity:.9; overflow-wrap:anywhere;
+        transform-style:preserve-3d; will-change:transform;
+        animation:kasane-type-orbit 7.4s ease-in-out infinite;
       }
+      .world-kanji { left:1% !important; right:auto !important; text-align:left !important; }
+      .world-whisper { left:auto !important; right:1% !important; text-align:right !important; animation-delay:-1.2s; }
+      .world-poem { left:1% !important; right:auto !important; top:119% !important; text-align:left !important; animation-delay:-2.4s; }
+      .world-coordinate { left:auto !important; right:1% !important; top:119% !important; text-align:right !important; animation-delay:-3.6s; }
+      .world-whisper strong { display:block; color:var(--accent); margin-bottom:2px; }
       .chapter-jp { pointer-events:auto; touch-action:pan-y; }
       .recenter-hint {
         left:50%; bottom:calc(119px + env(safe-area-inset-bottom));
@@ -1655,8 +1681,8 @@
                 Object.assign(element.style, styles);
                 if (isMobile && selector === ".chapter-copy") {
                   Object.assign(element.style, {
-                    left:"5%", right:"auto", top:"clamp(82px, 11.5vh, 104px)", bottom:"auto",
-                    width:"90%", textAlign:"left"
+                    left:"2%", right:"2%", top:"-57%", bottom:"auto",
+                    width:"96%", textAlign:"left"
                   });
                 }
               }
@@ -1813,27 +1839,51 @@
             startRenderLoop();
           }
           let lastTouchTap = { time:0, x:0, y:0 };
-          // Capture before the canvas drag handler so a second tap is not mistaken for a pan.
+          let touchTapCandidate = null;
+          // Detect completed taps, not pointer-downs: this avoids confusing a
+          // second contact with an in-progress pan or a pinch pointer capture.
           document.addEventListener("pointerdown", (event) => {
-            if (event.pointerType !== "touch") return;
-            if (event.target.closest("button,a,.scene-rail,.explore-controls,.archive-toggle")) {
+            if (event.pointerType !== "touch" || !event.isPrimary) return;
+            const experience = event.target.closest("#experience");
+            const control = event.target.closest("button,a,.scene-rail,.explore-controls,.archive-toggle,.archive-panel");
+            if (!experience || control) {
+              touchTapCandidate = null;
               lastTouchTap.time = 0;
               return;
             }
-            const bounds = canvas.getBoundingClientRect();
-            if (event.clientX < bounds.left || event.clientX > bounds.right ||
-                event.clientY < bounds.top || event.clientY > bounds.bottom) return;
+            touchTapCandidate = {
+              id:event.pointerId, x:event.clientX, y:event.clientY,
+              started:performance.now(), moved:false
+            };
+          }, { capture:true, passive:true });
+          document.addEventListener("pointermove", (event) => {
+            if (!touchTapCandidate || event.pointerId !== touchTapCandidate.id) return;
+            if (Math.hypot(event.clientX - touchTapCandidate.x, event.clientY - touchTapCandidate.y) > 12) {
+              touchTapCandidate.moved = true;
+            }
+          }, { capture:true, passive:true });
+          document.addEventListener("pointerup", (event) => {
+            const tap = touchTapCandidate;
+            if (!tap || event.pointerId !== tap.id) return;
+            touchTapCandidate = null;
+            if (tap.moved || performance.now() - tap.started > 420) {
+              lastTouchTap.time = 0;
+              return;
+            }
             const tapNow = performance.now();
             const tapDistance = Math.hypot(event.clientX - lastTouchTap.x, event.clientY - lastTouchTap.y);
-            if (touchPointers.size === 0 && tapNow - lastTouchTap.time < 340 && tapDistance < 42) {
+            if (lastTouchTap.time && tapNow - lastTouchTap.time <= 430 && tapDistance <= 48) {
               lastTouchTap.time = 0;
               event.preventDefault();
-              event.stopPropagation();
               recenterArtwork();
-              return;
+            } else {
+              lastTouchTap = { time:tapNow, x:event.clientX, y:event.clientY };
             }
-            lastTouchTap = { time:tapNow, x:event.clientX, y:event.clientY };
           }, { capture:true, passive:false });
+          document.addEventListener("pointercancel", (event) => {
+            if (touchTapCandidate && event.pointerId === touchTapCandidate.id) touchTapCandidate = null;
+            lastTouchTap.time = 0;
+          }, { capture:true, passive:true });
           document.querySelector("#share-scene").addEventListener("click", async () => {
             const sceneUrl = location.origin + location.pathname + location.search + "#work-" + String(activeChapter + 1).padStart(2, "0");
             try {
