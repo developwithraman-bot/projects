@@ -389,4 +389,12 @@ assert.match(html, /if \(photoState\.style\.opacity !== stateOpacity\)/);
 assert.match(html, /if \(photoIncoming\.style\.opacity !== incomingOpacity\)/);
 assert.match(html, /if \(canvas\.style\.opacity !== canvasOpacity\)/);
 
+
+assert.match(html, /#image-world::after \{ content:none !important; display:none !important; border:0 !important; \}/);
+assert.match(html, /perspective:none !important; transform-style:flat !important/);
+assert.match(html, /return Math\.sign\(deadZoned\) \* Math\.pow\(normalized, 1\.08\) \* \(isMobile \? 0\.045 : 0\.09\)/);
+assert.match(html, /const cursorTiltLimit = isMobile \? 0\.012 : 0\.035/);
+assert.match(html, /scrub:isMobile \? 0\.52 : 0\.96/);
+assert.match(html, /top:calc\(88px \+ env\(safe-area-inset-top\)\) !important/);
+
 console.log("KASANE particle scene smoke test passed");
