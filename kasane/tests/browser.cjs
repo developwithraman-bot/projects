@@ -51,6 +51,12 @@ const server = http.createServer((req, res) => {
       await page.locator(".chapter-copy[data-chapter='0'] .chapter-jp").click();
       await page.waitForFunction(() => document.querySelector("#jp-note-popover")?.dataset.open === "true", { timeout:1200 });
       assert.equal((await page.locator("#jp-note-meaning").textContent()).trim(), "Listen to the voice of the wind.", device.name + ": Japanese text click did not reveal its language note");
+      const noteMotion = await page.locator("#jp-note-popover").evaluate(el => ({
+        opacity:getComputedStyle(el).transitionDuration,
+        rect:el.getBoundingClientRect().toJSON()
+      }));
+      assert.ok(noteMotion.opacity.split(",").some(value => parseFloat(value) >= 0.3), device.name + ": language note entrance should use a smooth transition");
+      assert.ok(noteMotion.rect.left >= 0 && noteMotion.rect.right <= window.innerWidth + 1, device.name + ": language note escaped the viewport");
       await page.locator("#experience").click({ position:{x:8,y:8} });
       assert.equal(await page.locator("#jp-note-popover").getAttribute("aria-hidden"), "true", device.name + ": language note did not dismiss on outside click");
       const finalArtworkAspect = await page.evaluate(async () => {
@@ -169,6 +175,11 @@ const server = http.createServer((req, res) => {
       await page.locator("#mode-particles").click();
       await page.waitForTimeout(1200);
       assert.equal(await page.locator("#mode-particles").getAttribute("aria-pressed"), "true", device.name + ": PARTICLES mode toggle failed");
+      // Verify the existing particle-to-solid return path without adding another
+      // particle system or continuous animation loop.
+      await page.locator("#mode-solid").click();
+      await page.waitForTimeout(1200);
+      assert.equal(await page.locator("#mode-solid").getAttribute("aria-pressed"), "true", device.name + ": return to SOLID mode failed");
       await page.locator("#zoom-in").click();
       await page.waitForFunction(() => document.querySelector("#zoom-readout")?.textContent.trim() !== "1.0×", { timeout:1800 });
       assert.notEqual((await page.locator("#zoom-readout").textContent()).trim(), "1.0×", device.name + ": zoom control did not respond");
