@@ -718,35 +718,6 @@
         if (window.gsap && window.ScrollTrigger) {
           gsap.registerPlugin(ScrollTrigger);
 
-          const sequence = gsap.timeline({
-            defaults: { ease: "none" },
-            scrollTrigger: {
-              trigger: "#experience",
-              start: "top top",
-              end: () => `+=${Math.round(window.innerHeight * (isMobile ? 9.5 : 8.5))}`,
-              scrub: isMobile ? 2.0 : 3.0,
-              pin: true,
-              anticipatePin: isMobile ? 0 : 1,
-              pinType: isMobile ? "fixed" : undefined,
-              invalidateOnRefresh: true,
-              onUpdate: (self) => {
-                const time = self.progress * sequence.duration();
-                const activeChapter = THREE.MathUtils.clamp(
-                  Math.floor((time + chapterDuration - 2.3) / chapterDuration), 0, 3
-                );
-                const chapterStart = activeChapter === 0 ? 0 : activeChapter * chapterDuration + 2.3;
-                const localProgress = THREE.MathUtils.clamp((time - chapterStart) / chapterDuration, 0, 1);
-                const palette = chapterPalettes[activeChapter];
-                const world = document.querySelector(".editorial-world");
-                world.style.setProperty("--accent", palette.accent);
-                world.style.setProperty("--accent-soft", palette.soft);
-                chapterNumber.textContent = String(activeChapter + 1).padStart(2, "0");
-                progressFill.style.transform = "scaleX(" + localProgress + ")";
-              }
-            }
-          });
-
-
           const chapterCopies = [...document.querySelectorAll(".chapter-copy")];
           const chapterNumber = document.querySelector("#chapter-number");
           const progressFill = document.querySelector("#chapter-progress-fill");
@@ -764,6 +735,46 @@
             world.style.setProperty("--accent-soft", palette.soft);
             chapterNumber.textContent = String(index + 1).padStart(2, "0");
           }
+          const chapterZoom = 2.35;
+          const zoomInDuration = 2.75;
+          const zoomOutDuration = 3.95;
+          const chapterDuration = 6.9;
+
+          const sequence = gsap.timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              trigger: "#experience",
+              start: "top top",
+              end: () => `+=${Math.round(window.innerHeight * (isMobile ? 9.5 : 8.5))}`,
+              scrub: isMobile ? 2.0 : 3.0,
+              pin: true,
+              anticipatePin: isMobile ? 0 : 1,
+              pinType: isMobile ? "fixed" : undefined,
+              invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                const time = self.progress * sequence.duration();
+                const activeChapter = THREE.MathUtils.clamp(
+                  Math.floor((time + chapterDuration - 2.3) / chapterDuration), 0, 3
+                );
+                const chapterStart = activeChapter === 0 ? 0 : (activeChapter - 1) * chapterDuration + 2.3;
+                const localProgress = THREE.MathUtils.clamp((time - chapterStart) / chapterDuration, 0, 1);
+                const palette = chapterPalettes[activeChapter];
+                const world = document.querySelector(".editorial-world");
+                world.style.setProperty("--accent", palette.accent);
+                world.style.setProperty("--accent-soft", palette.soft);
+                chapterNumber.textContent = String(activeChapter + 1).padStart(2, "0");
+                progressFill.style.transform = "scaleX(" + localProgress + ")";
+              }
+            }
+          });
+
+
+          // Four chapters, each with its own local zoom range. A transition is a
+          // reversible portal: the next image appears compactly under the cursor,
+          // unfolds into the frame, then becomes the next world to explore.
+          // The zoom-in retains its original depth. The return is a separate,
+          // longer camera move that stays active throughout the complete handoff.
+
           chapterCopies.forEach((copy, index) => {
             gsap.set(copy, { autoAlpha: index === 0 ? 1 : 0, y: index === 0 ? 0 : 22, rotateY: index === 0 ? 0 : 8, z: index === 0 ? 0 : -80 });
           });
@@ -778,15 +789,6 @@
           });
           sequence.to(orbitType, { rotationZ: 22, rotationX: 62, duration: chapterDuration * 4, ease:"none" }, 0);
 
-          // Four chapters, each with its own local zoom range. A transition is a
-          // reversible portal: the next image appears compactly under the cursor,
-          // unfolds into the frame, then becomes the next world to explore.
-          // The zoom-in retains its original depth. The return is a separate,
-          // longer camera move that stays active throughout the complete handoff.
-          const chapterZoom = 2.35;
-          const zoomInDuration = 2.75;
-          const zoomOutDuration = 3.95;
-          const chapterDuration = 6.9;
 
           // Begin with the first image fully framed and ready to explore.
           sequence.set(uniforms.uFrom, { value: 0 }, 0);
