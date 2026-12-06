@@ -161,21 +161,33 @@
       letter-spacing:.11em; color:var(--accent); opacity:.94;
       white-space:normal; text-wrap:pretty;
     }
-    /* Quiet pointer response; GSAP remains the sole owner of text transforms. */
+    /* Shared tactile glow for every Japanese annotation on desktop and touch. */
+    .jp-interactive {
+      pointer-events:auto !important;
+      cursor:pointer;
+      transition:color 620ms cubic-bezier(.22,1,.36,1),
+        letter-spacing 680ms cubic-bezier(.22,1,.36,1),
+        text-shadow 680ms cubic-bezier(.22,1,.36,1),
+        opacity 620ms ease,filter 680ms cubic-bezier(.22,1,.36,1);
+      -webkit-tap-highlight-color:transparent;
+    }
+    .jp-interactive:hover,.jp-interactive:focus-visible,.jp-interactive:active {
+      color:var(--paper) !important;
+      text-shadow:0 0 10px var(--accent-soft),0 0 22px var(--accent-soft),0 0 38px var(--accent-soft);
+      filter:drop-shadow(0 0 7px var(--accent-soft)) drop-shadow(0 0 15px var(--accent-soft));
+      opacity:1;
+    }
+    .jp-interactive:focus-visible {
+      outline:1px solid var(--accent);
+      outline-offset:5px;
+      border-radius:2px;
+    }
     @media (hover:hover) and (pointer:fine) {
-      .chapter-jp,.world-kanji,.world-whisper,.world-whisper strong,.world-poem,.archive-jp {
-        pointer-events:auto;
-        transition:color 460ms cubic-bezier(.22,1,.36,1),
-          letter-spacing 560ms cubic-bezier(.22,1,.36,1),
-          text-shadow 560ms cubic-bezier(.22,1,.36,1),
-          opacity 460ms ease,filter 560ms cubic-bezier(.22,1,.36,1);
-      }
-      .chapter-jp:hover,.world-kanji:hover,.world-whisper:hover,.world-whisper strong:hover,
-      .world-poem:hover,.archive-jp:hover {
-        color:var(--paper); letter-spacing:.17em;
-        text-shadow:0 0 16px var(--accent-soft),0 0 34px var(--accent-soft);
-        filter:drop-shadow(0 0 8px var(--accent-soft)); opacity:1;
-      }
+      .jp-interactive:hover { letter-spacing:.17em; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .jp-interactive { transition:none !important; }
+      .jp-glyph { transition:none !important; }
     }
     .chapter-title {
       margin:0; max-width:11ch; font:400 clamp(29px,3.8vw,49px)/1.08 var(--display);
@@ -191,14 +203,11 @@
     .jp-glyph {
       display:inline-block;
       transform:translate3d(var(--jp-x,0px),var(--jp-y,0px),0) rotate(var(--jp-r,0deg));
-      transition:transform 190ms cubic-bezier(.2,.8,.2,1);
+      transition:transform 260ms cubic-bezier(.2,.8,.2,1);
       will-change:transform;
     }
     @media (hover:hover) and (pointer:fine) {
       .chapter-copy[data-chapter="2"] .chapter-title { max-width:18ch; }
-      .chapter-jp:hover,.world-kanji:hover,.world-whisper strong:hover,.world-poem:hover,.archive-jp:hover {
-        text-shadow:0 0 18px var(--accent-soft),0 0 38px var(--accent-soft);
-      }
     }
     .chapter-description {
       margin:15px 0 0; max-width:300px; color:var(--paper-62);
@@ -622,15 +631,17 @@
     // The small offsets are isolated to inner spans so GSAP can keep owning scene transforms.
     function installJapaneseHoverMotion() {
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const selector = ".chapter-jp,.world-kanji,.world-whisper strong,.world-poem,.archive-jp";
+      const selector = ".chapter-jp,.world-kanji,.world-whisper strong,.world-poem,.world-coordinate,.archive-jp";
       document.querySelectorAll(selector).forEach((element) => {
-        if (element.dataset.jpMotionReady === "true") return;
+        const label = element.textContent;
+        if (element.dataset.jpMotionReady === "true" && element.dataset.jpMotionText === label) return;
+        if (element.dataset.jpMotionReady === "true") element.textContent = label;
+        element.classList.add("jp-interactive");
         const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
         const textNodes = [];
         while (walker.nextNode()) {
           if (walker.currentNode.nodeValue.trim()) textNodes.push(walker.currentNode);
         }
-        const label = element.textContent;
         textNodes.forEach((node) => {
           const fragment = document.createDocumentFragment();
           for (const character of node.nodeValue) {
@@ -648,6 +659,8 @@
         });
         if (!element.hasAttribute("aria-label")) element.setAttribute("aria-label", label);
         element.dataset.jpMotionReady = "true";
+        element.dataset.jpMotionText = label;
+        if (!element.hasAttribute("tabindex")) element.setAttribute("tabindex", "0");
         const glyphs = [...element.querySelectorAll(".jp-glyph")];
         let frame = 0;
         let point = null;
@@ -1794,7 +1807,7 @@
             // or wheel. The master timeline alone controls copy, zoom and portal.
             chapterNavigationTween = gsap.to(chapterScrollState, {
               y:destination,
-              duration:isMobile ? 1.15 : 1.35,
+              duration:isMobile ? 1.28 : 1.48,
               ease:"power2.inOut",
               overwrite:true,
               onUpdate:() => {
@@ -1833,7 +1846,7 @@
             pointer.lastInteraction = performance.now() / 1000;
             zoomFocusTargetX = 0.5;
             zoomFocusTargetY = 0.5;
-            gsap.to(pointer, { panX:0, panY:0, duration:0.72, ease:"power3.out", overwrite:true });
+            gsap.to(pointer, { panX:0, panY:0, duration:0.86, ease:"power3.out", overwrite:true });
             document.body.classList.remove("image-dragging");
             updateZoomReadout();
             startRenderLoop();
@@ -1989,14 +2002,14 @@
               // Both chapter groups fade on the same beat, eliminating the
               // long period where outgoing and incoming captions overlap.
               sequence.to(chapterGroups[index - 1], {
-                autoAlpha:0, duration:1.28, ease:"sine.inOut", stagger:.025
+                autoAlpha:0, duration:1.46, ease:"sine.inOut", stagger:.025
               }, copyHandoffAt);
               sequence.to(elements, {
-                autoAlpha:1, duration:1.28, ease:"sine.inOut", stagger:.025
+                autoAlpha:1, duration:1.46, ease:"sine.inOut", stagger:.025
               }, copyHandoffAt);
             } else {
               sequence.to(elements, {
-                autoAlpha:1, duration:1.15, ease:"sine.inOut", stagger:.025
+                autoAlpha:1, duration:1.28, ease:"sine.inOut", stagger:.025
               }, 0);
             }
             if (index === 0) sequence.set(elements, { autoAlpha:1 }, 0);
@@ -2039,10 +2052,10 @@
             const spatialRoutes = [[-0.075,0.035],[0.075,-0.045],[-0.055,-0.06],[0.065,0.04]];
             const [routeX, routeY] = spatialRoutes[index];
             sequence.to(motion, {
-              travelX:routeX, travelY:routeY, duration:1.85, ease:"power2.inOut"
+              travelX:routeX, travelY:routeY, duration:2.0, ease:"power2.inOut"
             }, portalAt + 0.08);
             sequence.to(motion, {
-              travelX:0, travelY:0, duration:1.8, ease:"power3.out"
+              travelX:0, travelY:0, duration:1.95, ease:"power3.out"
             }, portalAt + 1.78);
 
             sequence.to(motion, {
