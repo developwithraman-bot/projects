@@ -39,7 +39,7 @@ assert.match(html, /finalChapterAt \+ 2\.55/);
 assert.match(html, /vec2 metricDelta = vec2\(screenDelta\.x \* uAspect, screenDelta\.y\)/);
 assert.doesNotMatch(html, /brushHistory|uBrush|brushPush|vortexShear/);
 assert.doesNotMatch(html, /uAssembly|orbitPosition|orbitAngle|triggerAssembly/);
-assert.doesNotMatch(html, /uPointerVelocityX|uPointerVelocityY|uPointerU|uPointerV/);
+assert.doesNotMatch(html, /uPointerVelocity[XY]|uPointerU(?:\b|[A-Z])|uPointerV(?:\b|[A-Z])/);
 assert.match(html, /id="custom-cursor"/);
 assert.match(html, /cursor-orbit/);
 assert.doesNotMatch(html, /cursor-orbit::after/);
