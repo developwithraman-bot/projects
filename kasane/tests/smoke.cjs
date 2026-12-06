@@ -24,7 +24,7 @@ assert.match(html, /const transitionDuration = 2\.95/);
 assert.match(html, /cursorProjection = projectionMatrix \* modelViewMatrix/);
 assert.match(html, /position\.xy \+= radialDirection \* ripple/);
 assert.match(html, /float influence = exp\(-distanceToCursor \* distanceToCursor \* 17\.0\)/);
-assert.match(html, /float ripple = influence \* \(radialWave \* 0\.034 \+ fineWave \* 0\.009\)/);
+assert.match(html, /float ripple = influence \\(radialWave \\* 0\\.052 \\+ fineWave \\* 0\\.014\\)/);
 assert.match(html, /const portalAt = chapterAt \+ 2\.2/);
 assert.match(html, /duration: 2\.0,[\s\S]*?\}, chapterAt \+ 0\.08\)/);
 assert.match(html, /finalChapterAt \+ 2\.4/);
