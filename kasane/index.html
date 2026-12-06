@@ -117,6 +117,10 @@
       transition:opacity 900ms cubic-bezier(.22,1,.36,1);
     }
     body[data-render-mode="solid"] #image-world::before { opacity:.9; }
+    body[data-chapter="3"] #image-world::before { opacity:0 !important; }
+    #photo-state[src*="taijitu-no-border"], #photo-incoming[src*="taijitu-no-border"] {
+      filter:none; object-fit:contain; image-rendering:auto;
+    }
     #photo-state,#photo-incoming {
       filter:drop-shadow(0 24px 46px rgba(0,0,0,.32));
     }
@@ -502,7 +506,7 @@
       "./photos/silueta-azul-v20261005.webp",
       "./photos/retrato-ambar-v20261005.webp",
       "./photos/silueta-naranja-v20261005.webp",
-      "./photos/yin-yang-study.jpg"
+      "./photos/taijitu-no-border.svg"
     ];
 
     const canvas = document.querySelector("#particles");
@@ -1452,6 +1456,7 @@
             // Chapter state controls text placement/navigation only. Accent
             // colors are driven continuously by the artwork's live image blend.
             setChapterNumber(index);
+            document.body.dataset.chapter = String(index);
             setActiveChapterMotion(index);
             document.querySelectorAll("#scene-rail [data-go-chapter]").forEach((button) => {
               if (Number(button.dataset.goChapter) === index) button.setAttribute("aria-current", "step");
@@ -1503,7 +1508,7 @@
             chapterNavigationState.progress = trigger.progress;
             chapterNavigationTween = gsap.to(chapterNavigationState, {
               progress: targetProgress,
-              duration: isMobile ? 2.35 : 2.85,
+              duration: isMobile ? 2.75 : 3.25,
               ease: "power2.inOut",
               overwrite: true,
               onUpdate: () => {
@@ -1746,7 +1751,7 @@
             // independent; only the image's portal origin is cursor-anchored.
             sequence.to(uniforms.uProgress, {
               value: 1,
-              duration: 3.55,
+              duration: 3.85,
               ease: "power2.inOut"
             }, portalAt);
 
@@ -1754,7 +1759,7 @@
             // unfold it outward from that exact point into its full frame.
             sequence.to(uniforms.uPortal, {
               value: 1,
-              duration: 3.9,
+              duration: 4.2,
               ease: "power2.inOut"
             }, portalAt + 0.78);
 
