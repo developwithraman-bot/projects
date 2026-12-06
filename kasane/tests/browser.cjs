@@ -44,6 +44,10 @@ const server = http.createServer((req, res) => {
       assert.equal(await page.locator("#recenter-view").count(), 0, device.name + ": obsolete RECENTER button must be removed");
       assert.equal(await page.getByText("DOUBLE TAP TO RECENTER", { exact:true }).count(), 1, device.name + ": double-tap hint missing");
       assert.equal(await page.locator("#theme-toggle").isVisible(), true, device.name + ": theme toggle missing");
+      const japaneseTargets = page.locator(".chapter-jp,.world-kanji,.world-whisper strong,.world-poem,.world-coordinate,.archive-jp");
+      assert.ok(await japaneseTargets.count() >= 20, device.name + ": expected all Japanese editorial annotations to be interactive");
+      assert.equal(await japaneseTargets.evaluateAll(nodes => nodes.every(el => el.classList.contains("jp-interactive") && el.hasAttribute("tabindex"))), true, device.name + ": Japanese text glow/focus interaction was not installed consistently");
+      assert.ok(await page.locator(".world-coordinate .jp-glyph").count() > 0, device.name + ": Japanese field-note characters were not included in the glyph interaction");
       const finalArtworkAspect = await page.evaluate(async () => {
         const image = new Image();
         image.src = "./photos/escultura-orbital-v20261005.webp";
@@ -183,6 +187,7 @@ const server = http.createServer((req, res) => {
       assert.equal((await page.locator("#zoom-readout").textContent()).trim(), "1.0×", device.name + ": double tap/click did not recenter the view");
       await page.locator("#archive-toggle").click();
       assert.equal(await page.locator("#archive-panel").getAttribute("data-open"), "true", device.name + ": field notes did not open");
+      assert.ok(await page.locator("#archive-panel-jp .jp-glyph").count() >= 5, device.name + ": dynamic archive Japanese title lost its interactive glyphs");
       await page.locator("#archive-close").click();
       assert.equal(await page.locator("#archive-panel").getAttribute("data-open"), "false", device.name + ": field notes did not close");
 
