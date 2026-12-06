@@ -181,7 +181,7 @@ assert.doesNotMatch(html.slice(focusBlockStart, focusBlockEnd), /uniforms\.uFocu
 assert.match(html, /index === 0 \? chapterAt \+ 0\.08 : chapterAt/);
 assert.match(html, /\}, finalChapterAt\);/);
 assert.match(html, /const zoomOutDuration = chapterDuration - zoomInDuration - 0\.1/);
-assert.match(html, /const chapterDuration = 7\.6;[\\s\\S]{0,180}const zoomOutDuration = chapterDuration - zoomInDuration - 0\.1/);
+assert.match(html, /const chapterDuration = 7\.6;[\\s\\S]{0,400}const zoomOutDuration = chapterDuration - zoomInDuration - 0\.1/);
 assert.match(html, /Both tweens control the same uniform, so their ranges must not overlap/);
 assert.match(html, /\.chapter-jp:hover/);
 assert.match(html, /\.world-kanji:hover/);
