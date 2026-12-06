@@ -428,7 +428,7 @@
     /* Stable mobile text grid: copy stays readable and never animates position. */
     @media (max-width:700px) {
       .chapter-copy {
-        top:clamp(82px,11.5vh,104px) !important;
+        top:calc(82px - 50vh + 28.2vw) !important;
         bottom:auto !important; left:5% !important; right:5% !important;
         width:90% !important; max-width:540px; padding:0 0 3px;
         transform:none !important; transform-origin:top left;
@@ -1110,11 +1110,17 @@
           if (angle === 90) { horizontal = beta; vertical = -gamma; }
           else if (angle === -90 || angle === 270) { horizontal = -beta; vertical = gamma; }
           else if (angle === 180) { horizontal = -gamma; vertical = -beta; }
-          // A stronger, still bounded response makes small phone movements visible.
-          // The baseline is relative, so holding the phone at rest never causes drift.
+          // A tiny dead zone removes sensor jitter at rest; the eased response
+          // keeps the artwork's geometric plane stable while still feeling tactile.
           const wrapAngle = (value) => ((value + 180) % 360 + 360) % 360 - 180;
-          sensorTilt.targetY = THREE.MathUtils.clamp(wrapAngle(horizontal) * 0.0062, -0.22, 0.22);
-          sensorTilt.targetX = THREE.MathUtils.clamp(wrapAngle(vertical) * 0.0062, -0.22, 0.22);
+          const sensorResponse = (value) => {
+            const wrapped = wrapAngle(value);
+            const deadZoned = Math.sign(wrapped) * Math.max(0, Math.abs(wrapped) - 0.8);
+            const normalized = THREE.MathUtils.clamp(Math.abs(deadZoned) / 28, 0, 1);
+            return Math.sign(deadZoned) * Math.pow(normalized, 1.08) * 0.18;
+          };
+          sensorTilt.targetY = sensorResponse(horizontal);
+          sensorTilt.targetX = sensorResponse(vertical);
           startRenderLoop();
         }
         async function setDeviceTiltEnabled(enabled) {
@@ -1416,12 +1422,11 @@
         window.addEventListener("blur", () => {
           pointer.overCanvas = false;
         });
-        // Desktop double-click mirrors the phone double-tap gesture on the artwork surface.
+        // Desktop double-click recentres anywhere on the visual experience,
+        // including the photo/text overlay sitting above the particle canvas.
         document.addEventListener("dblclick", (event) => {
+          if (!event.target.closest("#experience")) return;
           if (event.target.closest("button,a,.scene-rail,.explore-controls,.archive-toggle")) return;
-          const bounds = canvas.getBoundingClientRect();
-          if (event.clientX < bounds.left || event.clientX > bounds.right ||
-              event.clientY < bounds.top || event.clientY > bounds.bottom) return;
           event.preventDefault();
           recenterArtwork();
         });
@@ -1773,6 +1778,7 @@
             panActive = false;
             gestureZoom.target = 1;
             gestureZoom.value = 1;
+            uniforms.uGestureZoom.value = 1;
             pointer.smoothVelocityX = 0;
             pointer.smoothVelocityY = 0;
             pointer.velocityX = 0;
@@ -1783,6 +1789,7 @@
             zoomFocusTargetY = 0.5;
             gsap.to(pointer, { panX:0, panY:0, duration:0.72, ease:"power3.out", overwrite:true });
             document.body.classList.remove("image-dragging");
+            updateZoomReadout();
             startRenderLoop();
           }
           let lastTouchTap = { time:0, x:0, y:0 };
@@ -1870,7 +1877,6 @@
               anticipatePin:1,
               invalidateOnRefresh: true,
               onUpdate: (self) => {
-                if (chapterNavigationActive) return;
                 scrollMotionUntil = performance.now() + (isMobile ? 2550 : 3750);
                 startRenderLoop();
                 const time = self.progress * sequence.duration();
