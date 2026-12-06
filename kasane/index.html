@@ -1656,7 +1656,14 @@
                 if (!trigger) return;
                 const savedProgress = THREE.MathUtils.clamp(savedExperienceState.progress, 0, 1);
                 trigger.scroll(trigger.start + (trigger.end - trigger.start) * savedProgress);
-                setArchiveChapter(Math.min(3, Math.floor(savedProgress * 4)));
+                const restoredTime = savedProgress * sequence.duration();
+                const restoredChapter = THREE.MathUtils.clamp(
+                  Math.floor((restoredTime + chapterDuration - chapterTransitionOffset) / chapterDuration), 0, 3
+                );
+                activeChapterLast = restoredChapter;
+                setArchiveChapter(restoredChapter);
+                setChapterPalette(restoredChapter);
+                setChapterNumber(restoredChapter);
                 setArchiveOpen(savedExperienceState.archiveOpen === true);
                 requestAnimationFrame(() => persistExperienceState(true, savedProgress));
               });
