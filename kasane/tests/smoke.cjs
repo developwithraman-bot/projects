@@ -35,6 +35,9 @@ assert.equal((html.match(/<meta name="theme-color"/g) || []).length, 1, "Keep a 
 assert.equal(new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1])).size, (html.match(/\bid="[^"]+"/g) || []).length, "HTML IDs must be unique");
 assert.match(html, /重ね/);
 assert.match(html, /id="scene-rail"/);
+assert.match(html, /chapter-progress span \{ display:block; width:100%;/);
+assert.match(html, /\.chapter-progress \{ left:50%; bottom:calc\(96px \+ env\(safe-area-inset-bottom\)\); width:76px; transform:translateX\(-50%\); \}/);
+assert.doesNotMatch(html, /chapter-progress \{ display:none/);
 assert.match(html, /id="archive-panel"/);
 assert.match(html, /COPY THIS SCENE LINK/);
 assert.match(html, /uGestureZoom/);
@@ -67,7 +70,7 @@ assert.match(html, /textPaletteBlend \+= \(imageBlend - textPaletteBlend\) \* pa
 assert.match(html, /syncArtworkPhotos\(frameDelta\)/);
 assert.match(html, /let syncArtworkTextPalette = null/);
 assert.match(html, /syncArtworkTextPalette\(fromIndex, toIndex, textPaletteBlend\)/);
-assert.match(html, /const chapterPaletteColors = chapterPalettes\.map/);
+assert.match(html, /const chapterPaletteColors = \[\s*new THREE\.Color\("#91a8bd"\),\s*new THREE\.Color\("#d5a06b"\),\s*new THREE\.Color\("#e0784d"\),\s*new THREE\.Color\("#b5a4d1"\)\s*\]/);
 assert.match(html, /mixedChapterColor\.copy\(fromColor\)\.lerp\(toColor, THREE\.MathUtils\.clamp\(blend, 0, 1\)\)/);
 assert.match(html, /mixedChapterColor\.convertLinearToSRGB\(\)/);
 assert.match(html, /const red = \(mixedChapterColor\.r \* 255\)\.toFixed\(2\)/);
