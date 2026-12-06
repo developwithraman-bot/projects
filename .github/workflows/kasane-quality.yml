@@ -24,5 +24,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Install browser test runner
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
       - name: Run KASANE static and script smoke tests
         run: node kasane/tests/smoke.cjs
+      - name: Run KASANE desktop and mobile browser regression tests
+        run: node kasane/tests/browser.cjs
