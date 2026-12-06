@@ -1885,9 +1885,7 @@
           document.querySelector("#archive-close").addEventListener("click", () => setArchiveOpen(false));
           document.querySelector("#zoom-in").addEventListener("click", () => setZoomBy(0.35));
           document.querySelector("#zoom-out").addEventListener("click", () => setZoomBy(-0.35));
-          document.querySelector("#recenter-view").addEventListener("click", () => {
-            pointer.panX = 0;
-            pointer.panY = 0;
+          function recenterArtwork() {
             pointer.dragging = false;
             panActive = false;
             gestureZoom.target = 1;
@@ -1895,14 +1893,15 @@
             pointer.smoothVelocityY = 0;
             pointer.velocityX = 0;
             pointer.velocityY = 0;
-            pointer.overCanvas = false;
-            pointer.lastInteraction = 0;
+            pointer.overCanvas = true;
+            pointer.lastInteraction = performance.now() / 1000;
             zoomFocusTargetX = 0.5;
             zoomFocusTargetY = 0.5;
+            gsap.to(pointer, { panX:0, panY:0, duration:0.72, ease:"power3.out", overwrite:true });
             document.body.classList.remove("image-dragging");
-            goToChapter(activeChapter);
             startRenderLoop();
-          });
+          }
+          let lastTouchTap = { time:0, x:0, y:0 };
           document.querySelector("#share-scene").addEventListener("click", async () => {
             const sceneUrl = location.origin + location.pathname + location.search + "#work-" + String(activeChapter + 1).padStart(2, "0");
             try {
