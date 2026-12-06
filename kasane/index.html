@@ -630,7 +630,7 @@
     // Japanese lettering reacts to the live pointer position, one glyph at a time.
     // The small offsets are isolated to inner spans so GSAP can keep owning scene transforms.
     function installJapaneseHoverMotion() {
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
       const selector = ".chapter-jp,.world-kanji,.world-whisper strong,.world-poem,.world-coordinate,.archive-jp";
       document.querySelectorAll(selector).forEach((element) => {
         const label = element.textContent;
@@ -662,6 +662,7 @@
         element.dataset.jpMotionText = label;
         if (!element.hasAttribute("tabindex")) element.setAttribute("tabindex", "0");
         const glyphs = [...element.querySelectorAll(".jp-glyph")];
+        if (reducedMotion) return;
         let frame = 0;
         let point = null;
         const settle = () => glyphs.forEach((glyph) => {
