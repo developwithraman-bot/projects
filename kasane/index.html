@@ -98,11 +98,16 @@
       text-align: right; z-index: 8;
     }
     .edition span { display:block; margin-top: 7px; color: var(--accent); letter-spacing:.12em; }
+    #image-world {
+      position:absolute; left:50%; top:50%; width: min(88vw, 78vh * 1.67); height:auto;
+      aspect-ratio: 3.05 / 1.83; z-index:5; pointer-events:none; overflow:visible;
+      transform-style:preserve-3d; translate:-50% -50%; will-change:transform;
+      --accent:#91a8bd; --accent-soft:rgba(145,168,189,.2);
+    }
     .chapter-copy {
-      position: absolute; left: clamp(24px,7.2vw,108px); bottom: clamp(52px,10vh,112px);
-      width: min(31vw,390px); min-width: 250px; z-index: 7;
-      opacity: 0; transform-style: preserve-3d; transform: translate3d(0,22px,-80px) rotateY(8deg);
-      will-change: transform, opacity; color: var(--paper);
+      position:absolute; left:4.5%; bottom:7%; width:min(42%,430px); min-width:0;
+      opacity:0; transform-style:preserve-3d; transform:translate3d(0,20px,-60px) rotateY(7deg);
+      will-change:transform,opacity; color:var(--paper);
     }
     .chapter-kicker {
       display:flex; align-items:center; gap:10px; margin-bottom: 17px;
@@ -110,18 +115,33 @@
     }
     .chapter-kicker:before { content:""; width:25px; height:1px; background:var(--accent); opacity:.8; }
     .chapter-jp {
-      margin:0 0 8px; font: 400 clamp(27px,3.4vw,46px)/1.35 var(--jp);
+      margin:0 0 8px; font:400 clamp(26px,3.1vw,43px)/1.45 var(--jp);
       letter-spacing:.13em; color:#f5f2eb; text-shadow:0 0 34px var(--accent-soft);
-      white-space:nowrap;
+      white-space:normal; text-wrap:pretty;
     }
     .chapter-title {
       margin:0; font:300 clamp(10px,1.05vw,13px)/1.7 var(--sans);
       letter-spacing:.24em; text-transform:uppercase; color:rgba(243,240,233,.88);
     }
     .chapter-description {
-      margin:13px 0 0; max-width:290px; color:rgba(243,240,233,.5);
+      margin:13px 0 0; max-width:290px; color:rgba(243,240,233,.58);
       font:300 10px/1.9 var(--sans); letter-spacing:.055em;
     }
+    .world-whisper,.world-kanji,.world-coordinate,.world-poem {
+      position:absolute; color:rgba(243,240,233,.68); pointer-events:none;
+      text-shadow:0 0 24px var(--accent-soft); transform-style:preserve-3d;
+    }
+    .world-whisper { right:5%; top:13%; width:27%; text-align:right; font:9px/2 var(--mono); letter-spacing:.13em; }
+    .world-whisper strong { display:block; color:var(--accent); font:400 clamp(17px,2vw,25px)/1.7 var(--jp); letter-spacing:.18em; }
+    .world-kanji { left:5%; top:12%; writing-mode:vertical-rl; font:400 clamp(17px,2vw,25px)/1.8 var(--jp); letter-spacing:.25em; color:var(--accent); opacity:.86; }
+    .world-coordinate { right:5%; bottom:10%; font:8px/1.8 var(--mono); letter-spacing:.16em; text-align:right; color:rgba(243,240,233,.42); }
+    .world-poem { left:49%; top:15%; max-width:25%; font:400 clamp(10px,1.1vw,14px)/2.1 var(--jp); letter-spacing:.13em; color:rgba(243,240,233,.56); }
+    .chapter-index {
+      position:absolute; right:4.5%; bottom:8%; z-index:7; display:flex; align-items:flex-end; gap:10px;
+      color:rgba(243,240,233,.7); font:10px/1 var(--mono); letter-spacing:.12em;
+    }
+    .chapter-index strong { color:var(--paper); font-size:25px; font-weight:300; letter-spacing:-.06em; }
+    .chapter-index i { width:34px; height:1px; margin-bottom:4px; background:var(--accent); opacity:.75; }
     .chapter-index {
       position:absolute; right:clamp(24px,7.2vw,108px); bottom:clamp(56px,10.5vh,118px);
       z-index:7; display:flex; align-items:flex-end; gap:10px;
@@ -129,17 +149,6 @@
     }
     .chapter-index strong { color:var(--paper); font-size:25px; font-weight:300; letter-spacing:-.06em; }
     .chapter-index i { width:34px; height:1px; margin-bottom:4px; background:var(--accent); opacity:.75; }
-    .orbit-type {
-      position:absolute; left:50%; top:50%; width:min(76vw,740px); aspect-ratio:1;
-      transform:translate(-50%,-50%) rotateX(67deg) rotateZ(-12deg);
-      transform-style:preserve-3d; opacity:.52; z-index:3; will-change:transform;
-      filter:drop-shadow(0 0 14px var(--accent-soft));
-    }
-    .orbit-type svg { width:100%; height:100%; overflow:visible; }
-    .orbit-type text {
-      fill:rgba(243,240,233,.7); font:9px var(--mono); letter-spacing:5px;
-    }
-    .orbit-type circle { fill:none; stroke:var(--accent); stroke-width:.55; stroke-dasharray:1 7; opacity:.42; }
     .side-note {
       position:absolute; right:clamp(22px,4.2vw,64px); top:50%; z-index:6;
       writing-mode:vertical-rl; transform:translateY(-50%);
@@ -159,22 +168,26 @@
     @media (max-width:700px) {
       .brand-lockup { top:22px; left:20px; }
       .edition { top:25px; right:20px; font-size:8px; }
-      .chapter-copy { left:23px; bottom:68px; width:76vw; min-width:0; }
-      .chapter-jp { font-size:29px; }
-      .chapter-title { font-size:9px; letter-spacing:.18em; }
-      .chapter-description { max-width:230px; font-size:9px; }
-      .chapter-index { right:22px; bottom:70px; gap:6px; }
-      .chapter-index strong { font-size:20px; }
-      .chapter-index i { width:17px; }
-      .orbit-type { width:108vw; opacity:.3; }
+      #image-world { width:88vw; }
+      .chapter-copy { left:4%; bottom:6%; width:65%; }
+      .chapter-jp { font-size:clamp(21px,5vw,30px); }
+      .chapter-title { font-size:8px; letter-spacing:.16em; }
+      .chapter-description { max-width:210px; font-size:8px; }
+      .chapter-index { right:4%; bottom:7%; gap:6px; }
+      .chapter-index strong { font-size:19px; }
+      .chapter-index i { width:15px; }
+      .world-whisper { right:3%; top:10%; width:32%; font-size:7px; }
+      .world-kanji { left:3%; top:9%; font-size:17px; }
+      .world-poem { left:48%; top:12%; max-width:29%; font-size:9px; }
+      .world-coordinate { right:3%; bottom:5%; font-size:7px; }
       .side-note { right:13px; font-size:7px; }
       .chapter-progress { left:21px; bottom:27px; }
     }
     @media (max-height:560px) and (orientation:landscape) {
-      .chapter-copy { bottom:38px; }
-      .chapter-index { bottom:42px; }
+      .chapter-copy { bottom:5%; }
+      .chapter-index { bottom:5%; }
       .chapter-description { display:none; }
-      .orbit-type { width:58vw; }
+      .world-poem { display:none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -194,38 +207,52 @@
     <div class="editorial-world" aria-hidden="true">
       <div class="brand-lockup"><span class="brand-mark">重</span><span>KASANE <span class="brand-sub">/ VISUAL STUDIES</span></span></div>
       <div class="edition">光と形のあいだ<span>BETWEEN LIGHT & FORM</span></div>
-      <div class="orbit-type" id="orbit-type">
-        <svg viewBox="0 0 800 800" role="presentation">
-          <defs><path id="orbit-path" d="M400,400 m-350,0 a350,350 0 1,1 700,0 a350,350 0 1,1 -700,0"/></defs>
-          <circle cx="400" cy="400" r="350"/><circle cx="400" cy="400" r="326"/>
-          <text><textPath href="#orbit-path">KASANE — LAYERS OF LIGHT — FORM IN MOTION — 光と形のあいだ — KASANE — LAYERS OF LIGHT — </textPath></text>
-        </svg>
+      <div id="image-world">
+        <div class="chapter-copy" data-chapter="0">
+          <div class="chapter-kicker">01 / 青の気配 · A study in blue</div>
+          <div class="chapter-jp">風の声を、聴く。</div>
+          <div class="chapter-title">Listen to the voice of the wind</div>
+          <div class="chapter-description">A quiet spirit of blue drifts through the hush. Even the smallest breeze carries a story.</div>
+        </div>
+        <div class="world-kanji" data-chapter="0">青い夢<br>静かな森</div>
+        <div class="world-whisper" data-chapter="0"><strong>風の記憶</strong>Where the sky rests<br>and the quiet begins.</div>
+        <div class="world-poem" data-chapter="0">木漏れ日の中に<br>小さな奇跡が眠る</div>
+        <div class="world-coordinate" data-chapter="0">FIELD NOTE 001<br>THE BLUE HOUR / 風景</div>
+
+        <div class="chapter-copy" data-chapter="1">
+          <div class="chapter-kicker">02 / 琥珀の記憶 · Amber memory</div>
+          <div class="chapter-jp">夕暮れは、夢の入口。</div>
+          <div class="chapter-title">Dusk is the doorway to a dream</div>
+          <div class="chapter-description">A little warmth remains in the fading light, like a half-remembered summer evening.</div>
+        </div>
+        <div class="world-kanji" data-chapter="1">夕焼け<br>遠い夏</div>
+        <div class="world-whisper" data-chapter="1"><strong>光のかけら</strong>Golden dust<br>in a sleeping world.</div>
+        <div class="world-poem" data-chapter="1">帰り道の空に<br>昨日の夢が浮かぶ</div>
+        <div class="world-coordinate" data-chapter="1">FIELD NOTE 002<br>AMBER HOUR / 記憶</div>
+
+        <div class="chapter-copy" data-chapter="2">
+          <div class="chapter-kicker">03 / 火の気配 · A living contrast</div>
+          <div class="chapter-jp">心に、小さな灯を。</div>
+          <div class="chapter-title">Keep a small light in your heart</div>
+          <div class="chapter-description">A bright wandering presence crosses the dark, leaving a trail of warmth and wonder.</div>
+        </div>
+        <div class="world-kanji" data-chapter="2">朱の風<br>命の灯</div>
+        <div class="world-whisper" data-chapter="2"><strong>小さな冒険</strong>Follow the glow<br>beyond the familiar.</div>
+        <div class="world-poem" data-chapter="2">知らない道の先に<br>新しい空が待っている</div>
+        <div class="world-coordinate" data-chapter="2">FIELD NOTE 003<br>VERMILION PATH / 旅</div>
+
+        <div class="chapter-copy" data-chapter="3">
+          <div class="chapter-kicker">04 / 形の余韻 · Beyond the form</div>
+          <div class="chapter-jp">すべては、星になる。</div>
+          <div class="chapter-title">Everything becomes a star</div>
+          <div class="chapter-description">Fragments of a passing world gather into a new constellation, then become a memory of their own.</div>
+        </div>
+        <div class="world-kanji" data-chapter="3">星の庭<br>夢のあと</div>
+        <div class="world-whisper" data-chapter="3"><strong>星屑の物語</strong>Every ending<br>opens another sky.</div>
+        <div class="world-poem" data-chapter="3">夜空の向こうに<br>まだ見ぬ世界がある</div>
+        <div class="world-coordinate" data-chapter="3">FIELD NOTE 004<br>AFTER THE LIGHT / 星</div>
+        <div class="chapter-index"><strong id="chapter-number">01</strong><i></i><span>04</span></div>
       </div>
-      <div class="chapter-copy" data-chapter="0">
-        <div class="chapter-kicker">01 / A study in blue</div>
-        <div class="chapter-jp">静けさの輪郭</div>
-        <div class="chapter-title">The contour of stillness</div>
-        <div class="chapter-description">A quiet figure emerges from the blue — where presence is felt before it is seen.</div>
-      </div>
-      <div class="chapter-copy" data-chapter="1">
-        <div class="chapter-kicker">02 / Amber memory</div>
-        <div class="chapter-jp">記憶の色彩</div>
-        <div class="chapter-title">Colour of a memory</div>
-        <div class="chapter-description">Warmth gathers in the space between light and shadow, like a memory returning.</div>
-      </div>
-      <div class="chapter-copy" data-chapter="2">
-        <div class="chapter-kicker">03 / A living contrast</div>
-        <div class="chapter-jp">余白に宿る色</div>
-        <div class="chapter-title">Colour within the void</div>
-        <div class="chapter-description">A vivid silhouette moves through negative space — a balance of energy and restraint.</div>
-      </div>
-      <div class="chapter-copy" data-chapter="3">
-        <div class="chapter-kicker">04 / Beyond the form</div>
-        <div class="chapter-jp">かたちの余韻</div>
-        <div class="chapter-title">An afterimage of form</div>
-        <div class="chapter-description">Fragments settle into a new geometry, leaving only the echo of what was.</div>
-      </div>
-      <div class="chapter-index"><strong id="chapter-number">01</strong><i></i><span>04</span></div>
       <div class="side-note"><b>重ね</b> &nbsp; LAYERS / 余韻</div>
       <div class="chapter-progress"><span id="chapter-progress-fill"></span></div>
       <div class="editorial-grain"></div>
@@ -507,6 +534,8 @@
           motion.scale = scale;
           particles.scale.setScalar(scale);
           renderer.setSize(width, height, false);
+          const focalLength = height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)));
+          editorialWorld.style.perspective = focalLength + "px";
           uniforms.uPointSize.value = Math.max(1.45, Math.min(2.35, width / 720)) * renderer.getPixelRatio();
         }
 
@@ -673,6 +702,25 @@
           particles.rotation.z += (motion.roll - particles.rotation.z) * transformEase;
           particles.scale.setScalar(particles.scale.x + (motion.scale - particles.scale.x) * transformEase);
 
+          // The editorial layer is a second view of the same image plane.
+          // It inherits the particle plane's position, tilt, scale and shader zoom,
+          // including the exact zoom focus, so typography never floats in screen space.
+          const worldViewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
+          const worldViewWidth = worldViewHeight * camera.aspect;
+          const pixelsPerWorldX = window.innerWidth / worldViewWidth;
+          const pixelsPerWorldY = window.innerHeight / worldViewHeight;
+          imageWorld.style.width = (3.05 * motion.scale * pixelsPerWorldX) + "px";
+          imageWorld.style.height = (1.83 * motion.scale * pixelsPerWorldY) + "px";
+          imageWorld.style.transformOrigin =
+            (uniforms.uFocusX.value * 100) + "% " + ((1 - uniforms.uFocusY.value) * 100) + "%";
+          imageWorld.style.transform =
+            "translate3d(" + (particles.position.x * pixelsPerWorldX) + "px," +
+            (-particles.position.y * pixelsPerWorldY) + "px,0) " +
+            "rotateX(" + particles.rotation.x + "rad) " +
+            "rotateY(" + particles.rotation.y + "rad) " +
+            "rotateZ(" + particles.rotation.z + "rad) " +
+            "scale(" + uniforms.uZoom.value + ")";
+
           uniforms.uPointerVelocity.value.set(pointer.smoothVelocityX * 0.22, -pointer.smoothVelocityY * 0.22);
           // Resolve the pointer against the transformed particle plane. This
           // includes camera perspective, group translation, rotation and scale.
@@ -721,7 +769,8 @@
           const chapterCopies = [...document.querySelectorAll(".chapter-copy")];
           const chapterNumber = document.querySelector("#chapter-number");
           const progressFill = document.querySelector("#chapter-progress-fill");
-          const orbitType = document.querySelector("#orbit-type");
+          const imageWorld = document.querySelector("#image-world");
+          const editorialWorld = document.querySelector(".editorial-world");
           const chapterPalettes = [
             { accent:"#91a8bd", soft:"rgba(145,168,189,.2)" },
             { accent:"#d5a06b", soft:"rgba(213,160,107,.2)" },
@@ -787,7 +836,7 @@
             sequence.to(copy, { autoAlpha:1, y:0, z:0, rotateY:0, duration:1.15, ease:"power2.out" }, index === 0 ? 0 : start - .16);
             if (index === 0) sequence.set(copy, { autoAlpha:1 }, 0);
           });
-          sequence.to(orbitType, { rotationZ: 22, rotationX: 62, duration: chapterDuration * 4, ease:"none" }, 0);
+          // Every word belongs to its artwork and inherits the same camera move.
 
 
           // Begin with the first image fully framed and ready to explore.
