@@ -2,6 +2,9 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 
+const { spawnSync } = require("node:child_process");
+const os = require("node:os");
+
 const root = path.join(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const deploy = fs.readFileSync(path.join(root, "../.github/workflows/kasane-deploy.yml"), "utf8");
@@ -18,9 +21,9 @@ assert.match(html, /float imageBlend = smoothstep\(0\.02, 0\.98, uProgress\)/);
 assert.ok(html.includes("vec3 focusPosition = vec3((uFocusX - 0.5) * 3.05, (uFocusY - 0.5) * 1.83, 0.0)"));
 assert.ok(html.includes("- focusPosition * (uZoom - 1.0)"));
 assert.match(html, /vec3 destination = mix\(portalSeed, portalOpen/);
-assert.ok(html.includes("const chapterZoom = 1.32"));
-assert.match(html, /const chapterDuration = 5\.7/);
-assert.ok(html.includes("const zoomInDuration = 2.05"));
+assert.ok(html.includes("const chapterZoom = 2.35"));
+assert.match(html, /const chapterDuration = 6\.5/);
+assert.ok(html.includes("const zoomInDuration = 2.75"));
 assert.ok(html.includes("const zoomOutDuration = 3.55"));
 assert.ok(html.includes("duration: 1.25"));
 assert.ok(html.includes("duration: 2.55"));
@@ -48,7 +51,13 @@ assert.match(html, /cursor-orbit/);
 assert.doesNotMatch(html, /cursor-orbit::after/);
 assert.doesNotMatch(html, /focusPull/);
 assert.match(html, /cursor-core/);
-assert.match(html, /vec3 portalOpen = basePosition/);
+assert.match(html, /vec3 portalOpen = zoomPosition/);
+assert.doesNotMatch(html, /vec3 portalOpen = basePosition/);
+assert.match(html, /const zoomOutAt = nextAt - zoomOutDuration/);
+assert.match(html, /duration: zoomOutDuration,[\s\S]*?\}, zoomOutAt\)/);
+assert.match(html, /const finalZoomOutAt = finalChapterAt \+ chapterDuration - zoomOutDuration/);
+assert.match(html, /duration: zoomOutDuration,[\s\S]*?\}, finalZoomOutAt\)/);
+assert.match(html, /duration: 2\.1,[\s\S]*?chapterAt \+ 0\.12/);
 assert.ok(html.includes("vec3 portalSeed = cursorAnchor + basePosition * 0.22"));
 assert.match(html, /const zoomingImage = uniforms\.uZoom\.value > 1\.015/);
 assert.match(html, /uniforms\.uFocusX\.value = THREE\.MathUtils\.clamp\(0\.5 \+ pointer\.worldX \/ 3\.05/);
@@ -101,5 +110,16 @@ assert.doesNotMatch(html, /touchstart|touchmove/);
 assert.match(html, /prefers-reduced-motion/);
 assert.doesNotMatch(html, /<h[1-6]\b|<p\b|<button\b|Hello World/i);
 assert.match(deploy, /cp -R photos public\/photos/);
+
+const moduleScript = html.match(/<script type="module">([\\s\\S]*?)<\\/script>/);
+assert.ok(moduleScript, "Missing interactive module script");
+const temporaryModule = path.join(os.tmpdir(), `kasane-module-${process.pid}.mjs`);
+try {
+  fs.writeFileSync(temporaryModule, moduleScript[1]);
+  const syntax = spawnSync(process.execPath, ["--check", temporaryModule], { encoding: "utf8" });
+  assert.equal(syntax.status, 0, `Invalid module syntax:\\n${syntax.stderr || syntax.stdout}`);
+} finally {
+  fs.rmSync(temporaryModule, { force: true });
+}
 
 console.log("KASANE cinematic particle sequence smoke test passed.");
