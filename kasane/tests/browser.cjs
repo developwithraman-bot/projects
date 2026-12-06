@@ -44,6 +44,13 @@ const server = http.createServer((req, res) => {
       assert.equal(await page.locator("#recenter-view").count(), 0, device.name + ": obsolete RECENTER button must be removed");
       assert.equal(await page.getByText("DOUBLE TAP TO RECENTER", { exact:true }).count(), 1, device.name + ": double-tap hint missing");
       assert.equal(await page.locator("#theme-toggle").isVisible(), true, device.name + ": theme toggle missing");
+      const finalArtworkAspect = await page.evaluate(async () => {
+        const image = new Image();
+        image.src = "./photos/escultura-orbital-v20261005.webp";
+        await image.decode();
+        return image.naturalWidth / image.naturalHeight;
+      });
+      assert.ok(finalArtworkAspect > 1.15, device.name + ": page four artwork must be landscape, got aspect " + finalArtworkAspect.toFixed(3));
       if (!device.isMobile) {
         const jpLine = page.locator('.chapter-copy[data-chapter="0"] .chapter-jp');
         const restingSpacing = await jpLine.evaluate(el => getComputedStyle(el).letterSpacing);
