@@ -643,6 +643,9 @@
         return value && value.version === 3 ? value : null;
       } catch { return null; }
     })();
+    const restoredGestureZoom = Number.isFinite(savedExperienceState?.zoom)
+      ? THREE.MathUtils.clamp(savedExperienceState.zoom, 1, 3.6) : 1;
+    const gestureZoom = { value:restoredGestureZoom, target:restoredGestureZoom };
     try { history.scrollRestoration = "manual"; window.scrollTo(0, 0); } catch {}
 
     const imagePaths = [
@@ -1144,10 +1147,6 @@
           panY: Number.isFinite(savedExperienceState?.panY) ? THREE.MathUtils.clamp(savedExperienceState.panY, -1.5, 1.5) : 0,
           localPositionDirty: true
         };
-        if (Number.isFinite(savedExperienceState?.zoom)) {
-          gestureZoom.value = THREE.MathUtils.clamp(savedExperienceState.zoom, 1, 3.6);
-          gestureZoom.target = gestureZoom.value;
-        }
         let lastExperienceSave = 0;
         let experienceTrigger = null;
         function persistExperienceState(force = false, progressOverride = null) {
@@ -1180,7 +1179,6 @@
         }
         const clock = new THREE.Clock();
         let modeRequestId = 0;
-        const gestureZoom = { value: 1, target: 1 };
         const touchPointers = new Map();
         const renderModeState = { blend: 0 };
         let renderModeTarget = 0;
