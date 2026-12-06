@@ -102,7 +102,6 @@
       position:absolute; left:50%; top:50%; width: min(88vw, 78vh * 1.67); height:auto;
       aspect-ratio: 3.05 / 1.83; z-index:5; pointer-events:none; overflow:visible;
       transform-style:preserve-3d; translate:-50% -50%; will-change:transform;
-      --accent:#91a8bd; --accent-soft:rgba(145,168,189,.2);
     }
     .chapter-copy {
       position:absolute; left:4.5%; bottom:7%; width:min(42%,430px); min-width:0;
@@ -142,15 +141,8 @@
     }
     .chapter-index strong { color:var(--paper); font-size:25px; font-weight:300; letter-spacing:-.06em; }
     .chapter-index i { width:34px; height:1px; margin-bottom:4px; background:var(--accent); opacity:.75; }
-    .chapter-index {
-      position:absolute; right:clamp(24px,7.2vw,108px); bottom:clamp(56px,10.5vh,118px);
-      z-index:7; display:flex; align-items:flex-end; gap:10px;
-      color:rgba(243,240,233,.7); font:10px/1 var(--mono); letter-spacing:.12em;
-    }
-    .chapter-index strong { color:var(--paper); font-size:25px; font-weight:300; letter-spacing:-.06em; }
-    .chapter-index i { width:34px; height:1px; margin-bottom:4px; background:var(--accent); opacity:.75; }
     .side-note {
-      position:absolute; right:clamp(22px,4.2vw,64px); top:50%; z-index:6;
+      position:absolute; right:1%; top:48%; z-index:6;
       writing-mode:vertical-rl; transform:translateY(-50%);
       color:rgba(243,240,233,.38); font:8px/1 var(--mono); letter-spacing:.24em;
     }
@@ -180,7 +172,7 @@
       .world-kanji { left:3%; top:9%; font-size:17px; }
       .world-poem { left:48%; top:12%; max-width:29%; font-size:9px; }
       .world-coordinate { right:3%; bottom:5%; font-size:7px; }
-      .side-note { right:13px; font-size:7px; }
+      .side-note { right:0; font-size:6px; }
       .chapter-progress { left:21px; bottom:27px; }
     }
     @media (max-height:560px) and (orientation:landscape) {
@@ -252,8 +244,8 @@
         <div class="world-poem" data-chapter="3">夜空の向こうに<br>まだ見ぬ世界がある</div>
         <div class="world-coordinate" data-chapter="3">FIELD NOTE 004<br>AFTER THE LIGHT / 星</div>
         <div class="chapter-index"><strong id="chapter-number">01</strong><i></i><span>04</span></div>
+        <div class="side-note"><b>重ね</b> &nbsp; LAYERS / 余韻</div>
       </div>
-      <div class="side-note"><b>重ね</b> &nbsp; LAYERS / 余韻</div>
       <div class="chapter-progress"><span id="chapter-progress-fill"></span></div>
       <div class="editorial-grain"></div>
     </div>
