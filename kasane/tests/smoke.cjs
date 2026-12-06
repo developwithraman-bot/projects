@@ -46,6 +46,13 @@ assert.ok(html.includes('renderMode === "particles" || modeTransitioning || unif
 assert.ok(html.includes("04 / ORBITAL STUDY"), "Final chapter copy must describe the landscape artwork");
 assert.match(html, /A Form in Quiet Motion/);
 assert.match(html, /escultura-orbital-v20261005/);
+assert.match(html, /id="particle-stat"/, "Particle field count should have a dedicated display");
+assert.match(html, /id="particle-count"/, "Particle count should be populated from generated geometry");
+assert.match(html, /const particleCount = geometry\.attributes\.position\.count/, "Display the actual generated point count");
+assert.match(html, /particleCount\.toLocaleString\("en-US"\)/, "Format the particle count for legibility");
+assert.match(html, /PARTICLES GENERATED/);
+assert.match(html, /\.particle-stat \{[\s\S]*?right:clamp\(34px,5\.2vw,76px\); top:49%/);
+assert.match(html, /\.particle-stat \{\s*display:none !important; \}/, "Keep the particle count clear of compact landscape controls");
 assert.match(html, /THREE\.Points/);
 assert.match(html, /ShaderMaterial/);
 assert.match(html, /PerspectiveCamera/);
