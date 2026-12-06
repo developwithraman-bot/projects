@@ -26,6 +26,8 @@ assert.match(html, /position\.xy \+= flow \* cursorField/);
 assert.match(html, /float ripple = sin\(cursorDistance \* 34\.0 - uTime \* 2\.1\)/);
 assert.match(html, /uPointerVelocityX/);
 assert.match(html, /uPointerVelocityY/);
+assert.match(html, /id="custom-cursor"/);
+assert.match(html, /cursor-pressed/);
 assert.match(html, /const grid = isMobile \? \{ x: 190, y: 114 \}/);
 assert.match(html, /pixelRatioCap = isMobile \? 1\.2 : 1\.6/);
 assert.match(html, /if \(window\.Lenis && !isMobile\)/);
