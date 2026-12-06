@@ -210,7 +210,7 @@ assert.match(html, /const pixelRatioCap = isMobile \? 0\.84 : 1\.15/);
 assert.match(html, /const mobileTextureMaxEdge = 1024/);
 assert.match(html, /texture\.image = resizedImage/);
 assert.match(html, /texture\.needsUpdate = true/);
-assert.match(html, /const grid = isMobile \\? \\{ x: 144, y: 86 \} : \\{ x: 306, y: 184 \}/);
+assert.match(html, /const grid = isMobile \? \{ x: 144, y: 86 \} : \{ x: 306, y: 184 \}/);
 assert.match(html, /spatialRoutes = \[/);
 assert.match(html, /travelX:routeX, travelY:routeY/);
 assert.match(html, /#work-\(0\[1-4\]\)/);
