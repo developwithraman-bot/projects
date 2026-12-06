@@ -238,7 +238,7 @@
             // Each incoming image first exists as a compact portal centred at the
             // actual screen-space cursor, then unfolds into the focused image-space.
             vec3 cursorAnchor = vec3(uCursorX, uCursorY, 0.0);
-            vec3 portalSeed = cursorAnchor + basePosition * 0.115;
+            vec3 portalSeed = cursorAnchor + basePosition * 0.22;
             vec3 portalOpen = basePosition;
             vec3 destination = mix(portalSeed, portalOpen, smoothstep(0.0, 1.0, uPortal));
             vec2 randomDirection = hash22(uv + 0.37) - 0.5;
@@ -333,7 +333,7 @@
           camera.updateProjectionMatrix();
           const viewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
           const viewWidth = viewHeight * aspect;
-          const scale = Math.min(1.04, 0.88 * viewWidth / 3.05, 0.78 * viewHeight / 1.83);
+          const scale = Math.min(0.92 * viewWidth / 3.05, 0.88 * viewHeight / 1.83);
           motion.scale = scale;
           particles.scale.setScalar(scale);
           renderer.setSize(width, height, false);
@@ -370,6 +370,7 @@
           pointer.worldY = (pointer.y * (viewHeight * 0.5) - particles.position.y) / motion.scale;
         }
         const clock = new THREE.Clock();
+        let portalWasOpening = false;
         // Pointer movement only updates the focal point and local distortion.
         // It never detaches particles into a separate orbit animation.
         window.addEventListener("pointermove", (event) => {
@@ -428,34 +429,24 @@
           pointer.worldX = (pointer.x * viewWidth * 0.5 - particles.position.x) / motion.scale;
           pointer.worldY = (pointer.y * viewHeight * 0.5 - particles.position.y) / motion.scale;
 
-          // Test against the currently zoomed image bounds, including the subtle frame offset.
-          // The focal point stays pinned while the cursor is over the image,
-          // even when the image is enlarged and offset from page centre.
-          const zoom = uniforms.uZoom.value;
-          const halfImageX = (3.05 * motion.scale) / viewWidth;
-          const halfImageY = (1.83 * motion.scale) / viewHeight;
-          const imageCenterX = (particles.position.x * 2 / viewWidth)
-            - (uniforms.uFocusX.value - 0.5) * 2 * halfImageX * (zoom - 1.0);
-          const imageCenterY = (particles.position.y * 2 / viewHeight)
-            - (uniforms.uFocusY.value - 0.5) * 2 * halfImageY * (zoom - 1.0);
-          const overImage = pointer.overCanvas
-            && Math.abs(pointer.x - imageCenterX) <= halfImageX * zoom
-            && Math.abs(pointer.y - imageCenterY) <= halfImageY * zoom;
-          // Invert the live zoom/offset transform so the exact pixel beneath the
-          // cursor remains pinned there throughout the entire zoom.
-          const focusU = THREE.MathUtils.clamp(
-            0.5 + (pointer.x - imageCenterX) / (2 * halfImageX * zoom), 0.02, 0.98
-          );
-          const focusV = THREE.MathUtils.clamp(
-            0.5 + (pointer.y - imageCenterY) / (2 * halfImageY * zoom), 0.02, 0.98
-          );
-          const focusEase = overImage ? 0.032 : 0.007;
-          uniforms.uFocusX.value += ((overImage ? focusU : 0.5) - uniforms.uFocusX.value) * focusEase;
-          uniforms.uFocusY.value += ((overImage ? focusV : 0.5) - uniforms.uFocusY.value) * focusEase;
+          // Zoom remains centred on the image. The cursor chooses a portal's
+          // starting point, but it does not pull the image around while zooming.
+          const focusEase = 1.0 - Math.exp(-2.4 * frameDelta);
+          uniforms.uFocusX.value += (0.5 - uniforms.uFocusX.value) * focusEase;
+          uniforms.uFocusY.value += (0.5 - uniforms.uFocusY.value) * focusEase;
 
-          const portalEase = 1.0 - Math.exp(-7.0 * frameDelta);
-          uniforms.uCursorX.value += (pointer.worldX - uniforms.uCursorX.value) * portalEase;
-          uniforms.uCursorY.value += (pointer.worldY - uniforms.uCursorY.value) * portalEase;
+          // Latch the cursor position once when a portal opens. Keep that origin
+          // still for the whole unfold, then release it after the image is formed.
+          const portalOpening = uniforms.uPortal.value < 0.995;
+          if (portalOpening && !portalWasOpening) {
+            uniforms.uCursorX.value = pointer.worldX;
+            uniforms.uCursorY.value = pointer.worldY;
+          } else if (!portalOpening) {
+            const portalEase = 1.0 - Math.exp(-4.8 * frameDelta);
+            uniforms.uCursorX.value += (pointer.worldX - uniforms.uCursorX.value) * portalEase;
+            uniforms.uCursorY.value += (pointer.worldY - uniforms.uCursorY.value) * portalEase;
+          }
+          portalWasOpening = portalOpening;
           // Velocity-driven parallax: the image leans against the cursor sweep,
           // with a small capped angle and a damped return to the scroll pose.
           const cursorTiltY = THREE.MathUtils.clamp(-pointer.smoothVelocityX * 0.082, -0.105, 0.105);
@@ -479,7 +470,7 @@
               trigger: "#experience",
               start: "top top",
               end: () => `+=${Math.round(window.innerHeight * (isMobile ? 9.5 : 8.5))}`,
-              scrub: isMobile ? 1.25 : 1.9,
+              scrub: isMobile ? 1.5 : 2.2,
               pin: true,
               anticipatePin: isMobile ? 0 : 1,
               pinType: isMobile ? "fixed" : undefined,
@@ -490,7 +481,7 @@
           // Four chapters, each with its own local zoom range. A transition is a
           // reversible portal: the next image appears compactly under the cursor,
           // unfolds into the frame, then becomes the next world to explore.
-          const chapterZoom = 3.0;
+          const chapterZoom = 2.35;
           const transitionDuration = 3.35;
           const chapterDuration = 5.7;
 
@@ -510,7 +501,7 @@
             // to the complete current image, not to the opening image.
             sequence.to(uniforms.uZoom, {
               value: chapterZoom,
-              duration: 2.85,
+              duration: 3.35,
               ease: "sine.inOut"
             }, chapterAt + 0.08);
 
