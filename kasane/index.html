@@ -1429,7 +1429,10 @@
           function getChapterProgress(time, index, totalDuration) {
             const start = getChapterStart(index);
             const end = getChapterEnd(index, totalDuration);
-            return Math.max(0, Math.min(1, (time - start) / Math.max(0.001, end - start)));
+            const progress = Math.max(0, Math.min(1, (time - start) / Math.max(0.001, end - start)));
+            if (progress < 0.000001) return 0;
+            if (progress > 0.999999) return 1;
+            return progress;
           }
 
           const sequence = gsap.timeline({
