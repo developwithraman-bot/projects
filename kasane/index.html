@@ -781,6 +781,7 @@
             textPaletteFromIndex = fromIndex;
             textPaletteToIndex = toIndex;
           }
+          // A restrained exponential follow keeps the palette fluid without trailing a full chapter behind.
           const paletteEase = 1 - Math.exp(-2.15 * Math.min(frameDelta, 0.05));
           textPaletteBlend += (imageBlend - textPaletteBlend) * paletteEase;
           if (syncArtworkTextPalette) {
