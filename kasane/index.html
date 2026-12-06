@@ -112,7 +112,9 @@
           uTime: { value: 0 },
           uPointSize: { value: 2.15 },
           uPointerX: { value: 0 },
-          uPointerY: { value: 0 }
+          uPointerY: { value: 0 },
+          uPointerU: { value: 0.5 },
+          uPointerV: { value: 0.5 }
         };
 
         const vertexShader = `
@@ -130,6 +132,8 @@
           uniform float uPointSize;
           uniform float uPointerX;
           uniform float uPointerY;
+          uniform float uPointerU;
+          uniform float uPointerV;
           uniform sampler2D uTex0;
           uniform sampler2D uTex1;
           uniform sampler2D uTex2;
@@ -223,6 +227,16 @@
             // Scatter is a restrained pulse, not an independently animated state.
             float cloudEnvelope = sin(imageBlend * 3.14159265) * 0.12;
             vec3 position = mix(zoomPosition, destination, imageBlend) + cloud * cloudEnvelope;
+            // Cursor field: particles gently push away from the pointer and curl around it,
+            // recreating the tactile Parallax-style response without disturbing the image.
+            vec2 cursorDelta = (uv - vec2(uPointerU, uPointerV)) * vec2(1.0, 0.72);
+            float cursorDistance = length(cursorDelta);
+            float cursorField = exp(-cursorDistance * 24.0);
+            vec2 cursorDirection = cursorDelta / max(cursorDistance, 0.001);
+            vec2 cursorTangent = vec2(-cursorDirection.y, cursorDirection.x);
+            position.xy += (cursorDirection * 0.105 + cursorTangent * 0.018) * cursorField;
+            position.z += cursorField * 0.105;
+
             position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.018;
             position.z += sin(uv.x * 18.0 + uTime * 0.22) * cos(uv.y * 13.0) * 0.012;
             position.z += arm * 0.045;
@@ -338,14 +352,20 @@
           pointer.velocityY *= 0.88;
           pointer.smoothVelocityX += (pointer.velocityX - pointer.smoothVelocityX) * 0.16;
           pointer.smoothVelocityY += (pointer.velocityY - pointer.smoothVelocityY) * 0.16;
-          uniforms.uFocusX.value += (pointer.u - uniforms.uFocusX.value) * 0.055;
-          uniforms.uFocusY.value += (pointer.v - uniforms.uFocusY.value) * 0.055;
+          // Reduce cursor-driven framing travel slightly; the pointer still leads the
+          // focus, but the image feels calmer and less twitchy.
+          const focusU = 0.5 + (pointer.u - 0.5) * 0.84;
+          const focusV = 0.5 + (pointer.v - 0.5) * 0.84;
+          uniforms.uFocusX.value += (focusU - uniforms.uFocusX.value) * 0.04;
+          uniforms.uFocusY.value += (focusV - uniforms.uFocusY.value) * 0.04;
+          uniforms.uPointerU.value += (pointer.u - uniforms.uPointerU.value) * 0.075;
+          uniforms.uPointerV.value += (pointer.v - uniforms.uPointerV.value) * 0.075;
           uniforms.uCursorX.value += (pointer.worldX - uniforms.uCursorX.value) * 0.065;
           uniforms.uCursorY.value += (pointer.worldY - uniforms.uCursorY.value) * 0.065;
           // Velocity-driven parallax: the image leans against the cursor sweep,
           // with a small capped angle and a damped return to the scroll pose.
-          const cursorTiltY = THREE.MathUtils.clamp(-pointer.smoothVelocityX * 0.038, -0.055, 0.055);
-          const cursorTiltX = THREE.MathUtils.clamp(pointer.smoothVelocityY * 0.026, -0.038, 0.038);
+          const cursorTiltY = THREE.MathUtils.clamp(-pointer.smoothVelocityX * 0.065, -0.085, 0.085);
+          const cursorTiltX = THREE.MathUtils.clamp(pointer.smoothVelocityY * 0.032, -0.05, 0.05);
           particles.rotation.x += (motion.tiltX + cursorTiltX - particles.rotation.x) * 0.055;
           particles.rotation.y += (motion.tiltY + cursorTiltY - particles.rotation.y) * 0.055;
           particles.rotation.z += (motion.roll - particles.rotation.z) * 0.045;
