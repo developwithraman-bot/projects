@@ -162,7 +162,9 @@
             vec3 focusPosition = vec3((uFocusX - 0.5) * 3.05, (uFocusY - 0.5) * 1.83, 0.0);
             vec3 zoomPosition = focusPosition + (basePosition - focusPosition) * uZoom;
 
-            vec3 destination = basePosition;
+            // Incoming images form in the same zoomed world-space as the outgoing image.
+            // Never interpolate back to the unzoomed plane.
+            vec3 destination = zoomPosition;
             vec2 randomDirection = hash22(uv + 0.37) - 0.5;
             vec3 cloud = vec3(randomDirection * vec2(3.3, 2.0), (hash21(uv + 8.4) - 0.5) * 2.8);
             cloud += vec3(uPointerX, uPointerY, 0.0) * 0.035;
@@ -264,8 +266,8 @@
           uniforms.uTime.value = clock.getElapsedTime();
           uniforms.uPointerX.value += (pointer.x - uniforms.uPointerX.value) * 0.035;
           uniforms.uPointerY.value += (pointer.y - uniforms.uPointerY.value) * 0.045;
-          uniforms.uFocusX.value += (pointer.u - uniforms.uFocusX.value) * 0.075;
-          uniforms.uFocusY.value += (pointer.v - uniforms.uFocusY.value) * 0.075;
+          uniforms.uFocusX.value += (pointer.u - uniforms.uFocusX.value) * 0.055;
+          uniforms.uFocusY.value += (pointer.v - uniforms.uFocusY.value) * 0.055;
           particles.rotation.x += (motion.tiltX + pointer.y * 0.035 - particles.rotation.x) * 0.035;
           particles.rotation.y += (motion.tiltY + pointer.x * 0.05 - particles.rotation.y) * 0.035;
           particles.rotation.z += (motion.roll - particles.rotation.z) * 0.035;
@@ -292,13 +294,10 @@
           });
 
           const transitionDuration = 2.6;
-          const focusPoints = [
-            [0.5, 0.5],
-            [0.5, 0.5],
-            [0.5, 0.5]
-          ];
+          // Each chapter travels deeper into one continuous image-space.
+          const zoomDepths = [1.9, 2.55, 3.15];
 
-          focusPoints.forEach((focus, index) => {
+          zoomDepths.forEach((zoomDepth, index) => {
             const at = index * transitionDuration;
             sequence.set(uniforms.uFrom, { value: index }, at);
             sequence.set(uniforms.uTo, { value: index + 1 }, at);
@@ -313,12 +312,12 @@
               ease: "sine.inOut"
             }, at);
 
-            // The push-in is deliberately long and anchored to the live pointer.
+            // Continue forward from the current depth; never reset between images.
             sequence.to(uniforms.uZoom, {
-              value: 2.35,
-              duration: 1.55,
+              value: zoomDepth,
+              duration: 2.05,
               ease: "sine.inOut"
-            }, at);
+            }, at + 0.08);
 
             // A restrained camera orbit adds parallax without turning the frame into a spin.
             sequence.to(motion, {
@@ -341,27 +340,12 @@
               ease: "sine.inOut"
             }, at + 1.08);
 
-            // Let the new frame settle smaller, then release the camera for the next push.
-            // No hard recenter or scale reset: the next image settles into the same camera space.
-            sequence.to(uniforms.uZoom, {
-              value: 1.08,
-              duration: 0.58,
-              ease: "sine.inOut"
-            }, at + 2.02);
-
             sequence.to(uniforms.uScatter, {
               value: 0,
               duration: 0.72,
               ease: "sine.inOut"
             }, at + 1.92);
 
-            sequence.to(motion, {
-              tiltX: index % 2 === 0 ? 0.018 : -0.018,
-              tiltY: index % 2 === 0 ? -0.025 : 0.025,
-              roll: index % 2 === 0 ? -0.004 : 0.004,
-              duration: 0.58,
-              ease: "sine.inOut"
-            }, at + 2.02);
           });
           let lenis = null;
           if (window.Lenis) {
