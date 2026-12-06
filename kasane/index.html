@@ -536,12 +536,7 @@
         left:50% !important; top:53% !important;
         translate:-50% -50%; aspect-ratio:3.05 / 1.83;
       }
-      #image-world::after {
-        content:""; position:absolute; inset:-9px -7px; z-index:2;
-        border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);
-        pointer-events:none; opacity:.62;
-        transition:border-color 520ms cubic-bezier(.22,1,.36,1);
-      }
+      #image-world::after { content:none !important; display:none !important; }
       .chapter-copy {
         top:-39% !important; bottom:auto !important;
         left:5% !important; right:auto !important;
@@ -568,7 +563,7 @@
       }
       @keyframes kasane-caption-hover {
         0%,100% { translate:0 0; }
-        50% { translate:0 -4px; }
+        50% { translate:0 -2px; }
       }
       .chapter-copy .chapter-kicker {
         justify-content:inherit; gap:7px; margin:0 0 6px;
@@ -725,6 +720,53 @@
         line-height:1.08;
       }
       .chapter-copy .chapter-description { display:none; }
+    }
+
+    /* Final mobile composition: clean art edges, light typography depth,
+       and a dedicated upper-side chapter index that never collides with copy. */
+    @media (max-width:700px) {
+      #image-world::after { content:none !important; display:none !important; border:0 !important; }
+      .editorial-world { perspective:none !important; transform-style:flat !important; }
+      .chapter-copy {
+        transform:none !important;
+        filter:none !important;
+        animation:kasane-caption-hover 10s ease-in-out infinite !important;
+        will-change:opacity,translate;
+      }
+      @keyframes kasane-caption-hover {
+        0%,100% { translate:0 0; }
+        50% { translate:0 -2px; }
+      }
+      .editorial-grain { opacity:.035; }
+      .scene-rail {
+        left:12px !important; right:auto !important;
+        top:calc(88px + env(safe-area-inset-top)) !important; bottom:auto !important;
+        display:flex !important; flex-direction:column !important;
+        align-items:flex-start !important; gap:3px !important;
+        padding:5px 4px !important; transform:none !important;
+        border-left:1px solid var(--paper-18);
+        background:linear-gradient(90deg,var(--panel-bg),transparent);
+        -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+      }
+      .scene-rail::before {
+        content:"INDEX" !important; display:block !important; margin:0 0 2px 3px;
+        color:var(--paper-38); font:6px/1 var(--mono); letter-spacing:.13em;
+      }
+      .scene-rail::after {
+        content:"SCROLL" !important; display:block !important; margin:5px 0 0 3px;
+        writing-mode:vertical-rl; color:var(--paper-38);
+        font:6px/1 var(--mono); letter-spacing:.13em;
+      }
+      .scene-rail button {
+        min-width:24px !important; width:25px !important; height:21px !important;
+        padding:0 0 0 5px !important; border-left:1px solid var(--paper-18);
+        text-align:left; font-size:7px; line-height:1;
+      }
+      .scroll-hint { display:none !important; }
+    }
+    @media (max-width:360px) and (orientation:portrait) {
+      .scene-rail { left:7px !important; top:calc(82px + env(safe-area-inset-top)) !important; gap:2px !important; }
+      .scene-rail button { width:22px !important; min-width:22px !important; height:20px !important; }
     }
 
   </style>
@@ -1489,7 +1531,9 @@
             const wrapped = wrapAngle(value);
             const deadZoned = Math.sign(wrapped) * Math.max(0, Math.abs(wrapped) - 0.8);
             const normalized = THREE.MathUtils.clamp(Math.abs(deadZoned) / 28, 0, 1);
-            return Math.sign(deadZoned) * Math.pow(normalized, 1.08) * 0.18;
+            // Keep device tilt as a quiet hint of depth; the zoom and image
+            // transform remain the primary motion language.
+            return Math.sign(deadZoned) * Math.pow(normalized, 1.08) * (isMobile ? 0.045 : 0.09);
           };
           sensorTilt.targetY = sensorResponse(horizontal);
           sensorTilt.targetX = sensorResponse(vertical);
@@ -1860,8 +1904,9 @@
           // like a physical plane staying aligned with the viewer's changing angle.
           // Translation and rotation share the same direction; neither is cursor-locked.
           const cursorPresence = pointer.overCanvas ? 1.0 : 0.0;
-          const cursorTiltY = THREE.MathUtils.clamp(pointer.x * 0.087 * cursorPresence, -0.087, 0.087);
-          const cursorTiltX = THREE.MathUtils.clamp(pointer.y * 0.087 * cursorPresence, -0.087, 0.087);
+          const cursorTiltLimit = isMobile ? 0.012 : 0.035;
+          const cursorTiltY = THREE.MathUtils.clamp(pointer.x * cursorTiltLimit * cursorPresence, -cursorTiltLimit, cursorTiltLimit);
+          const cursorTiltX = THREE.MathUtils.clamp(pointer.y * cursorTiltLimit * cursorPresence, -cursorTiltLimit, cursorTiltLimit);
           const sensorEase = 1.0 - Math.exp(-7.2 * frameDelta);
           sensorTilt.x += (sensorTilt.targetX - sensorTilt.x) * sensorEase;
           sensorTilt.y += (sensorTilt.targetY - sensorTilt.y) * sensorEase;
@@ -2236,7 +2281,7 @@
               trigger: "#experience",
               start: "top top",
               end: () => `+=${Math.round(window.innerHeight * (isMobile ? 8.35 : 8.05))}`,
-              scrub:isMobile ? 0.36 : 0.96,
+              scrub:isMobile ? 0.52 : 0.96,
               pin:true,
               pinSpacing:true,
               anticipatePin:1,
