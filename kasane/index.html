@@ -1028,8 +1028,8 @@
           // Translation and rotation share the same direction; neither is cursor-locked.
           const cursorPresence = pointer.overCanvas ? 1.0 : 0.0;
           const cursorTiltY = THREE.MathUtils.clamp(pointer.x * 0.087 * cursorPresence, -0.087, 0.087);
-          const cursorTiltX = THREE.MathUtils.clamp(pointer.y * 0.030 * cursorPresence, -0.030, 0.030);
-          const transformEase = 1.0 - Math.exp(-2.9 * frameDelta);
+          const cursorTiltX = THREE.MathUtils.clamp(pointer.y * 0.087 * cursorPresence, -0.087, 0.087);
+          const transformEase = 1.0 - Math.exp(-2.55 * frameDelta);
           particles.rotation.x += (motion.tiltX + cursorTiltX - particles.rotation.x) * transformEase;
           particles.rotation.y += (motion.tiltY + cursorTiltY - particles.rotation.y) * transformEase;
           particles.rotation.z += (motion.roll - particles.rotation.z) * transformEase;
@@ -1318,7 +1318,7 @@
               trigger: "#experience",
               start: "top top",
               end: () => `+=${Math.round(window.innerHeight * (isMobile ? 9.5 : 8.5))}`,
-              scrub: isMobile ? 2.0 : 3.0,
+              scrub: isMobile ? 2.15 : 3.25,
               pin: true,
               anticipatePin: isMobile ? 0 : 1,
               pinType: isMobile ? "fixed" : undefined,
