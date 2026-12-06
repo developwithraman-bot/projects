@@ -286,7 +286,7 @@ assert.doesNotMatch(html, /id="zoom-reset"/);
 assert.doesNotMatch(html, /returnToPhotoState/);
 assert.doesNotMatch(html, /photo-mode/);
 assert.match(html, /bottom:calc\(54px \+ env\(safe-area-inset-bottom\)\)/);
-assert.ok(html.includes("top:clamp(82px,11.5vh,104px) !important"), "Mobile text should use the unified safe layout");
+assert.ok(html.includes('top:"-57%"') && html.includes("width:96%"), "Mobile text should use the bounded desktop-matched editorial layout");
 assert.match(html, /chapter-description \{\s*display:block; max-width:30ch/);
 assert.match(html, /pointer\.localPositionDirty/);
 const pointerDownStart = html.indexOf('canvas.addEventListener("pointerdown"');
