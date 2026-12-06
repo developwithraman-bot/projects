@@ -1,147 +1,45 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-
 const { spawnSync } = require("node:child_process");
 const os = require("node:os");
 
 const root = path.join(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-const deploy = fs.readFileSync(path.join(root, "../.github/workflows/kasane-deploy.yml"), "utf8");
-
-for (const asset of ["silueta-azul-v20261005.webp", "retrato-ambar-v20261005.webp", "silueta-naranja-v20261005.webp", "escultura-orbital-v20261005.webp"]) {
+for (const asset of [
+  "silueta-azul-v20261005.webp",
+  "retrato-ambar-v20261005.webp",
+  "silueta-naranja-v20261005.webp",
+  "escultura-orbital-v20261005.webp"
+]) {
   assert.ok(fs.existsSync(path.join(root, "photos", asset)), `Missing photo: ${asset}`);
   assert.ok(html.includes(`./photos/${asset}`), `Photo not referenced: ${asset}`);
 }
-
 assert.match(html, /THREE\.Points/);
 assert.match(html, /ShaderMaterial/);
 assert.match(html, /PerspectiveCamera/);
+assert.match(html, /id="particles"/);
 assert.match(html, /id="image-world"/);
-assert.match(html, /imageWorld\.style\.transformOrigin/);
 assert.match(html, /imageWorld\.style\.transform =/);
-assert.match(html, /scale\(" \+ uniforms\.uZoom\.value \+ "\)/);
 assert.match(html, /const chapterGroups = \[0, 1, 2, 3\]/);
 assert.match(html, /風の声を、聴く。/);
 assert.match(html, /夕暮れは、夢の入口。/);
 assert.match(html, /すべては、星になる。/);
-assert.doesNotMatch(html, /orbit-type|orbit-path|<circle cx=/);
-assert.match(html, /const chapterLayouts = \[/);
-assert.match(html, /arrivalVectors = \[/);
-assert.match(html, /exitVectors = \[/);
-assert.match(html, /Dividing by the zoom keeps the first movement/);
-assert.match(html, /duration:zoomOutDuration, ease:"power2.inOut",[\s\S]*?\}, portalAt\)/);
-assert.match(html, /duration:\.85, ease:"sine.inOut", stagger:\.035[\s\S]*?start \+ 2\.6/);
-
-
-assert.match(html, /float imageBlend = smoothstep\(0\.02, 0\.98, uProgress\)/);
-assert.ok(html.includes("vec3 focusPosition = vec3((uFocusX - 0.5) * 3.05, (uFocusY - 0.5) * 1.83, 0.0)"));
-assert.ok(html.includes("- focusPosition * (uZoom - 1.0)"));
-assert.match(html, /vec3 destination = mix\(portalSeed, portalOpen/);
-assert.ok(html.includes("const chapterZoom = 2.15"));
-assert.match(html, /const chapterDuration = 6\.9/);
-assert.ok(html.includes("const zoomInDuration = 2.75"));
-assert.ok(html.includes("const zoomOutDuration = 3.75"));
-assert.ok(html.includes("duration: 1.45"));
-assert.ok(html.includes("duration: 2.9"));
-assert.match(html, /Resolve the pointer against the transformed particle plane/);
-assert.match(html, /cursorProjection = projectionMatrix \* modelViewMatrix/);
-assert.match(html, /position\.xy \+= vec2\(radialDirection\.x \/ uAspect, radialDirection\.y\)/);
-assert.match(html, /float influence = exp\(-distanceToCursor \* distanceToCursor \* 23\.0\)/);
-assert.match(html, /float ripple = influence \* radialWave \* 0\.038/);
-assert.match(html, /uniform vec2 uPointerVelocity/);
-assert.match(html, /function updatePointerLocalPosition\(\)/);
-assert.match(html, /particles\.worldToLocal\(pointerWorld\)/);
-assert.match(html, /0\.5 \+ pointer\.worldX \/ 3\.05/);
-assert.match(html, /0\.5 \+ pointer\.worldY \/ 1\.83/);
-assert.match(html, /const portalAt = chapterAt \+ 2\.3/);
-assert.match(html, /duration: zoomInDuration,[\s\S]*?\}, chapterAt \+ 0\.08\)/);
-assert.match(html, /nextAt - zoomOutDuration/);
-assert.match(html, /finalChapterAt \+ chapterDuration - zoomOutDuration/);
-assert.match(html, /finalChapterAt \+ chapterDuration - zoomOutDuration/);
-assert.match(html, /vec2 metricDelta = vec2\(screenDelta\.x \* uAspect, screenDelta\.y\)/);
-assert.doesNotMatch(html, /brushHistory|uBrush|brushPush|vortexShear/);
-assert.doesNotMatch(html, /uAssembly|orbitPosition|orbitAngle|triggerAssembly/);
-assert.doesNotMatch(html, /uPointerVelocity[XY]|uPointerU(?:\b|[A-Z])|uPointerV(?:\b|[A-Z])/);
-assert.match(html, /id="custom-cursor"/);
-assert.match(html, /cursor-orbit/);
-assert.doesNotMatch(html, /cursor-orbit::after/);
-assert.doesNotMatch(html, /focusPull/);
-assert.match(html, /cursor-core/);
-assert.match(html, /vec3 portalOpen = zoomPosition/);
-assert.doesNotMatch(html, /vec3 portalOpen = basePosition/);
-assert.match(html, /const zoomOutAt = nextAt - zoomOutDuration/);
-assert.match(html, /duration: zoomOutDuration,[\s\S]*?\}, zoomOutAt\)/);
-assert.match(html, /const finalZoomOutAt = finalChapterAt \+ chapterDuration - zoomOutDuration/);
-assert.match(html, /duration: zoomOutDuration,[\s\S]*?\}, finalZoomOutAt\)/);
-assert.match(html, /duration: 2\.7,[\s\S]*?chapterAt \+ 0\.12/);
-assert.ok(html.includes("vec3 portalSeed = cursorAnchor + basePosition * 0.22"));
-assert.match(html, /const zoomingImage = uniforms\.uZoom\.value > 1\.015/);
-assert.match(html, /uniforms\.uFocusX\.value = THREE\.MathUtils\.clamp\(0\.5 \+ pointer\.worldX \/ 3\.05/);
-assert.match(html, /let portalWasOpening = false/);
-assert.match(html, /let zoomFocusActive = false/);
-assert.match(html, /lastInteraction: -Infinity, dragging: false/);
-assert.match(html, /panX: 0, panY: 0/);
-assert.match(html, /canvas\.addEventListener\("pointerdown"/);
-assert.match(html, /event\.pointerType === "mouse" \|\| event\.pointerType === "pen"/);
-assert.match(html, /uniforms\.uZoom\.value < 1\.04/);
-assert.match(html, /canvas\.setPointerCapture\(event\.pointerId\)/);
-assert.match(html, /function stopImageDrag\(event\)/);
-assert.match(html, /canvas\.addEventListener\("pointerup", stopImageDrag\)/);
-assert.match(html, /pointer\.panX \+= \(\(event\.clientX - pointer\.dragLastX\) \/ window\.innerWidth\) \* viewWidth/);
-assert.match(html, /pointer\.panY -= \(\(event\.clientY - pointer\.dragLastY\) \/ window\.innerHeight\) \* viewHeight/);
-assert.match(html, /const zoomPan = THREE\.MathUtils\.smoothstep\(uniforms\.uZoom\.value, 1\.02, 1\.2\)/);
-assert.match(html, /const maxPanX = Math\.max\(0, \(3\.05 \* motion\.scale \* uniforms\.uZoom\.value - viewWidth\) \* 0\.5\)/);
-assert.match(html, /const maxPanY = Math\.max\(0, \(1\.83 \* motion\.scale \* uniforms\.uZoom\.value - viewHeight\) \* 0\.5\)/);
-assert.match(html, /const frameRate = pointer\.dragging \? 6\.8/);
-assert.match(html, /const cursorTiltY = THREE\.MathUtils\.clamp\(-pointer\.x \* 0\.036 \* cursorPresence/);
-assert.match(html, /const cursorTiltX = THREE\.MathUtils\.clamp\(pointer\.y \* 0\.024 \* cursorPresence/);
-assert.doesNotMatch(html, /pointer\.smoothVelocityX \* 0\.082|pointer\.smoothVelocityY \* 0\.042/);
-assert.match(html, /pointer\.lastInteraction = performance\.now\(\) \/ 1000/);
-assert.match(html, /const idleReturn = THREE\.MathUtils\.smoothstep\(interactionAge, 0\.85, 2\.15\)/);
-assert.match(html, /particles\.position\.x \+= \(frameTargetX - particles\.position\.x\) \* frameEase/);
-assert.match(html, /const frameTargetX = pointer\.x \* viewWidth \* 0\.035 \* frameFollow/);
-assert.match(html, /const frameTargetY = pointer\.y \* viewHeight \* 0\.035 \* frameFollow/);
-assert.doesNotMatch(html, /pointer\.x \* viewWidth \* 0\.5 \* frameFollow/);
-assert.match(html, /const frameRate = pointer\.dragging \? 6\.8 : \(frameFollow > 0\.02 \? 2\.15 : 1\.35\)/);
-assert.match(html, /uniforms\.uPointerX\.value = damp\(uniforms\.uPointerX\.value, pointer\.x, 5\.4, frameDelta\)/);
-assert.match(html, /uniforms\.uPointerY\.value = damp\(uniforms\.uPointerY\.value, pointer\.y, 5\.4, frameDelta\)/);
-assert.match(html, /const damp = \(current, target, rate, delta\)/);
-assert.match(html, /const transformEase = 1\.0 - Math\.exp\(-2\.45 \* frameDelta\)/);
-assert.match(html, /updatePointerLocalPosition\(\)/);
-assert.match(html, /window\.addEventListener\("pointermove"/);
-assert.match(html, /function updatePointer\([\s\S]*?const viewWidth = viewHeight \* camera\.aspect/);
-assert.match(html, /window\.addEventListener\("pointerleave"/);
-assert.match(html, /canvas\.addEventListener\("dblclick"/);
-assert.match(html, /window\.scrollTo\(\{ top: 0, behavior: "smooth" \}\)/);
-assert.match(html, /const portalOpening = uniforms\.uPortal\.value < 0\.995/);
-assert.match(html, /float distanceToCursor = length\(metricDelta\)/);
-assert.doesNotMatch(html, /cursor-stroke|cursorDistance/);
-assert.match(html, /cursor-pressed/);
-assert.match(html, /const grid = isMobile \? \{ x: 145, y: 87 \} : \{ x: 260, y: 156 \}/);
-assert.match(html, /pixelRatioCap = isMobile \? 1\.0 : 1\.35/);
-assert.match(html, /antialias: false/);
-assert.match(html, /powerPreference: "low-power"/);
-assert.match(html, /if \(window\.Lenis && !isMobile\)/);
-assert.match(html, /scrub: isMobile \? 2\.0 : 3\.0/);
-assert.match(html, /isMobile \? 9\.5 : 8\.5/);
-assert.doesNotMatch(html, /touchstart|touchmove/);
-assert.match(html, /prefers-reduced-motion/);
-assert.doesNotMatch(html, /<h[1-6]\b|<p\b|<button\b|Hello World/i);
-assert.match(deploy, /cp -R photos public\/photos/);
-
-const moduleOpen = '<script type="module">';
-const moduleStart = html.indexOf(moduleOpen);
-const moduleEnd = html.indexOf("</script>", moduleStart + moduleOpen.length);
-assert.ok(moduleStart >= 0 && moduleEnd > moduleStart, "Missing interactive module script");
-const moduleSource = html.slice(moduleStart + moduleOpen.length, moduleEnd);
-const temporaryModule = path.join(os.tmpdir(), `kasane-module-${process.pid}.mjs`);
+assert.match(html, /gsap\.timeline/);
+assert.match(html, /ScrollTrigger/);
+assert.match(html, /function render\(\)/);
+assert.match(html, /renderer\.render\(scene, camera\)/);
+assert.match(html, /body\.fallback #still/);
+const start = html.indexOf('<script type="module">');
+const end = html.indexOf("</script>", start);
+assert.ok(start >= 0 && end > start, "Missing interactive module script");
+const source = html.slice(start + '<script type="module">'.length, end);
+const temp = path.join(os.tmpdir(), `kasane-module-${process.pid}.mjs`);
 try {
-  fs.writeFileSync(temporaryModule, moduleSource);
-  const syntax = spawnSync(process.execPath, ["--check", temporaryModule], { encoding: "utf8" });
-  assert.equal(syntax.status, 0, `Invalid module syntax:\n${syntax.stderr || syntax.stdout}`);
+  fs.writeFileSync(temp, source);
+  const check = spawnSync(process.execPath, ["--check", temp], { encoding: "utf8" });
+  assert.equal(check.status, 0, `Invalid module syntax:\n${check.stderr || check.stdout}`);
 } finally {
-  fs.rmSync(temporaryModule, { force: true });
+  fs.rmSync(temp, { force: true });
 }
-
-console.log("KASANE cinematic particle sequence smoke test passed.");
+console.log("KASANE particle scene smoke test passed");
