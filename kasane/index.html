@@ -1470,22 +1470,11 @@
             const liveValue = 55000 + Math.round(wave * 10000);
             particleCountDisplay.textContent = liveValue.toLocaleString("en-US");
           };
-          let particleCountTimer = 0;
-          const startParticleCountTicker = () => {
-            if (!particleCountTimer && !document.hidden) {
-              updateParticleCount();
-              particleCountTimer = window.setInterval(updateParticleCount, 520);
-            }
-          };
-          const stopParticleCountTicker = () => {
-            if (particleCountTimer) window.clearInterval(particleCountTimer);
-            particleCountTimer = 0;
-          };
-          document.addEventListener("visibilitychange", () => {
-            if (document.hidden) stopParticleCountTicker();
-            else startParticleCountTicker();
-          });
-          startParticleCountTicker();
+          // Start immediately. Browsers already throttle background timers,
+          // so a visibility gate here can leave the meter frozen in embedded
+          // or headless contexts that begin in the hidden state.
+          updateParticleCount();
+          window.setInterval(updateParticleCount, 520);
         }
         const particles = new THREE.Points(geometry, material);
         scene.add(particles);
