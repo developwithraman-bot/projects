@@ -87,7 +87,9 @@ assert.match(html, /const frameTargetX = pointer\.x \* viewWidth \* 0\.035 \* fr
 assert.match(html, /const frameTargetY = pointer\.y \* viewHeight \* 0\.035 \* frameFollow/);
 assert.doesNotMatch(html, /pointer\.x \* viewWidth \* 0\.5 \* frameFollow/);
 assert.match(html, /const frameRate = pointer\.dragging \? 6\.8 : \(frameFollow > 0\.02 \? 2\.15 : 1\.35\)/);
-assert.match(html, /const pointerEase = 1\.0 - Math\.exp\(-5\.4 \* frameDelta\)/);
+assert.match(html, /uniforms\.uPointerX\.value = damp\(uniforms\.uPointerX\.value, pointer\.x, 5\.4, frameDelta\)/);
+assert.match(html, /uniforms\.uPointerY\.value = damp\(uniforms\.uPointerY\.value, pointer\.y, 5\.4, frameDelta\)/);
+assert.match(html, /const damp = \(current, target, rate, delta\)/);
 assert.match(html, /const transformEase = 1\.0 - Math\.exp\(-2\.45 \* frameDelta\)/);
 assert.match(html, /updatePointerLocalPosition\(\)/);
 assert.match(html, /window\.addEventListener\("pointermove"/);
