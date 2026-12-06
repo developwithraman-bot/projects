@@ -664,6 +664,11 @@
         color:var(--accent); border-left-color:var(--accent); opacity:1;
         background:linear-gradient(90deg,var(--accent-soft),transparent);
       }
+      .scene-rail::after {
+        content:"SCROLL"; display:block; margin:6px 0 0 3px;
+        writing-mode:vertical-rl; color:var(--paper-38);
+        font:6px/1 var(--mono); letter-spacing:.13em;
+      }
       .explore-controls {
         left:50%; right:auto; bottom:calc(46px + env(safe-area-inset-bottom));
         transform:translateX(-50%); gap:3px; width:max-content;
@@ -675,16 +680,7 @@
       .mode-toggle { gap:6px; }
       .mode-toggle button { min-width:43px; height:25px; padding:0 4px; font-size:6px; }
       .tilt-toggle { height:30px; min-width:34px; }
-      .scroll-hint {
-        display:flex !important; left:auto; right:13px;
-        top:108px; bottom:auto; transform:none;
-        writing-mode:vertical-rl; flex-direction:row; align-items:center;
-        gap:7px; font-size:6px; letter-spacing:.15em; opacity:.54;
-      }
-      .scroll-hint::before {
-        content:""; display:block; width:1px; height:24px;
-        background:var(--accent); opacity:.7;
-      }
+      .scroll-hint { display:none !important; }
       .archive-panel {
         top:auto; right:10px; bottom:calc(10px + env(safe-area-inset-bottom));
         width:calc(100vw - 20px); max-height:78dvh; overflow:auto; padding:18px;
