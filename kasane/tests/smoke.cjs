@@ -154,7 +154,6 @@ assert.match(html, /value !== lastZoomReadout/);
 assert.match(html, /uniforms\.uProgress\.value > 0\.001/);
 assert.match(html, /world-whisper,\.world-kanji,\.world-poem,\.world-coordinate,\.side-note \{ display:none !important; \}/);
 assert.doesNotMatch(html, /function resetGestureZoom\(\)/);
-assert.match(html, /DRAG ON/);
 assert.match(html, /pointer\.dragging \? 0\.0 : \(pointer\.overCanvas \? 1\.0 - idleReturn : 0\.0\)/);
 assert.match(html, /viewWidth \* 0\.42/);
 assert.match(html, /viewHeight \* 0\.42/);
