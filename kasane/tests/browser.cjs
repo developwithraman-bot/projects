@@ -59,6 +59,25 @@ const server = http.createServer((req, res) => {
         assert.ok(visibleCopy.width > 0 && visibleCopy.height > 0, device.name + ": chapter copy has zero layout size");
       }
 
+      // Stress interruption handling: several chapter requests before the
+      // previous handoff can finish must leave one coherent final text group.
+      for (const index of [1,3,0,2]) {
+        await page.locator('#scene-rail [data-go-chapter="' + index + '"]').click();
+        await page.waitForTimeout(180);
+      }
+      await page.waitForTimeout(4600);
+      assert.equal((await page.locator(".chapter-index strong").textContent()).trim(), "03", device.name + ": rapid navigation did not settle on chapter three");
+      const rapidCopy = await page.locator('.chapter-copy[data-chapter="2"]').evaluate(el => ({
+        opacity:Number(getComputedStyle(el).opacity),
+        visibility:getComputedStyle(el).visibility,
+        width:el.getBoundingClientRect().width,
+        scrollWidth:el.scrollWidth,
+        clientWidth:el.clientWidth
+      }));
+      assert.ok(rapidCopy.opacity > 0.8 && rapidCopy.visibility === "visible", device.name + ": rapid navigation left chapter text hidden " + JSON.stringify(rapidCopy));
+      assert.ok(rapidCopy.scrollWidth <= rapidCopy.clientWidth + 1, device.name + ": chapter text overflows its own layout box " + JSON.stringify(rapidCopy));
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), device.name + ": page has horizontal overflow");
+
       await page.locator("#theme-toggle").click();
       assert.equal(await page.locator("body").getAttribute("data-theme"), "light", device.name + ": light theme toggle failed");
       await page.locator("#theme-toggle").click();
@@ -80,9 +99,15 @@ const server = http.createServer((req, res) => {
 
       if (device.isMobile) {
         await page.evaluate(() => {
-          window.dispatchEvent(new DeviceOrientationEvent("deviceorientation", { beta:22, gamma:18 }));
+          window.dispatchEvent(new DeviceOrientationEvent("deviceorientation", { beta:10, gamma:8 }));
         });
-        await page.waitForTimeout(450);
+        const beforeTilt = await page.locator("#image-world").evaluate(el => getComputedStyle(el).transform);
+        await page.evaluate(() => {
+          window.dispatchEvent(new DeviceOrientationEvent("deviceorientation", { beta:34, gamma:28 }));
+        });
+        await page.waitForTimeout(700);
+        const afterTilt = await page.locator("#image-world").evaluate(el => getComputedStyle(el).transform);
+        assert.notEqual(afterTilt, beforeTilt, "mobile device orientation did not move the artwork");
         assert.equal(await page.locator("#tilt-toggle").isVisible(), true, "mobile TILT control missing");
       }
       await context.close();
