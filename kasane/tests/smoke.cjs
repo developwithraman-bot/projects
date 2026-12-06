@@ -17,6 +17,16 @@ for (const asset of ["silueta-azul-v20261005.webp", "retrato-ambar-v20261005.web
 assert.match(html, /THREE\.Points/);
 assert.match(html, /ShaderMaterial/);
 assert.match(html, /PerspectiveCamera/);
+assert.match(html, /id="image-world"/);
+assert.match(html, /imageWorld\.style\.transformOrigin/);
+assert.match(html, /imageWorld\.style\.transform =/);
+assert.match(html, /scale\(" \+ uniforms\.uZoom\.value \+ "\)/);
+assert.match(html, /const chapterGroups = \[0, 1, 2, 3\]/);
+assert.match(html, /風の声を、聴く。/);
+assert.match(html, /夕暮れは、夢の入口。/);
+assert.match(html, /すべては、星になる。/);
+assert.doesNotMatch(html, /orbit-type|orbit-path|<circle cx=/);
+
 assert.match(html, /float imageBlend = smoothstep\(0\.02, 0\.98, uProgress\)/);
 assert.ok(html.includes("vec3 focusPosition = vec3((uFocusX - 0.5) * 3.05, (uFocusY - 0.5) * 1.83, 0.0)"));
 assert.ok(html.includes("- focusPosition * (uZoom - 1.0)"));
