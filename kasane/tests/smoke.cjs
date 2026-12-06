@@ -51,7 +51,15 @@ assert.match(html, /id="particle-count"/, "Particle count should be populated fr
 assert.match(html, /const particleCount = geometry\.attributes\.position\.count/, "Display the actual generated point count");
 assert.match(html, /particleCount\.toLocaleString\("en-US"\)/, "Format the particle count for legibility");
 assert.match(html, /PARTICLES GENERATED/);
-assert.match(html, /\.particle-stat \{[\s\S]*?right:clamp\(34px,5\.2vw,76px\); top:49%/);
+assert.match(html, /\.particle-stat \{[\s\S]*?right:clamp\(22px,4\.2vw,64px\); top:49%/);
+assert.match(html, /\.particle-stat \{[\s\S]*?display:flex; align-items:center; justify-content:flex-end; gap:7px/);
+assert.match(html, /font:7px\/1 var\(--mono\); letter-spacing:\.13em/);
+assert.match(html, /font:500 7px\/1 var\(--mono\); letter-spacing:\.045em/);
+assert.match(html, /white-space:nowrap/);
+assert.match(html, /const updateParticleCount = \(\) =>/);
+assert.match(html, /Math\.sin\(phase\) \* 0\.0016/);
+assert.match(html, /window\.setInterval\(updateParticleCount, 520\)/);
+assert.match(html, /if \(document\.hidden\) stopParticleCountTicker\(\)/);
 assert.match(html, /\.particle-stat \{\s*display:none !important; \}/, "Keep the particle count clear of compact landscape controls");
 assert.match(html, /THREE\.Points/);
 assert.match(html, /ShaderMaterial/);
