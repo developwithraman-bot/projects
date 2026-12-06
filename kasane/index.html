@@ -1607,27 +1607,31 @@
             const chapterTime = navigationTarget.time;
             const targetProgress = navigationTarget.timelineProgress;
             const targetUiProgress = navigationTarget.chapterProgress;
+            cancelChapterNavigation();
+            const pendingScrub = trigger.getTween();
+            if (pendingScrub) pendingScrub.kill();
             const currentIndex = THREE.MathUtils.clamp(
               Math.round(uniforms.uProgress.value >= 0.5 ? uniforms.uTo.value : uniforms.uFrom.value), 0, 3
             );
             const currentUiIndex = THREE.MathUtils.clamp(activeChapterLast, 0, 3);
             const currentTime = trigger.progress * sequence.duration();
             const currentUiProgress = getChapterProgress(currentTime, currentUiIndex, sequence.duration());
-            cancelChapterNavigation();
-            const pendingScrub = trigger.getTween();
-            if (pendingScrub) pendingScrub.kill();
             chapterNavigationActive = true;
             // The selected chapter, number, and active rail item respond at the
             // start of the same handoff instead of waiting for its final frame.
             setArchiveChapter(targetIndex);
             setChapterPalette(targetIndex);
+            activeChapterLast = targetIndex;
             chapterNavigationState.uiProgress = currentUiProgress;
             history.replaceState(null, "", location.pathname + location.search + "#work-" + String(targetIndex + 1).padStart(2, "0"));
             if (currentIndex === targetIndex && uniforms.uProgress.value < 0.001) {
               trigger.scroll(trigger.start + (trigger.end - trigger.start) * targetProgress);
+              sequence.progress(targetProgress);
+              chapterNavigationActive = false;
               trigger.update();
               const settledScrub = trigger.getTween();
-              if (settledScrub) settledScrub.progress(1);
+              if (settledScrub) settledScrub.kill();
+              setArchiveChapter(targetIndex);
               setChapterPalette(targetIndex);
               activeChapterLast = targetIndex;
               progressFill.style.transform = "scaleX(" + targetUiProgress + ")";
@@ -1671,11 +1675,11 @@
                 // internal tweens, chapter labels and shader uniforms agree.
                 trigger.scroll(trigger.start + (trigger.end - trigger.start) * targetProgress);
                 sequence.progress(targetProgress);
+                chapterNavigationActive = false;
                 trigger.update();
                 const navigationScrub = trigger.getTween();
                 if (navigationScrub) navigationScrub.kill();
                 chapterNavigationTween = null;
-                chapterNavigationActive = false;
                 setArchiveChapter(targetIndex);
                 setChapterPalette(targetIndex);
                 activeChapterLast = targetIndex;
