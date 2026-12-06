@@ -89,7 +89,8 @@ const server = http.createServer((req, res) => {
         return image.naturalWidth / image.naturalHeight;
       });
       assert.ok(finalArtworkAspect > 1.15, device.name + ": page four artwork must be landscape, got aspect " + finalArtworkAspect.toFixed(3));
-      if (!device.isMobile) {
+      const supportsHover = await page.evaluate(() => matchMedia("(hover:hover) and (pointer:fine)").matches);
+      if (!device.isMobile && supportsHover) {
         const restingSpacing = await jpLine.evaluate(el => getComputedStyle(el).letterSpacing);
         await jpLine.hover({ force:true });
         await page.waitForTimeout(650);
