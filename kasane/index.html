@@ -259,7 +259,7 @@
   <main id="experience" aria-label="A sequence of transforming images">
     <canvas id="particles" aria-hidden="true"></canvas>
     <img id="still" src="./photos/silueta-azul-v20261005.webp" alt="">
-    <div class="editorial-world" aria-hidden="true">
+    <div class="editorial-world" aria-label="KASANE interactive visual archive">
       <div class="brand-lockup"><span class="brand-mark">重ね</span><span>KASANE <span class="brand-sub">/ INTERACTIVE VISUAL ARCHIVE</span></span></div>
       <div class="edition">FOUR VISUAL STUDIES<span>FORM / LIGHT / MEMORY</span></div>
       <div id="image-world">
@@ -835,7 +835,9 @@
           gestureZoom.value += (gestureZoom.target - gestureZoom.value) * gestureEase;
           uniforms.uGestureZoom.value = gestureZoom.value;
           const zoomNow = effectiveZoom();
-          canvas.style.touchAction = zoomNow > 1.06 ? "none" : "pan-y";
+          // Keep native vertical gestures available for chapter travel. Horizontal
+          // drags pan the artwork; two-finger gestures control magnification.
+          canvas.style.touchAction = "pan-y";
           const zoomPan = THREE.MathUtils.smoothstep(zoomNow, 1.02, 1.2);
           const maxPanX = Math.max(0, (3.05 * motion.scale * zoomNow - viewWidth) * 0.5);
           const maxPanY = Math.max(0, (1.83 * motion.scale * zoomNow - viewHeight) * 0.5);
