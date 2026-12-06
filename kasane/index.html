@@ -1351,7 +1351,6 @@
               vec2 screenDelta = cursorProjection.xy / cursorProjection.w - vec2(uPointerX, uPointerY);
               vec2 metricDelta = vec2(screenDelta.x * uAspect, screenDelta.y);
               float distanceToCursor = length(metricDelta);
-              float influence = exp(-distanceToCursor * distanceToCursor * 23.0) * particleMorph;
               vec2 radialDirection = distanceToCursor > 0.0001
                 ? metricDelta / distanceToCursor
                 : vec2(0.0);
@@ -1361,7 +1360,7 @@
                 ? velocityMetric / velocityMagnitude
                 : vec2(0.0);
               float flowStrength = smoothstep(0.05, 0.62, velocityMagnitude);
-              float cursorAngle = atan(metricDelta.y, metricDelta.x);
+              float cursorAngle = atan(metricDelta.y, metricDelta.x + 0.00001);
 
               // A pair of slowly shifting angular currents warps the wavefront,
               // breaking the perfect ring into a soft, liquid edge.
@@ -1382,7 +1381,8 @@
               // shear and lateral curl follow the actual pointer velocity.
               float alongFlow = dot(metricDelta, velocityDirection);
               float acrossFlow = metricDelta.x * velocityDirection.y - metricDelta.y * velocityDirection.x;
-              float wakeEnvelope = exp(-pow(alongFlow + 0.12, 2.0) * 12.0
+              float wakeOffset = alongFlow + 0.12;
+              float wakeEnvelope = exp(-(wakeOffset * wakeOffset) * 12.0
                 - acrossFlow * acrossFlow * 30.0) * flowStrength * particleMorph;
               float wakeShear = sin(alongFlow * 18.0 - uTime * 2.2 + acrossFlow * 9.0)
                 * wakeEnvelope * 0.006;
