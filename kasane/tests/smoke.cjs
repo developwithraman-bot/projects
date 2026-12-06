@@ -269,7 +269,7 @@ assert.match(html, /document\.documentElement\.style\.setProperty\("--accent", a
 assert.match(html, /progressFill\.style\.backgroundColor = accent/);
 assert.match(html, /document\.documentElement\.style\.setProperty\("--accent-soft", accentSoft\)/);
 assert.match(html, /isMobile \? 7\.15 : 6\.85/);
-assert.ok(html.includes("scrub: isMobile ? 1.15 : 1.55"), "Scroll scrub should respond without excessive lag");
+assert.ok(html.includes("scrub:isMobile ? 0.42 : 0.58"), "Scroll scrub should respond without excessive lag");
 assert.match(html, /duration:1\.85, ease:"power2\.inOut"/);
 assert.doesNotMatch(html, /const still = document\.querySelector\("#still"\)/);
 assert.match(html, /prefers-reduced-motion: reduce/);
