@@ -181,8 +181,10 @@ const server = http.createServer((req, res) => {
         assert.ok(copyBounds.top >= -1 && copyBounds.bottom <= device.viewport.height + 1, device.name + ": chapter copy is clipped vertically " + JSON.stringify(copyBounds));
         if (device.isMobile && device.viewport.width < device.viewport.height && index === 1) {
           const railBounds = await page.locator(".scene-rail").boundingBox();
-          const overlapsDusk = railBounds.left < copyBounds.right && railBounds.right > copyBounds.left
-            && railBounds.top < copyBounds.bottom && railBounds.bottom > copyBounds.top;
+          const railRight = railBounds ? railBounds.x + railBounds.width : 0;
+          const railBottom = railBounds ? railBounds.y + railBounds.height : 0;
+          const overlapsDusk = !!railBounds && railBounds.x < copyBounds.right && railRight > copyBounds.left
+            && railBounds.y < copyBounds.bottom && railBottom > copyBounds.top;
           assert.equal(overlapsDusk, false, device.name + ": Dusk headline should clear the relocated chapter rail");
         }
       }
@@ -207,7 +209,7 @@ const server = http.createServer((req, res) => {
       if (device.isMobile && device.viewport.width < device.viewport.height) {
         const textBounds = await page.locator('.chapter-copy[data-chapter="2"]').boundingBox();
         const artworkBounds = await page.locator("#image-world").boundingBox();
-        assert.ok(textBounds.bottom < artworkBounds.y + 18, device.name + ": chapter three copy overlaps the main artwork " + JSON.stringify({textBounds,artworkBounds}));
+        assert.ok(textBounds.y + textBounds.height < artworkBounds.y + 18, device.name + ": chapter three copy overlaps the main artwork " + JSON.stringify({textBounds,artworkBounds}));
       }
       const pageThreeTitle = await page.locator('.chapter-copy[data-chapter="2"] .chapter-title').evaluate(el => ({ scrollWidth:el.scrollWidth, clientWidth:el.clientWidth }));
       assert.ok(pageThreeTitle.scrollWidth <= pageThreeTitle.clientWidth + 1, device.name + ": page three title is clipped " + JSON.stringify(pageThreeTitle));
