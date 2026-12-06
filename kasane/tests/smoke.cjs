@@ -49,7 +49,7 @@ assert.match(html, /centerDeltaY = measured\.y - pinchStart\.centerY/);
 assert.match(html, /pinchStart = \{\s*distance: measured\.distance,\s*zoom: effectiveZoom\(\),\s*centerX: measured\.x,\s*centerY: measured\.y\s*\}/);
 assert.match(html, /if \(!canPan \|\| event\.button !== 0\) return/);
 assert.match(html, /if \(effectiveZoom\(\) > 1\.04\)/);
-assert.match(html, /canvas\.style\.touchAction/ === false ? /never/ : /touch-action: pan-y/);
+assert.doesNotMatch(html, /canvas\.style\.touchAction/);
 assert.match(html, /pointer\.dragging && !\(event\.pointerType === "touch" && touchPair\(\)\)/);
 assert.match(html, /body\.image-dragging #custom-cursor \.cursor-orbit/);
 assert.match(html, /id="photo-state"/);
