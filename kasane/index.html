@@ -209,6 +209,11 @@
       color:var(--paper); background:var(--accent-soft);
       box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent);
     }
+    .mode-current {
+      display:block; padding:7px 10px; color:var(--paper);
+      font:8px/1 var(--mono); letter-spacing:.12em;
+      background:var(--accent-soft);
+    }
     .archive-panel {
       position:absolute; z-index:12; top:50%; right:clamp(20px,4vw,64px); width:min(370px,calc(100vw - 40px));
       padding:24px; color:var(--paper); background:rgba(10,10,10,.84);
@@ -838,8 +843,9 @@
           gestureZoom.target = gestureZoom.value;
         }
         let lastExperienceSave = 0;
+        let experienceTrigger = null;
         function persistExperienceState(force = false, progressOverride = null) {
-          const trigger = sequence?.scrollTrigger;
+          const trigger = experienceTrigger;
           if (!trigger) return;
           const now = performance.now();
           if (!force && now - lastExperienceSave < 450) return;
@@ -1636,6 +1642,7 @@
             gsap.ticker.lagSmoothing(0);
           }
           ScrollTrigger.config({ ignoreMobileResize: true, limitCallbacks: true });
+          experienceTrigger = sequence.scrollTrigger;
 
           window.addEventListener("load", () => {
             ScrollTrigger.refresh();
