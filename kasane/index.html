@@ -1350,40 +1350,30 @@
               vec4 cursorProjection = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
               vec2 screenDelta = cursorProjection.xy / cursorProjection.w - vec2(uPointerX, uPointerY);
               vec2 metricDelta = vec2(screenDelta.x * uAspect, screenDelta.y);
-              float distanceToCursor = length(metricDelta);
-              vec2 radialDirection = distanceToCursor > 0.0001
-                ? metricDelta / distanceToCursor
-                : vec2(0.0);
-
-              // Keep the original single circular ripple. Pointer speed smoothly
-              // morphs its distance field into a velocity-aligned parabola.
               vec2 velocityMetric = vec2(uPointerVelocity.x * uAspect, uPointerVelocity.y);
               float velocityMagnitude = min(length(velocityMetric), 1.8);
               vec2 velocityDirection = velocityMagnitude > 0.0001
                 ? velocityMetric / velocityMagnitude
                 : vec2(1.0, 0.0);
-              vec2 acrossDirection = vec2(-velocityDirection.y, velocityDirection.x);
-              float alongMotion = dot(metricDelta, velocityDirection);
-              float acrossMotion = dot(metricDelta, acrossDirection);
-              float movementBlend = smoothstep(0.035, 0.30, velocityMagnitude);
-              float parabolaCurvature = 0.82;
-              float parabolicDistance = abs(acrossMotion)
-                - parabolaCurvature * alongMotion * alongMotion;
-              float waveDistance = mix(distanceToCursor, parabolicDistance, movementBlend);
-              vec2 parabolicGradient = velocityDirection * (-2.0 * parabolaCurvature * alongMotion)
-                + acrossDirection * (acrossMotion < 0.0 ? -1.0 : 1.0);
-              vec2 parabolicNormal = parabolicGradient / max(length(parabolicGradient), 0.0001);
-              vec2 rippleDirection = mix(radialDirection, parabolicNormal, movementBlend);
-              rippleDirection /= max(length(rippleDirection), 0.0001);
+
+              // The wavefront stays circular. Motion only carries its centre
+              // a little ahead of the pointer, like a ripple travelling forward.
+              float forwardBlend = smoothstep(0.025, 0.24, velocityMagnitude);
+              float forwardTravel = forwardBlend * 0.022;
+              vec2 rippleDelta = metricDelta - velocityDirection * forwardTravel;
+              float waveDistance = length(rippleDelta);
+              vec2 rippleDirection = waveDistance > 0.0001
+                ? rippleDelta / waveDistance
+                : vec2(0.0);
 
               float influence = exp(-waveDistance * waveDistance * 23.0) * particleMorph;
               float radialWave = sin(waveDistance * 31.0 - uTime * 2.35);
               float ripple = influence * radialWave * 0.038;
-              float pressure = influence * (0.012 + velocityMagnitude * 0.008);
-              vec2 flow = velocityDirection * influence * velocityMagnitude * 0.0045;
+              float pressure = influence * (0.012 + forwardBlend * 0.006);
+              vec2 flow = velocityDirection * influence * forwardBlend * 0.003;
               position.xy += vec2(rippleDirection.x / uAspect, rippleDirection.y) * (ripple + pressure)
                 + vec2(flow.x / uAspect, flow.y);
-              position.z += influence * (0.022 + velocityMagnitude * 0.012) + ripple * 0.55;
+              position.z += influence * (0.022 + forwardBlend * 0.008) + ripple * 0.55;
             }
 
             position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.036 * particleMorph;
