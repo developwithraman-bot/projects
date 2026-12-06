@@ -30,7 +30,8 @@ assert.match(html, /const chapterLayouts = \[/);
 assert.match(html, /arrivalVectors = \[/);
 assert.match(html, /exitVectors = \[/);
 assert.match(html, /Dividing by the zoom keeps the first movement/);
-assert.match(html, /duration:zoomOutDuration, ease:"power2.inOut"/);
+assert.match(html, /duration:zoomOutDuration, ease:"power2.inOut",[\s\S]*?\}, portalAt\)/);
+assert.match(html, /duration:\.85, ease:"sine.inOut", stagger:\.035[\s\S]*?start \+ 2\.6/);
 
 
 assert.match(html, /float imageBlend = smoothstep\(0\.02, 0\.98, uProgress\)/);
