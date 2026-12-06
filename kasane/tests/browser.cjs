@@ -53,10 +53,16 @@ const server = http.createServer((req, res) => {
       assert.equal((await page.locator("#jp-note-meaning").textContent()).trim(), "Listen to the voice of the wind.", device.name + ": Japanese text click did not reveal its language note");
       const noteMotion = await page.locator("#jp-note-popover").evaluate(el => ({
         opacity:getComputedStyle(el).transitionDuration,
+        animation:getComputedStyle(el).animationName,
         rect:el.getBoundingClientRect().toJSON(), viewportWidth:window.innerWidth
       }));
       assert.ok(noteMotion.opacity.split(",").some(value => parseFloat(value) >= 0.3), device.name + ": language note entrance should use a smooth transition");
+      assert.ok(noteMotion.animation.includes("jp-note-materialize"), device.name + ": language note should use the subtle particle-materialize entrance");
       assert.ok(noteMotion.rect.left >= 0 && noteMotion.rect.right <= noteMotion.viewportWidth + 1, device.name + ": language note escaped the viewport");
+      await jpLine.click({ force:true });
+      assert.equal(await page.locator("#jp-note-popover").getAttribute("aria-hidden"), "true", device.name + ": clicking the same Japanese text should close its note");
+      await jpLine.click({ force:true });
+      assert.equal(await page.locator("#jp-note-popover").getAttribute("aria-hidden"), "false", device.name + ": Japanese note should reopen on the next click");
       await page.locator("#experience").click({ position:{x:8,y:8} });
       assert.equal(await page.locator("#jp-note-popover").getAttribute("aria-hidden"), "true", device.name + ": language note did not dismiss on outside click");
       const finalArtworkAspect = await page.evaluate(async () => {
