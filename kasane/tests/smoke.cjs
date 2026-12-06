@@ -1,3 +1,5 @@
+assert.match(html, /two-column editorial composition/);
+assert.match(html, /#image-world \{\s*width:60vw !important; height:auto !important;/);
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -65,7 +67,7 @@ assert.match(html, /id="theme-toggle"/);
 assert.match(html, /id="tilt-toggle"/);
 assert.match(html, /DeviceOrientationEvent\.requestPermission/);
 assert.match(html, /typeof DeviceOrientationEvent\.requestPermission !== "function"/, "Motion should auto-enable when the browser does not require a permission gesture");
-assert.match(html, /wrapAngle\(horizontal\) \* 0\.0062/);
+assert.match(html, /sensorResponse\(horizontal\)/);
 assert.match(html, /sensorResponse\(vertical\)/);
 assert.match(html, /Math\.exp\(-7\.2 \* frameDelta\)/);
 assert.match(html, /@media \(min-width:701px\) \{ \.tilt-toggle \{ display:none !important; \} \}/);
