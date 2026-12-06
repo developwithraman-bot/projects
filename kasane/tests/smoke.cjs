@@ -51,7 +51,11 @@ assert.match(html, /id="particle-count"/, "Particle count should be populated fr
 assert.match(html, /const particleCount = geometry\.attributes\.position\.count/, "Display the actual generated point count");
 assert.match(html, /particleCount\.toLocaleString\("en-US"\)/, "Format the particle count for legibility");
 assert.match(html, /PARTICLES GENERATED/);
-assert.match(html, /\.particle-stat \{[\s\S]*?right:clamp\(22px,4\.2vw,64px\); top:49%/);
+assert.match(html, /\.particle-stat \{[\s\S]*?left:clamp\(22px,4\.2vw,64px\); right:auto;\s*top:auto; bottom:42px/);
+assert.match(html, /left:auto; right:13px; top:auto;\s*bottom:calc\(15px \+ env\(safe-area-inset-bottom\)\)/);
+assert.match(html, /Live particle field meter, fluctuating between 55,000 and 65,000/);
+assert.match(html, /const wave = 0\.5 \+ Math\.sin\(phase \* 0\.42\) \* 0\.34 \+ Math\.sin\(phase \* 0\.19 \+ 1\.1\) \* 0\.16/);
+assert.match(html, /const liveValue = 55000 \+ Math\.round\(wave \* 10000\)/);
 assert.match(html, /\.particle-stat \{[\s\S]*?display:flex; align-items:center; justify-content:flex-end; gap:7px/);
 assert.match(html, /font:7px\/1 var\(--mono\); letter-spacing:\.13em/);
 assert.match(html, /font:500 7px\/1 var\(--mono\); letter-spacing:\.045em/);
