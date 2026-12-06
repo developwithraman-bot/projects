@@ -48,16 +48,13 @@
       pointer-events: none;
     }
     body.fallback #still { opacity: 1; }
-    #custom-cursor { position: fixed; z-index: 20; left: 0; top: 0; width: 24px; height: 24px; pointer-events: none; opacity: 0; transform: translate3d(-100px,-100px,0); transition: opacity 180ms ease; mix-blend-mode: difference; will-change: transform; }
+    #custom-cursor { position: fixed; z-index: 20; left: 0; top: 0; width: 26px; height: 26px; pointer-events: none; opacity: 0; transform: translate3d(-100px,-100px,0); transition: opacity 180ms ease; mix-blend-mode: difference; will-change: transform; }
     body.cursor-ready #custom-cursor { opacity: 1; }
-    #custom-cursor .cursor-stroke { position: absolute; width: 8px; height: 1px; background: #fff; transform-origin: center; }
-    #custom-cursor .stroke-a { left: 3px; top: 5px; transform: rotate(45deg); }
-    #custom-cursor .stroke-b { left: 3px; bottom: 5px; transform: rotate(-45deg); }
-    #custom-cursor .stroke-c { right: 3px; top: 5px; transform: rotate(-45deg); }
-    #custom-cursor .stroke-d { right: 3px; bottom: 5px; transform: rotate(45deg); }
-    #custom-cursor .cursor-core { position: absolute; width: 2px; height: 2px; left: 50%; top: 50%; background: #fff; transform: translate(-50%,-50%); transition: transform 180ms ease, width 180ms ease, height 180ms ease; }
-    body.cursor-pressed #custom-cursor .cursor-stroke { width: 6px; }
-    body.cursor-pressed #custom-cursor .cursor-core { width: 3px; height: 3px; transform: translate(-50%,-50%) rotate(45deg); }
+    #custom-cursor .cursor-orbit { position: absolute; inset: 3px; border: 1px solid rgba(255,255,255,.9); border-radius: 50%; }
+    #custom-cursor .cursor-orbit::after { content: ""; position: absolute; width: 5px; height: 1px; right: -2px; top: 3px; background: #fff; transform: rotate(52deg); transform-origin: center; }
+    #custom-cursor .cursor-core { position: absolute; width: 3px; height: 3px; left: 50%; top: 50%; border-radius: 50%; background: #fff; transform: translate(-50%,-50%); transition: transform 220ms ease, width 220ms ease, height 220ms ease; }
+    body.cursor-pressed #custom-cursor .cursor-orbit { transform: scale(.84); }
+    body.cursor-pressed #custom-cursor .cursor-core { width: 5px; height: 5px; transform: translate(-50%,-50%) scale(1.05); }
     @media (hover:hover) and (pointer:fine) { body.cursor-ready, body.cursor-ready * { cursor: none !important; } }
     @media (hover:none), (pointer:coarse) { #custom-cursor { display: none; } }
     @media (prefers-reduced-motion: reduce) {
@@ -70,7 +67,7 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
 </head>
 <body>
-  <div id="custom-cursor" aria-hidden="true"><span class="cursor-stroke stroke-a"></span><span class="cursor-stroke stroke-b"></span><span class="cursor-stroke stroke-c"></span><span class="cursor-stroke stroke-d"></span><span class="cursor-core"></span></div>
+  <div id="custom-cursor" aria-hidden="true"><span class="cursor-orbit"></span><span class="cursor-core"></span></div>
   <main id="experience" aria-label="A sequence of transforming images">
     <canvas id="particles" aria-hidden="true"></canvas>
     <img id="still" src="./photos/silueta-azul-v20261005.webp" alt="">
@@ -239,8 +236,9 @@
             basePosition.z += arm * 0.11;
 
             vec3 focusPosition = vec3((uFocusX - 0.5) * 3.05, (uFocusY - 0.5) * 1.83, 0.0);
-            // Keep the resting composition untouched, then progressively pull the
-            // selected pixel to screen centre as the camera enters the image.
+            // Treat the cursor-selected image coordinate as the camera's local
+            // origin. The selected point stays fixed at optical centre while the
+            // surrounding image moves past it; no viewport-centre zoom assumption.
             float focusPull = smoothstep(1.0, 1.92, uZoom);
             vec3 zoomPosition = basePosition * uZoom
               - focusPosition * (uZoom - 1.0 + focusPull);
@@ -249,7 +247,9 @@
             // actual screen-space cursor, then unfolds into the focused image-space.
             vec3 cursorAnchor = vec3(uCursorX, uCursorY, 0.0);
             vec3 portalSeed = cursorAnchor + basePosition * 0.115;
-            vec3 portalOpen = basePosition;
+            // The incoming image inherits the selected coordinate as its origin.
+            // Its own image centre is deliberately irrelevant to this handoff.
+            vec3 portalOpen = basePosition - focusPosition;
             vec3 destination = mix(portalSeed, portalOpen, smoothstep(0.0, 1.0, uPortal));
             vec2 randomDirection = hash22(uv + 0.37) - 0.5;
             vec3 cloud = vec3(randomDirection * vec2(2.05, 1.2), (hash21(uv + 8.4) - 0.5) * 1.45);
@@ -272,12 +272,13 @@
             vec2 motionTangent = vec2(-motionDirection.y, motionDirection.x);
             float along = dot(screenDelta, motionDirection);
             float across = dot(screenDelta, motionTangent);
-            float cursorField = exp(-abs(along) * 23.0 - abs(across) * 48.0);
-            float lift = cursorField * (0.035 + min(pointerSpeed, 0.7) * 0.055);
-            float wake = cursorField * min(pointerSpeed, 0.7);
-            position.xy += motionDirection * lift * 0.42
-              + motionTangent * wake * 0.012;
-            position.z += lift * 1.35;
+            float cursorField = exp(-abs(along) * 17.0 - abs(across) * 34.0);
+            float flowPulse = sin(along * 54.0 - uTime * 2.6) * 0.5 + 0.5;
+            float lift = cursorField * (0.075 + min(pointerSpeed, 0.85) * 0.13);
+            float wake = cursorField * min(pointerSpeed, 0.85);
+            position.xy += motionDirection * lift * (0.62 + flowPulse * 0.28)
+              + motionTangent * wake * (0.025 + flowPulse * 0.012);
+            position.z += lift * (1.7 + flowPulse * 0.55);
 
             position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.018;
             position.z += sin(uv.x * 18.0 + uTime * 0.22) * cos(uv.y * 13.0) * 0.012;
@@ -400,8 +401,8 @@
           pointer.smoothVelocityY += (pointer.velocityY - pointer.smoothVelocityY) * 0.16;
           // Reduce cursor-driven framing travel slightly; the pointer still leads the
           // focus, but the image feels calmer and less twitchy.
-          const focusU = 0.5 + (pointer.u - 0.5) * 0.84;
-          const focusV = 0.5 + (pointer.v - 0.5) * 0.84;
+          const focusU = pointer.u;
+          const focusV = pointer.v;
           uniforms.uFocusX.value += (focusU - uniforms.uFocusX.value) * 0.04;
           uniforms.uFocusY.value += (focusV - uniforms.uFocusY.value) * 0.04;
           uniforms.uPointerU.value += (pointer.u - uniforms.uPointerU.value) * 0.075;
