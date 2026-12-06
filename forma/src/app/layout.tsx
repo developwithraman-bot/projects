@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "FORMA — A product, presented differently.",
-  description: "A premium, scroll-driven product experience for independent brands and thoughtful products.",
+  title: "dear you ♡ — a little corner of love",
+  description: "A tiny pink corner of the internet, made with love, teddy bears and little surprises.",
   openGraph: {
-    title: "FORMA — A product, presented differently.",
-    description: "A product story told through movement, material and detail.",
+    title: "dear you ♡ — a little corner of love",
+    description: "A little website to remind you how very loved you are.",
     type: "website",
   },
 };
