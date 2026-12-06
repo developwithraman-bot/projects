@@ -5,7 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
-  <title>KASANE</title>
+  <title>KASANE — Layers of Light</title>
+  <meta name="description" content="KASANE — an immersive study of light, form and the spaces between. A living visual composition inspired by Japanese aesthetics.">
+  <meta name="theme-color" content="#050505">
+  <meta property="og:title" content="KASANE — Layers of Light">
+  <meta property="og:description" content="光と形のあいだ — Between light and form.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050505'/%3E%3Cpath d='M15 15h34v5H21v9h26v5H21v10h28v5H15z' fill='%23f4f1e9'/%3E%3Cpath d='M40 15h9v34h-9z' fill='%23c98d65' opacity='.9'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root { color-scheme: dark; background: #000; }
     * { box-sizing: border-box; }
@@ -56,6 +64,119 @@
     body.cursor-pressed #custom-cursor .cursor-core { width: 5px; height: 5px; transform: translate(-50%,-50%) scale(1.05); }
     @media (hover:hover) and (pointer:fine) { body.cursor-ready, body.cursor-ready * { cursor: none !important; } }
     @media (hover:none), (pointer:coarse) { #custom-cursor { display: none; } }
+
+    :root {
+      --paper: #f3f0e9;
+      --muted: rgba(243,240,233,.56);
+      --accent: #91a8bd;
+      --accent-soft: rgba(145,168,189,.18);
+      --mono: "DM Mono", monospace;
+      --sans: "Manrope", sans-serif;
+      --jp: "Noto Serif JP", serif;
+    }
+    #experience { perspective: 1400px; }
+    #particles { z-index: 1; }
+    .editorial-world {
+      position: absolute; inset: 0; z-index: 4; pointer-events: none;
+      color: var(--paper); overflow: hidden; perspective: 1400px;
+      --accent: #91a8bd; --accent-soft: rgba(145,168,189,.18);
+    }
+    .brand-lockup {
+      position: absolute; top: clamp(22px,4.2vh,48px); left: clamp(22px,4.2vw,64px);
+      display: flex; align-items: center; gap: 13px; z-index: 8;
+      font: 500 10px/1 var(--mono); letter-spacing: .22em; color: rgba(243,240,233,.88);
+    }
+    .brand-mark {
+      width: 23px; height: 23px; display: grid; place-items: center;
+      border: 1px solid rgba(243,240,233,.55); border-radius: 50%;
+      font: 500 12px/1 var(--jp); letter-spacing: 0; color: var(--accent);
+    }
+    .brand-sub { color: rgba(243,240,233,.42); font-size: 8px; letter-spacing: .16em; margin-left: 3px; }
+    .edition {
+      position: absolute; top: clamp(25px,4.4vh,50px); right: clamp(22px,4.2vw,64px);
+      color: rgba(243,240,233,.48); font: 9px/1 var(--mono); letter-spacing: .18em;
+      text-align: right; z-index: 8;
+    }
+    .edition span { display:block; margin-top: 7px; color: var(--accent); letter-spacing:.12em; }
+    .chapter-copy {
+      position: absolute; left: clamp(24px,7.2vw,108px); bottom: clamp(52px,10vh,112px);
+      width: min(31vw,390px); min-width: 250px; z-index: 7;
+      opacity: 0; transform-style: preserve-3d; transform: translate3d(0,22px,-80px) rotateY(8deg);
+      will-change: transform, opacity; color: var(--paper);
+    }
+    .chapter-kicker {
+      display:flex; align-items:center; gap:10px; margin-bottom: 17px;
+      color: var(--accent); font: 9px/1 var(--mono); letter-spacing:.2em; text-transform:uppercase;
+    }
+    .chapter-kicker:before { content:""; width:25px; height:1px; background:var(--accent); opacity:.8; }
+    .chapter-jp {
+      margin:0 0 8px; font: 400 clamp(27px,3.4vw,46px)/1.35 var(--jp);
+      letter-spacing:.13em; color:#f5f2eb; text-shadow:0 0 34px var(--accent-soft);
+      white-space:nowrap;
+    }
+    .chapter-title {
+      margin:0; font:300 clamp(10px,1.05vw,13px)/1.7 var(--sans);
+      letter-spacing:.24em; text-transform:uppercase; color:rgba(243,240,233,.88);
+    }
+    .chapter-description {
+      margin:13px 0 0; max-width:290px; color:rgba(243,240,233,.5);
+      font:300 10px/1.9 var(--sans); letter-spacing:.055em;
+    }
+    .chapter-index {
+      position:absolute; right:clamp(24px,7.2vw,108px); bottom:clamp(56px,10.5vh,118px);
+      z-index:7; display:flex; align-items:flex-end; gap:10px;
+      color:rgba(243,240,233,.7); font:10px/1 var(--mono); letter-spacing:.12em;
+    }
+    .chapter-index strong { color:var(--paper); font-size:25px; font-weight:300; letter-spacing:-.06em; }
+    .chapter-index i { width:34px; height:1px; margin-bottom:4px; background:var(--accent); opacity:.75; }
+    .orbit-type {
+      position:absolute; left:50%; top:50%; width:min(76vw,740px); aspect-ratio:1;
+      transform:translate(-50%,-50%) rotateX(67deg) rotateZ(-12deg);
+      transform-style:preserve-3d; opacity:.52; z-index:3; will-change:transform;
+      filter:drop-shadow(0 0 14px var(--accent-soft));
+    }
+    .orbit-type svg { width:100%; height:100%; overflow:visible; }
+    .orbit-type text {
+      fill:rgba(243,240,233,.7); font:9px var(--mono); letter-spacing:5px;
+    }
+    .orbit-type circle { fill:none; stroke:var(--accent); stroke-width:.55; stroke-dasharray:1 7; opacity:.42; }
+    .side-note {
+      position:absolute; right:clamp(22px,4.2vw,64px); top:50%; z-index:6;
+      writing-mode:vertical-rl; transform:translateY(-50%);
+      color:rgba(243,240,233,.38); font:8px/1 var(--mono); letter-spacing:.24em;
+    }
+    .side-note b { color:var(--accent); font-weight:400; }
+    .chapter-progress {
+      position:absolute; left:clamp(22px,4.2vw,64px); bottom:27px; width:76px; height:1px;
+      background:rgba(243,240,233,.18); z-index:8; overflow:hidden;
+    }
+    .chapter-progress span { display:block; width:25%; height:100%; background:var(--accent); transform-origin:left; }
+    .editorial-grain {
+      position:absolute; inset:0; z-index:2; pointer-events:none; opacity:.11;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");
+      mix-blend-mode:soft-light;
+    }
+    @media (max-width:700px) {
+      .brand-lockup { top:22px; left:20px; }
+      .edition { top:25px; right:20px; font-size:8px; }
+      .chapter-copy { left:23px; bottom:68px; width:76vw; min-width:0; }
+      .chapter-jp { font-size:29px; }
+      .chapter-title { font-size:9px; letter-spacing:.18em; }
+      .chapter-description { max-width:230px; font-size:9px; }
+      .chapter-index { right:22px; bottom:70px; gap:6px; }
+      .chapter-index strong { font-size:20px; }
+      .chapter-index i { width:17px; }
+      .orbit-type { width:108vw; opacity:.3; }
+      .side-note { right:13px; font-size:7px; }
+      .chapter-progress { left:21px; bottom:27px; }
+    }
+    @media (max-height:560px) and (orientation:landscape) {
+      .chapter-copy { bottom:38px; }
+      .chapter-index { bottom:42px; }
+      .chapter-description { display:none; }
+      .orbit-type { width:58vw; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       #particles { display: none; }
       #still { opacity: 1; }
@@ -70,6 +191,45 @@
   <main id="experience" aria-label="A sequence of transforming images">
     <canvas id="particles" aria-hidden="true"></canvas>
     <img id="still" src="./photos/silueta-azul-v20261005.webp" alt="">
+    <div class="editorial-world" aria-hidden="true">
+      <div class="brand-lockup"><span class="brand-mark">重</span><span>KASANE <span class="brand-sub">/ VISUAL STUDIES</span></span></div>
+      <div class="edition">光と形のあいだ<span>BETWEEN LIGHT & FORM</span></div>
+      <div class="orbit-type" id="orbit-type">
+        <svg viewBox="0 0 800 800" role="presentation">
+          <defs><path id="orbit-path" d="M400,400 m-350,0 a350,350 0 1,1 700,0 a350,350 0 1,1 -700,0"/></defs>
+          <circle cx="400" cy="400" r="350"/><circle cx="400" cy="400" r="326"/>
+          <text><textPath href="#orbit-path">KASANE — LAYERS OF LIGHT — FORM IN MOTION — 光と形のあいだ — KASANE — LAYERS OF LIGHT — </textPath></text>
+        </svg>
+      </div>
+      <div class="chapter-copy" data-chapter="0">
+        <div class="chapter-kicker">01 / A study in blue</div>
+        <p class="chapter-jp">静けさの輪郭</p>
+        <p class="chapter-title">The contour of stillness</p>
+        <p class="chapter-description">A quiet figure emerges from the blue — where presence is felt before it is seen.</p>
+      </div>
+      <div class="chapter-copy" data-chapter="1">
+        <div class="chapter-kicker">02 / Amber memory</div>
+        <p class="chapter-jp">記憶の色彩</p>
+        <p class="chapter-title">Colour of a memory</p>
+        <p class="chapter-description">Warmth gathers in the space between light and shadow, like a memory returning.</p>
+      </div>
+      <div class="chapter-copy" data-chapter="2">
+        <div class="chapter-kicker">03 / A living contrast</div>
+        <p class="chapter-jp">余白に宿る色</p>
+        <p class="chapter-title">Colour within the void</p>
+        <p class="chapter-description">A vivid silhouette moves through negative space — a balance of energy and restraint.</p>
+      </div>
+      <div class="chapter-copy" data-chapter="3">
+        <div class="chapter-kicker">04 / Beyond the form</div>
+        <p class="chapter-jp">かたちの余韻</p>
+        <p class="chapter-title">An afterimage of form</p>
+        <p class="chapter-description">Fragments settle into a new geometry, leaving only the echo of what was.</p>
+      </div>
+      <div class="chapter-index"><strong id="chapter-number">01</strong><i></i><span>04</span></div>
+      <div class="side-note"><b>重ね</b> &nbsp; LAYERS / 余韻</div>
+      <div class="chapter-progress"><span id="chapter-progress-fill"></span></div>
+      <div class="editorial-grain"></div>
+    </div>
   </main>
 
   <script type="module">
@@ -571,6 +731,48 @@
               invalidateOnRefresh: true
             }
           });
+
+
+          const chapterCopies = [...document.querySelectorAll(".chapter-copy")];
+          const chapterNumber = document.querySelector("#chapter-number");
+          const progressFill = document.querySelector("#chapter-progress-fill");
+          const orbitType = document.querySelector("#orbit-type");
+          const chapterPalettes = [
+            { accent:"#91a8bd", soft:"rgba(145,168,189,.2)" },
+            { accent:"#d5a06b", soft:"rgba(213,160,107,.2)" },
+            { accent:"#e0784d", soft:"rgba(224,120,77,.2)" },
+            { accent:"#b5a4d1", soft:"rgba(181,164,209,.2)" }
+          ];
+          function setChapterPalette(index) {
+            const palette = chapterPalettes[index];
+            const world = document.querySelector(".editorial-world");
+            world.style.setProperty("--accent", palette.accent);
+            world.style.setProperty("--accent-soft", palette.soft);
+            chapterNumber.textContent = String(index + 1).padStart(2, "0");
+          }
+          chapterCopies.forEach((copy, index) => {
+            gsap.set(copy, { autoAlpha: index === 0 ? 1 : 0, y: index === 0 ? 0 : 22, rotateY: index === 0 ? 0 : 8, z: index === 0 ? 0 : -80 });
+          });
+          setChapterPalette(0);
+          sequence.to({}, { duration: 0.001, onUpdate: () => {
+            const progress = sequence.progress();
+            const activeChapter = Math.min(3, Math.floor(progress * 4));
+            const withinChapter = progress * 4 - activeChapter;
+            progressFill.style.transform = "scaleX(" + THREE.MathUtils.clamp(withinChapter, 0, 1) + ")";
+            const currentPalette = chapterPalettes[activeChapter];
+            document.querySelector(".editorial-world").style.setProperty("--accent", currentPalette.accent);
+            document.querySelector(".editorial-world").style.setProperty("--accent-soft", currentPalette.soft);
+            chapterNumber.textContent = String(activeChapter + 1).padStart(2, "0");
+          } }, 0);
+          chapterCopies.forEach((copy, index) => {
+            const start = index * chapterDuration;
+            if (index > 0) {
+              sequence.to(chapterCopies[index - 1], { autoAlpha:0, y:-18, z:-90, rotateY:-7, duration:.9, ease:"sine.inOut" }, start - .42);
+            }
+            sequence.to(copy, { autoAlpha:1, y:0, z:0, rotateY:0, duration:1.15, ease:"power2.out" }, index === 0 ? 0 : start - .16);
+            if (index === 0) sequence.set(copy, { autoAlpha:1 }, 0);
+          });
+          sequence.to(orbitType, { rotationZ: 22, rotationX: 62, duration: chapterDuration * 4, ease:"none" }, 0);
 
           // Four chapters, each with its own local zoom range. A transition is a
           // reversible portal: the next image appears compactly under the cursor,
