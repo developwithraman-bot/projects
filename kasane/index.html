@@ -137,8 +137,7 @@
           uPointSize: { value: 2.15 },
           uPointerX: { value: 0 },
           uPointerY: { value: 0 },
-          uAspect: { value: window.innerWidth / window.innerHeight },
-          uAssembly: { value: 0 }
+          uAspect: { value: window.innerWidth / window.innerHeight }
         };
 
         const vertexShader = `
@@ -157,7 +156,6 @@
           uniform float uPointerX;
           uniform float uPointerY;
           uniform float uAspect;
-          uniform float uAssembly;
           uniform sampler2D uTex0;
           uniform sampler2D uTex1;
           uniform sampler2D uTex2;
@@ -261,7 +259,7 @@
           float influence = exp(-distanceToCursor * distanceToCursor * 17.0);
           float radialWave = sin(distanceToCursor * 39.0 - uTime * 2.8);
           float fineWave = sin(distanceToCursor * 64.0 - uTime * 3.7 + radialWave * 0.24);
-          float ripple = influence * (radialWave * 0.034 + fineWave * 0.009);
+          float ripple = influence * (radialWave * 0.052 + fineWave * 0.014);
           vec2 radialDirection = distanceToCursor > 0.0001
             ? metricDelta / distanceToCursor
             : vec2(0.0);
@@ -269,33 +267,17 @@
           position.xy += radialDirection * ripple;
           position.z += influence * 0.038 + ripple * 0.7;
 
-          // Cursor assembly: particles peel away from the image, orbit a compact
-          // 3D ring around the cursor, then flow back into their exact image pixels.
-          float particleSeed = hash21(uv + vec2(15.7, 8.3));
-          float orbitRadius = mix(0.075, 0.62, pow(particleSeed, 0.72));
-          float orbitAngle = particleSeed * 6.2831853
-            + hash21(uv + vec2(22.4, 4.1)) * 2.2
-            + uTime * (2.15 + particleSeed * 1.4);
-          vec3 orbitPosition = vec3(
-            uCursorX + cos(orbitAngle) * orbitRadius,
-            uCursorY + sin(orbitAngle) * orbitRadius * 0.68,
-            sin(orbitAngle * 1.55 + particleSeed * 5.0) * 0.24
-          );
-          float assembly = smoothstep(0.0, 1.0, uAssembly);
-          position = mix(position, orbitPosition, assembly);
-          position.z += assembly * 0.12;
-
             position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.018;
             position.z += sin(uv.x * 18.0 + uTime * 0.22) * cos(uv.y * 13.0) * 0.012;
             position.z += arm * 0.045;
 
-            vColor = mix(color.rgb * (1.04 + arm * 0.12), vec3(0.78, 0.88, 1.0), assembly * 0.38);
+            vColor = color.rgb * (1.04 + arm * 0.12);
             vAlpha = color.a * galaxyMask;
 
             vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
             gl_Position = projectionMatrix * mvPosition;
             float perspectiveSize = 5.8 / max(1.0, -mvPosition.z);
-            gl_PointSize = uPointSize * (0.82 + hash21(uv) * 0.52) * (1.0 + assembly * 0.42) * perspectiveSize;
+            gl_PointSize = uPointSize * (0.82 + hash21(uv) * 0.52) * perspectiveSize;
           }
         `;
 
@@ -387,40 +369,13 @@
           pointer.worldY = pointer.y * (viewHeight * 0.5) / motion.scale;
         }
         const clock = new THREE.Clock();
-        let assemblyStartedAt = -10;
-        let lastAssemblyTrigger = -10;
-        function isPointerOverImage() {
-          const viewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
-          const viewWidth = viewHeight * camera.aspect;
-          const zoom = uniforms.uZoom.value;
-          const halfImageX = (3.05 * motion.scale) / viewWidth;
-          const halfImageY = (1.83 * motion.scale) / viewHeight;
-          const centerX = -(uniforms.uFocusX.value - 0.5) * 2 * halfImageX * (zoom - 1.0);
-          const centerY = -(uniforms.uFocusY.value - 0.5) * 2 * halfImageY * (zoom - 1.0);
-          return pointer.overCanvas
-            && Math.abs(pointer.x - centerX) <= halfImageX * zoom
-            && Math.abs(pointer.y - centerY) <= halfImageY * zoom;
-        }
-        function triggerAssembly(timeSeconds) {
-          assemblyStartedAt = timeSeconds;
-          lastAssemblyTrigger = timeSeconds;
-        }
-        // Listen at window level so the choreography does not depend on
-        // canvas pointer-enter/move dispatch (which can be unreliable on touch,
-        // pinned scenes, and when the canvas is composited by the browser).
+        // Pointer movement only updates the focal point and local distortion.
+        // It never detaches particles into a separate orbit animation.
         window.addEventListener("pointermove", (event) => {
-          const previousX = pointer.x;
-          const previousY = pointer.y;
-          const hadPointer = pointer.lastX !== null;
           updatePointer(event.clientX, event.clientY, event.timeStamp);
           const bounds = canvas.getBoundingClientRect();
           pointer.overCanvas = event.clientX >= bounds.left && event.clientX <= bounds.right
             && event.clientY >= bounds.top && event.clientY <= bounds.bottom;
-          const travel = Math.hypot(pointer.x - previousX, pointer.y - previousY);
-          const now = performance.now() / 1000;
-          if (pointer.overCanvas && (!hadPointer || travel > 0.012) && now - lastAssemblyTrigger > 0.38) {
-            triggerAssembly(now);
-          }
         }, { passive: true });
         window.addEventListener("pointerleave", () => {
           pointer.overCanvas = false;
@@ -469,15 +424,6 @@
           uniforms.uFocusX.value += ((overImage ? focusU : 0.5) - uniforms.uFocusX.value) * focusEase;
           uniforms.uFocusY.value += ((overImage ? focusV : 0.5) - uniforms.uFocusY.value) * focusEase;
 
-          // One-shot particle choreography: gather into a cursor orbit, then
-          // dissolve the orbit back into the source image over 1.7 seconds.
-          const assemblyTime = performance.now() / 1000 - assemblyStartedAt;
-          const assemblyProgress = THREE.MathUtils.clamp(assemblyTime / 2.4, 0, 1);
-          const assemblyIn = THREE.MathUtils.smoothstep(assemblyProgress, 0.0, 0.32);
-          const assemblyOut = 1.0 - THREE.MathUtils.smoothstep(assemblyProgress, 0.62, 1.0);
-          uniforms.uAssembly.value = assemblyTime >= 0 && assemblyTime <= 2.4
-            ? assemblyIn * assemblyOut
-            : 0;
           uniforms.uCursorX.value += (pointer.worldX - uniforms.uCursorX.value) * 0.065;
           uniforms.uCursorY.value += (pointer.worldY - uniforms.uCursorY.value) * 0.065;
           // Velocity-driven parallax: the image leans against the cursor sweep,
