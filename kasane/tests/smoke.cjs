@@ -391,7 +391,6 @@ assert.match(html, /position\.xy \+= vec2\(rippleDirection\.x \/ uAspect, ripple
 assert.match(html, /position\.z \+= influence \* 0\.022 \+ ripple \* 0\.55/, "Keep the original smooth depth response");
 assert.doesNotMatch(html, /parabola|curveTangentMetric|curveNormalMetric|uPointerVelocity/, "Remove all motion-shaped ripple deformation");
 assert.match(html, /const pointerPresenceTarget = pointer\.dragging \|\| pointer\.overCanvas \? 1 : 0/);
-assert.match(html, /uniforms\.uPointerVelocity\.value\.set\(pointer\.smoothVelocityX \* 0\.22, -pointer\.smoothVelocityY \* 0\.22\)/);
 assert.doesNotMatch(html, /uPointerIdle|idleCycleA|idleRippleTarget|fluidWarp|wakeEnvelope|idlePulse/, "Only the original circle ripple should remain");
 assert.doesNotMatch(html, /pointer\.overCanvas && interactionAge < 1\.65/, "Pointer influence should not disappear while idle over the artwork");
 
