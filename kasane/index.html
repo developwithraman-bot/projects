@@ -137,6 +137,7 @@
           uPointSize: { value: 2.15 },
           uPointerX: { value: 0 },
           uPointerY: { value: 0 },
+          uPointerVelocity: { value: new THREE.Vector2(0, 0) },
           uAspect: { value: window.innerWidth / window.innerHeight }
         };
 
@@ -155,6 +156,7 @@
           uniform float uPointSize;
           uniform float uPointerX;
           uniform float uPointerY;
+          uniform vec2 uPointerVelocity;
           uniform float uAspect;
           uniform sampler2D uTex0;
           uniform sampler2D uTex1;
@@ -249,23 +251,30 @@
             // Scatter is a restrained pulse, not an independently animated state.
             float cloudEnvelope = sin(imageBlend * 3.14159265) * 0.12;
             vec3 position = mix(zoomPosition, destination, imageBlend) + cloud * cloudEnvelope;
-            // Centered cursor ripple: a compact, circular liquid field with
-          // two restrained wave frequencies. No directional brush trails or vortex.
+            // Cursor force field: a compact radial pressure wave plus a tiny
+          // velocity-led displacement. Both decay smoothly with distance and
+          // pointer speed, so particles deform and settle instead of orbiting.
           vec4 cursorProjection = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
           vec2 screenDelta = cursorProjection.xy / cursorProjection.w
             - vec2(uPointerX, uPointerY);
           vec2 metricDelta = vec2(screenDelta.x * uAspect, screenDelta.y);
           float distanceToCursor = length(metricDelta);
-          float influence = exp(-distanceToCursor * distanceToCursor * 17.0);
-          float radialWave = sin(distanceToCursor * 39.0 - uTime * 2.8);
-          float fineWave = sin(distanceToCursor * 64.0 - uTime * 3.7 + radialWave * 0.24);
-          float ripple = influence * (radialWave * 0.052 + fineWave * 0.014);
+          float influence = exp(-distanceToCursor * distanceToCursor * 23.0);
           vec2 radialDirection = distanceToCursor > 0.0001
             ? metricDelta / distanceToCursor
             : vec2(0.0);
-          radialDirection = vec2(radialDirection.x / uAspect, radialDirection.y);
-          position.xy += radialDirection * ripple;
-          position.z += influence * 0.038 + ripple * 0.7;
+          vec2 velocityMetric = vec2(uPointerVelocity.x * uAspect, uPointerVelocity.y);
+          float velocityMagnitude = min(length(velocityMetric), 1.8);
+          vec2 velocityDirection = velocityMagnitude > 0.0001
+            ? velocityMetric / velocityMagnitude
+            : vec2(0.0);
+          float radialWave = sin(distanceToCursor * 31.0 - uTime * 2.35);
+          float fineWave = sin(distanceToCursor * 48.0 - uTime * 2.9 + radialWave * 0.18);
+          float ripple = influence * (radialWave * 0.038 + fineWave * 0.009);
+          float pressure = influence * (0.012 + velocityMagnitude * 0.008);
+          vec2 flow = velocityDirection * influence * velocityMagnitude * 0.0045;
+          position.xy += vec2(radialDirection.x / uAspect, radialDirection.y) * (ripple + pressure) + vec2(flow.x / uAspect, flow.y);
+          position.z += influence * (0.022 + velocityMagnitude * 0.012) + ripple * 0.55;
 
             position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.018;
             position.z += sin(uv.x * 18.0 + uTime * 0.22) * cos(uv.y * 13.0) * 0.012;
@@ -362,14 +371,34 @@
           pointer.y = (0.5 - clientY / window.innerHeight) * 2;
           const viewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
           const viewWidth = viewHeight * camera.aspect;
-          // Cursor UVs are calculated every frame from the currently zoomed and
-          // offset image bounds, not from the unzoomed viewport.
-          // Convert the cursor's screen position into the particle group's local space.
-          // This keeps the incoming mini-world pinned precisely beneath the pointer.
-          pointer.worldX = (pointer.x * (viewWidth * 0.5) - particles.position.x) / motion.scale;
-          pointer.worldY = (pointer.y * (viewHeight * 0.5) - particles.position.y) / motion.scale;
+
         }
         const clock = new THREE.Clock();
+        const pointerNdc = new THREE.Vector3();
+        const pointerRayDirection = new THREE.Vector3();
+        const pointerWorld = new THREE.Vector3();
+        const pointerPlaneNormal = new THREE.Vector3();
+        const pointerPlanePoint = new THREE.Vector3();
+        const pointerPlane = new THREE.Plane();
+        const pointerRay = new THREE.Ray();
+        const pointerQuaternion = new THREE.Quaternion();
+        function updatePointerLocalPosition() {
+          camera.updateMatrixWorld();
+          particles.updateMatrixWorld(true);
+          pointerNdc.set(pointer.x, pointer.y, 0.5).unproject(camera);
+          pointerRayDirection.copy(pointerNdc).sub(camera.position).normalize();
+          particles.getWorldQuaternion(pointerQuaternion);
+          pointerPlaneNormal.set(0, 0, 1).applyQuaternion(pointerQuaternion).normalize();
+          particles.getWorldPosition(pointerPlanePoint);
+          pointerPlane.setFromNormalAndCoplanarPoint(pointerPlaneNormal, pointerPlanePoint);
+          pointerRay.set(camera.position, pointerRayDirection);
+          const hit = pointerRay.intersectPlane(pointerPlane, pointerWorld);
+          if (hit) {
+            particles.worldToLocal(pointerWorld);
+            pointer.worldX = pointerWorld.x;
+            pointer.worldY = pointerWorld.y;
+          }
+        }
         let portalWasOpening = false;
         let zoomFocusActive = false;
         // Pointer movement only updates the focal point and local distortion.
@@ -426,27 +455,35 @@
           particles.position.x += (frameTargetX - particles.position.x) * frameEase;
           particles.position.y += (frameTargetY - particles.position.y) * frameEase;
 
-          // Keep the cursor's local portal anchor aligned with the gently offset image.
-          pointer.worldX = (pointer.x * viewWidth * 0.5 - particles.position.x) / motion.scale;
-          pointer.worldY = (pointer.y * viewHeight * 0.5 - particles.position.y) / motion.scale;
+          // Cursor-space zoom and portal logic is applied after the object transform below.
+          // Velocity-driven parallax: the image leans against the cursor sweep,
+          // with a small capped angle and a damped return to the scroll pose.
+          const cursorTiltY = THREE.MathUtils.clamp(-pointer.smoothVelocityX * 0.082, -0.105, 0.105);
+          const cursorTiltX = THREE.MathUtils.clamp(pointer.smoothVelocityY * 0.042, -0.065, 0.065);
+          const transformEase = 1.0 - Math.exp(-2.8 * frameDelta);
+          particles.rotation.x += (motion.tiltX + cursorTiltX - particles.rotation.x) * transformEase;
+          particles.rotation.y += (motion.tiltY + cursorTiltY - particles.rotation.y) * transformEase;
+          particles.rotation.z += (motion.roll - particles.rotation.z) * transformEase;
+          particles.scale.setScalar(particles.scale.x + (motion.scale - particles.scale.x) * transformEase);
 
-          // Capture the cursor's position once as each image begins its zoom.
-          // The focal point stays fixed during that zoom, so the image expands
-          // around the cursor without chasing it or remaining attached to it.
+          uniforms.uPointerVelocity.value.set(pointer.smoothVelocityX * 0.22, -pointer.smoothVelocityY * 0.22);
+          // Resolve the pointer against the transformed particle plane. This
+          // includes camera perspective, group translation, rotation and scale.
+          updatePointerLocalPosition();
+
           const zoomingImage = uniforms.uZoom.value > 1.015;
           if (zoomingImage && !zoomFocusActive) {
-            uniforms.uFocusX.value = THREE.MathUtils.clamp(0.5 + pointer.worldX / 6.1, 0.02, 0.98);
-            uniforms.uFocusY.value = THREE.MathUtils.clamp(0.5 + pointer.worldY / 3.66, 0.02, 0.98);
+            uniforms.uFocusX.value = THREE.MathUtils.clamp(0.5 + pointer.worldX / 3.05, 0.02, 0.98);
+            uniforms.uFocusY.value = THREE.MathUtils.clamp(0.5 + pointer.worldY / 1.83, 0.02, 0.98);
           }
           if (!zoomingImage) {
-            const focusEase = 1.0 - Math.exp(-2.1 * frameDelta);
+            const focusEase = 1.0 - Math.exp(-2.4 * frameDelta);
             uniforms.uFocusX.value += (0.5 - uniforms.uFocusX.value) * focusEase;
             uniforms.uFocusY.value += (0.5 - uniforms.uFocusY.value) * focusEase;
           }
           zoomFocusActive = zoomingImage;
 
-          // Latch the cursor position once when a portal opens. Keep that origin
-          // still for the whole unfold, then release it after the image is formed.
+          // The portal uses the same true image-space pointer coordinate.
           const portalOpening = uniforms.uPortal.value < 0.995;
           if (portalOpening && !portalWasOpening) {
             uniforms.uCursorX.value = pointer.worldX;
@@ -457,15 +494,6 @@
             uniforms.uCursorY.value += (pointer.worldY - uniforms.uCursorY.value) * portalEase;
           }
           portalWasOpening = portalOpening;
-          // Velocity-driven parallax: the image leans against the cursor sweep,
-          // with a small capped angle and a damped return to the scroll pose.
-          const cursorTiltY = THREE.MathUtils.clamp(-pointer.smoothVelocityX * 0.082, -0.105, 0.105);
-          const cursorTiltX = THREE.MathUtils.clamp(pointer.smoothVelocityY * 0.042, -0.065, 0.065);
-          const transformEase = 1.0 - Math.exp(-2.8 * frameDelta);
-          particles.rotation.x += (motion.tiltX + cursorTiltX - particles.rotation.x) * transformEase;
-          particles.rotation.y += (motion.tiltY + cursorTiltY - particles.rotation.y) * transformEase;
-          particles.rotation.z += (motion.roll - particles.rotation.z) * transformEase;
-          particles.scale.setScalar(particles.scale.x + (motion.scale - particles.scale.x) * transformEase);
           renderer.render(scene, camera);
           rafId = requestAnimationFrame(render);
         }
