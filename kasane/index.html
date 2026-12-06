@@ -193,7 +193,7 @@
       display:flex; align-items:center; gap:5px; pointer-events:auto;
     }
     .explore-controls button { min-width:33px; height:29px; padding:0 8px; cursor:pointer; border-radius:2px; }
-    #pan-toggle[aria-pressed="true"] { color:var(--paper); border-color:var(--accent); background:var(--accent-soft); }
+    #drag-toggle[aria-pressed="true"] { color:var(--paper); border-color:var(--accent); background:var(--accent-soft); }
     .explore-controls .zoom-symbol { min-width:29px; font:16px/1 var(--sans); letter-spacing:0; }
     #zoom-readout { min-width:40px; text-align:center; color:rgba(243,240,233,.58); font:8px/1 var(--mono); letter-spacing:.08em; }
         .mode-toggle {
@@ -243,7 +243,7 @@
       .explore-controls .zoom-symbol { min-width:34px; font-size:18px; }
       #zoom-readout { min-width:35px; }
       .mode-toggle button { min-width:51px; height:28px; padding:0 6px; font-size:7px; }
-      #pan-toggle { min-width:44px; }
+      #drag-toggle { min-width:58px; }
       .chapter-progress { display:none; }
       .archive-panel { top:auto; right:12px; bottom:12px; width:calc(100vw - 24px); padding:20px; transform:translate3d(0,16px,0); }
       .archive-panel[data-open="true"] { transform:translate3d(0,0,0); }
@@ -414,7 +414,7 @@
           <button id="mode-solid" type="button" aria-pressed="false">SOLID</button>
           <button id="mode-particles" type="button" aria-pressed="true">PARTICLES</button>
         </div>
-        <button id="pan-toggle" type="button" aria-pressed="false" aria-label="Toggle free pan mode">PAN</button>
+        <button id="drag-toggle" type="button" aria-pressed="false" aria-label="Toggle artwork drag mode">DRAG</button>
       </div>
       <aside class="archive-panel" id="archive-panel" role="dialog" aria-modal="false" aria-labelledby="archive-panel-title" aria-hidden="true" data-open="false">
         <div class="archive-panel-head"><span>KASANE / FIELD ARCHIVE</span><button class="archive-close" id="archive-close" type="button" aria-label="Close field notes">×</button></div>
@@ -906,8 +906,10 @@
             pointer.dragLastX = event.clientX;
             pointer.dragLastY = event.clientY;
             const zoomForPan = effectiveZoom();
-            const maxPanX = Math.max(0, (3.05 * motion.scale * zoomForPan - viewWidth) * 0.5);
-            const maxPanY = Math.max(0, (1.83 * motion.scale * zoomForPan - viewHeight) * 0.5);
+            // Let the artwork travel past the viewport edge so its silhouette
+            // can be inspected against the surrounding black field.
+            const maxPanX = Math.max(0, (3.05 * motion.scale * zoomForPan - viewWidth) * 0.5) + viewWidth * 0.42;
+            const maxPanY = Math.max(0, (1.83 * motion.scale * zoomForPan - viewHeight) * 0.5) + viewHeight * 0.42;
             pointer.panX = THREE.MathUtils.clamp(pointer.panX, -maxPanX, maxPanX);
             pointer.panY = THREE.MathUtils.clamp(pointer.panY, -maxPanY, maxPanY);
           }
@@ -993,7 +995,9 @@
           const viewWidth = viewHeight * camera.aspect;
           const interactionAge = performance.now() / 1000 - pointer.lastInteraction;
           const idleReturn = THREE.MathUtils.smoothstep(interactionAge, 0.85, 2.15);
-          const frameFollow = pointer.overCanvas ? 1.0 - idleReturn : 0.0;
+          // During a drag, the pointer is only the hand input. Do not also
+          // apply cursor-follow translation or the artwork appears to recenter.
+          const frameFollow = pointer.dragging ? 0.0 : (pointer.overCanvas ? 1.0 - idleReturn : 0.0);
           const baseZoom = Math.max(1, uniforms.uZoom.value);
           const gestureEase = 1.0 - Math.exp(-6.2 * frameDelta);
           gestureZoom.value += (gestureZoom.target - gestureZoom.value) * gestureEase;
@@ -1002,21 +1006,21 @@
           // Keep native vertical gestures available for chapter travel. Horizontal
           // drags pan the artwork; two-finger gestures control magnification.
           canvas.style.touchAction = panMode ? "none" : "pan-y";
-          const zoomPan = THREE.MathUtils.smoothstep(zoomNow, 1.02, 1.2);
-          const maxPanX = Math.max(0, (3.05 * motion.scale * zoomNow - viewWidth) * 0.5);
-          const maxPanY = Math.max(0, (1.83 * motion.scale * zoomNow - viewHeight) * 0.5);
+          const zoomPan = panMode ? 1 : THREE.MathUtils.smoothstep(zoomNow, 1.02, 1.2);
+          // Preserve the user's chosen inspection position at every zoom level.
+          // Extra travel beyond the image bounds reveals the black void around it.
+          const maxPanX = Math.max(0, (3.05 * motion.scale * zoomNow - viewWidth) * 0.5) + viewWidth * 0.42;
+          const maxPanY = Math.max(0, (1.83 * motion.scale * zoomNow - viewHeight) * 0.5) + viewHeight * 0.42;
           pointer.panX = THREE.MathUtils.clamp(pointer.panX, -maxPanX, maxPanX);
           pointer.panY = THREE.MathUtils.clamp(pointer.panY, -maxPanY, maxPanY);
-          if (uniforms.uZoom.value <= 1.025 && !pointer.dragging) {
-            pointer.panX = 0;
-            pointer.panY = 0;
-          }
 
+          const cursorVelocityX = pointer.dragging ? 0 : pointer.smoothVelocityX;
+          const cursorVelocityY = pointer.dragging ? 0 : pointer.smoothVelocityY;
           const frameTargetX = pointer.x * viewWidth * 0.035 * frameFollow
-            - pointer.smoothVelocityX * viewWidth * 0.0035
+            - cursorVelocityX * viewWidth * 0.0035
             + pointer.panX * zoomPan + motion.travelX * viewWidth;
           const frameTargetY = pointer.y * viewHeight * 0.035 * frameFollow
-            + pointer.smoothVelocityY * viewHeight * 0.0035
+            + cursorVelocityY * viewHeight * 0.0035
             + pointer.panY * zoomPan + motion.travelY * viewHeight;
           const frameRate = pointer.dragging ? 6.8 : (frameFollow > 0.02 ? 2.15 : 1.35);
           const frameEase = 1.0 - Math.exp(-frameRate * frameDelta);
@@ -1283,12 +1287,12 @@
           solidButton.addEventListener("click", () => setRenderMode("solid"));
           particleButton.addEventListener("click", () => setRenderMode("particles"));
           updateModeControls("particles");
-          const panToggle = document.querySelector("#pan-toggle");
-          panToggle.addEventListener("click", () => {
+          const dragToggle = document.querySelector("#drag-toggle");
+          dragToggle.addEventListener("click", () => {
             panMode = !panMode;
             if (panMode && effectiveZoom() < 1.12) setZoomBy(0.35);
-            panToggle.setAttribute("aria-pressed", String(panMode));
-            panToggle.textContent = panMode ? "PAN ON" : "PAN";
+            dragToggle.setAttribute("aria-pressed", String(panMode));
+            dragToggle.textContent = panMode ? "DRAG ON" : "DRAG";
             canvas.style.touchAction = panMode ? "none" : "pan-y";
             document.body.classList.toggle("pan-mode", panMode);
           });
