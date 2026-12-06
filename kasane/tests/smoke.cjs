@@ -1,3 +1,8 @@
+assert.match(html, /window\\.scrollTo\\(0, 0\\)/);
+assert.doesNotMatch(html, /pinType: isMobile/);
+assert.match(html, /DOUBLE TAP TO RECENTER/);
+assert.match(html, /tapNow - lastTouchTap\\.time < 340/);
+assert.doesNotMatch(html, /sequence\\.fromTo\\(chapterGroups\\[index\\]/);
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -9,17 +14,15 @@ const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 for (const asset of [
   "silueta-azul-v20261005.webp",
   "retrato-ambar-v20261005.webp",
-  "silueta-naranja-v20261005.webp"
+  "silueta-naranja-v20261005.webp",
+  "escultura-orbital-v20261005.webp"
 ]) {
   assert.ok(fs.existsSync(path.join(root, "photos", asset)) || fs.existsSync(path.join(root, "..", asset)), `Missing photo: ${asset}`);
   assert.ok(html.includes(`./photos/${asset}`), `Photo not referenced: ${asset}`);
 }
-assert.ok(html.includes("https://images.pexels.com/photos/12673867/pexels-photo-12673867.jpeg"), "Pexels portrait must be the final chapter image");
-assert.ok(html.includes("fit=crop"), "The final portrait must use a landscape crop");
-assert.ok(html.includes("PHOTO 04 · PEXELS"), "The Pexels source must be credited");
 assert.match(html, /body\[data-chapter="3"\] #image-world::before/);
 assert.match(html, /object-fit:contain/);
-assert.match(html, /const experienceStorageKey = "kasane:experience:v2"/);
+assert.match(html, /const experienceStorageKey = "kasane:experience:v3"/);
 assert.match(html, /localStorage\.getItem\(experienceStorageKey/);
 assert.match(html, /localStorage\.setItem\(experienceStorageKey/);
 assert.match(html, /history\.scrollRestoration = "manual"/);
@@ -37,8 +40,8 @@ assert.ok(html.includes("Math.abs(renderModeState.blend - renderModeTarget) < 0.
 assert.ok(html.includes("const modeTransitioning = Math.abs(renderModeState.blend - renderModeTarget) > 0.0005"));
 assert.ok(html.includes('renderMode === "particles" || modeTransitioning || uniforms.uProgress.value > 0.001'));
 assert.match(html, /04 \/ PORTRAIT STUDY/);
-assert.match(html, /A Quiet Presence/);
-assert.match(html, /12673867/);
+assert.match(html, /A Form in Quiet Motion/);
+assert.match(html, /escultura-orbital-v20261005/);
 assert.match(html, /THREE\.Points/);
 assert.match(html, /ShaderMaterial/);
 assert.match(html, /PerspectiveCamera/);
@@ -48,7 +51,7 @@ assert.match(html, /imageWorld\.style\.transform =/);
 assert.match(html, /const chapterGroups = \[0, 1, 2, 3\]/);
 assert.match(html, /風の声を、聴く。/);
 assert.match(html, /夕暮れは、夢の入口。/);
-assert.match(html, /静寂の中のまなざし/);
+assert.match(html, /静寂の軌道/);
 assert.match(html, /gsap\.timeline/);
 assert.match(html, /ScrollTrigger/);
 assert.match(html, /function render\(\)/);
@@ -160,9 +163,9 @@ assert.match(html, /\.archive-toggle,.scene-rail button,.explore-controls button
 assert.match(html, /right:calc\(clamp\(22px,4\.2vw,64px\) \+ 126px\)/);
 assert.match(html, /pointer-events:auto; z-index:9; opacity:\.72/);
 assert.match(html, /\.theme-toggle \{ top:66px; right:126px; width:24px; height:24px; \}/);
-assert.match(html, /\.recenter-toggle:hover \{ color:var\(--accent\); opacity:1; \}/);
-assert.doesNotMatch(html, /recenter-toggle:hover[^}]*rotate\(/);
-assert.match(html, /id="recenter-view"[^>]*>RECENTER/);
+assert.doesNotMatch(html, /recenter-toggle/);
+assert.doesNotMatch(html, /recenter-toggle/);
+assert.doesNotMatch(html, /id="recenter-view"/);
 assert.match(html, /duration: 4\.25/);
 assert.match(html, /duration: 4\.65/);
 assert.match(html, /portalAt \+ 0\.78/);
@@ -237,8 +240,8 @@ assert.ok(fastPathStart >= 0 && fastPathEnd > fastPathStart, "Missing same-chapt
 assert.ok(html.slice(fastPathStart, fastPathEnd).includes("chapterNavigationActive = false;"), "Fast path must release the navigation lock");
 
 assert.match(html, /window\.addEventListener\("wheel", cancelChapterNavigation/);
-assert.match(html, /id="recenter-view"/);
-assert.match(html, /id="recenter-view"[^>]*>RECENTER/);
+assert.doesNotMatch(html, /id="recenter-view"/);
+assert.doesNotMatch(html, /id="recenter-view"/);
 assert.match(html, /id="theme-toggle"[^>]*>☼/);
 assert.match(html, /id="archive-toggle"[^>]*>FIELD NOTES \+/);
 assert.match(html, /right:clamp\(22px,4\.2vw,64px\); z-index:9; padding:11px 0/);
