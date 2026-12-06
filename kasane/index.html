@@ -670,8 +670,15 @@
           assignPhotoSource(photoIncoming, toIndex);
           const rawBlend = THREE.MathUtils.clamp((uniforms.uProgress.value - 0.02) / 0.96, 0, 1);
           const imageBlend = rawBlend * rawBlend * (3 - 2 * rawBlend);
+          const gatherT = THREE.MathUtils.clamp((uniforms.uProgress.value - 0.02) / 0.28, 0, 1);
+          const gatherBlend = gatherT * gatherT * (3 - 2 * gatherT);
+          const unfoldT = THREE.MathUtils.clamp((uniforms.uPortal.value - 0.62) / 0.36, 0, 1);
+          const unfoldBlend = unfoldT * unfoldT * (3 - 2 * unfoldT);
+          // In SOLID mode every chapter handoff briefly becomes a 3D particle graph,
+          // then resolves back into the next photograph. PARTICLES stays a graph.
+          const chapterGraph = gatherBlend * (1 - unfoldBlend);
           const isSameImage = fromIndex === toIndex;
-          const solidBlend = THREE.MathUtils.clamp(renderModeState.blend, 0, 1);
+          const solidBlend = THREE.MathUtils.clamp(renderModeState.blend * (1 - chapterGraph), 0, 1);
           photoState.style.opacity = String(solidBlend * (isSameImage ? 1 : 1 - imageBlend));
           photoIncoming.style.opacity = String(solidBlend * (isSameImage ? 0 : imageBlend));
           uniforms.uParticleMorph.value = 1 - solidBlend;
@@ -995,7 +1002,9 @@
           portalWasOpening = portalOpening;
           updateZoomReadout();
           syncArtworkPhotos();
-          if (renderMode === "particles" || modeTransitioning) renderer.render(scene, camera);
+          if (renderMode === "particles" || modeTransitioning || uniforms.uParticleMorph.value > 0.015) {
+            renderer.render(scene, camera);
+          }
           rafId = requestAnimationFrame(render);
         }
         function startRenderLoop() {
