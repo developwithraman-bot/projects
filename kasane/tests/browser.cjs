@@ -50,7 +50,7 @@ const server = http.createServer((req, res) => {
         const particleReadoutStyle = await particleReadout.evaluate(el => ({
           fontSize:parseFloat(getComputedStyle(el).fontSize),
           whiteSpace:getComputedStyle(el).whiteSpace,
-          text:el.innerText.replace(/\\s+/g," ").trim(),
+          text:el.innerText.replace(/\s+/g," ").trim(),
           bounds:el.getBoundingClientRect().toJSON()
         }));
         assert.ok(particleReadoutStyle.fontSize <= 7.5, device.name + ": particle readout should be tiny like the scene controls");
