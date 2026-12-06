@@ -1455,7 +1455,9 @@
         });
 
         // Increase point sampling by roughly one third without an excessive mobile GPU load.
-        const grid = isMobile ? { x: 144, y: 86 } : { x: 316, y: 190 };
+        // A small mobile density lift (~13% more vertices) keeps the field richer
+        // without sacrificing the existing low pixel ratio and lightweight textures.
+        const grid = isMobile ? { x: 152, y: 92 } : { x: 316, y: 190 };
         const geometry = new THREE.PlaneGeometry(3.05, 1.83, grid.x, grid.y);
         const particleCount = geometry.attributes.position.count;
         if (particleStat && particleCountDisplay) {
@@ -1631,11 +1633,16 @@
           const wrapAngle = (value) => ((value + 180) % 360 + 360) % 360 - 180;
           const sensorResponse = (value) => {
             const wrapped = wrapAngle(value);
-            const deadZoned = Math.sign(wrapped) * Math.max(0, Math.abs(wrapped) - 0.8);
-            const normalized = THREE.MathUtils.clamp(Math.abs(deadZoned) / 28, 0, 1);
-            // Keep device tilt as a quiet hint of depth; the zoom and image
-            // transform remain the primary motion language.
-            return Math.sign(deadZoned) * Math.pow(normalized, 1.08) * (isMobile ? 0.065 : 0.09);
+            const deadZone = isMobile ? 0.55 : 0.8;
+            const responseRange = isMobile ? 24 : 28;
+            const deadZoned = Math.sign(wrapped) * Math.max(0, Math.abs(wrapped) - deadZone);
+            const normalized = THREE.MathUtils.clamp(Math.abs(deadZoned) / responseRange, 0, 1);
+            // Phone motion is intentionally more expressive: about 8 degrees at
+            // full input, with a slightly lower dead zone for small natural leans.
+            // Desktop keeps its previous, quieter response.
+            const responseLimit = isMobile ? 0.145 : 0.09;
+            const responseCurve = isMobile ? 1.04 : 1.08;
+            return Math.sign(deadZoned) * Math.pow(normalized, responseCurve) * responseLimit;
           };
           sensorTilt.targetY = sensorResponse(horizontal);
           sensorTilt.targetX = sensorResponse(vertical);
@@ -1991,13 +1998,14 @@
 
           const cursorVelocityX = pointer.dragging ? 0 : pointer.smoothVelocityX;
           const cursorVelocityY = pointer.dragging ? 0 : pointer.smoothVelocityY;
+          const sensorTranslationGain = isMobile ? 0.56 : 0.44;
           const frameTargetX = pointer.x * viewWidth * 0.035 * frameFollow
             - cursorVelocityX * viewWidth * 0.0035
-            + pointer.panX * zoomPan + motion.travelX * viewWidth + sensorTilt.y * viewWidth * 0.44;
+            + pointer.panX * zoomPan + motion.travelX * viewWidth + sensorTilt.y * viewWidth * sensorTranslationGain;
           const frameTargetY = pointer.y * viewHeight * 0.035 * frameFollow
             + cursorVelocityY * viewHeight * 0.0035
-            + pointer.panY * zoomPan + motion.travelY * viewHeight - sensorTilt.x * viewHeight * 0.44;
-          const frameRate = pointer.dragging ? 6.8 : (frameFollow > 0.02 ? 2.15 : 1.35);
+            + pointer.panY * zoomPan + motion.travelY * viewHeight - sensorTilt.x * viewHeight * sensorTranslationGain;
+          const frameRate = pointer.dragging ? 6.8 : (frameFollow > 0.02 ? 2.15 : (sensorTilt.enabled && isMobile ? 3.2 : 1.35));
           const frameEase = 1.0 - Math.exp(-frameRate * frameDelta);
           particles.position.x += (frameTargetX - particles.position.x) * frameEase;
           particles.position.y += (frameTargetY - particles.position.y) * frameEase;
@@ -2013,8 +2021,9 @@
           sensorTilt.x += (sensorTilt.targetX - sensorTilt.x) * sensorEase;
           sensorTilt.y += (sensorTilt.targetY - sensorTilt.y) * sensorEase;
           const transformEase = 1.0 - Math.exp(-2.9 * frameDelta);
-          particles.rotation.x += (motion.tiltX + sensorTilt.x + cursorTiltX - particles.rotation.x) * transformEase;
-          particles.rotation.y += (motion.tiltY + sensorTilt.y + cursorTiltY - particles.rotation.y) * transformEase;
+          const tiltEase = 1.0 - Math.exp(-(isMobile ? 4.6 : 2.9) * frameDelta);
+          particles.rotation.x += (motion.tiltX + sensorTilt.x + cursorTiltX - particles.rotation.x) * tiltEase;
+          particles.rotation.y += (motion.tiltY + sensorTilt.y + cursorTiltY - particles.rotation.y) * tiltEase;
           particles.rotation.z += (motion.roll - particles.rotation.z) * transformEase;
           particles.scale.setScalar(particles.scale.x + (motion.scale - particles.scale.x) * transformEase);
 
