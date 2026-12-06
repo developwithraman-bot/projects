@@ -51,7 +51,6 @@
     #custom-cursor { position: fixed; z-index: 20; left: 0; top: 0; width: 26px; height: 26px; pointer-events: none; opacity: 0; transform: translate3d(-100px,-100px,0); transition: opacity 180ms ease; mix-blend-mode: difference; will-change: transform; }
     body.cursor-ready #custom-cursor { opacity: 1; }
     #custom-cursor .cursor-orbit { position: absolute; inset: 3px; border: 1px solid rgba(255,255,255,.9); border-radius: 50%; }
-    #custom-cursor .cursor-orbit::after { content: ""; position: absolute; width: 5px; height: 1px; right: -2px; top: 3px; background: #fff; transform: rotate(52deg); transform-origin: center; }
     #custom-cursor .cursor-core { position: absolute; width: 3px; height: 3px; left: 50%; top: 50%; border-radius: 50%; background: #fff; transform: translate(-50%,-50%); transition: transform 220ms ease, width 220ms ease, height 220ms ease; }
     body.cursor-pressed #custom-cursor .cursor-orbit { transform: scale(.84); }
     body.cursor-pressed #custom-cursor .cursor-core { width: 5px; height: 5px; transform: translate(-50%,-50%) scale(1.05); }
@@ -235,21 +234,15 @@
             basePosition.xy += vec2(cos(galaxyAngle + 1.1), sin(galaxyAngle + 1.1)) * spiralBend * 0.065;
             basePosition.z += arm * 0.11;
 
-            vec3 focusPosition = vec3((uFocusX - 0.5) * 3.05, (uFocusY - 0.5) * 1.83, 0.0);
-            // Treat the cursor-selected image coordinate as the camera's local
-            // origin. The selected point stays fixed at optical centre while the
-            // surrounding image moves past it; no viewport-centre zoom assumption.
-            float focusPull = smoothstep(1.0, 1.92, uZoom);
-            vec3 zoomPosition = basePosition * uZoom
-              - focusPosition * (uZoom - 1.0 + focusPull);
+            // Keep the original image-centred zoom: preserve the composition
+            // instead of recentering the cursor-selected pixel during the approach.
+            vec3 zoomPosition = basePosition * uZoom;
 
             // Each incoming image first exists as a compact portal centred at the
             // actual screen-space cursor, then unfolds into the focused image-space.
             vec3 cursorAnchor = vec3(uCursorX, uCursorY, 0.0);
-            vec3 portalSeed = cursorAnchor + (basePosition - focusPosition) * 0.115;
-            // The incoming image inherits the selected coordinate as its origin.
-            // Its own image centre is deliberately irrelevant to this handoff.
-            vec3 portalOpen = basePosition - focusPosition;
+            vec3 portalSeed = cursorAnchor + basePosition * 0.115;
+            vec3 portalOpen = basePosition;
             vec3 destination = mix(portalSeed, portalOpen, smoothstep(0.0, 1.0, uPortal));
             vec2 randomDirection = hash22(uv + 0.37) - 0.5;
             vec3 cloud = vec3(randomDirection * vec2(2.05, 1.2), (hash21(uv + 8.4) - 0.5) * 1.45);
@@ -444,7 +437,7 @@
           // Four chapters, each with its own local zoom range. A transition is a
           // reversible portal: the next image appears compactly under the cursor,
           // unfolds into the frame, then becomes the next world to explore.
-          const chapterZoom = 1.92;
+          const chapterZoom = 2.2;
           const transitionDuration = 2.45;
           const chapterDuration = 3.8;
 
@@ -464,7 +457,7 @@
             // to the complete current image, not to the opening image.
             sequence.to(uniforms.uZoom, {
               value: chapterZoom,
-              duration: 1.08,
+              duration: 1.18,
               ease: "sine.inOut"
             }, chapterAt + 0.08);
 
@@ -504,7 +497,7 @@
             // Continue deeper into this image before the next portal opens.
             sequence.to(uniforms.uZoom, {
               value: chapterZoom,
-              duration: 0.95,
+              duration: 1.05,
               ease: "sine.inOut"
             }, nextAt + 0.12);
           }
