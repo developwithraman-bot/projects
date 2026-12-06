@@ -521,7 +521,8 @@
       #still { opacity: 1; }
     }
 
-    /* Portrait is a deliberately art-directed composition, not a scaled desktop layout. */
+    /* Portrait editorial layout: the title straddles the art edge, with
+       Japanese field notes scattered around the frame rather than hidden. */
     @media (max-width:700px) {
       #experience { min-height:100dvh; }
       .brand-lockup { top:calc(17px + env(safe-area-inset-top)); left:16px; gap:9px; }
@@ -542,24 +543,32 @@
         transition:border-color 520ms cubic-bezier(.22,1,.36,1);
       }
       .chapter-copy {
-        top:-49% !important; bottom:auto !important;
-        left:2% !important; right:auto !important;
-        width:88% !important; max-width:420px !important;
+        top:-39% !important; bottom:auto !important;
+        left:-1.5% !important; right:auto !important;
+        width:86% !important; max-width:390px !important;
         padding:0 !important; text-align:left !important;
-        transform:none !important; filter:none !important;
-        transform-origin:initial; will-change:opacity;
+        transform:translate3d(0,0,18px) rotateY(-1.35deg) rotateX(1deg) !important;
+        transform-origin:left bottom; filter:drop-shadow(0 5px 14px rgba(0,0,0,.28));
+        will-change:opacity,translate;
+        animation:kasane-caption-hover 8.6s ease-in-out infinite;
       }
       .chapter-copy[data-chapter="1"] {
-        left:auto !important; right:2% !important; top:-51% !important;
-        text-align:right !important;
+        left:auto !important; right:-1.5% !important; top:-41% !important;
+        width:86% !important; text-align:right !important;
+        transform:translate3d(0,0,18px) rotateY(1.35deg) rotateX(1deg) !important;
+        transform-origin:right bottom; animation-delay:-2.1s;
       }
       .chapter-copy[data-chapter="2"] {
-        left:3% !important; right:auto !important; top:-48% !important;
-        width:92% !important; text-align:left !important;
+        left:0 !important; right:auto !important; top:-37% !important;
+        width:91% !important; text-align:left !important; animation-delay:-3.4s;
       }
       .chapter-copy[data-chapter="3"] {
-        left:auto !important; right:2% !important; top:-49% !important;
-        text-align:right !important;
+        left:auto !important; right:0 !important; top:-39% !important;
+        width:86% !important; text-align:right !important; animation-delay:-1.3s;
+      }
+      @keyframes kasane-caption-hover {
+        0%,100% { translate:0 0; }
+        50% { translate:0 -4px; }
       }
       .chapter-copy .chapter-kicker {
         justify-content:inherit; gap:7px; margin:0 0 6px;
@@ -590,15 +599,71 @@
       }
       .chapter-index strong { font-size:18px; }
       .chapter-index i { width:13px; }
-      /* One clean focal caption per page; desktop's extra marginalia is omitted
-         on narrow screens to protect the artwork and the control safe-area. */
-      .world-whisper,.world-kanji,.world-poem,.world-coordinate,.side-note { display:none !important; }
-      .editorial-grain { opacity:.055; }
-      .scene-rail {
-        left:50%; bottom:calc(9px + env(safe-area-inset-bottom));
-        gap:4px; transform:translateX(-50%);
+
+      /* Japanese fragments become a small, asymmetric constellation around
+         the image. Their positions change by chapter but never cross the
+         title block or the bottom control safe-area. */
+      .world-kanji,.world-whisper,.world-poem {
+        display:block !important; position:absolute !important;
+        max-width:initial !important; pointer-events:auto;
+        text-shadow:0 2px 14px rgba(0,0,0,.28);
       }
-      .scene-rail button { min-width:32px; height:27px; font-size:7px; }
+      .world-kanji {
+        left:-1% !important; right:auto !important; top:31% !important; bottom:auto !important;
+        font-size:clamp(9px,2.4vw,11px) !important; line-height:1.7 !important;
+        letter-spacing:.16em; opacity:.78; writing-mode:vertical-rl;
+      }
+      .world-whisper {
+        left:auto !important; right:-1% !important; top:59% !important; bottom:auto !important;
+        width:27% !important; max-width:27% !important; text-align:right !important;
+        font-size:6.5px !important; line-height:1.45 !important; letter-spacing:.015em;
+        opacity:.76;
+      }
+      .world-whisper strong {
+        display:block; margin-bottom:2px; font-size:clamp(10px,2.8vw,12px);
+        line-height:1.55; letter-spacing:.1em;
+      }
+      .world-poem {
+        left:38% !important; right:auto !important; top:88% !important; bottom:auto !important;
+        width:57% !important; max-width:57% !important;
+        font-size:clamp(7px,2vw,8.5px) !important; line-height:1.8 !important;
+        letter-spacing:.08em; opacity:.72;
+      }
+      .world-coordinate,.side-note { display:none !important; }
+      .world-kanji[data-chapter="1"] { left:auto !important; right:-1% !important; top:25% !important; }
+      .world-whisper[data-chapter="1"] { left:-1% !important; right:auto !important; top:63% !important; text-align:left !important; }
+      .world-poem[data-chapter="1"] { left:auto !important; right:14% !important; top:87% !important; text-align:right !important; }
+      .world-kanji[data-chapter="2"] { left:-1% !important; right:auto !important; top:58% !important; }
+      .world-whisper[data-chapter="2"] { left:auto !important; right:-1% !important; top:24% !important; }
+      .world-poem[data-chapter="2"] { left:26% !important; top:88% !important; }
+      .world-kanji[data-chapter="3"] { left:auto !important; right:-1% !important; top:28% !important; }
+      .world-whisper[data-chapter="3"] { left:-1% !important; right:auto !important; top:61% !important; text-align:left !important; }
+      .world-poem[data-chapter="3"] { left:12% !important; top:88% !important; }
+
+      .editorial-grain { opacity:.055; }
+      /* Relocate the chapter scroller into a narrow vertical index beneath the
+         masthead, away from the floating Dusk headline and bottom controls. */
+      .scene-rail {
+        left:12px; right:auto; top:108px; bottom:auto;
+        display:flex; flex-direction:column; align-items:flex-start; gap:5px;
+        padding:7px 5px 7px 4px; transform:none;
+        border-left:1px solid var(--paper-18);
+        background:linear-gradient(90deg,var(--panel-bg),transparent);
+        -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+      }
+      .scene-rail::before {
+        content:"INDEX"; display:block; margin:0 0 2px 3px;
+        color:var(--paper-38); font:6px/1 var(--mono); letter-spacing:.13em;
+      }
+      .scene-rail button {
+        min-width:24px; width:25px; height:23px; padding:0 0 0 5px;
+        border-left:1px solid var(--paper-18); text-align:left;
+        font-size:7px; line-height:1; opacity:.52;
+      }
+      .scene-rail button[aria-current="step"] {
+        color:var(--accent); border-left-color:var(--accent); opacity:1;
+        background:linear-gradient(90deg,var(--accent-soft),transparent);
+      }
       .explore-controls {
         left:50%; right:auto; bottom:calc(46px + env(safe-area-inset-bottom));
         transform:translateX(-50%); gap:3px; width:max-content;
@@ -610,7 +675,16 @@
       .mode-toggle { gap:6px; }
       .mode-toggle button { min-width:43px; height:25px; padding:0 4px; font-size:6px; }
       .tilt-toggle { height:30px; min-width:34px; }
-      .scroll-hint { display:none !important; }
+      .scroll-hint {
+        display:flex !important; left:auto; right:13px;
+        top:108px; bottom:auto; transform:none;
+        writing-mode:vertical-rl; flex-direction:row; align-items:center;
+        gap:7px; font-size:6px; letter-spacing:.15em; opacity:.54;
+      }
+      .scroll-hint::before {
+        content:""; display:block; width:1px; height:24px;
+        background:var(--accent); opacity:.7;
+      }
       .archive-panel {
         top:auto; right:10px; bottom:calc(10px + env(safe-area-inset-bottom));
         width:calc(100vw - 20px); max-height:78dvh; overflow:auto; padding:18px;
@@ -620,10 +694,15 @@
       .brand-sub { display:none; }
     }
     @media (max-width:360px) and (orientation:portrait) {
-      .chapter-copy { top:-54% !important; width:94% !important; }
-      .chapter-copy[data-chapter="1"],.chapter-copy[data-chapter="3"] { top:-55% !important; }
+      .chapter-copy { top:-42% !important; width:91% !important; }
+      .chapter-copy[data-chapter="1"],.chapter-copy[data-chapter="3"] { top:-44% !important; }
       .chapter-copy .chapter-title { font-size:clamp(21px,6vw,25px); max-width:16ch; }
       #image-world { width:88vw !important; top:54% !important; }
+      .scene-rail { left:6px; top:103px; gap:4px; padding-left:2px; }
+      .scene-rail button { min-width:21px; width:22px; height:21px; padding-left:4px; }
+      .scroll-hint { right:7px; top:103px; }
+      .world-whisper { width:29% !important; max-width:29% !important; }
+      .world-poem { left:34% !important; width:62% !important; max-width:62% !important; top:87% !important; }
       .explore-controls { bottom:calc(43px + env(safe-area-inset-bottom)); }
     }
     @media (max-height:560px) and (orientation:landscape) and (pointer:coarse) {
@@ -655,8 +734,7 @@
   </style>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
-</head>
+  </head>
 <body>
   <div id="custom-cursor" aria-hidden="true"><span class="cursor-orbit"></span><span class="cursor-core"></span></div>
   <main id="experience" aria-label="A sequence of transforming images">
@@ -767,12 +845,23 @@
     // The small offsets are isolated to inner spans so GSAP can keep owning scene transforms.
     function installJapaneseHoverMotion() {
       const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const coarsePointer = matchMedia("(pointer: coarse)").matches;
       const selector = ".chapter-jp,.world-kanji,.world-whisper strong,.world-poem,.world-coordinate,.archive-jp";
       document.querySelectorAll(selector).forEach((element) => {
         const label = element.textContent;
         if (element.dataset.jpMotionReady === "true" && element.dataset.jpMotionText === label) return;
         if (element.dataset.jpMotionReady === "true") element.textContent = label;
         element.classList.add("jp-interactive");
+        element.setAttribute("aria-label", label);
+        if (!element.hasAttribute("tabindex")) element.setAttribute("tabindex", "0");
+        element.dataset.jpMotionReady = "true";
+        element.dataset.jpMotionText = label;
+
+        // Keep kana as native text on touch screens. Per-glyph spans have no
+        // hover benefit there and previously triggered a bounds-read/write
+        // cycle for every character during touch pointer movement.
+        if (reducedMotion || coarsePointer) return;
+
         const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
         const textNodes = [];
         while (walker.nextNode()) {
@@ -781,7 +870,7 @@
         textNodes.forEach((node) => {
           const fragment = document.createDocumentFragment();
           for (const character of node.nodeValue) {
-            if (/\s/.test(character)) {
+            if (/\\s/.test(character)) {
               fragment.append(document.createTextNode(character));
               continue;
             }
@@ -793,12 +882,8 @@
           }
           node.replaceWith(fragment);
         });
-        element.setAttribute("aria-label", label);
-        element.dataset.jpMotionReady = "true";
-        element.dataset.jpMotionText = label;
-        if (!element.hasAttribute("tabindex")) element.setAttribute("tabindex", "0");
+
         const glyphs = [...element.querySelectorAll(".jp-glyph")];
-        if (reducedMotion) return;
         let frame = 0;
         let point = null;
         const settle = () => glyphs.forEach((glyph) => {
@@ -812,12 +897,14 @@
           frame = requestAnimationFrame(() => {
             frame = 0;
             if (!point) return;
-            glyphs.forEach((glyph) => {
+            // Batch all geometry reads before any style writes to prevent
+            // forced synchronous layout on every pointer move.
+            const positions = glyphs.map((glyph) => {
               const rect = glyph.getBoundingClientRect();
-              const dx = point.x - (rect.left + rect.width / 2);
-              const dy = point.y - (rect.top + rect.height / 2);
-              const distance = Math.hypot(dx, dy);
-              const influence = Math.max(0, 1 - distance / 105);
+              return { glyph, dx:point.x - (rect.left + rect.width / 2), dy:point.y - (rect.top + rect.height / 2) };
+            });
+            positions.forEach(({glyph,dx,dy}) => {
+              const influence = Math.max(0, 1 - Math.hypot(dx,dy) / 105);
               glyph.style.setProperty("--jp-x", (dx * 0.075 * influence).toFixed(2) + "px");
               glyph.style.setProperty("--jp-y", (-5.2 * influence - dy * 0.03 * influence).toFixed(2) + "px");
               glyph.style.setProperty("--jp-r", (dx * 0.035 * influence).toFixed(2) + "deg");
@@ -978,8 +1065,8 @@
           powerPreference: "low-power"
         });
         const isMobile = matchMedia("(max-width: 700px), (pointer: coarse)").matches;
-        const pixelRatioCap = isMobile ? 0.72 : 1.15;
-        const mobileTextureMaxEdge = 768;
+        const pixelRatioCap = isMobile ? 0.84 : 1.15;
+        const mobileTextureMaxEdge = 1024;
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelRatioCap));
         renderer.setClearColor(activeTheme === "light" ? 0xf2efe8 : 0x000000, 1);
         renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -1019,6 +1106,7 @@
           uPointSize: { value: 1.98 },
           uPointerX: { value: 0 },
           uPointerY: { value: 0 },
+          uPointerPresence: { value: 0 },
           uPointerVelocity: { value: new THREE.Vector2(0, 0) },
           uAspect: { value: window.innerWidth / window.innerHeight }
         };
@@ -1042,6 +1130,7 @@
           uniform float uPointSize;
           uniform float uPointerX;
           uniform float uPointerY;
+          uniform float uPointerPresence;
           uniform vec2 uPointerVelocity;
           uniform float uAspect;
           uniform sampler2D uTex0;
@@ -1167,26 +1256,30 @@
             // The flat artwork is the source surface. As SOLID becomes PARTICLES,
             // its points lift into depth, briefly breathe outward, then settle into
             // the live image graph. The cursor field only exists during that morph.
-            vec4 cursorProjection = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-            vec2 screenDelta = cursorProjection.xy / cursorProjection.w - vec2(uPointerX, uPointerY);
-            vec2 metricDelta = vec2(screenDelta.x * uAspect, screenDelta.y);
-            float distanceToCursor = length(metricDelta);
-            float influence = exp(-distanceToCursor * distanceToCursor * 23.0) * particleMorph;
-            vec2 radialDirection = distanceToCursor > 0.0001
-              ? metricDelta / distanceToCursor
-              : vec2(0.0);
-            vec2 velocityMetric = vec2(uPointerVelocity.x * uAspect, uPointerVelocity.y);
-            float velocityMagnitude = min(length(velocityMetric), 1.8);
-            vec2 velocityDirection = velocityMagnitude > 0.0001
-              ? velocityMetric / velocityMagnitude
-              : vec2(0.0);
-            float radialWave = sin(distanceToCursor * 31.0 - uTime * 2.35);
-            float ripple = influence * radialWave * 0.038;
-            float pressure = influence * (0.012 + velocityMagnitude * 0.008);
-            vec2 flow = velocityDirection * influence * velocityMagnitude * 0.0045;
-            position.xy += vec2(radialDirection.x / uAspect, radialDirection.y) * (ripple + pressure)
-              + vec2(flow.x / uAspect, flow.y);
-            position.z += influence * (0.022 + velocityMagnitude * 0.012) + ripple * 0.55;
+            // The cursor field is expensive per point. Only evaluate its
+            // projection/ripple field while a pointer is actually nearby.
+            if (uPointerPresence > 0.001) {
+              vec4 cursorProjection = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+              vec2 screenDelta = cursorProjection.xy / cursorProjection.w - vec2(uPointerX, uPointerY);
+              vec2 metricDelta = vec2(screenDelta.x * uAspect, screenDelta.y);
+              float distanceToCursor = length(metricDelta);
+              float influence = exp(-distanceToCursor * distanceToCursor * 23.0) * particleMorph;
+              vec2 radialDirection = distanceToCursor > 0.0001
+                ? metricDelta / distanceToCursor
+                : vec2(0.0);
+              vec2 velocityMetric = vec2(uPointerVelocity.x * uAspect, uPointerVelocity.y);
+              float velocityMagnitude = min(length(velocityMetric), 1.8);
+              vec2 velocityDirection = velocityMagnitude > 0.0001
+                ? velocityMetric / velocityMagnitude
+                : vec2(0.0);
+              float radialWave = sin(distanceToCursor * 31.0 - uTime * 2.35);
+              float ripple = influence * radialWave * 0.038;
+              float pressure = influence * (0.012 + velocityMagnitude * 0.008);
+              vec2 flow = velocityDirection * influence * velocityMagnitude * 0.0045;
+              position.xy += vec2(radialDirection.x / uAspect, radialDirection.y) * (ripple + pressure)
+                + vec2(flow.x / uAspect, flow.y);
+              position.z += influence * (0.022 + velocityMagnitude * 0.012) + ripple * 0.55;
+            }
 
             position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.036 * particleMorph;
             position.z += sin(uv.x * 18.0 + uTime * 0.22) * cos(uv.y * 13.0) * 0.024 * particleMorph;
@@ -1231,7 +1324,7 @@
         });
 
         // Increase point sampling by roughly one third without an excessive mobile GPU load.
-        const grid = isMobile ? { x: 112, y: 67 } : { x: 306, y: 184 };
+        const grid = isMobile ? { x: 144, y: 86 } : { x: 306, y: 184 };
         const geometry = new THREE.PlaneGeometry(3.05, 1.83, grid.x, grid.y);
         const particles = new THREE.Points(geometry, material);
         scene.add(particles);
@@ -1355,6 +1448,12 @@
           motion.scale = scale;
           particles.scale.setScalar(scale);
           renderer.setSize(width, height, false);
+          // Image-space typography dimensions are static between resizes. Do not
+          // rewrite width/height on every animation frame (forced style work).
+          const pixelsPerWorldX = width / viewWidth;
+          const pixelsPerWorldY = height / viewHeight;
+          imageWorld.style.width = (3.05 * motion.scale * pixelsPerWorldX) + "px";
+          imageWorld.style.height = (1.83 * motion.scale * pixelsPerWorldY) + "px";
           const focalLength = height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)));
           editorialWorld.style.perspective = focalLength + "px";
           uniforms.uPointSize.value = Math.max(1.45, Math.min(2.35, width / 720)) * renderer.getPixelRatio();
@@ -1700,15 +1799,10 @@
         });
         let rafId = 0;
         let scrollMotionUntil = 0;
-        let lastMobileFrameAt = 0;
-        function render(timestamp = performance.now()) {
-          // Cap mobile WebGL work to 30fps. Scroll and touch remain native;
-          // desktop keeps its full refresh-rate rendering path.
-          if (isMobile && timestamp - lastMobileFrameAt < 1000 / 30) {
-            rafId = requestAnimationFrame(render);
-            return;
-          }
-          if (isMobile) lastMobileFrameAt = timestamp;
+        let lastImageTransformOrigin = "";
+        function render() {
+          // Let the browser present at the display's native refresh rate.
+          // The previous 30fps mobile cap made the scene feel visibly choppy.
           const frameDelta = Math.min(clock.getDelta(), 0.05);
           renderModeState.blend = damp(renderModeState.blend, renderModeTarget, 3.2, frameDelta);
           if (Math.abs(renderModeState.blend - renderModeTarget) < 0.0005) {
@@ -1729,6 +1823,8 @@
           const viewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
           const viewWidth = viewHeight * camera.aspect;
           const interactionAge = performance.now() / 1000 - pointer.lastInteraction;
+          const pointerPresenceTarget = pointer.dragging || (pointer.overCanvas && interactionAge < 1.65) ? 1 : 0;
+          uniforms.uPointerPresence.value = damp(uniforms.uPointerPresence.value, pointerPresenceTarget, 8.5, frameDelta);
           const idleReturn = THREE.MathUtils.smoothstep(interactionAge, 0.85, 2.15);
           // During a drag, the pointer is only the hand input. Do not also
           // apply cursor-follow translation or the artwork appears to recenter.
@@ -1783,10 +1879,11 @@
           const worldViewWidth = worldViewHeight * camera.aspect;
           const pixelsPerWorldX = window.innerWidth / worldViewWidth;
           const pixelsPerWorldY = window.innerHeight / worldViewHeight;
-          imageWorld.style.width = (3.05 * motion.scale * pixelsPerWorldX) + "px";
-          imageWorld.style.height = (1.83 * motion.scale * pixelsPerWorldY) + "px";
-          imageWorld.style.transformOrigin =
-            (uniforms.uFocusX.value * 100) + "% " + ((1 - uniforms.uFocusY.value) * 100) + "%";
+          const imageOrigin = (uniforms.uFocusX.value * 100).toFixed(3) + "% " + ((1 - uniforms.uFocusY.value) * 100).toFixed(3) + "%";
+          if (imageOrigin !== lastImageTransformOrigin) {
+            imageWorld.style.transformOrigin = imageOrigin;
+            lastImageTransformOrigin = imageOrigin;
+          }
           imageWorld.style.transform =
             "translate3d(" + (particles.position.x * pixelsPerWorldX) + "px," +
             (-particles.position.y * pixelsPerWorldY) + "px,0) " +
@@ -2140,7 +2237,7 @@
               trigger: "#experience",
               start: "top top",
               end: () => `+=${Math.round(window.innerHeight * (isMobile ? 8.35 : 8.05))}`,
-              scrub:isMobile ? 0.82 : 0.96,
+              scrub:isMobile ? 0.36 : 0.96,
               pin:true,
               pinSpacing:true,
               anticipatePin:1,
