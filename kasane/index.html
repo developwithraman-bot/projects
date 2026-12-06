@@ -989,7 +989,7 @@
         tiltButton.title = "Phone motion perspective";
         // Auto-start on browsers that do not gate sensor access. iOS still
         // requires a deliberate tap to grant permission from a user gesture.
-        if (typeof DeviceOrientationEvent !== "undefined"
+        if (isMobile && typeof DeviceOrientationEvent !== "undefined"
           && typeof DeviceOrientationEvent.requestPermission !== "function") {
           setDeviceTiltEnabled(true);
         }
