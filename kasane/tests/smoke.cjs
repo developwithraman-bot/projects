@@ -76,7 +76,7 @@ assert.match(html, /pointer\.panY -= \(\(event\.clientY - pointer\.dragLastY\) \
 assert.match(html, /const zoomPan = THREE\.MathUtils\.smoothstep\(uniforms\.uZoom\.value, 1\.02, 1\.2\)/);
 assert.match(html, /const maxPanX = Math\.max\(0, \(3\.05 \* motion\.scale \* uniforms\.uZoom\.value - viewWidth\) \* 0\.5\)/);
 assert.match(html, /const maxPanY = Math\.max\(0, \(1\.83 \* motion\.scale \* uniforms\.uZoom\.value - viewHeight\) \* 0\.5\)/);
-assert.match(html, /const frameRate = pointer\.dragging \? 6\.0/);
+assert.match(html, /const frameRate = pointer\\.dragging \\? 6\\.8/);
 assert.match(html, /const cursorTiltY = THREE\.MathUtils\.clamp\(-pointer\.x \* 0\.036 \* cursorPresence/);
 assert.match(html, /const cursorTiltX = THREE\.MathUtils\.clamp\(pointer\.y \* 0\.024 \* cursorPresence/);
 assert.doesNotMatch(html, /pointer\.smoothVelocityX \* 0\.082|pointer\.smoothVelocityY \* 0\.042/);
