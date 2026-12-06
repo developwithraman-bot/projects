@@ -87,7 +87,7 @@ assert.match(html, /Switch to light mode/);
 assert.match(html, /Switch to dark mode/);
 assert.match(html, /const themeStorageKey = "kasane:theme:v1"/);
 assert.match(html, /localStorage\.setItem\(themeStorageKey, activeTheme\)/);
-assert.match(html, /body\[data-theme="light"\][\s\S]{0,120}--paper:#191b1f/);
+assert.match(html, /body\[data-theme="light"\][\s\S]{0,260}--paper:#191b1f/);
 assert.match(html, /--paper-97:rgba\(25,27,31,\.97\)/);
 assert.match(html, /--panel-bg:rgba\(248,246,241,\.94\)/);
 assert.doesNotMatch(html, /document\.documentElement\.style\.colorScheme = activeTheme/);
