@@ -62,6 +62,9 @@
     #custom-cursor .cursor-core { position: absolute; width: 3px; height: 3px; left: 50%; top: 50%; border-radius: 50%; background: #fff; transform: translate(-50%,-50%); transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), width 320ms cubic-bezier(0.22, 1, 0.36, 1), height 320ms cubic-bezier(0.22, 1, 0.36, 1); }
     body.cursor-pressed #custom-cursor .cursor-orbit { transform: scale(.84); }
     body.cursor-pressed #custom-cursor .cursor-core { width: 5px; height: 5px; transform: translate(-50%,-50%) scale(1.05); }
+    body.image-grabbable #custom-cursor .cursor-orbit { transform:scale(1.32); border-color:var(--accent); }
+    body.image-dragging #custom-cursor .cursor-orbit { transform:scale(1.65); border-color:var(--accent); background:rgba(243,240,233,.08); }
+    body.image-dragging #custom-cursor .cursor-core { width:5px; height:5px; }
     @media (hover:hover) and (pointer:fine) { body.cursor-ready, body.cursor-ready * { cursor: none !important; } }
     @media (hover:none), (pointer:coarse) { #custom-cursor { display: none; } }
 
@@ -104,82 +107,50 @@
       transform-style:preserve-3d; translate:-50% -50%; will-change:transform;
     }
     .chapter-copy {
-      position:absolute; left:4.5%; bottom:7%; width:min(42%,430px); min-width:0;
-      opacity:0; transform-style:preserve-3d; transform:translate3d(0,20px,-60px) rotateY(7deg);
+      position:absolute; left:7%; bottom:12%; width:42%; max-width:470px; min-width:0;
+      opacity:0; transform-style:preserve-3d; perspective:1200px;
+      transform:translate3d(0,20px,-60px) rotateY(7deg);
       will-change:transform,opacity; color:var(--paper);
     }
-    .chapter-kicker {
-      display:flex; align-items:center; gap:10px; margin-bottom: 17px;
-      color: var(--accent); font: 9px/1 var(--mono); letter-spacing:.2em; text-transform:uppercase;
-    }
-    .chapter-kicker:before { content:""; width:25px; height:1px; background:var(--accent); opacity:.8; }
-    .chapter-jp {
-      margin:0 0 8px; font:400 clamp(26px,3.1vw,43px)/1.45 var(--jp);
-      letter-spacing:.13em; color:#f5f2eb; text-shadow:0 0 34px var(--accent-soft);
-      white-space:normal; text-wrap:pretty;
-    }
-    .chapter-title {
-      margin:0; font:300 clamp(10px,1.05vw,13px)/1.7 var(--sans);
-      letter-spacing:.24em; text-transform:uppercase; color:rgba(243,240,233,.88);
-    }
-    .chapter-description {
-      margin:13px 0 0; max-width:290px; color:rgba(243,240,233,.58);
-      font:300 10px/1.9 var(--sans); letter-spacing:.055em;
-    }
-    .world-whisper,.world-kanji,.world-coordinate,.world-poem {
-      position:absolute; color:rgba(243,240,233,.68); pointer-events:none;
-      text-shadow:0 0 24px var(--accent-soft); transform-style:preserve-3d;
-    }
-    .world-whisper { right:5%; top:13%; width:27%; text-align:right; font:9px/2 var(--mono); letter-spacing:.13em; }
-    .world-whisper strong { display:block; color:var(--accent); font:400 clamp(17px,2vw,25px)/1.7 var(--jp); letter-spacing:.18em; }
-    .world-kanji { left:5%; top:12%; writing-mode:vertical-rl; font:400 clamp(17px,2vw,25px)/1.8 var(--jp); letter-spacing:.25em; color:var(--accent); opacity:.86; }
-    .world-coordinate { right:5%; bottom:10%; font:8px/1.8 var(--mono); letter-spacing:.16em; text-align:right; color:rgba(243,240,233,.42); }
-    .world-poem { left:49%; top:15%; max-width:25%; font:400 clamp(10px,1.1vw,14px)/2.1 var(--jp); letter-spacing:.13em; color:rgba(243,240,233,.56); }
-    .chapter-index {
-      position:absolute; right:4.5%; bottom:8%; z-index:7; display:flex; align-items:flex-end; gap:10px;
-      color:rgba(243,240,233,.7); font:10px/1 var(--mono); letter-spacing:.12em;
-    }
+    .chapter-kicker { display:flex; align-items:center; gap:11px; margin-bottom:19px; color:var(--accent); font:9px/1 var(--mono); letter-spacing:.2em; text-transform:uppercase; transform:translateZ(16px); }
+    .chapter-kicker:before { content:""; width:27px; height:1px; background:var(--accent); opacity:.85; }
+    .chapter-headline { margin:0 0 13px; max-width:11ch; font:300 clamp(30px,4.05vw,58px)/1.08 var(--sans); letter-spacing:-.065em; color:#f5f2eb; text-wrap:balance; text-shadow:0 2px 0 rgba(255,255,255,.08),0 18px 42px rgba(0,0,0,.4),0 0 42px var(--accent-soft); transform:translateZ(38px); transform-style:preserve-3d; }
+    .chapter-title { margin:0; font:500 9px/1.7 var(--mono); letter-spacing:.16em; color:var(--accent); text-transform:uppercase; transform:translateZ(24px); }
+    .chapter-description { margin:14px 0 0; max-width:320px; color:rgba(243,240,233,.62); font:300 11px/1.85 var(--sans); letter-spacing:.025em; transform:translateZ(12px); }
+    .world-whisper,.world-coordinate { position:absolute; color:rgba(243,240,233,.58); pointer-events:none; text-shadow:0 0 24px var(--accent-soft); transform-style:preserve-3d; }
+    .world-whisper { right:7%; top:18%; width:25%; max-width:230px; text-align:right; font:10px/1.8 var(--sans); letter-spacing:.035em; transform:translateZ(26px); }
+    .world-whisper strong { display:block; margin-bottom:7px; color:var(--accent); font:500 9px/1 var(--mono); letter-spacing:.2em; }
+    .world-coordinate { right:7%; bottom:10%; font:8px/1.8 var(--mono); letter-spacing:.14em; text-align:right; color:rgba(243,240,233,.38); transform:translateZ(10px); }
+    .chapter-index { position:absolute; right:4.5%; bottom:8%; z-index:7; display:flex; align-items:flex-end; gap:10px; color:rgba(243,240,233,.7); font:10px/1 var(--mono); letter-spacing:.12em; transform:translateZ(18px); }
     .chapter-index strong { color:var(--paper); font-size:25px; font-weight:300; letter-spacing:-.06em; }
     .chapter-index i { width:34px; height:1px; margin-bottom:4px; background:var(--accent); opacity:.75; }
-    .side-note {
-      position:absolute; right:1%; top:48%; z-index:6;
-      writing-mode:vertical-rl; transform:translateY(-50%);
-      color:rgba(243,240,233,.38); font:8px/1 var(--mono); letter-spacing:.24em;
-    }
-    .side-note b { color:var(--accent); font-weight:400; }
-    .chapter-progress {
-      position:absolute; left:clamp(22px,4.2vw,64px); bottom:27px; width:76px; height:1px;
-      background:rgba(243,240,233,.18); z-index:8; overflow:hidden;
-    }
-    .chapter-progress span { display:block; width:25%; height:100%; background:var(--accent); transform-origin:left; }
+    .side-note { position:absolute; right:1%; top:48%; z-index:6; writing-mode:vertical-rl; transform:translateY(-50%); color:rgba(243,240,233,.34); font:8px/1 var(--mono); letter-spacing:.24em; }
+    .scroll-meter { position:absolute; z-index:12; right:clamp(22px,4.2vw,64px); top:50%; width:34px; height:190px; transform:translateY(-50%); pointer-events:none; display:flex; flex-direction:column; align-items:center; justify-content:space-between; color:rgba(243,240,233,.48); font:8px/1 var(--mono); letter-spacing:.16em; }
+    .scroll-meter-caption { writing-mode:vertical-rl; }
+    .scroll-meter-track { position:relative; width:1px; height:126px; background:rgba(243,240,233,.2); }
+    .scroll-meter-track:after { content:""; position:absolute; inset:0; background:rgba(243,240,233,.08); }
+    #scroll-meter-fill { position:absolute; inset:0 auto 0 0; width:1px; height:100%; background:var(--accent); transform:scaleY(0); transform-origin:top; z-index:2; box-shadow:0 0 12px var(--accent); }
+    #scroll-meter-thumb { position:absolute; z-index:3; left:50%; top:0%; width:7px; height:7px; border:1px solid var(--accent); border-radius:50%; background:#050505; transform:translate(-50%,-50%); box-shadow:0 0 12px var(--accent); }
+    .scroll-meter-track b { position:absolute; z-index:2; left:50%; width:3px; height:3px; border-radius:50%; background:rgba(243,240,233,.5); transform:translate(-50%,-50%); }
+    #scroll-percent { color:var(--accent); font-size:8px; }
     .editorial-grain {
       position:absolute; inset:0; z-index:2; pointer-events:none; opacity:.11;
       background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");
       mix-blend-mode:soft-light;
     }
     @media (max-width:700px) {
-      .brand-lockup { top:22px; left:20px; }
-      .edition { top:25px; right:20px; font-size:8px; }
-      #image-world { width:88vw; }
-      .chapter-copy { left:4%; bottom:6%; width:65%; }
-      .chapter-jp { font-size:clamp(21px,5vw,30px); }
-      .chapter-title { font-size:8px; letter-spacing:.16em; }
-      .chapter-description { max-width:210px; font-size:8px; }
-      .chapter-index { right:4%; bottom:7%; gap:6px; }
-      .chapter-index strong { font-size:19px; }
-      .chapter-index i { width:15px; }
-      .world-whisper { right:3%; top:10%; width:32%; font-size:7px; }
-      .world-kanji { left:3%; top:9%; font-size:17px; }
-      .world-poem { left:48%; top:12%; max-width:29%; font-size:9px; }
-      .world-coordinate { right:3%; bottom:5%; font-size:7px; }
-      .side-note { right:0; font-size:6px; }
-      .chapter-progress { left:21px; bottom:27px; }
+      .brand-lockup { top:22px; left:20px; } .edition { top:25px; right:20px; font-size:8px; }
+      #image-world { width:88vw; } .chapter-copy { left:6%; bottom:10%; width:72%; max-width:72%; }
+      .chapter-headline { font-size:clamp(27px,6.6vw,39px); max-width:10ch; }
+      .chapter-kicker { font-size:7px; letter-spacing:.15em; margin-bottom:13px; }
+      .chapter-title { font-size:7px; letter-spacing:.1em; } .chapter-description { max-width:230px; font-size:9px; }
+      .chapter-index { right:4%; bottom:6%; gap:6px; } .chapter-index strong { font-size:19px; } .chapter-index i { width:15px; }
+      .world-whisper { right:6%; top:14%; width:31%; font-size:8px; } .world-coordinate { right:6%; bottom:4%; font-size:6px; }
+      .side-note { right:0; font-size:6px; } .scroll-meter { right:13px; height:150px; } .scroll-meter-track { height:92px; }
     }
     @media (max-height:560px) and (orientation:landscape) {
-      .chapter-copy { bottom:5%; }
-      .chapter-index { bottom:5%; }
-      .chapter-description { display:none; }
-      .world-poem { display:none; }
+      .chapter-copy { bottom:5%; } .chapter-description,.world-whisper { display:none; }
+      .scroll-meter { height:130px; } .scroll-meter-track { height:76px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -198,55 +169,59 @@
     <img id="still" src="./photos/silueta-azul-v20261005.webp" alt="">
     <div class="editorial-world" aria-hidden="true">
       <div class="brand-lockup"><span class="brand-mark">重</span><span>KASANE <span class="brand-sub">/ VISUAL STUDIES</span></span></div>
-      <div class="edition">光と形のあいだ<span>BETWEEN LIGHT & FORM</span></div>
+      <div class="edition">A STUDY IN LAYERS<span>FOUR WORLDS / ONE CONTINUOUS JOURNEY</span></div>
       <div id="image-world">
         <div class="chapter-copy" data-chapter="0">
-          <div class="chapter-kicker">01 / 青の気配 · A study in blue</div>
-          <div class="chapter-jp">風の声を、聴く。</div>
-          <div class="chapter-title">Listen to the voice of the wind</div>
-          <div class="chapter-description">A quiet spirit of blue drifts through the hush. Even the smallest breeze carries a story.</div>
+          <div class="chapter-kicker">01 / BLUE STUDY</div>
+          <div class="chapter-headline">A world in quiet blue</div>
+          <div class="chapter-title">ATMOSPHERE · STILLNESS · LIGHT</div>
+          <div class="chapter-description">A quiet horizon opens into a world shaped by softness, distance and light.</div>
         </div>
-        <div class="world-kanji" data-chapter="0">青い夢<br>静かな森</div>
-        <div class="world-whisper" data-chapter="0"><strong>風の記憶</strong>Where the sky rests<br>and the quiet begins.</div>
-        <div class="world-poem" data-chapter="0">木漏れ日の中に<br>小さな奇跡が眠る</div>
-        <div class="world-coordinate" data-chapter="0">FIELD NOTE 001<br>THE BLUE HOUR / 風景</div>
+        </div>
+        
+        <div class="world-whisper" data-chapter="0"><strong>ATMOSPHERE</strong>A slower world. A softer horizon.</div>
+        
+        <div class="world-coordinate" data-chapter="0">VISUAL STUDY 01 / BLUE</div>
 
         <div class="chapter-copy" data-chapter="1">
-          <div class="chapter-kicker">02 / 琥珀の記憶 · Amber memory</div>
-          <div class="chapter-jp">夕暮れは、夢の入口。</div>
-          <div class="chapter-title">Dusk is the doorway to a dream</div>
-          <div class="chapter-description">A little warmth remains in the fading light, like a half-remembered summer evening.</div>
+          <div class="chapter-kicker">02 / AMBER STUDY</div>
+          <div class="chapter-headline">Where the light lingers</div>
+          <div class="chapter-title">MEMORY · WARMTH · AFTERGLOW</div>
+          <div class="chapter-description">The last warmth of the day gathers into a scene that feels almost remembered.</div>
         </div>
-        <div class="world-kanji" data-chapter="1">夕焼け<br>遠い夏</div>
-        <div class="world-whisper" data-chapter="1"><strong>光のかけら</strong>Golden dust<br>in a sleeping world.</div>
-        <div class="world-poem" data-chapter="1">帰り道の空に<br>昨日の夢が浮かぶ</div>
-        <div class="world-coordinate" data-chapter="1">FIELD NOTE 002<br>AMBER HOUR / 記憶</div>
+        </div>
+        
+        <div class="world-whisper" data-chapter="1"><strong>AFTERGLOW</strong>The feeling that stays after the light.</div>
+        
+        <div class="world-coordinate" data-chapter="1">VISUAL STUDY 02 / AMBER</div>
 
         <div class="chapter-copy" data-chapter="2">
-          <div class="chapter-kicker">03 / 火の気配 · A living contrast</div>
-          <div class="chapter-jp">心に、小さな灯を。</div>
-          <div class="chapter-title">Keep a small light in your heart</div>
-          <div class="chapter-description">A bright wandering presence crosses the dark, leaving a trail of warmth and wonder.</div>
+          <div class="chapter-kicker">03 / VERMILION STUDY</div>
+          <div class="chapter-headline">A brighter kind of wild</div>
+          <div class="chapter-title">ENERGY · CONTRAST · MOVEMENT</div>
+          <div class="chapter-description">A vivid presence cuts through the dark, turning every edge into a new direction.</div>
         </div>
-        <div class="world-kanji" data-chapter="2">朱の風<br>命の灯</div>
-        <div class="world-whisper" data-chapter="2"><strong>小さな冒険</strong>Follow the glow<br>beyond the familiar.</div>
-        <div class="world-poem" data-chapter="2">知らない道の先に<br>新しい空が待っている</div>
-        <div class="world-coordinate" data-chapter="2">FIELD NOTE 003<br>VERMILION PATH / 旅</div>
+        </div>
+        
+        <div class="world-whisper" data-chapter="2"><strong>MOMENTUM</strong>A spark becomes a way forward.</div>
+        
+        <div class="world-coordinate" data-chapter="2">VISUAL STUDY 03 / VERMILION</div>
 
         <div class="chapter-copy" data-chapter="3">
-          <div class="chapter-kicker">04 / 形の余韻 · Beyond the form</div>
-          <div class="chapter-jp">すべては、星になる。</div>
-          <div class="chapter-title">Everything becomes a star</div>
-          <div class="chapter-description">Fragments of a passing world gather into a new constellation, then become a memory of their own.</div>
+          <div class="chapter-kicker">04 / FORM STUDY</div>
+          <div class="chapter-headline">Everything finds its shape</div>
+          <div class="chapter-title">STRUCTURE · DEPTH · TRANSFORMATION</div>
+          <div class="chapter-description">Fragments settle into a new form, revealing the quiet architecture beneath the image.</div>
         </div>
-        <div class="world-kanji" data-chapter="3">星の庭<br>夢のあと</div>
-        <div class="world-whisper" data-chapter="3"><strong>星屑の物語</strong>Every ending<br>opens another sky.</div>
-        <div class="world-poem" data-chapter="3">夜空の向こうに<br>まだ見ぬ世界がある</div>
-        <div class="world-coordinate" data-chapter="3">FIELD NOTE 004<br>AFTER THE LIGHT / 星</div>
+        </div>
+        
+        <div class="world-whisper" data-chapter="3"><strong>STRUCTURE</strong>Every layer changes what comes next.</div>
+        
+        <div class="world-coordinate" data-chapter="3">VISUAL STUDY 04 / FORM</div>
         <div class="chapter-index"><strong id="chapter-number">01</strong><i></i><span>04</span></div>
-        <div class="side-note"><b>重ね</b> &nbsp; LAYERS / 余韻</div>
+        <div class="side-note">KASANE / LAYERS IN MOTION</div>
       </div>
-      <div class="chapter-progress"><span id="chapter-progress-fill"></span></div>
+      <div class="scroll-meter" aria-hidden="true"><span class="scroll-meter-caption">SCROLL</span><div class="scroll-meter-track"><span id="scroll-meter-fill"></span><i id="scroll-meter-thumb"></i><b style="top:0%"></b><b style="top:33.333%"></b><b style="top:66.666%"></b><b style="top:100%"></b></div><span id="scroll-percent">00%</span></div>
       <div class="editorial-grain"></div>
     </div>
   </main>
@@ -593,7 +568,12 @@
           const bounds = canvas.getBoundingClientRect();
           pointer.overCanvas = event.clientX >= bounds.left && event.clientX <= bounds.right
             && event.clientY >= bounds.top && event.clientY <= bounds.bottom;
-          if (pointer.overCanvas) pointer.lastInteraction = performance.now() / 1000;
+          if (pointer.overCanvas) {
+            pointer.lastInteraction = performance.now() / 1000;
+            if (!pointer.dragging) document.body.classList.add("image-grabbable");
+          } else {
+            document.body.classList.remove("image-grabbable");
+          }
 
           if (pointer.dragging) {
             const viewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
@@ -602,21 +582,22 @@
             pointer.panY -= ((event.clientY - pointer.dragLastY) / window.innerHeight) * viewHeight;
             pointer.dragLastX = event.clientX;
             pointer.dragLastY = event.clientY;
-            const maxPanX = Math.max(0, (3.05 * motion.scale * uniforms.uZoom.value - viewWidth) * 0.5);
-            const maxPanY = Math.max(0, (1.83 * motion.scale * uniforms.uZoom.value - viewHeight) * 0.5);
+            const maxPanX = Math.max(viewWidth * 0.085, (3.05 * motion.scale * uniforms.uZoom.value - viewWidth) * 0.5 + viewWidth * 0.035);
+            const maxPanY = Math.max(viewHeight * 0.085, (1.83 * motion.scale * uniforms.uZoom.value - viewHeight) * 0.5 + viewHeight * 0.035);
             pointer.panX = THREE.MathUtils.clamp(pointer.panX, -maxPanX, maxPanX);
             pointer.panY = THREE.MathUtils.clamp(pointer.panY, -maxPanY, maxPanY);
           }
         }, { passive: true });
         canvas.addEventListener("pointerdown", (event) => {
           const canPan = event.pointerType === "mouse" || event.pointerType === "pen";
-          if (!canPan || event.button !== 0 || uniforms.uZoom.value < 1.04) return;
+          if (!canPan || event.button !== 0) return;
           pointer.dragging = true;
           pointer.dragLastX = event.clientX;
           pointer.dragLastY = event.clientY;
           pointer.lastInteraction = performance.now() / 1000;
           canvas.setPointerCapture(event.pointerId);
           document.body.classList.add("image-dragging");
+          document.body.classList.remove("image-grabbable");
           event.preventDefault();
         });
 
@@ -624,6 +605,7 @@
           if (!pointer.dragging) return;
           pointer.dragging = false;
           document.body.classList.remove("image-dragging");
+          if (pointer.overCanvas) document.body.classList.add("image-grabbable");
           if (event && canvas.hasPointerCapture(event.pointerId)) {
             canvas.releasePointerCapture(event.pointerId);
           }
@@ -634,6 +616,7 @@
 
         window.addEventListener("pointerleave", () => {
           pointer.overCanvas = false;
+          document.body.classList.remove("image-grabbable");
         }, { passive: true });
         window.addEventListener("blur", () => {
           pointer.overCanvas = false;
@@ -668,17 +651,13 @@
           const maxPanY = Math.max(0, (1.83 * motion.scale * uniforms.uZoom.value - viewHeight) * 0.5);
           pointer.panX = THREE.MathUtils.clamp(pointer.panX, -maxPanX, maxPanX);
           pointer.panY = THREE.MathUtils.clamp(pointer.panY, -maxPanY, maxPanY);
-          if (uniforms.uZoom.value <= 1.025 && !pointer.dragging) {
-            pointer.panX = 0;
-            pointer.panY = 0;
-          }
-
+          const panInfluence = 0.28 + zoomPan * 0.72;
           const frameTargetX = pointer.x * viewWidth * 0.035 * frameFollow
             - pointer.smoothVelocityX * viewWidth * 0.0035
-            + pointer.panX * zoomPan;
+            + pointer.panX * panInfluence;
           const frameTargetY = pointer.y * viewHeight * 0.035 * frameFollow
             + pointer.smoothVelocityY * viewHeight * 0.0035
-            + pointer.panY * zoomPan;
+            + pointer.panY * panInfluence;
           const frameRate = pointer.dragging ? 6.8 : (frameFollow > 0.02 ? 2.15 : 1.35);
           const frameEase = 1.0 - Math.exp(-frameRate * frameDelta);
           particles.position.x += (frameTargetX - particles.position.x) * frameEase;
@@ -767,34 +746,10 @@
           // are intentionally asymmetric, but deterministic so every scroll
           // direction reproduces the same composition.
           const chapterLayouts = [
-            {
-              ".chapter-copy": { left:"5%", right:"auto", top:"auto", bottom:"7%", width:"42%", textAlign:"left" },
-              ".world-kanji": { left:"5%", right:"auto", top:"12%", bottom:"auto" },
-              ".world-whisper": { left:"auto", right:"5%", top:"13%", bottom:"auto", width:"27%", textAlign:"right" },
-              ".world-poem": { left:"49%", right:"auto", top:"15%", bottom:"auto", maxWidth:"25%" },
-              ".world-coordinate": { left:"auto", right:"5%", top:"auto", bottom:"10%", textAlign:"right" }
-            },
-            {
-              ".chapter-copy": { left:"auto", right:"5%", top:"auto", bottom:"8%", width:"43%", textAlign:"right" },
-              ".world-kanji": { left:"auto", right:"7%", top:"14%", bottom:"auto" },
-              ".world-whisper": { left:"5%", right:"auto", top:"17%", bottom:"auto", width:"29%", textAlign:"left" },
-              ".world-poem": { left:"17%", right:"auto", top:"auto", bottom:"24%", maxWidth:"26%" },
-              ".world-coordinate": { left:"5%", right:"auto", top:"auto", bottom:"9%", textAlign:"left" }
-            },
-            {
-              ".chapter-copy": { left:"7%", right:"auto", top:"17%", bottom:"auto", width:"43%", textAlign:"left" },
-              ".world-kanji": { left:"auto", right:"6%", top:"12%", bottom:"auto" },
-              ".world-whisper": { left:"auto", right:"7%", top:"auto", bottom:"24%", width:"28%", textAlign:"right" },
-              ".world-poem": { left:"45%", right:"auto", top:"auto", bottom:"12%", maxWidth:"28%" },
-              ".world-coordinate": { left:"7%", right:"auto", top:"auto", bottom:"8%", textAlign:"left" }
-            },
-            {
-              ".chapter-copy": { left:"auto", right:"6%", top:"18%", bottom:"auto", width:"40%", textAlign:"right" },
-              ".world-kanji": { left:"6%", right:"auto", top:"auto", bottom:"19%" },
-              ".world-whisper": { left:"7%", right:"auto", top:"12%", bottom:"auto", width:"28%", textAlign:"left" },
-              ".world-poem": { left:"auto", right:"18%", top:"auto", bottom:"25%", maxWidth:"25%" },
-              ".world-coordinate": { left:"auto", right:"6%", top:"auto", bottom:"8%", textAlign:"right" }
-            }
+            { ".chapter-copy":{left:"7%",right:"auto",top:"auto",bottom:"12%",width:"42%",textAlign:"left"},".world-whisper":{left:"auto",right:"7%",top:"18%",bottom:"auto",width:"25%",textAlign:"right"},".world-coordinate":{left:"auto",right:"7%",top:"auto",bottom:"10%",textAlign:"right"} },
+            { ".chapter-copy":{left:"auto",right:"7%",top:"auto",bottom:"12%",width:"42%",textAlign:"right"},".world-whisper":{left:"7%",right:"auto",top:"18%",bottom:"auto",width:"25%",textAlign:"left"},".world-coordinate":{left:"7%",right:"auto",top:"auto",bottom:"10%",textAlign:"left"} },
+            { ".chapter-copy":{left:"7%",right:"auto",top:"15%",bottom:"auto",width:"42%",textAlign:"left"},".world-whisper":{left:"auto",right:"7%",top:"auto",bottom:"22%",width:"25%",textAlign:"right"},".world-coordinate":{left:"7%",right:"auto",top:"auto",bottom:"9%",textAlign:"left"} },
+            { ".chapter-copy":{left:"auto",right:"7%",top:"15%",bottom:"auto",width:"40%",textAlign:"right"},".world-whisper":{left:"7%",right:"auto",top:"auto",bottom:"22%",width:"25%",textAlign:"left"},".world-coordinate":{left:"auto",right:"7%",top:"auto",bottom:"9%",textAlign:"right"} }
           ];
           chapterGroups.forEach((elements, index) => {
             const layout = chapterLayouts[index];
@@ -804,7 +759,9 @@
             });
           });
           const chapterNumber = document.querySelector("#chapter-number");
-          const progressFill = document.querySelector("#chapter-progress-fill");
+          const scrollFill = document.querySelector("#scroll-meter-fill");
+          const scrollThumb = document.querySelector("#scroll-meter-thumb");
+          const scrollPercent = document.querySelector("#scroll-percent");
           const chapterPalettes = [
             { accent:"#91a8bd", soft:"rgba(145,168,189,.2)" },
             { accent:"#d5a06b", soft:"rgba(213,160,107,.2)" },
@@ -846,7 +803,9 @@
                 world.style.setProperty("--accent", palette.accent);
                 world.style.setProperty("--accent-soft", palette.soft);
                 chapterNumber.textContent = String(activeChapter + 1).padStart(2, "0");
-                progressFill.style.transform = "scaleX(" + localProgress + ")";
+                scrollFill.style.transform = "scaleY(" + self.progress + ")";
+                scrollThumb.style.top = (self.progress * 100) + "%";
+                scrollPercent.textContent = String(Math.round(self.progress * 100)).padStart(2, "0") + "%";
               }
             }
           });
@@ -892,6 +851,16 @@
               x:0, y:0, rotationZ:0,
               duration:1.75, ease:"power3.out", stagger:.075
             }, index === 0 ? 0 : start - .2);
+            const copy = imageWorld.querySelector('.chapter-copy[data-chapter="' + index + '"]');
+            const copyParts = [...copy.children];
+            gsap.set(copyParts, { transformPerspective:1100, transformStyle:"preserve-3d" });
+            sequence.fromTo(copyParts, {
+              autoAlpha:0, z:-72, y:22, rotationX:10,
+              rotationY:index % 2 === 0 ? -13 : 13
+            }, {
+              autoAlpha:1, z:0, y:0, rotationX:0, rotationY:0,
+              duration:1.25, stagger:.12, ease:"power3.out"
+            }, index === 0 ? .08 : start - .04);
             if (index === 0) sequence.set(elements, { autoAlpha:1 }, 0);
           });
           // Every word belongs to its artwork and inherits the same camera move.
