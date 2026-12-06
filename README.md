@@ -10,7 +10,7 @@ A collection of independent, browser-first web experiences and interactive produ
 | **MYTHOS** | An immersive visual museum exploring classical mythology and Renaissance art. | [mythos.ramans.workers.dev](https://mythos.ramans.workers.dev) |
 | **AURELLE** | A premium editorial fashion storefront and commerce experience. | [aurelle.ramans.workers.dev](https://aurelle.ramans.workers.dev) |
 | **PARALLAX** | An interactive image-to-depth experience with real-time 3D parallax. | [parallax.ramans.workers.dev](https://parallax.ramans.workers.dev) |
-| **FORMA** | A premium, scroll-driven 3D product presentation template. | In development |
+| **FORMA** | A soft pink, interactive love-note website with gentle scroll animations and tiny surprises. | Connected Cloudflare Worker |
 
 Each project has its own source, documentation, configuration and quality workflow. Changes are scoped so one project's build or deployment does not affect the others.
 
