@@ -86,18 +86,20 @@ const server = http.createServer((req, res) => {
       await jpLine.click({ force:true });
       await page.waitForFunction(() => document.querySelector("#jp-note-popover")?.dataset.open === "true", { timeout:1200 });
       const driverNote = (await page.locator("#jp-note-meaning").textContent()).trim();
-      assert.ok(driverNote.includes("The driver is the earphone’s transducer.") && driverNote.includes("MODEL DATA"), device.name + ": Japanese text click did not reveal the driver component note");
+      assert.ok(driverNote.includes("The driver converts an electrical signal into movement") && driverNote.includes("MODEL DATA"), device.name + ": Japanese text click did not reveal the driver component note");
       const noteMotion = await page.locator("#jp-note-popover").evaluate(el => ({
         opacity:getComputedStyle(el).transitionDuration,
         animation:getComputedStyle(el).animationName,
-        rect:el.getBoundingClientRect().toJSON(), viewportWidth:window.innerWidth
+        rect:el.getBoundingClientRect().toJSON(), viewportWidth:window.innerWidth, overflow:getComputedStyle(el).overflow, scrollHeight:el.scrollHeight, clientHeight:el.clientHeight
       }));
       assert.ok(noteMotion.opacity.split(",").some(value => parseFloat(value) >= 0.3), device.name + ": language note entrance should use a smooth transition");
       assert.ok(noteMotion.animation.includes("jp-note-materialize"), device.name + ": language note should use the subtle particle-materialize entrance");
       assert.ok(noteMotion.rect.left >= 0 && noteMotion.rect.right <= noteMotion.viewportWidth + 1, device.name + ": language note escaped the viewport");
+      assert.equal(noteMotion.overflow, "hidden", device.name + ": product popover must not show a scrollbar");
+      assert.ok(noteMotion.scrollHeight <= noteMotion.clientHeight + 1, device.name + ": product popover content must fit without internal scrolling");
       if (device.isMobile) {
-        assert.ok(noteMotion.rect.width <= 226, device.name + ": mobile language note should stay compact");
-        assert.ok(noteMotion.rect.height <= 152, device.name + ": mobile language note should not dominate the screen");
+        assert.ok(noteMotion.rect.width <= Math.min(286, device.viewport.width - 28) + 1, device.name + ": mobile language note should fit the viewport");
+        assert.ok(noteMotion.rect.height <= 180, device.name + ": mobile language note should remain compact");
       }
       await jpLine.click({ force:true });
       assert.equal(await page.locator("#jp-note-popover").getAttribute("aria-hidden"), "true", device.name + ": clicking the same Japanese text should close its note");
