@@ -674,7 +674,7 @@ document.addEventListener("visibilitychange",()=>{
   {width:4.55,height:4.95,y:-.05,tilt:.01,yaw:.014},
   {width:4.2,height:4.2,y:.18,tilt:-.017,yaw:-.01}
  ];
- let renderer,scene,camera,raf=0,visible= let renderer,scene,camera,raf=0,visible=false,progress=0,lastFrameTime=0,lastCaption=-1;
+ let renderer,scene,camera,raf=0,visible=false,progress=0,lastFrameTime=0,lastCaption=-1;
  let sx=0,sy=0,downX=0,downY=0,pointerDown=false,artworks=[];
  let focusActive=false,focusRig=null,focusTween=null;
  let galleryTheme=document.body.dataset.theme==="light"?"light":"dark";
