@@ -271,7 +271,7 @@ assert.match(html, /prefers-reduced-motion:reduce\)\s*\{\s*\.brand-mark \{ anima
 assert.match(html, /%E3%81%AD%3C\/text%3E/, "Favicon should use the hiragana ne mark");
 assert.match(html, /id="jp-note-popover"/, "Japanese text note popover must exist");
 assert.equal((html.match(/id="jp-note-popover"/g) || []).length, 1, "Exactly one shared product popover must exist");
-const productProfileMatch = html.match(/window\\.KASANE_PRODUCT_PROFILES = (\\[[\\s\\S]*?\\]);/);
+const productProfileMatch = html.match(/window\.KASANE_PRODUCT_PROFILES = (\[[\s\S]*?\]);/);
 assert.ok(productProfileMatch, "Four product profiles must be embedded in the page");
 const productProfiles = JSON.parse(productProfileMatch[1]);
 assert.equal(productProfiles.length, 4, "Exactly four product chapters must be defined");
@@ -284,7 +284,7 @@ for (const label of ["駆動","振動板","磁気回路","音響設計","音響�
   assert.ok(html.includes(label), `Missing concise component label: ${label}`);
 }
 assert.doesNotMatch(html, /風の声を|青い夢|静かな森|夕焼け|遠い夏|朱の風|静寂の軌道|重ね/, "Decorative Japanese copy must be removed");
-assert.doesNotMatch(html, /A small fragment from this chapter|jpMeanings\\.get\\(/, "Generic and random popup fallbacks must be removed");
+assert.doesNotMatch(html, /A small fragment from this chapter|jpMeanings\.get\(/, "Generic and random popup fallbacks must be removed");
 assert.match(html, /archiveJapanese\.dataset\.productIndex = String\(activeChapter\)/, "Archive Japanese label must track the selected product");
 assert.match(html, /MODEL DATA ·/, "Component popups must separate function from model-specific data");
 
