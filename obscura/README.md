@@ -3,7 +3,7 @@
 An editorial visual field guide that teaches how light, geometry, texture and composition shape perception.
 
 ## Release
-Version 3.1 — reel visibility repair and an interactive optical refraction study.
+Version 3.2 — layout refinement, architectural refraction specimen and interactive field index.
 
 ## Live
 https://obscura.ramans.workers.dev
@@ -13,9 +13,11 @@ https://obscura.ramans.workers.dev
 - Reel frames render on both sides, so photographs remain visible as they rotate behind the camera.
 - The second act is a hands-on optical study. A cursor-controlled lens locally refracts a sculptural photograph in real time.
 - A strength control changes the magnitude of the simulated refraction; holding the compare control reveals the untouched specimen.
-- The study explains the difference between an image and the material bending the light that reaches the eye.
+- The study uses a different architectural photograph as its specimen and explains the difference between an image and the material bending the light that reaches the eye.
+- A final interactive field index teaches three observation principles: light, edges and negative space.
 - A persistent dark/light theme switch changes the experience between charcoal/stone and warm paper/graphite.
 - The optical study pauses offscreen, uses a capped device pixel ratio, and supports reduced-motion preferences.
+- The chapter progress rail is placed on the opposite side from the copy, and the redundant top-right edition label is removed so the theme toggle has clear space.
 
 ## Art direction
 Editorial material-research journal: mineral greys, warm charcoal, muted sage and paper. Motion exists to explain optical behaviour, not to decorate the page.
