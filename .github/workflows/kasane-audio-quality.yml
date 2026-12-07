@@ -1,0 +1,38 @@
+name: KASANE AUDIO quality
+
+concurrency:
+  group: kasane-audio-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "kasane-audio/**"
+      - ".github/workflows/kasane-audio-quality.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "kasane-audio/**"
+      - ".github/workflows/kasane-audio-quality.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install browser test runner
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Run static and script regression tests
+        run: node kasane-audio/tests/smoke.cjs
+      - name: Run desktop and mobile popup regression tests
+        run: node kasane-audio/tests/browser.cjs
