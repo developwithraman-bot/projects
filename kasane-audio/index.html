@@ -456,6 +456,22 @@
       transition:color 320ms ease,opacity 320ms ease;
     }
     .tilt-toggle[aria-pressed="true"] { color:var(--accent); opacity:1; }
+    .drag-toggle {
+      min-width:40px !important; height:29px; padding:0 6px !important;
+      color:var(--paper-48) !important; font:8px/1 var(--mono) !important;
+      letter-spacing:.13em !important; opacity:.72;
+      border-left:1px solid var(--paper-14) !important;
+      margin-left:3px;
+    }
+    .drag-toggle[aria-pressed="true"] {
+      color:var(--accent) !important; opacity:1;
+    }
+    body.drag-mode #particles { touch-action:none; cursor:grab; }
+    body.drag-mode.image-dragging #particles { cursor:grabbing; }
+    @media (max-width:700px) {
+      .explore-controls { gap:3px; right:12px; bottom:calc(16px + env(safe-area-inset-bottom)); }
+      .explore-controls #drag-toggle { min-width:38px !important; }
+    }
     @media (min-width:701px) { .tilt-toggle { display:none !important; } }
     .scroll-hint {
       position:absolute; z-index:8; left:clamp(22px,4.2vw,64px); bottom:18px;
@@ -1353,7 +1369,7 @@
         <span id="zoom-readout" aria-live="polite">1.0×</span>
         <button class="zoom-symbol" id="zoom-in" type="button" aria-label="Zoom in">+</button>
         <button id="recenter-view" type="button" aria-label="Recenter artwork" title="Recenter artwork">↺</button>
-
+        <button class="drag-toggle" id="drag-toggle" type="button" aria-pressed="false" title="Enable hold-and-drag artwork inspection">DRAG</button>
         <button class="tilt-toggle" id="tilt-toggle" type="button" aria-label="Enable phone motion perspective" aria-pressed="false" title="Phone motion perspective">TILT</button>
       </div>
       <aside class="archive-panel" id="archive-panel" role="dialog" aria-modal="false" aria-labelledby="archive-panel-title" aria-hidden="true" data-open="false">
@@ -1549,7 +1565,7 @@
           powerPreference: "low-power"
         });
         const isMobile = matchMedia("(max-width: 700px), (pointer: coarse)").matches;
-        const pixelRatioCap = isMobile ? 0.84 : 1.25;
+        const pixelRatioCap = isMobile ? 0.78 : 1.1;
         const mobileTextureMaxEdge = 1024;
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelRatioCap));
         renderer.setClearColor(activeTheme === "light" ? 0xf2efe8 : 0x000000, 1);
@@ -1805,34 +1821,14 @@
         // Increase point sampling by roughly one third without an excessive mobile GPU load.
         // A small mobile density lift (~13% more vertices) keeps the field richer
         // without sacrificing the existing low pixel ratio and lightweight textures.
-        const grid = isMobile ? { x: 152, y: 92 } : { x: 316, y: 190 };
+        const grid = isMobile ? { x: 108, y: 64 } : { x: 280, y: 168 };
         const geometry = new THREE.PlaneGeometry(3.05, 1.83, grid.x, grid.y);
         const particleCount = geometry.attributes.position.count;
         if (particleStat && particleCountDisplay && particleCount > 0) {
-          // This is an atmospheric live-meter treatment, not a literal vertex
-          // counter: the readout gently wanders inside the requested 55k–65k band.
-          particleStat.setAttribute("aria-label", "Live particle field meter, fluctuating between 55,000 and 65,000");
+          particleStat.setAttribute("aria-label", particleCount.toLocaleString("en-US") + " generated particles");
           particleStat.setAttribute("aria-hidden", "false");
+          particleCountDisplay.textContent = particleCount.toLocaleString("en-US");
           requestAnimationFrame(() => particleStat.classList.add("is-visible"));
-
-          let liveValue = 60000;
-          let meterDirection = 1;
-          const updateParticleCount = () => {
-            liveValue += meterDirection * 180;
-            if (liveValue >= 65000) {
-              liveValue = 65000;
-              meterDirection = -1;
-            } else if (liveValue <= 55000) {
-              liveValue = 55000;
-              meterDirection = 1;
-            }
-            particleCountDisplay.textContent = liveValue.toLocaleString("en-US");
-          };
-          // Start immediately. Browsers already throttle background timers,
-          // so a visibility gate here can leave the meter frozen in embedded
-          // or headless contexts that begin in the hidden state.
-          updateParticleCount();
-          window.setInterval(updateParticleCount, 520);
         }
         const particles = new THREE.Points(geometry, material);
         scene.add(particles);
@@ -2118,6 +2114,23 @@
         particleModeButton.addEventListener("click", () => setRenderMode("particles"));
         let pinchStart = null;
         let panActive = false;
+        const dragToggle = document.querySelector("#drag-toggle");
+        let dragModeEnabled = false;
+        function setDragMode(enabled) {
+          dragModeEnabled = Boolean(enabled);
+          dragToggle.setAttribute("aria-pressed", String(dragModeEnabled));
+          dragToggle.textContent = dragModeEnabled ? "DRAG ON" : "DRAG";
+          dragToggle.title = dragModeEnabled
+            ? "Drag mode enabled — hold and move the artwork"
+            : "Enable hold-and-drag artwork inspection";
+          document.body.classList.toggle("drag-mode", dragModeEnabled);
+          if (!dragModeEnabled && pointer.dragging) {
+            pointer.dragging = false;
+            document.body.classList.remove("image-dragging");
+          }
+          startRenderLoop();
+        }
+        dragToggle.addEventListener("click", () => setDragMode(!dragModeEnabled));
         // Frame-rate independent damping keeps cursor, camera and portal motion coherent.
         const damp = (current, target, rate, delta) =>
           target + (current - target) * Math.exp(-rate * delta);
@@ -2274,7 +2287,7 @@
               event.preventDefault();
               return;
             }
-            if (effectiveZoom() > 1.04) {
+            if (dragModeEnabled || effectiveZoom() > 1.04) {
               pointer.dragging = true;
               panActive = true;
               pointer.dragLastX = event.clientX;
@@ -2286,7 +2299,7 @@
             return;
           }
           const canPan = event.pointerType === "mouse" || event.pointerType === "pen";
-          if (!canPan || event.button !== 0) return;
+          if (!canPan || event.button !== 0 || !dragModeEnabled) return;
           // Desktop and pen users can grab the artwork directly at any zoom.
           pointer.dragging = true;
           panActive = true;
@@ -2322,10 +2335,18 @@
         });
         let rafId = 0;
         let scrollMotionUntil = 0;
+        let lastRenderedAt = 0;
+        const mobileFrameInterval = 1000 / 45;
         let lastImageTransformOrigin = "";
-        function render() {
-          // Let the browser present at the display's native refresh rate.
-          // The previous 30fps mobile cap made the scene feel visibly choppy.
+        function render(timestamp = performance.now()) {
+          // Mobile particle mode is capped at a stable 45fps to reduce GPU heat
+          // and CPU shader submissions without dropping to visibly choppy 30fps.
+          if (isMobile && renderMode === "particles" && !document.hidden
+            && timestamp - lastRenderedAt < mobileFrameInterval) {
+            rafId = requestAnimationFrame(render);
+            return;
+          }
+          lastRenderedAt = timestamp;
           const frameDelta = Math.min(clock.getDelta(), 0.05);
           renderModeState.blend = damp(renderModeState.blend, renderModeTarget, 3.2, frameDelta);
           if (Math.abs(renderModeState.blend - renderModeTarget) < 0.0005) {
