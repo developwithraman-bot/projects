@@ -1128,16 +1128,16 @@
       #mode-toggle { top:98px; }
       #mode-toggle .mode-option { min-width:70px; }
     }
-    /* Compact top-right control cluster: render mode first, theme icon beside it. */
+    /* Top-right display controls; collection metadata and notes sit in a separate lower-right stack. */
     .top-control-group {
       position:absolute;
       z-index:30;
-      top:clamp(64px,8vh,82px);
+      top:clamp(22px,4.2vh,48px);
       right:clamp(22px,4.2vw,64px);
       display:flex;
       align-items:center;
       justify-content:flex-end;
-      gap:10px;
+      gap:12px;
       width:max-content;
       pointer-events:auto;
     }
@@ -1154,54 +1154,76 @@
       display:grid;
       place-items:center;
       flex:none;
-      width:34px;
-      min-width:34px;
-      height:34px;
+      width:28px;
+      min-width:28px;
+      height:28px;
       padding:0;
-      border:1px solid color-mix(in srgb,var(--paper) 18%,transparent);
-      border-radius:50%;
+      border:0;
       color:var(--paper);
-      background:color-mix(in srgb,#090a0c 72%,transparent);
-      -webkit-backdrop-filter:blur(14px);
-      backdrop-filter:blur(14px);
-      font:17px/1 var(--sans);
-      opacity:.82;
+      background:transparent;
+      font:18px/1 var(--sans);
+      opacity:.78;
       cursor:pointer;
       pointer-events:auto;
-      transition:opacity 320ms ease,color 320ms ease,border-color 320ms ease,background 320ms ease;
+      transition:opacity 320ms ease,color 320ms ease;
     }
-    .top-control-group .theme-toggle:hover {
-      opacity:1;
-      color:var(--accent);
-      border-color:color-mix(in srgb,var(--accent) 48%,transparent);
+    .top-control-group .theme-toggle:hover { opacity:1; color:var(--accent); }
+    .edition {
+      top:auto;
+      right:clamp(22px,4.2vw,64px);
+      bottom:94px;
+      text-align:right;
+      z-index:10;
+    }
+    .archive-toggle {
+      top:auto;
+      right:clamp(22px,4.2vw,64px);
+      bottom:56px;
+      padding:9px 0;
+      z-index:10;
+      text-align:right;
     }
     @media (max-width:700px) {
       .top-control-group {
-        top:calc(98px + env(safe-area-inset-top));
-        right:15px;
-        gap:7px;
+        top:calc(22px + env(safe-area-inset-top));
+        right:16px;
+        gap:9px;
       }
       .top-control-group #mode-toggle {
-        min-height:35px;
-        padding:3px;
+        min-height:32px;
+        padding:2px 3px;
       }
       .top-control-group #mode-toggle .mode-option {
-        min-width:77px;
-        min-height:27px;
-        padding:0 11px;
+        min-width:67px;
+        min-height:26px;
+        padding:0 8px;
         font-size:7px;
       }
       .top-control-group .theme-toggle {
-        width:32px;
-        min-width:32px;
-        height:32px;
-        font-size:16px;
+        width:26px;
+        min-width:26px;
+        height:26px;
+        font-size:17px;
+      }
+      .edition {
+        top:auto;
+        right:16px;
+        bottom:calc(116px + env(safe-area-inset-bottom));
+        font-size:8px;
+      }
+      .archive-toggle {
+        top:auto;
+        right:16px;
+        bottom:calc(83px + env(safe-area-inset-bottom));
+        padding:8px 0;
+        font-size:8px;
       }
     }
     @media (max-width:380px) {
-      .top-control-group { top:calc(94px + env(safe-area-inset-top)); right:10px; gap:5px; }
-      .top-control-group #mode-toggle .mode-option { min-width:70px; padding:0 8px; }
-      .top-control-group .theme-toggle { width:30px; min-width:30px; height:30px; }
+      .top-control-group { right:11px; gap:7px; }
+      .top-control-group #mode-toggle .mode-option { min-width:61px; padding:0 6px; font-size:6.5px; }
+      .edition { right:11px; bottom:calc(112px + env(safe-area-inset-bottom)); }
+      .archive-toggle { right:11px; bottom:calc(80px + env(safe-area-inset-bottom)); }
     }
     @media (prefers-reduced-motion:reduce) {
       #mode-toggle .mode-option,.top-control-group .theme-toggle { transition:none; }
