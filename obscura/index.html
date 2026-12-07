@@ -592,7 +592,7 @@ document.addEventListener("visibilitychange",()=>{
     const z=-21-i*22,side=i%2?1:-1;
     const partition=box(g,.3,8.8,8.4,side*5.25,-.05,z,standard(0x555957,.86,.04),side===1?-.1:.1);
     partition.receiveShadow=true;
-    addArtwork(g,textures[(i+3)%textures.length],side,z-1.5,i+8,0xffdfc0);
+
    }
   }else{
    // A sequence of high-level clerestory light slots gives the Archive a brighter ceiling rhythm.
@@ -659,7 +659,7 @@ document.addEventListener("visibilitychange",()=>{
    thresholdTextures=[coverTexture(usable[0],1.72),coverTexture(usable[1],1.72)];
    const thresholdGeometry=new THREE.PlaneGeometry(17.8,10.35);
    thresholdMaterial=new THREE.MeshBasicMaterial({map:thresholdTextures[0],transparent:true,opacity:0,side:THREE.DoubleSide,toneMapped:false,depthWrite:false});
-   const thresholdPlane=new THREE.Mesh(thresholdGeometry,thresholdMaterial);thresholdPlane.position.set(0,0,13.45);scene.add(thresholdPlane);
+   const thresholdPlane=new THREE.Mesh(thresholdGeometry,thresholdMaterial);thresholdPlane.position.set(0,0,13.45);
    renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:!coarse,powerPreference:"high-performance"});
    renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.78:1.15));renderer.setSize(stage.clientWidth,stage.clientHeight,false);
    renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
