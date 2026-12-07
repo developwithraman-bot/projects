@@ -79,6 +79,11 @@ Before a real clinic uses this system, the clinic must decide and document its l
 - Consultation hero: Vitaly Gariev, via Unsplash, under the Unsplash License: https://unsplash.com/photos/doctor-consults-with-patient-in-medical-office-iyeUwItlIPk
 - Waiting-room image: Amelia Lowell, via Unsplash, under the Unsplash License: https://unsplash.com/photos/modern-waiting-room-with-white-chairs-and-plants-VBzRklOb7JA
 
+
+## Client delivery runbook
+
+See [`CLIENT-DEPLOYMENT.md`](./CLIENT-DEPLOYMENT.md) for the repeatable client onboarding, account isolation, setup, security checklist, pricing assumptions and separate shop workflow.
+
 ## Deploy locally
 
 The project includes `wrangler.jsonc` and `schema.sql`. Bind the client-specific D1 database as `DB`, apply the schema to a newly provisioned database, configure Worker secrets/variables, and deploy with Wrangler. Never commit real credentials, customer information or setup tokens.
