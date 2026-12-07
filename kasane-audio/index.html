@@ -319,20 +319,12 @@
       letter-spacing:-.055em; text-transform:none; color:var(--paper-97);
       text-wrap:balance; overflow-wrap:normal;
     }
-    .chapter-title-interactive {
-      pointer-events:auto; cursor:pointer; display:inline-block;
-      transition:color 620ms cubic-bezier(.22,1,.36,1), letter-spacing 680ms cubic-bezier(.22,1,.36,1),
-        text-shadow 680ms cubic-bezier(.22,1,.36,1), filter 680ms cubic-bezier(.22,1,.36,1);
-      -webkit-tap-highlight-color:transparent;
-    }
+    /* Main white chapter headlines are editorial copy, not controls. Keep them still. */
+    .chapter-title { pointer-events:none; }
+    .chapter-title-interactive { pointer-events:none; cursor:default; transition:none; filter:none; text-shadow:none; }
     .chapter-title-interactive:hover,.chapter-title-interactive:focus-visible,.chapter-title-interactive:active {
-      color:var(--paper) !important;
-      text-shadow:0 0 10px var(--accent-soft),0 0 22px var(--accent-soft),0 0 38px var(--accent-soft);
-      filter:drop-shadow(0 0 7px var(--accent-soft)) drop-shadow(0 0 15px var(--accent-soft));
+      color:var(--paper-97) !important; filter:none; text-shadow:none; outline:none;
     }
-    .chapter-title-interactive:focus-visible { outline:1px solid var(--accent); outline-offset:6px; border-radius:2px; }
-    @media (hover:hover) and (pointer:fine) { .chapter-title-interactive:hover { letter-spacing:inherit; } }
-    @media (prefers-reduced-motion:reduce) { .chapter-title-interactive { transition:none !important; } }
     /* Chapter 03's line needs enough horizontal room to stay fully readable. */
     .chapter-copy[data-chapter="2"] { width:min(50%,540px); }
     .chapter-copy[data-chapter="2"] .chapter-title {
@@ -1839,7 +1831,9 @@
           } else {
             updatePointer(event.clientX, event.clientY, event.timeStamp);
           }
-          const bounds = canvas.getBoundingClientRect();
+          // SOLID mode hides the WebGL canvas. Hit-test the visible experience
+          // surface instead, otherwise cursor tilt silently disables in the default mode.
+          const bounds = experience.getBoundingClientRect();
           pointer.overCanvas = event.clientX >= bounds.left && event.clientX <= bounds.right
             && event.clientY >= bounds.top && event.clientY <= bounds.bottom;
           if (pointer.overCanvas) pointer.lastInteraction = performance.now() / 1000;
@@ -1998,7 +1992,9 @@
           // like a physical plane staying aligned with the viewer's changing angle.
           // Translation and rotation share the same direction; neither is cursor-locked.
           const cursorPresence = pointer.overCanvas ? 1.0 : 0.0;
-          const cursorTiltLimit = isMobile ? 0.018 : 0.035;
+          // A readable but controlled 3D response: roughly 4.5° on desktop,
+          // 3° on touch devices, with frame-rate-independent easing below.
+          const cursorTiltLimit = isMobile ? 0.052 : 0.078;
           const cursorTiltY = THREE.MathUtils.clamp(pointer.x * cursorTiltLimit * cursorPresence, -cursorTiltLimit, cursorTiltLimit);
           const cursorTiltX = THREE.MathUtils.clamp(pointer.y * cursorTiltLimit * cursorPresence, -cursorTiltLimit, cursorTiltLimit);
           const sensorEase = 1.0 - Math.exp(-7.2 * frameDelta);
@@ -2282,21 +2278,8 @@
             button.addEventListener("click", () => goToChapter(Number(button.dataset.goChapter)));
           });
           archiveToggle.addEventListener("click", () => setArchiveOpen(archivePanel.dataset.open !== "true"));
-          document.querySelectorAll(".chapter-title").forEach((heading) => {
-            const chapterCopy = heading.closest(".chapter-copy");
-            const chapterIndex = Number(chapterCopy?.dataset.chapter || 0);
-            heading.classList.add("chapter-title-interactive");
-            heading.setAttribute("role", "button");
-            heading.setAttribute("tabindex", "0");
-            heading.setAttribute("aria-haspopup", "dialog");
-            heading.setAttribute("aria-controls", "archive-panel");
-            heading.setAttribute("aria-label", heading.textContent.trim() + " — open Field Notes");
-            const openChapterNotes = () => { setArchiveChapter(chapterIndex); setArchiveOpen(true); };
-            heading.addEventListener("click", openChapterNotes);
-            heading.addEventListener("keydown", (event) => {
-              if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openChapterNotes(); }
-            });
-          });
+          // White chapter headlines are intentionally non-interactive.
+          // Field Notes remains available through its dedicated control.
           document.querySelector("#archive-close").addEventListener("click", () => setArchiveOpen(false));
           document.querySelector("#zoom-in").addEventListener("click", () => setZoomBy(0.35));
           document.querySelector("#zoom-out").addEventListener("click", () => setZoomBy(-0.35));
