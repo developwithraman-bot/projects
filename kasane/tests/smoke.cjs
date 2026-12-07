@@ -75,7 +75,7 @@ assert.match(html, /imageWorld\.style\.transform =/);
 assert.match(html, /const chapterGroups = \[0, 1, 2, 3\]/);
 assert.match(html, /駆動/);
 assert.match(html, /音響室/);
-assert.match(html, /筐体/);
+assert.match(html, /外装/);
 assert.match(html, /gsap\.timeline/);
 assert.match(html, /ScrollTrigger/);
 assert.match(html, /function render\(\)/);
