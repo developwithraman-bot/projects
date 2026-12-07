@@ -41,7 +41,8 @@ CREATE INDEX IF NOT EXISTS idx_enquiries_status_created ON enquiries(status, cre
 
 CREATE TABLE IF NOT EXISTS subscribers (
   id TEXT PRIMARY KEY,
-  email TEXT NOT NULL UNIQUE,
+  email TEXT NOT NULL,
+  email_hash TEXT NOT NULL UNIQUE,
   status TEXT NOT NULL DEFAULT 'pending',
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
