@@ -488,7 +488,14 @@ document.addEventListener("visibilitychange",()=>{
  }else{platform.style.transform="none";platform.style.opacity="1";worldUI.style.display="none";canvas.style.display="none";}
  init();
 })();
-const pointer=new THREE.Vector2(.5,.5),target=new THREE.Vector2(.5,.5);
+/* Restored optical refraction lens: renderer, pointer state and lifecycle. */
+(()=>{
+ const host=document.getElementById("material-study"),materialCanvas=document.getElementById("material-canvas"),crosshair=document.getElementById("material-crosshair");
+ const strength=document.getElementById("refraction-strength"),strengthValue=document.getElementById("strength-value"),readout=document.getElementById("lens-readout"),compare=document.getElementById("compare-material");
+ const isCoarse=matchMedia("(pointer:coarse)").matches,reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ let studyRenderer=null,studyScene=null,studyCamera=null,studyMaterial=null,studyMesh=null,texture=null;
+ let active=false,compareOriginal=false,visible=false,raf=0;
+ const pointer=new THREE.Vector2(.5,.5),target=new THREE.Vector2(.5,.5);
  const vertex="varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}";
  const fragment=`uniform sampler2D uMap;uniform vec2 uPointer;uniform float uAspect;uniform float uStrength;uniform float uActive;uniform float uTime;varying vec2 vUv;
  void main(){
