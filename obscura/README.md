@@ -1,24 +1,26 @@
-# OBSCURA — The Image, Refracted
+# OBSCURA — A Visual Field Guide
 
 Live: https://obscura.ramans.workers.dev
 
-## Experience
-Exactly three connected sections:
-1. **The Reel** — the existing four-frame 3D photographic reel, with its central ring and hub removed.
-2. **The Warp Text** — liquid-refraction imagery with expressive distorted typography, a smaller lens and adjustable refraction controls.
-3. **The Portal** — one image expands through a scroll-driven transition into a single continuous spatial environment. Layered planes, a depth grid, annotations and spatial typography emerge as the scroll continues.
+## Three-part experience
+1. **The Reel** — the original four-frame 3D photographic reel.
+2. **The Warp Text** — the original `/media/03.webp` specimen and Three.js refraction lens, with expressive warped typography.
+3. **The Portal** — two selectable studies. Hover, focus or tap a study to select it, then scroll to move the complete study platform forward in 3D. The portal transitions into one of two distinct Three.js environments.
 
-The portal is a continuous passage, not a card, modal or collection of separate chapters. Its ending is integrated into the environment. The art direction remains monochrome.
+## Two worlds
+- **The Archive** — a deep architectural passage with repeating structural frames, columns, suspended blocks, a floor grid and layered image planes.
+- **The Orbit** — a separate orbital environment with rings, floating polyhedra, spheres and a distinct image plane.
+
+The entire portal platform (both images, framing, text, labels and composition) advances in perspective as one unit. After the threshold, the camera travels through the selected 3D environment. Pointer movement subtly shifts the camera. The scene renders only while the portal is visible.
 
 ## Implementation
-- Three.js powers the four-frame reel and optical refraction shader.
-- GSAP + ScrollTrigger choreograph the single portal transition.
-- CSS 3D planes and layered typography create depth without another continuously rendered WebGL scene.
-- Mobile uses a smaller lens and responsive depth composition.
-- Reduced-motion mode presents the portal as a static, readable environment.
-- The Cloudflare Worker proxies and caches six photographic assets.
+- Three.js 0.180.0 for the reel, refraction specimen and two portal environments.
+- GSAP 3.14.2 + ScrollTrigger for pinned, scroll-scrubbed platform zoom and camera travel.
+- Two separate monochrome Unsplash photographs served through the Worker media proxy.
+- Reduced-motion mode keeps the two studies accessible without scroll zoom.
+- Mobile uses reduced pixel ratio, lower antialiasing cost and smaller parallax.
 
 ## Files
-- `index.html` — page, styles, reel, warp study and portal
+- `index.html` — experience markup, styles and interaction logic
 - `worker.js` — embedded HTML, media proxy and cache headers
 - `wrangler.toml` — Worker configuration
