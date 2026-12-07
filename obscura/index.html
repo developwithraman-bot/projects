@@ -83,7 +83,7 @@ h1{margin:0;max-width:9ch;font:400 clamp(40px,5.3vw,76px)/.96 var(--display);let
 @media(prefers-reduced-motion:reduce){.copy,.copy h1,.copy .description,.study-card img{transition:none;transform:none!important;will-change:auto}}
 
 /* OBSCURA material lab + theme system */
-.theme-toggle{position:absolute;z-index:8;right:var(--pad);top:clamp(68px,9vh,94px);display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(90,90,90,.08);backdrop-filter:blur(16px);color:var(--white);font:8px var(--mono);letter-spacing:.14em;cursor:pointer;transition:background .25s,border-color .25s}
+.theme-toggle{position:fixed;z-index:20;right:var(--pad);top:clamp(22px,4.2vh,48px);display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(90,90,90,.08);backdrop-filter:blur(16px);color:var(--white);font:8px var(--mono);letter-spacing:.14em;cursor:pointer;transition:background .25s,border-color .25s}
 .theme-toggle:hover{background:rgba(128,128,128,.16);border-color:var(--accent)}
 .theme-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px color-mix(in srgb,var(--accent),transparent 45%)}
 .field-lab{padding:clamp(80px,12vh,138px) 0 34px;border-bottom:1px solid var(--line)}
@@ -115,7 +115,7 @@ body[data-theme="light"] .after-head p,body[data-theme="light"] .field-note p,bo
 body[data-theme="light"] .study-card img{filter:grayscale(.72) sepia(.12) brightness(.92)}
 body[data-theme="light"] .study-card:hover img{filter:grayscale(.35) sepia(.1) brightness(.98)}
 body[data-theme="light"] .footer{color:#70766e}
-@media(max-width:700px){.theme-toggle{top:calc(58px + env(safe-area-inset-top));right:20px;padding:8px 10px;font-size:7px}.lab-topline{font-size:7px}.lab-intro{grid-template-columns:1fr;gap:22px;padding:30px 0}.lab-intro h2{font-size:clamp(50px,14vw,76px)}.particle-stage{height:430px}.particle-caption{left:12px;right:12px;font-size:6px}.lab-foot{grid-template-columns:1fr;gap:12px;margin-top:18px}}
+@media(max-width:700px){.theme-toggle{top:calc(18px + env(safe-area-inset-top));right:20px;padding:8px 10px;font-size:7px}.lab-topline{font-size:7px}.lab-intro{grid-template-columns:1fr;gap:22px;padding:30px 0}.lab-intro h2{font-size:clamp(50px,14vw,76px)}.particle-stage{height:430px}.particle-caption{left:12px;right:12px;font-size:6px}.lab-foot{grid-template-columns:1fr;gap:12px;margin-top:18px}}
 @media(prefers-reduced-motion:reduce){.theme-toggle{transition:none}}
 </style>
 </head>
@@ -126,7 +126,7 @@ body[data-theme="light"] .footer{color:#70766e}
   <img id="fallback-image" src="/media/01.webp" alt="Monochrome editorial portrait">
   <div class="brand"><span class="brand-mark">O</span><span>OBSCURA</span></div>
   <div class="edition">A MATERIAL & LIGHT LAB<b>FIELD STUDIES / 001</b></div>
-  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode"><span class="theme-dot"></span><span id="theme-label">LIGHT MODE</span></button>
+  
   <div class="copy" id="copy" data-depth="foreground">
    <div class="kicker" id="kicker">01 / THE HUMAN FORM</div>
    <h1 id="chapter-title">A face<br>in shadow.</h1>
@@ -138,6 +138,7 @@ body[data-theme="light"] .footer{color:#70766e}
   <div id="load-error">THE IMAGE REEL COULD NOT START.<br>SHOWING THE FIRST FRAME IN STATIC MODE.</div>
  </main>
 </section>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode"><span class="theme-dot"></span><span id="theme-label">LIGHT MODE</span></button>
 <section class="after-reel" id="after-reel">
  <div class="after-head">
   <div><div class="after-label">A STUDY OF PERCEPTION / FIELD NOTES</div><h2>See what<br>moves you.</h2></div>
