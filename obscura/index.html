@@ -837,7 +837,7 @@ document.addEventListener("visibilitychange",()=>{
   lastPlateCopy.style.opacity=String(finalProgress);
   lastPlateCopy.style.transform="translate3d(0,"+((1-finalProgress)*26)+"px,0)";
   const thresholdExit=clamp(progress/.09,0,1);
-  galleryThreshold.style.opacity=String(1-thresholdExit);
+  galleryThreshold.style.opacity=String(focusActive?0:1-thresholdExit);
   galleryThreshold.style.setProperty("--threshold-scale",(1+thresholdExit*.34).toFixed(4));
   galleryThreshold.style.setProperty("--threshold-rise",(-10*thresholdExit)+"px");
   galleryThreshold.style.setProperty("--threshold-px",(reduced?0:sx*18)+"px");
@@ -898,6 +898,7 @@ document.addEventListener("visibilitychange",()=>{
   };
   focusActive=true;
   setGalleryViewLock(true);
+  start();
   showArtworkDetail(index,side||1);
   if(reduced)return;
   const targetX=side===0?0:side*pictureX;
