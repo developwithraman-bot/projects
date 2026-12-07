@@ -118,6 +118,42 @@ body.no-webgl #reel-canvas,body.reduced #reel-canvas{opacity:0}
 @media(max-height:700px) and (max-width:700px){.copy-plane{bottom:86px}.copy-top{margin-bottom:9px}#chapter-title{font-size:36px}#chapter-description{font-size:10px;line-height:1.55;margin-top:8px}.copy-bottom{margin-top:11px}.chapter-counter{bottom:18px}.scroll-cue{bottom:22px}}\n@media(prefers-reduced-motion:reduce){
  *,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+/* OBSCURA type scale refinement — one step larger across the interface */
+.header-note{font-size:9px;letter-spacing:.17em}
+.wordmark{font-size:14px}
+.wordmark-mark{font-size:13px}
+.wordmark small{font-size:8px}
+.vertical-label{font-size:9px}
+.copy-top{font-size:9px;letter-spacing:.17em}
+#chapter-title{font-size:clamp(48px,6.05vw,90px)}
+#chapter-description{font-size:clamp(14px,1.16vw,16px);line-height:1.8}
+.copy-bottom{font-size:9px}
+.chapter-counter{font-size:11px}
+.chapter-counter strong{font-size:28px}
+.scroll-cue{font-size:9px}
+#frame-label{font-size:9px}
+#loader-state{font-size:8px}
+.loader-word{font-size:12px}
+.end-top,.end-bottom{font-size:9px}
+.end-section h2{font-size:clamp(42px,6vw,82px)}
+.end-section p{font-size:clamp(14px,1.2vw,16px)}
+@media(max-width:900px){
+ .copy-top,.copy-bottom,.scroll-cue,.vertical-label,#frame-label{font-size:9px}
+ #chapter-title{font-size:clamp(44px,7.2vw,68px)}
+ #chapter-description{font-size:14px}
+}
+@media(max-width:700px){
+ .header-note{font-size:8px}
+ .wordmark{font-size:13px}
+ .wordmark small{font-size:7px}
+ #chapter-title{font-size:clamp(38px,9.5vw,48px)}
+ #chapter-description{font-size:13px;line-height:1.65}
+ .copy-top,.copy-bottom,.scroll-cue,.chapter-counter{font-size:8px}
+ .chapter-counter strong{font-size:25px}
+ .end-top,.end-bottom{font-size:8px}
+}
+
 </style>
 </head>
 <body>
@@ -162,6 +198,26 @@ body.no-webgl #reel-canvas,body.reduced #reel-canvas{opacity:0}
  </div>
  <div class="end-bottom"><span>© 2026 OBSCURA</span><span>A STUDY IN PERSPECTIVE.</span><a href="#sequence">RETURN TO THE REEL ↑</a></div>
 </footer>
+
+<script>
+(()=> {
+ const release=()=>{
+  const layer=document.getElementById("loading");
+  if(!layer||layer.classList.contains("done"))return;
+  document.body.classList.add("no-webgl");
+  const image=document.getElementById("fallback-image");
+  if(image)image.style.opacity="1";
+  const state=document.getElementById("loader-state");
+  if(state)state.textContent="OPENING STATIC FRAME";
+  layer.classList.add("done");
+ };
+ window.setTimeout(release,12000);
+ window.addEventListener("error",event=>{
+  if(event.target&&event.target.tagName==="SCRIPT")release();
+ },true);
+})();
+</script>
+
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"></script>
 <script type="module">
@@ -333,7 +389,7 @@ function createWheel(){
    completed++;$("#loader-fill").style.width=Math.round(completed/7*100)+"%";
    $("#loader-state").textContent=completed===7?"READY":"LOADING FRAME "+String(completed).padStart(2,"0")+" / 07";
    resolve(true);
-  },undefined,()=>{completed++;$("#loader-fill").style.width=Math.round(completed/7*100)+"%";resolve(false);});
+  },undefined,(error)=>{console.warn("OBSCURA frame unavailable:",item.src,error);completed++;$("#loader-fill").style.width=Math.round(completed/7*100)+"%";$("#loader-state").textContent="RESTORING FRAME "+String(completed).padStart(2,"0")+" / 07";resolve(false);});
  }));
  Promise.all(tasks).then(()=>{
   ready=true;
