@@ -90,7 +90,7 @@
       .copy{left:24px;bottom:116px;width:calc(100vw - 48px)}
       .kicker{margin-bottom:10px;font-size:7px}
       .title-slot{height:30px}
-      .title{font-size:clamp(20px,6vw,27px)}
+      .title{font-size:clamp(18px,5.4vw,25px)}
       .description{margin-top:8px;max-width:34ch;min-height:2.8em;font-size:9px;line-height:1.6}
       .jp-caption{right:22px;bottom:198px;gap:7px}
       .jp-caption button{font-size:15px}
@@ -130,7 +130,7 @@
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
     <filter id="liquid-filter" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
-      <feTurbulence id="liquid-noise" type="fractalNoise" baseFrequency=".007 .012" numOctaves="2" seed="8" result="noise"/>
+      <feTurbulence id="liquid-noise" type="fractalNoise" baseFrequency=".007 .012" numOctaves="2" seed="8" result="noise"><animate attributeName="baseFrequency" values=".007 .012;.010 .015;.007 .012" dur="8s" repeatCount="indefinite"/></feTurbulence>
       <feDisplacementMap id="liquid-map" in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
   </svg>
@@ -376,11 +376,12 @@
       measure();
       initInput();
       setActive(0,false);
+      if(reducedMotion&&displacement)displacement.setAttribute("scale","0");
       render();
       if(window.gsap){
         gsap.ticker.add(tick);
         gsap.ticker.lagSmoothing(500,33);
-        gsap.to(displacement,{attr:{scale:10},duration:5.5,ease:"sine.inOut",repeat:-1,yoyo:true});
+        if(!reducedMotion)gsap.to(displacement,{attr:{scale:10},duration:5.5,ease:"sine.inOut",repeat:-1,yoyo:true});
       }else{
         var previous=performance.now();
         function fallbackTick(now){
