@@ -1,7 +1,7 @@
 const MEDIA = {
   "/media/01-earbuds.png": "https://skullcandy.ae/cdn/shop/files/dime_3_buy_box_black_orange_3_e110b260-51dc-4791-8f32-5da6294e2669.png?v=1734449873&width=1445",
-  "/media/02-headphones.jpg": "https://cdn.shopify.com/s/files/1/0670/1077/products/MW65G1_Angle_800x800_fc6ca631-eb46-4625-a388-dc263eec0dd2_800x800.png?v=1567630357",
-  "/media/03-wired-iems.png": "https://musiclandkey.fs-storage.jp/fs2cabinet/wes/westone-am-pro-x30/westone-am-pro-x30-m-02-dl.jpg",
+  "/media/02-headphones.jpg": "https://www.editions-oreilly.fr/images/gamer-shop/beyerdynamic-dt-900-pro-x.png",
+  "/media/03-wired-iems.png": "https://enyamusicglobal.com/cdn/shop/files/NEXGEarphone1.jpg?v=1754045662&width=3840",
   "/media/04-speaker.jpg": "https://images.unsplash.com/photo-1665672630460-fe10b74f4989?fm=jpg&ixlib=rb-4.1.0&q=85&w=1800"
 };
 
