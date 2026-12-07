@@ -1,33 +1,24 @@
-# OBSCURA — Interactive Material & Light Laboratory
+# OBSCURA — The Image, Refracted
 
 Live: https://obscura.ramans.workers.dev
 
-## Version 3.4
-An editorial visual field guide exploring light, geometry, texture and composition through a cinematic 3D reel, a real-time optical study and two scroll-through spatial worlds.
-
 ## Experience
-- Four-frame 3D vertical reel with synchronized chapter copy.
-- Real-time optical refraction lens using the original sculptural specimen.
-- Two consecutive pinned, scroll-scrubbed zoom chapters: architectural structure and sculptural arrangement.
-- Each zoom begins from the current pointer position, expands into a full-screen image environment, then reveals layered depth planes, perspective grid and interactive annotations.
-- Scroll direction reverses the transition naturally; no click-to-open modal is used.
-- Pointer parallax adds subtle motion to the spatial planes. Mobile uses a centered zoom origin and reduced perspective.
-- Monochrome black, graphite, silver and neutral grey art direction.
-- Custom monochrome favicon and responsive layouts.
-- Reduced-motion mode displays the scenes without the zoom choreography.
+Exactly three connected sections:
+1. **The Reel** — the existing four-frame 3D photographic reel, with its central ring and hub removed.
+2. **The Warp Text** — liquid-refraction imagery with expressive distorted typography, a smaller lens and adjustable refraction controls.
+3. **The Portal** — one image expands through a scroll-driven transition into a single continuous spatial environment. Layered planes, a depth grid, annotations and spatial typography emerge as the scroll continues.
 
-## Media
-- `01.webp`–`04.webp`: original reel and optical-study imagery
-- `05.webp`: new monochrome architectural photograph for the structure study
-- `06.webp`: new abstract sculptural photograph for the arrangement study
+The portal is a continuous passage, not a card, modal or collection of separate chapters. Its ending is integrated into the environment. The art direction remains monochrome.
 
 ## Implementation
-- Three.js handles the original reel and liquid refraction study.
-- GSAP + ScrollTrigger control the two pinned scroll-scrubbed zoom passages.
-- CSS 3D perspective planes and layered typography create the spatial environment without adding another continuously rendered WebGL scene.
-- Cloudflare Worker proxies and caches the six image assets.
+- Three.js powers the four-frame reel and optical refraction shader.
+- GSAP + ScrollTrigger choreograph the single portal transition.
+- CSS 3D planes and layered typography create depth without another continuously rendered WebGL scene.
+- Mobile uses a smaller lens and responsive depth composition.
+- Reduced-motion mode presents the portal as a static, readable environment.
+- The Cloudflare Worker proxies and caches six photographic assets.
 
 ## Files
-- `index.html` — page, styles, 3D reel, optical lens and scroll worlds
-- `worker.js` — Worker HTML, media proxy and cache headers
+- `index.html` — page, styles, reel, warp study and portal
+- `worker.js` — embedded HTML, media proxy and cache headers
 - `wrangler.toml` — Worker configuration
