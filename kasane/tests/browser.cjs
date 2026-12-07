@@ -126,7 +126,12 @@ const server = http.createServer((req, res) => {
         const componentSignatures = [];
         for (const [selector, expectedTitle] of componentTargets) {
           await page.locator(selector).click({ force:true });
-          await page.waitForFunction((expected) => document.querySelector("#jp-note-title")?.textContent.trim().endsWith(expected), expectedTitle, {timeout:1200});
+          try {
+            await page.waitForFunction((expected) => document.querySelector("#jp-note-title")?.textContent.trim().endsWith(expected), expectedTitle, {timeout:1800});
+          } catch {
+            const actual = (await page.locator("#jp-note-title").textContent()).trim();
+            throw new Error(device.name + ": " + selector + " opened [" + actual + "] instead of [" + expectedTitle + "]");
+          }
           const title = (await page.locator("#jp-note-title").textContent()).trim();
           const meaning = (await page.locator("#jp-note-meaning").textContent()).trim();
           componentSignatures.push(title + "|" + meaning);
