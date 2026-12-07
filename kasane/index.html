@@ -965,7 +965,7 @@
         <h3 class="jp-note-title" id="jp-note-title"></h3>
         <div class="jp-note-meaning" id="jp-note-meaning">
           <p class="jp-note-description" id="jp-note-description"></p>
-          <p class="jp-note-spec"><span>MODEL DATA</span><span id="jp-note-spec"></span></p>
+          <p class="jp-note-spec"><span>STUDY INDEX</span><span id="jp-note-spec"></span></p>
         </div>
       </aside>
       <div class="editorial-grain"></div>
@@ -1098,12 +1098,14 @@
       else if (element.matches(".world-poem")) componentSlot = 3;
       const componentKey = componentMap[productIndex][componentSlot];
       const component = product?.components?.[componentKey];
-      if (!component) return;
-      jpNoteTitle.textContent = product.title + " — " + component.title;
-      jpNoteDescription.textContent = component.description;
-      jpNoteSpec.textContent = component.spec;
+      const chapterHeading = document.querySelector('.chapter-copy[data-chapter="' + productIndex + '"] .chapter-title');
+      jpNoteTitle.textContent = component
+        ? product.title + " — " + component.title
+        : (product?.title || chapterHeading?.textContent.trim() || "Field note");
+      jpNoteDescription.textContent = component?.description || product?.copy || chapterHeading?.textContent.trim() || "";
+      jpNoteSpec.textContent = component?.spec || product?.meta || "";
       const noteKicker = jpNote.querySelector(".jp-note-kicker");
-      if (noteKicker) noteKicker.textContent = component.kicker;
+      if (noteKicker) noteKicker.textContent = component?.kicker || "FIELD NOTE";
       if (jpNoteFrame) cancelAnimationFrame(jpNoteFrame);
       jpNoteFrame = 0;
       const rect = element.getBoundingClientRect();
