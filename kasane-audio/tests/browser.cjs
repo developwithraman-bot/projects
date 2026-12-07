@@ -53,16 +53,22 @@ const server = http.createServer((req, res) => {
       await page.waitForTimeout(300);
 
       assert.equal(await page.locator("#jp-note-popover").count(), 1, device.name + ": popup must be a single shared element");
+      assert.equal(await page.locator("body").getAttribute("data-render-mode"), "solid", device.name + ": solid mode must be default");
+      assert.equal(await page.locator("#mode-solid").getAttribute("aria-pressed"), "true", device.name + ": solid toggle must be selected by default");
+      assert.equal(await page.locator("#mode-particles").getAttribute("aria-pressed"), "false", device.name + ": particles toggle must be unselected by default");
       const signatures = [];
       for (const [selector, expected] of targets) {
         const target = page.locator(selector);
         assert.equal(await target.count(), 1, device.name + ": missing target " + selector);
         await target.evaluate(element => element.click());
-        await page.waitForFunction(expectedTitle => {
+        await page.waitForFunction(expectedComponent => {
           const popup = document.querySelector("#jp-note-popover");
-          return popup?.dataset.open === "true" && document.querySelector("#jp-note-title")?.textContent.trim().endsWith(expectedTitle);
+          return popup?.dataset.open === "true" && document.querySelector(".jp-note-kicker")?.textContent.includes(expectedComponent);
         }, expected, { timeout:2500 });
         const title = (await page.locator("#jp-note-title").textContent()).trim();
+        const targetIndex = targets.findIndex(item => item[0] === selector);
+        const expectedHeading = ["The point where sound begins","Shape the path of every note","Comfort is part of the sound","Built around every interaction"][Math.floor(targetIndex / 4)];
+        assert.equal(title, expectedHeading, device.name + ": popup must reuse the exact English chapter heading");
         const description = (await page.locator("#jp-note-description").textContent()).trim();
         const box = await page.locator("#jp-note-popover").evaluate(element => {
           const style = getComputedStyle(element);
@@ -79,6 +85,10 @@ const server = http.createServer((req, res) => {
       assert.equal(new Set(signatures).size, 16, device.name + ": component popups are not unique");
       await page.keyboard.press("Escape");
       assert.equal(await page.locator("#jp-note-popover").getAttribute("aria-hidden"), "true", device.name + ": Escape did not close the popup");
+      const chapterHeading = page.locator('.chapter-copy[data-chapter="1"] .chapter-title');
+      await chapterHeading.evaluate(element => element.click());
+      assert.equal(await page.locator("#archive-panel").getAttribute("data-open"), "true", device.name + ": clicking the English chapter heading must open Field Notes");
+      assert.equal((await page.locator("#archive-panel-title").textContent()).trim(), "KASANE / Product 02 — Acoustic Engineering", device.name + ": Field Notes should show the matching chapter");
       await context.close();
     }
     assert.deepEqual(failures, [], "Browser runtime errors: " + failures.join(" | "));
