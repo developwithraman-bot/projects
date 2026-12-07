@@ -38,10 +38,19 @@ assert.ok(!/[\u3040-\u30ff\u3400-\u9fff]/.test(html), "Japanese text remains in 
 assert.ok(html.includes("paperBackground"), "Near-white studio background suppression is missing");
 assert.ok(html.includes("blackBackground"), "Near-black studio background suppression is missing");
 assert.ok(!html.includes("liveValue = 60000"), "Particle meter must report actual geometry count");
-assert.ok(worker.includes("images.pexels.com/photos/16229165"), "Monochrome earbud reference is missing");
-assert.ok(worker.includes("images.unsplash.com/photo-1599855130174-d17356fc659f"), "Monochrome headphone reference is missing");
+assert.ok(html.includes("Agency FB"), "Agency FB display font preference is missing");
+assert.ok(html.includes("--o-ink:#030303"), "Pitch-black visual system is missing");
+assert.ok(html.includes('id="otoha-agency-flat"'), "Agency art direction overrides are missing");
+assert.ok(html.includes("vec3 basePosition = vec3((uv.x - 0.5) * 3.05, (uv.y - 0.5) * 1.83, 0.0);"), "Flat particle plane is missing");
+assert.ok(html.includes("float perspectiveSize = 1.0;"), "Particle perspective size is not flattened");
+assert.ok(html.includes("particles.rotation.set(0, 0, 0);"), "Particle rotation is not disabled");
+assert.ok(!html.includes("position.z += sin(uTime * 0.32"), "Z-axis particle drift remains");
+assert.ok(!html.includes("portalSeed = cursorAnchor"), "Cursor-origin portal effect remains");
+
+assert.ok(worker.includes("images.pexels.com/photos/30009009"), "Monochrome earbud reference is missing");
+assert.ok(worker.includes("images.pexels.com/photos/3721941"), "Monochrome headphone reference is missing");
 assert.ok(worker.includes("images.pexels.com/photos/37217131"), "Wired IEM reference is missing");
-assert.ok(worker.includes("vifa.jp/img/reykjavik/reykjavik_black-02.jpg"), "Monochrome speaker reference is missing");
+assert.ok(worker.includes("images.pexels.com/photos/4917455"), "Monochrome speaker reference is missing");
 assert.ok(/mix-blend-mode:\s*difference/.test(css), "Image-aware text contrast treatment is missing");
 assert.ok(!css.includes("scale(1.015}.hero-image-caption"), "Malformed hero hover transform remains");
 assert.ok(css.includes("@media(max-width:760px)"), "Mobile storefront layout is missing");
