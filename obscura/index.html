@@ -667,27 +667,16 @@ document.addEventListener("visibilitychange",()=>{
 
  function update(dt=1/60){
   if(!camera)return;
-  const travel=clamp(progress/.88,0,1),cursor=travel*6;
-  const index=Math.min(6,Math.floor(cursor)),local=clamp(cursor-index,0,1),ease=local*local*(3-2*local);
-  const sideA=index%2===0?-1:1,sideB=Math.min(6,index+1)%2===0?-1:1;
-  const side=lerp(sideA,sideB,ease);
-  const imageZ=-7-(index+local)*9.35;
+  const travel=clamp(progress/.88,0,1);
+  const imageZ=-7-travel*56.1;
   const finalRaw=clamp((progress-.88)/.12,0,1),finalProgress=finalRaw*finalRaw*(3-2*finalRaw);
-  const desiredX=lerp(side*1.58,0,finalProgress)+sx*(coarse?.34:.62)*(1-finalProgress);
-  const desiredY=sy*(coarse?.22:.34)*(1-finalProgress);
   const desiredZ=lerp(imageZ+6.8,-73.9,finalProgress);
-  const desiredLookX=lerp(side*7.22,0,finalProgress)+sx*.38*(1-finalProgress);
-  const desiredLookY=sy*.18*(1-finalProgress);
-  const desiredLookZ=lerp(imageZ,-82.72,finalProgress);
   const damping=reduced?1:1-Math.exp(-Math.max(.001,dt)*8.8);
-  camera.position.x+=(desiredX-camera.position.x)*damping;
-  camera.position.y+=(desiredY-camera.position.y)*damping;
+  camera.position.x=0;
+  camera.position.y=0;
   camera.position.z+=(desiredZ-camera.position.z)*damping;
-  lookTarget.x+=(desiredLookX-lookTarget.x)*damping;
-  lookTarget.y+=(desiredLookY-lookTarget.y)*damping;
-  lookTarget.z+=(desiredLookZ-lookTarget.z)*damping;
+  lookTarget.set(0,0,camera.position.z-10);
   camera.lookAt(lookTarget);
-  camera.rotateZ(-sx*.009*(1-finalProgress));
   progressFill.style.transform="scaleX("+progress.toFixed(4)+")";
   progressFill.parentElement.style.opacity=String(1-finalProgress*.9);
   caption.style.opacity=String(1-finalProgress);
