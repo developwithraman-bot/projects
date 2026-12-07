@@ -680,8 +680,9 @@ document.addEventListener("visibilitychange",()=>{
  const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches,coarse=matchMedia("(pointer:coarse)").matches;
  const roomHalfWidth=coarse?3.4:5.4,pictureX=roomHalfWidth-.38,frameX=roomHalfWidth-.31;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
- const urls=["/media/gallery-01.webp","/media/gallery-03.webp","/media/gallery-04.webp","/media/gallery-05.webp","/media/gallery-06.webp","/media/26.webp"];
+ const urls=[null,"/media/gallery-01.webp","/media/gallery-03.webp","/media/gallery-04.webp","/media/gallery-05.webp","/media/gallery-06.webp","/media/26.webp"];
  const works=[
+  null,
   {title:"THE HUMAN TRACE",category:"01 / SHADOW STUDY",note:"The body leaves a second image behind. Here, the shadow becomes a portrait of its own — presence reduced to outline and light.",credit:"ANDREW LVOV / UNSPLASH"},
   {title:"THE PASSAGE",category:"02 / FIGURE IN SPACE",note:"A lone visitor moves through a vaulted corridor. Repeated arches turn a simple walk into a study of scale, rhythm and distance.",credit:"OTTO FREIJSER / UNSPLASH"},
   {title:"THE VANISHING POINT",category:"03 / ARCHITECTURE",note:"A covered walkway narrows toward a single point of light. Perspective gives the space its direction; shadow gives it weight.",credit:"OLLIE SINGLETON / UNSPLASH"},
@@ -691,6 +692,7 @@ document.addEventListener("visibilitychange",()=>{
  ];
  const sideWorkCount=works.length-1,artSpacing=14.2,firstArtworkZ=-7,finalArtworkZ=firstArtworkZ-(sideWorkCount-1)*artSpacing-10.4;
  const artworkLayouts=[
+  {width:4.15,height:5.3,y:.02,tilt:-.026,yaw:.012},
   {width:5.15,height:3.72,y:.15,tilt:.018,yaw:-.015},
   {width:4.25,height:5.1,y:-.12,tilt:.014,yaw:.018},
   {width:5.35,height:3.82,y:.08,tilt:-.02,yaw:-.012},
@@ -736,7 +738,7 @@ document.addEventListener("visibilitychange",()=>{
 
  function addWallArtwork(source,index){
   const z=firstArtworkZ-index*artSpacing,layout=artworkLayouts[index%artworkLayouts.length];
-  const side=index%2===0?1:-1,rotation=side<0?Math.PI/2:-Math.PI/2;
+  const side=index%2===0?-1:1,rotation=side<0?Math.PI/2:-Math.PI/2;
   const width=layout.width,height=layout.height,y=layout.y;
   const material=new THREE.MeshStandardMaterial({
    map:source,color:0xffffff,roughness:.92,metalness:0,
@@ -799,9 +801,14 @@ document.addEventListener("visibilitychange",()=>{
   const index=progress<.88
    ?Math.min(sideWorkCount-1,Math.floor(clamp(progress/.88,0,.999999)*sideWorkCount))
    :sideWorkCount;
-  if(index===lastCaption)return;lastCaption=index;
-  const item=works[index],total=String(works.length).padStart(2,"0");
-  caption.innerHTML="<span>"+String(index+1).padStart(2,"0")+" / "+total+"</span><strong>"+item.title+"</strong><i>"+item.category.split(" / ")[1]+"</i>";
+  if(index===lastCaption){if(!works[index])caption.style.opacity="0";return;}
+  lastCaption=index;
+  const item=works[index];
+  if(!item){caption.innerHTML="";caption.style.opacity="0";return;}
+  const plateNumber=index===sideWorkCount?sideWorkCount:index;
+  const total=String(sideWorkCount).padStart(2,"0");
+  caption.style.opacity="1";
+  caption.innerHTML="<span>"+String(plateNumber).padStart(2,"0")+" / "+total+"</span><strong>"+item.title+"</strong><i>"+item.category.split(" / ")[1]+"</i>";
  }
 
  function update(dt=1/60){
@@ -865,7 +872,8 @@ document.addEventListener("visibilitychange",()=>{
  function showArtworkDetail(index,side){
   const item=works[index];if(!item)return;
   const isLeftArtwork=side<0;
-  detailIndex.textContent="PLATE "+String(index+1).padStart(2,"0")+" / "+String(works.length).padStart(2,"0");
+  const plateNumber=index===sideWorkCount?sideWorkCount:index;
+  detailIndex.textContent="PLATE "+String(plateNumber).padStart(2,"0")+" / "+String(sideWorkCount).padStart(2,"0");
   detailCategory.textContent=item.category;
   detailTitle.textContent=item.title;
   detailDescription.textContent=item.note;
@@ -971,10 +979,10 @@ document.addEventListener("visibilitychange",()=>{
    lookTarget.set(0,0,-10);
    buildRunway();resize();update(reduced?1:1/60);renderer.render(scene,camera);
    const loader=new THREE.TextureLoader();
-   urls.slice(0,-1).forEach((url,index)=>loader.load(url,texture=>{
+   urls.slice(0,-1).forEach((url,index)=>{if(!url)return;loader.load(url,texture=>{
     try{texture.colorSpace=THREE.SRGBColorSpace;addWallArtwork(monoTexture(texture),index);if(reduced)renderer.render(scene,camera);else start();}
     catch(error){console.warn("Runway artwork preparation failed:",url,error);}
-   },undefined,error=>console.warn("Runway artwork unavailable:",url,error)));
+   },undefined,error=>console.warn("Runway artwork unavailable:",url,error));});
    loader.load(urls[urls.length-1],texture=>{
     try{
      texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
