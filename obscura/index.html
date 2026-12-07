@@ -172,12 +172,12 @@ body[data-theme="light"] .compare-button[aria-pressed="true"]{background:#252825
   <div class="material-study" id="material-study">
    <canvas id="material-canvas" aria-label="Interactive optical refraction study. Move the lens across the photograph to distort the image."></canvas>
    <div class="material-fallback" aria-hidden="true"></div>
-   <div class="material-readout"><span>SPECIMEN 03 / SCULPTURAL FORM</span><span id="lens-readout">INDEX OF REFRACTION · 1.24</span></div>
+   <div class="material-readout"><span>SPECIMEN 03 / SCULPTURAL FORM</span><span id="lens-readout">REFRACTION STRENGTH · 1.24</span></div>
    <div class="material-crosshair" id="material-crosshair"></div>
    <div class="material-caption"><span>DRAG / MOVE TO REFRACT</span><span>LOCAL LENS · REAL-TIME UV DISPLACEMENT</span></div>
   </div>
   <div class="material-controls">
-   <label class="strength-control" for="refraction-strength"><span>REFRACTIVE INDEX</span><input id="refraction-strength" type="range" min="0.8" max="1.6" value="1.24" step="0.01"><output id="strength-value">1.24</output></label>
+   <label class="strength-control" for="refraction-strength"><span>REFRACTION STRENGTH</span><input id="refraction-strength" type="range" min="0.8" max="1.6" value="1.24" step="0.01"><output id="strength-value">1.24</output></label>
    <button id="compare-material" class="compare-button" type="button" aria-pressed="false">HOLD TO COMPARE / ORIGINAL</button>
   </div>
   <div class="lab-foot"><span>WHAT TO NOTICE</span><p>A convex lens magnifies and bends what sits behind it. Move slowly across an edge: the distortion is strongest where the image changes direction. Increase the index to exaggerate the bend; compare with the original to see that the material—not the object—is changing what you perceive.</p></div>
@@ -384,7 +384,7 @@ themeButton.addEventListener("click",()=>setTheme(document.body.dataset.theme===
  let visible=false,raf=0,active=false,compareOriginal=false,lastTime=0;
  const pointer=new THREE.Vector2(.5,.5),target=new THREE.Vector2(.5,.5);
  const vertex="varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}";
- const fragment=`uniform sampler2D uMap;uniform vec2 uPointer;uniform float uStrength;uniform float uActive;uniform float uTime;varying vec2 vUv;
+ const fragment=`uniform sampler2D uMap;uniform vec2 uPointer;uniform float uAspect;uniform float uStrength;uniform float uActive;uniform float uTime;varying vec2 vUv;
  void main(){
   vec2 uv=vUv;
   vec2 delta=vUv-uPointer;
@@ -414,7 +414,7 @@ themeButton.addEventListener("click",()=>setTheme(document.body.dataset.theme===
   const r=host.getBoundingClientRect();
   studyRenderer.setSize(Math.max(1,r.width),Math.max(1,r.height),false);
   studyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,isCoarse?1:1.25));
-  studyCamera.left=-r.width/2;studyCamera.right=r.width/2;studyCamera.top=r.height/2;studyCamera.bottom=-r.height/2;studyCamera.updateProjectionMatrix();
+  studyCamera.left=-r.width/2;studyCamera.right=r.width/2;studyCamera.top=r.height/2;studyCamera.bottom=-r.height/2;studyCamera.updateProjectionMatrix();\n  if(studyMaterial)studyMaterial.uniforms.uAspect.value=r.width/Math.max(1,r.height);\n  if(studyMesh)studyMesh.scale.set(r.width,r.height,1);
   if(texture&&texture.image){
    const image=texture.image,ia=(image.naturalWidth||image.width)/(image.naturalHeight||image.height),fa=r.width/r.height;
    if(ia>fa){const repeat=fa/ia;texture.repeat.set(repeat,1);texture.offset.set((1-repeat)/2,0);}
@@ -450,15 +450,15 @@ themeButton.addEventListener("click",()=>setTheme(document.body.dataset.theme===
    studyRenderer.setClearColor(0x171918,1);
    studyScene=new THREE.Scene();
    studyCamera=new THREE.OrthographicCamera(-1,1,1,-1,.1,10);studyCamera.position.z=2;
-   studyMaterial=new THREE.ShaderMaterial({uniforms:{uMap:{value:null},uPointer:{value:pointer},uStrength:{value:1.24-.8},uActive:{value:0},uTime:{value:0}},vertexShader:vertex,fragmentShader:fragment});
+   studyMaterial=new THREE.ShaderMaterial({uniforms:{uMap:{value:null},uPointer:{value:pointer},uAspect:{value:1.62},uStrength:{value:1.24-.8},uActive:{value:0},uTime:{value:0}},vertexShader:vertex,fragmentShader:fragment});
    studyMesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),studyMaterial);studyScene.add(studyMesh);
    const loader=new THREE.TextureLoader();
    loader.load("/media/03.webp",tex=>{
     texture=tex;texture.colorSpace=THREE.SRGBColorSpace;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.magFilter=THREE.LinearFilter;texture.generateMipmaps=true;
     studyMaterial.uniforms.uMap.value=texture;
-    const r=host.getBoundingClientRect();studyMesh.scale.set(r.width,r.height,1);resize();render(0);
+    resize();render(0);
     host.classList.add("ready");
-   },undefined,err=>{console.error("OBSCURA specimen load failed",err);});
+   },undefined,err=>{console.error("OBSCURA specimen load failed",err);materialCanvas.style.display="none";});
    resize();
   }catch(error){console.error("OBSCURA material study failed",error);materialCanvas.style.display="none";}
  }
@@ -470,7 +470,7 @@ themeButton.addEventListener("click",()=>setTheme(document.body.dataset.theme===
  materialCanvas.addEventListener("touchstart",e=>{const p=e.touches[0];if(p)setPointer(p)},{passive:true});
  materialCanvas.addEventListener("touchmove",e=>{const p=e.touches[0];if(p)setPointer(p)},{passive:true});
  materialCanvas.addEventListener("touchend",()=>{active=false;},{passive:true});
- strength.addEventListener("input",()=>{const value=Number(strength.value);strengthValue.value=value.toFixed(2);strengthValue.textContent=value.toFixed(2);readout.textContent="INDEX OF REFRACTION · "+value.toFixed(2);if(reduced)render(0);});
+ strength.addEventListener("input",()=>{const value=Number(strength.value);strengthValue.value=value.toFixed(2);strengthValue.textContent=value.toFixed(2);readout.textContent="REFRACTION STRENGTH · "+value.toFixed(2);if(reduced)render(0);});
  compare.addEventListener("pointerdown",()=>{compareOriginal=true;compare.setAttribute("aria-pressed","true");compare.textContent="SHOW REFRACTION";if(reduced)render(0);else start();});
  const releaseCompare=()=>{compareOriginal=false;compare.setAttribute("aria-pressed","false");compare.textContent="HOLD TO COMPARE / ORIGINAL";if(reduced)render(0);else start();};
  compare.addEventListener("pointerup",releaseCompare);compare.addEventListener("pointerleave",releaseCompare);compare.addEventListener("pointercancel",releaseCompare);
