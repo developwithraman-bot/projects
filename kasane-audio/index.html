@@ -185,7 +185,7 @@
     }
     #photo-state,#photo-incoming {
       position:absolute; inset:0; z-index:1; display:block; width:100%; height:100%;
-      object-fit:contain; opacity:0; filter:none; transform:translateZ(18px) scale(1.006);
+      object-fit:contain; opacity:0; filter:none; transform:translateZ(-48px) scale(1.006);
       transform-style:preserve-3d; backface-visibility:hidden;
       pointer-events:none; will-change:opacity,transform,filter;
     }
@@ -222,7 +222,7 @@
     }
     .chapter-copy {
       position:absolute; left:4.5%; bottom:7%; width:min(42%,430px); min-width:0;
-      opacity:0; transform:none; transform-style:flat;
+      opacity:0; position:absolute; z-index:12; transform:translate3d(0,0,42px); transform-style:preserve-3d;
       will-change:opacity; color:var(--paper);
     }
     /* Chapter four is a wide landscape study; keep the image dominant and copy in its left-side negative space. */
@@ -366,8 +366,8 @@
       font:300 11px/1.85 var(--sans); letter-spacing:.015em;
     }
     .world-whisper,.world-kanji,.world-coordinate,.world-poem {
-      position:absolute; color:var(--paper-68); pointer-events:none;
-      text-shadow:0 0 24px var(--accent-soft); transform-style:preserve-3d;
+      position:absolute; z-index:11; color:var(--paper-68); pointer-events:none;
+      text-shadow:0 0 24px var(--accent-soft); transform:translate3d(0,0,34px); transform-style:preserve-3d;
     }
     .world-whisper { right:5%; top:13%; width:27%; text-align:right; font:400 10px/1.8 var(--sans); letter-spacing:.025em; }
     .world-whisper strong { display:block; color:var(--accent); font:400 clamp(17px,2vw,25px)/1.7 var(--jp); letter-spacing:.18em; }
