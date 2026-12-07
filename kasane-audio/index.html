@@ -34,6 +34,10 @@
       overflow: hidden;
       background: #000;
       isolation: isolate;
+      /* Give the solid artwork a real perspective camera, not a flat CSS rotation. */
+      perspective: 1450px;
+      perspective-origin: 50% 48%;
+      transform-style: preserve-3d;
     }
     #particles {
       position: absolute;
@@ -180,24 +184,41 @@
       transform-style:preserve-3d; translate:-50% -50%; will-change:transform;
     }
     #photo-state,#photo-incoming {
-      position:absolute; inset:0; z-index:0; display:block; width:100%; height:100%;
-      object-fit:contain; opacity:0; filter:none; transform:scale(1);
+      position:absolute; inset:0; z-index:1; display:block; width:100%; height:100%;
+      object-fit:contain; opacity:0; filter:none; transform:translateZ(18px) scale(1.006);
+      transform-style:preserve-3d; backface-visibility:hidden;
       pointer-events:none; will-change:opacity,transform,filter;
     }
     #photo-incoming { opacity:0; }
     body[data-render-mode="solid"] #photo-state { opacity:1 !important; }
     body[data-render-mode="solid"] #particles { display:none !important; opacity:0 !important; visibility:hidden !important; }
     body[data-render-mode="particles"] #particles { display:block; visibility:visible; }
+    /* A recessed image carrier and a soft optical halo create actual layered depth
+       behind the solid artwork while the parent plane continues to track scroll
+       and pointer rotation in the same 3D coordinate system as particle mode. */
     #image-world::before {
-      content:""; position:absolute; z-index:0; inset:5% 4%;
-      background:radial-gradient(ellipse at 50% 52%, rgba(255,255,255,.055) 0%, var(--accent-soft) 36%, transparent 76%);
-      filter:blur(30px); opacity:0; pointer-events:none;
+      content:""; position:absolute; z-index:-2; inset:7% 5%;
+      background:radial-gradient(ellipse at 50% 52%, rgba(255,255,255,.075) 0%, var(--accent-soft) 34%, transparent 76%);
+      filter:blur(34px); opacity:0; pointer-events:none;
+      transform:translate3d(0,0,-34px) scale(.96);
       transition:opacity 900ms cubic-bezier(.22,1,.36,1);
     }
-    body[data-render-mode="solid"] #image-world::before { opacity:.9; }
+    #image-world::after {
+      content:""; position:absolute; z-index:-1; inset:3% 2%;
+      background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,0) 28%,rgba(0,0,0,.32) 82%,rgba(255,255,255,.07));
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow:0 34px 62px rgba(0,0,0,.34),0 12px 26px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.14);
+      opacity:0; pointer-events:none;
+      transform:translate3d(0,0,-22px) scale(.985);
+      transform-style:preserve-3d;
+      transition:opacity 900ms cubic-bezier(.22,1,.36,1);
+    }
+    body[data-render-mode="solid"] #image-world::before,
+    body[data-render-mode="solid"] #image-world::after { opacity:.9; }
     body[data-chapter="3"] #image-world::before { opacity:0 !important; }
+    body[data-chapter="3"] #image-world::after { opacity:.45 !important; }
     #photo-state,#photo-incoming {
-      filter:drop-shadow(0 24px 46px rgba(0,0,0,.32));
+      filter:drop-shadow(0 30px 42px rgba(0,0,0,.36)) drop-shadow(0 8px 16px rgba(0,0,0,.18));
     }
     .chapter-copy {
       position:absolute; left:4.5%; bottom:7%; width:min(42%,430px); min-width:0;
