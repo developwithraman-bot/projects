@@ -445,7 +445,7 @@ body[data-theme="light"] .gallery-detail-credit{color:rgba(38,37,33,.48)}
   <div class="gallery-vignette" aria-hidden="true"></div>
   <header class="gallery-top"><span>OBSCURA</span><span>THE PHOTOGRAPHIC RUNWAY</span></header>
   <div class="gallery-bottom"><span>07 PLATES / ONE CONTINUOUS STUDY</span><span>SCROLL TO WALK · CLICK TO STUDY · ESC TO RETURN</span></div>
-  <div class="gallery-caption" id="gallery-caption"><span>01 / 07</span><strong>THE HUMAN FORM</strong><i>PORTRAIT STUDY</i></div>
+  <div class="gallery-caption" id="gallery-caption"><span>01 / 07</span><strong>THE HUMAN FORM</strong><i>SCULPTURE &amp; LIGHT</i></div>
   <div class="last-plate-copy" id="last-plate-copy" aria-live="polite">
    <span>07 / THE FINAL PLATE</span>
    <h2>THE LIGHT<br>STAYS.</h2>
@@ -873,8 +873,8 @@ document.addEventListener("visibilitychange",()=>{
   if(reduced)return;
   focusActive=true;
   const targetX=side===0?0:side*pictureX;
-  const cameraX=side===0?0:side*(coarse?.25:.6);
-  const cameraZ=mesh.position.z+(side===0?6.2:(coarse?6.2:4.1));
+  const cameraX=side===0?0:side*(pictureX-(coarse?1.25:1.9));
+  const cameraZ=mesh.position.z+(side===0?6.2:(coarse?6.2:4.2));
   focusTween=gsap?gsap.to(focusRig,{
    x:cameraX,y:.08,z:cameraZ,
    tx:targetX,ty:mesh.position.y,tz:mesh.position.z,
