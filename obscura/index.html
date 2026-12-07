@@ -92,7 +92,7 @@ const paths=["/media/01.webp","/media/02.png","/media/03.png","/media/04.png","/
 const $=s=>document.querySelector(s);
 const canvas=$("#render"),copy=$("#copy");
 const mobile=matchMedia("(max-width:700px), (pointer:coarse)").matches;
-let renderer,scene,camera,surface,geometry,material,textures=[],active=-1,scrollProgress=0;
+let renderer,scene,camera,surface,geometry,material,textures=[],active=-1,scrollProgress=0,baseScale=1;
 const uniforms={
  uTex0:{value:null},uTex1:{value:null},uAspect0:{value:1},uAspect1:{value:1},
  uBlend:{value:0},uTime:{value:0},uPointer:{value:new THREE.Vector2()},
@@ -243,7 +243,8 @@ function resize(){
  const viewH=2*camera.position.z*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5));
  const viewW=viewH*aspect;
  const scale=Math.min(.92*viewW/3.05,.88*viewH/1.83);
- surface.scale.setScalar(scale);
+ baseScale=scale;
+ surface.scale.setScalar(baseScale);
  renderer.setSize(w,h,false);
 }
 function updatePointer(event){
@@ -285,10 +286,20 @@ function init(){
    applyScroll(window.scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight));
    $("#render-state").innerHTML="REALTIME 3D IMAGE SURFACE <b>/ WEBGL</b>";
    renderer.setAnimationLoop(()=>{
-    uniforms.uTime.value=performance.now()*.001;
-    surface.rotation.y+=(Math.sin(uniforms.uTime.value*.12)*.018+pointerTarget.x*.028-surface.rotation.y)*.025;
-    surface.rotation.x+=(pointerTarget.y*.022-surface.rotation.x)*.025;
-    surface.rotation.z+=(Math.sin(uniforms.uTime.value*.09)*.004-surface.rotation.z)*.018;
+    const scaled=scrollProgress*6;
+    const local=scrollProgress>=1?1:scaled-Math.floor(scaled);
+    const pulse=Math.sin(local*Math.PI);
+    uniforms.uTime.value=scrollProgress*6.2831853;
+    const targetY=Math.sin(scrollProgress*6.2831853*3)*.045+pointerTarget.x*.018;
+    const targetX=Math.cos(scrollProgress*6.2831853*3)*.022+pointerTarget.y*.014;
+    const targetZ=Math.sin(scrollProgress*6.2831853*2)*.008;
+    surface.rotation.y+=(targetY-surface.rotation.y)*.085;
+    surface.rotation.x+=(targetX-surface.rotation.x)*.085;
+    surface.rotation.z+=(targetZ-surface.rotation.z)*.085;
+    surface.position.x+=(Math.sin(scrollProgress*6.2831853*3)*.055+pointerTarget.x*.012-surface.position.x)*.085;
+    surface.position.y+=(Math.sin(scrollProgress*6.2831853*2)*.028+pointerTarget.y*.009-surface.position.y)*.085;
+    surface.position.z+=(pulse*.12-surface.position.z)*.085;
+    surface.scale.setScalar(baseScale*(1+pulse*.065));
     renderer.render(scene,camera);
    });
    window.addEventListener("scroll",readScroll,{passive:true});
@@ -304,7 +315,7 @@ window.addEventListener("pointermove",event=>{
 },{passive:true});
 window.addEventListener("pointerleave",()=>{uniforms.uPointerPresence.value=0;},{passive:true});
 window.addEventListener("resize",()=>{resize();readScroll();},{passive:true});
-document.addEventListener("visibilitychange",()=>{if(renderer&&textures.length){if(document.hidden)renderer.setAnimationLoop(null);else renderer.setAnimationLoop(()=>{uniforms.uTime.value=performance.now()*.001;surface.rotation.y+=(Math.sin(uniforms.uTime.value*.12)*.018+pointerTarget.x*.028-surface.rotation.y)*.025;surface.rotation.x+=(pointerTarget.y*.022-surface.rotation.x)*.025;surface.rotation.z+=(Math.sin(uniforms.uTime.value*.09)*.004-surface.rotation.z)*.018;renderer.render(scene,camera);});}});
+document.addEventListener("visibilitychange",()=>{if(renderer&&textures.length){if(document.hidden)renderer.setAnimationLoop(null);else renderer.setAnimationLoop(()=>{const scaled=scrollProgress*6;const local=scrollProgress>=1?1:scaled-Math.floor(scaled);const pulse=Math.sin(local*Math.PI);uniforms.uTime.value=scrollProgress*6.2831853;const targetY=Math.sin(scrollProgress*6.2831853*3)*.045+pointerTarget.x*.018;const targetX=Math.cos(scrollProgress*6.2831853*3)*.022+pointerTarget.y*.014;const targetZ=Math.sin(scrollProgress*6.2831853*2)*.008;surface.rotation.y+=(targetY-surface.rotation.y)*.085;surface.rotation.x+=(targetX-surface.rotation.x)*.085;surface.rotation.z+=(targetZ-surface.rotation.z)*.085;surface.position.x+=(Math.sin(scrollProgress*6.2831853*3)*.055+pointerTarget.x*.012-surface.position.x)*.085;surface.position.y+=(Math.sin(scrollProgress*6.2831853*2)*.028+pointerTarget.y*.009-surface.position.y)*.085;surface.position.z+=(pulse*.12-surface.position.z)*.085;surface.scale.setScalar(baseScale*(1+pulse*.065));renderer.render(scene,camera);});}});
 function showError(error){
  console.error("OBSCURA WebGL error",error);
  $("#render-state").textContent="3D RENDER INITIALISATION FAILED";
