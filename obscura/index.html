@@ -403,7 +403,8 @@ body[data-theme="light"] .gallery-detail-credit{color:rgba(38,37,33,.48)}
 
 
 /* OBSCURA gallery viewing state: dedicated artwork inspection, no blur layers. */
-html.gallery-view-open,body.gallery-view-open{overflow:hidden!important;overscroll-behavior:none!important;touch-action:none!important}
+html.gallery-view-open,body.gallery-view-open{overscroll-behavior:none!important}
+body.gallery-view-open{scroll-behavior:auto!important}
 .gallery-threshold{display:none!important}
 .gallery-threshold::before,.gallery-detail::before{content:none!important;display:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .gallery-detail{
@@ -507,6 +508,14 @@ body[data-theme="light"] .gallery-detail-credit{color:rgba(38,37,33,.48)}
  body[data-theme="light"] .gallery-detail-panel{border-top-color:rgba(38,37,33,.14)}
 }
 @media(prefers-reduced-motion:reduce){.gallery-detail,.gallery-detail-media img{transition:none}}
+
+
+.gallery-detail-media{isolation:isolate}
+.gallery-detail-placeholder{position:absolute;inset:0;display:none;place-items:center;padding:24px;color:rgba(240,238,232,.46);font:8px var(--mono);letter-spacing:.18em;text-align:center;background:radial-gradient(ellipse at 50% 46%,#242321 0%,#111110 58%,#080808 100%)}
+.gallery-detail-media.has-error .gallery-detail-placeholder{display:grid}
+.gallery-detail-media.has-error img{display:none}
+body[data-theme="light"] .gallery-detail-placeholder{color:rgba(41,40,36,.48);background:radial-gradient(ellipse at 50% 46%,#f5f2eb 0%,#e9e6df 58%,#dedbd3 100%)}
+@media(prefers-reduced-motion:reduce){.gallery-detail.is-visible .gallery-detail-media img{transform:none}}
 
 /* Closing chapter: layered editorial photographs with scroll-linked depth. */
 .material-study #material-canvas{opacity:0;transition:opacity .35s ease}
@@ -622,7 +631,7 @@ body[data-theme="light"] .colophon-footer{border-top-color:rgba(35,33,29,.2)}
    <p>The room falls away. The image remains.</p>
   </div>
   <aside class="gallery-detail" id="gallery-detail" role="dialog" aria-modal="true" aria-labelledby="gallery-detail-title" tabindex="-1" aria-hidden="true">
-   <div class="gallery-detail-media"><img id="gallery-detail-image" alt="" decoding="async"></div>
+   <div class="gallery-detail-media" id="gallery-detail-media"><img id="gallery-detail-image" alt="" decoding="async"><span class="gallery-detail-placeholder" aria-hidden="true">IMAGE PREVIEW UNAVAILABLE</span></div>
    <div class="gallery-detail-panel">
    <div class="gallery-detail-head"><span id="gallery-detail-index">PLATE 01 / 07</span><button type="button" id="gallery-detail-close" aria-label="Return to the gallery">RETURN <span>×</span></button></div>
    <div class="gallery-detail-copy"><span id="gallery-detail-category">PORTRAIT / SHADOW</span><h2 id="gallery-detail-title">THE HUMAN FORM</h2><p id="gallery-detail-description"></p></div>
@@ -1065,9 +1074,9 @@ document.addEventListener("visibilitychange",()=>{
    if(["ArrowUp","ArrowDown","PageUp","PageDown","Home","End"," "].includes(event.key)){event.preventDefault();return;}
    return;
   }
-  event.preventDefault();
+  if(event.cancelable)event.preventDefault();
  }
- function showArtworkDetail(index,side){
+ function showArtworkDetail(index,side,mesh){
   const item=works[index];if(!item)return;
   const isLeftArtwork=side<0;
   detailIndex.textContent="PLATE "+String(index+1).padStart(2,"0")+" / "+String(works.length).padStart(2,"0");
@@ -1075,21 +1084,35 @@ document.addEventListener("visibilitychange",()=>{
   detailTitle.textContent=item.title;
   detailDescription.textContent=item.note;
   detailCredit.textContent=item.credit;
-  detailImage.src=urls[index];detailImage.alt=item.title+" — "+item.category;
+  detailImage.alt=item.title+" — "+item.category;
+  const media=detailImage.parentElement;
+  media.classList.remove("has-error");
+  detailImage.onerror=()=>{
+   media.classList.add("has-error");
+   console.warn("OBSCURA detail preview could not be displayed for plate",index+1);
+  };
+  detailImage.onload=()=>media.classList.remove("has-error");
+  let preview=urls[index];
+  const loadedImage=mesh?.material?.map?.image;
+  if(loadedImage&&typeof loadedImage.toDataURL==="function"){
+   try{preview=loadedImage.toDataURL("image/jpeg",.9);}catch(error){console.warn("Using gallery media route for detail preview",error);}
+  }
+  detailImage.src=preview;
   detail.classList.toggle("is-right",isLeftArtwork);
   detail.classList.toggle("is-left",!isLeftArtwork);
-  detail.classList.add("is-visible");
   detail.setAttribute("aria-hidden","false");
+  detail.classList.add("is-visible");
   requestAnimationFrame(()=>detailClose.focus({preventScroll:true}));
  }
  function hideArtworkDetail(){
   detail.classList.remove("is-visible","is-left","is-right");
+  detailImage.parentElement.classList.remove("has-error");
   detail.setAttribute("aria-hidden","true");
  }
  function focusOnArtwork(index,mesh){
   if(!mesh||isViewingArtwork)return;
   lockGalleryScroll();
-  showArtworkDetail(index,mesh.position.x<-.1?-1:mesh.position.x>.1?1:0);
+  showArtworkDetail(index,mesh.position.x<-.1?-1:mesh.position.x>.1?1:0,mesh);
   update(1);
   if(renderer)renderer.render(scene,camera);
  }
