@@ -20,7 +20,7 @@ export default {
   if (url.pathname !== "/" && url.pathname !== "/index.html") return new Response("Not found",{status:404});
   return new Response(HTML,{headers:{
    "content-type":"text/html; charset=utf-8",
-   "cache-control":"public, max-age=60, stale-while-revalidate=300",
+   "cache-control":"no-store, no-cache, must-revalidate, max-age=0",
    "x-content-type-options":"nosniff",
    "referrer-policy":"strict-origin-when-cross-origin",
    "permissions-policy":"camera=(), microphone=(), geolocation=()",
