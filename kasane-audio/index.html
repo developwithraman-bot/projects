@@ -3,407 +3,2664 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#07111d">
-  <meta name="description" content="KASANE Audio — a fluid, spatial exploration of personal audio design.">
-  <meta property="og:title" content="KASANE AUDIO — Personal Audio">
-  <meta property="og:description" content="A continuous, liquid 3D reel exploring the details behind personal audio.">
+  <meta name="color-scheme" content="dark">
   <title>KASANE AUDIO — Personal Audio</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307111d'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='serif' font-size='43' fill='%239fc4e8'%3Eね%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Discover KASANE Audio earphones through an immersive product experience. Explore driver architecture, acoustic structure, fit, controls and materials.">
+  <meta name="theme-color" content="#050505">
+  <meta property="og:title" content="KASANE AUDIO — Personal Audio">
+  <meta property="og:description" content="Explore four KASANE Audio product chapters and the components behind personal listening.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505' stroke='%23c98d65' stroke-opacity='.65'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='serif' font-size='43' fill='%23f4f1e9'%3E%E3%81%AD%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root{color-scheme:dark;--bg:#07111d;--ink:#f1f5f8;--muted:rgba(226,237,246,.56);--line:rgba(211,229,244,.16);--accent:#9fc4e8;--accent-soft:rgba(130,177,220,.18);--panel:rgba(8,18,30,.84);--mono:"DM Mono",monospace;--sans:"Manrope",sans-serif;--display:"Space Grotesk","Manrope",sans-serif;--jp:"Noto Serif JP",serif}
-    *{box-sizing:border-box}
-    html,body{width:100%;height:100%;margin:0;background:var(--bg);overflow:hidden}
-    body{font-family:var(--sans);color:var(--ink);overscroll-behavior:none}
-    button{font:inherit;color:inherit}
-    #stage{position:relative;width:100%;height:100%;height:100dvh;min-height:480px;overflow:hidden;isolation:isolate;perspective:1500px;background:radial-gradient(ellipse at 50% 48%,#152b40 0%,#0a1928 42%,#050b12 100%);touch-action:none}
-    #stage:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 28%,rgba(2,7,13,.34) 100%);opacity:.9}
-    .ambient{position:absolute;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 52%,rgba(94,145,190,.13),transparent 42%);filter:blur(45px);transform:translate3d(0,0,0)}
-    .grain{position:absolute;inset:0;z-index:8;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
-    .topbar{position:absolute;z-index:20;top:clamp(20px,4vh,42px);left:clamp(20px,4vw,58px);right:clamp(20px,4vw,58px);display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}
-    .brand{display:flex;align-items:center;gap:12px}
-    .brand-mark{height:32px;min-width:34px;display:grid;place-items:center;padding-right:12px;border-right:1px solid var(--line);font:500 27px/1 var(--jp);color:var(--accent);text-shadow:0 0 20px rgba(135,185,230,.26)}
-    .brand-name{font:600 11px/1 var(--display);letter-spacing:.2em;color:var(--ink)}
-    .brand-name span{color:var(--accent)}
-    .brand-sub{display:block;margin-top:7px;color:var(--muted);font:7px/1 var(--mono);letter-spacing:.18em}
-    .edition{text-align:right;color:var(--muted);font:8px/1.8 var(--mono);letter-spacing:.16em}
-    .edition strong{display:block;color:var(--accent);font-weight:400}
-    .wheel-space{position:absolute;inset:0;z-index:3;display:grid;place-items:center;perspective:1500px;pointer-events:none}
-    .wheel-tilt{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
-    .wheel{position:absolute;left:50%;top:48%;width:100%;height:72%;transform:translate(-50%,-50%);transform-style:preserve-3d;will-change:transform}
-    .reel-card{position:absolute;left:50%;top:50%;width:var(--card-width,58vw);aspect-ratio:3.05/1.83;transform-style:preserve-3d;backface-visibility:hidden;will-change:transform,opacity,filter;pointer-events:auto}
-    .artwork{position:absolute;inset:0;display:grid;place-items:center;isolation:isolate;transform-style:preserve-3d}
-    .artwork:before{content:"";position:absolute;inset:7% 8%;z-index:-1;border-radius:50%;background:radial-gradient(ellipse,rgba(106,161,210,.20),rgba(60,111,157,.07) 46%,transparent 72%);filter:blur(26px);transform:translateZ(-22px) scale(1.06)}
-    .artwork:after{content:"";position:absolute;inset:4% 3%;z-index:2;pointer-events:none;border:1px solid rgba(215,234,250,.14);border-radius:48% 52% 46% 54% / 49% 44% 56% 51%;box-shadow:inset 0 0 28px rgba(206,229,248,.06),0 22px 60px rgba(0,0,0,.25);opacity:.74}
-    .artwork img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;filter:url(#liquid-filter) drop-shadow(0 22px 38px rgba(0,0,0,.28));transform:translateZ(0);backface-visibility:hidden}
-    .reel-card.is-front .artwork:after{border-color:rgba(208,232,250,.24);box-shadow:inset 0 0 34px rgba(206,229,248,.08),0 28px 78px rgba(0,0,0,.3)}
-    .floor-shadow{position:absolute;z-index:1;left:50%;top:76%;width:min(62vw,760px);height:8vh;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(70,119,162,.2),rgba(0,0,0,0) 70%);filter:blur(20px);pointer-events:none}
-    .copy{position:absolute;z-index:12;left:clamp(22px,8vw,116px);bottom:clamp(94px,13vh,132px);width:min(520px,55vw);pointer-events:none}
-    .kicker{display:flex;align-items:center;gap:10px;margin-bottom:15px;color:var(--accent);font:8px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase}
-    .kicker:before{content:"";width:24px;height:1px;background:currentColor;opacity:.7}
-    .title-slot{height:clamp(30px,4.4vw,54px);overflow:hidden;display:flex;align-items:center}
-    .title{margin:0;color:var(--ink);font:400 clamp(22px,3.2vw,40px)/1.05 var(--display);letter-spacing:-.055em;white-space:nowrap;text-shadow:0 4px 28px rgba(0,0,0,.2)}
-    .description{margin:12px 0 0;max-width:390px;min-height:2.8em;color:var(--muted);font:300 10px/1.75 var(--sans);letter-spacing:.015em}
-    .jp-caption{position:absolute;z-index:12;right:clamp(22px,8vw,116px);bottom:clamp(100px,14vh,140px);display:flex;align-items:center;gap:12px;color:rgba(222,236,247,.62);pointer-events:auto}
-    .jp-caption button{appearance:none;border:0;background:none;padding:6px 0;color:var(--accent);font:400 18px/1 var(--jp);letter-spacing:.16em;cursor:pointer}
-    .jp-caption span{font:7px/1.6 var(--mono);letter-spacing:.13em;text-align:right}
-    .bottom-ui{position:absolute;z-index:20;left:clamp(20px,4vw,58px);right:clamp(20px,4vw,58px);bottom:clamp(20px,3.5vh,36px);display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .scroll-cue{display:flex;align-items:center;gap:10px;color:var(--muted);font:7px/1 var(--mono);letter-spacing:.18em;white-space:nowrap}
-    .scroll-cue i{display:block;width:26px;height:1px;background:var(--accent);opacity:.72}
-    .reel-nav{display:flex;align-items:center;gap:13px}
-    .reel-nav button{position:relative;appearance:none;border:0;background:none;padding:8px 0;color:rgba(226,237,246,.42);font:8px/1 var(--mono);letter-spacing:.12em;cursor:pointer;transition:color .35s ease}
-    .reel-nav button:after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.22,1,.36,1)}
-    .reel-nav button[aria-current="true"]{color:var(--accent)}
-    .reel-nav button[aria-current="true"]:after{transform:scaleX(1)}
-    .controls{display:flex;align-items:center;gap:16px}
-    .control{appearance:none;border:0;background:none;padding:8px 0;color:var(--muted);font:8px/1 var(--mono);letter-spacing:.14em;cursor:pointer;transition:color .3s ease}
-    .control:hover,.control:focus-visible{color:var(--accent)}
-    .progress{position:absolute;left:50%;bottom:clamp(58px,8vh,82px);width:min(220px,30vw);height:1px;transform:translateX(-50%);background:var(--line);z-index:20;overflow:hidden}
-    .progress span{display:block;width:25%;height:100%;background:var(--accent);transform-origin:left;box-shadow:0 0 12px rgba(150,195,231,.4)}
-    .notes-panel{position:absolute;z-index:40;right:clamp(16px,4vw,58px);top:50%;width:min(350px,calc(100vw - 32px));padding:22px 22px 20px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 22px 80px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translate3d(18px,-50%,0);transition:opacity .35s ease,transform .5s cubic-bezier(.22,1,.36,1),visibility .35s}
-    .notes-panel[data-open="true"]{opacity:1;visibility:visible;transform:translate3d(0,-50%,0)}
-    .notes-head{display:flex;align-items:center;justify-content:space-between;color:var(--accent);font:7px/1 var(--mono);letter-spacing:.16em}
-    .notes-head button{appearance:none;border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer}
-    .notes-title{margin:24px 0 12px;font:400 25px/1.08 var(--display);letter-spacing:-.05em}
-    .notes-jp{color:var(--accent);font:400 17px/1.5 var(--jp);letter-spacing:.12em}
-    .notes-copy{margin:15px 0 0;color:var(--muted);font:300 11px/1.8 var(--sans)}
-    .notes-foot{display:flex;justify-content:space-between;gap:12px;margin-top:25px;padding-top:12px;border-top:1px solid var(--line);color:rgba(226,237,246,.42);font:7px/1.4 var(--mono);letter-spacing:.12em}
-    .hint{position:absolute;right:clamp(20px,4vw,58px);top:50%;z-index:10;transform:translateY(-50%);writing-mode:vertical-rl;color:rgba(226,237,246,.34);font:7px/1 var(--mono);letter-spacing:.22em;pointer-events:none}
-    .theme-toggle{appearance:none;border:0;background:none;padding:8px 0;color:var(--muted);font:16px/1 var(--sans);cursor:pointer;pointer-events:auto}
-    body.light{--bg:#e8edf0;--ink:#172330;--muted:rgba(23,35,48,.58);--line:rgba(23,35,48,.16);--panel:rgba(242,246,248,.88);background:#e8edf0}
-    body.light #stage{background:radial-gradient(ellipse at 50% 48%,#d4e0e8 0%,#e8edf0 48%,#dbe3e9 100%)}
-    body.light #stage:before{background:radial-gradient(ellipse at 50% 48%,transparent 28%,rgba(27,49,67,.08) 100%)}
-    body.light .artwork:before{background:radial-gradient(ellipse,rgba(71,126,170,.16),rgba(60,111,157,.04) 46%,transparent 72%)}
-    body.light .artwork:after{border-color:rgba(34,62,84,.16);box-shadow:inset 0 0 28px rgba(255,255,255,.24),0 22px 60px rgba(34,54,70,.12)}
-    body.light .title{color:#172330}
-    body.light .notes-head button{color:rgba(23,35,48,.56)}
-    @media(max-width:700px){
-      #stage{min-height:520px}
-      .topbar{top:20px;left:20px;right:20px}
-      .brand-mark{font-size:23px;min-width:30px;height:28px}
-      .brand-name{font-size:10px}
-      .edition{font-size:7px}
-      .wheel{top:43%;height:66%}
-      .reel-card{width:var(--card-width,84vw)}
-      .copy{left:24px;bottom:116px;width:calc(100vw - 48px)}
-      .kicker{margin-bottom:10px;font-size:7px}
-      .title-slot{height:30px}
-      .title{font-size:clamp(18px,5.4vw,25px)}
-      .description{margin-top:8px;max-width:34ch;min-height:2.8em;font-size:9px;line-height:1.6}
-      .jp-caption{right:22px;bottom:198px;gap:7px}
-      .jp-caption button{font-size:15px}
-      .jp-caption span{font-size:6px}
-      .bottom-ui{left:20px;right:20px;bottom:20px;gap:10px}
-      .scroll-cue{font-size:6px;gap:7px}
-      .scroll-cue i{width:16px}
-      .reel-nav{gap:9px}
-      .reel-nav button{font-size:7px}
-      .controls{gap:10px}
-      .control{font-size:7px}
-      .progress{bottom:72px;width:130px}
-      .hint{display:none}
-      .floor-shadow{top:66%;width:84vw}
-      .notes-panel{right:16px;top:auto;bottom:16px;transform:translate3d(0,12px,0);width:calc(100vw - 32px);padding:18px}
-      .notes-panel[data-open="true"]{transform:translate3d(0,0,0)}
-      .notes-title{margin:16px 0 8px;font-size:22px}
-      .notes-copy{margin-top:10px;font-size:10px}
-      .notes-foot{margin-top:16px}
+    :root {
+      color-scheme:dark; background:#000;
+      --brand-spectrum:linear-gradient(112deg,#91a8bd 0%,var(--accent) 22%,#d5a06b 42%,#e0784d 68%,#aebdca 100%);
+      transition:background-color 520ms cubic-bezier(.22,1,.36,1);
     }
-    @media(max-width:380px){
-      .edition{max-width:110px}
-      .brand-sub{font-size:6px}
-      .reel-nav{gap:6px}
-      .controls{gap:7px}
-      .copy{bottom:122px}
-      .jp-caption{bottom:205px}
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; margin: 0; background: #000; }
+    html { scrollbar-width:none; scroll-behavior:auto; }
+    html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+    body { overflow-x:hidden; overscroll-behavior:auto; }
+    #experience {
+      position: relative;
+      width: 100%;
+      height: 100svh;
+      height: 100dvh;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+      background: #000;
+      isolation: isolate;
     }
-    @media(prefers-reduced-motion:reduce){
-      *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-      .grain{display:none}
+    #particles {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: none;
+      outline: 0;
+      touch-action: pan-y;
+      /* Keep the artwork's sampled RGB values identical in both themes. */
+      filter: none !important;
+      mix-blend-mode: normal !important;
     }
+    body.ready #particles { opacity: 1; }
+    #still {
+      position: absolute;
+      width: min(88vw, 78vh * 1.67);
+      height: auto;
+      max-height: 78vh;
+      object-fit: contain;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    body.fallback #still { opacity: 1; }
+    #custom-cursor { position: fixed; z-index: 20; left: 0; top: 0; width: 26px; height: 26px; pointer-events: none; opacity: 0; transform: translate3d(-100px,-100px,0); transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1); mix-blend-mode: difference; will-change: transform; }
+    body.cursor-ready #custom-cursor { opacity: 1; }
+    #custom-cursor .cursor-orbit { position: absolute; inset: 3px; border: 1px solid rgba(255,255,255,.9); border-radius: 50%; }
+    #custom-cursor .cursor-core { position: absolute; width: 3px; height: 3px; left: 50%; top: 50%; border-radius: 50%; background: #fff; transform: translate(-50%,-50%); transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), width 320ms cubic-bezier(0.22, 1, 0.36, 1), height 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+    body.cursor-pressed #custom-cursor .cursor-orbit { transform: scale(.84); }
+    body.cursor-pressed #custom-cursor .cursor-core { width: 5px; height: 5px; transform: translate(-50%,-50%) scale(1.05); }
+    @media (hover:hover) and (pointer:fine) { body.cursor-ready, body.cursor-ready * { cursor: none !important; } }
+    @media (hover:none), (pointer:coarse) { #custom-cursor { display: none; } }
+
+    :root {
+      --paper:#f3f0e9;
+      --paper-97:rgba(243,240,233,.97); --paper-92:rgba(243,240,233,.92);
+      --paper-70:rgba(243,240,233,.70); --paper-72:rgba(243,240,233,.72); --paper-68:rgba(243,240,233,.68);
+      --paper-62:rgba(243,240,233,.62); --paper-58:rgba(243,240,233,.58);
+      --paper-56:rgba(243,240,233,.56); --paper-48:rgba(243,240,233,.48);
+      --paper-46:rgba(243,240,233,.46); --paper-42:rgba(243,240,233,.42);
+      --paper-38:rgba(243,240,233,.38); --paper-30:rgba(243,240,233,.30);
+      --paper-28:rgba(243,240,233,.28); --paper-18:rgba(243,240,233,.18);
+      --paper-14:rgba(243,240,233,.14);
+      --muted:rgba(243,240,233,.56);
+      --panel-bg:rgba(10,10,10,.84); --panel-border:rgba(243,240,233,.18);
+      --accent:#91a8bd; --accent-soft:rgba(145,168,189,.18);
+      --mono: "DM Mono", monospace; --sans: "Manrope", sans-serif;
+      --display: "Space Grotesk", "Manrope", sans-serif; --jp: "Noto Serif JP", serif;
+    }
+    body[data-theme="light"] {
+      color-scheme:light;
+      --brand-spectrum:linear-gradient(112deg,#577c9b 0%,var(--accent) 22%,#b77b3e 42%,#c65e3d 68%,#778e9f 100%);
+      --paper:#191b1f;
+      --paper-97:rgba(25,27,31,.97); --paper-92:rgba(25,27,31,.92);
+      --paper-70:rgba(25,27,31,.70); --paper-72:rgba(25,27,31,.72); --paper-68:rgba(25,27,31,.68);
+      --paper-62:rgba(25,27,31,.62); --paper-58:rgba(25,27,31,.58);
+      --paper-56:rgba(25,27,31,.56); --paper-48:rgba(25,27,31,.48);
+      --paper-46:rgba(25,27,31,.46); --paper-42:rgba(25,27,31,.42);
+      --paper-38:rgba(25,27,31,.38); --paper-30:rgba(25,27,31,.30);
+      --paper-28:rgba(25,27,31,.28); --paper-18:rgba(25,27,31,.18);
+      --paper-14:rgba(25,27,31,.14);
+      --muted:rgba(25,27,31,.56);
+      --panel-bg:rgba(248,246,241,.94); --panel-border:rgba(25,27,31,.18);
+    }
+    #experience { perspective: 1400px; }
+    #particles { z-index: 1; }
+    .editorial-world {
+      position: absolute; inset: 0; z-index: 4; pointer-events: none;
+      color: var(--paper); overflow: hidden; perspective: 1400px;
+      --accent: #91a8bd; --accent-soft: rgba(145,168,189,.18);
+    }
+    .brand-lockup {
+      position: absolute; top: clamp(22px,4.2vh,48px); left: clamp(22px,4.2vw,64px);
+      display: flex; align-items: center; gap: 13px; z-index: 8;
+      font: 600 11px/1 var(--display); letter-spacing: .2em; color: var(--paper-92);
+    }
+    .brand-mark {
+      min-width: 34px; height: 32px; display: grid; place-items: center;
+      font: 500 27px/1 var(--jp); letter-spacing: -.08em;
+      background-image:linear-gradient(125deg,var(--accent) 8%,color-mix(in srgb,var(--accent) 48%,var(--paper)) 58%,var(--accent) 100%);
+      background-size:240% 240%;
+      background-position:0% 50%;
+      -webkit-background-clip:text; background-clip:text;
+      color:transparent; -webkit-text-fill-color:transparent;
+      border-right: 1px solid var(--paper-28); padding-right: 11px;
+      filter:drop-shadow(0 0 7px color-mix(in srgb,var(--accent) 28%,transparent));
+      animation:brand-spectrum-flow 8s cubic-bezier(.45,0,.55,1) infinite alternate;
+      transition:filter 680ms cubic-bezier(.22,1,.36,1);
+    }
+    @keyframes brand-spectrum-flow {
+      0% { background-position:0% 50%; }
+      50% { background-position:65% 42%; }
+      100% { background-position:100% 50%; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .brand-mark { animation:none; background-position:50% 50%; }
+    }
+    .brand-name { color: var(--paper-92); }
+    .brand-colon,.brand-ne { color:var(--accent); transition:color 520ms cubic-bezier(.22,1,.36,1); }
+    .chapter-title { color:color-mix(in srgb,var(--paper-97) 76%,var(--accent) 24%); transition:color 520ms cubic-bezier(.22,1,.36,1); }
+    .brand-sub { color: var(--paper-42); font-size: 8px; letter-spacing: .14em; margin-left: 3px; }
+    .edition {
+      position: absolute; top: clamp(25px,4.4vh,50px); right: clamp(22px,4.2vw,64px);
+      color: var(--paper-48); font: 9px/1 var(--mono); letter-spacing: .18em;
+      text-align: right; z-index: 8;
+    }
+    .edition span { display:block; margin-top: 7px; color: var(--accent); letter-spacing:.12em; }
+    .particle-stat {
+      position:absolute; z-index:7; left:clamp(22px,4.2vw,64px); right:auto;
+      top:auto; bottom:42px;
+      display:flex; align-items:center; justify-content:flex-start; gap:7px;
+      max-width:calc(100vw - 32px); white-space:nowrap;
+      color:var(--paper-42); text-align:left; pointer-events:none;
+      opacity:0; transform:translate3d(0,5px,0);
+      transition:opacity 850ms cubic-bezier(.22,1,.36,1),transform 850ms cubic-bezier(.22,1,.36,1);
+      font:7px/1 var(--mono); letter-spacing:.13em;
+      font-variant-numeric:tabular-nums lining-nums;
+    }
+    .particle-stat.is-visible { opacity:.82; transform:translate3d(0,0,0); }
+    .particle-stat-mark {
+      width:7px; height:7px; display:block; flex:none; opacity:.85;
+      background:
+        radial-gradient(circle,var(--accent) 0 1px,transparent 1.3px) 0 0/4px 4px,
+        radial-gradient(circle,var(--paper-68) 0 .7px,transparent 1.1px) 2px 2px/4px 4px;
+      mask-image:linear-gradient(90deg,#000,transparent);
+    }
+    .particle-stat-value {
+      display:inline-block; color:var(--accent);
+      font:500 7px/1 var(--mono); letter-spacing:.045em;
+      font-variant-numeric:tabular-nums;
+    }
+    .particle-stat-unit {
+      display:inline-block; color:var(--paper-42);
+      font:6px/1 var(--mono); letter-spacing:.13em;
+    }
+    #image-world {
+      position:absolute; left:50%; top:50%; width: min(88vw, 78vh * 1.67); height:auto;
+      aspect-ratio: 3.05 / 1.83; z-index:5; pointer-events:none; overflow:visible;
+      transform-style:preserve-3d; translate:-50% -50%; will-change:transform;
+    }
+    #photo-state,#photo-incoming {
+      position:absolute; inset:0; z-index:0; display:block; width:100%; height:100%;
+      object-fit:contain; opacity:0; filter:none; transform:scale(1);
+      pointer-events:none; will-change:opacity,transform,filter;
+    }
+    #photo-incoming { opacity:0; }
+    #image-world::before {
+      content:""; position:absolute; z-index:0; inset:5% 4%;
+      background:radial-gradient(ellipse at 50% 52%, rgba(255,255,255,.055) 0%, var(--accent-soft) 36%, transparent 76%);
+      filter:blur(30px); opacity:0; pointer-events:none;
+      transition:opacity 900ms cubic-bezier(.22,1,.36,1);
+    }
+    body[data-render-mode="solid"] #image-world::before { opacity:.9; }
+    body[data-chapter="3"] #image-world::before { opacity:0 !important; }
+    #photo-state,#photo-incoming {
+      filter:drop-shadow(0 24px 46px rgba(0,0,0,.32));
+    }
+    .chapter-copy {
+      position:absolute; left:4.5%; bottom:7%; width:min(42%,430px); min-width:0;
+      opacity:0; transform:none; transform-style:flat;
+      will-change:opacity; color:var(--paper);
+    }
+    /* Chapter four is a wide landscape study; keep the image dominant and copy in its left-side negative space. */
+    .world-kanji[data-chapter="3"],
+    .world-whisper[data-chapter="3"],
+    .world-poem[data-chapter="3"],
+    .world-coordinate[data-chapter="3"] { display:none !important; }
+    .chapter-kicker {
+      display:flex; align-items:center; gap:10px; margin-bottom: 17px;
+      color: var(--accent); font: 9px/1 var(--mono); letter-spacing:.2em; text-transform:uppercase;
+    }
+    .chapter-kicker:before { content:""; width:25px; height:1px; background:var(--accent); opacity:.8; }
+    .chapter-jp {
+      margin:0 0 11px; font:500 11px/1.8 var(--jp);
+      letter-spacing:.11em; color:var(--accent); opacity:.94;
+      white-space:normal; text-wrap:pretty;
+    }
+    /* Shared tactile glow for every Japanese annotation on desktop and touch. */
+    .jp-interactive {
+      pointer-events:auto !important;
+      cursor:pointer;
+      transition:color 620ms cubic-bezier(.22,1,.36,1),
+        letter-spacing 680ms cubic-bezier(.22,1,.36,1),
+        text-shadow 680ms cubic-bezier(.22,1,.36,1),
+        opacity 620ms ease,filter 680ms cubic-bezier(.22,1,.36,1);
+      -webkit-tap-highlight-color:transparent;
+    }
+    .jp-interactive:hover,.jp-interactive:focus-visible,.jp-interactive:active {
+      color:var(--paper) !important;
+      text-shadow:0 0 10px var(--accent-soft),0 0 22px var(--accent-soft),0 0 38px var(--accent-soft);
+      filter:drop-shadow(0 0 7px var(--accent-soft)) drop-shadow(0 0 15px var(--accent-soft));
+      opacity:1;
+    }
+    .jp-interactive:focus-visible {
+      outline:1px solid var(--accent);
+      outline-offset:5px;
+      border-radius:2px;
+    }
+    .jp-note-popover {
+      position:fixed; z-index:30; left:50%; top:50%;
+      width:min(320px,calc(100vw - 32px)); max-height:none; overflow:hidden; scrollbar-width:none; -ms-overflow-style:none;
+      padding:4px 15px 4px; box-sizing:border-box;
+      color:var(--paper); background:var(--panel-bg);
+      border:1px solid var(--panel-border); border-radius:3px;
+      -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+      box-shadow:0 12px 38px rgba(0,0,0,.12);
+      opacity:0; visibility:hidden; transform:translate3d(-50%,8px,0) scale(.985);
+      transform-origin:50% 100%; pointer-events:none;
+      transition:opacity 320ms cubic-bezier(.22,1,.36,1),
+        transform 420ms cubic-bezier(.16,1,.3,1),
+        left 300ms cubic-bezier(.22,1,.36,1),
+        top 300ms cubic-bezier(.22,1,.36,1),visibility 320ms;
+      will-change:opacity,transform;
+    }
+    .jp-note-popover[data-side="below"]:not([data-open="true"]) {
+      transform:translate3d(-50%,-8px,0) scale(.985);
+      transform-origin:50% 0%;
+    }
+    .jp-note-popover[data-open="true"] {
+      opacity:1; visibility:visible; transform:translate3d(-50%,0,0) scale(1);
+      animation:jp-note-materialize 680ms cubic-bezier(.16,1,.3,1) both;
+    }
+    /* A restrained burst of tiny flecks gives the note a particle-assembly feel.
+       It is CSS-only, short-lived, and never adds a render-loop workload. */
+    .jp-note-popover::after {
+      content:""; position:absolute; inset:0; pointer-events:none;
+      opacity:0; border-radius:inherit;
+      background:
+        radial-gradient(circle at 4% 22%,var(--accent) 0 1.25px,transparent 1.9px),
+        radial-gradient(circle at 14% 72%,var(--paper-72) 0 1px,transparent 1.8px),
+        radial-gradient(circle at 27% 8%,var(--accent) 0 1px,transparent 1.8px),
+        radial-gradient(circle at 42% 96%,var(--paper-72) 0 1.2px,transparent 2px),
+        radial-gradient(circle at 57% 3%,var(--accent) 0 1.15px,transparent 1.9px),
+        radial-gradient(circle at 73% 91%,var(--paper-72) 0 1px,transparent 1.8px),
+        radial-gradient(circle at 88% 24%,var(--accent) 0 1.25px,transparent 1.9px),
+        radial-gradient(circle at 97% 68%,var(--paper-72) 0 1px,transparent 1.8px),
+        radial-gradient(circle at 52% 48%,var(--accent) 0 .8px,transparent 1.6px);
+      transform:scale(.9) translate3d(0,7px,0);
+      filter:blur(.25px);
+    }
+    .jp-note-popover[data-open="true"]::after {
+      animation:jp-note-particles 760ms cubic-bezier(.16,1,.3,1) both;
+    }
+    @keyframes jp-note-materialize {
+      0% { filter:blur(2.8px); clip-path:inset(13% 7% 11% 5%); transform:translate3d(-50%,10px,0) scale(.965) skewX(-1deg); }
+      38% { filter:blur(.7px); clip-path:inset(2% 1% 3% 1%); transform:translate3d(-50%,-2px,0) scale(1.008); }
+      72% { filter:blur(.12px); clip-path:inset(0); transform:translate3d(-50%,1px,0) scale(.998); }
+      100% { filter:blur(0); clip-path:inset(0); transform:translate3d(-50%,0,0) scale(1); }
+    }
+    @keyframes jp-note-particles {
+      0% { opacity:0; transform:scale(.88) translate3d(0,8px,0); filter:blur(1px); }
+      22% { opacity:.72; }
+      58% { opacity:.46; transform:scale(1.02) translate3d(0,-2px,0); filter:blur(0); }
+      100% { opacity:0; transform:scale(1.12) translate3d(0,-9px,0); filter:blur(.5px); }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .jp-note-popover[data-open="true"],.jp-note-popover[data-open="true"]::after { animation:none; }
+    }
+    .jp-note-kicker { display:block; margin-bottom:5px; color:var(--accent); font:7px/1 var(--mono); letter-spacing:.15em; }
+    .jp-note-title { margin:0 0 4px; color:var(--paper); font:400 18px/1.08 var(--display); letter-spacing:-.055em; text-wrap:balance; }
+    .jp-note-meaning { display:grid; gap:5px; margin:0; }
+    .jp-note-description { margin:0; color:var(--paper-82); font:10px/1.48 var(--sans); letter-spacing:.005em; }
+    .jp-note-spec { display:grid; gap:3px; margin:0; color:var(--paper-62); font:9px/1.4 var(--sans); }
+    .jp-note-spec span:first-child { color:var(--accent); font:6px/1 var(--mono); letter-spacing:.16em; }
+    @media (prefers-reduced-motion:reduce) { .jp-note-popover { transition:none !important; } }
+    @media (hover:hover) and (pointer:fine) {
+      .jp-interactive:hover { letter-spacing:.17em; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .jp-interactive { transition:none !important; }
+      .jp-glyph { transition:none !important; }
+    }
+    .chapter-title {
+      margin:0; max-width:11ch; font:400 clamp(29px,3.8vw,49px)/1.08 var(--display);
+      letter-spacing:-.055em; text-transform:none; color:var(--paper-97);
+      text-wrap:balance;
+    }
+    .chapter-title-interactive {
+      pointer-events:auto; cursor:pointer; display:inline-block;
+      transition:color 620ms cubic-bezier(.22,1,.36,1), letter-spacing 680ms cubic-bezier(.22,1,.36,1),
+        text-shadow 680ms cubic-bezier(.22,1,.36,1), filter 680ms cubic-bezier(.22,1,.36,1);
+      -webkit-tap-highlight-color:transparent;
+    }
+    .chapter-title-interactive:hover,.chapter-title-interactive:focus-visible,.chapter-title-interactive:active {
+      color:var(--paper) !important;
+      text-shadow:0 0 10px var(--accent-soft),0 0 22px var(--accent-soft),0 0 38px var(--accent-soft);
+      filter:drop-shadow(0 0 7px var(--accent-soft)) drop-shadow(0 0 15px var(--accent-soft));
+    }
+    .chapter-title-interactive:focus-visible { outline:1px solid var(--accent); outline-offset:6px; border-radius:2px; }
+    @media (hover:hover) and (pointer:fine) { .chapter-title-interactive:hover { letter-spacing:-.025em; } }
+    @media (prefers-reduced-motion:reduce) { .chapter-title-interactive { transition:none !important; } }
+    /* Chapter 03's line needs enough horizontal room to stay fully readable. */
+    .chapter-copy[data-chapter="2"] { width:min(50%,540px); }
+    .chapter-copy[data-chapter="2"] .chapter-title {
+      width:100%; max-width:17ch; font-size:clamp(27px,3.45vw,44px);
+      line-height:1.1; text-wrap:pretty; overflow-wrap:normal;
+    }
+    .jp-glyph {
+      display:inline-block;
+      transform:translate3d(var(--jp-x,0px),var(--jp-y,0px),0) rotate(var(--jp-r,0deg));
+      transition:transform 260ms cubic-bezier(.2,.8,.2,1);
+      will-change:transform;
+    }
+    @media (hover:hover) and (pointer:fine) {
+      .chapter-copy[data-chapter="2"] .chapter-title { max-width:18ch; }
+    }
+    .chapter-description {
+      margin:15px 0 0; max-width:300px; color:var(--paper-62);
+      font:300 11px/1.85 var(--sans); letter-spacing:.015em;
+    }
+    .world-whisper,.world-kanji,.world-coordinate,.world-poem {
+      position:absolute; color:var(--paper-68); pointer-events:none;
+      text-shadow:0 0 24px var(--accent-soft); transform-style:preserve-3d;
+    }
+    .world-whisper { right:5%; top:13%; width:27%; text-align:right; font:400 10px/1.8 var(--sans); letter-spacing:.025em; }
+    .world-whisper strong { display:block; color:var(--accent); font:400 clamp(17px,2vw,25px)/1.7 var(--jp); letter-spacing:.18em; }
+    .world-kanji { left:5%; top:12%; writing-mode:vertical-rl; font:400 clamp(17px,2vw,25px)/1.8 var(--jp); letter-spacing:.25em; color:var(--accent); opacity:.86; }
+    .world-coordinate { right:5%; bottom:10%; font:8px/1.8 var(--mono); letter-spacing:.16em; text-align:right; color:var(--paper-42); }
+    .world-poem { left:49%; top:15%; max-width:25%; font:400 clamp(10px,1.1vw,14px)/2.1 var(--jp); letter-spacing:.13em; color:var(--paper-56); }
+    .chapter-index {
+      position:absolute; left:clamp(12px,1.7vw,24px) !important; right:auto !important;
+      top:50% !important; bottom:auto !important; transform:translateY(-50%) !important;
+      z-index:10; display:flex; flex-direction:column; align-items:center; gap:8px;
+      color:var(--paper-70); font:8px/1 var(--mono); letter-spacing:.12em;
+      pointer-events:none;
+    }
+    .chapter-index strong {
+      color:var(--paper); font:400 12px/1 var(--mono); letter-spacing:-.04em;
+    }
+    .chapter-index .chapter-progress-track {
+      position:relative; display:block; width:1px !important;
+      height:clamp(104px,18vh,156px) !important; margin:0 !important;
+      background:var(--paper-18); opacity:.9; overflow:hidden;
+    }
+    .chapter-index .chapter-progress-track span {
+      position:absolute; inset:0; display:block; width:100%; height:100%;
+      background:var(--accent); transform:scaleY(0); transform-origin:top;
+      will-change:transform; box-shadow:0 0 8px var(--accent-soft);
+    }
+    .chapter-index-total { color:var(--paper-38); font:7px/1 var(--mono); letter-spacing:.1em; }
+    .side-note {
+      position:absolute; right:1%; top:48%; z-index:6;
+      writing-mode:vertical-rl; transform:translateY(-50%);
+      color:var(--paper-38); font:8px/1 var(--mono); letter-spacing:.24em;
+    }
+    .side-note b { color:var(--accent); font-weight:400; }
+    /* The scroll indicator now lives in the fixed chapter-index rail. */
+
+    .archive-toggle,.scene-rail button,.explore-controls button,.archive-close,.archive-share {
+      appearance:none; border:0; color:var(--paper-70); background:transparent;
+      font:9px/1 var(--mono); letter-spacing:.13em; box-shadow:none;
+      transition:color 320ms ease,opacity 320ms ease;
+    }
+    .archive-toggle:hover,.scene-rail button:hover,.explore-controls button:hover,.archive-close:hover,.archive-share:hover {
+      color:var(--accent); background:transparent; opacity:1;
+    }
+    .archive-toggle { position:absolute; top:clamp(64px,8vh,82px); right:clamp(22px,4.2vw,64px); z-index:9; padding:11px 0; pointer-events:auto; cursor:pointer; }
+    .scene-rail {
+      position:absolute; z-index:9; left:50%; bottom:25px; transform:translateX(-50%);
+      display:flex; align-items:center; gap:6px; pointer-events:auto;
+    }
+    .scene-rail button { min-width:30px; height:27px; padding:0 5px; cursor:pointer; border-radius:0; opacity:.48; }
+    .scene-rail button[aria-current="step"] { color:var(--accent); opacity:1; background:transparent; }
+    .explore-controls {
+      position:absolute; z-index:9; right:clamp(20px,4.2vw,64px); bottom:18px;
+      display:flex; align-items:center; gap:5px; pointer-events:auto;
+    }
+    .explore-controls button { min-width:28px; height:29px; padding:0 5px; cursor:pointer; border-radius:0; }
+    .explore-controls .zoom-symbol { min-width:24px; font:18px/1 var(--sans); letter-spacing:0; }
+    .explore-controls #recenter-view { min-width:30px; font:16px/1 var(--sans); letter-spacing:0; opacity:.76; }
+    .explore-controls #recenter-view:hover { opacity:1; transform:rotate(-35deg); }
+    .explore-controls #recenter-view { transition:color 320ms ease,opacity 320ms ease,transform 420ms cubic-bezier(.22,1,.36,1); }
+    #zoom-readout { min-width:40px; text-align:center; color:var(--paper-58); font:8px/1 var(--mono); letter-spacing:.08em; }
+        .mode-toggle { display:flex; align-items:center; gap:9px; padding:0; border:0; background:transparent; }
+    .mode-toggle button {
+      min-width:0; height:29px; padding:0 2px; cursor:pointer; border:0; border-radius:0;
+      background:transparent; color:var(--paper-42);
+      font:8px/1 var(--mono); letter-spacing:.12em; opacity:.72;
+      transition:color 320ms ease,opacity 320ms ease;
+    }
+    .mode-toggle button[aria-pressed="true"] { color:var(--accent); opacity:1; background:transparent; box-shadow:none; }
+    .mode-current {
+      display:block; padding:7px 10px; color:var(--paper);
+      font:8px/1 var(--mono); letter-spacing:.12em;
+      background:var(--accent-soft);
+    }
+    .theme-toggle {
+      position:absolute; top:clamp(64px,8vh,82px); right:calc(clamp(22px,4.2vw,64px) + 126px);
+      display:grid; place-items:center; width:24px; min-width:24px; height:24px;
+      padding:0; border:0; color:var(--paper); background:transparent;
+      font:17px/1 var(--sans); cursor:pointer; pointer-events:auto; z-index:9; opacity:.72;
+      transition:opacity 420ms ease,color 420ms ease;
+    }
+    .theme-toggle:hover { opacity:1; color:var(--accent); }
+    .tilt-toggle {
+      min-width:38px; height:30px; padding:0 5px; cursor:pointer;
+      border:0; color:var(--paper-48); background:transparent;
+      font:8px/1 var(--mono); letter-spacing:.12em; opacity:.72;
+      transition:color 320ms ease,opacity 320ms ease;
+    }
+    .tilt-toggle[aria-pressed="true"] { color:var(--accent); opacity:1; }
+    @media (min-width:701px) { .tilt-toggle { display:none !important; } }
+    .scroll-hint {
+      position:absolute; z-index:8; left:clamp(22px,4.2vw,64px); bottom:18px;
+      display:flex; align-items:center; gap:9px; pointer-events:none;
+      color:var(--paper-68); font:500 7.5px/1 var(--mono); letter-spacing:.19em;
+      opacity:.9; text-shadow:0 1px 8px color-mix(in srgb,var(--paper) 10%,transparent);
+      transition:opacity 700ms ease;
+    }
+    body.is-scrolling .scroll-hint { opacity:.2; }
+    body[data-theme="light"],
+    body[data-theme="light"] #experience,
+    body[data-theme="light"] html { background:#f2efe8; }
+    @media (prefers-reduced-motion: reduce) {
+      .theme-toggle { transition:none; }
+    }
+    .archive-panel {
+      position:absolute; z-index:12; top:50%; right:clamp(20px,4vw,64px); width:min(370px,calc(100vw - 40px));
+      padding:24px; color:var(--paper); background:var(--panel-bg);
+      border:1px solid var(--panel-border); backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
+      transform:translate3d(18px,-50%,0); opacity:0; visibility:hidden; pointer-events:none;
+      transition:opacity 420ms cubic-bezier(.22,1,.36,1),transform 520ms cubic-bezier(.22,1,.36,1),visibility 420ms;
+    }
+    .archive-panel[data-open="true"] { opacity:1; visibility:visible; pointer-events:auto; transform:translate3d(0,-50%,0); }
+    .archive-panel-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:34px; color:var(--accent); font:8px/1 var(--mono); letter-spacing:.18em; }
+    .archive-close { width:28px; height:28px; cursor:pointer; font:16px/1 var(--sans); }
+    .archive-panel h2 { margin:0 0 13px; font:400 clamp(30px,4.2vw,42px)/1.08 var(--display); letter-spacing:-.055em; }
+    .archive-panel .archive-jp { margin:0 0 17px; color:var(--accent); font:11px/1.8 var(--jp); letter-spacing:.12em; }
+    .archive-panel p { margin:0; color:var(--paper-70); font:300 13px/1.85 var(--sans); letter-spacing:.005em; }
+    .archive-meta { display:flex; justify-content:space-between; gap:12px; margin-top:26px; padding-top:15px; border-top:1px solid var(--paper-14); color:var(--paper-42); font:8px/1.6 var(--mono); letter-spacing:.1em; }
+    .archive-share { margin-top:20px; padding:11px 13px; cursor:pointer; }
+    #archive-status { display:inline-block; margin-left:9px; color:var(--accent); font:8px/1 var(--mono); }
+    body.image-dragging #particles { cursor:grabbing; }
+    body.image-dragging #custom-cursor .cursor-orbit { transform:scale(.72); border-width:2px; }
+    body.image-dragging #custom-cursor .cursor-core { width:5px; height:5px; }
+    @media (max-width:700px) {
+      .archive-toggle { top:64px; right:16px; padding:9px 0; }
+      .theme-toggle { top:66px; right:126px; width:24px; height:24px; }
+      .scene-rail {
+        left:50%; bottom:calc(12px + env(safe-area-inset-bottom)); gap:5px;
+        transform:translateX(-50%);
+      }
+      .scene-rail button { min-width:34px; height:29px; padding:0 5px; font-size:8px; }
+      .explore-controls {
+        left:50%; right:auto; bottom:calc(64px + env(safe-area-inset-bottom));
+        transform:translateX(-50%); gap:4px; width:max-content;
+      }
+      .explore-controls button { min-width:34px; height:34px; padding:0 7px; }
+      .explore-controls .zoom-symbol { min-width:34px; font-size:18px; }
+      .explore-controls #recenter-view { min-width:34px; font-size:17px; }
+      #zoom-readout { min-width:35px; }
+      .mode-toggle button { min-width:51px; height:28px; padding:0 6px; font-size:7px; }
+      .tilt-toggle { height:34px; min-width:38px; }
+      .scroll-hint { left:50%; bottom:calc(137px + env(safe-area-inset-bottom)); transform:translateX(-50%); gap:8px; font-size:6px; letter-spacing:.17em; }
+      .chapter-progress { display:none !important; }
+      .archive-panel { top:auto; right:12px; bottom:12px; width:calc(100vw - 24px); padding:20px; transform:translate3d(0,16px,0); }
+      .archive-panel[data-open="true"] { transform:translate3d(0,0,0); }
+      .archive-panel-head { margin-bottom:22px; }
+      .archive-panel h2 { font-size:30px; }
+      .brand-sub { display:none; }
+      .edition { top:27px; right:16px; font-size:7px; letter-spacing:.12em; }
+    }
+    @media (max-height:560px) and (orientation:landscape) {
+      .particle-stat { display:none !important; }
+      .archive-toggle { top:58px; }
+      .scroll-hint { left:16px; bottom:calc(14px + env(safe-area-inset-bottom)); transform:none; }
+      .chapter-copy { left:4% !important; right:auto !important; top:10% !important; bottom:auto !important; width:min(31%,280px) !important; text-align:left !important; }
+      .chapter-title { max-width:13ch; font-size:clamp(20px,3.4vw,29px); }
+      .chapter-copy[data-chapter="2"] { width:min(42%,360px) !important; }
+      .chapter-copy[data-chapter="2"] .chapter-title { max-width:100%; font-size:clamp(19px,3vw,26px); }
+      .chapter-description { display:block; max-width:28ch; font-size:8px; line-height:1.45; }
+      .chapter-jp { font-size:9px; margin-bottom:5px; }
+      .chapter-kicker { margin-bottom:6px; }
+      .scene-rail { bottom:calc(8px + env(safe-area-inset-bottom)); }
+      .explore-controls { bottom:calc(45px + env(safe-area-inset-bottom)); }
+    }
+
+    .editorial-grain {
+      position:absolute; inset:0; z-index:2; pointer-events:none; opacity:.11;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");
+      mix-blend-mode:soft-light;
+    }
+    @keyframes kasane-number-arrive {
+      0% { opacity:.35; transform:translate3d(0,7px,0) scale(.94); filter:blur(3px); }
+      65% { opacity:1; transform:translate3d(0,-1px,0) scale(1.035); filter:blur(0); }
+      100% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0); }
+    }
+    /* GSAP owns chapter transforms. Keep text nodes free of competing CSS transforms. */
+    .chapter-copy > *, .world-kanji, .world-whisper, .world-poem, .world-coordinate {
+      backface-visibility:hidden;
+    }
+    .chapter-number-arrive { animation:kasane-number-arrive 780ms cubic-bezier(.22,1,.36,1) both; }
+    .scene-rail button {
+      position:relative; transform:translateZ(0);
+      transition:color 520ms cubic-bezier(.22,1,.36,1),opacity 520ms cubic-bezier(.22,1,.36,1);
+    }
+    .scene-rail button::after { display:none; }
+    .scene-rail button[aria-current="step"] { transform:none; letter-spacing:.13em; }
+    @media (max-width:700px) {
+      .brand-lockup { top:20px; left:16px; }
+      .edition { top:27px; right:16px; font-size:7px; }
+      #image-world { width:94vw; }
+      .chapter-copy {
+        left:4%; right:auto; top:-39%; bottom:auto; width:88%;
+        text-align:left !important; padding:0 0 2px;
+        transform:translate3d(0,12px,34px) rotateY(-3deg) rotateX(1.5deg);
+        transform-origin:left bottom;
+        filter:drop-shadow(0 10px 22px rgba(0,0,0,.48));
+      }
+      .chapter-kicker { gap:7px; margin-bottom:8px; font-size:7px; letter-spacing:.16em; }
+      .chapter-jp { margin:0 0 5px; font-size:10px; line-height:1.65; }
+      .chapter-title { max-width:16ch; font-size:clamp(22px,5.7vw,30px); line-height:1.04; letter-spacing:-.05em; text-wrap:balance; }
+      .chapter-copy[data-chapter="2"] { left:4%; right:auto; width:92%; max-width:520px; }
+      .chapter-copy[data-chapter="2"] .chapter-title {
+        width:100%; max-width:100%; font-size:clamp(23px,6vw,30px);
+        line-height:1.08; letter-spacing:-.045em; text-wrap:balance;
+      }
+      .chapter-description {
+        display:block; max-width:30ch; margin:8px 0 0;
+        font-size:9px; line-height:1.55; letter-spacing:.01em;
+        color:var(--paper-58);
+      }
+      .chapter-index { right:5%; left:auto; top:7%; bottom:auto; gap:6px; }
+      .chapter-index strong { font-size:19px; }
+      .chapter-index i { width:15px; }
+      .world-whisper,.world-kanji,.world-poem,.world-coordinate,.side-note { display:none !important; }
+    }
+    @media (max-height:560px) and (orientation:landscape) {
+      .chapter-copy { bottom:5%; }
+      .chapter-index { bottom:5%; }
+      .chapter-description { display:none; }
+      .world-poem { display:none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .chapter-number-arrive { animation:none !important; }
+      .scene-rail button { transition:none !important; }
+      #particles { display: none; }
+      #still { opacity: 1; }
+    }
+
+    /* Portrait editorial layout: the title straddles the art edge, with
+       Japanese field notes scattered around the frame rather than hidden. */
+    @media (max-width:700px) {
+      #experience { min-height:100dvh; }
+      .brand-lockup { top:calc(17px + env(safe-area-inset-top)); left:16px; gap:9px; }
+      .brand-mark { min-width:29px; height:29px; font-size:24px; padding-right:8px; }
+      .brand-lockup .brand-name { font-size:10px; letter-spacing:.16em; }
+      .edition { top:calc(23px + env(safe-area-inset-top)); right:15px; font-size:6px; line-height:1.5; letter-spacing:.1em; }
+      .particle-stat {
+        left:auto; right:13px; top:auto;
+        bottom:calc(15px + env(safe-area-inset-bottom));
+        justify-content:flex-end; gap:5px; font-size:6px; letter-spacing:.1em;
+      }
+      .particle-stat-mark { width:6px; height:6px; }
+      .particle-stat-value { font-size:6.5px; letter-spacing:.025em; }
+      .particle-stat-unit { font-size:5.5px; letter-spacing:.09em; }
+      .archive-toggle { top:58px; right:15px; font-size:8px; }
+      .theme-toggle { top:59px; right:106px; }
+      #image-world {
+        width:min(90vw,560px) !important; height:auto !important;
+        left:50% !important; top:53% !important;
+        translate:-50% -50%; aspect-ratio:3.05 / 1.83;
+      }
+      #image-world::after { content:none !important; display:none !important; }
+      .chapter-copy {
+        top:-39% !important; bottom:auto !important;
+        left:5% !important; right:auto !important;
+        width:86% !important; max-width:390px !important;
+        padding:0 !important; text-align:left !important;
+        transform:translate3d(0,0,18px) rotateY(-1.35deg) rotateX(1deg) !important;
+        transform-origin:left bottom; filter:drop-shadow(0 5px 14px rgba(0,0,0,.28));
+        will-change:opacity,translate;
+        animation:kasane-caption-hover 8.6s ease-in-out infinite;
+      }
+      .chapter-copy[data-chapter="1"] {
+        left:auto !important; right:-1.5% !important; top:-41% !important;
+        width:86% !important; text-align:right !important;
+        transform:translate3d(0,0,18px) rotateY(1.35deg) rotateX(1deg) !important;
+        transform-origin:right bottom; animation-delay:-2.1s;
+      }
+      .chapter-copy[data-chapter="2"] {
+        left:5% !important; right:auto !important; top:-37% !important;
+        width:91% !important; text-align:left !important; animation-delay:-3.4s;
+      }
+      .chapter-copy[data-chapter="3"] {
+        left:auto !important; right:0 !important; top:-39% !important;
+        width:86% !important; text-align:right !important; animation-delay:-1.3s;
+      }
+      @keyframes kasane-caption-hover {
+        0%,100% { translate:0 0; }
+        50% { translate:0 -2px; }
+      }
+      .chapter-copy .chapter-kicker {
+        justify-content:inherit; gap:7px; margin:0 0 6px;
+        font-size:7px; line-height:1.3; letter-spacing:.15em;
+      }
+      .chapter-copy .chapter-jp {
+        display:block; width:fit-content; max-width:100%;
+        margin:0 0 6px; padding:2px 0 3px;
+        font-size:clamp(10px,2.8vw,12px); line-height:1.55;
+        border:0; background:none; color:var(--accent);
+        animation:none !important; will-change:auto;
+      }
+      .chapter-copy[data-chapter="1"] .chapter-jp,
+      .chapter-copy[data-chapter="3"] .chapter-jp { margin-left:auto; }
+      .chapter-copy .chapter-title {
+        width:100%; max-width:17ch;
+        font-size:clamp(23px,6.1vw,31px); line-height:1.04;
+        letter-spacing:-.052em; text-wrap:balance;
+        overflow-wrap:normal; word-break:normal; hyphens:none;
+      }
+      .chapter-copy[data-chapter="1"] .chapter-title,
+      .chapter-copy[data-chapter="3"] .chapter-title { margin-left:auto; }
+      .chapter-copy[data-chapter="2"] .chapter-title { max-width:18ch; }
+      .chapter-copy .chapter-description { display:none !important; }
+      .chapter-index {
+        right:5%; left:auto; top:6%; bottom:auto; gap:5px;
+        font-size:8px; opacity:.8;
+      }
+      .chapter-index strong { font-size:18px; }
+      .chapter-index i { width:13px; }
+
+      /* Japanese fragments become a small, asymmetric constellation around
+         the image. Their positions change by chapter but never cross the
+         title block or the bottom control safe-area. */
+      .world-kanji,.world-whisper,.world-poem {
+        display:block !important; position:absolute !important;
+        max-width:initial !important; pointer-events:auto;
+        text-shadow:0 2px 14px rgba(0,0,0,.28);
+      }
+      .world-kanji {
+        left:-1% !important; right:auto !important; top:31% !important; bottom:auto !important;
+        font-size:clamp(9px,2.4vw,11px) !important; line-height:1.7 !important;
+        letter-spacing:.16em; opacity:.78; writing-mode:vertical-rl;
+      }
+      .world-whisper {
+        left:auto !important; right:-1% !important; top:59% !important; bottom:auto !important;
+        width:27% !important; max-width:27% !important; text-align:right !important;
+        font-size:6.5px !important; line-height:1.45 !important; letter-spacing:.015em;
+        opacity:.76;
+      }
+      .world-whisper strong {
+        display:block; margin-bottom:2px; font-size:clamp(10px,2.8vw,12px);
+        line-height:1.55; letter-spacing:.1em;
+      }
+      .world-poem {
+        left:38% !important; right:auto !important; top:88% !important; bottom:auto !important;
+        width:57% !important; max-width:57% !important;
+        font-size:clamp(7px,2vw,8.5px) !important; line-height:1.8 !important;
+        letter-spacing:.08em; opacity:.72;
+      }
+      .world-coordinate,.side-note { display:none !important; }
+      .world-kanji[data-chapter="1"] { left:auto !important; right:-1% !important; top:25% !important; }
+      .world-whisper[data-chapter="1"] { left:-1% !important; right:auto !important; top:63% !important; text-align:left !important; }
+      .world-poem[data-chapter="1"] { left:auto !important; right:14% !important; top:87% !important; text-align:right !important; }
+      .world-kanji[data-chapter="2"] { left:-1% !important; right:auto !important; top:58% !important; }
+      .world-whisper[data-chapter="2"] { left:auto !important; right:-1% !important; top:24% !important; }
+      .world-poem[data-chapter="2"] { left:26% !important; top:88% !important; }
+      .world-kanji[data-chapter="3"] { left:auto !important; right:-1% !important; top:28% !important; }
+      .world-whisper[data-chapter="3"] { left:-1% !important; right:auto !important; top:61% !important; text-align:left !important; }
+      .world-poem[data-chapter="3"] { left:12% !important; top:88% !important; }
+
+      .editorial-grain { opacity:.055; }
+      /* Relocate the chapter scroller into a narrow vertical index beneath the
+         masthead, away from the floating Dusk headline and bottom controls. */
+      .scene-rail {
+        left:12px; right:auto; top:108px; bottom:auto;
+        display:flex; flex-direction:column; align-items:flex-start; gap:5px;
+        padding:7px 5px 7px 4px; transform:none;
+        border-left:1px solid var(--paper-18);
+        background:linear-gradient(90deg,var(--panel-bg),transparent);
+        -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+      }
+      .scene-rail::before {
+        content:"INDEX"; display:block; margin:0 0 2px 3px;
+        color:var(--paper-38); font:6px/1 var(--mono); letter-spacing:.13em;
+      }
+      .scene-rail button {
+        min-width:24px; width:25px; height:23px; padding:0 0 0 5px;
+        border-left:1px solid var(--paper-18); text-align:left;
+        font-size:7px; line-height:1; opacity:.52;
+      }
+      .scene-rail button[aria-current="step"] {
+        color:var(--accent); border-left-color:var(--accent); opacity:1;
+        background:linear-gradient(90deg,var(--accent-soft),transparent);
+      }
+      .scene-rail::after {
+        content:"SCROLL"; display:block; margin:6px 0 0 3px;
+        writing-mode:vertical-rl; color:var(--paper-38);
+        font:6px/1 var(--mono); letter-spacing:.13em;
+      }
+      .explore-controls {
+        left:50%; right:auto; bottom:calc(60px + env(safe-area-inset-bottom));
+        transform:translateX(-50%); gap:3px; width:max-content;
+      }
+      .explore-controls button { min-width:31px; height:31px; padding:0 5px; }
+      .explore-controls .zoom-symbol { min-width:30px; font-size:17px; }
+      .explore-controls #recenter-view { min-width:30px; font-size:16px; }
+      #zoom-readout { min-width:33px; font-size:7px; }
+      .mode-toggle { gap:6px; }
+      .mode-toggle button { min-width:43px; height:25px; padding:0 4px; font-size:6px; }
+      .tilt-toggle { height:30px; min-width:34px; }
+      .scroll-hint { display:none !important; }
+      .archive-panel {
+        top:auto; right:10px; bottom:calc(10px + env(safe-area-inset-bottom));
+        width:calc(100vw - 20px); max-height:78dvh; overflow:auto; padding:18px;
+      }
+      .archive-panel-head { margin-bottom:16px; }
+      .archive-panel h2 { font-size:26px; }
+      .brand-sub { display:none; }
+    }
+    @media (max-width:360px) and (orientation:portrait) {
+      .chapter-copy { top:-42% !important; width:91% !important; }
+      .chapter-copy[data-chapter="1"],.chapter-copy[data-chapter="3"] { top:-44% !important; }
+      .chapter-copy .chapter-title { font-size:clamp(21px,6vw,25px); max-width:16ch; }
+      #image-world { width:88vw !important; top:54% !important; }
+      .scene-rail { left:6px; top:103px; gap:4px; padding-left:2px; }
+      .scene-rail button { min-width:21px; width:22px; height:21px; padding-left:4px; }
+      .scroll-hint { right:7px; top:103px; }
+      .world-whisper { width:29% !important; max-width:29% !important; }
+      .world-poem { left:34% !important; width:62% !important; max-width:62% !important; top:87% !important; }
+      .explore-controls { bottom:calc(53px + env(safe-area-inset-bottom)); }
+    }
+    @media (max-height:560px) and (orientation:landscape) and (pointer:coarse) {
+      .tilt-toggle { display:inline-flex !important; align-items:center; justify-content:center; }
+      .explore-controls { left:50%; right:auto; bottom:calc(45px + env(safe-area-inset-bottom)); transform:translateX(-50%); }
+      .scene-rail { bottom:calc(8px + env(safe-area-inset-bottom)); }
+    }
+    /* Landscape phones use a two-column editorial composition: copy left,
+       artwork right. This keeps the title clear of the image instead of
+       stacking both into the same narrow horizontal band. */
+    @media (max-height:560px) and (orientation:landscape) and (pointer:coarse) {
+      #image-world {
+        width:60vw !important; height:auto !important;
+        left:60% !important; top:50% !important;
+      }
+      .chapter-copy {
+        left:-38% !important; right:auto !important; top:10% !important;
+        bottom:auto !important; width:34% !important; max-width:260px;
+        text-align:left !important;
+      }
+      .chapter-copy[data-chapter="2"] { width:40% !important; max-width:300px; }
+      .chapter-copy .chapter-title {
+        max-width:16ch; font-size:clamp(17px,2.8vw,24px);
+        line-height:1.08;
+      }
+      .chapter-copy .chapter-description { display:none; }
+    }
+
+    /* Final mobile composition: clean art edges, quiet typography depth,
+       and a bottom-edge chapter index clear of the editorial copy. */
+    @media (max-width:700px) {
+      #image-world::after { content:none !important; display:none !important; border:0 !important; }
+      .editorial-world { perspective:none !important; transform-style:flat !important; }
+      #image-world { transform-style:flat !important; }
+      .chapter-copy {
+        transform:none !important;
+        filter:none !important;
+        animation:kasane-caption-hover 10s ease-in-out infinite !important;
+        will-change:opacity,translate;
+      }
+      @keyframes kasane-caption-hover {
+        0%,100% { translate:0 0; }
+        50% { translate:0 -2px; }
+      }
+      .editorial-grain { opacity:.035; }
+      .chapter-index {
+        left:8px !important; right:auto !important; top:50% !important; bottom:auto !important;
+        transform:translateY(-50%) !important; gap:7px !important;
+      }
+      .chapter-index strong { font-size:10px !important; }
+      .chapter-index .chapter-progress-track { height:clamp(82px,15vh,118px) !important; }
+      .chapter-index-total { font-size:6px; }
+      .jp-note-popover {
+        width:min(300px,calc(100vw - 24px));
+        max-height:none;
+        overflow:hidden; overscroll-behavior:auto;
+        scrollbar-width:none; -ms-overflow-style:none;
+        padding:5px 13px 5px;
+        -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+        box-shadow:0 8px 24px rgba(0,0,0,.12);
+      }
+      .jp-note-kicker { margin-bottom:4px; font-size:6px; }
+      .jp-note-title { margin-bottom:5px; font-size:12px; line-height:1.3; }
+      .jp-note-meaning { gap:4px; font-size:9px; line-height:1.35; }
+      .jp-note-description { font-size:9px; line-height:1.35; }
+      .jp-note-spec { font-size:8px; line-height:1.3; }
+      .jp-note-popover::-webkit-scrollbar { display:none; width:0; height:0; }
+      .jp-note-popover::after { inset:0; }
+      .scene-rail {
+        left:14px !important; right:auto !important;
+        top:auto !important; bottom:calc(12px + env(safe-area-inset-bottom)) !important;
+        display:flex !important; flex-direction:row !important;
+        align-items:center !important; gap:3px !important;
+        padding:7px 8px 6px !important; transform:none !important;
+        border-left:0; border-top:1px solid var(--paper-18);
+        background:linear-gradient(180deg,var(--panel-bg),transparent);
+        -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+      }
+      .scene-rail::before {
+        content:"INDEX" !important; display:block !important; margin:0 7px 0 0;
+        color:var(--paper-38); font:6px/1 var(--mono); letter-spacing:.13em;
+      }
+      .scene-rail::after { content:none !important; display:none !important; }
+      .scene-rail button {
+        min-width:23px !important; width:23px !important; height:22px !important;
+        padding:0 !important; border-left:0; border-bottom:1px solid var(--paper-18);
+        text-align:center; font-size:7px; line-height:1;
+      }
+      .scene-rail button[aria-current="step"] { border-bottom-color:var(--accent); }
+      .scroll-hint { display:none !important; }
+    }
+    @media (max-width:360px) and (orientation:portrait) {
+      .chapter-copy[data-chapter="2"] { top:-50% !important; }
+      .scene-rail {
+        left:8px !important; top:auto !important;
+        bottom:calc(10px + env(safe-area-inset-bottom)) !important;
+        gap:2px !important; padding:6px !important;
+      }
+      .scene-rail::before { margin-right:4px; }
+      .scene-rail button { width:21px !important; min-width:21px !important; height:20px !important; }
+    }
+    @media (min-width:701px) and (pointer:coarse) {
+      .jp-note-popover {
+        width:min(276px,calc(100vw - 28px));
+        max-height:none;
+        overflow:hidden; overscroll-behavior:auto;
+        scrollbar-width:none; -ms-overflow-style:none;
+        padding:5px 14px 5px;
+        -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+        box-shadow:0 8px 24px rgba(0,0,0,.12);
+      }
+      .jp-note-kicker { margin-bottom:6px; font-size:6px; }
+      .jp-note-title { margin-bottom:4px; font-size:12px; line-height:1.4; }
+      .jp-note-meaning { font-size:9px; line-height:1.55; }
+      .jp-note-popover::after { inset:-5px; }
+    }
+
   </style>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/Observer.min.js"></script>
-</head>
-<body>
-  <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
-    <filter id="liquid-filter" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
-      <feTurbulence id="liquid-noise" type="fractalNoise" baseFrequency=".007 .012" numOctaves="2" seed="8" result="noise"><animate attributeName="baseFrequency" values=".007 .012;.010 .015;.007 .012" dur="8s" repeatCount="indefinite"/></feTurbulence>
-      <feDisplacementMap id="liquid-map" in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-  </svg>
-  <main id="stage" aria-label="KASANE Audio interactive image reel">
-    <div class="ambient"></div>
-    <header class="topbar">
-      <div class="brand"><span class="brand-mark">ね</span><div><div class="brand-name">KASA<span>:NE</span></div><span class="brand-sub">PERSONAL AUDIO / OBJECT STUDY</span></div></div>
-      <div class="edition">INTERACTIVE EDITION<strong>ACOUSTIC FORM — 001</strong></div>
-    </header>
-    <div class="wheel-space">
-      <div class="wheel-tilt" id="wheel-tilt">
-        <div class="wheel" id="wheel">
-          <article class="reel-card is-front" data-index="0" aria-label="Driver architecture">
-            <div class="artwork"><img src="https://raw.githubusercontent.com/developwithraman-bot/projects/main/ElevenLabs_image_seedream-5-5_make%20her%20wear%20w_2026-12-07T16_47_02.png" alt="KASANE blue-lit earphone product study" fetchpriority="high" decoding="async" draggable="false"></div>
-          </article>
-          <article class="reel-card" data-index="1" aria-label="Acoustic engineering">
-            <div class="artwork"><img src="https://raw.githubusercontent.com/developwithraman-bot/projects/main/ElevenLabs_image_seedream-5-5_make%20make%20him%20h_2026-12-07T16_50_35.png" alt="KASANE acoustic design study" loading="eager" decoding="async" draggable="false"></div>
-          </article>
-          <article class="reel-card" data-index="2" aria-label="Ergonomic fit">
-            <div class="artwork"><img src="https://raw.githubusercontent.com/developwithraman-bot/projects/main/ElevenLabs_image_seedream-5-5_make%20her%20wear%20h_2026-12-07T16_45_32.png" alt="KASANE earphone fit and form study" loading="eager" decoding="async" draggable="false"></div>
-          </article>
-          <article class="reel-card" data-index="3" aria-label="Materials and interface">
-            <div class="artwork"><img src="https://raw.githubusercontent.com/developwithraman-bot/projects/main/ElevenLabs_image_seedream-5-5_make%20make%20into%20_2026-12-07T16_49_24.png" alt="KASANE materials and interface study" loading="eager" decoding="async" draggable="false"></div>
-          </article>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"></script>
+  </head>
+<body data-render-mode="solid">
+  <div id="custom-cursor" aria-hidden="true"><span class="cursor-orbit"></span><span class="cursor-core"></span></div>
+  <main id="experience" aria-label="KASANE personal audio and earphone collection">
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <img id="still" src="https://raw.githubusercontent.com/developwithraman-bot/projects/main/ElevenLabs_image_seedream-5-5_make%20her%20wear%20w_2026-12-07T16_47_02.png" alt="KASANE wireless earphone product portrait">
+    <div class="editorial-world" aria-label="KASANE interactive visual archive">
+      <div class="brand-lockup"><span class="brand-mark" aria-label="ne">ね</span><span class="brand-name">KASA<span class="brand-colon">:</span><span class="brand-ne">NE</span> <span class="brand-sub">/ PERSONAL AUDIO</span></span></div>
+      <div class="edition">KASANE AUDIO COLLECTION<span>FORM / FIT / LISTENING</span></div>
+      <div class="particle-stat" id="particle-stat" aria-label="Particle field count" aria-hidden="true">
+        <span class="particle-stat-mark" aria-hidden="true"></span>
+        <strong class="particle-stat-value" id="particle-count">—</strong>
+        <span class="particle-stat-unit">PARTICLES GENERATED</span>
+      </div>
+      <div id="image-world">
+        <img id="photo-state" alt="" decoding="async" draggable="false">
+        <img id="photo-incoming" alt="" decoding="async" draggable="false">
+        <div class="chapter-copy" data-chapter="0">
+          <div class="chapter-kicker">01 / DRIVER ARCHITECTURE</div>
+          <div class="chapter-jp">駆動部</div>
+          <div class="chapter-title">The point where sound begins</div>
+          <div class="chapter-description">A closer look at the transducer and moving parts that turn an electrical signal into sound. Driver architecture, diaphragm behaviour and tuning define the starting point.</div>
         </div>
+        <div class="world-kanji" data-chapter="0">振動板</div>
+        <div class="world-whisper" data-chapter="0"><strong>磁気回路</strong>Precision starts<br>at the transducer.</div>
+        <div class="world-poem" data-chapter="0">調律</div>
+        <div class="world-coordinate" data-chapter="0">KASANE / 01<br>EVERYDAY EARPHONES</div>
+
+        <div class="chapter-copy" data-chapter="1">
+          <div class="chapter-kicker">02 / ACOUSTIC ENGINEERING</div>
+          <div class="chapter-jp">音響室</div>
+          <div class="chapter-title">Shape the path of every note</div>
+          <div class="chapter-description">Inside the shell, chamber volume, pressure vents and nozzle geometry guide the sound. These hidden acoustic structures help control resonance and response.</div>
+        </div>
+        <div class="world-kanji" data-chapter="1">共鳴</div>
+        <div class="world-whisper" data-chapter="1"><strong>通気孔</strong>Airflow shapes<br>the acoustic space.</div>
+        <div class="world-poem" data-chapter="1">音道</div>
+        <div class="world-coordinate" data-chapter="1">KASANE / 02<br>FOCUSED LISTENING</div>
+
+        <div class="chapter-copy" data-chapter="2">
+          <div class="chapter-kicker">03 / ERGONOMIC FIT</div>
+          <div class="chapter-jp">装着感</div>
+          <div class="chapter-title">Comfort is part of the sound</div>
+          <div class="chapter-description">A secure, natural fit helps preserve the intended acoustic seal. Explore the shell contour, ear tips and contact points that shape daily wear.</div>
+        </div>
+        <div class="world-kanji" data-chapter="2">イヤピース</div>
+        <div class="world-whisper" data-chapter="2"><strong>密閉</strong>A close seal<br>supports consistency.</div>
+        <div class="world-poem" data-chapter="2">装着圧</div>
+        <div class="world-coordinate" data-chapter="2">KASANE / 03<br>PERSONAL AUDIO</div>
+
+        <div class="chapter-copy" data-chapter="3">
+          <div class="chapter-kicker">04 / MATERIALS & INTERFACE</div>
+          <div class="chapter-jp">外装</div>
+          <div class="chapter-title">Built around every interaction</div>
+          <div class="chapter-description">Housing, electrical interfaces, controls and surface materials bring the earphone together. The details matter in both daily use and long-term durability.</div>
+        </div>
+        <div class="world-kanji" data-chapter="3">接点</div>
+        <div class="world-whisper" data-chapter="3"><strong>操作部</strong>Every surface<br>has a purpose.</div>
+        <div class="world-poem" data-chapter="3">素材</div>
+        <div class="world-coordinate" data-chapter="3">KASANE / 04<br>SIGNATURE DETAILS</div>
+        <div class="side-note"><b>KASANE</b> &nbsp; PERSONAL AUDIO / DESIGN</div>
       </div>
-    </div>
-    <div class="floor-shadow"></div>
-    <section class="copy" aria-live="polite">
-      <div class="kicker" id="kicker">01 / DRIVER ARCHITECTURE</div>
-      <div class="title-slot"><h1 class="title" id="title">Sound begins at the driver</h1></div>
-      <p class="description" id="description">A moving diaphragm turns an electrical signal into sound. The driver is where the listening experience takes shape.</p>
-    </section>
-    <div class="jp-caption"><button id="jp-open" type="button" aria-label="Open component notes">駆動部</button><span>COMPONENT<br>STUDY</span></div>
-    <div class="hint">SCROLL TO ROTATE / TOUCH TO EXPLORE</div>
-    <div class="progress" aria-hidden="true"><span id="progress-fill"></span></div>
-    <div class="bottom-ui">
-      <div class="scroll-cue"><i></i><span>INFINITE IMAGE REEL</span></div>
-      <nav class="reel-nav" aria-label="Choose image">
-        <button type="button" data-index="0" aria-current="true">01</button>
-        <button type="button" data-index="1" aria-current="false">02</button>
-        <button type="button" data-index="2" aria-current="false">03</button>
-        <button type="button" data-index="3" aria-current="false">04</button>
+      <div class="chapter-index" aria-label="Overall scroll progress">
+        <strong id="chapter-number">01</strong>
+        <i class="chapter-progress-track" aria-hidden="true"><span id="chapter-progress-fill"></span></i>
+        <span class="chapter-index-total">04</span>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><span>SCROLL TO TRANSFORM</span></div>
+      <nav class="scene-rail" id="scene-rail" aria-label="Select a KASANE product">
+        <button type="button" data-go-chapter="0" aria-label="Open artwork one" aria-current="step">01</button>
+        <button type="button" data-go-chapter="1" aria-label="Open artwork two">02</button>
+        <button type="button" data-go-chapter="2" aria-label="Open artwork three">03</button>
+        <button type="button" data-go-chapter="3" aria-label="Open artwork four">04</button>
       </nav>
-      <div class="controls">
-        <button class="control" id="notes-toggle" type="button" aria-expanded="false">FIELD NOTES +</button>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch theme">☼</button>
+      <button class="archive-toggle" id="archive-toggle" type="button" aria-expanded="false" aria-controls="archive-panel">FIELD NOTES +</button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">☼</button>
+      <div class="explore-controls" aria-label="Artwork and appearance controls">
+        <button class="zoom-symbol" id="zoom-out" type="button" aria-label="Zoom out">−</button>
+        <span id="zoom-readout" aria-live="polite">1.0×</span>
+        <button class="zoom-symbol" id="zoom-in" type="button" aria-label="Zoom in">+</button>
+        <button id="recenter-view" type="button" aria-label="Recenter artwork" title="Recenter artwork">↺</button>
+        <div class="mode-toggle" id="mode-toggle" role="group" aria-label="Artwork rendering mode">
+          <button id="mode-particles" type="button" aria-pressed="false">PARTICLES</button>
+          <button id="mode-solid" type="button" aria-pressed="true">SOLID</button>
+        </div>
+        <button class="tilt-toggle" id="tilt-toggle" type="button" aria-label="Enable phone motion perspective" aria-pressed="false" title="Phone motion perspective">TILT</button>
       </div>
+      <aside class="archive-panel" id="archive-panel" role="dialog" aria-modal="false" aria-labelledby="archive-panel-title" aria-hidden="true" data-open="false">
+        <div class="archive-panel-head"><span>KASANE / PRODUCT COLLECTION</span><button class="archive-close" id="archive-close" type="button" aria-label="Close field notes">×</button></div>
+        <h2 id="archive-panel-title">KASANE / Product 01 — Driver Architecture</h2>
+        <div class="archive-jp" id="archive-panel-jp" data-product-index="0">駆動部</div>
+        <p id="archive-panel-copy">Sound begins at the transducer. Explore the moving diaphragm, magnetic drive and tuning choices that turn an electrical signal into an acoustic experience.</p>
+        <div class="archive-meta"><span id="archive-panel-meta">01 / DRIVER ARCHITECTURE</span><span>INTERACTIVE EDITION</span></div>
+        <button class="archive-share" id="share-scene" type="button">COPY THIS SCENE LINK ↗</button><span id="archive-status" aria-live="polite"></span>
+      </aside>
+      <aside class="jp-note-popover" id="jp-note-popover" aria-hidden="true" role="status" aria-live="polite" data-open="false">
+        <span class="jp-note-kicker">COMPONENT / DETAILS</span>
+        <h3 class="jp-note-title" id="jp-note-title"></h3>
+        <div class="jp-note-meaning" id="jp-note-meaning">
+          <p class="jp-note-description" id="jp-note-description"></p>
+          <p class="jp-note-spec"><span>MODEL DATA</span><span id="jp-note-spec"></span></p>
+        </div>
+      </aside>
+      <div class="editorial-grain"></div>
     </div>
-    <aside class="notes-panel" id="notes-panel" data-open="false" aria-hidden="true">
-      <div class="notes-head"><span id="notes-kicker">KASANE / COMPONENT NOTES</span><button id="notes-close" type="button" aria-label="Close notes">×</button></div>
-      <h2 class="notes-title" id="notes-title">Driver architecture</h2>
-      <div class="notes-jp" id="notes-jp">駆動部</div>
-      <p class="notes-copy" id="notes-copy">The driver converts an electrical signal into acoustic energy. Its diaphragm movement establishes the foundation of the earphone's sound.</p>
-      <div class="notes-foot"><span id="notes-index">01 / 04</span><span>ACOUSTIC FORM</span></div>
-    </aside>
-    <div class="grain"></div>
   </main>
-  <script>
-    (function(){
-      "use strict";
-      var stage=document.getElementById("stage");
-      var wheel=document.getElementById("wheel");
-      var wheelTilt=document.getElementById("wheel-tilt");
-      var cards=Array.prototype.slice.call(document.querySelectorAll(".reel-card"));
-      var displacement=document.getElementById("liquid-map");
-      var turbulence=document.getElementById("liquid-noise");
-      var kicker=document.getElementById("kicker");
-      var title=document.getElementById("title");
-      var description=document.getElementById("description");
-      var jpOpen=document.getElementById("jp-open");
-      var progressFill=document.getElementById("progress-fill");
-      var navButtons=Array.prototype.slice.call(document.querySelectorAll(".reel-nav button"));
-      var notesPanel=document.getElementById("notes-panel");
-      var notesToggle=document.getElementById("notes-toggle");
-      var reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var finePointer=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
-      var profiles=[
-        {kicker:"01 / DRIVER ARCHITECTURE",title:"Sound begins at the driver",jp:"駆動部",description:"A moving diaphragm turns an electrical signal into sound. The driver is where the listening experience takes shape.",copy:"The driver converts an electrical signal into acoustic energy. Its architecture determines how the diaphragm moves and establishes the earphone's sonic foundation."},
-        {kicker:"02 / ACOUSTIC ENGINEERING",title:"Every note finds its path",jp:"音響室",description:"Chamber volume, pressure vents and nozzle geometry guide the sound through the shell.",copy:"The chamber forms the air volume around the driver. Its geometry, damping and pressure relief influence resonance and the way sound leaves the transducer."},
-        {kicker:"03 / ERGONOMIC FIT",title:"Comfort shapes the listening",jp:"装着感",description:"Shell contour, ear tips and acoustic seal shape stability, comfort and consistency.",copy:"The ear tip forms the soft interface with the ear canal. Size, shape and material affect retention, comfort and acoustic-seal consistency."},
-        {kicker:"04 / MATERIALS & INTERFACE",title:"Details complete the design",jp:"外装",description:"Housing, electrical contacts and surface materials bring the earphone together.",copy:"The enclosure protects the internal assembly and keeps acoustic parts aligned. Material choice defines touch, weight, wear resistance and finish."}
-      ];
-      var rotation=0;
-      var targetRotation=0;
-      var activeIndex=0;
-      var tiltX=0,tiltY=0,targetTiltX=0,targetTiltY=0;
-      var lastViewportWidth=window.innerWidth;
-      var cardWidth=0,radius=0;
-      var observer=null;
-      var dragState=null;
-      var destroyed=false;
-      function mod(value,length){return ((value%length)+length)%length;}
-      function measure(){
-        var mobile=window.matchMedia("(max-width:700px), (pointer:coarse)").matches;
-        cardWidth=Math.min(window.innerWidth*(mobile?.84:.58),mobile?720:920);
-        radius=cardWidth*(mobile?.66:.72);
-        document.documentElement.style.setProperty("--card-width",cardWidth+"px");
-      }
-      function setActive(index,animate){
-        index=mod(index,profiles.length);
-        if(index===activeIndex && !animate)return;
-        activeIndex=index;
-        var p=profiles[index];
-        navButtons.forEach(function(button){button.setAttribute("aria-current",String(Number(button.dataset.index)===index));});
-        kicker.textContent=p.kicker;
-        jpOpen.textContent=p.jp;
-        notesToggle.setAttribute("aria-label","Open field notes for "+p.title);
-        if(window.gsap && animate && !reducedMotion){
-          gsap.killTweensOf([title,kicker,jpOpen,displacement]);
-          gsap.to(displacement,{attr:{scale:76},duration:.22,ease:"power2.out",overwrite:true});
-          gsap.to([title,kicker,jpOpen],{y:8,autoAlpha:0,filter:"blur(5px)",duration:.18,ease:"power1.in",overwrite:true,onComplete:function(){
-            title.textContent=p.title;
-            description.textContent=p.description;
-            gsap.fromTo([title,kicker,jpOpen],{y:-7,autoAlpha:0,filter:"blur(5px)"},{y:0,autoAlpha:1,filter:"blur(0px)",duration:.72,ease:"power3.out",stagger:.035,overwrite:true});
-            gsap.to(displacement,{attr:{scale:7},duration:1.2,ease:"power3.out",delay:.06,overwrite:true});
-          }});
-        }else{
-          title.textContent=p.title;
-          description.textContent=p.description;
-          if(displacement)displacement.setAttribute("scale",reducedMotion?"0":"7");
-        }
-        document.getElementById("notes-title").textContent=p.title;
-        document.getElementById("notes-jp").textContent=p.jp;
-        document.getElementById("notes-copy").textContent=p.copy;
-        document.getElementById("notes-index").textContent=String(index+1).padStart(2,"0")+" / 04";
-        progressFill.style.transform="scaleX("+((index+1)/4)+")";
-      }
-      function render(){
-        var normalized=mod(rotation,360);
-        cards.forEach(function(card,index){
-          var angle=(index*90-normalized)*Math.PI/180;
-          var sin=Math.sin(angle),cos=Math.cos(angle);
-          var front=(cos+1)*.5;
-          var x=sin*radius;
-          var z=cos*radius;
-          var y=Math.sin(angle*2)*Math.min(18,window.innerHeight*.018);
-          var scale=.68+.32*front;
-          var opacity=.07+.93*Math.pow(front,1.22);
-          var yaw=-sin*34;
-          var roll=-sin*2.4;
-          card.style.transform="translate3d(calc(-50% + "+x.toFixed(2)+"px),calc(-50% + "+y.toFixed(2)+"px),"+z.toFixed(2)+"px) rotateY("+yaw.toFixed(2)+"deg) rotateZ("+roll.toFixed(2)+"deg) scale("+scale.toFixed(4)+")";
-          card.style.opacity=opacity.toFixed(3);
-          card.style.filter="blur("+((1-front)*1.05).toFixed(2)+"px)";
-          card.style.zIndex=String(Math.round(z+radius+100));
-          card.classList.toggle("is-front",index===activeIndex);
-          card.setAttribute("aria-hidden",String(opacity<.12));
-        });
-        wheelTilt.style.transform="rotateX("+tiltX.toFixed(3)+"deg) rotateY("+tiltY.toFixed(3)+"deg)";
-      }
-      function navigateTo(index){
-        var current=mod(Math.round(targetRotation/90),4);
-        var destination=mod(Math.round(Number(index)||0),4);
-        var difference=mod(destination-current+2,4)-2;
-        targetRotation+=difference*90;
-      }
-      function addScroll(delta){
-        if(!Number.isFinite(delta)||Math.abs(delta)<.01)return;
-        targetRotation+=delta*.115;
-        if(Math.abs(targetRotation)>36000){
-          var shift=Math.trunc(targetRotation/360)*360;
-          targetRotation-=shift;
-          rotation-=shift;
-        }
-      }
-      function tick(time,deltaTime){
-        if(destroyed)return;
-        var dt=Math.min((deltaTime||16.67)/1000,.05);
-        var ease=reducedMotion?1:1-Math.exp(-9.5*dt);
-        rotation+=(targetRotation-rotation)*ease;
-        if(Math.abs(targetRotation-rotation)<.002)rotation=targetRotation;
-        var nextIndex=mod(Math.round(rotation/90),4);
-        if(nextIndex!==activeIndex)setActive(nextIndex,true);
-        if(!reducedMotion){
-          tiltX+=(targetTiltX-tiltX)*(1-Math.exp(-5.5*dt));
-          tiltY+=(targetTiltY-tiltY)*(1-Math.exp(-5.5*dt));
-        }else{tiltX=0;tiltY=0;}
-        render();
-      }
-      function setNotes(open){
-        notesPanel.dataset.open=String(open);
-        notesPanel.setAttribute("aria-hidden",String(!open));
-        notesToggle.setAttribute("aria-expanded",String(open));
-        notesToggle.textContent=open?"FIELD NOTES −":"FIELD NOTES +";
-      }
-      function handlePointerMove(event){
-        if(!finePointer||reducedMotion)return;
-        targetTiltX=((event.clientY/window.innerHeight)-.5)*-3.2;
-        targetTiltY=((event.clientX/window.innerWidth)-.5)*4.2;
-      }
-      function onPointerDown(event){
-        if(event.pointerType!=="mouse"||event.button!==0)return;
-        if(event.target.closest("button"))return;
-        dragState={id:event.pointerId,x:event.clientX,last:event.clientX};
-        stage.setPointerCapture(event.pointerId);
-      }
-      function onPointerMoveDrag(event){
-        if(!dragState||event.pointerId!==dragState.id)return;
-        var dx=event.clientX-dragState.last;
-        dragState.last=event.clientX;
-        addScroll(-dx*.32);
-      }
-      function onPointerUp(event){
-        if(!dragState||event.pointerId!==dragState.id)return;
-        dragState=null;
-      }
-      function fallbackInput(){
-        stage.addEventListener("wheel",function(event){event.preventDefault();addScroll(event.deltaY);},{passive:false});
-        var touchY=null;
-        stage.addEventListener("touchstart",function(event){if(event.touches.length===1)touchY=event.touches[0].clientY;},{passive:true});
-        stage.addEventListener("touchmove",function(event){if(touchY===null||event.touches.length!==1)return;var y=event.touches[0].clientY;addScroll(touchY-y);touchY=y;event.preventDefault();},{passive:false});
-        stage.addEventListener("touchend",function(){touchY=null;},{passive:true});
-      }
-      function initInput(){
-        if(window.gsap&&window.Observer){
-          gsap.registerPlugin(Observer);
-          observer=Observer.create({target:stage,type:"wheel,touch",preventDefault:true,wheelSpeed:1,tolerance:0,allowClicks:true,onChangeY:function(self){addScroll(self.deltaY);}});
-        }else fallbackInput();
-        stage.addEventListener("pointerdown",onPointerDown);
-        stage.addEventListener("pointermove",onPointerMoveDrag);
-        stage.addEventListener("pointerup",onPointerUp);
-        stage.addEventListener("pointercancel",onPointerUp);
-        if(finePointer)window.addEventListener("pointermove",handlePointerMove,{passive:true});
-        window.addEventListener("keydown",function(event){
-          if(event.key==="ArrowDown"||event.key==="ArrowRight"||event.key==="PageDown"){event.preventDefault();navigateTo(activeIndex+1);}
-          if(event.key==="ArrowUp"||event.key==="ArrowLeft"||event.key==="PageUp"){event.preventDefault();navigateTo(activeIndex-1);}
-          if(event.key==="Home"){event.preventDefault();navigateTo(0);}
-        });
-        navButtons.forEach(function(button){button.addEventListener("click",function(){navigateTo(Number(button.dataset.index));});});
-        document.getElementById("jp-open").addEventListener("click",function(){setNotes(true);});
-        notesToggle.addEventListener("click",function(){setNotes(notesPanel.dataset.open!=="true");});
-        document.getElementById("notes-close").addEventListener("click",function(){setNotes(false);});
-        document.getElementById("theme-toggle").addEventListener("click",function(){
-          var light=document.body.classList.toggle("light");
-          document.getElementById("theme-toggle").setAttribute("aria-label",light?"Switch to dark mode":"Switch to light mode");
-        });
-        window.addEventListener("resize",function(){
-          if(Math.abs(window.innerWidth-lastViewportWidth)>2){lastViewportWidth=window.innerWidth;measure();render();}
-        },{passive:true});
-        window.addEventListener("blur",function(){dragState=null;targetTiltX=0;targetTiltY=0;});
-        document.addEventListener("visibilitychange",function(){if(document.hidden&&observer)observer.disable();else if(observer)observer.enable();});
-      }
-      measure();
-      initInput();
-      setActive(0,false);
-      if(reducedMotion&&displacement)displacement.setAttribute("scale","0");
-      render();
-      if(window.gsap){
-        gsap.ticker.add(tick);
-        gsap.ticker.lagSmoothing(500,33);
-        if(!reducedMotion)gsap.to(displacement,{attr:{scale:10},duration:5.5,ease:"sine.inOut",repeat:-1,yoyo:true});
-      }else{
-        var previous=performance.now();
-        function fallbackTick(now){
-          var dt=Math.min((now-previous)/1000,.05);previous=now;
-          rotation+=(targetRotation-rotation)*(reducedMotion?1:1-Math.exp(-9.5*dt));
-          var next=mod(Math.round(rotation/90),4);
-          if(next!==activeIndex)setActive(next,true);
-          render();
-          requestAnimationFrame(fallbackTick);
-        }
-        requestAnimationFrame(fallbackTick);
-      }
-      cards.forEach(function(card){
-        var img=card.querySelector("img");
-        img.addEventListener("error",function(){card.classList.add("image-error");img.style.opacity="0";},{once:true});
-      });
-      window.addEventListener("pagehide",function(){
-        destroyed=true;
-        if(observer)observer.kill();
-        if(window.gsap)gsap.ticker.remove(tick);
-      },{once:true});
+
+  <script type="module">
+    import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
+
+    const experienceStorageKey = "kasane:experience:v3";
+    const themeStorageKey = "kasane:theme:v1";
+    let activeTheme = (() => {
+      try { return localStorage.getItem(themeStorageKey) === "light" ? "light" : "dark"; }
+      catch { return "dark"; }
     })();
+    const themeToggle = document.querySelector("#theme-toggle");
+
+    // Japanese lettering reacts to the live pointer position, one glyph at a time.
+    // The small offsets are isolated to inner spans so GSAP can keep owning scene transforms.
+    function installJapaneseHoverMotion() {
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const coarsePointer = matchMedia("(pointer: coarse)").matches;
+      const selector = ".chapter-jp,.world-kanji,.world-whisper strong,.world-poem,.archive-jp";
+      document.querySelectorAll(selector).forEach((element) => {
+        const label = element.textContent;
+        if (element.dataset.jpMotionReady === "true" && element.dataset.jpMotionText === label) return;
+        if (element.dataset.jpMotionReady === "true") element.textContent = label;
+        element.classList.add("jp-interactive");
+        element.setAttribute("aria-label", label);
+        if (!element.hasAttribute("tabindex")) element.setAttribute("tabindex", "0");
+        element.dataset.jpMotionReady = "true";
+        element.dataset.jpMotionText = label;
+
+        // Keep kana as native text on touch screens. Per-glyph spans have no
+        // hover benefit there and previously triggered a bounds-read/write
+        // cycle for every character during touch pointer movement.
+        if (reducedMotion || coarsePointer) return;
+
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        const textNodes = [];
+        while (walker.nextNode()) {
+          if (walker.currentNode.nodeValue.trim()) textNodes.push(walker.currentNode);
+        }
+        textNodes.forEach((node) => {
+          const fragment = document.createDocumentFragment();
+          for (const character of node.nodeValue) {
+            if (/\\s/.test(character)) {
+              fragment.append(document.createTextNode(character));
+              continue;
+            }
+            const glyph = document.createElement("span");
+            glyph.className = "jp-glyph";
+            glyph.textContent = character;
+            glyph.setAttribute("aria-hidden", "true");
+            fragment.append(glyph);
+          }
+          node.replaceWith(fragment);
+        });
+
+        const glyphs = [...element.querySelectorAll(".jp-glyph")];
+        let frame = 0;
+        let point = null;
+        const settle = () => glyphs.forEach((glyph) => {
+          glyph.style.setProperty("--jp-x", "0px");
+          glyph.style.setProperty("--jp-y", "0px");
+          glyph.style.setProperty("--jp-r", "0deg");
+        });
+        const moveGlyphsWithPointer = (event) => {
+          point = { x:event.clientX, y:event.clientY };
+          if (frame) return;
+          frame = requestAnimationFrame(() => {
+            frame = 0;
+            if (!point) return;
+            // Batch all geometry reads before any style writes to prevent
+            // forced synchronous layout on every pointer move.
+            const positions = glyphs.map((glyph) => {
+              const rect = glyph.getBoundingClientRect();
+              return { glyph, dx:point.x - (rect.left + rect.width / 2), dy:point.y - (rect.top + rect.height / 2) };
+            });
+            positions.forEach(({glyph,dx,dy}) => {
+              const influence = Math.max(0, 1 - Math.hypot(dx,dy) / 105);
+              glyph.style.setProperty("--jp-x", (dx * 0.075 * influence).toFixed(2) + "px");
+              glyph.style.setProperty("--jp-y", (-5.2 * influence - dy * 0.03 * influence).toFixed(2) + "px");
+              glyph.style.setProperty("--jp-r", (dx * 0.035 * influence).toFixed(2) + "deg");
+            });
+          });
+        };
+        element.addEventListener("pointermove", moveGlyphsWithPointer, { passive:true });
+        element.addEventListener("pointerdown", moveGlyphsWithPointer, { passive:true });
+        const releaseGlyphs = () => {
+          point = null;
+          if (frame) cancelAnimationFrame(frame);
+          frame = 0;
+          settle();
+        };
+        element.addEventListener("pointerup", releaseGlyphs, { passive:true });
+        element.addEventListener("pointercancel", releaseGlyphs, { passive:true });
+        element.addEventListener("pointerleave", releaseGlyphs, { passive:true });
+      });
+    }
+    installJapaneseHoverMotion();
+
+    // One delegated handler keeps click behavior cheap, including for archive text
+    // that is populated later. The note card is reused rather than created per tap.
+    const jpNote = document.querySelector("#jp-note-popover");
+    const jpNoteTitle = document.querySelector("#jp-note-title");
+    const jpNoteMeaning = document.querySelector("#jp-note-meaning");
+    const jpNoteDescription = document.querySelector("#jp-note-description");
+    const jpNoteSpec = document.querySelector("#jp-note-spec");
+    // Product copy is intentionally descriptive, not specification claims:
+    // no unverified battery, driver, codec, ANC or water-resistance figures.
+    window.KASANE_PRODUCT_PROFILES = [{"title":"KASANE / Product 01 — Driver Architecture","jp":"駆動部","meta":"01 / DRIVER ARCHITECTURE","copy":"Sound begins at the transducer. Explore the moving diaphragm, magnetic drive and tuning choices that turn an electrical signal into an acoustic experience.","components":{"driver":{"title":"Electroacoustic Driver","kicker":"01 / TRANSDUCER","description":"The driver converts an electrical signal into acoustic energy. Its architecture determines how the diaphragm moves and establishes the earphone’s sonic foundation.","spec":"Driver type, count and diameter — awaiting manufacturer data."},"diaphragm":{"title":"Moving Diaphragm","kicker":"01 / DIAPHRAGM","description":"The diaphragm displaces air as the signal changes. Its mass, stiffness and profile influence transient response, extension and tonal balance.","spec":"Diaphragm material and geometry — not supplied."},"voiceCoil":{"title":"Magnetic Drive Assembly","kicker":"01 / MAGNETIC DRIVE","description":"In a dynamic driver, a voice coil moves through a magnetic field and drives the diaphragm. Balanced-armature and planar designs use different mechanisms.","spec":"Magnet grade and coil winding — unconfirmed."},"tuning":{"title":"Driver Tuning","kicker":"01 / TUNING","description":"Damping and acoustic loading shape the driver’s response across frequencies. Final tuning should be supported by measurements and listening evaluation.","spec":"Frequency response and distortion data — not supplied."}}},{"title":"KASANE / Product 02 — Acoustic Engineering","jp":"音響室","meta":"02 / ACOUSTIC ENGINEERING","copy":"Sound travels through a shaped internal space. Chamber volume, resonance, pressure relief and nozzle geometry all influence the final response.","components":{"chamber":{"title":"Internal Acoustic Chamber","kicker":"02 / INTERNAL VOLUME","description":"The chamber forms the air volume around the driver. Its geometry affects pressure, reflections and the way sound leaves the transducer.","spec":"Chamber volume and damping — not confirmed."},"resonance":{"title":"Resonance Management","kicker":"02 / RESONANCE","description":"Small cavities can reinforce specific frequencies. Shape, material and damping help manage those resonances instead of leaving peaks uncontrolled.","spec":"Resonance simulation and measurements — unavailable."},"vent":{"title":"Pressure-Relief Vent","kicker":"02 / PRESSURE RELIEF","description":"A tuned vent balances pressure inside the shell. Its dimensions can influence diaphragm movement and low-frequency response.","spec":"Vent position and acoustic impedance — unconfirmed."},"nozzle":{"title":"Acoustic Nozzle","kicker":"02 / SOUND PATH","description":"The nozzle is the final passage before the ear tip. Bore diameter, length and mesh influence the acoustic load presented to the ear canal.","spec":"Nozzle bore, mesh and filter details — not supplied."}}},{"title":"KASANE / Product 03 — Ergonomic Fit","jp":"装着感","meta":"03 / ERGONOMIC FIT","copy":"The listener is part of the acoustic system. Shell contour, ear tips, seal and contact pressure shape comfort, stability and consistency.","components":{"fit":{"title":"Shell Ergonomics","kicker":"03 / SHELL CONTOUR","description":"The shell rests against the outer ear and determines insertion angle. Its contours must balance stability, clearance and pressure across different ears.","spec":"Shell dimensions and fit-study results — not supplied."},"eartip":{"title":"Interchangeable Ear Tips","kicker":"03 / EAR TIPS","description":"The ear tip forms the soft interface with the ear canal. Size, shape and material affect retention, comfort and acoustic-seal consistency.","spec":"Tip sizes, materials and included set — awaiting confirmation."},"seal":{"title":"Acoustic Seal","kicker":"03 / EAR SEAL","description":"A reliable seal limits low-frequency leakage and helps the tuning behave as intended. The result depends on tip selection and each listener’s anatomy.","spec":"Isolation and leakage measurements — not supplied."},"pressure":{"title":"Contact Pressure","kicker":"03 / WEAR COMFORT","description":"Insertion depth, contact area and shell weight determine how pressure is distributed. These details matter most during longer listening sessions.","spec":"Earbud mass and long-wear test data — unavailable."}}},{"title":"KASANE / Product 04 — Materials & Interface","jp":"外装","meta":"04 / MATERIALS & INTERFACE","copy":"The finished experience is built from physical details. Housing, electrical interfaces, controls and surface materials define how the earphone feels and functions.","components":{"housing":{"title":"Protective Housing","kicker":"04 / ENCLOSURE","description":"The enclosure protects the internal assembly and keeps acoustic parts aligned. Its tolerances influence durability, fit and the precision of the finished product.","spec":"Housing material, dimensions and ingress rating — unconfirmed."},"contacts":{"title":"Charging & Signal Contacts","kicker":"04 / ELECTRICAL INTERFACE","description":"Electrical contacts connect components when the design uses a charging case or detachable interface. Reliable contact depends on alignment and surface finish.","spec":"Connector layout and charging method — awaiting confirmation."},"controls":{"title":"Controls & Microphones","kicker":"04 / USER INPUT","description":"Buttons or touch surfaces handle playback and calls. Microphones capture voice or ambient sound only where that hardware is included.","spec":"Input type, microphone count and placement — not supplied."},"materials":{"title":"Surface & Materials","kicker":"04 / MATERIAL FINISH","description":"Material choice defines touch, weight, wear resistance and finish. Coatings and treatments should be verified against the final bill of materials.","spec":"Material grades and coating specification — not supplied."}}}];
+    let jpNoteFrame = 0;
+    function closeJapaneseNote() {
+      jpNote.dataset.open = "false";
+      jpNote.setAttribute("aria-hidden","true");
+    }
+    function openJapaneseNote(element) {
+      const chapterNode = element.closest("[data-chapter]");
+      const rawIndex = chapterNode?.getAttribute("data-chapter") ?? element.getAttribute("data-product-index") ?? "0";
+      const productIndex = Math.max(0, Math.min(3, Number(rawIndex) || 0));
+      const product = window.KASANE_PRODUCT_PROFILES[productIndex];
+      const componentMap = [["driver","diaphragm","voiceCoil","tuning"],["chamber","resonance","vent","nozzle"],["fit","eartip","seal","pressure"],["housing","contacts","controls","materials"]];
+      let componentSlot = 0;
+      if (element.matches(".world-kanji")) componentSlot = 1;
+      else if (element.matches(".world-whisper strong")) componentSlot = 2;
+      else if (element.matches(".world-poem")) componentSlot = 3;
+      const componentKey = componentMap[productIndex][componentSlot];
+      const component = product?.components?.[componentKey];
+      if (!component) return;
+      const chapterHeading = document.querySelector('.chapter-copy[data-chapter="' + productIndex + '"] .chapter-title');
+      jpNoteTitle.textContent = chapterHeading?.textContent.trim() || product.title;
+      jpNoteDescription.textContent = component.description;
+      jpNoteSpec.textContent = component.spec;
+      const noteKicker = jpNote.querySelector(".jp-note-kicker");
+      if (noteKicker) noteKicker.textContent = component.title;
+      if (jpNoteFrame) cancelAnimationFrame(jpNoteFrame);
+      jpNoteFrame = 0;
+      const rect = element.getBoundingClientRect();
+      const cardWidth = jpNote.offsetWidth;
+      const cardHeight = jpNote.offsetHeight;
+      const gutter = 14;
+      const x = Math.max(gutter + cardWidth / 2, Math.min(innerWidth - gutter - cardWidth / 2, rect.left + rect.width / 2));
+      const above = rect.top - cardHeight - 12;
+      const below = rect.bottom + 12;
+      const placeAbove = above >= gutter;
+      const maxTop = Math.max(gutter, innerHeight - cardHeight - gutter);
+      const y = placeAbove ? above : Math.min(maxTop, below);
+      jpNote.style.left = x + "px";
+      jpNote.style.top = Math.max(gutter, Math.min(maxTop, y)) + "px";
+      jpNote.dataset.side = placeAbove ? "above" : "below";
+      jpNote.dataset.open = "true";
+      jpNote.setAttribute("aria-hidden","false");
+    }
+    let activeJapaneseNote = null;
+    window.addEventListener("scroll", () => {
+      if (jpNote.dataset.open === "true") {
+        closeJapaneseNote();
+        activeJapaneseNote = null;
+      }
+    }, { passive:true });
+    function toggleJapaneseNote(element) {
+      if (activeJapaneseNote === element && jpNote.dataset.open === "true") {
+        closeJapaneseNote();
+        activeJapaneseNote = null;
+        return;
+      }
+      activeJapaneseNote = element;
+      openJapaneseNote(element);
+    }
+    document.addEventListener("click", (event) => {
+      const target = event.target.closest(".jp-interactive");
+      if (target) toggleJapaneseNote(target);
+      else if (!event.target.closest("#jp-note-popover")) {
+        closeJapaneseNote();
+        activeJapaneseNote = null;
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeJapaneseNote();
+        activeJapaneseNote = null;
+      }
+      if ((event.key === "Enter" || event.key === " ") && event.target.matches(".jp-interactive")) {
+        event.preventDefault();
+        toggleJapaneseNote(event.target);
+      }
+    });
+    let applySceneTheme = () => {};
+    function setTheme(theme) {
+      activeTheme = theme === "light" ? "light" : "dark";
+      document.body.dataset.theme = activeTheme;
+      const isLight = activeTheme === "light";
+      themeToggle.setAttribute("aria-pressed", String(isLight));
+      themeToggle.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
+      themeToggle.setAttribute("title", isLight ? "Switch to dark mode" : "Switch to light mode");
+      themeToggle.textContent = isLight ? "☾" : "☼";
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isLight ? "#f2efe8" : "#050505");
+      try { localStorage.setItem(themeStorageKey, activeTheme); } catch {}
+      applySceneTheme();
+    }
+    setTheme(activeTheme);
+    themeToggle.addEventListener("click", () => setTheme(activeTheme === "dark" ? "light" : "dark"));
+    const savedExperienceState = (() => {
+      try {
+        const value = JSON.parse(localStorage.getItem(experienceStorageKey) || "null");
+        return value && value.version === 3 ? value : null;
+      } catch { return null; }
+    })();
+    const restoredGestureZoom = Number.isFinite(savedExperienceState?.zoom)
+      ? THREE.MathUtils.clamp(savedExperienceState.zoom, 1, 3.6) : 1;
+    const gestureZoom = { value:restoredGestureZoom, target:restoredGestureZoom };
+    try { history.scrollRestoration = "manual"; window.scrollTo(0, 0); } catch {}
+
+    const imagePaths = [
+      "https://raw.githubusercontent.com/developwithraman-bot/projects/main/ElevenLabs_image_seedream-5-5_make%20her%20wear%20w_2026-12-07T16_47_02.png",
+      "https://raw.githubusercontent.com/developwithraman-bot/projects/main/ElevenLabs_image_seedream-5-5_make%20make%20him%20h_2026-12-07T16_50_35.png",
+      "https://raw.githubusercontent.com/developwithraman-bot/projects/main/ElevenLabs_image_seedream-5-5_make%20her%20wear%20h_2026-12-07T16_45_32.png",
+      "https://raw.githubusercontent.com/developwithraman-bot/projects/main/ElevenLabs_image_seedream-5-5_make%20make%20into%20_2026-12-07T16_49_24.png"
+    ];
+
+    const canvas = document.querySelector("#particles");
+    const imageWorld = document.querySelector("#image-world");
+    const photoState = document.querySelector("#photo-state");
+    const photoIncoming = document.querySelector("#photo-incoming");
+    const editorialWorld = document.querySelector(".editorial-world");
+    const particleStat = document.querySelector("#particle-stat");
+    const particleCountDisplay = document.querySelector("#particle-count");
+    const customCursor = document.querySelector("#custom-cursor");
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (finePointer) {
+      window.addEventListener("pointermove", (event) => {
+        customCursor.style.transform = "translate3d(" + event.clientX + "px, " + event.clientY + "px, 0) translate(-50%, -50%)";
+        document.body.classList.add("cursor-ready");
+      }, { passive: true });
+      window.addEventListener("pointerdown", () => document.body.classList.add("cursor-pressed"));
+      window.addEventListener("pointerup", () => document.body.classList.remove("cursor-pressed"));
+      window.addEventListener("blur", () => document.body.classList.remove("cursor-pressed"));
+    }
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reducedMotion) {
+      document.body.classList.add("fallback");
+    } else {
+      try {
+        const renderer = new THREE.WebGLRenderer({
+          canvas,
+          antialias: false,
+          alpha: false,
+          powerPreference: "low-power"
+        });
+        const isMobile = matchMedia("(max-width: 700px), (pointer: coarse)").matches;
+        const pixelRatioCap = isMobile ? 0.84 : 1.25;
+        const mobileTextureMaxEdge = 1024;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelRatioCap));
+        renderer.setClearColor(activeTheme === "light" ? 0xf2efe8 : 0x000000, 1);
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(activeTheme === "light" ? 0xf2efe8 : 0x000000);
+        applySceneTheme = () => {
+          const background = activeTheme === "light" ? 0xf2efe8 : 0x000000;
+          scene.background.set(background);
+          renderer.setClearColor(background, 1);
+        };
+        const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 40);
+        camera.position.set(0, 0, 5.8);
+        camera.lookAt(0, 0, 0);
+        const motion = { tiltX: 0, tiltY: 0, roll: 0, scale: 1, travelX: 0, travelY: 0 };
+
+        const uniforms = {
+          uTex0: { value: null },
+          uTex1: { value: null },
+          uTex2: { value: null },
+          uTex3: { value: null },
+          uTextureAspect: { value: new THREE.Vector4(1, 1, 1, 1) },
+          uFrom: { value: 0 },
+          uTo: { value: 1 },
+          uProgress: { value: 0 },
+          uImageProgress: { value: 0 },
+          uZoom: { value: 1 },
+          uGestureZoom: { value: 1 },
+          uParticleMorph: { value: 1 },
+          uSolidMode: { value: 0 },
+          uPortal: { value: 1 },
+          uFocusX: { value: 0.5 },
+          uFocusY: { value: 0.5 },
+          uCursorX: { value: 0 },
+          uCursorY: { value: 0 },
+          uTime: { value: 0 },
+          uPointSize: { value: 1.98 },
+          uPointerX: { value: 0 },
+          uPointerY: { value: 0 },
+          uPointerPresence: { value: 0 },
+          uAspect: { value: window.innerWidth / window.innerHeight }
+        };
+
+        const vertexShader = `
+          precision highp float;
+          uniform float uFrom;
+          uniform float uTo;
+          uniform float uProgress;
+          uniform float uImageProgress;
+          uniform float uZoom;
+          uniform float uGestureZoom;
+          uniform float uParticleMorph;
+          uniform float uSolidMode;
+          uniform float uPortal;
+          uniform float uFocusX;
+          uniform float uFocusY;
+          uniform float uCursorX;
+          uniform float uCursorY;
+          uniform float uTime;
+          uniform float uPointSize;
+          uniform float uPointerX;
+          uniform float uPointerY;
+          uniform float uPointerPresence;
+          uniform float uAspect;
+          uniform sampler2D uTex0;
+          uniform sampler2D uTex1;
+          uniform sampler2D uTex2;
+          uniform sampler2D uTex3;
+          uniform vec4 uTextureAspect;
+          varying vec3 vColor;
+          varying float vAlpha;
+
+          float hash21(vec2 p) {
+            return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+          }
+
+          vec2 hash22(vec2 p) {
+            return vec2(
+              hash21(p + vec2(19.19, 7.17)),
+              hash21(p + vec2(3.71, 29.13))
+            );
+          }
+
+          vec4 readImage(float index, vec2 coord) {
+            float imageAspect = index < 0.5 ? uTextureAspect.x
+              : index < 1.5 ? uTextureAspect.y
+              : index < 2.5 ? uTextureAspect.z : uTextureAspect.w;
+            const float frameAspect = 3.05 / 1.83;
+            vec2 sampleCoord = coord;
+            float insideImage = 1.0;
+            if (imageAspect > frameAspect) {
+              float visibleHeight = frameAspect / imageAspect;
+              float edge = (1.0 - visibleHeight) * 0.5;
+              sampleCoord.y = (coord.y - edge) / visibleHeight;
+              insideImage = step(edge, coord.y) * step(coord.y, 1.0 - edge);
+            } else {
+              float visibleWidth = imageAspect / frameAspect;
+              float edge = (1.0 - visibleWidth) * 0.5;
+              sampleCoord.x = (coord.x - edge) / visibleWidth;
+              insideImage = step(edge, coord.x) * step(coord.x, 1.0 - edge);
+            }
+            vec4 sampled = index < 0.5 ? texture2D(uTex0, sampleCoord)
+              : index < 1.5 ? texture2D(uTex1, sampleCoord)
+              : index < 2.5 ? texture2D(uTex2, sampleCoord)
+              : texture2D(uTex3, sampleCoord);
+            sampled.a *= insideImage;
+            return sampled;
+          }
+
+          // Give every image its own organic edge language. The seed is stable
+          // per image, so the silhouette feels intentional rather than flickering.
+          float imageSilhouette(vec2 coord, float seed) {
+            vec2 p = (coord - 0.5) * vec2(1.8, 1.0);
+            float radius = length(p);
+            float angle = atan(p.y, p.x);
+            float a = hash21(vec2(seed + 2.1, 7.3));
+            float b = hash21(vec2(seed + 8.4, 3.7));
+            float c = hash21(vec2(seed + 4.6, 9.2));
+            float lobes = 2.0 + floor(a * 4.0);
+            float wave = sin(angle * lobes + b * 6.2831 + radius * (5.0 + c * 7.0));
+            float fine = sin(angle * (lobes + 2.0) - radius * 13.0 + a * 4.0);
+            float edge = 0.855 + (b - 0.5) * 0.12
+              + wave * (0.025 + c * 0.035)
+              + fine * 0.012;
+            return 1.0 - smoothstep(edge - 0.045, edge + 0.045, radius);
+          }
+
+          void main() {
+            vec4 fromColor = readImage(uFrom, uv);
+            vec4 toColor = readImage(uTo, uv);
+            // One shared eased handoff curve drives color, silhouette, depth,
+            // and particle formation so no layer gets ahead of another.
+            float imageBlend = smoothstep(0.02, 0.98, uImageProgress);
+            vec4 color = mix(fromColor, toColor, imageBlend);
+
+            float luminance = dot(color.rgb, vec3(0.2126, 0.7152, 0.0722));
+            float depthShape = (luminance - 0.42) * 0.18;
+            float organicDepth = sin(uv.x * 9.0 + uTime * 0.12) * cos(uv.y * 7.0 - uTime * 0.1) * 0.016;
+            vec3 basePosition = vec3((uv.x - 0.5) * 3.05, (uv.y - 0.5) * 1.83, depthShape + organicDepth);
+
+            // Each image owns a different silhouette and depth contour. Blend the
+            // masks during handoff so the outgoing edge cannot ghost into the next.
+            float fromMask = imageSilhouette(uv, uFrom + 1.0);
+            float toMask = imageSilhouette(uv, uTo + 1.0);
+            float galaxyMask = mix(fromMask, toMask, imageBlend);
+            float galaxyAngle = atan((uv.y - 0.5), (uv.x - 0.5));
+            float galaxyRadius = length((uv - 0.5) * vec2(1.8, 1.0));
+            // Morph the depth structure with the image blend; never snap the
+            // spiral frequency to the incoming image at the start of a handoff.
+            float armFrequency = mix(2.0 + uFrom, 2.0 + uTo, imageBlend);
+            float armWave = sin(galaxyAngle * armFrequency - galaxyRadius * 8.0 + uTime * 0.045);
+            float arm = pow(max(0.0, armWave), 7.0) * (0.35 + 0.65 * galaxyMask);
+            float spiralBend = arm * smoothstep(0.12, 0.9, galaxyRadius);
+            basePosition.xy += vec2(cos(galaxyAngle + 1.1), sin(galaxyAngle + 1.1)) * spiralBend * 0.065;
+            basePosition.z += arm * 0.11;
+
+            // Zoom around the cursor's selected image coordinate without pulling
+            // that point toward viewport centre. This preserves the original framing
+            // while keeping the camera movement aligned to the cursor.
+            float zoomLevel = clamp(uZoom * uGestureZoom, 1.0, 3.6);
+            vec3 focusPosition = vec3((uFocusX - 0.5) * 3.05, (uFocusY - 0.5) * 1.83, 0.0);
+            vec3 zoomPosition = basePosition * zoomLevel
+              - focusPosition * (zoomLevel - 1.0);
+
+            // Each incoming image first exists as a compact portal centred at the
+            // actual screen-space cursor, then unfolds into the focused image-space.
+            vec3 cursorAnchor = vec3(uCursorX, uCursorY, 0.0);
+            vec3 portalSeed = cursorAnchor + basePosition * 0.22;
+            // The incoming image inherits the same live camera transform as
+            // the outgoing image. Keeping zoomPosition on both sides of the
+            // texture blend prevents the zoom-out from disappearing at uProgress=1.
+            vec3 portalOpen = zoomPosition;
+            float portalProgress = mix(uPortal, 1.0, uSolidMode);
+            vec3 destination = mix(portalSeed, portalOpen, smoothstep(0.0, 1.0, portalProgress));
+            vec2 randomDirection = hash22(uv + 0.37) - 0.5;
+            vec3 cloud = vec3(randomDirection * vec2(2.05, 1.2), (hash21(uv + 8.4) - 0.5) * 1.45);
+
+            // The particle positions follow the exact same handoff curve.
+            // Scatter is a restrained pulse, not an independently animated state.
+            float cloudEnvelope = sin(imageBlend * 3.14159265) * 0.22;
+            vec3 solidPosition = mix(zoomPosition, destination, imageBlend) + cloud * cloudEnvelope;
+            vec3 position = solidPosition;
+            float particleMorph = clamp(uParticleMorph, 0.0, 1.0);
+
+            // The flat artwork is the source surface. As SOLID becomes PARTICLES,
+            // its points lift into depth, briefly breathe outward, then settle into
+            // the live image graph. The cursor field only exists during that morph.
+            // The cursor field is expensive per point. Only evaluate its
+            // projection/ripple field while a pointer is actually nearby.
+            if (uPointerPresence > 0.001) {
+              vec4 cursorProjection = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+              vec2 screenDelta = cursorProjection.xy / cursorProjection.w - vec2(uPointerX, uPointerY);
+              vec2 metricDelta = vec2(screenDelta.x * uAspect, screenDelta.y);
+              float rippleDistance = length(metricDelta);
+              vec2 rippleDirection = rippleDistance > 0.0001
+                ? metricDelta / rippleDistance
+                : vec2(0.0);
+
+              // Original single circular cursor ripple — no velocity shaping or directional trail.
+              // Soft radial falloff keeps the particle response smooth at the circle's edge.
+              float influence = exp(-rippleDistance * rippleDistance * 39.0) * particleMorph;
+              float radialWave = sin(rippleDistance * 31.0 - uTime * 2.35);
+              float ripple = influence * radialWave * 0.038;
+              float pressure = influence * 0.012;
+
+              position.xy += vec2(rippleDirection.x / uAspect, rippleDirection.y) * (ripple + pressure);
+              position.z += influence * 0.022 + ripple * 0.55;
+            }
+
+            position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.036 * particleMorph;
+            position.z += sin(uv.x * 18.0 + uTime * 0.22) * cos(uv.y * 13.0) * 0.024 * particleMorph;
+            position.z += arm * 0.065 * particleMorph;
+
+            float graphBreath = sin(particleMorph * 3.14159265);
+            position += cloud * graphBreath * 0.42;
+            position = mix(solidPosition, position, smoothstep(0.0, 1.0, particleMorph));
+
+            vColor = color.rgb * (1.04 + arm * 0.12 * particleMorph);
+            vAlpha = color.a * galaxyMask * smoothstep(0.015, 0.2, particleMorph);
+
+            vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+            gl_Position = projectionMatrix * mvPosition;
+            float perspectiveSize = 5.8 / max(1.0, -mvPosition.z);
+            gl_PointSize = uPointSize * (0.82 + hash21(uv) * 0.52)
+              * mix(0.72, 1.0, sqrt(max(0.001, particleMorph))) * perspectiveSize;
+          }
+        `;
+
+        const fragmentShader = `
+          precision highp float;
+          varying vec3 vColor;
+          varying float vAlpha;
+          void main() {
+            float distanceFromCenter = length(gl_PointCoord - 0.5);
+            float alpha = 1.0 - smoothstep(0.28, 0.5, distanceFromCenter);
+            if (alpha < 0.015) discard;
+            gl_FragColor = vec4(vColor, alpha * vAlpha);
+            #include <tonemapping_fragment>
+            #include <colorspace_fragment>
+          }
+        `;
+
+        const material = new THREE.ShaderMaterial({
+          uniforms,
+          vertexShader,
+          fragmentShader,
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.NormalBlending
+        });
+
+        // Increase point sampling by roughly one third without an excessive mobile GPU load.
+        // A small mobile density lift (~13% more vertices) keeps the field richer
+        // without sacrificing the existing low pixel ratio and lightweight textures.
+        const grid = isMobile ? { x: 152, y: 92 } : { x: 316, y: 190 };
+        const geometry = new THREE.PlaneGeometry(3.05, 1.83, grid.x, grid.y);
+        const particleCount = geometry.attributes.position.count;
+        if (particleStat && particleCountDisplay && particleCount > 0) {
+          // This is an atmospheric live-meter treatment, not a literal vertex
+          // counter: the readout gently wanders inside the requested 55k–65k band.
+          particleStat.setAttribute("aria-label", "Live particle field meter, fluctuating between 55,000 and 65,000");
+          particleStat.setAttribute("aria-hidden", "false");
+          requestAnimationFrame(() => particleStat.classList.add("is-visible"));
+
+          let liveValue = 60000;
+          let meterDirection = 1;
+          const updateParticleCount = () => {
+            liveValue += meterDirection * 180;
+            if (liveValue >= 65000) {
+              liveValue = 65000;
+              meterDirection = -1;
+            } else if (liveValue <= 55000) {
+              liveValue = 55000;
+              meterDirection = 1;
+            }
+            particleCountDisplay.textContent = liveValue.toLocaleString("en-US");
+          };
+          // Start immediately. Browsers already throttle background timers,
+          // so a visibility gate here can leave the meter frozen in embedded
+          // or headless contexts that begin in the hidden state.
+          updateParticleCount();
+          window.setInterval(updateParticleCount, 520);
+        }
+        const particles = new THREE.Points(geometry, material);
+        scene.add(particles);
+
+        const loader = new THREE.TextureLoader();
+        const textures = await Promise.all(imagePaths.map((path) => new Promise((resolve, reject) => {
+          loader.load(path, (texture) => {
+            texture.colorSpace = THREE.SRGBColorSpace;
+            texture.minFilter = isMobile ? THREE.LinearFilter : THREE.LinearMipmapLinearFilter;
+            texture.magFilter = THREE.LinearFilter;
+            texture.generateMipmaps = !isMobile;
+            texture.anisotropy = isMobile ? 1 : Math.min(4, renderer.capabilities.getMaxAnisotropy());
+            if (isMobile) {
+              const sourceImage = texture.image;
+              const sourceWidth = sourceImage.naturalWidth || sourceImage.width;
+              const sourceHeight = sourceImage.naturalHeight || sourceImage.height;
+              const resizeScale = Math.min(1, mobileTextureMaxEdge / Math.max(sourceWidth, sourceHeight));
+              if (resizeScale < 1) {
+                const resizedImage = document.createElement("canvas");
+                resizedImage.width = Math.max(1, Math.round(sourceWidth * resizeScale));
+                resizedImage.height = Math.max(1, Math.round(sourceHeight * resizeScale));
+                const resizeContext = resizedImage.getContext("2d", { alpha: false });
+                if (resizeContext) {
+                  resizeContext.imageSmoothingEnabled = true;
+                  resizeContext.imageSmoothingQuality = "high";
+                  resizeContext.drawImage(sourceImage, 0, 0, resizedImage.width, resizedImage.height);
+                  texture.image = resizedImage;
+                  texture.needsUpdate = true;
+                }
+              }
+            }
+            resolve(texture);
+          }, undefined, reject);
+        })));
+
+        [uniforms.uTex0, uniforms.uTex1, uniforms.uTex2, uniforms.uTex3].forEach((uniform, index) => {
+          uniform.value = textures[index];
+        });
+        uniforms.uTextureAspect.value.set(...textures.map((texture) => {
+          const width = texture.image.naturalWidth || texture.image.width || 1;
+          const height = texture.image.naturalHeight || texture.image.height || 1;
+          return width / height;
+        }));
+        photoState.src = imagePaths[0];
+        photoState.dataset.source = imagePaths[0];
+        photoIncoming.src = imagePaths[1];
+        photoIncoming.dataset.source = imagePaths[1];
+
+        function assignPhotoSource(image, index) {
+          const source = imagePaths[THREE.MathUtils.clamp(index, 0, imagePaths.length - 1)];
+          if (image.dataset.source !== source) {
+            image.dataset.source = source;
+            image.src = source;
+          }
+        }
+        function smoothRange(value, start, end) {
+          const t = THREE.MathUtils.clamp((value - start) / (end - start), 0, 1);
+          return t * t * (3 - 2 * t);
+        }
+        let syncArtworkTextPalette = null;
+        let textPaletteBlend = 0;
+        let textPaletteFromIndex = -1;
+        let textPaletteToIndex = -1;
+        function syncArtworkPhotos(frameDelta = 1 / 60) {
+          const fromIndex = Math.round(THREE.MathUtils.clamp(uniforms.uFrom.value, 0, 3));
+          const toIndex = Math.round(THREE.MathUtils.clamp(uniforms.uTo.value, 0, 3));
+          assignPhotoSource(photoState, fromIndex);
+          assignPhotoSource(photoIncoming, toIndex);
+
+          const handoff = THREE.MathUtils.clamp(uniforms.uProgress.value, 0, 1);
+          // Stage 1: the outgoing photo breaks into a full 3D particle graph.
+          const disintegration = smoothRange(handoff, 0.06, 0.32);
+          // Stage 2: the particles carry the image data from the old painting to the new one.
+          const imageMorph = smoothRange(handoff, 0.34, 0.68);
+          // Stage 3: the graph gathers and resolves into the incoming photograph.
+          const reassembly = smoothRange(handoff, 0.72, 0.98);
+          const chapterGraph = disintegration * (1 - reassembly);
+
+          const isSameImage = fromIndex === toIndex;
+          const solidBlend = THREE.MathUtils.clamp(renderModeState.blend * (1 - chapterGraph), 0, 1);
+          const solidImageProgress = imageMorph;
+          const imageProgress = handoff + (solidImageProgress - handoff) * renderModeState.blend;
+          uniforms.uImageProgress.value = imageProgress;
+
+          const rawBlend = THREE.MathUtils.clamp((imageProgress - 0.02) / 0.96, 0, 1);
+          const imageBlend = rawBlend * rawBlend * (3 - 2 * rawBlend);
+          // Reset only when the artwork pair changes, then let the editorial
+          // palette follow the image blend with its own slow, frame-rate-
+          // independent easing. This avoids visible 8-bit stepping and abrupt
+          // color changes while keeping the outgoing palette at the start.
+          if (fromIndex !== textPaletteFromIndex || toIndex !== textPaletteToIndex) {
+            textPaletteBlend = 0;
+            textPaletteFromIndex = fromIndex;
+            textPaletteToIndex = toIndex;
+          }
+          // A restrained exponential follow keeps the palette fluid without trailing a full chapter behind.
+          const paletteEase = 1 - Math.exp(-2.15 * Math.min(frameDelta, 0.05));
+          textPaletteBlend += (imageBlend - textPaletteBlend) * paletteEase;
+          if (syncArtworkTextPalette) {
+            syncArtworkTextPalette(fromIndex, toIndex, textPaletteBlend);
+          }
+          const stateOpacity = String(solidBlend * (isSameImage ? 1 : 1 - imageBlend));
+          const incomingOpacity = String(solidBlend * (isSameImage ? 0 : imageBlend));
+          if (photoState.style.opacity !== stateOpacity) photoState.style.opacity = stateOpacity;
+          if (photoIncoming.style.opacity !== incomingOpacity) photoIncoming.style.opacity = incomingOpacity;
+
+          // SOLID gets a full-frame particle disintegration; PARTICLES retains its
+          // cursor-anchored portal handoff. Crossfading modes interpolate naturally.
+          uniforms.uSolidMode.value = renderModeState.blend;
+          uniforms.uParticleMorph.value = 1 - solidBlend;
+          const canvasOpacity = String(1 - solidBlend);
+          if (canvas.style.opacity !== canvasOpacity) canvas.style.opacity = canvasOpacity;
+        }
+
+        function resize() {
+          const width = window.innerWidth;
+          const height = window.innerHeight;
+          const aspect = width / height;
+          uniforms.uAspect.value = aspect;
+          camera.aspect = aspect;
+          camera.updateProjectionMatrix();
+          const viewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
+          const viewWidth = viewHeight * aspect;
+          const scale = Math.min(0.92 * viewWidth / 3.05, 0.88 * viewHeight / 1.83);
+          motion.scale = scale;
+          particles.scale.setScalar(scale);
+          renderer.setSize(width, height, false);
+          // Image-space typography dimensions are static between resizes. Do not
+          // rewrite width/height on every animation frame (forced style work).
+          const pixelsPerWorldX = width / viewWidth;
+          const pixelsPerWorldY = height / viewHeight;
+          imageWorld.style.width = (3.05 * motion.scale * pixelsPerWorldX) + "px";
+          imageWorld.style.height = (1.83 * motion.scale * pixelsPerWorldY) + "px";
+          const focalLength = height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)));
+          editorialWorld.style.perspective = focalLength + "px";
+          uniforms.uPointSize.value = Math.max(1.45, Math.min(2.35, width / 720)) * renderer.getPixelRatio();
+        }
+
+        resize();
+        window.addEventListener("resize", resize, { passive: true });
+
+        const sensorTilt = { x:0, y:0, targetX:0, targetY:0, baselineBeta:null, baselineGamma:null, enabled:false };
+        const tiltButton = document.querySelector("#tilt-toggle");
+        const sensorOrientationTarget = screen.orientation || window;
+        const sensorOrientationEvent = screen.orientation ? "change" : "orientationchange";
+        function resetSensorBaseline() {
+          sensorTilt.baselineBeta = null;
+          sensorTilt.baselineGamma = null;
+          sensorTilt.targetX = 0;
+          sensorTilt.targetY = 0;
+        }
+        function applyDeviceOrientation(event) {
+          if (!sensorTilt.enabled || !Number.isFinite(event.beta) || !Number.isFinite(event.gamma)) return;
+          if (sensorTilt.baselineBeta === null) { sensorTilt.baselineBeta = event.beta; sensorTilt.baselineGamma = event.gamma; }
+          const beta = event.beta - sensorTilt.baselineBeta;
+          const gamma = event.gamma - sensorTilt.baselineGamma;
+          const angle = ((screen.orientation && screen.orientation.angle) || window.orientation || 0);
+          let horizontal = gamma;
+          let vertical = beta;
+          if (angle === 90) { horizontal = beta; vertical = -gamma; }
+          else if (angle === -90 || angle === 270) { horizontal = -beta; vertical = gamma; }
+          else if (angle === 180) { horizontal = -gamma; vertical = -beta; }
+          // A tiny dead zone removes sensor jitter at rest; the eased response
+          // keeps the artwork's geometric plane stable while still feeling tactile.
+          const wrapAngle = (value) => ((value + 180) % 360 + 360) % 360 - 180;
+          const sensorResponse = (value) => {
+            const wrapped = wrapAngle(value);
+            const deadZone = isMobile ? 0.55 : 0.8;
+            const responseRange = isMobile ? 24 : 28;
+            const deadZoned = Math.sign(wrapped) * Math.max(0, Math.abs(wrapped) - deadZone);
+            const normalized = THREE.MathUtils.clamp(Math.abs(deadZoned) / responseRange, 0, 1);
+            // Phone motion is intentionally more expressive: about 8 degrees at
+            // full input, with a slightly lower dead zone for small natural leans.
+            // Desktop keeps its previous, quieter response.
+            const responseLimit = isMobile ? 0.145 : 0.09;
+            const responseCurve = isMobile ? 1.04 : 1.08;
+            return Math.sign(deadZoned) * Math.pow(normalized, responseCurve) * responseLimit;
+          };
+          sensorTilt.targetY = sensorResponse(horizontal);
+          sensorTilt.targetX = sensorResponse(vertical);
+          startRenderLoop();
+        }
+        async function setDeviceTiltEnabled(enabled) {
+          if (!enabled) {
+            sensorTilt.enabled = false; sensorTilt.targetX = 0; sensorTilt.targetY = 0;
+            sensorTilt.baselineBeta = null; sensorTilt.baselineGamma = null;
+            window.removeEventListener("deviceorientation", applyDeviceOrientation);
+            sensorOrientationTarget.removeEventListener(sensorOrientationEvent, resetSensorBaseline);
+            tiltButton.setAttribute("aria-pressed", "false");
+            tiltButton.setAttribute("aria-label", "Enable phone motion tilt");
+            tiltButton.title = "Enable phone motion tilt";
+            startRenderLoop(); return;
+          }
+          if (!("DeviceOrientationEvent" in window) || !window.isSecureContext) {
+            tiltButton.title = "Motion sensors require a supported secure browser"; return;
+          }
+          try {
+            if (typeof DeviceOrientationEvent.requestPermission === "function") {
+              const permission = await DeviceOrientationEvent.requestPermission();
+              if (permission !== "granted") throw new Error("Motion permission was not granted");
+            }
+            sensorTilt.enabled = true; sensorTilt.baselineBeta = null; sensorTilt.baselineGamma = null;
+            resetSensorBaseline();
+            window.addEventListener("deviceorientation", applyDeviceOrientation, { passive:true });
+            sensorOrientationTarget.addEventListener(sensorOrientationEvent, resetSensorBaseline, { passive:true });
+            tiltButton.setAttribute("aria-pressed", "true");
+            tiltButton.setAttribute("aria-label", "Disable phone motion tilt");
+            tiltButton.title = "Phone motion tilt is on"; startRenderLoop();
+          } catch (error) {
+            sensorTilt.enabled = false; tiltButton.setAttribute("aria-pressed", "false");
+            tiltButton.title = error && error.message ? error.message : "Motion permission unavailable";
+          }
+        }
+        tiltButton.textContent = "TILT";
+        tiltButton.setAttribute("aria-label", "Enable phone motion perspective");
+        tiltButton.title = "Phone motion perspective";
+        // Auto-start on browsers that do not gate sensor access. iOS still
+        // requires a deliberate tap to grant permission from a user gesture.
+        if (isMobile && typeof DeviceOrientationEvent !== "undefined"
+          && typeof DeviceOrientationEvent.requestPermission !== "function") {
+          setDeviceTiltEnabled(true);
+        }
+        tiltButton.addEventListener("click", () => setDeviceTiltEnabled(!sensorTilt.enabled));
+        const pointer = {
+          x: 0, y: 0, worldX: 0, worldY: 0,
+          lastX: null, lastY: null, lastTime: 0, velocityX: 0, velocityY: 0,
+          smoothVelocityX: 0, smoothVelocityY: 0, overCanvas: false,
+          lastInteraction: -Infinity, dragging: false, dragLastX: 0, dragLastY: 0,
+          panX: Number.isFinite(savedExperienceState?.panX) ? THREE.MathUtils.clamp(savedExperienceState.panX, -1.5, 1.5) : 0,
+          panY: Number.isFinite(savedExperienceState?.panY) ? THREE.MathUtils.clamp(savedExperienceState.panY, -1.5, 1.5) : 0,
+          localPositionDirty: true
+        };
+        let lastExperienceSave = 0;
+        let experienceTrigger = null;
+        function persistExperienceState(force = false, progressOverride = null) {
+          const trigger = experienceTrigger;
+          if (!trigger) return;
+          const now = performance.now();
+          if (!force && now - lastExperienceSave < 450) return;
+          lastExperienceSave = now;
+          try {
+            localStorage.setItem(experienceStorageKey, JSON.stringify({
+              version: 3,
+              zoom: gestureZoom.target,
+              panX: pointer.panX,
+              panY: pointer.panY
+            }));
+          } catch {}
+        }
+        function updatePointer(clientX, clientY, eventTime = performance.now()) {
+          if (pointer.lastX !== null && pointer.lastTime > 0) {
+            const elapsed = Math.max(8, eventTime - pointer.lastTime) / 1000;
+            pointer.velocityX = THREE.MathUtils.clamp(((clientX - pointer.lastX) / window.innerWidth) / elapsed, -1.6, 1.6);
+            pointer.velocityY = THREE.MathUtils.clamp(((clientY - pointer.lastY) / window.innerHeight) / elapsed, -1.6, 1.6);
+          }
+          pointer.lastX = clientX;
+          pointer.lastY = clientY;
+          pointer.lastTime = eventTime;
+          pointer.x = (clientX / window.innerWidth - 0.5) * 2;
+          pointer.y = (0.5 - clientY / window.innerHeight) * 2;
+          pointer.localPositionDirty = true;
+        }
+        const clock = new THREE.Clock();
+        const touchPointers = new Map();
+        const renderModeState = { blend: 1 };
+        let renderModeTarget = 1;
+        let renderMode = "solid";
+        document.body.dataset.renderMode = "solid";
+        const particleModeButton = document.querySelector("#mode-particles");
+        const solidModeButton = document.querySelector("#mode-solid");
+        function setRenderMode(mode) {
+          const nextMode = mode === "solid" ? "solid" : "particles";
+          renderMode = nextMode;
+          renderModeTarget = nextMode === "solid" ? 1 : 0;
+          document.body.dataset.renderMode = nextMode;
+          particleModeButton.setAttribute("aria-pressed", String(nextMode === "particles"));
+          solidModeButton.setAttribute("aria-pressed", String(nextMode === "solid"));
+          startRenderLoop();
+        }
+        particleModeButton.addEventListener("click", () => setRenderMode("particles"));
+        solidModeButton.addEventListener("click", () => setRenderMode("solid"));
+        let pinchStart = null;
+        let panActive = false;
+        // Frame-rate independent damping keeps cursor, camera and portal motion coherent.
+        const damp = (current, target, rate, delta) =>
+          target + (current - target) * Math.exp(-rate * delta);
+
+        const pointerNdc = new THREE.Vector3();
+        const pointerRayDirection = new THREE.Vector3();
+        const pointerWorld = new THREE.Vector3();
+        const pointerPlaneNormal = new THREE.Vector3();
+        const pointerPlanePoint = new THREE.Vector3();
+        const pointerPlane = new THREE.Plane();
+        const pointerRay = new THREE.Ray();
+        const pointerQuaternion = new THREE.Quaternion();
+        function updatePointerLocalPosition() {
+          particles.updateMatrixWorld(true);
+          pointerNdc.set(pointer.x, pointer.y, 0.5).unproject(camera);
+          pointerRayDirection.copy(pointerNdc).sub(camera.position).normalize();
+          particles.getWorldQuaternion(pointerQuaternion);
+          pointerPlaneNormal.set(0, 0, 1).applyQuaternion(pointerQuaternion).normalize();
+          particles.getWorldPosition(pointerPlanePoint);
+          pointerPlane.setFromNormalAndCoplanarPoint(pointerPlaneNormal, pointerPlanePoint);
+          pointerRay.set(camera.position, pointerRayDirection);
+          const hit = pointerRay.intersectPlane(pointerPlane, pointerWorld);
+          if (hit) {
+            particles.worldToLocal(pointerWorld);
+            pointer.worldX = pointerWorld.x;
+            pointer.worldY = pointerWorld.y;
+          }
+        }
+        let portalWasOpening = false;
+        let zoomFocusActive = false;
+        let zoomFocusTargetX = 0.5;
+        let zoomFocusTargetY = 0.5;
+        const effectiveZoom = () => THREE.MathUtils.clamp(uniforms.uZoom.value * gestureZoom.value, 1, 3.6);
+        let lastZoomReadout = "";
+        const updateZoomReadout = () => {
+          const readout = document.querySelector("#zoom-readout");
+          const zoomValue = THREE.MathUtils.clamp(uniforms.uZoom.value * gestureZoom.target, 1, 3.6);
+          const value = zoomValue.toFixed(1) + "×";
+          if (readout && value !== lastZoomReadout) {
+            readout.textContent = value;
+            lastZoomReadout = value;
+          }
+        };
+        function setZoomBy(delta) {
+          const baseZoom = Math.max(1, uniforms.uZoom.value);
+          const currentZoom = THREE.MathUtils.clamp(baseZoom * gestureZoom.target, baseZoom, 3.6);
+          gestureZoom.target = THREE.MathUtils.clamp(currentZoom + delta, baseZoom, 3.6) / baseZoom;
+          updateZoomReadout();
+          pointer.overCanvas = true;
+          pointer.lastInteraction = performance.now() / 1000;
+          zoomFocusActive = false;
+          startRenderLoop();
+        }
+        function touchPair() {
+          const values = [...touchPointers.values()];
+          return values.length >= 2 ? values.slice(0, 2) : null;
+        }
+        function measureTouchPair(pair) {
+          const dx = pair[1].x - pair[0].x;
+          const dy = pair[1].y - pair[0].y;
+          return { distance: Math.max(1, Math.hypot(dx, dy)), x: (pair[0].x + pair[1].x) * 0.5, y: (pair[0].y + pair[1].y) * 0.5 };
+        }
+        // Pointer movement only updates the focal point and local distortion.
+        // It never detaches particles into a separate orbit animation.
+        window.addEventListener("pointermove", (event) => {
+          if (event.pointerType === "touch" && touchPointers.has(event.pointerId)) {
+            touchPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+            const pair = touchPair();
+            if (pair) {
+              const measured = measureTouchPair(pair);
+              if (!pinchStart) {
+                pinchStart = {
+                  distance: measured.distance,
+                  zoom: effectiveZoom(),
+                  centerX: measured.x,
+                  centerY: measured.y
+                };
+              }
+              // The midpoint pans the artwork while finger separation controls zoom.
+              const centerDeltaX = measured.x - pinchStart.centerX;
+              const centerDeltaY = measured.y - pinchStart.centerY;
+              const viewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
+              const viewWidth = viewHeight * camera.aspect;
+              pointer.panX += (centerDeltaX / window.innerWidth) * viewWidth;
+              pointer.panY -= (centerDeltaY / window.innerHeight) * viewHeight;
+              pinchStart.centerX = measured.x;
+              pinchStart.centerY = measured.y;
+              const baseZoom = Math.max(1, uniforms.uZoom.value);
+              const nextZoom = THREE.MathUtils.clamp(pinchStart.zoom * measured.distance / pinchStart.distance, baseZoom, 3.6);
+              gestureZoom.target = nextZoom / baseZoom;
+              const zoomForPan = Math.max(effectiveZoom(), nextZoom);
+              const maxPanX = Math.max(0, (3.05 * motion.scale * zoomForPan - viewWidth) * 0.5) + viewWidth * 0.42;
+              const maxPanY = Math.max(0, (1.83 * motion.scale * zoomForPan - viewHeight) * 0.5) + viewHeight * 0.42;
+              pointer.panX = THREE.MathUtils.clamp(pointer.panX, -maxPanX, maxPanX);
+              pointer.panY = THREE.MathUtils.clamp(pointer.panY, -maxPanY, maxPanY);
+              pointer.dragging = true;
+              panActive = true;
+              document.body.classList.add("image-dragging");
+              updatePointer(measured.x, measured.y, event.timeStamp);
+              pointer.lastInteraction = performance.now() / 1000;
+            } else {
+              updatePointer(event.clientX, event.clientY, event.timeStamp);
+            }
+          } else {
+            updatePointer(event.clientX, event.clientY, event.timeStamp);
+          }
+          const bounds = canvas.getBoundingClientRect();
+          pointer.overCanvas = event.clientX >= bounds.left && event.clientX <= bounds.right
+            && event.clientY >= bounds.top && event.clientY <= bounds.bottom;
+          if (pointer.overCanvas) pointer.lastInteraction = performance.now() / 1000;
+
+          if (pointer.dragging && !(event.pointerType === "touch" && touchPair())) {
+            const viewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
+            const viewWidth = viewHeight * camera.aspect;
+            pointer.panX += ((event.clientX - pointer.dragLastX) / window.innerWidth) * viewWidth;
+            pointer.panY -= ((event.clientY - pointer.dragLastY) / window.innerHeight) * viewHeight;
+            pointer.dragLastX = event.clientX;
+            pointer.dragLastY = event.clientY;
+            const zoomForPan = effectiveZoom();
+            // Let the artwork travel past the viewport edge so its silhouette
+            // can be inspected against the surrounding black field.
+            const maxPanX = Math.max(0, (3.05 * motion.scale * zoomForPan - viewWidth) * 0.5) + viewWidth * 0.42;
+            const maxPanY = Math.max(0, (1.83 * motion.scale * zoomForPan - viewHeight) * 0.5) + viewHeight * 0.42;
+            pointer.panX = THREE.MathUtils.clamp(pointer.panX, -maxPanX, maxPanX);
+            pointer.panY = THREE.MathUtils.clamp(pointer.panY, -maxPanY, maxPanY);
+          }
+          startRenderLoop();
+        }, { passive: true });
+        canvas.addEventListener("pointerdown", (event) => {
+          // Capture the contact point immediately; a stationary first tap must
+          // still define the next zoom origin before any pointermove occurs.
+          updatePointer(event.clientX, event.clientY, event.timeStamp);
+          pointer.overCanvas = true;
+          pointer.lastInteraction = performance.now() / 1000;
+          startRenderLoop();
+          if (event.pointerType === "touch") {
+            touchPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+            canvas.setPointerCapture(event.pointerId);
+            const pair = touchPair();
+            if (pair) {
+              const measured = measureTouchPair(pair);
+              pinchStart = {
+                distance: measured.distance,
+                zoom: effectiveZoom(),
+                centerX: measured.x,
+                centerY: measured.y
+              };
+              pointer.dragging = true;
+              panActive = true;
+              document.body.classList.add("image-dragging");
+              updatePointer(measured.x, measured.y, event.timeStamp);
+              event.preventDefault();
+              return;
+            }
+            if (effectiveZoom() > 1.04) {
+              pointer.dragging = true;
+              panActive = true;
+              pointer.dragLastX = event.clientX;
+              pointer.dragLastY = event.clientY;
+              pointer.lastInteraction = performance.now() / 1000;
+              document.body.classList.add("image-dragging");
+              event.preventDefault();
+            }
+            return;
+          }
+          const canPan = event.pointerType === "mouse" || event.pointerType === "pen";
+          if (!canPan || event.button !== 0) return;
+          // Desktop and pen users can grab the artwork directly at any zoom.
+          pointer.dragging = true;
+          panActive = true;
+          pointer.dragLastX = event.clientX;
+          pointer.dragLastY = event.clientY;
+          pointer.lastInteraction = performance.now() / 1000;
+          canvas.setPointerCapture(event.pointerId);
+          document.body.classList.add("image-dragging");
+          event.preventDefault();
+        });
+
+        function stopImageDrag(event) {
+          if (event && event.pointerType === "touch") {
+            touchPointers.delete(event.pointerId);
+            if (touchPointers.size < 2) pinchStart = null;
+          }
+          if (!pointer.dragging) return;
+          pointer.dragging = false;
+          document.body.classList.remove("image-dragging");
+          if (event && canvas.hasPointerCapture(event.pointerId)) {
+            canvas.releasePointerCapture(event.pointerId);
+          }
+        }
+        canvas.addEventListener("pointerup", stopImageDrag);
+        canvas.addEventListener("pointercancel", stopImageDrag);
+        canvas.addEventListener("lostpointercapture", stopImageDrag);
+
+        window.addEventListener("pointerleave", () => {
+          pointer.overCanvas = false;
+        }, { passive: true });
+        window.addEventListener("blur", () => {
+          pointer.overCanvas = false;
+        });
+        let rafId = 0;
+        let scrollMotionUntil = 0;
+        let lastImageTransformOrigin = "";
+        function render() {
+          // Let the browser present at the display's native refresh rate.
+          // The previous 30fps mobile cap made the scene feel visibly choppy.
+          const frameDelta = Math.min(clock.getDelta(), 0.05);
+          renderModeState.blend = damp(renderModeState.blend, renderModeTarget, 3.2, frameDelta);
+          if (Math.abs(renderModeState.blend - renderModeTarget) < 0.0005) {
+            renderModeState.blend = renderModeTarget;
+          }
+          uniforms.uTime.value = clock.elapsedTime;
+          uniforms.uPointerX.value = damp(uniforms.uPointerX.value, pointer.x, 5.4, frameDelta);
+          uniforms.uPointerY.value = damp(uniforms.uPointerY.value, pointer.y, 5.4, frameDelta);
+          const velocityFade = Math.exp(-5.8 * frameDelta);
+          pointer.velocityX *= velocityFade;
+          pointer.velocityY *= velocityFade;
+          const velocityEase = 1.0 - Math.exp(-6.0 * frameDelta);
+          pointer.smoothVelocityX += (pointer.velocityX - pointer.smoothVelocityX) * velocityEase;
+          pointer.smoothVelocityY += (pointer.velocityY - pointer.smoothVelocityY) * velocityEase;
+          // Subtle cursor-led parallax: the image only leans a little toward the
+          // cursor's intent. It never locks its centre to the cursor.
+          // After the pointer rests, this small offset eases back to neutral.
+          const viewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
+          const viewWidth = viewHeight * camera.aspect;
+          const interactionAge = performance.now() / 1000 - pointer.lastInteraction;
+          const pointerPresenceTarget = pointer.dragging || pointer.overCanvas ? 1 : 0;
+          uniforms.uPointerPresence.value = damp(uniforms.uPointerPresence.value, pointerPresenceTarget, 8.5, frameDelta);
+          const idleReturn = THREE.MathUtils.smoothstep(interactionAge, 0.85, 2.15);
+          // During a drag, the pointer is only the hand input. Do not also
+          // apply cursor-follow translation or the artwork appears to recenter.
+          const frameFollow = pointer.dragging ? 0.0 : (pointer.overCanvas ? 1.0 - idleReturn : 0.0);
+          const baseZoom = Math.max(1, uniforms.uZoom.value);
+          const gestureEase = 1.0 - Math.exp(-6.2 * frameDelta);
+          gestureZoom.value += (gestureZoom.target - gestureZoom.value) * gestureEase;
+          uniforms.uGestureZoom.value = gestureZoom.value;
+          const zoomNow = effectiveZoom();
+          // Keep native vertical gestures available for chapter travel. Horizontal
+          // drags pan the artwork; two-finger gestures control magnification.
+          const zoomPan = panActive ? 1 : THREE.MathUtils.smoothstep(zoomNow, 1.02, 1.2);
+          // Preserve the user's chosen inspection position at every zoom level.
+          // Extra travel beyond the image bounds reveals the black void around it.
+          const maxPanX = Math.max(0, (3.05 * motion.scale * zoomNow - viewWidth) * 0.5) + viewWidth * 0.42;
+          const maxPanY = Math.max(0, (1.83 * motion.scale * zoomNow - viewHeight) * 0.5) + viewHeight * 0.42;
+          pointer.panX = THREE.MathUtils.clamp(pointer.panX, -maxPanX, maxPanX);
+          pointer.panY = THREE.MathUtils.clamp(pointer.panY, -maxPanY, maxPanY);
+
+          const cursorVelocityX = pointer.dragging ? 0 : pointer.smoothVelocityX;
+          const cursorVelocityY = pointer.dragging ? 0 : pointer.smoothVelocityY;
+          const sensorTranslationGain = isMobile ? 0.56 : 0.44;
+          const frameTargetX = pointer.x * viewWidth * 0.035 * frameFollow
+            - cursorVelocityX * viewWidth * 0.0035
+            + pointer.panX * zoomPan + motion.travelX * viewWidth + sensorTilt.y * viewWidth * sensorTranslationGain;
+          const frameTargetY = pointer.y * viewHeight * 0.035 * frameFollow
+            + cursorVelocityY * viewHeight * 0.0035
+            + pointer.panY * zoomPan + motion.travelY * viewHeight - sensorTilt.x * viewHeight * sensorTranslationGain;
+          const frameRate = pointer.dragging ? 6.8 : (frameFollow > 0.02 ? 2.15 : (sensorTilt.enabled && isMobile ? 3.2 : 1.35));
+          const frameEase = 1.0 - Math.exp(-frameRate * frameDelta);
+          particles.position.x += (frameTargetX - particles.position.x) * frameEase;
+          particles.position.y += (frameTargetY - particles.position.y) * frameEase;
+
+          // Eye-follow perspective: the artwork gently turns toward the pointer,
+          // like a physical plane staying aligned with the viewer's changing angle.
+          // Translation and rotation share the same direction; neither is cursor-locked.
+          const cursorPresence = pointer.overCanvas ? 1.0 : 0.0;
+          const cursorTiltLimit = isMobile ? 0.018 : 0.035;
+          const cursorTiltY = THREE.MathUtils.clamp(pointer.x * cursorTiltLimit * cursorPresence, -cursorTiltLimit, cursorTiltLimit);
+          const cursorTiltX = THREE.MathUtils.clamp(pointer.y * cursorTiltLimit * cursorPresence, -cursorTiltLimit, cursorTiltLimit);
+          const sensorEase = 1.0 - Math.exp(-7.2 * frameDelta);
+          sensorTilt.x += (sensorTilt.targetX - sensorTilt.x) * sensorEase;
+          sensorTilt.y += (sensorTilt.targetY - sensorTilt.y) * sensorEase;
+          const transformEase = 1.0 - Math.exp(-2.9 * frameDelta);
+          const tiltEase = 1.0 - Math.exp(-(isMobile ? 4.6 : 2.9) * frameDelta);
+          particles.rotation.x += (motion.tiltX + sensorTilt.x + cursorTiltX - particles.rotation.x) * tiltEase;
+          particles.rotation.y += (motion.tiltY + sensorTilt.y + cursorTiltY - particles.rotation.y) * tiltEase;
+          particles.rotation.z += (motion.roll - particles.rotation.z) * transformEase;
+          particles.scale.setScalar(particles.scale.x + (motion.scale - particles.scale.x) * transformEase);
+
+          // The editorial layer is a second view of the same image plane.
+          // It inherits the particle plane's position, tilt, scale and shader zoom,
+          // including the exact zoom focus, so typography never floats in screen space.
+          const worldViewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
+          const worldViewWidth = worldViewHeight * camera.aspect;
+          const pixelsPerWorldX = window.innerWidth / worldViewWidth;
+          const pixelsPerWorldY = window.innerHeight / worldViewHeight;
+          const imageOrigin = (uniforms.uFocusX.value * 100).toFixed(3) + "% " + ((1 - uniforms.uFocusY.value) * 100).toFixed(3) + "%";
+          if (imageOrigin !== lastImageTransformOrigin) {
+            imageWorld.style.transformOrigin = imageOrigin;
+            lastImageTransformOrigin = imageOrigin;
+          }
+          imageWorld.style.transform =
+            "translate3d(" + (particles.position.x * pixelsPerWorldX) + "px," +
+            (-particles.position.y * pixelsPerWorldY) + "px,0) " +
+            "rotateX(" + particles.rotation.x + "rad) " +
+            "rotateY(" + particles.rotation.y + "rad) " +
+            "rotateZ(" + particles.rotation.z + "rad) " +
+            "scale(" + zoomNow + ")";
+
+          const zoomingImage = zoomNow > 1.015;
+          const portalOpening = uniforms.uPortal.value < 0.995;
+          // Ray/plane projection is only needed after pointer input, when a zoom
+          // first acquires focus, or as a portal opens—not on every idle frame.
+          if (pointer.localPositionDirty || (zoomingImage && !zoomFocusActive) || (portalOpening && !portalWasOpening)) {
+            updatePointerLocalPosition();
+            pointer.localPositionDirty = false;
+          }
+          if (zoomingImage && !zoomFocusActive) {
+            // Capture the live pointer once per zoom, then ease the focal
+            // origin onto it instead of shifting the projection in one frame.
+            zoomFocusTargetX = THREE.MathUtils.clamp(0.5 + pointer.worldX / 3.05, 0.02, 0.98);
+            zoomFocusTargetY = THREE.MathUtils.clamp(0.5 + pointer.worldY / 1.83, 0.02, 0.98);
+          } else if (!zoomingImage) {
+            zoomFocusTargetX = 0.5;
+            zoomFocusTargetY = 0.5;
+          }
+          const focusEase = 1.0 - Math.exp(-(zoomingImage ? 4.8 : 2.6) * frameDelta);
+          uniforms.uFocusX.value += (zoomFocusTargetX - uniforms.uFocusX.value) * focusEase;
+          uniforms.uFocusY.value += (zoomFocusTargetY - uniforms.uFocusY.value) * focusEase;
+          zoomFocusActive = zoomingImage;
+
+          // The portal uses the same true image-space pointer coordinate.
+          if (portalOpening && !portalWasOpening) {
+            uniforms.uCursorX.value = pointer.worldX;
+            uniforms.uCursorY.value = pointer.worldY;
+          } else if (!portalOpening) {
+            const portalEase = 1.0 - Math.exp(-3.6 * frameDelta);
+            uniforms.uCursorX.value += (pointer.worldX - uniforms.uCursorX.value) * portalEase;
+            uniforms.uCursorY.value += (pointer.worldY - uniforms.uCursorY.value) * portalEase;
+          }
+          portalWasOpening = portalOpening;
+          updateZoomReadout();
+          // Keep the artwork/photo crossfade alive for the entire mode transition.
+          // Gating this on particle opacity caused SOLID to stop short of its final state.
+          const modeTransitioning = Math.abs(renderModeState.blend - renderModeTarget) > 0.0005;
+          if (renderMode === "particles" || modeTransitioning || uniforms.uProgress.value > 0.001) {
+            syncArtworkPhotos(frameDelta);
+          }
+          const webglActive = renderMode === "particles" || uniforms.uParticleMorph.value > 0.0005;
+          if (webglActive) renderer.render(scene, camera);
+          const keepRenderLoop = webglActive
+            || modeTransitioning
+            || uniforms.uProgress.value > 0.001
+            || interactionAge < 2.35
+            || performance.now() < scrollMotionUntil;
+          rafId = keepRenderLoop ? requestAnimationFrame(render) : 0;
+        }
+        function startRenderLoop() {
+          if (!rafId && !document.hidden) {
+            clock.getDelta();
+            rafId = requestAnimationFrame(render);
+          }
+        }
+        function handleVisibilityChange() {
+          if (document.hidden) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+            return;
+          }
+          clock.getDelta();
+          rafId = requestAnimationFrame(render);
+        }
+        document.addEventListener("visibilitychange", handleVisibilityChange);
+        render();
+
+        if (window.gsap && window.ScrollTrigger) {
+          gsap.registerPlugin(ScrollTrigger);
+
+          const chapterGroups = [0, 1, 2, 3].map((index) =>
+            [...imageWorld.querySelectorAll('[data-chapter="' + index + '"]')]
+          );
+          // Each artwork gets its own editorial constellation. The placements
+          // are intentionally asymmetric, but deterministic so every scroll
+          // direction reproduces the same composition.
+          const chapterLayouts = [
+            {
+              ".chapter-copy": { left:"-1.5%", right:"auto", top:"auto", bottom:"-2%", width:"42%", textAlign:"left" },
+              ".world-kanji": { left:"-1.5%", right:"auto", top:"10%", bottom:"auto" },
+              ".world-whisper": { left:"auto", right:"-1.5%", top:"13%", bottom:"auto", width:"27%", textAlign:"right" },
+              ".world-poem": { left:"48%", right:"auto", top:"-1.5%", bottom:"auto", maxWidth:"25%" },
+              ".world-coordinate": { left:"auto", right:"-1.5%", top:"auto", bottom:"-2%", textAlign:"right" }
+            },
+            {
+              ".chapter-copy": { left:"auto", right:"-1.5%", top:"auto", bottom:"-2%", width:"43%", textAlign:"right" },
+              ".world-kanji": { left:"auto", right:"-1.5%", top:"12%", bottom:"auto" },
+              ".world-whisper": { left:"-1.5%", right:"auto", top:"17%", bottom:"auto", width:"29%", textAlign:"left" },
+              ".world-poem": { left:"15%", right:"auto", top:"auto", bottom:"-2%", maxWidth:"26%" },
+              ".world-coordinate": { left:"-1.5%", right:"auto", top:"auto", bottom:"-2%", textAlign:"left" }
+            },
+            {
+              // Let the caption straddle the artwork edge so it feels editorial,
+              // while keeping the central yin-yang image completely unobstructed.
+              ".chapter-copy": { left:"-1.5%", right:"auto", top:"-2%", bottom:"auto", width:"min(52%,620px)", textAlign:"left" },
+              ".world-kanji": { left:"auto", right:"-1.5%", top:"10%", bottom:"auto" },
+              ".world-whisper": { left:"auto", right:"-1.5%", top:"auto", bottom:"20%", width:"28%", textAlign:"right" },
+              ".world-poem": { left:"44%", right:"auto", top:"auto", bottom:"-2%", maxWidth:"28%" },
+              ".world-coordinate": { left:"-1.5%", right:"auto", top:"auto", bottom:"-2%", textAlign:"left" }
+            },
+            {
+              ".chapter-copy": { left:"-1.5%", right:"auto", top:"-2%", bottom:"auto", width:"min(52%,620px)", textAlign:"left" },
+              ".world-kanji": { left:"auto", right:"-1.5%", top:"10%", bottom:"auto" },
+              ".world-whisper": { left:"auto", right:"-1.5%", top:"auto", bottom:"16%", width:"25%", textAlign:"right" },
+              ".world-poem": { left:"auto", right:"16%", top:"-1.5%", bottom:"auto", maxWidth:"24%" },
+              ".world-coordinate": { left:"auto", right:"-1.5%", top:"auto", bottom:"-2%", textAlign:"right" }
+            }
+          ];
+          chapterGroups.forEach((elements, index) => {
+            const layout = chapterLayouts[index];
+            Object.entries(layout).forEach(([selector, styles]) => {
+              const element = imageWorld.querySelector(selector + '[data-chapter="' + index + '"]');
+              if (element) {
+                Object.assign(element.style, styles);
+                if (isMobile && selector === ".chapter-copy") {
+                  const mobileCopyLayouts = [
+                    { left:"5%", right:"auto", top:"-39%", bottom:"auto", width:"86%", textAlign:"left" },
+                    { left:"auto", right:"-1.5%", top:"-41%", bottom:"auto", width:"86%", textAlign:"right" },
+                    { left:"5%", right:"auto", top:"-37%", bottom:"auto", width:"86%", textAlign:"left" },
+                    { left:"auto", right:"0%", top:"-39%", bottom:"auto", width:"86%", textAlign:"right" }
+                  ];
+                  Object.assign(element.style, mobileCopyLayouts[index]);
+                }
+              }
+            });
+          });
+          const chapterNumber = document.querySelector("#chapter-number");
+          const progressFill = document.querySelector("#chapter-progress-fill");
+          const chapterPaletteColors = [
+            new THREE.Color("#91a8bd"),
+            new THREE.Color("#d5a06b"),
+            new THREE.Color("#e0784d"),
+            new THREE.Color("#aebdca")
+          ];
+          const mixedChapterColor = new THREE.Color();
+          const editorialWorldElement = document.querySelector(".editorial-world");
+          let lastChapterAccent = "";
+          let lastChapterAccentSoft = "";
+          syncArtworkTextPalette = (fromIndex, toIndex, blend) => {
+            const fromColor = chapterPaletteColors[THREE.MathUtils.clamp(fromIndex, 0, 3)];
+            const toColor = chapterPaletteColors[THREE.MathUtils.clamp(toIndex, 0, 3)];
+            mixedChapterColor.copy(fromColor).lerp(toColor, THREE.MathUtils.clamp(blend, 0, 1));
+            // THREE.Color stores linear RGB internally. Convert to display
+            // space and keep fractional channels so CSS never stair-steps
+            // through rounded 8-bit hex values on successive frames.
+            mixedChapterColor.convertLinearToSRGB();
+            const red = (mixedChapterColor.r * 255).toFixed(2);
+            const green = (mixedChapterColor.g * 255).toFixed(2);
+            const blue = (mixedChapterColor.b * 255).toFixed(2);
+            const accent = "rgb(" + red + "," + green + "," + blue + ")";
+            const accentSoft = "rgba(" + red + "," + green + "," + blue + ",.2)";
+            if (accent !== lastChapterAccent) {
+              document.documentElement.style.setProperty("--accent", accent);
+              editorialWorldElement.style.setProperty("--accent", accent);
+              progressFill.style.backgroundColor = accent;
+              lastChapterAccent = accent;
+            }
+            if (accentSoft !== lastChapterAccentSoft) {
+              document.documentElement.style.setProperty("--accent-soft", accentSoft);
+              editorialWorldElement.style.setProperty("--accent-soft", accentSoft);
+              lastChapterAccentSoft = accentSoft;
+            }
+          };
+          function setChapterNumber(index) {
+            const next = String(index + 1).padStart(2, "0");
+            if (chapterNumber.textContent === next) return;
+            chapterNumber.textContent = next;
+            chapterNumber.classList.remove("chapter-number-arrive");
+            requestAnimationFrame(() => chapterNumber.classList.add("chapter-number-arrive"));
+          }
+          function setActiveChapterMotion(index) {
+            chapterGroups.forEach((elements, groupIndex) => {
+              elements.forEach((element) => element.classList.toggle("is-active", groupIndex === index));
+            });
+          }
+          function setChapterPalette(index) {
+            // Chapter state controls text placement/navigation only. Accent
+            // colors are driven continuously by the artwork's live image blend.
+            setChapterNumber(index);
+            document.body.dataset.chapter = String(index);
+            setActiveChapterMotion(index);
+            document.querySelectorAll("#scene-rail [data-go-chapter]").forEach((button) => {
+              if (Number(button.dataset.goChapter) === index) button.setAttribute("aria-current", "step");
+              else button.removeAttribute("aria-current");
+            });
+          }
+          const archiveWorks = window.KASANE_PRODUCT_PROFILES;
+          let activeChapter = 0;
+          const archivePanel = document.querySelector("#archive-panel");
+          const archiveToggle = document.querySelector("#archive-toggle");
+          const archiveStatus = document.querySelector("#archive-status");
+          function setArchiveChapter(index) {
+            activeChapter = THREE.MathUtils.clamp(index, 0, 3);
+            const work = archiveWorks[activeChapter];
+            document.querySelector("#archive-panel-title").textContent = work.title;
+            const archiveJapanese = document.querySelector("#archive-panel-jp");
+            archiveJapanese.textContent = work.jp;
+            archiveJapanese.dataset.productIndex = String(activeChapter);
+            installJapaneseHoverMotion();
+            document.querySelector("#archive-panel-meta").textContent = work.meta;
+            document.querySelector("#archive-panel-copy").textContent = work.copy;
+          }
+          function setArchiveOpen(open) {
+            archivePanel.dataset.open = String(open);
+            archivePanel.setAttribute("aria-hidden", String(!open));
+            archiveToggle.setAttribute("aria-expanded", String(open));
+            archiveToggle.textContent = open ? "CLOSE NOTES −" : "FIELD NOTES +";
+            persistExperienceState(true);
+          }
+          let chapterNavigationTween = null;
+          const chapterScrollState = { y:window.scrollY };
+          function cancelChapterNavigation() {
+            if (chapterNavigationTween) {
+              chapterNavigationTween.kill();
+              chapterNavigationTween = null;
+            }
+          }
+          function goToChapter(index) {
+            const trigger = sequence.scrollTrigger;
+            if (!trigger) return;
+            const targetIndex = THREE.MathUtils.clamp(Math.round(Number(index) || 0), 0, 3);
+            const target = getChapterNavigationTarget(targetIndex, sequence.duration());
+            const destination = trigger.start + (trigger.end - trigger.start) * target.timelineProgress;
+            cancelChapterNavigation();
+            chapterScrollState.y = window.scrollY;
+            history.replaceState(null, "", location.pathname + location.search + "#work-" + String(targetIndex + 1).padStart(2, "0"));
+            // Chapter buttons move the same native scroll position as a finger
+            // or wheel. The master timeline alone controls copy, zoom and portal.
+            chapterNavigationTween = gsap.to(chapterScrollState, {
+              y:destination,
+              duration:isMobile ? 1.9 : 2.15,
+              ease:"power2.inOut",
+              overwrite:true,
+              onUpdate:() => {
+                window.scrollTo(0, chapterScrollState.y);
+                ScrollTrigger.update();
+              },
+              onComplete:() => {
+                window.scrollTo(0, destination);
+                ScrollTrigger.update();
+                chapterNavigationTween = null;
+              }
+            });
+          }
+          // A deliberate user scroll takes control back from button navigation.
+          window.addEventListener("wheel", cancelChapterNavigation, { passive:true });
+          window.addEventListener("touchstart", cancelChapterNavigation, { passive:true });
+          window.addEventListener("keydown", cancelChapterNavigation);
+          document.querySelectorAll("#scene-rail [data-go-chapter]").forEach((button) => {
+            button.addEventListener("click", () => goToChapter(Number(button.dataset.goChapter)));
+          });
+          archiveToggle.addEventListener("click", () => setArchiveOpen(archivePanel.dataset.open !== "true"));
+          document.querySelectorAll(".chapter-title").forEach((heading) => {
+            const chapterCopy = heading.closest(".chapter-copy");
+            const chapterIndex = Number(chapterCopy?.dataset.chapter || 0);
+            heading.classList.add("chapter-title-interactive");
+            heading.setAttribute("role", "button");
+            heading.setAttribute("tabindex", "0");
+            heading.setAttribute("aria-haspopup", "dialog");
+            heading.setAttribute("aria-controls", "archive-panel");
+            heading.setAttribute("aria-label", heading.textContent.trim() + " — open Field Notes");
+            const openChapterNotes = () => { setArchiveChapter(chapterIndex); setArchiveOpen(true); };
+            heading.addEventListener("click", openChapterNotes);
+            heading.addEventListener("keydown", (event) => {
+              if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openChapterNotes(); }
+            });
+          });
+          document.querySelector("#archive-close").addEventListener("click", () => setArchiveOpen(false));
+          document.querySelector("#zoom-in").addEventListener("click", () => setZoomBy(0.35));
+          document.querySelector("#zoom-out").addEventListener("click", () => setZoomBy(-0.35));
+          function recenterArtwork() {
+            pointer.dragging = false;
+            panActive = false;
+            // Neutralize both the gesture zoom and any chapter camera zoom.
+            // The gesture factor eases toward the reciprocal base zoom so the
+            // combined shader zoom returns to exactly 1 without fighting ScrollTrigger.
+            const baseZoom = Math.max(1, uniforms.uZoom.value);
+            const fullFrameGestureZoom = 1 / baseZoom;
+            // Ease the zoom target itself as well as the renderer's damped value.
+            // This makes recenter visibly travel back to 1.0× instead of only
+            // changing the pan position or snapping the zoom readout.
+            gsap.to(gestureZoom, {
+              target:fullFrameGestureZoom, duration:1.55, ease:"power2.inOut",
+              overwrite:true,
+              onUpdate:() => { updateZoomReadout(); startRenderLoop(); }
+            });
+            pointer.smoothVelocityX = 0;
+            pointer.smoothVelocityY = 0;
+            pointer.velocityX = 0;
+            pointer.velocityY = 0;
+            pointer.overCanvas = true;
+            pointer.lastInteraction = performance.now() / 1000;
+            zoomFocusTargetX = 0.5;
+            zoomFocusTargetY = 0.5;
+            gsap.to(pointer, { panX:0, panY:0, duration:1.6, ease:"power2.inOut", overwrite:true });
+            document.body.classList.remove("image-dragging");
+            updateZoomReadout();
+            startRenderLoop();
+          }
+          document.querySelector("#recenter-view").addEventListener("click", recenterArtwork);
+          document.querySelector("#share-scene").addEventListener("click", async () => {
+            const sceneUrl = location.origin + location.pathname + location.search + "#work-" + String(activeChapter + 1).padStart(2, "0");
+            try {
+              await navigator.clipboard.writeText(sceneUrl);
+              archiveStatus.textContent = "LINK COPIED";
+            } catch {
+              archiveStatus.textContent = "COPY UNAVAILABLE";
+            }
+          });
+          window.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") setArchiveOpen(false);
+            if (event.key === "+" || event.key === "=") setZoomBy(0.25);
+            if (event.key === "-") setZoomBy(-0.25);
+          });
+          let activeChapterLast = 0;
+          const chapterZoom = 2.15;
+          const chapterDuration = 8.8;
+          const zoomInDuration = 3.35;
+          // Leave a short settled beat at full magnification before returning.
+          // Both tweens control the same uniform, so their ranges must not overlap.
+          const zoomOutDuration = chapterDuration - zoomInDuration - 0.1;
+          const chapterTransitionOffset = 2.3;
+
+          function getChapterStart(index) {
+            return index === 0 ? 0 : (index - 1) * chapterDuration + chapterTransitionOffset;
+          }
+          function getChapterEnd(index, totalDuration) {
+            if (index === 0) return chapterTransitionOffset;
+            if (index === 3) return totalDuration;
+            return index * chapterDuration + chapterTransitionOffset;
+          }
+          function getChapterProgress(time, index, totalDuration) {
+            const start = getChapterStart(index);
+            const end = getChapterEnd(index, totalDuration);
+            const progress = Math.max(0, Math.min(1, (time - start) / Math.max(0.001, end - start)));
+            if (progress < 0.000001) return 0;
+            if (progress > 0.999999) return 1;
+            return progress;
+          }
+          function getChapterNavigationTarget(index, totalDuration) {
+            const safeIndex = Math.max(0, Math.min(3, Math.round(Number(index) || 0)));
+            const time = safeIndex * chapterDuration;
+            const timelineProgress = Math.max(0, Math.min(1, time / Math.max(0.001, totalDuration)));
+            return {
+              index: safeIndex,
+              time,
+              timelineProgress,
+              chapterProgress: getChapterProgress(time, safeIndex, totalDuration)
+            };
+          }
+
+          const sequence = gsap.timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              trigger: "#experience",
+              start: "top top",
+              end: () => `+=${Math.round(window.innerHeight * (isMobile ? 8.35 : 8.05))}`,
+              scrub:isMobile ? 0.52 : 0.96,
+              pin:true,
+              pinSpacing:true,
+              anticipatePin:1,
+              invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                scrollMotionUntil = performance.now() + (isMobile ? 2550 : 3750);
+                startRenderLoop();
+                const time = self.progress * sequence.duration();
+                const activeChapter = THREE.MathUtils.clamp(
+                  Math.floor((time + chapterDuration - chapterTransitionOffset) / chapterDuration), 0, 3
+                );
+                if (activeChapter !== activeChapterLast) {
+                  activeChapterLast = activeChapter;
+                  setArchiveChapter(activeChapter);
+                  setChapterPalette(activeChapter);
+                }
+                setChapterNumber(activeChapter);
+                progressFill.style.transform = "scaleY(" + self.progress + ")";
+              }
+            }
+          });
+
+
+          // Four chapters, each with its own local zoom range. A transition is a
+          // reversible portal: the next image appears compactly under the cursor,
+          // unfolds into the frame, then becomes the next world to explore.
+          // The zoom-in retains its original depth. The return is a separate,
+          // longer camera move that stays active throughout the complete handoff.
+
+          chapterGroups.forEach((elements, index) => {
+            gsap.set(elements, { autoAlpha:index === 0 ? 1 : 0 });
+          });
+          setChapterPalette(0);
+          chapterGroups.forEach((elements, index) => {
+            elements.forEach((element) => {
+              if (element.classList.contains("chapter-copy")) {
+                element.style.zIndex = "4";
+                element.style.pointerEvents = "none";
+              }
+            });
+            const start = getChapterStart(index);
+            if (index > 0) {
+              const copyHandoffAt = start + 2.55;
+              // Both chapter groups fade on the same beat, eliminating the
+              // long period where outgoing and incoming captions overlap.
+              sequence.to(chapterGroups[index - 1], {
+                autoAlpha:0, duration:1.9, ease:"sine.inOut", stagger:.025
+              }, copyHandoffAt);
+              sequence.to(elements, {
+                autoAlpha:1, duration:1.9, ease:"sine.inOut", stagger:.025
+              }, copyHandoffAt);
+            } else {
+              sequence.to(elements, {
+                autoAlpha:1, duration:1.28, ease:"sine.inOut", stagger:.025
+              }, 0);
+            }
+            if (index === 0) sequence.set(elements, { autoAlpha:1 }, 0);
+          });
+          // Every word belongs to its artwork and inherits the same camera move.
+
+
+          // Begin with the first image fully framed and ready to explore.
+          sequence.set(uniforms.uFrom, { value: 0 }, 0);
+          sequence.set(uniforms.uTo, { value: 0 }, 0);
+          sequence.set(uniforms.uProgress, { value: 0 }, 0);
+          sequence.set(uniforms.uPortal, { value: 1 }, 0);
+          sequence.set(uniforms.uZoom, { value: 1 }, 0);
+
+          for (let index = 0; index < 3; index += 1) {
+            const chapterAt = index * chapterDuration;
+            const portalAt = chapterAt + chapterTransitionOffset;
+            const nextAt = chapterAt + chapterDuration;
+            const zoomOutAt = nextAt - zoomOutDuration;
+
+            // Explore the current image. Reversing this portion zooms back out
+            // to the complete current image, not to the opening image.
+            sequence.to(uniforms.uZoom, {
+              value: chapterZoom,
+              duration: zoomInDuration,
+              ease: "sine.inOut"
+            }, index === 0 ? chapterAt + 0.08 : chapterAt);
+
+            // Begin the return just after the image reaches its zoomed pose.
+            // This camera move continues across the portal and finishes only
+            // after the incoming image is fully established.
+            sequence.to(uniforms.uZoom, {
+              value: 1,
+              duration: zoomOutDuration,
+              ease: "sine.inOut"
+            }, zoomOutAt);
+
+            // Artwork retains its subtle spatial route; editorial copy stays
+            // anchored and cross-fades independently without flying across the frame.
+            const spatialRoutes = [[-0.075,0.035],[0.075,-0.045],[-0.055,-0.06],[0.065,0.04]];
+            const [routeX, routeY] = spatialRoutes[index];
+            sequence.to(motion, {
+              travelX:routeX, travelY:routeY, duration:2.75, ease:"power2.inOut"
+            }, portalAt + 0.08);
+            sequence.to(motion, {
+              travelX:0, travelY:0, duration:2.55, ease:"power2.inOut"
+            }, portalAt + 1.78);
+
+            sequence.to(motion, {
+              tiltX: index % 2 === 0 ? 0.052 : -0.048,
+              tiltY: index % 2 === 0 ? -0.072 : 0.068,
+              roll: index % 2 === 0 ? -0.011 : 0.011,
+              duration: 3.5,
+              ease: "sine.inOut"
+            }, chapterAt + 0.12);
+
+            // Open the next image as a cursor-anchored miniature portal.
+            sequence.set(uniforms.uFrom, { value: index }, portalAt);
+            sequence.set(uniforms.uTo, { value: index + 1 }, portalAt);
+            sequence.set(uniforms.uProgress, { value: 0 }, portalAt);
+            sequence.set(uniforms.uPortal, { value: 0 }, portalAt);
+
+            // Phase one: resolve the incoming image into a compact formation
+            // whose centre is the live cursor position. Keep the cursor itself
+            // independent; only the image's portal origin is cursor-anchored.
+            sequence.to(uniforms.uProgress, {
+              value: 1,
+              duration: 5.15,
+              ease: "sine.inOut"
+            }, portalAt);
+
+            // Phase two: after the new image has gathered beneath the cursor,
+            // unfold it outward from that exact point into its full frame.
+            sequence.to(uniforms.uPortal, {
+              value: 1,
+              duration: 5.7,
+              ease: "sine.inOut"
+            }, portalAt + 0.78);
+
+            // The new image now owns the scene at its own full-frame scale.
+            // This reset is hidden inside the portal handoff and is reversible.
+            sequence.set(uniforms.uFrom, { value: index + 1 }, nextAt);
+            sequence.set(uniforms.uTo, { value: index + 1 }, nextAt);
+            sequence.set(uniforms.uProgress, { value: 0 }, nextAt);
+            sequence.set(uniforms.uImageProgress, { value: 0 }, nextAt);
+            // Zoom already reaches its neutral value before the chapter boundary.
+
+          }
+
+          // The final chapter has a deliberate local exit: scroll back to its
+          // complete image before leaving the pinned world.
+          const finalChapterAt = 3 * chapterDuration;
+          sequence.to(uniforms.uZoom, {
+            value: chapterZoom,
+            duration: zoomInDuration,
+            ease: "sine.inOut"
+          }, finalChapterAt);
+
+          const finalZoomOutAt = finalChapterAt + chapterDuration - zoomOutDuration;
+          sequence.to(uniforms.uZoom, {
+            value: 1,
+            duration: zoomOutDuration,
+            ease: "sine.inOut"
+          }, finalZoomOutAt);
+
+          // Let the final camera pose settle over the same slow return rather
+          // than snapping the tilt independently from the zoom.
+          sequence.to(motion, {
+            tiltX: 0,
+            tiltY: 0,
+            roll: 0,
+            duration: zoomOutDuration,
+            ease: "sine.inOut"
+          }, finalZoomOutAt);
+
+          // Native browser scrolling is the single source of truth for ScrollTrigger.
+          // A second smooth-scroll loop can lag behind touch and wheel input.
+          ScrollTrigger.config({ ignoreMobileResize:true, limitCallbacks:true });
+          experienceTrigger = sequence.scrollTrigger;
+
+          window.addEventListener("load", () => {
+            requestAnimationFrame(() => {
+              ScrollTrigger.refresh();
+              const deepLink = location.hash.match(/^#work-(0[1-4])$/);
+              if (deepLink) goToChapter(Number(deepLink[1]) - 1);
+            });
+          }, { once:true });
+        }
+
+        document.body.classList.add("ready");
+        window.addEventListener("pagehide", (event) => {
+          persistExperienceState(true);
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+          // A page entering the back-forward cache is paused, not destroyed.
+          // Keep its WebGL resources and visibility handler intact for restore.
+          if (event.persisted) return;
+          document.removeEventListener("visibilitychange", handleVisibilityChange);
+          textures.forEach((texture) => texture.dispose());
+          geometry.dispose();
+          material.dispose();
+          renderer.dispose();
+        });
+        window.addEventListener("pageshow", (event) => {
+          if (event.persisted) startRenderLoop();
+        });
+      } catch (error) {
+        console.error("Particle scene unavailable:", error);
+        document.body.classList.add("fallback");
+      }
+    }
   </script>
 </body>
 </html>
