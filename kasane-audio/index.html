@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <title>KASANE — Acoustic Form</title>
-  <meta name="description" content="KASANE — an immersive study of headphone design, acoustic architecture and considered listening.">
-  <meta name="theme-color" content="#07162e">
-  <meta property="og:title" content="KASANE — Acoustic Form">
-  <meta property="og:description" content="A single portrait transformed through an interactive 3D particle study of sound and headphone construction.">
+  <title>KASANE — Interactive Visual Archive</title>
+  <meta name="description" content="Explore KASANE, an interactive visual archive of four image studies. Move through layered worlds, inspect their forms and discover the stories behind each work.">
+  <meta name="theme-color" content="#050505">
+  <meta property="og:title" content="KASANE — Interactive Visual Archive">
+  <meta property="og:description" content="Four image studies exploring form, light and memory through an interactive particle world.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505' stroke='%23c98d65' stroke-opacity='.65'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='serif' font-size='43' fill='%23f4f1e9'%3E%E3%81%AD%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -855,56 +855,18 @@
       .jp-note-popover::after { inset:-5px; }
     }
 
-  /* KASANE AUDIO EDITION — one portrait, four aligned acoustic annotations. */
-    .edition { letter-spacing:.16em; } #image-world { width:min(88vw,82vh * 1.67); }
-    .chapter-copy { width:min(30%,340px); bottom:2% !important; }
-    .chapter-copy .chapter-title { font-size:clamp(25px,3.2vw,41px); max-width:13ch; }
-    .chapter-description { max-width:34ch; }
-    .world-kanji { font-size:clamp(16px,1.7vw,22px); line-height:1.9; }
-    .world-whisper { font-size:9px; line-height:1.8; } .world-poem { font-size:clamp(9px,.95vw,12px); line-height:2; }
-    .world-coordinate { font-size:7px; line-height:1.8; }
-    @media(min-width:701px){.chapter-copy[data-chapter="0"],.chapter-copy[data-chapter="2"]{left:-2%;right:auto;text-align:left}.chapter-copy[data-chapter="1"],.chapter-copy[data-chapter="3"]{left:auto;right:-2%;text-align:right}.chapter-copy[data-chapter="1"] .chapter-title,.chapter-copy[data-chapter="3"] .chapter-title{margin-left:auto}}
-    @media(max-width:700px){#image-world{width:96vw}.world-kanji,.world-whisper{display:block!important;font-size:8px!important;line-height:1.55!important;opacity:.9;max-width:30%!important}.chapter-copy{top:-40%!important;bottom:auto!important;width:86%!important}.chapter-copy .chapter-title{max-width:18ch;font-size:clamp(20px,5.2vw,27px)}.chapter-description{display:block!important;font-size:8px;max-width:34ch}.world-kanji{top:12%!important;left:auto!important;right:-1%!important}.world-whisper{left:-1%!important;right:auto!important;top:58%!important;text-align:left!important}.world-poem,.world-coordinate{display:none!important}}
-  
-    /* Explicit per-chapter placements: keep feature annotations outside the face silhouette. */
-    @media (min-width:701px) {
-      .chapter-copy[data-chapter="0"] { left:-2% !important; right:auto !important; top:auto !important; bottom:1% !important; width:31% !important; text-align:left !important; }
-      .chapter-copy[data-chapter="1"] { left:auto !important; right:-2% !important; top:auto !important; bottom:1% !important; width:31% !important; text-align:right !important; }
-      .chapter-copy[data-chapter="2"] { left:-2% !important; right:auto !important; top:-2% !important; bottom:auto !important; width:34% !important; text-align:left !important; }
-      .chapter-copy[data-chapter="3"] { left:auto !important; right:-2% !important; top:-2% !important; bottom:auto !important; width:34% !important; text-align:right !important; }
-      .chapter-copy[data-chapter="1"] .chapter-title,.chapter-copy[data-chapter="3"] .chapter-title { margin-left:auto !important; }
-      .world-kanji[data-chapter="0"],.world-kanji[data-chapter="2"] { left:auto !important; right:-1% !important; top:12% !important; }
-      .world-kanji[data-chapter="1"],.world-kanji[data-chapter="3"] { left:-1% !important; right:auto !important; top:12% !important; }
-      .world-whisper[data-chapter="0"],.world-whisper[data-chapter="2"] { left:auto !important; right:-1% !important; top:auto !important; bottom:22% !important; }
-      .world-whisper[data-chapter="1"],.world-whisper[data-chapter="3"] { left:-1% !important; right:auto !important; top:auto !important; bottom:22% !important; text-align:left !important; }
-      .world-poem[data-chapter="0"],.world-poem[data-chapter="2"] { left:38% !important; right:auto !important; top:-2% !important; bottom:auto !important; }
-      .world-poem[data-chapter="1"],.world-poem[data-chapter="3"] { left:auto !important; right:18% !important; top:-2% !important; bottom:auto !important; }
-    }
-
-  /* Four source images: match the editorial annotations to each composition and palette. */
-    :root { --accent:#287DFA; --accent-soft:rgba(40,125,250,.2); }
-    .world-kanji,.chapter-jp,.world-whisper strong,.world-poem { letter-spacing:.08em; }
-    .world-kanji { font-size:clamp(15px,1.45vw,20px); }
-    .world-poem { font-size:clamp(9px,.85vw,11px); max-width:18ch; }
-    .world-coordinate { letter-spacing:.12em; }
-    @media (max-width:700px) {
-      .world-kanji,.world-whisper { display:block !important; font-size:8px !important; line-height:1.5 !important; max-width:29% !important; }
-      .world-kanji { left:auto !important; right:-1% !important; top:14% !important; }
-      .world-whisper { left:-1% !important; right:auto !important; top:auto !important; bottom:20% !important; text-align:left !important; }
-      .world-poem,.world-coordinate { display:none !important; }
-    }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"></script>
   </head>
 <body>
   <div id="custom-cursor" aria-hidden="true"><span class="cursor-orbit"></span><span class="cursor-core"></span></div>
-  <main id="experience" aria-label="KASANE headphone and acoustic design experience">
+  <main id="experience" aria-label="A sequence of transforming images">
     <canvas id="particles" aria-hidden="true"></canvas>
-    <img id="still" src="/media/01-over-ear-headphones.png" alt="KASANE over-ear headphones in a blue-lit portrait">
-    <div class="editorial-world" aria-label="KASANE headphone design experience">
-      <div class="brand-lockup"><span class="brand-mark" aria-label="ne">ね</span><span class="brand-name">KASA<span class="brand-colon">:</span><span class="brand-ne">NE</span> <span class="brand-sub">/ ACOUSTIC OBJECT 01</span></span></div>
-      <div class="edition">ACOUSTIC OBJECT 01<span>FORM / FIT / FREQUENCY</span></div>
+    <img id="still" src="https://raw.githubusercontent.com/developwithraman-bot/projects/main/ElevenLabs_image_seedream-5-5_make%20her%20wear%20h_2026-12-07T16_45_32.png" alt="">
+    <div class="editorial-world" aria-label="KASANE interactive visual archive">
+      <div class="brand-lockup"><span class="brand-mark" aria-label="ne">ね</span><span class="brand-name">KASA<span class="brand-colon">:</span><span class="brand-ne">NE</span> <span class="brand-sub">/ INTERACTIVE VISUAL ARCHIVE</span></span></div>
+      <div class="edition">FOUR VISUAL STUDIES<span>FORM / LIGHT / MEMORY</span></div>
       <div class="particle-stat" id="particle-stat" aria-label="Particle field count" aria-hidden="true">
         <span class="particle-stat-mark" aria-hidden="true"></span>
         <strong class="particle-stat-value" id="particle-count">—</strong>
@@ -914,34 +876,63 @@
         <img id="photo-state" alt="" decoding="async" draggable="false">
         <img id="photo-incoming" alt="" decoding="async" draggable="false">
         <div class="chapter-copy" data-chapter="0">
-          <div class="chapter-kicker">01 / OVER-EAR LISTENING</div><div class="chapter-jp">密閉型</div><div class="chapter-title">A quieter world, built around you</div><div class="chapter-description">A sculpted over-ear fit surrounds the ear with soft isolation and a stable seal, creating a focused listening space without distracting from the moment.</div>
+          <div class="chapter-kicker">01 / BLUE STUDY</div>
+          <div class="chapter-jp">風の声を、聴く。</div>
+          <div class="chapter-title">Listen to the voice of the wind</div>
+          <div class="chapter-description">A quiet spirit of blue drifts through the hush. Even the smallest breeze carries a story.</div>
         </div>
-        <div class="world-kanji" data-chapter="0">装着感</div><div class="world-whisper" data-chapter="0"><strong>イヤーパッド</strong>Soft contact<br>around the ear.</div><div class="world-poem" data-chapter="0">音を包む</div><div class="world-coordinate" data-chapter="0">01 / OVER-EAR DESIGN</div>
+        <div class="world-kanji" data-chapter="0">青い夢<br>静かな森</div>
+        <div class="world-whisper" data-chapter="0"><strong>風の記憶</strong>Where the sky rests<br>and the quiet begins.</div>
+        <div class="world-poem" data-chapter="0">木漏れ日の中に<br>小さな奇跡が眠る</div>
+        <div class="world-coordinate" data-chapter="0">FIELD NOTE 001<br>THE BLUE HOUR / 風景</div>
+
         <div class="chapter-copy" data-chapter="1">
-          <div class="chapter-kicker">02 / WIRED IN-EAR</div><div class="chapter-jp">有線</div><div class="chapter-title">Precision, closer to the ear</div><div class="chapter-description">A compact earpiece places its driver close to the ear canal, while a direct wired connection keeps the listening chain simple and immediate.</div>
+          <div class="chapter-kicker">02 / AMBER STUDY</div>
+          <div class="chapter-jp">夕暮れは、夢の入口。</div>
+          <div class="chapter-title">Dusk is the doorway to a dream</div>
+          <div class="chapter-description">A little warmth remains in the fading light, like a half-remembered summer evening.</div>
         </div>
-        <div class="world-kanji" data-chapter="1">小型ドライバー</div><div class="world-whisper" data-chapter="1"><strong>ケーブル</strong>A direct signal<br>path to the earpiece.</div><div class="world-poem" data-chapter="1">耳元に届く</div><div class="world-coordinate" data-chapter="1">02 / WIRED IN-EAR</div>
+        <div class="world-kanji" data-chapter="1">夕焼け<br>遠い夏</div>
+        <div class="world-whisper" data-chapter="1"><strong>光のかけら</strong>Golden dust<br>in a sleeping world.</div>
+        <div class="world-poem" data-chapter="1">帰り道の空に<br>昨日の夢が浮かぶ</div>
+        <div class="world-coordinate" data-chapter="1">FIELD NOTE 002<br>AMBER HOUR / 記憶</div>
+
         <div class="chapter-copy" data-chapter="2">
-          <div class="chapter-kicker">03 / LOUDSPEAKER SYSTEM</div><div class="chapter-jp">スピーカー</div><div class="chapter-title">Sound takes physical shape</div><div class="chapter-description">A loudspeaker driver moves air through a larger diaphragm and suspension, giving music its presence, impact and room-filling scale.</div>
+          <div class="chapter-kicker">03 / VERMILION STUDY</div>
+          <div class="chapter-jp">心に、小さな灯を。</div>
+          <div class="chapter-title">Keep a small light in your heart</div>
+          <div class="chapter-description">A bright wandering presence crosses the dark, leaving a trail of warmth and wonder.</div>
         </div>
-        <div class="world-kanji" data-chapter="2">ウーファー</div><div class="world-whisper" data-chapter="2"><strong>振動板</strong>Air movement<br>becomes sound.</div><div class="world-poem" data-chapter="2">空気を動かす</div><div class="world-coordinate" data-chapter="2">03 / RED SPEAKER STUDY</div>
+        <div class="world-kanji" data-chapter="2">朱の風<br>命の灯</div>
+        <div class="world-whisper" data-chapter="2"><strong>小さな冒険</strong>Follow the glow<br>beyond the familiar.</div>
+        <div class="world-poem" data-chapter="2">知らない道の先に<br>新しい空が待っている</div>
+        <div class="world-coordinate" data-chapter="2">FIELD NOTE 003<br>VERMILION PATH / 旅</div>
+
         <div class="chapter-copy" data-chapter="3">
-          <div class="chapter-kicker">04 / DRIVER CONSTRUCTION</div><div class="chapter-jp">内部構造</div><div class="chapter-title">Every layer has a purpose</div><div class="chapter-description">The cone, surround, voice coil, magnet and frame work as one moving system. Material and geometry shape how efficiently an electrical signal becomes sound.</div>
+          <div class="chapter-kicker">04 / ORBITAL STUDY</div>
+          <div class="chapter-jp">静寂の軌道</div>
+          <div class="chapter-title">A Form in Quiet Motion</div>
+          <div class="chapter-description">A sculptural form drifts through a field of light, where balance and motion become one quiet gesture.</div>
         </div>
-        <div class="world-kanji" data-chapter="3">ボイスコイル</div><div class="world-whisper" data-chapter="3"><strong>磁気回路</strong>Force, control<br>and movement.</div><div class="world-poem" data-chapter="3">動きを音へ</div><div class="world-coordinate" data-chapter="3">04 / EXPLODED DRIVER</div><div class="side-note"><b>重ね</b> &nbsp; LAYERS / SOUND IN FORM</div>
-        <div class="chapter-index" aria-label="Overall scroll progress">
+        <div class="world-kanji" data-chapter="3">青の余白<br>静かな軌道</div>
+        <div class="world-whisper" data-chapter="3"><strong>青の余韻</strong>Stillness holds<br>its own gravity.</div>
+        <div class="world-poem" data-chapter="3">夜空の向こうに<br>まだ見ぬ世界がある</div>
+        <div class="world-coordinate" data-chapter="3">FIELD NOTE 004<br>COBALT STUDY / 青</div>
+        <div class="side-note"><b>重ね</b> &nbsp; LAYERS / 余韻</div>
+      </div>
+      <div class="chapter-index" aria-label="Overall scroll progress">
         <strong id="chapter-number">01</strong>
         <i class="chapter-progress-track" aria-hidden="true"><span id="chapter-progress-fill"></span></i>
         <span class="chapter-index-total">04</span>
       </div>
       <div class="scroll-hint" aria-hidden="true"><span>SCROLL TO TRANSFORM</span></div>
-      <nav class="scene-rail" id="scene-rail" aria-label="Select an acoustic component">
-        <button type="button" data-go-chapter="0" aria-label="Driver architecture" aria-current="step">01</button>
-        <button type="button" data-go-chapter="1" aria-label="Diaphragm">02</button>
-        <button type="button" data-go-chapter="2" aria-label="Acoustic chamber">03</button>
-        <button type="button" data-go-chapter="3" aria-label="Ear pads and fit">04</button>
+      <nav class="scene-rail" id="scene-rail" aria-label="Select an artwork">
+        <button type="button" data-go-chapter="0" aria-label="Open artwork one" aria-current="step">01</button>
+        <button type="button" data-go-chapter="1" aria-label="Open artwork two">02</button>
+        <button type="button" data-go-chapter="2" aria-label="Open artwork three">03</button>
+        <button type="button" data-go-chapter="3" aria-label="Open artwork four">04</button>
       </nav>
-      <button class="archive-toggle" id="archive-toggle" type="button" aria-expanded="false" aria-controls="archive-panel">SOUND NOTES +</button>
+      <button class="archive-toggle" id="archive-toggle" type="button" aria-expanded="false" aria-controls="archive-panel">FIELD NOTES +</button>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">☼</button>
       <div class="explore-controls" aria-label="Artwork and appearance controls">
         <button class="zoom-symbol" id="zoom-out" type="button" aria-label="Zoom out">−</button>
@@ -955,15 +946,15 @@
         <button class="tilt-toggle" id="tilt-toggle" type="button" aria-label="Enable phone motion perspective" aria-pressed="false" title="Phone motion perspective">TILT</button>
       </div>
       <aside class="archive-panel" id="archive-panel" role="dialog" aria-modal="false" aria-labelledby="archive-panel-title" aria-hidden="true" data-open="false">
-        <div class="archive-panel-head"><span>KASANE / ACOUSTIC SYSTEM</span><button class="archive-close" id="archive-close" type="button" aria-label="Close field notes">×</button></div>
-        <h2 id="archive-panel-title">The Sound Architecture</h2>
-        <div class="archive-jp" id="archive-panel-jp">音響 · 精密な設計</div>
-        <p id="archive-panel-copy">Explore the components that shape the KASANE listening experience.</p>
+        <div class="archive-panel-head"><span>KASANE / FIELD ARCHIVE</span><button class="archive-close" id="archive-close" type="button" aria-label="Close field notes">×</button></div>
+        <h2 id="archive-panel-title">The Quiet Between</h2>
+        <div class="archive-jp" id="archive-panel-jp">青い夢 · 静かな森</div>
+        <p id="archive-panel-copy">A study in stillness. Blue tones and softened edges hold a quiet space where the smallest movement becomes visible.</p>
         <div class="archive-meta"><span id="archive-panel-meta">01 / BLUE STUDY</span><span>INTERACTIVE EDITION</span></div>
         <button class="archive-share" id="share-scene" type="button">COPY THIS SCENE LINK ↗</button><span id="archive-status" aria-live="polite"></span>
       </aside>
       <aside class="jp-note-popover" id="jp-note-popover" aria-hidden="true" role="status" aria-live="polite" data-open="false">
-        <span class="jp-note-kicker">KASANE / COMPONENT NOTE</span>
+        <span class="jp-note-kicker">KASANE / LANGUAGE NOTE</span>
         <h3 class="jp-note-title" id="jp-note-title"></h3>
         <p class="jp-note-meaning" id="jp-note-meaning"></p>
       </aside>
@@ -974,8 +965,8 @@
   <script type="module">
     import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
 
-    const experienceStorageKey = "kasane-audio:experience:v1";
-    const themeStorageKey = "kasane-audio:theme:v1";
+    const experienceStorageKey = "kasane:experience:v3";
+    const themeStorageKey = "kasane:theme:v1";
     let activeTheme = (() => {
       try { return localStorage.getItem(themeStorageKey) === "light" ? "light" : "dark"; }
       catch { return "dark"; }
@@ -1073,22 +1064,21 @@
     const jpNoteTitle = document.querySelector("#jp-note-title");
     const jpNoteMeaning = document.querySelector("#jp-note-meaning");
     const jpMeanings = new Map([
-      ["密閉型","A closed-back enclosure helps contain the driver output and shape passive isolation."],
-      ["装着感","Headband tension and cup geometry distribute the headphone weight for a stable fit."],
-      ["イヤーパッド","Soft, cushioned pads sit around the ear. Their depth and seal influence comfort, isolation and low-frequency consistency."],
-      ["音を包む","An over-ear design creates a listening space around the ear rather than inside it."],
-      ["有線","A wired connection carries the audio signal directly to the earpiece without a wireless link."],
-      ["小型ドライバー","A miniature transducer converts the electrical signal into diaphragm movement close to the ear canal."],
-      ["ケーブル","The cable carries the signal from the source to each earpiece. Its strain relief protects the connection where the wire meets the housing."],
-      ["耳元に届く","The in-ear format places the sound source close to the listener, allowing a compact acoustic system."],
-      ["スピーカー","A loudspeaker converts electrical energy into sound by moving air with a diaphragm."],
-      ["ウーファー","The woofer is designed to reproduce lower frequencies. Its cone and suspension move a larger volume of air for bass and weight."],
-      ["振動板","The diaphragm is the moving surface that pushes and pulls air. Its stiffness, mass and shape influence response and tonal character."],
-      ["空気を動かす","A speaker makes sound by creating pressure changes in the air around it."],
-      ["内部構造","A driver is a coordinated assembly: moving parts, magnetic parts and a rigid frame each have a distinct role."],
-      ["ボイスコイル","The voice coil sits in the magnetic gap. Current through the coil produces force that drives the diaphragm forward and back."],
-      ["磁気回路","The magnet and pole pieces concentrate magnetic flux in the gap where the voice coil moves."],
-      ["動きを音へ","The motor assembly turns an electrical signal into controlled mechanical movement and acoustic output."]
+      ["風の声を、聴く。","Listen to the voice of the wind."],
+      ["風の記憶","Memory of the wind."],
+      ["青い夢 静かな森","Blue dreams, quiet forest."],
+      ["木漏れ日の中に 小さな奇跡が眠る","A small miracle sleeps in the dappled light."],
+      ["夕暮れは、夢の入口。","Dusk is the doorway to dreams."],
+      ["夕焼け 遠い夏","Sunset, distant summer."],
+      ["帰り道の空に 昨日の夢が浮かぶ","Yesterday’s dream floats in the evening sky."],
+      ["心に、小さな灯を。","A little light within the heart."],
+      ["朱の風 命の灯","Vermilion wind, a living flame."],
+      ["知らない道の先に 新しい空が待っている","A new sky waits beyond the unfamiliar path."],
+      ["静寂の軌道","The orbit of silence."],
+      ["青の余白 静かな軌道","Blue space, quiet orbit."],
+      ["青の余韻","The afterglow of blue."],
+      ["夜空の向こうに まだ見ぬ世界がある","A world yet unseen lies beyond the night sky."],
+      ["青い夢 · 静かな森","Blue dreams · quiet forest."]
     ]);
     let jpNoteFrame = 0;
     function closeJapaneseNote() {
@@ -1528,37 +1518,6 @@
           }, undefined, reject);
         })));
 
-        // Sample each source image once and derive its editorial accent from
-        // its dominant chromatic pixels. If a browser blocks canvas sampling,
-        // retain a restrained per-image fallback rather than failing the scene.
-        const imageAccentFallbacks = ["#91a8bd", "#8ba9b5", "#c87959", "#aeb8c4"];
-        const imageAccentColors = textures.map((texture, index) => {
-          try {
-            const source = texture.image;
-            const sample = document.createElement("canvas");
-            sample.width = 36;
-            sample.height = 36;
-            const context = sample.getContext("2d", { willReadFrequently:true });
-            context.drawImage(source, 0, 0, 36, 36);
-            const pixels = context.getImageData(0, 0, 36, 36).data;
-            const buckets = new Map();
-            for (let i = 0; i < pixels.length; i += 16) {
-              const red = pixels[i], green = pixels[i + 1], blue = pixels[i + 2];
-              const max = Math.max(red, green, blue), min = Math.min(red, green, blue);
-              const saturation = max === 0 ? 0 : (max - min) / max;
-              if (max < 42 || (max > 238 && saturation < 0.16) || saturation < 0.18) continue;
-              const key = [red >> 4, green >> 4, blue >> 4].join(",");
-              buckets.set(key, (buckets.get(key) || 0) + saturation);
-            }
-            const winner = [...buckets.entries()].sort((a,b) => b[1] - a[1])[0];
-            if (!winner) return imageAccentFallbacks[index];
-            const rgb = winner[0].split(",").map((value) => Math.min(255, (Number(value) * 16) + 8));
-            return "#" + rgb.map((value) => value.toString(16).padStart(2,"0")).join("");
-          } catch {
-            return imageAccentFallbacks[index];
-          }
-        });
-
         [uniforms.uTex0, uniforms.uTex1, uniforms.uTex2, uniforms.uTex3].forEach((uniform, index) => {
           uniform.value = textures[index];
         });
@@ -1788,9 +1747,9 @@
         }
         const clock = new THREE.Clock();
         const touchPointers = new Map();
-        const renderModeState = { blend: 1 };
-        let renderModeTarget = 1;
-        let renderMode = "solid";
+        const renderModeState = { blend: 0 };
+        let renderModeTarget = 0;
+        let renderMode = "particles";
         const particleModeButton = document.querySelector("#mode-particles");
         const solidModeButton = document.querySelector("#mode-solid");
         function setRenderMode(mode) {
@@ -1802,9 +1761,6 @@
           solidModeButton.setAttribute("aria-pressed", String(nextMode === "solid"));
           startRenderLoop();
         }
-        document.body.dataset.renderMode = "solid";
-        particleModeButton.setAttribute("aria-pressed", "false");
-        solidModeButton.setAttribute("aria-pressed", "true");
         particleModeButton.addEventListener("click", () => setRenderMode("particles"));
         solidModeButton.addEventListener("click", () => setRenderMode("solid"));
         let pinchStart = null;
@@ -2184,34 +2140,37 @@
           // direction reproduces the same composition.
           const chapterLayouts = [
             {
-              ".chapter-copy": { left:"-1.5%", right:"auto", top:"auto", bottom:"-2%", width:"36%", textAlign:"left" },
-              ".world-kanji": { left:"-1.5%", right:"auto", top:"12%", bottom:"auto" },
-              ".world-whisper": { left:"auto", right:"-1.5%", top:"14%", bottom:"auto", width:"24%", textAlign:"right" },
-              ".world-poem": { left:"40%", right:"auto", top:"-2%", bottom:"auto", maxWidth:"18%" },
+              ".chapter-copy": { left:"-1.5%", right:"auto", top:"auto", bottom:"-2%", width:"42%", textAlign:"left" },
+              ".world-kanji": { left:"-1.5%", right:"auto", top:"10%", bottom:"auto" },
+              ".world-whisper": { left:"auto", right:"-1.5%", top:"13%", bottom:"auto", width:"27%", textAlign:"right" },
+              ".world-poem": { left:"48%", right:"auto", top:"-1.5%", bottom:"auto", maxWidth:"25%" },
               ".world-coordinate": { left:"auto", right:"-1.5%", top:"auto", bottom:"-2%", textAlign:"right" }
             },
             {
-              ".chapter-copy": { left:"auto", right:"-1.5%", top:"auto", bottom:"-2%", width:"36%", textAlign:"right" },
-              ".world-kanji": { left:"-1.5%", right:"auto", top:"12%", bottom:"auto" },
-              ".world-whisper": { left:"auto", right:"-1.5%", top:"18%", bottom:"auto", width:"24%", textAlign:"right" },
-              ".world-poem": { left:"38%", right:"auto", top:"auto", bottom:"-2%", maxWidth:"18%" },
+              ".chapter-copy": { left:"auto", right:"-1.5%", top:"auto", bottom:"-2%", width:"43%", textAlign:"right" },
+              ".world-kanji": { left:"auto", right:"-1.5%", top:"12%", bottom:"auto" },
+              ".world-whisper": { left:"-1.5%", right:"auto", top:"17%", bottom:"auto", width:"29%", textAlign:"left" },
+              ".world-poem": { left:"15%", right:"auto", top:"auto", bottom:"-2%", maxWidth:"26%" },
               ".world-coordinate": { left:"-1.5%", right:"auto", top:"auto", bottom:"-2%", textAlign:"left" }
             },
             {
-              ".chapter-copy": { left:"-1.5%", right:"auto", top:"-2%", bottom:"auto", width:"34%", textAlign:"left" },
-              ".world-kanji": { left:"-1.5%", right:"auto", top:"auto", bottom:"24%" },
-              ".world-whisper": { left:"auto", right:"-1.5%", top:"15%", bottom:"auto", width:"24%", textAlign:"right" },
-              ".world-poem": { left:"38%", right:"auto", top:"auto", bottom:"-2%", maxWidth:"20%" },
-              ".world-coordinate": { left:"auto", right:"-1.5%", top:"auto", bottom:"-2%", textAlign:"right" }
-            },
-            {
-              ".chapter-copy": { left:"-1.5%", right:"auto", top:"auto", bottom:"-2%", width:"33%", textAlign:"left" },
+              // Let the caption straddle the artwork edge so it feels editorial,
+              // while keeping the central yin-yang image completely unobstructed.
+              ".chapter-copy": { left:"-1.5%", right:"auto", top:"-2%", bottom:"auto", width:"min(52%,620px)", textAlign:"left" },
               ".world-kanji": { left:"auto", right:"-1.5%", top:"10%", bottom:"auto" },
-              ".world-whisper": { left:"auto", right:"-1.5%", top:"auto", bottom:"20%", width:"23%", textAlign:"right" },
-              ".world-poem": { left:"auto", right:"22%", top:"-2%", bottom:"auto", maxWidth:"18%" },
+              ".world-whisper": { left:"auto", right:"-1.5%", top:"auto", bottom:"20%", width:"28%", textAlign:"right" },
+              ".world-poem": { left:"44%", right:"auto", top:"auto", bottom:"-2%", maxWidth:"28%" },
               ".world-coordinate": { left:"-1.5%", right:"auto", top:"auto", bottom:"-2%", textAlign:"left" }
+            },
+            {
+              ".chapter-copy": { left:"-1.5%", right:"auto", top:"-2%", bottom:"auto", width:"min(52%,620px)", textAlign:"left" },
+              ".world-kanji": { left:"auto", right:"-1.5%", top:"10%", bottom:"auto" },
+              ".world-whisper": { left:"auto", right:"-1.5%", top:"auto", bottom:"16%", width:"25%", textAlign:"right" },
+              ".world-poem": { left:"auto", right:"16%", top:"-1.5%", bottom:"auto", maxWidth:"24%" },
+              ".world-coordinate": { left:"auto", right:"-1.5%", top:"auto", bottom:"-2%", textAlign:"right" }
             }
-          ];          chapterGroups.forEach((elements, index) => {
+          ];
+          chapterGroups.forEach((elements, index) => {
             const layout = chapterLayouts[index];
             Object.entries(layout).forEach(([selector, styles]) => {
               const element = imageWorld.querySelector(selector + '[data-chapter="' + index + '"]');
@@ -2231,7 +2190,12 @@
           });
           const chapterNumber = document.querySelector("#chapter-number");
           const progressFill = document.querySelector("#chapter-progress-fill");
-          const chapterPaletteColors = imageAccentColors.map((color) => new THREE.Color(color));
+          const chapterPaletteColors = [
+            new THREE.Color("#91a8bd"),
+            new THREE.Color("#d5a06b"),
+            new THREE.Color("#e0784d"),
+            new THREE.Color("#aebdca")
+          ];
           const mixedChapterColor = new THREE.Color();
           const editorialWorldElement = document.querySelector(".editorial-world");
           let lastChapterAccent = "";
@@ -2285,10 +2249,10 @@
             });
           }
           const archiveWorks = [
-            { title:"Sound, worn close", jp:"装着 · 音の輪郭", meta:"01 / FORM — OVER-EAR", copy:"A listening object becomes part of the silhouette. The over-ear form surrounds the listener without losing its sense of proportion: a cushioned seal, a supported headband and a controlled acoustic space, designed to stay comfortable beyond the first track." },
-            { title:"A smaller acoustic form", jp:"小型 · 有線設計", meta:"02 / DETAIL — IN-EAR", copy:"Compact does not mean simple. A miniature transducer brings the signal close to the ear, while the housing, nozzle and cable connection each play a role in fit, isolation and reliable everyday listening." },
-            { title:"Sound enters the room", jp:"空間 · スピーカー", meta:"03 / SPACE — LOUDSPEAKER", copy:"A loudspeaker gives sound a physical presence in the room. Its driver moves air through a carefully controlled diaphragm, translating electrical energy into low-frequency weight, vocal detail and the space between notes." },
-            { title:"The driver, resolved", jp:"磁気回路 · 振動板", meta:"04 / MECHANISM — DRIVER", copy:"At the centre of every transducer is a precise mechanical exchange: current passes through the voice coil, the magnetic gap produces force, and the diaphragm moves air. The suspension keeps that movement stable and repeatable." }
+            { title:"The Quiet Between", jp:"青い夢 · 静かな森", meta:"01 / BLUE STUDY", copy:"A study in stillness. Blue tones and softened edges hold a quiet space where the smallest movement becomes visible." },
+            { title:"A Memory of Summer", jp:"夕焼け · 遠い夏", meta:"02 / AMBER STUDY", copy:"An amber recollection of late summer. Warm light lingers at the edge of the frame, turning an ordinary moment into something remembered." },
+            { title:"The Unfamiliar Path", jp:"朱の風 · 命の灯", meta:"03 / VERMILION STUDY", copy:"A vivid passage through the unknown. Vermilion accents suggest curiosity, motion and the courage to follow a new direction." },
+            { title:"A Form in Quiet Motion", jp:"静寂の軌道", meta:"04 / ORBITAL STUDY", copy:"A sculptural form drifts through a field of light, where balance and motion become one quiet gesture." }
           ];
           let activeChapter = 0;
           const archivePanel = document.querySelector("#archive-panel");
@@ -2357,36 +2321,32 @@
           document.querySelector("#zoom-in").addEventListener("click", () => setZoomBy(0.35));
           document.querySelector("#zoom-out").addEventListener("click", () => setZoomBy(-0.35));
           function recenterArtwork() {
-            // Recenter only the user's inspection transform. The chapter zoom is
-            // owned by the scroll timeline and must never be counter-animated here.
-            gsap.killTweensOf(gestureZoom);
-            gsap.killTweensOf(pointer, "panX,panY");
             pointer.dragging = false;
             panActive = false;
-            pinchStart = null;
+            // Neutralize both the gesture zoom and any chapter camera zoom.
+            // The gesture factor eases toward the reciprocal base zoom so the
+            // combined shader zoom returns to exactly 1 without fighting ScrollTrigger.
+            const baseZoom = Math.max(1, uniforms.uZoom.value);
+            const fullFrameGestureZoom = 1 / baseZoom;
+            // Ease the zoom target itself as well as the renderer's damped value.
+            // This makes recenter visibly travel back to 1.0× instead of only
+            // changing the pan position or snapping the zoom readout.
+            gsap.to(gestureZoom, {
+              target:fullFrameGestureZoom, duration:1.55, ease:"power2.inOut",
+              overwrite:true,
+              onUpdate:() => { updateZoomReadout(); startRenderLoop(); }
+            });
             pointer.smoothVelocityX = 0;
             pointer.smoothVelocityY = 0;
             pointer.velocityX = 0;
             pointer.velocityY = 0;
-            pointer.panX = 0;
-            pointer.panY = 0;
-            gestureZoom.value = 1;
-            gestureZoom.target = 1;
-            pointer.worldX = 0;
-            pointer.worldY = 0;
-            pointer.localPositionDirty = false;
-            pointer.overCanvas = false;
+            pointer.overCanvas = true;
             pointer.lastInteraction = performance.now() / 1000;
             zoomFocusTargetX = 0.5;
             zoomFocusTargetY = 0.5;
-            uniforms.uFocusX.value = 0.5;
-            uniforms.uFocusY.value = 0.5;
-            zoomFocusActive = true;
-            uniforms.uCursorX.value = 0;
-            uniforms.uCursorY.value = 0;
+            gsap.to(pointer, { panX:0, panY:0, duration:1.6, ease:"power2.inOut", overwrite:true });
             document.body.classList.remove("image-dragging");
             updateZoomReadout();
-            persistExperienceState(true);
             startRenderLoop();
           }
           document.querySelector("#recenter-view").addEventListener("click", recenterArtwork);
