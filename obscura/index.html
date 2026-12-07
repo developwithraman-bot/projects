@@ -123,7 +123,7 @@ body[data-theme="light"] .footer{color:#707070}
 /* Optical material study */
 .material-study{position:relative;height:clamp(360px,58vw,660px);min-height:360px;overflow:hidden;border:1px solid var(--line);background:#171717;isolation:isolate;cursor:default;touch-action:pan-y}
 #material-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
-.material-fallback{position:absolute;inset:0;background:center/cover no-repeat url('/media/03.webp');filter:grayscale(1) brightness(.72);z-index:0}
+.material-fallback{position:absolute;inset:0;background:center/cover no-repeat url('/media/prismatic-portrait.png');filter:grayscale(1) brightness(.72);z-index:0}
 .material-readout,.material-caption{position:absolute;z-index:3;left:22px;right:22px;display:flex;justify-content:space-between;gap:16px;color:rgba(235,235,235,.62);font:8px var(--mono);letter-spacing:.15em;pointer-events:none}
 .material-readout{top:20px}.material-caption{bottom:18px}
 .material-crosshair{display:none!important}
@@ -150,9 +150,9 @@ body[data-theme="light"] .compare-button[aria-pressed="true"]{background:#252525
 #warp-text .lab-intro{grid-template-columns:1fr;gap:16px;padding:34px 0 28px}#warp-text .lab-intro h2{font-size:clamp(48px,8vw,104px);margin:0}#warp-text .lab-intro p{max-width:44ch;font-size:11px}
 #warp-text .material-study{height:clamp(390px,55vw,680px);border:0;background:#090909}.warp-filter-defs{position:absolute;width:0;height:0;overflow:hidden}
 .warp-type{position:absolute;z-index:3;left:50%;top:50%;width:92%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none;color:#f0f0f0;mix-blend-mode:difference;filter:url(#warp-displacement)}
-.warp-type span{font:8px var(--mono);letter-spacing:.32em;margin-bottom:14px;opacity:.8}.warp-type strong{font:500 clamp(44px,10vw,142px)/.82 var(--display);letter-spacing:-.095em;white-space:nowrap}.warp-type i{margin-top:22px;font:normal 7px var(--mono);letter-spacing:.28em;opacity:.7}
+.warp-type span{font:8px var(--mono);letter-spacing:.32em;margin-bottom:14px;opacity:.8}.warp-type strong{font:500 clamp(44px,10vw,142px)/.82 var(--display);letter-spacing:-.095em;white-space:nowrap;text-shadow:0 12px 42px rgba(0,0,0,.34)}.warp-type i{margin-top:22px;font:normal 7px var(--mono);letter-spacing:.28em;opacity:.7}
 .material-crosshair{width:clamp(70px,9vw,116px);z-index:4;box-shadow:0 0 0 7px rgba(221,221,221,.025),inset 0 0 18px rgba(221,221,221,.055)}.material-crosshair:before{height:8px;top:-4px}.material-crosshair:after{width:8px;left:-4px}.material-readout,.material-caption{z-index:5}
-#warp-text .material-controls{border-color:rgba(237,237,237,.15)}#warp-text .lab-foot{padding-bottom:0}
+#warp-text .material-controls{border-color:rgba(237,237,237,.15)}.material-controls-compare{justify-content:space-between}.fixed-refraction-label{color:var(--muted);font:8px var(--mono);letter-spacing:.14em}#warp-text .lab-foot{padding-bottom:0}
 /* Single-world gallery: architectural shell + real photographic works only. */
 .portal{background:#080808;color:#ededed}
 .portal-track{height:245vh;position:relative}
@@ -489,16 +489,13 @@ body[data-theme="light"] .gallery-detail::before{
   <div class="lab-topline"><span>INTERACTIVE STUDY / 05</span><span>LIGHT · REFRACTION · MATERIAL</span></div>
   <div class="lab-intro"><div><div class="after-label">THE MATERIAL LAB / EXPERIMENT 01</div><h2 id="lab-title">Bend the<br>light.</h2></div><p>Light changes direction when it passes through a material. Move the lens across the specimen to study how a curved surface bends the image beneath it. Adjust the refractive strength, then compare it with the untouched photograph.</p></div>
   <div class="material-study" id="material-study"><svg class="warp-filter-defs" aria-hidden="true" focusable="false"><filter id="warp-displacement"><feTurbulence type="fractalNoise" baseFrequency=".012 .035" numOctaves="2" seed="8" result="noise"><animate attributeName="baseFrequency" dur="12s" values=".012 .035;.018 .025;.012 .035" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter></svg><div class="warp-type" aria-hidden="true"><span>THE IMAGE IS</span><strong>NEVER STILL.</strong><i>LIGHT / FORM / PERCEPTION</i></div>
-   <canvas id="material-canvas" aria-label="Interactive optical refraction study. Move the lens across the photograph to distort the image."></canvas>
+   <canvas id="material-canvas" aria-label="Interactive prismatic portrait. Move the liquid lens across the image to bend light."></canvas>
    <div class="material-fallback" aria-hidden="true"></div>
-   <div class="material-readout"><span>SPECIMEN 03 / SCULPTURAL FORM</span><span id="lens-readout">REFRACTION STRENGTH · 1.24</span></div>
+   <div class="material-readout"><span>SPECIMEN 03 / PRISMATIC PORTRAIT</span><span id="lens-readout">REFRACTION STRENGTH · MAX</span></div>
    <div class="material-crosshair" id="material-crosshair"></div>
    <div class="material-caption"><span>DRAG / MOVE TO REFRACT</span><span>LOCAL LENS · REAL-TIME UV DISPLACEMENT</span></div>
   </div>
-  <div class="material-controls">
-   <label class="strength-control" for="refraction-strength"><span>REFRACTION STRENGTH</span><input id="refraction-strength" type="range" min="0.8" max="1.6" value="1.24" step="0.01"><output id="strength-value">1.24</output></label>
-   <button id="compare-material" class="compare-button" type="button" aria-pressed="false">HOLD TO COMPARE / ORIGINAL</button>
-  </div>
+  <div class="material-controls material-controls-compare"><span class="fixed-refraction-label">REFRACTION / MAXIMUM</span><button id="compare-material" class="compare-button" type="button" aria-pressed="false">HOLD TO COMPARE / ORIGINAL</button></div>
   <div class="lab-foot"><span>WHAT TO NOTICE</span><p>A convex lens magnifies and bends what sits behind it. Move slowly across an edge: the distortion is strongest where the image changes direction. Increase the strength to exaggerate the bend; compare with the original to see that the material—not the object—is changing what you perceive.</p></div>
  </section>
 <section class="portal" id="portal" aria-label="OBSCURA dark photographic runway">
@@ -1129,7 +1126,7 @@ document.addEventListener("visibilitychange",()=>{
 /* Restored optical refraction lens: renderer, pointer state and lifecycle. */
 (()=>{
  const host=document.getElementById("material-study"),materialCanvas=document.getElementById("material-canvas"),crosshair=document.getElementById("material-crosshair");
- const strength=document.getElementById("refraction-strength"),strengthValue=document.getElementById("strength-value"),readout=document.getElementById("lens-readout"),compare=document.getElementById("compare-material");
+ const readout=document.getElementById("lens-readout"),compare=document.getElementById("compare-material");
  const isCoarse=matchMedia("(pointer:coarse)").matches,reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
  let studyRenderer=null,studyScene=null,studyCamera=null,studyMaterial=null,studyMesh=null,texture=null;
  let active=false,compareOriginal=false,visible=false,raf=0;
@@ -1142,14 +1139,14 @@ document.addEventListener("visibilitychange",()=>{
   float aspect=uAspect;
   delta.x*=aspect;
   float dist=length(delta);
-  float radius=.16;
+  float radius=.225;
   float lens=1.0-smoothstep(radius*.56,radius,dist);
   vec2 direction=normalize(delta+vec2(.00001));
-  float edge=sin(dist*54.0-uTime*1.15)*.0018*lens*uActive;
-  float magnify=(1.0-smoothstep(0.0,radius,dist))*uStrength*.105*uActive;
+  float edge=sin(dist*54.0-uTime*1.15)*.0042*lens*uActive;
+  float magnify=(1.0-smoothstep(0.0,radius,dist))*uStrength*.19*uActive;
   vec2 warped=vUv-direction*vec2(magnify/aspect,magnify)+direction*vec2(edge/aspect,edge);
   warped=clamp(warped,vec2(.002),vec2(.998));
-  vec2 dispersion=direction*vec2(.0018/aspect,.0018)*lens*uActive;
+  vec2 dispersion=direction*vec2(.0042/aspect,.0042)*lens*uActive;
   vec3 color;
   color.r=texture2D(uMap,clamp(warped+dispersion,vec2(.002),vec2(.998))).r;
   color.g=texture2D(uMap,warped).g;
@@ -1157,7 +1154,7 @@ document.addEventListener("visibilitychange",()=>{
   float l=dot(color,vec3(.2126,.7152,.0722));
   color=mix(color,vec3(l),.78);
   float rim=exp(-pow((dist-radius*.82)*42.0,2.0))*lens*uActive;
-  color+=vec3(.30)*rim*.18;
+  color+=vec3(.42,.46,.52)*rim*.32;
   gl_FragColor=vec4(color,1.0);
  }`;
  function resize(){
@@ -1188,7 +1185,7 @@ document.addEventListener("visibilitychange",()=>{
   const smooth=reduced?1:.19;
   pointer.lerp(target,smooth);
   studyMaterial.uniforms.uPointer.value.copy(pointer);
-  studyMaterial.uniforms.uStrength.value=Number(strength.value)-.8;
+  studyMaterial.uniforms.uStrength.value=.8;
   studyMaterial.uniforms.uActive.value=active&&!compareOriginal?1:0;
   studyMaterial.uniforms.uTime.value=t;
   studyRenderer.render(studyScene,studyCamera);
@@ -1203,10 +1200,10 @@ document.addEventListener("visibilitychange",()=>{
    studyRenderer.setClearColor(0x171918,1);
    studyScene=new THREE.Scene();
    studyCamera=new THREE.OrthographicCamera(-1,1,1,-1,.1,10);studyCamera.position.z=2;
-   studyMaterial=new THREE.ShaderMaterial({uniforms:{uMap:{value:null},uPointer:{value:pointer},uAspect:{value:1.62},uStrength:{value:1.24-.8},uActive:{value:0},uTime:{value:0}},vertexShader:vertex,fragmentShader:fragment});
+   studyMaterial=new THREE.ShaderMaterial({uniforms:{uMap:{value:null},uPointer:{value:pointer},uAspect:{value:1.62},uStrength:{value:.8},uActive:{value:0},uTime:{value:0}},vertexShader:vertex,fragmentShader:fragment});
    studyMesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),studyMaterial);studyScene.add(studyMesh);
    const loader=new THREE.TextureLoader();
-   loader.load("/media/03.webp",tex=>{
+   loader.load("/media/prismatic-portrait.png",tex=>{
     texture=tex;texture.colorSpace=THREE.SRGBColorSpace;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.magFilter=THREE.LinearFilter;texture.generateMipmaps=true;
     studyMaterial.uniforms.uMap.value=texture;
     resize();render(0);
@@ -1223,7 +1220,7 @@ document.addEventListener("visibilitychange",()=>{
  materialCanvas.addEventListener("touchstart",e=>{const p=e.touches[0];if(p)setPointer(p)},{passive:true});
  materialCanvas.addEventListener("touchmove",e=>{const p=e.touches[0];if(p)setPointer(p)},{passive:true});
  materialCanvas.addEventListener("touchend",()=>{active=false;},{passive:true});
- strength.addEventListener("input",()=>{const value=Number(strength.value);strengthValue.value=value.toFixed(2);strengthValue.textContent=value.toFixed(2);readout.textContent="REFRACTION STRENGTH · "+value.toFixed(2);if(reduced)render(0);});
+
  compare.addEventListener("pointerdown",()=>{compareOriginal=true;compare.setAttribute("aria-pressed","true");compare.textContent="SHOW REFRACTION";if(reduced)render(0);else start();});
  const releaseCompare=()=>{compareOriginal=false;compare.setAttribute("aria-pressed","false");compare.textContent="HOLD TO COMPARE / ORIGINAL";if(reduced)render(0);else start();};
  compare.addEventListener("pointerup",releaseCompare);compare.addEventListener("pointerleave",releaseCompare);compare.addEventListener("pointercancel",releaseCompare);
