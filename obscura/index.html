@@ -735,7 +735,7 @@ document.addEventListener("visibilitychange",()=>{
   return lerp(imageZ+6.8,-73.9,finalProgress);
  }
  function focusOnArtwork(index,mesh){
-  if(!mesh||Math.abs(mesh.position.x)<.01||reduced||!window.gsap){openArtwork(index,mesh);return;}
+  if(!mesh||Math.abs(mesh.position.x)<.01||reduced||!gsap){openArtwork(index,mesh);return;}
   if(focusTween)focusTween.kill();
   const side=mesh.position.x<0?-1:1;
   focusRig={
@@ -761,7 +761,7 @@ document.addEventListener("visibilitychange",()=>{
   if(!focusActive||!focusRig)return;
   if(focusTween)focusTween.kill();
   const baseFov=coarse?78:44,targetZ=runwayCameraZ();
-  if(reduced||!window.gsap){
+  if(reduced||!gsap){
    focusActive=false;focusRig=null;focusTween=null;update(1);return;
   }
   focusTween=gsap.to(focusRig,{
@@ -779,7 +779,7 @@ document.addEventListener("visibilitychange",()=>{
   modalDescription.textContent=item.note;modalCredit.textContent=item.credit;
   modalImage.style.opacity="0";
   modal.classList.add("is-open");modal.setAttribute("aria-hidden","false");document.body.classList.add("art-modal-open");
-  if(!reduced&&window.gsap&&origin){
+  if(!reduced&&gsap&&origin){
    gsap.killTweensOf([modalBackdrop,dialog,modalImage]);
    gsap.set(modalBackdrop,{autoAlpha:0});gsap.set(dialog,{autoAlpha:1,y:12});
    const target=document.querySelector(".art-dialog-visual").getBoundingClientRect();
@@ -808,7 +808,7 @@ document.addEventListener("visibilitychange",()=>{
  function closeArtwork(){
   if(!modal.classList.contains("is-open"))return;
   const finish=()=>{modal.classList.remove("is-open");modal.setAttribute("aria-hidden","true");document.body.classList.remove("art-modal-open");modalBackdrop.style.opacity="";dialog.style.opacity="";dialog.style.transform="";returnCameraFocus();};
-  if(!reduced&&window.gsap){
+  if(!reduced&&gsap){
    gsap.killTweensOf([modalBackdrop,dialog]);
    gsap.to(dialog,{autoAlpha:0,scale:.93,filter:"blur(5px)",duration:.22,ease:"power2.in"});
    gsap.to(modalBackdrop,{autoAlpha:0,duration:.25,ease:"power1.in",onComplete:finish});
