@@ -20,9 +20,9 @@ OTOHA is a Japanese-inspired audio company concept and full-stack storefront. Th
 ## Image references
 This is a fictional brand concept. Reference photographs show third-party products and remain the property of their respective owners:
 - Skullcandy Dime wireless earbuds — https://skullcandy.ae/
-- Master & Dynamic MW65 headphones — https://www.masterdynamic.com/
-- Westone AM Pro X30 wired in-ear monitors — https://www.westone.com/
-- Portable speaker reference — https://unsplash.com/photos/red-jbl-portable-speaker-mS95of4-oV0
+- Beyerdynamic DT 900 PRO X over-ear headphone reference — https://www.editions-oreilly.fr/shop/produit/beyerdynamic-dt-900-pro-x
+- Enya Music wired in-ear monitor reference — https://enyamusicglobal.com/
+- Portable speaker image reference — https://unsplash.com/
 
 For commercial resale or a live branded shop, replace these images with licensed or commissioned OTOHA photography, verify all specifications and prices, and replace illustrative catalogue copy with real inventory data.
 
