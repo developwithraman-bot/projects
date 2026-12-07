@@ -2,6 +2,9 @@
 
 An interactive visual-literacy experience about how light, geometry, texture and motion shape perception.
 
+## Release
+Version 3.0 — material and light laboratory, pointer-driven liquid particle field, persistent theme switch.
+
 ## Live
 https://obscura.ramans.workers.dev
 
