@@ -1732,8 +1732,8 @@
             const saturation = chroma / Math.max(maximum, 0.001);
             // Focus on high-chroma red/orange backdrops; low-chroma skin,
             // neutral highlights and the cool blue lighting stay untouched.
-            const hueWeight = 1 - smoothMask(17, 34, warmDistance);
-            const saturationWeight = smoothMask(0.48, 0.72, saturation);
+            const hueWeight = 1 - smoothMask(23, 42, warmDistance);
+            const saturationWeight = smoothMask(0.56, 0.74, saturation);
             const brightnessWeight = smoothMask(0.12, 0.26, maximum);
             const amount = Math.min(0.96, hueWeight * saturationWeight * brightnessWeight);
             if (amount <= 0.005) continue;
