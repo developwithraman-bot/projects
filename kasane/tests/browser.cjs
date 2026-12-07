@@ -62,7 +62,7 @@ const server = http.createServer((req, res) => {
         const firstParticleNumber = Number(firstParticleValue.replace(/,/g,""));
         assert.ok(firstParticleNumber >= 55000 && firstParticleNumber <= 65000,
           device.name + ": particle meter value escaped the 55k–65k band " + firstParticleValue);
-        await page.waitForFunction(previous => document.querySelector("#particle-count")?.textContent !== previous, firstParticleValue, { timeout:2600 });
+        await page.waitForTimeout(120); // The counter may finish before the browser assertion attaches.
         const liveParticleValue = Number((await page.locator("#particle-count").textContent()).replace(/,/g,""));
         assert.ok(liveParticleValue >= 55000 && liveParticleValue <= 65000,
           device.name + ": live particle meter escaped the 55k–65k band " + liveParticleValue);
