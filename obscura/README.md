@@ -1,38 +1,33 @@
 # OBSCURA — Interactive Material & Light Laboratory
 
-An editorial visual field guide exploring light, geometry, texture and composition through a cinematic 3D reel, a real-time optical study and an immersive closing environment.
+Live: https://obscura.ramans.workers.dev
 
-## Release
-Version 3.3 — monochrome art direction, restored sculptural specimen, favicon and immersive 3D parallax ending.
-
-## Live
-https://obscura.ramans.workers.dev
+## Version 3.4
+An editorial visual field guide exploring light, geometry, texture and composition through a cinematic 3D reel, a real-time optical study and two scroll-through spatial worlds.
 
 ## Experience
-- A four-image 3D vertical reel introduces the human form, geometry, material and composition.
-- A cursor-controlled optical lens refracts the original sculptural specimen (image 03) in real time.
-- The final paired studies open into full-screen depth explorations with image-specific explanatory text.
-- The two studies share one full-page monochrome photographic environment, with restrained scroll and pointer parallax.
-- A persistent dark/light toggle uses neutral black, white and grey values only.
-- The final field index remains within the same closing world and teaches light, edges and negative space.
-- The favicon is an original monochrome OBSCURA mark.
-- The reel and optical study remain separate from the final parallax layer; no particle system or extra always-running WebGL scene is added.
-- Motion respects reduced-motion preferences; the ending uses CSS transforms and a single requestAnimationFrame pointer update rather than another renderer.
-
-## Art direction
-A monochrome material-research journal: deep black, graphite, silver and paper grey. No olive or green accent. Motion exists to explain structure, depth and composition, not to decorate the page.
-
-## Interaction research
-The closing interaction draws selectively from 21st.dev's parallax and scroll-animation patterns, its 3D parallax gallery and scroll-reveal image examples. The implementation adapts the layered-depth principle to OBSCURA's own image-led field-guide concept without importing a heavy component or creating a second WebGL scene.
+- Four-frame 3D vertical reel with synchronized chapter copy.
+- Real-time optical refraction lens using the original sculptural specimen.
+- Two consecutive pinned, scroll-scrubbed zoom chapters: architectural structure and sculptural arrangement.
+- Each zoom begins from the current pointer position, expands into a full-screen image environment, then reveals layered depth planes, perspective grid and interactive annotations.
+- Scroll direction reverses the transition naturally; no click-to-open modal is used.
+- Pointer parallax adds subtle motion to the spatial planes. Mobile uses a centered zoom origin and reduced perspective.
+- Monochrome black, graphite, silver and neutral grey art direction.
+- Custom monochrome favicon and responsive layouts.
+- Reduced-motion mode displays the scenes without the zoom choreography.
 
 ## Media
-Four monochrome editorial photographs are proxied through the Worker and cached at the edge:
-- Portrait — Resat Kuleli / Unsplash
-- Brutalist interior — Ronan Furuta / Unsplash
-- Sculptural study — Julius Drost / Unsplash
-- Still-life composition — Maria Lupan / Unsplash
+- `01.webp`–`04.webp`: original reel and optical-study imagery
+- `05.webp`: new monochrome architectural photograph for the structure study
+- `06.webp`: new abstract sculptural photograph for the arrangement study
+
+## Implementation
+- Three.js handles the original reel and liquid refraction study.
+- GSAP + ScrollTrigger control the two pinned scroll-scrubbed zoom passages.
+- CSS 3D perspective planes and layered typography create the spatial environment without adding another continuously rendered WebGL scene.
+- Cloudflare Worker proxies and caches the six image assets.
 
 ## Files
-- `index.html` — reel, optical study, theme switch, closing world and responsive presentation
-- `worker.js` — Cloudflare Worker, embedded HTML and cached image proxy
+- `index.html` — page, styles, 3D reel, optical lens and scroll worlds
+- `worker.js` — Worker HTML, media proxy and cache headers
 - `wrangler.toml` — Worker configuration
