@@ -10,9 +10,9 @@ OTOHA is a Japanese-inspired audio brand concept built by adapting the complete 
 
 ## Image references
 The four product photographs are visual references for this fictional brand concept. Their respective product names and image rights remain with their owners:
-- Skullcandy Dime wireless earbuds — https://audiospares.co.uk/products/replacement-skullcandy-dime-earbud-charging-case
-- beyerdynamic Amiron Wireless Copper headphones — https://global.beyerdynamic.com/p/amiron-wireless-copper
-- Headphone Zone x KZ Thunder wired IEMs — https://www.headphonezone.in/products/headphone-zone-x-kz-thunder
+- Skullcandy Dime wireless earbuds — https://www.skullcandy.in/shop/dime-true-wireless-earbuds/
+- beyerdynamic Amiron Wireless Copper headphones — https://www.editions-oreilly.fr/shop/produit/beyerdynamic-dt-900-pro-x
+- Headphone Zone x KZ Thunder wired IEMs — https://enyamusicglobal.com/products/wired-monitor-earphones
 - JBL portable Bluetooth speaker — https://unsplash.com/photos/red-jbl-portable-speaker-mS95of4-oV0
 
 For commercial resale, replace these reference photographs with licensed or commissioned product photography.
