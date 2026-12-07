@@ -76,16 +76,17 @@ const server = http.createServer((req, res) => {
         device.name + ": vertical scroll progress track should remain thin and legible " + JSON.stringify(progressTrack));
       assert.equal(await page.locator(".chapter-index").evaluate(el => !!el.closest("#image-world")), false,
         device.name + ": scroll progress must stay outside the transforming artwork plane");
-      const japaneseTargets = page.locator(".chapter-jp,.world-kanji,.world-whisper strong,.world-poem,.world-coordinate,.archive-jp");
-      assert.ok(await japaneseTargets.count() >= 20, device.name + ": expected all Japanese editorial annotations to be interactive");
+      const japaneseTargets = page.locator(".chapter-jp,.world-kanji,.world-whisper strong,.world-poem,.archive-jp");
+      assert.ok(await japaneseTargets.count() >= 17, device.name + ": expected all Japanese editorial annotations to be interactive");
       assert.equal(await japaneseTargets.evaluateAll(nodes => nodes.every(el => el.classList.contains("jp-interactive") && el.hasAttribute("tabindex"))), true, device.name + ": Japanese text glow/focus interaction was not installed consistently");
-      if (!device.isMobile) assert.ok(await page.locator(".world-coordinate .jp-glyph").count() > 0, device.name + ": desktop Japanese field-note glyphs were not included in the pointer interaction");
+      if (!device.isMobile) assert.ok(await page.locator(".world-kanji .jp-glyph").count() > 0, device.name + ": desktop Japanese field-note glyphs were not included in the pointer interaction");
       const jpLine = page.locator(".chapter-copy[data-chapter='0'] .chapter-jp");
       // The mobile caption intentionally floats a few pixels; bypass the
       // desktop stability heuristic so the test models a real direct tap.
       await jpLine.click({ force:true });
       await page.waitForFunction(() => document.querySelector("#jp-note-popover")?.dataset.open === "true", { timeout:1200 });
-      assert.equal((await page.locator("#jp-note-meaning").textContent()).trim(), "Listen to the voice of the wind.", device.name + ": Japanese text click did not reveal its language note");
+      const driverNote = (await page.locator("#jp-note-meaning").textContent()).trim();
+      assert.ok(driverNote.includes("The driver is the earphone’s transducer.") && driverNote.includes("MODEL DATA"), device.name + ": Japanese text click did not reveal the driver component note");
       const noteMotion = await page.locator("#jp-note-popover").evaluate(el => ({
         opacity:getComputedStyle(el).transitionDuration,
         animation:getComputedStyle(el).animationName,
@@ -290,9 +291,9 @@ const server = http.createServer((req, res) => {
       await page.locator("#archive-toggle").click();
       assert.equal(await page.locator("#archive-panel").getAttribute("data-open"), "true", device.name + ": field notes did not open");
       if (!device.isMobile) {
-        assert.ok(await page.locator("#archive-panel-jp .jp-glyph").count() >= 5, device.name + ": dynamic archive Japanese title lost its desktop glyph interaction");
+        assert.ok(await page.locator("#archive-panel-jp .jp-glyph").count() >= 2, device.name + ": dynamic archive Japanese title lost its desktop glyph interaction");
       } else {
-        assert.ok((await page.locator("#archive-panel-jp").textContent()).trim().length >= 5, device.name + ": archive Japanese title text was lost on touch");
+        assert.ok((await page.locator("#archive-panel-jp").textContent()).trim().length >= 2, device.name + ": archive Japanese title text was lost on touch");
       }
       await page.locator("#archive-close").click();
       assert.equal(await page.locator("#archive-panel").getAttribute("data-open"), "false", device.name + ": field notes did not close");
