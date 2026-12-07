@@ -89,7 +89,7 @@ const server = http.createServer((req, res) => {
       const driverNoteDescription = (await page.locator("#jp-note-description").textContent()).trim();
       const driverNoteIndex = (await page.locator("#jp-note-spec").textContent()).trim();
       assert.equal(driverNoteTitle, "The Quiet Between", device.name + ": Japanese text click did not reveal the first visual-study note");
-      assert.ok(driverNoteDescription.includes("A study in stillness"), device.name + ": archive note description is missing");
+      assert.ok(driverNoteDescription.includes("Listen to the voice of the wind"), device.name + ": archive note description is missing");
       assert.equal(driverNoteIndex, "01 / BLUE STUDY", device.name + ": archive note index is incorrect");
       const noteMotion = await page.locator("#jp-note-popover").evaluate(el => ({
         opacity:getComputedStyle(el).transitionDuration,
@@ -113,9 +113,9 @@ const server = http.createServer((req, res) => {
         await page.locator("#experience").click({ position:{x:8,y:8} });
         const archiveTargets = [
           [".chapter-copy[data-chapter='0'] .chapter-jp","The Quiet Between","A study in stillness"],
-          [".chapter-copy[data-chapter='1'] .chapter-jp","A Memory of Summer","An amber recollection"],
-          [".chapter-copy[data-chapter='2'] .chapter-jp","The Unfamiliar Path","A vivid passage"],
-          [".chapter-copy[data-chapter='3'] .chapter-jp","A Form in Quiet Motion","A sculptural form"]
+          [".chapter-copy[data-chapter='1'] .chapter-jp","A Memory of Summer","Dusk is the doorway to a dream"],
+          [".chapter-copy[data-chapter='2'] .chapter-jp","The Unfamiliar Path","Keep a small light in your heart"],
+          [".chapter-copy[data-chapter='3'] .chapter-jp","A Form in Quiet Motion","A Form in Quiet Motion"]
         ];
         const archiveSignatures = [];
         for (const [selector, expectedTitle, expectedDescription] of archiveTargets) {
