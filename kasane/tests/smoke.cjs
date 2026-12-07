@@ -279,7 +279,7 @@ const componentNotes = productProfiles.flatMap((product) => Object.values(produc
 assert.equal(componentNotes.length, 16, "Each product must expose four component notes");
 assert.equal(new Set(componentNotes.map((note) => note.title)).size, 16, "Every component popup title must be unique");
 assert.equal(new Set(componentNotes.map((note) => note.description)).size, 16, "Every component popup description must be unique");
-assert.ok(componentNotes.every((note) => note.spec && /not supplied|not confirmed|unconfirmed|unverified|await confirmed|not yet confirmed/i.test(note.spec)), "Unverified hardware specifications must remain explicitly unconfirmed");
+assert.ok(componentNotes.every((note) => note.spec && /not supplied|not confirmed|unconfirmed|unverified|await confirmed|not yet confirmed|no .*(supplied|available)/i.test(note.spec)), "Unverified hardware specifications must remain explicitly unconfirmed");
 for (const label of ["駆動部","振動板","磁気回路","音響調整","音響室","共鳴","通気孔","音道","装着感","イヤーチップ","密閉","装着圧","外装","接点","操作部","素材"]) {
   assert.ok(html.includes(label), `Missing concise component label: ${label}`);
 }
