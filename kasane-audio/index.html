@@ -1094,7 +1094,8 @@
       const component = product?.components?.[componentKey];
       if (!component) return;
       jpNoteTitle.textContent = product.title + " — " + component.title;
-      jpNoteMeaning.textContent = component.description + "\n\nMODEL DATA · " + component.spec;
+      jpNoteDescription.textContent = component.description;
+      jpNoteSpec.textContent = component.spec;
       const noteKicker = jpNote.querySelector(".jp-note-kicker");
       if (noteKicker) noteKicker.textContent = component.kicker;
       if (jpNoteFrame) cancelAnimationFrame(jpNoteFrame);
