@@ -148,9 +148,9 @@ body[data-theme="light"] .compare-button[aria-pressed="true"]{background:#252525
 #warp-text{position:relative;z-index:4;background:#101010;color:#ededed;padding:clamp(68px,9vh,108px) var(--pad) clamp(54px,7vh,80px);border:0}
 #warp-text .lab-topline{padding-bottom:24px;border-bottom:1px solid rgba(237,237,237,.14)}
 #warp-text .lab-intro{grid-template-columns:1fr;gap:16px;padding:34px 0 28px}#warp-text .lab-intro h2{font-size:clamp(48px,8vw,104px);margin:0}#warp-text .lab-intro p{max-width:44ch;font-size:11px}
-#warp-text .material-study{height:clamp(390px,55vw,680px);border:0;background:#090909}.warp-filter-defs{position:absolute;width:0;height:0;overflow:hidden}
-.warp-type{position:absolute;z-index:3;left:50%;top:50%;width:92%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none;color:#f0f0f0;mix-blend-mode:difference;filter:url(#warp-displacement)}
-.warp-type span{font:8px var(--mono);letter-spacing:.32em;margin-bottom:14px;opacity:.8}.warp-type strong{font:500 clamp(44px,10vw,142px)/.82 var(--display);letter-spacing:-.095em;white-space:nowrap;text-shadow:0 12px 42px rgba(0,0,0,.34)}.warp-type i{margin-top:22px;font:normal 7px var(--mono);letter-spacing:.28em;opacity:.7}
+#warp-text .material-study{height:clamp(390px,55vw,680px);border:0;background:#090909}
+
+
 .material-crosshair{width:clamp(70px,9vw,116px);z-index:4;box-shadow:0 0 0 7px rgba(221,221,221,.025),inset 0 0 18px rgba(221,221,221,.055)}.material-crosshair:before{height:8px;top:-4px}.material-crosshair:after{width:8px;left:-4px}.material-readout,.material-caption{z-index:5}
 #warp-text .material-controls{border-color:rgba(237,237,237,.15)}.material-controls-compare{justify-content:space-between}.fixed-refraction-label{color:var(--muted);font:8px var(--mono);letter-spacing:.14em}#warp-text .lab-foot{padding-bottom:0}
 /* Single-world gallery: architectural shell + real photographic works only. */
@@ -463,6 +463,22 @@ body[data-theme="light"] .gallery-detail::before{
 }
 @media(prefers-reduced-motion:reduce){.gallery-ending-side{transition:none}}
 
+/* Unified black exhibition ground and collision-free transition layout */
+html,body,#reel-track,#experience,.after-reel,.field-lab,#warp-text,.portal,.portal-stage,.gallery-ending,.gallery-ending-stage{background-color:#000!important}
+body{--black:#000;--panel:#000;color:#ededed}
+.after-reel,.field-lab,#warp-text,.portal{color:#ededed;background:#000!important}
+.transition-note{position:relative;z-index:5;display:grid;grid-template-columns:minmax(120px,.55fr) 1fr;gap:clamp(28px,7vw,110px);align-items:end;padding:clamp(74px,11vh,132px) var(--pad) clamp(64px,9vh,104px);background:#000;color:#ededed;border-top:1px solid rgba(237,237,237,.12)}
+.transition-note-index{font:8px var(--mono);letter-spacing:.18em;color:rgba(237,237,237,.48)}
+.transition-note-copy{max-width:760px}
+.transition-note-copy h2{margin:0;font:400 clamp(42px,7vw,94px)/.9 var(--display);letter-spacing:-.08em}
+.transition-note-copy p{max-width:38ch;margin:22px 0 0;color:rgba(237,237,237,.56);font:300 11px/1.9 Manrope,sans-serif}
+#warp-text{padding:clamp(18px,3vh,34px) var(--pad) clamp(72px,10vh,116px)}
+#warp-text .lab-topline{padding:0 0 18px;border-bottom:1px solid rgba(237,237,237,.14)}
+#warp-text .material-study{height:clamp(380px,56vw,660px);margin-top:clamp(36px,6vh,76px);border:0;background:#000;overflow:hidden}
+#material-canvas{z-index:2}
+.material-fallback{filter:grayscale(1) brightness(.72)}
+.material-readout,.material-caption{max-width:100%;flex-wrap:wrap}
+@media(max-width:700px){.transition-note{grid-template-columns:1fr;gap:24px;padding:72px 20px 64px}.transition-note-copy h2{font-size:clamp(42px,12vw,66px)}#warp-text{padding:18px 20px 72px}#warp-text .material-study{height:430px;margin-top:34px}.material-readout,.material-caption{gap:8px;line-height:1.5}}
 </style>
 </head>
 <body>
@@ -484,19 +500,20 @@ body[data-theme="light"] .gallery-detail::before{
   <div id="load-error">THE IMAGE REEL COULD NOT START.<br>SHOWING THE FIRST FRAME IN STATIC MODE.</div>
  </main>
 </section>
-<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg></button>
-<section class="field-lab" id="warp-text" aria-label="The Warp Text" aria-labelledby="lab-title">
-  <div class="lab-topline"><span>INTERACTIVE STUDY / 05</span><span>LIGHT · REFRACTION · MATERIAL</span></div>
-  <div class="lab-intro"><div><div class="after-label">THE MATERIAL LAB / EXPERIMENT 01</div><h2 id="lab-title">Bend the<br>light.</h2></div><p>Light changes direction when it passes through a material. Move the lens across the specimen to study how a curved surface bends the image beneath it. Adjust the refractive strength, then compare it with the untouched photograph.</p></div>
-  <div class="material-study" id="material-study"><svg class="warp-filter-defs" aria-hidden="true" focusable="false"><filter id="warp-displacement"><feTurbulence type="fractalNoise" baseFrequency=".012 .035" numOctaves="2" seed="8" result="noise"><animate attributeName="baseFrequency" dur="12s" values=".012 .035;.018 .025;.012 .035" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter></svg><div class="warp-type" aria-hidden="true"><span>THE IMAGE IS</span><strong>NEVER STILL.</strong><i>LIGHT / FORM / PERCEPTION</i></div>
-   <canvas id="material-canvas" aria-label="Interactive prismatic portrait. Move the liquid lens across the image to bend light."></canvas>
+
+<section class="transition-note" aria-label="A transition into the material study">
+  <div class="transition-note-index">05 / A CHANGE IN PERCEPTION</div>
+  <div class="transition-note-copy"><h2>Look closer.<br>Nothing stays still.</h2><p>Light travels, surfaces respond, and a single movement can change the entire image.</p></div>
+ </section>
+ <section class="field-lab" id="warp-text" aria-label="Interactive liquid-wave study">
+  <div class="lab-topline"><span>INTERACTIVE STUDY / 05</span><span>LIQUID · MOTION · PERCEPTION</span></div>
+  <div class="material-study" id="material-study">
+   <canvas id="material-canvas" aria-label="Interactive liquid ripple study. Move across the portrait to send waves through its surface."></canvas>
    <div class="material-fallback" aria-hidden="true"></div>
-   <div class="material-readout"><span>SPECIMEN 03 / PRISMATIC PORTRAIT</span><span id="lens-readout">REFRACTION STRENGTH · MAX</span></div>
+   <div class="material-readout"><span>SPECIMEN 03 / PRISMATIC PORTRAIT</span><span id="lens-readout">SURFACE RESPONSE · LIVE</span></div>
    <div class="material-crosshair" id="material-crosshair"></div>
-   <div class="material-caption"><span>DRAG / MOVE TO REFRACT</span><span>LOCAL LENS · REAL-TIME UV DISPLACEMENT</span></div>
+   <div class="material-caption"><span>MOVE / SEND A WAVE</span><span>RIPPLE FIELD · DAMPED WAVE RESPONSE</span></div>
   </div>
-  <div class="material-controls material-controls-compare"><span class="fixed-refraction-label">REFRACTION / MAXIMUM</span><button id="compare-material" class="compare-button" type="button" aria-pressed="false">HOLD TO COMPARE / ORIGINAL</button></div>
-  <div class="lab-foot"><span>WHAT TO NOTICE</span><p>A convex lens magnifies and bends what sits behind it. Move slowly across an edge: the distortion is strongest where the image changes direction. Increase the strength to exaggerate the bend; compare with the original to see that the material—not the object—is changing what you perceive.</p></div>
  </section>
 <section class="portal" id="portal" aria-label="OBSCURA dark photographic runway">
  <div class="portal-track" id="portal-track"><div class="portal-stage" id="portal-stage">
@@ -551,8 +568,8 @@ if (!siteReducedMotion) {
 }
 
 if (!siteReducedMotion) {
- gsap.to("#lab-title", { y: -58, ease: "none", scrollTrigger: { trigger: "#warp-text", start: "top bottom", end: "bottom top", scrub: .9 } });
- gsap.to("#material-study", { y: -34, ease: "none", scrollTrigger: { trigger: "#material-study", start: "top bottom", end: "bottom top", scrub: .85 } });
+ 
+ 
 }
 
 const chapters=[
@@ -1153,35 +1170,35 @@ document.addEventListener("visibilitychange",()=>{
 /* Restored optical refraction lens: renderer, pointer state and lifecycle. */
 (()=>{
  const host=document.getElementById("material-study"),materialCanvas=document.getElementById("material-canvas"),crosshair=document.getElementById("material-crosshair");
- const readout=document.getElementById("lens-readout"),compare=document.getElementById("compare-material");
+ const readout=document.getElementById("lens-readout");
  const isCoarse=matchMedia("(pointer:coarse)").matches,reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
  let studyRenderer=null,studyScene=null,studyCamera=null,studyMaterial=null,studyMesh=null,texture=null;
- let active=false,compareOriginal=false,visible=false,raf=0;
- const pointer=new THREE.Vector2(.5,.5),target=new THREE.Vector2(.5,.5);
+ let active=false,visible=false,raf=0;
+ const pointer=new THREE.Vector2(.5,.5),target=new THREE.Vector2(.5,.5),velocity=new THREE.Vector2(),lastTarget=new THREE.Vector2(.5,.5);
+ let impulse=0;
  const vertex="varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}";
- const fragment=`uniform sampler2D uMap;uniform vec2 uPointer;uniform float uAspect;uniform float uStrength;uniform float uActive;uniform float uTime;varying vec2 vUv;
+ const fragment=`uniform sampler2D uMap;uniform vec2 uPointer;uniform vec2 uVelocity;uniform float uAspect;uniform float uImpulse;uniform float uActive;uniform float uTime;varying vec2 vUv;
  void main(){
-  vec2 uv=vUv;
-  vec2 delta=vUv-uPointer;
-  float aspect=uAspect;
-  delta.x*=aspect;
-  float dist=length(delta);
-  float radius=.225;
-  float lens=1.0-smoothstep(radius*.56,radius,dist);
-  vec2 direction=normalize(delta+vec2(.00001));
-  float edge=sin(dist*54.0-uTime*1.15)*.0042*lens*uActive;
-  float magnify=(1.0-smoothstep(0.0,radius,dist))*uStrength*.19*uActive;
-  vec2 warped=vUv-direction*vec2(magnify/aspect,magnify)+direction*vec2(edge/aspect,edge);
-  warped=clamp(warped,vec2(.002),vec2(.998));
-  vec2 dispersion=direction*vec2(.0042/aspect,.0042)*lens*uActive;
-  vec3 color;
-  color.r=texture2D(uMap,clamp(warped+dispersion,vec2(.002),vec2(.998))).r;
-  color.g=texture2D(uMap,warped).g;
-  color.b=texture2D(uMap,clamp(warped-dispersion,vec2(.002),vec2(.998))).b;
-  float l=dot(color,vec3(.2126,.7152,.0722));
-  color=mix(color,vec3(l),.78);
-  float rim=exp(-pow((dist-radius*.82)*42.0,2.0))*lens*uActive;
-  color+=vec3(.42,.46,.52)*rim*.32;
+  vec2 delta=(vUv-uPointer)*vec2(uAspect,1.0);
+  float dist=max(length(delta),0.0001);
+  vec2 radial=delta/dist;
+  vec2 flow=length(uVelocity)>0.0001?normalize(uVelocity):vec2(1.0,0.0);
+  float directional=1.0+dot(radial,flow)*0.22;
+  float damping=exp(-dist*8.4);
+  float phase=dist*92.0-uTime*5.4;
+  float primary=sin(phase)*damping;
+  float secondary=sin(dist*51.0-uTime*3.35+dot(delta,flow)*13.0)*exp(-dist*5.4);
+  float crossWave=sin((delta.x+delta.y*0.58)*36.0-uTime*2.8)*exp(-dist*4.2);
+  float energy=uImpulse*uActive;
+  float radialDisplacement=primary*0.012*directional+secondary*0.0045+crossWave*0.0022;
+  float lateralDisplacement=cos(phase)*damping*dot(radial,flow)*0.0035+secondary*0.002;
+  vec2 offset=(radial*radialDisplacement+vec2(-radial.y,radial.x)*lateralDisplacement)*energy;
+  vec2 warped=clamp(vUv+offset/vec2(uAspect,1.0),vec2(.002),vec2(.998));
+  vec3 color=texture2D(uMap,warped).rgb;
+  float waveHighlight=clamp(abs(cos(phase))*damping*energy*.18+abs(crossWave)*energy*.025,0.0,.16);
+  color+=vec3(.52,.56,.62)*waveHighlight;
+  float luminance=dot(color,vec3(.2126,.7152,.0722));
+  color=mix(color,vec3(luminance),.72);
   gl_FragColor=vec4(color,1.0);
  }`;
  function resize(){
@@ -1202,6 +1219,9 @@ document.addEventListener("visibilitychange",()=>{
  function setPointer(e){
   const r=materialCanvas.getBoundingClientRect();
   target.set(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),1-Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)));
+  velocity.set(target.x-lastTarget.x,target.y-lastTarget.y);
+  impulse=Math.min(1,impulse+velocity.length()*22);
+  lastTarget.copy(target);
   active=true;host.classList.add("lens-active");
   crosshair.style.left=(target.x*100)+"%";
   crosshair.style.top=((1-target.y)*100)+"%";
@@ -1212,9 +1232,12 @@ document.addEventListener("visibilitychange",()=>{
   const smooth=reduced?1:.19;
   pointer.lerp(target,smooth);
   studyMaterial.uniforms.uPointer.value.copy(pointer);
-  studyMaterial.uniforms.uStrength.value=.8;
-  studyMaterial.uniforms.uActive.value=active&&!compareOriginal?1:0;
+  studyMaterial.uniforms.uVelocity.value.copy(velocity);
+  studyMaterial.uniforms.uImpulse.value=impulse;
+  studyMaterial.uniforms.uActive.value=active?1:0;
   studyMaterial.uniforms.uTime.value=t;
+  impulse*=reduced?1:.965;
+  velocity.multiplyScalar(reduced?0:.91);
   studyRenderer.render(studyScene,studyCamera);
  }
  function loop(t){raf=0;if(!visible)return;render(t*.001);raf=requestAnimationFrame(loop)}
@@ -1227,7 +1250,7 @@ document.addEventListener("visibilitychange",()=>{
    studyRenderer.setClearColor(0x171918,1);
    studyScene=new THREE.Scene();
    studyCamera=new THREE.OrthographicCamera(-1,1,1,-1,.1,10);studyCamera.position.z=2;
-   studyMaterial=new THREE.ShaderMaterial({uniforms:{uMap:{value:null},uPointer:{value:pointer},uAspect:{value:1.62},uStrength:{value:.8},uActive:{value:0},uTime:{value:0}},vertexShader:vertex,fragmentShader:fragment});
+   studyMaterial=new THREE.ShaderMaterial({uniforms:{uMap:{value:null},uPointer:{value:pointer},uAspect:{value:1.62},uVelocity:{value:velocity},uImpulse:{value:0},uActive:{value:0},uTime:{value:0}},vertexShader:vertex,fragmentShader:fragment});
    studyMesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),studyMaterial);studyScene.add(studyMesh);
    const loader=new THREE.TextureLoader();
    loader.load("/media/prismatic-portrait.png",tex=>{
@@ -1248,9 +1271,6 @@ document.addEventListener("visibilitychange",()=>{
  materialCanvas.addEventListener("touchmove",e=>{const p=e.touches[0];if(p)setPointer(p)},{passive:true});
  materialCanvas.addEventListener("touchend",()=>{active=false;host.classList.remove("lens-active");},{passive:true});
 
- compare.addEventListener("pointerdown",()=>{compareOriginal=true;compare.setAttribute("aria-pressed","true");compare.textContent="SHOW REFRACTION";if(reduced)render(0);else start();});
- const releaseCompare=()=>{compareOriginal=false;compare.setAttribute("aria-pressed","false");compare.textContent="HOLD TO COMPARE / ORIGINAL";if(reduced)render(0);else start();};
- compare.addEventListener("pointerup",releaseCompare);compare.addEventListener("pointerleave",releaseCompare);compare.addEventListener("pointercancel",releaseCompare);
  window.addEventListener("resize",resize,{passive:true});
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(visible&&!reduced)start();});
  window.obscuraMaterialTheme=()=>{if(studyRenderer){studyRenderer.setClearColor(document.body.dataset.theme==="light"?0xd6d6d6:0x171717,1);if(reduced)render(0);}};
