@@ -399,6 +399,34 @@ body[data-theme="light"] .gallery-detail-credit{color:rgba(38,37,33,.48)}
  .gallery-threshold{transform:translate3d(-50%,var(--threshold-rise,0px),0)!important}
 }
 
+/* OBSCURA entrance gate, focused-view scroll lock and clean light-mode type. */
+html.gallery-view-lock{overflow:hidden!important;overscroll-behavior:none}
+.gallery-threshold{
+ inset:0;left:0;top:0;width:100%;height:100%;
+ display:flex;align-items:center;justify-content:center;gap:18px;
+ background:#000;
+ transform:translate3d(var(--threshold-px,0px),var(--threshold-rise,0px),0)
+  scale(var(--threshold-scale,1)) rotateX(var(--threshold-rx,0deg)) rotateY(var(--threshold-ry,0deg));
+ transform-origin:center center;
+}
+.gallery-threshold::before{display:none}
+.gallery-threshold span,.gallery-threshold strong{color:#f4f2ed}
+.gallery-threshold span{text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.gallery-threshold strong{text-shadow:0 12px 30px rgba(0,0,0,.3)}
+body[data-theme="light"] .gallery-threshold{color:#f4f2ed}
+body[data-theme="light"] .gallery-threshold span,
+body[data-theme="light"] .gallery-threshold strong{color:#f4f2ed;text-shadow:0 8px 24px rgba(0,0,0,.25)}
+body[data-theme="light"] .gallery-detail::before{
+ -webkit-backdrop-filter:none;backdrop-filter:none;
+ background:radial-gradient(ellipse,rgba(250,249,245,.94),rgba(250,249,245,.84) 54%,rgba(250,249,245,0) 82%);
+}
+@media(max-width:700px){
+ .gallery-threshold{inset:0;left:0;top:0;width:100%;height:100%;gap:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .gallery-threshold{transform:translate3d(0,var(--threshold-rise,0px),0) scale(var(--threshold-scale,1))!important}
+}
+
 </style>
 </head>
 <body>
@@ -809,8 +837,9 @@ document.addEventListener("visibilitychange",()=>{
   vignette.style.opacity=String(1-finalProgress*.35);
   lastPlateCopy.style.opacity=String(finalProgress);
   lastPlateCopy.style.transform="translate3d(0,"+((1-finalProgress)*26)+"px,0)";
-  const thresholdExit=clamp(progress/.07,0,1);
+  const thresholdExit=clamp(progress/.09,0,1);
   galleryThreshold.style.opacity=String(1-thresholdExit);
+  galleryThreshold.style.setProperty("--threshold-scale",(1+thresholdExit*.34).toFixed(4));
   galleryThreshold.style.setProperty("--threshold-rise",(-10*thresholdExit)+"px");
   galleryThreshold.style.setProperty("--threshold-px",(reduced?0:sx*18)+"px");
   galleryThreshold.style.setProperty("--threshold-py",(reduced?0:sy*9)+"px");
@@ -869,6 +898,7 @@ document.addEventListener("visibilitychange",()=>{
    tx:lookTarget.x,ty:lookTarget.y,tz:lookTarget.z,fov:camera.fov
   };
   focusActive=true;
+  setGalleryViewLock(true);
   showArtworkDetail(index,side||1);
   if(reduced)return;
   const targetX=side===0?0:side*pictureX;
@@ -882,17 +912,21 @@ document.addEventListener("visibilitychange",()=>{
   }):null;
   if(!gsap){camera.position.set(cameraX,.08,cameraZ);lookTarget.set(targetX,mesh.position.y,mesh.position.z);camera.lookAt(lookTarget);}
  }
+ function setGalleryViewLock(locked){
+  if(locked){document.documentElement.classList.add("gallery-view-lock");window.obscuraLenis?.stop();}
+  else{document.documentElement.classList.remove("gallery-view-lock");window.obscuraLenis?.start();}
+ }
  function returnCameraFocus(){
   if(!focusActive||!focusRig)return;
   if(focusTween)focusTween.kill();
   const targetZ=runwayCameraZ(),baseFov=coarse?86:46;
   if(reduced||!gsap){
-   focusActive=false;focusRig=null;focusTween=null;focusedWorkIndex=-1;update(1);return;
+   focusActive=false;focusRig=null;focusTween=null;focusedWorkIndex=-1;setGalleryViewLock(false);update(1);return;
   }
   focusTween=gsap.to(focusRig,{
    x:0,y:0,z:targetZ,tx:0,ty:0,tz:targetZ-10,fov:baseFov,
    duration:.74,ease:"power2.inOut",
-   onComplete:()=>{focusTween=null;focusActive=false;focusRig=null;focusedWorkIndex=-1;update(1);}
+   onComplete:()=>{focusTween=null;focusActive=false;focusRig=null;focusedWorkIndex=-1;setGalleryViewLock(false);update(1);}
   });
  }
  function closeArtwork(){
@@ -901,7 +935,7 @@ document.addEventListener("visibilitychange",()=>{
   if(focusActive)returnCameraFocus();
  }
  function pickArtwork(event){
-  if(!renderer||!camera)return;
+  if(!renderer||!camera||progress<.09)return;
   const rect=canvas.getBoundingClientRect();
   pointer.set(((event.clientX-rect.left)/rect.width)*2-1,-((event.clientY-rect.top)/rect.height)*2+1);
   raycaster.setFromCamera(pointer,camera);
