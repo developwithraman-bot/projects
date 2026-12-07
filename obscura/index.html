@@ -913,9 +913,14 @@ document.addEventListener("visibilitychange",()=>{
   if(!gsap){camera.position.set(cameraX,.08,cameraZ);lookTarget.set(targetX,mesh.position.y,mesh.position.z);camera.lookAt(lookTarget);}
  }
  function setGalleryViewLock(locked){
-  if(locked){document.documentElement.classList.add("gallery-view-lock");window.obscuraLenis?.stop();}
-  else{document.documentElement.classList.remove("gallery-view-lock");window.obscuraLenis?.start();}
+  if(locked)window.obscuraLenis?.stop();
+  else window.obscuraLenis?.start();
  }
+ function blockGalleryScroll(event){
+  if(focusActive)event.preventDefault();
+ }
+ window.addEventListener("wheel",blockGalleryScroll,{passive:false});
+ window.addEventListener("touchmove",blockGalleryScroll,{passive:false});
  function returnCameraFocus(){
   if(!focusActive||!focusRig)return;
   if(focusTween)focusTween.kill();
@@ -950,6 +955,7 @@ document.addEventListener("visibilitychange",()=>{
  }
 
  function setProgress(next){
+  if(focusActive)return;
   progress=clamp(next,0,1);
   if(reduced&&renderer&&camera){update(1);renderer.render(scene,camera);}else start();
  }
@@ -990,7 +996,12 @@ document.addEventListener("visibilitychange",()=>{
  canvas.addEventListener("pointerdown",event=>{pointerDown=true;downX=event.clientX;downY=event.clientY;},{passive:true});
  canvas.addEventListener("pointerup",event=>{if(!pointerDown)return;pointerDown=false;if(Math.hypot(event.clientX-downX,event.clientY-downY)>9)return;pickArtwork(event);},{passive:true});
  canvas.addEventListener("pointercancel",()=>{pointerDown=false;},{passive:true});
- document.addEventListener("keydown",event=>{if(event.key==="Escape")closeArtwork();});
+ document.addEventListener("keydown",event=>{
+  if(focusActive&&["ArrowDown","ArrowUp","PageDown","PageUp","Home","End"," "].includes(event.key)){
+   event.preventDefault();return;
+  }
+  if(event.key==="Escape")closeArtwork();
+ });
  function applyGalleryTheme(theme){
   galleryTheme=theme==="light"?"light":"dark";
   const light=galleryTheme==="light",background=light?0xe9e6df:0x000000;
