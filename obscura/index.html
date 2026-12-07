@@ -39,7 +39,7 @@ body.no-webgl #reel-canvas,body.reduced #reel-canvas{opacity:0}
 .copy-plane{position:absolute;z-index:8;left:var(--pad);top:50%;transform:translateY(-38%) translateZ(80px);width:min(34vw,460px);pointer-events:none;perspective:1000px}
 .copy-top{display:flex;align-items:center;gap:12px;margin-bottom:24px;color:var(--accent);font:8px var(--mono);letter-spacing:.18em;text-transform:uppercase}
 .copy-top:before{content:"";display:block;width:25px;height:1px;background:var(--accent)}
-#chapter-title{margin:0;max-width:8.5ch;font:500 clamp(44px,5.6vw,82px)/.94 var(--display);letter-spacing:-.075em;text-wrap:balance;transition:color .55s}
+#chapter-title{margin:0;max-width:8.5ch;font:500 clamp(44px,5.6vw,82px)/.94 var(--display);letter-spacing:-.075em;text-wrap:balance;transition:color .55s;text-shadow:0 1px 0 rgba(255,255,255,.13),0 2px 0 rgba(255,255,255,.055),0 12px 28px rgba(0,0,0,.34);transform:translateZ(36px)}
 #chapter-description{margin:20px 0 0;max-width:31ch;font:400 clamp(12px,1.05vw,14px)/1.85 var(--sans);color:rgba(239,237,231,.61);letter-spacing:.005em}
 .copy-bottom{display:flex;align-items:center;gap:16px;margin-top:34px;color:rgba(239,237,231,.38);font:8px var(--mono);letter-spacing:.14em;text-transform:uppercase}
 .copy-bottom .rule{display:block;width:50px;height:1px;background:var(--accent);opacity:.8}
@@ -68,7 +68,7 @@ body.no-webgl #reel-canvas,body.reduced #reel-canvas{opacity:0}
 #chapter-description{transform:translateY(0)}
 #frame-label{position:absolute;z-index:8;right:clamp(80px,9vw,150px);top:clamp(105px,13vh,145px);font:8px var(--mono);letter-spacing:.18em;color:rgba(239,237,231,.3);text-transform:uppercase;text-align:right}
 #frame-label strong{display:block;margin-top:7px;color:var(--accent);font-weight:400;letter-spacing:.12em}
-#watermark{position:absolute;z-index:0;right:-.04em;bottom:-.2em;pointer-events:none;white-space:nowrap;color:rgba(239,237,231,.022);font:700 clamp(120px,23vw,340px)/.8 var(--display);letter-spacing:-.105em;transform:translateZ(-180px);user-select:none}
+#watermark{position:absolute;z-index:0;right:-.04em;bottom:-.2em;pointer-events:none;white-space:nowrap;color:rgba(239,237,231,.035);font:700 clamp(120px,23vw,340px)/.8 var(--display);letter-spacing:-.105em;transform:perspective(1000px) translate3d(0,0,-180px) rotateY(-22deg) rotateX(3deg);transform-origin:right bottom;text-shadow:1px 1px 0 rgba(239,237,231,.07),2px 2px 0 rgba(239,237,231,.055),3px 3px 0 rgba(239,237,231,.04),4px 4px 0 rgba(239,237,231,.03),5px 5px 0 rgba(239,237,231,.02);user-select:none;will-change:transform}
 .end-section{min-height:88svh;background:#0a0a09;padding:clamp(90px,13vh,160px) var(--pad) 36px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
 .end-section:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 24%,rgba(156,130,105,.08),transparent 45%);pointer-events:none}
 .end-top,.end-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;gap:24px;color:rgba(239,237,231,.4);font:8px var(--mono);letter-spacing:.16em;text-transform:uppercase}
@@ -128,16 +128,16 @@ body.no-webgl #reel-canvas,body.reduced #reel-canvas{opacity:0}
    <div class="header-note">A STUDY IN <span>SEVEN</span> FRAMES &nbsp; / &nbsp; 2026</div>
   </div>
   <div id="watermark" aria-hidden="true">OBSCURA</div>
-  <canvas id="reel-canvas" aria-label="A seven image 3D reel, advanced by scrolling"></canvas>
-  <img id="fallback-image" src="/media/01.webp" alt="A blue-lit portrait in the OBSCURA listening archive">
+  <canvas id="reel-canvas" aria-label="A seven-image 3D reel, advanced by scrolling"></canvas>
+  <img id="fallback-image" src="/media/01.webp" alt="A blue-lit portrait in the Obscura photographic archive">
   <div class="copy-plane" id="chapter-copy" aria-live="polite">
-   <div class="copy-top"><span id="chapter-kicker">01 / THE LISTENER</span></div>
-   <h1 id="chapter-title">Before the sound,<br>there is attention.</h1>
+   <div class="copy-top"><span id="chapter-kicker">01 / THE HUMAN FRAME</span></div>
+   <h1 id="chapter-title">A world<br>in stillness.</h1>
    <p id="chapter-description">The image begins before the shutter. It begins with the person who gives it space.</p>
    <div class="copy-bottom"><span class="rule"></span><span id="chapter-material">A HUMAN STUDY</span></div>
   </div>
   <div id="frame-label">OBSCURA / PHOTOGRAPHIC ARCHIVE<strong id="frame-sub">FORM — 01</strong></div>
-  <div class="vertical-label">SOUND IN <b>PHYSICAL</b> FORM</div>
+  <div class="vertical-label">FORM IN <b>PERSPECTIVE</b></div>
   <div class="progress-rail" aria-hidden="true"><span id="progress-fill"></span></div>
   <div class="chapter-counter"><strong id="current-number">01</strong><span>/</span><span>07</span></div>
   <div class="chapter-dots" id="chapter-dots" aria-label="Choose a frame">
@@ -156,9 +156,9 @@ body.no-webgl #reel-canvas,body.reduced #reel-canvas{opacity:0}
 <footer class="end-section">
  <div class="end-top"><span>OBSCURA / IMAGE / FORM / LIGHT</span><span>END OF THE REEL · 07 / 07</span></div>
  <div>
-  <div class="copy-top">THE LISTENING STUDY / COMPLETE</div>
-  <h2 class="end-title">The sound fades.<br><em>The form remains.</em></h2>
-  <div class="end-copy"><p>Seven stills, one continuous movement. The object is only half the experience; the rest belongs to the listener.</p><a class="end-link" href="#sequence">Return to the first frame <span>↗</span></a></div>
+  <div class="copy-top">THE IMAGE STUDY / COMPLETE</div>
+  <h2 class="end-title">The frame turns.<br><em>The image remains.</em></h2>
+  <div class="end-copy"><p>Seven frames, one continuous movement. Each image is a point of view; the rest belongs to the observer.</p><a class="end-link" href="#sequence">Return to the first frame <span>↗</span></a></div>
  </div>
  <div class="end-bottom"><span>© 2026 OBSCURA</span><span>A STUDY IN PERSPECTIVE.</span><a href="#sequence">RETURN TO THE REEL ↑</a></div>
 </footer>
@@ -220,7 +220,7 @@ function setActive(index, force=false){
 
 function updateFromProgress(progress,renderNow=true){
  const p=Math.max(0,Math.min(1,progress));
- if(wheel){wheel.rotation.x=maxRotation*p;wheel.rotation.z=-.035+Math.sin(p*Math.PI*2)*.018;}
+ if(wheel){wheel.rotation.x=maxRotation*p;wheel.rotation.z=-.035+Math.sin(p*Math.PI*2)*.018;}\n const watermark=$("#watermark");\n if(watermark){const drift=Math.sin(p*Math.PI*2)*10;watermark.style.transform=`perspective(1000px) translate3d(${drift}px,${(p-.5)*-12}px,-180px) rotateY(${-22+p*3}deg) rotateX(${3+Math.sin(p*Math.PI)*1.5}deg)`;}
  $("#progress-fill").style.transform="scaleY("+p+")";
  const next=Math.min(6,Math.round(p*6));
  setActive(next);
@@ -298,11 +298,11 @@ function createWheel(){
  const pinMat=new THREE.MeshStandardMaterial({color:0x8b8579,metalness:.8,roughness:.3});
  const loader=new THREE.TextureLoader();
  const imageFiles=[
-  {src:"/media/01.webp",alt:"Blue-lit profile portrait"},
-  {src:"/media/02.png",alt:"Listener wearing an audio device"},
-  {src:"/media/03.png",alt:"Listener and speaker driver components"},
-  {src:"/media/04.png",alt:"Exploded speaker diaphragm and driver assembly"},
-  {src:"/media/05.webp",alt:"Brushed metal orbital sculpture"},
+  {src:"/media/01.webp",alt:"Blue-lit portrait study"},
+  {src:"/media/02.png",alt:"Quiet close-up portrait"},
+  {src:"/media/03.png",alt:"Sculptural study in perspective"},
+  {src:"/media/04.png",alt:"Abstract layered form"},
+  {src:"/media/05.webp",alt:"Metallic orbital sculpture"},
   {src:"/media/06.webp",alt:"Amber-lit portrait"},
   {src:"/media/07.webp",alt:"Orange-lit silhouette"}
  ];
