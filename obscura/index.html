@@ -594,30 +594,33 @@ document.addEventListener("visibilitychange",()=>{
   return texture;
  }
 
- function addSpot(z,power=1580){
-  const spot=new THREE.SpotLight(0xfff8f0,1,0,.5,.9,2);
+ function addSpot(side,z,power=1180){
+  const spot=new THREE.SpotLight(0xfff8f0,1,0,.46,.88,2);
   spot.power=power;spot.distance=0;spot.decay=2;
-  spot.position.set(0,4.35,z+3.15);
-  const target=new THREE.Object3D();target.position.set(0,0,z);
+  spot.position.set(side*1.72,3.85,z+1.9);
+  const target=new THREE.Object3D();target.position.set(side*2.9,.05,z);
   scene.add(target);spot.target=target;scene.add(spot);
  }
 
  function addWallArtwork(source,index){
   const z=-7-index*9.35;
-  const width=5.35,height=6.35;
-  const frameMaterial=new THREE.MeshStandardMaterial({color:0x101010,roughness:.56,metalness:.18});
-  const frame=new THREE.Mesh(new THREE.BoxGeometry(width+.28,height+.3,.12),frameMaterial);
-  frame.position.set(0,0,z-.06);scene.add(frame);
+  const width=4.15,height=5.15;
   const material=new THREE.MeshStandardMaterial({
    map:source,color:0xffffff,roughness:.92,metalness:0,
-   emissive:0x0c0c0c,emissiveMap:source,emissiveIntensity:.16,
+   emissive:0x090909,emissiveMap:source,emissiveIntensity:.13,
    side:THREE.DoubleSide
   });
-  const picture=new THREE.Mesh(new THREE.PlaneGeometry(width,height),material);
-  picture.position.set(0,0,z+.04);
-  picture.userData.workIndex=index;picture.userData.artWidth=width;picture.userData.artHeight=height;
-  scene.add(picture);artworks.push(picture);
-  addSpot(z,1580);
+  for(const side of [-1,1]){
+   const rotation=side<0?Math.PI/2:-Math.PI/2;
+   const frameMaterial=new THREE.MeshStandardMaterial({color:0x101010,roughness:.56,metalness:.18});
+   const frame=new THREE.Mesh(new THREE.BoxGeometry(width+.28,height+.3,.12),frameMaterial);
+   frame.position.set(side*2.98,.05,z);frame.rotation.y=rotation;scene.add(frame);
+   const picture=new THREE.Mesh(new THREE.PlaneGeometry(width,height),material);
+   picture.position.set(side*2.91,.05,z);picture.rotation.y=rotation;
+   picture.userData.workIndex=index;picture.userData.artWidth=width;picture.userData.artHeight=height;
+   scene.add(picture);artworks.push(picture);
+   addSpot(side,z,1180);
+  }
  }
 
  function addFinalArtwork(source){
@@ -634,22 +637,25 @@ document.addEventListener("visibilitychange",()=>{
   picture.position.set(0,0,z+.04);
   picture.userData.workIndex=7;picture.userData.artWidth=width;picture.userData.artHeight=height;
   scene.add(picture);artworks.push(picture);
-  addSpot(z,1650);
+  const spot=new THREE.SpotLight(0xfff8f0,1,0,.34,.9,2);
+  spot.power=1650;spot.distance=0;spot.decay=2;spot.position.set(0,4.55,z+5.1);
+  const target=new THREE.Object3D();target.position.set(0,0,z+.04);
+  scene.add(target);spot.target=target;scene.add(spot);
  }
 
  function buildRunway(){
   const wallMaterial=new THREE.MeshStandardMaterial({color:0x010101,roughness:.98,metalness:0});
   const floorMaterial=new THREE.MeshStandardMaterial({color:0x030303,roughness:.38,metalness:.08});
   const ceilingMaterial=new THREE.MeshStandardMaterial({color:0x010101,roughness:.98,metalness:0});
-  const floor=new THREE.Mesh(new THREE.PlaneGeometry(15.2,94),floorMaterial);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(6.6,94),floorMaterial);
   floor.rotation.x=-Math.PI/2;floor.position.set(0,-5.35,-38.4);scene.add(floor);
-  const ceiling=new THREE.Mesh(new THREE.PlaneGeometry(15.2,94),ceilingMaterial);
+  const ceiling=new THREE.Mesh(new THREE.PlaneGeometry(6.6,94),ceilingMaterial);
   ceiling.rotation.x=Math.PI/2;ceiling.position.set(0,5.35,-38.4);scene.add(ceiling);
   const left=new THREE.Mesh(new THREE.PlaneGeometry(94,10.7),wallMaterial);
-  left.rotation.y=Math.PI/2;left.position.set(-7.6,0,-38.4);scene.add(left);
+  left.rotation.y=Math.PI/2;left.position.set(-3.3,0,-38.4);scene.add(left);
   const right=new THREE.Mesh(new THREE.PlaneGeometry(94,10.7),wallMaterial);
-  right.rotation.y=-Math.PI/2;right.position.set(7.6,0,-38.4);scene.add(right);
-  const end=new THREE.Mesh(new THREE.PlaneGeometry(15.2,10.7),wallMaterial);
+  right.rotation.y=-Math.PI/2;right.position.set(3.3,0,-38.4);scene.add(right);
+  const end=new THREE.Mesh(new THREE.PlaneGeometry(6.6,10.7),wallMaterial);
   end.position.set(0,0,-83.08);scene.add(end);
  }
 
@@ -781,7 +787,7 @@ document.addEventListener("visibilitychange",()=>{
    renderer.setSize(Math.max(1,stage.clientWidth),Math.max(1,stage.clientHeight),false);
    renderer.setClearColor(0x000000,1);
    scene=new THREE.Scene();scene.background=new THREE.Color(0x000000);
-   camera=new THREE.PerspectiveCamera(coarse?51:47,stage.clientWidth/stage.clientHeight,.1,140);
+   camera=new THREE.PerspectiveCamera(coarse?90:47,stage.clientWidth/stage.clientHeight,.1,140);
    camera.position.set(0,0,-.2);camera.lookAt(0,0,-10);
    lookTarget.set(0,0,-10);
    buildRunway();resize();update(reduced?1:1/60);renderer.render(scene,camera);
