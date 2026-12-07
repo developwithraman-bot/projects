@@ -894,6 +894,148 @@
       .jp-note-popover::after { inset:-5px; }
     }
 
+  
+    /* Final art direction: the artwork stays dominant; type sits in its own
+       shallow 3D plane with a restrained physical extrusion, never a flat overlay. */
+    #image-world {
+      width:min(91vw, 82vh * 1.67);
+      filter:drop-shadow(0 28px 48px rgba(0,0,0,.24));
+    }
+    #image-world::before {
+      inset:2% -3%;
+      background:radial-gradient(ellipse at 50% 54%, color-mix(in srgb,var(--accent) 24%,transparent) 0%, rgba(255,255,255,.07) 34%, transparent 72%);
+      filter:blur(46px);
+    }
+    .chapter-copy {
+      perspective:1100px;
+      transform-style:preserve-3d;
+      overflow:visible;
+    }
+    .chapter-copy .chapter-title {
+      position:relative;
+      width:100%;
+      max-width:15ch;
+      min-height:0;
+      padding:0 0 .08em;
+      font-size:clamp(31px,4.25vw,58px);
+      line-height:.99;
+      letter-spacing:-.065em;
+      font-weight:500;
+      text-wrap:balance;
+      overflow-wrap:normal;
+      transform:perspective(1050px) rotateY(-8deg) rotateX(1.4deg) translate3d(0,0,42px);
+      transform-origin:left center;
+      transform-style:preserve-3d;
+      color:color-mix(in srgb,var(--paper) 94%,var(--accent) 6%);
+      -webkit-text-stroke:.25px color-mix(in srgb,var(--paper) 65%,transparent);
+      text-shadow:
+        1px 1px 0 rgba(12,13,15,.86),
+        2px 2px 0 rgba(12,13,15,.78),
+        3px 3px 0 rgba(12,13,15,.68),
+        4px 4px 0 rgba(12,13,15,.54),
+        5px 5px 0 rgba(12,13,15,.38),
+        8px 12px 22px rgba(0,0,0,.38),
+        0 0 34px color-mix(in srgb,var(--accent) 17%,transparent);
+      filter:drop-shadow(0 12px 22px rgba(0,0,0,.2));
+      backface-visibility:hidden;
+    }
+    .chapter-copy .chapter-kicker {
+      transform:translateZ(24px);
+      text-shadow:0 5px 18px rgba(0,0,0,.42);
+    }
+    .chapter-copy .chapter-jp {
+      transform:translateZ(30px) rotateY(-5deg);
+      transform-origin:left center;
+      text-shadow:0 5px 18px rgba(0,0,0,.48),0 0 20px var(--accent-soft);
+    }
+    .chapter-copy .chapter-description {
+      max-width:34ch;
+      font-size:clamp(10px,.82vw,12px);
+      line-height:1.7;
+      text-shadow:0 4px 16px rgba(0,0,0,.55);
+      transform:translateZ(18px);
+    }
+    .mode-toggle {
+      display:flex;
+      align-items:center;
+      gap:9px;
+      min-height:34px;
+      padding:0 10px;
+      border:1px solid color-mix(in srgb,var(--paper) 16%,transparent);
+      border-radius:999px;
+      background:color-mix(in srgb,#090a0c 76%,transparent);
+      -webkit-backdrop-filter:blur(14px);
+      backdrop-filter:blur(14px);
+      box-shadow:0 8px 24px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .mode-caption,.mode-state {
+      color:var(--paper-48);
+      font:7px/1 var(--mono);
+      letter-spacing:.13em;
+      white-space:nowrap;
+    }
+    .mode-state { min-width:55px; color:var(--accent); text-align:left; }
+    .mode-switch {
+      position:relative;
+      display:block;
+      width:34px !important;
+      min-width:34px !important;
+      height:19px !important;
+      padding:0 !important;
+      border:1px solid rgba(255,255,255,.25) !important;
+      border-radius:999px !important;
+      background:rgba(255,255,255,.12) !important;
+      box-shadow:inset 0 1px 3px rgba(0,0,0,.3) !important;
+      cursor:pointer;
+      transition:background 360ms ease,border-color 360ms ease;
+    }
+    .mode-switch-track { position:absolute; inset:0; display:block; }
+    .mode-switch-thumb {
+      position:absolute;
+      top:2px; left:2px;
+      width:13px; height:13px;
+      border-radius:50%;
+      background:var(--paper);
+      box-shadow:0 1px 5px rgba(0,0,0,.4),0 0 10px color-mix(in srgb,var(--accent) 28%,transparent);
+      transition:transform 420ms cubic-bezier(.22,1,.36,1),background 360ms ease;
+    }
+    .mode-switch[aria-checked="true"] {
+      border-color:color-mix(in srgb,var(--accent) 72%,white 10%) !important;
+      background:color-mix(in srgb,var(--accent) 38%,#111 62%) !important;
+    }
+    .mode-switch[aria-checked="true"] .mode-switch-thumb {
+      transform:translateX(15px);
+      background:#fff;
+    }
+    .mode-switch:focus-visible {
+      outline:1px solid var(--accent);
+      outline-offset:4px;
+    }
+    .explore-controls { gap:8px; }
+    @media (max-width:700px) {
+      #image-world { width:88vw !important; }
+      .chapter-copy .chapter-title {
+        max-width:17ch;
+        min-height:0;
+        font-size:clamp(24px,6.25vw,32px);
+        line-height:1.02;
+        transform:perspective(800px) rotateY(-4deg) translateZ(20px);
+        text-shadow:1px 1px 0 rgba(10,10,12,.8),2px 2px 0 rgba(10,10,12,.65),4px 7px 14px rgba(0,0,0,.42);
+      }
+      .chapter-copy .chapter-kicker { transform:translateZ(12px); }
+      .chapter-copy .chapter-jp { transform:translateZ(15px); }
+      .mode-toggle { gap:7px; min-height:32px; padding:0 9px; }
+      .mode-switch { width:32px !important; min-width:32px !important; height:18px !important; }
+      .mode-switch-thumb { width:12px; height:12px; }
+      .mode-switch[aria-checked="true"] .mode-switch-thumb { transform:translateX(14px); }
+      .mode-caption,.mode-state { font-size:6px; }
+      .mode-state { min-width:50px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .chapter-copy .chapter-title,.chapter-copy .chapter-kicker,.chapter-copy .chapter-jp,
+      .mode-switch,.mode-switch-thumb { transition:none !important; }
+    }
+
   </style>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"></script>
@@ -978,9 +1120,12 @@
         <span id="zoom-readout" aria-live="polite">1.0×</span>
         <button class="zoom-symbol" id="zoom-in" type="button" aria-label="Zoom in">+</button>
         <button id="recenter-view" type="button" aria-label="Recenter artwork" title="Recenter artwork">↺</button>
-        <div class="mode-toggle" id="mode-toggle" role="group" aria-label="Artwork rendering mode">
-          <button id="mode-particles" type="button" aria-pressed="false">PARTICLES</button>
-          <button id="mode-solid" type="button" aria-pressed="true">SOLID</button>
+        <div class="mode-toggle" id="mode-toggle" aria-label="Artwork rendering mode">
+          <span class="mode-caption">VIEW</span>
+          <button class="mode-switch" id="mode-switch" type="button" role="switch" aria-checked="false" aria-label="Switch to particle artwork">
+            <span class="mode-switch-track" aria-hidden="true"><span class="mode-switch-thumb"></span></span>
+          </button>
+          <span class="mode-state" id="mode-state">SOLID</span>
         </div>
         <button class="tilt-toggle" id="tilt-toggle" type="button" aria-label="Enable phone motion perspective" aria-pressed="false" title="Phone motion perspective">TILT</button>
       </div>
@@ -1731,19 +1876,19 @@
         document.body.dataset.renderMode = "solid";
         canvas.style.removeProperty("display");
         canvas.style.opacity = "0";
-        const particleModeButton = document.querySelector("#mode-particles");
-        const solidModeButton = document.querySelector("#mode-solid");
+        const modeSwitch = document.querySelector("#mode-switch");
+        const modeStateLabel = document.querySelector("#mode-state");
         function setRenderMode(mode) {
-          const nextMode = mode === "solid" ? "solid" : "particles";
+          const nextMode = mode === "particles" ? "particles" : "solid";
           renderMode = nextMode;
           renderModeTarget = nextMode === "solid" ? 1 : 0;
           document.body.dataset.renderMode = nextMode;
-          particleModeButton.setAttribute("aria-pressed", String(nextMode === "particles"));
-          solidModeButton.setAttribute("aria-pressed", String(nextMode === "solid"));
+          modeSwitch.setAttribute("aria-checked", String(nextMode === "particles"));
+          modeSwitch.setAttribute("aria-label", nextMode === "particles" ? "Switch to solid artwork" : "Switch to particle artwork");
+          modeStateLabel.textContent = nextMode === "particles" ? "PARTICLES" : "SOLID";
           startRenderLoop();
         }
-        particleModeButton.addEventListener("click", () => setRenderMode("particles"));
-        solidModeButton.addEventListener("click", () => setRenderMode("solid"));
+        modeSwitch.addEventListener("click", () => setRenderMode(renderMode === "solid" ? "particles" : "solid"));
         let pinchStart = null;
         let panActive = false;
         // Frame-rate independent damping keeps cursor, camera and portal motion coherent.
