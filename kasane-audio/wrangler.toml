@@ -1,4 +1,6 @@
 name = "kasane-audio"
+main = "worker.js"
 compatibility_date = "2026-12-07"
 
-# The Worker serves the versioned source from the projects repository.
+# worker.js is generated from the canonical index.html and serves the
+# standalone experience directly from the Worker.
