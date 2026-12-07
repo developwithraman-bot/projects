@@ -1177,7 +1177,7 @@
           powerPreference: "low-power"
         });
         const isMobile = matchMedia("(max-width: 700px), (pointer: coarse)").matches;
-        const pixelRatioCap = isMobile ? 0.84 : 1.25;
+        const pixelRatioCap = isMobile ? 0.78 : 1.1;
         const mobileTextureMaxEdge = 1024;
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelRatioCap));
         renderer.setClearColor(activeTheme === "light" ? 0xf2efe8 : 0x000000, 1);
@@ -1433,34 +1433,16 @@
         // Increase point sampling by roughly one third without an excessive mobile GPU load.
         // A small mobile density lift (~13% more vertices) keeps the field richer
         // without sacrificing the existing low pixel ratio and lightweight textures.
-        const grid = isMobile ? { x: 152, y: 92 } : { x: 316, y: 190 };
+        const grid = isMobile ? { x: 128, y: 78 } : { x: 270, y: 162 };
         const geometry = new THREE.PlaneGeometry(3.05, 1.83, grid.x, grid.y);
         const particleCount = geometry.attributes.position.count;
         if (particleStat && particleCountDisplay && particleCount > 0) {
-          // This is an atmospheric live-meter treatment, not a literal vertex
-          // counter: the readout gently wanders inside the requested 55k–65k band.
-          particleStat.setAttribute("aria-label", "Live particle field meter, fluctuating between 55,000 and 65,000");
+          // Report the actual geometry count; avoid a decorative interval that
+          // needlessly wakes the main thread while the scene is idle.
+          particleStat.setAttribute("aria-label", particleCount.toLocaleString("en-US") + " particles");
           particleStat.setAttribute("aria-hidden", "false");
+          particleCountDisplay.textContent = particleCount.toLocaleString("en-US");
           requestAnimationFrame(() => particleStat.classList.add("is-visible"));
-
-          let liveValue = 60000;
-          let meterDirection = 1;
-          const updateParticleCount = () => {
-            liveValue += meterDirection * 180;
-            if (liveValue >= 65000) {
-              liveValue = 65000;
-              meterDirection = -1;
-            } else if (liveValue <= 55000) {
-              liveValue = 55000;
-              meterDirection = 1;
-            }
-            particleCountDisplay.textContent = liveValue.toLocaleString("en-US");
-          };
-          // Start immediately. Browsers already throttle background timers,
-          // so a visibility gate here can leave the meter frozen in embedded
-          // or headless contexts that begin in the hidden state.
-          updateParticleCount();
-          window.setInterval(updateParticleCount, 520);
         }
         const particles = new THREE.Points(geometry, material);
         scene.add(particles);
@@ -1629,14 +1611,14 @@
           const sensorResponse = (value) => {
             const wrapped = wrapAngle(value);
             const deadZone = isMobile ? 0.55 : 0.8;
-            const responseRange = isMobile ? 24 : 28;
+            const responseRange = isMobile ? 30 : 34;
             const deadZoned = Math.sign(wrapped) * Math.max(0, Math.abs(wrapped) - deadZone);
             const normalized = THREE.MathUtils.clamp(Math.abs(deadZoned) / responseRange, 0, 1);
             // Phone motion is intentionally more expressive: about 8 degrees at
             // full input, with a slightly lower dead zone for small natural leans.
             // Desktop keeps its previous, quieter response.
-            const responseLimit = isMobile ? 0.145 : 0.09;
-            const responseCurve = isMobile ? 1.04 : 1.08;
+            const responseLimit = isMobile ? 0.085 : 0.065;
+            const responseCurve = isMobile ? 1.12 : 1.14;
             return Math.sign(deadZoned) * Math.pow(normalized, responseCurve) * responseLimit;
           };
           sensorTilt.targetY = sensorResponse(horizontal);
@@ -1862,8 +1844,8 @@
           if (pointer.dragging && !(event.pointerType === "touch" && touchPair())) {
             const viewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
             const viewWidth = viewHeight * camera.aspect;
-            pointer.panX += ((event.clientX - pointer.dragLastX) / window.innerWidth) * viewWidth;
-            pointer.panY -= ((event.clientY - pointer.dragLastY) / window.innerHeight) * viewHeight;
+            pointer.panX += ((event.clientX - pointer.dragLastX) / window.innerWidth) * viewWidth * 0.72;
+            pointer.panY -= ((event.clientY - pointer.dragLastY) / window.innerHeight) * viewHeight * 0.72;
             pointer.dragLastX = event.clientX;
             pointer.dragLastY = event.clientY;
             const zoomForPan = effectiveZoom();
@@ -1876,7 +1858,7 @@
           }
           startRenderLoop();
         }, { passive: true });
-        canvas.addEventListener("pointerdown", (event) => {
+        experience.addEventListener("pointerdown", (event) => {
           // Capture the contact point immediately; a stationary first tap must
           // still define the next zoom origin before any pointermove occurs.
           updatePointer(event.clientX, event.clientY, event.timeStamp);
@@ -1885,7 +1867,7 @@
           startRenderLoop();
           if (event.pointerType === "touch") {
             touchPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-            canvas.setPointerCapture(event.pointerId);
+            experience.setPointerCapture(event.pointerId);
             const pair = touchPair();
             if (pair) {
               const measured = measureTouchPair(pair);
@@ -1934,13 +1916,13 @@
           if (!pointer.dragging) return;
           pointer.dragging = false;
           document.body.classList.remove("image-dragging");
-          if (event && canvas.hasPointerCapture(event.pointerId)) {
-            canvas.releasePointerCapture(event.pointerId);
+          if (event && experience.hasPointerCapture(event.pointerId)) {
+            experience.releasePointerCapture(event.pointerId);
           }
         }
-        canvas.addEventListener("pointerup", stopImageDrag);
-        canvas.addEventListener("pointercancel", stopImageDrag);
-        canvas.addEventListener("lostpointercapture", stopImageDrag);
+        experience.addEventListener("pointerup", stopImageDrag);
+        experience.addEventListener("pointercancel", stopImageDrag);
+        experience.addEventListener("lostpointercapture", stopImageDrag);
 
         window.addEventListener("pointerleave", () => {
           pointer.overCanvas = false;
@@ -1951,9 +1933,17 @@
         let rafId = 0;
         let scrollMotionUntil = 0;
         let lastImageTransformOrigin = "";
+        const renderInterval = isMobile ? 1000 / 40 : 1000 / 45;
+        let lastRenderFrame = 0;
         function render() {
-          // Let the browser present at the display's native refresh rate.
-          // The previous 30fps mobile cap made the scene feel visibly choppy.
+          // Cap active WebGL work below display refresh to reduce sustained GPU
+          // load without changing native scroll, CSS transitions or input latency.
+          const now = performance.now();
+          if (now - lastRenderFrame < renderInterval) {
+            rafId = requestAnimationFrame(render);
+            return;
+          }
+          lastRenderFrame = now;
           const frameDelta = Math.min(clock.getDelta(), 0.05);
           renderModeState.blend = damp(renderModeState.blend, renderModeTarget, 3.2, frameDelta);
           if (Math.abs(renderModeState.blend - renderModeTarget) < 0.0005) {
@@ -1997,12 +1987,12 @@
 
           const cursorVelocityX = pointer.dragging ? 0 : pointer.smoothVelocityX;
           const cursorVelocityY = pointer.dragging ? 0 : pointer.smoothVelocityY;
-          const sensorTranslationGain = isMobile ? 0.56 : 0.44;
-          const frameTargetX = pointer.x * viewWidth * 0.035 * frameFollow
-            - cursorVelocityX * viewWidth * 0.0035
+          const sensorTranslationGain = isMobile ? 0.34 : 0.3;
+          const frameTargetX = pointer.x * viewWidth * 0.022 * frameFollow
+            - cursorVelocityX * viewWidth * 0.0022
             + pointer.panX * zoomPan + motion.travelX * viewWidth + sensorTilt.y * viewWidth * sensorTranslationGain;
-          const frameTargetY = pointer.y * viewHeight * 0.035 * frameFollow
-            + cursorVelocityY * viewHeight * 0.0035
+          const frameTargetY = pointer.y * viewHeight * 0.022 * frameFollow
+            + cursorVelocityY * viewHeight * 0.0022
             + pointer.panY * zoomPan + motion.travelY * viewHeight - sensorTilt.x * viewHeight * sensorTranslationGain;
           const frameRate = pointer.dragging ? 6.8 : (frameFollow > 0.02 ? 2.15 : (sensorTilt.enabled && isMobile ? 3.2 : 1.35));
           const frameEase = 1.0 - Math.exp(-frameRate * frameDelta);
@@ -2015,7 +2005,7 @@
           const cursorPresence = pointer.overCanvas ? 1.0 : 0.0;
           // A readable but controlled 3D response: roughly 4.5° on desktop,
           // 3° on touch devices, with frame-rate-independent easing below.
-          const cursorTiltLimit = isMobile ? 0.052 : 0.078;
+          const cursorTiltLimit = isMobile ? 0.034 : 0.048;
           const cursorTiltY = THREE.MathUtils.clamp(pointer.x * cursorTiltLimit * cursorPresence, -cursorTiltLimit, cursorTiltLimit);
           const cursorTiltX = THREE.MathUtils.clamp(pointer.y * cursorTiltLimit * cursorPresence, -cursorTiltLimit, cursorTiltLimit);
           const sensorEase = 1.0 - Math.exp(-7.2 * frameDelta);
