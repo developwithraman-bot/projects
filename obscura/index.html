@@ -265,9 +265,9 @@ document.addEventListener("visibilitychange",()=>{
   currentTurn+=(targetTurn-currentTurn)*(reducedMotion?1:1-Math.exp(-delta*8.5));
   frames.forEach((mesh,i)=>{
    const angle=i*(Math.PI/2)-currentTurn;
+   const focus=Math.pow(Math.max(0,Math.cos(angle)),2.2);
    mesh.position.set(smoothX*.10*focus,baseRadius*Math.sin(angle)+smoothY*.08*focus,baseRadius*Math.cos(angle));
    mesh.rotation.set(-angle+smoothY*.018*focus,smoothX*.022*focus,0);
-   const focus=Math.pow(Math.max(0,Math.cos(angle)),2.2);
    mesh.userData.material.uniforms.uFocus.value=focus;
    mesh.userData.material.uniforms.uTime.value=elapsed;
    const scale=1+focus*.045;mesh.scale.set(scale,scale,1);
