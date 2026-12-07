@@ -650,7 +650,7 @@ document.addEventListener("visibilitychange",()=>{
  async function init(){
   try{
    const loader=new THREE.TextureLoader();
-   const urls=["/media/05.webp","/media/06.webp","/media/07.webp","/media/08.webp","/media/09.webp"];
+   const urls=["/media/05.webp","/media/06.webp","/media/07.webp","/media/08.webp","/media/09.webp","/media/10.webp","/media/11.webp"];
    const textures=await Promise.all(urls.map(url=>new Promise(resolve=>loader.load(url,t=>{
     t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(4,renderer?.capabilities?.getMaxAnisotropy?.()||4);resolve(t);
    },undefined,()=>resolve(null)))));
