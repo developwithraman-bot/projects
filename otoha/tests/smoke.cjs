@@ -22,7 +22,8 @@ for (const marker of [
   "03 / WIRED MONITOR", "04 / PORTABLE SPEAKER",
   "ScrollTrigger", "setRenderMode", "mode-particles", "mode-solid",
   "recenter-view", "particle-count",
-  "const grid = isMobile ? { x: 196, y: 118 } : { x: 400, y: 240 };",
+  "const grid = isMobile ? { x: 320, y: 192 } : { x: 600, y: 360 };",
+  "frostSilver", "blackBackground", "particleCount.toLocaleString(\"en-US\")", "POINTS IN FIELD",
   "otoha:experience:v2"
 ]) assert.ok(html.includes(marker), "Missing storefront or particle feature: " + marker);
 
@@ -35,6 +36,12 @@ assert.ok(!html.includes("openJapaneseNote"), "Old Japanese click popover handle
 assert.ok(!html.includes('id="jp-note-popover"'), "Old Japanese popover component remains");
 assert.ok(!/[\u3040-\u30ff\u3400-\u9fff]/.test(html), "Japanese text remains in the public page");
 assert.ok(html.includes("paperBackground"), "Near-white studio background suppression is missing");
+assert.ok(html.includes("blackBackground"), "Near-black studio background suppression is missing");
+assert.ok(!html.includes("liveValue = 60000"), "Particle meter must report actual geometry count");
+assert.ok(worker.includes("images.pexels.com/photos/16229165"), "Monochrome earbud reference is missing");
+assert.ok(worker.includes("images.unsplash.com/photo-1599855130174-d17356fc659f"), "Monochrome headphone reference is missing");
+assert.ok(worker.includes("images.pexels.com/photos/37217131"), "Wired IEM reference is missing");
+assert.ok(worker.includes("vifa.jp/img/reykjavik/reykjavik_black-02.jpg"), "Monochrome speaker reference is missing");
 assert.ok(/mix-blend-mode:\s*difference/.test(css), "Image-aware text contrast treatment is missing");
 assert.ok(!css.includes("scale(1.015}.hero-image-caption"), "Malformed hero hover transform remains");
 assert.ok(css.includes("@media(max-width:760px)"), "Mobile storefront layout is missing");
