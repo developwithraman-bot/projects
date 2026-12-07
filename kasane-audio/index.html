@@ -186,7 +186,8 @@
     }
     #photo-incoming { opacity:0; }
     body[data-render-mode="solid"] #photo-state { opacity:1 !important; }
-    body[data-render-mode="solid"] #particles { opacity:0 !important; }
+    body[data-render-mode="solid"] #particles { display:none !important; opacity:0 !important; visibility:hidden !important; }
+    body[data-render-mode="particles"] #particles { display:block; visibility:visible; }
     #image-world::before {
       content:""; position:absolute; z-index:0; inset:5% 4%;
       background:radial-gradient(ellipse at 50% 52%, rgba(255,255,255,.055) 0%, var(--accent-soft) 36%, transparent 76%);
@@ -230,8 +231,7 @@
     }
     .jp-interactive:hover,.jp-interactive:focus-visible,.jp-interactive:active {
       color:var(--paper) !important;
-      text-shadow:0 0 10px var(--accent-soft),0 0 22px var(--accent-soft),0 0 38px var(--accent-soft);
-      filter:drop-shadow(0 0 7px var(--accent-soft)) drop-shadow(0 0 15px var(--accent-soft));
+      text-shadow:0 0 8px var(--accent-soft),0 0 18px var(--accent-soft);
       opacity:1;
     }
     .jp-interactive:focus-visible {
@@ -307,16 +307,17 @@
     .jp-note-spec span:first-child { color:var(--accent); font:6px/1 var(--mono); letter-spacing:.16em; }
     @media (prefers-reduced-motion:reduce) { .jp-note-popover { transition:none !important; } }
     @media (hover:hover) and (pointer:fine) {
-      .jp-interactive:hover { letter-spacing:.17em; }
+      .jp-interactive:hover { text-decoration-color:var(--accent); }
     }
     @media (prefers-reduced-motion: reduce) {
       .jp-interactive { transition:none !important; }
       .jp-glyph { transition:none !important; }
     }
     .chapter-title {
-      margin:0; max-width:11ch; font:400 clamp(29px,3.8vw,49px)/1.08 var(--display);
+      margin:0; width:min(100%, 13.5em); max-width:13.5em; min-height:3.24em;
+      font:400 clamp(29px,3.8vw,49px)/1.08 var(--display);
       letter-spacing:-.055em; text-transform:none; color:var(--paper-97);
-      text-wrap:balance;
+      text-wrap:balance; overflow-wrap:normal;
     }
     .chapter-title-interactive {
       pointer-events:auto; cursor:pointer; display:inline-block;
@@ -330,13 +331,13 @@
       filter:drop-shadow(0 0 7px var(--accent-soft)) drop-shadow(0 0 15px var(--accent-soft));
     }
     .chapter-title-interactive:focus-visible { outline:1px solid var(--accent); outline-offset:6px; border-radius:2px; }
-    @media (hover:hover) and (pointer:fine) { .chapter-title-interactive:hover { letter-spacing:-.025em; } }
+    @media (hover:hover) and (pointer:fine) { .chapter-title-interactive:hover { letter-spacing:inherit; } }
     @media (prefers-reduced-motion:reduce) { .chapter-title-interactive { transition:none !important; } }
     /* Chapter 03's line needs enough horizontal room to stay fully readable. */
     .chapter-copy[data-chapter="2"] { width:min(50%,540px); }
     .chapter-copy[data-chapter="2"] .chapter-title {
-      width:100%; max-width:17ch; font-size:clamp(27px,3.45vw,44px);
-      line-height:1.1; text-wrap:pretty; overflow-wrap:normal;
+      width:100%; max-width:18em; min-height:3.3em; font-size:clamp(27px,3.45vw,44px);
+      line-height:1.1; text-wrap:balance; overflow-wrap:normal;
     }
     .jp-glyph {
       display:inline-block;
@@ -345,7 +346,7 @@
       will-change:transform;
     }
     @media (hover:hover) and (pointer:fine) {
-      .chapter-copy[data-chapter="2"] .chapter-title { max-width:18ch; }
+      .chapter-copy[data-chapter="2"] .chapter-title { max-width:18em; }
     }
     .chapter-description {
       margin:15px 0 0; max-width:300px; color:var(--paper-62);
@@ -1001,87 +1002,14 @@
     })();
     const themeToggle = document.querySelector("#theme-toggle");
 
-    // Japanese lettering reacts to the live pointer position, one glyph at a time.
-    // The small offsets are isolated to inner spans so GSAP can keep owning scene transforms.
+    // Japanese annotations remain typographically fixed; interaction is handled by the note panel.
     function installJapaneseHoverMotion() {
-      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const coarsePointer = matchMedia("(pointer: coarse)").matches;
       const selector = ".chapter-jp,.world-kanji,.world-whisper strong,.world-poem,.archive-jp";
       document.querySelectorAll(selector).forEach((element) => {
-        const label = element.textContent;
-        if (element.dataset.jpMotionReady === "true" && element.dataset.jpMotionText === label) return;
-        if (element.dataset.jpMotionReady === "true") element.textContent = label;
         element.classList.add("jp-interactive");
+        const label = element.textContent.trim();
         element.setAttribute("aria-label", label);
         if (!element.hasAttribute("tabindex")) element.setAttribute("tabindex", "0");
-        element.dataset.jpMotionReady = "true";
-        element.dataset.jpMotionText = label;
-
-        // Keep kana as native text on touch screens. Per-glyph spans have no
-        // hover benefit there and previously triggered a bounds-read/write
-        // cycle for every character during touch pointer movement.
-        if (reducedMotion || coarsePointer) return;
-
-        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-        const textNodes = [];
-        while (walker.nextNode()) {
-          if (walker.currentNode.nodeValue.trim()) textNodes.push(walker.currentNode);
-        }
-        textNodes.forEach((node) => {
-          const fragment = document.createDocumentFragment();
-          for (const character of node.nodeValue) {
-            if (/\\s/.test(character)) {
-              fragment.append(document.createTextNode(character));
-              continue;
-            }
-            const glyph = document.createElement("span");
-            glyph.className = "jp-glyph";
-            glyph.textContent = character;
-            glyph.setAttribute("aria-hidden", "true");
-            fragment.append(glyph);
-          }
-          node.replaceWith(fragment);
-        });
-
-        const glyphs = [...element.querySelectorAll(".jp-glyph")];
-        let frame = 0;
-        let point = null;
-        const settle = () => glyphs.forEach((glyph) => {
-          glyph.style.setProperty("--jp-x", "0px");
-          glyph.style.setProperty("--jp-y", "0px");
-          glyph.style.setProperty("--jp-r", "0deg");
-        });
-        const moveGlyphsWithPointer = (event) => {
-          point = { x:event.clientX, y:event.clientY };
-          if (frame) return;
-          frame = requestAnimationFrame(() => {
-            frame = 0;
-            if (!point) return;
-            // Batch all geometry reads before any style writes to prevent
-            // forced synchronous layout on every pointer move.
-            const positions = glyphs.map((glyph) => {
-              const rect = glyph.getBoundingClientRect();
-              return { glyph, dx:point.x - (rect.left + rect.width / 2), dy:point.y - (rect.top + rect.height / 2) };
-            });
-            positions.forEach(({glyph,dx,dy}) => {
-              const influence = Math.max(0, 1 - Math.hypot(dx,dy) / 105);
-              glyph.style.setProperty("--jp-x", (dx * 0.075 * influence).toFixed(2) + "px");
-              glyph.style.setProperty("--jp-y", (-5.2 * influence - dy * 0.03 * influence).toFixed(2) + "px");
-              glyph.style.setProperty("--jp-r", (dx * 0.035 * influence).toFixed(2) + "deg");
-            });
-          });
-        };
-        element.addEventListener("pointermove", moveGlyphsWithPointer, { passive:true });
-        element.addEventListener("pointerdown", moveGlyphsWithPointer, { passive:true });
-        const releaseGlyphs = () => {
-          point = null;
-          if (frame) cancelAnimationFrame(frame);
-          frame = 0;
-          settle();
-        };
-        element.addEventListener("pointerup", releaseGlyphs, { passive:true });
-        element.addEventListener("pointercancel", releaseGlyphs, { passive:true });
-        element.addEventListener("pointerleave", releaseGlyphs, { passive:true });
       });
     }
     installJapaneseHoverMotion();
@@ -1095,7 +1023,7 @@
     const jpNoteSpec = document.querySelector("#jp-note-spec");
     // Product copy is intentionally descriptive, not specification claims:
     // no unverified battery, driver, codec, ANC or water-resistance figures.
-    window.KASANE_PRODUCT_PROFILES = [{"title":"KASANE / Product 01 — Driver Architecture","jp":"駆動部","meta":"01 / DRIVER ARCHITECTURE","copy":"Sound begins at the transducer. Explore the moving diaphragm, magnetic drive and tuning choices that turn an electrical signal into an acoustic experience.","components":{"driver":{"title":"Electroacoustic Driver","kicker":"01 / TRANSDUCER","description":"The driver converts an electrical signal into acoustic energy. Its architecture determines how the diaphragm moves and establishes the earphone’s sonic foundation.","spec":"Driver type, count and diameter — awaiting manufacturer data."},"diaphragm":{"title":"Moving Diaphragm","kicker":"01 / DIAPHRAGM","description":"The diaphragm displaces air as the signal changes. Its mass, stiffness and profile influence transient response, extension and tonal balance.","spec":"Diaphragm material and geometry — not supplied."},"voiceCoil":{"title":"Magnetic Drive Assembly","kicker":"01 / MAGNETIC DRIVE","description":"In a dynamic driver, a voice coil moves through a magnetic field and drives the diaphragm. Balanced-armature and planar designs use different mechanisms.","spec":"Magnet grade and coil winding — unconfirmed."},"tuning":{"title":"Driver Tuning","kicker":"01 / TUNING","description":"Damping and acoustic loading shape the driver’s response across frequencies. Final tuning should be supported by measurements and listening evaluation.","spec":"Frequency response and distortion data — not supplied."}}},{"title":"KASANE / Product 02 — Acoustic Engineering","jp":"音響室","meta":"02 / ACOUSTIC ENGINEERING","copy":"Sound travels through a shaped internal space. Chamber volume, resonance, pressure relief and nozzle geometry all influence the final response.","components":{"chamber":{"title":"Internal Acoustic Chamber","kicker":"02 / INTERNAL VOLUME","description":"The chamber forms the air volume around the driver. Its geometry affects pressure, reflections and the way sound leaves the transducer.","spec":"Chamber volume and damping — not confirmed."},"resonance":{"title":"Resonance Management","kicker":"02 / RESONANCE","description":"Small cavities can reinforce specific frequencies. Shape, material and damping help manage those resonances instead of leaving peaks uncontrolled.","spec":"Resonance simulation and measurements — unavailable."},"vent":{"title":"Pressure-Relief Vent","kicker":"02 / PRESSURE RELIEF","description":"A tuned vent balances pressure inside the shell. Its dimensions can influence diaphragm movement and low-frequency response.","spec":"Vent position and acoustic impedance — unconfirmed."},"nozzle":{"title":"Acoustic Nozzle","kicker":"02 / SOUND PATH","description":"The nozzle is the final passage before the ear tip. Bore diameter, length and mesh influence the acoustic load presented to the ear canal.","spec":"Nozzle bore, mesh and filter details — not supplied."}}},{"title":"KASANE / Product 03 — Ergonomic Fit","jp":"装着感","meta":"03 / ERGONOMIC FIT","copy":"The listener is part of the acoustic system. Shell contour, ear tips, seal and contact pressure shape comfort, stability and consistency.","components":{"fit":{"title":"Shell Ergonomics","kicker":"03 / SHELL CONTOUR","description":"The shell rests against the outer ear and determines insertion angle. Its contours must balance stability, clearance and pressure across different ears.","spec":"Shell dimensions and fit-study results — not supplied."},"eartip":{"title":"Interchangeable Ear Tips","kicker":"03 / EAR TIPS","description":"The ear tip forms the soft interface with the ear canal. Size, shape and material affect retention, comfort and acoustic-seal consistency.","spec":"Tip sizes, materials and included set — awaiting confirmation."},"seal":{"title":"Acoustic Seal","kicker":"03 / EAR SEAL","description":"A reliable seal limits low-frequency leakage and helps the tuning behave as intended. The result depends on tip selection and each listener’s anatomy.","spec":"Isolation and leakage measurements — not supplied."},"pressure":{"title":"Contact Pressure","kicker":"03 / WEAR COMFORT","description":"Insertion depth, contact area and shell weight determine how pressure is distributed. These details matter most during longer listening sessions.","spec":"Earbud mass and long-wear test data — unavailable."}}},{"title":"KASANE / Product 04 — Materials & Interface","jp":"外装","meta":"04 / MATERIALS & INTERFACE","copy":"The finished experience is built from physical details. Housing, electrical interfaces, controls and surface materials define how the earphone feels and functions.","components":{"housing":{"title":"Protective Housing","kicker":"04 / ENCLOSURE","description":"The enclosure protects the internal assembly and keeps acoustic parts aligned. Its tolerances influence durability, fit and the precision of the finished product.","spec":"Housing material, dimensions and ingress rating — unconfirmed."},"contacts":{"title":"Charging & Signal Contacts","kicker":"04 / ELECTRICAL INTERFACE","description":"Electrical contacts connect components when the design uses a charging case or detachable interface. Reliable contact depends on alignment and surface finish.","spec":"Connector layout and charging method — awaiting confirmation."},"controls":{"title":"Controls & Microphones","kicker":"04 / USER INPUT","description":"Buttons or touch surfaces handle playback and calls. Microphones capture voice or ambient sound only where that hardware is included.","spec":"Input type, microphone count and placement — not supplied."},"materials":{"title":"Surface & Materials","kicker":"04 / MATERIAL FINISH","description":"Material choice defines touch, weight, wear resistance and finish. Coatings and treatments should be verified against the final bill of materials.","spec":"Material grades and coating specification — not supplied."}}}];
+    window.KASANE_PRODUCT_PROFILES = [{"title":"KASANE / Product 01 — Driver Architecture","jp":"駆動部","meta":"01 / DRIVER ARCHITECTURE","copy":"Sound begins at the transducer. Explore the moving diaphragm, magnetic drive and tuning choices that turn an electrical signal into an acoustic experience.","components":{"driver":{"title":"Electroacoustic Driver","kicker":"01 / TRANSDUCER","description":"An electrical signal reaches the transducer and becomes controlled diaphragm motion. This is where the character of the listening system begins.","spec":"Driver architecture and physical dimensions are not published."},"diaphragm":{"title":"Moving Diaphragm","kicker":"01 / DIAPHRAGM","description":"The diaphragm moves forward and back to displace air. Its stiffness, mass and profile influence how closely it follows rapid changes in the signal.","spec":"Diaphragm material and geometry require manufacturer confirmation."},"voiceCoil":{"title":"Magnetic Drive Assembly","kicker":"01 / MAGNETIC DRIVE","description":"In a dynamic design, current through the voice coil interacts with a magnetic field. That force moves the diaphragm; other driver types use different motor structures.","spec":"Motor topology and magnet specification are not confirmed."},"tuning":{"title":"Driver Tuning","kicker":"01 / TUNING","description":"Acoustic damping, cavity volume and driver response work together to shape tonal balance. Listening impressions should be paired with measured response data.","spec":"No verified frequency-response or distortion measurements are available."}}},{"title":"KASANE / Product 02 — Acoustic Engineering","jp":"音響室","meta":"02 / ACOUSTIC ENGINEERING","copy":"Sound travels through a shaped internal space. Chamber volume, resonance, pressure relief and nozzle geometry all influence the final response.","components":{"chamber":{"title":"Internal Acoustic Chamber","kicker":"02 / INTERNAL VOLUME","description":"The inner chamber gives moving air a defined space around the transducer. Its volume and contours influence pressure and internal reflections.","spec":"Internal volume and chamber drawings are not supplied."},"resonance":{"title":"Resonance Management","kicker":"02 / RESONANCE","description":"Every small cavity has resonant behaviour. Damping and geometry help control unwanted emphasis so the presentation remains coherent across the audible range.","spec":"Resonance plots and acoustic simulation are not published."},"vent":{"title":"Pressure-Relief Vent","kicker":"02 / PRESSURE RELIEF","description":"A pressure vent provides a deliberate path for air exchange inside the shell. Its tuning can affect diaphragm loading and low-frequency behaviour.","spec":"Vent dimensions and acoustic impedance are unconfirmed."},"nozzle":{"title":"Acoustic Nozzle","kicker":"02 / SOUND PATH","description":"The nozzle guides sound from the housing toward the ear tip. Bore shape, length and any mesh become part of the final acoustic path.","spec":"Nozzle bore and filter construction need confirmation."}}},{"title":"KASANE / Product 03 — Ergonomic Fit","jp":"装着感","meta":"03 / ERGONOMIC FIT","copy":"The listener is part of the acoustic system. Shell contour, ear tips, seal and contact pressure shape comfort, stability and consistency.","components":{"fit":{"title":"Shell Ergonomics","kicker":"03 / SHELL CONTOUR","description":"The shell angle and contact surfaces determine how the earphone sits in the outer ear. Good ergonomics aim for stable placement without concentrated pressure.","spec":"Shell dimensions and wearer-study results are not available."},"eartip":{"title":"Interchangeable Ear Tips","kicker":"03 / EAR TIPS","description":"The ear tip is the soft interface between the nozzle and ear canal. Its size and material influence comfort, retention and consistency of the seal.","spec":"Included sizes and tip materials have not been verified."},"seal":{"title":"Acoustic Seal","kicker":"03 / EAR SEAL","description":"A consistent seal helps prevent low-frequency energy from leaking away. The right tip depends on individual anatomy, insertion and movement.","spec":"Isolation and leakage measurements are not published."},"pressure":{"title":"Contact Pressure","kicker":"03 / WEAR COMFORT","description":"Comfort depends on how shell weight and contact pressure are distributed over time. Insertion depth and edge geometry matter as much as overall size.","spec":"Product mass and long-duration comfort testing are unconfirmed."}}},{"title":"KASANE / Product 04 — Materials & Interface","jp":"外装","meta":"04 / MATERIALS & INTERFACE","copy":"The finished experience is built from physical details. Housing, electrical interfaces, controls and surface materials define how the earphone feels and functions.","components":{"housing":{"title":"Protective Housing","kicker":"04 / ENCLOSURE","description":"The housing protects the internal assembly and keeps components in their intended positions. Fit and tolerance affect durability and the precision of the finished product.","spec":"Housing material, tolerances and ingress rating are not supplied."},"contacts":{"title":"Charging & Signal Contacts","kicker":"04 / ELECTRICAL INTERFACE","description":"Charging contacts rely on accurate alignment and clean conductive surfaces. Their placement should make docking predictable without interrupting the enclosure design.","spec":"Contact layout and charging-case implementation require confirmation."},"controls":{"title":"Controls & Microphones","kicker":"04 / USER INPUT","description":"Physical buttons and touch surfaces provide the user interface; microphones support voice capture when included. Their placement should remain intuitive during use.","spec":"Control type, microphone count and placement are not confirmed."},"materials":{"title":"Surface & Materials","kicker":"04 / MATERIAL FINISH","description":"Surface finish influences grip, touch, wear and how the product ages. Material choices should be evaluated as a complete system, not only by appearance.","spec":"Final material grades and coating specifications are not published."}}}];
     let jpNoteFrame = 0;
     function closeJapaneseNote() {
       jpNote.dataset.open = "false";
@@ -1115,7 +1043,7 @@
       const component = product?.components?.[componentKey];
       if (!component) return;
       const chapterHeading = document.querySelector('.chapter-copy[data-chapter="' + productIndex + '"] .chapter-title');
-      jpNoteTitle.textContent = chapterHeading?.textContent.trim() || product.title;
+      jpNoteTitle.textContent = component.title || chapterHeading?.textContent.trim() || product.title;
       jpNoteDescription.textContent = component.description;
       jpNoteSpec.textContent = component.spec;
       const noteKicker = jpNote.querySelector(".jp-note-kicker");
@@ -1788,6 +1716,8 @@
         let renderModeTarget = 1;
         let renderMode = "solid";
         document.body.dataset.renderMode = "solid";
+        canvas.style.removeProperty("display");
+        canvas.style.opacity = "0";
         const particleModeButton = document.querySelector("#mode-particles");
         const solidModeButton = document.querySelector("#mode-solid");
         function setRenderMode(mode) {
