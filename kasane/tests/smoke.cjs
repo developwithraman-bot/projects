@@ -85,7 +85,7 @@ assert.match(html, /if \(event\.persisted\) return/, "Do not dispose WebGL resou
 assert.match(html, /window\.addEventListener\("pageshow", \(event\) => \{\s*if \(event\.persisted\) startRenderLoop\(\)/, "Resume the existing render loop after a back-forward cache restore");
 assert.match(html, /id="theme-toggle"/);
 assert.match(html, /\.theme-toggle \{[\\s\\S]*?height:29px; padding:0 2px;[\\s\\S]*?border:0; border-radius:0; background:transparent/);
-assert.match(html, /\.theme-toggle\\[aria-pressed="true"\\] \\{ color:var\\(--accent\\); opacity:1; background:transparent; box-shadow:none; \\}/, "Theme icon must use the same flat active-state treatment as the render-mode buttons");
+assert.match(html, /\.theme-toggle\[aria-pressed="true"\] \{ color:var\(--accent\); opacity:1; background:transparent; box-shadow:none; \}/, "Theme icon must use the same flat active-state treatment as the render-mode buttons");
 assert.match(html, /let renderMode = "particles"/, "Particle mode must remain the fresh-load default");
 assert.match(html, /id="tilt-toggle"/);
 assert.match(html, /DeviceOrientationEvent\.requestPermission/);
