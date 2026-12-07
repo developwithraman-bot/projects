@@ -159,11 +159,16 @@ body.no-webgl #reel-canvas,body.reduced #reel-canvas{opacity:0}
 #loading{display:none!important}
 #fallback-image{opacity:1!important;z-index:2;transition:opacity .45s,transform .65s cubic-bezier(.2,.75,.2,1)}
 #reel-canvas{opacity:0;transition:opacity .6s}
-body.webgl-ready #reel-canvas{opacity:1}
-body.webgl-ready #fallback-image{opacity:0!important;pointer-events:none}
+body.webgl-ready #reel-canvas{opacity:1;z-index:3}
+body.webgl-ready #fallback-image{opacity:0!important;pointer-events:none;z-index:0}
 body.no-webgl #fallback-image,body.reduced #fallback-image{opacity:1!important}
 body.no-webgl #reel-canvas,body.reduced #reel-canvas{opacity:0}
 
+
+#render-status{position:absolute;z-index:16;right:var(--pad);top:90px;font:8px var(--mono);letter-spacing:.16em;color:rgba(239,237,231,.48);pointer-events:none}
+body.webgl-ready #reel-canvas{opacity:1!important;visibility:visible!important}
+body.webgl-ready #fallback-image{display:none!important}
+#reel-canvas{visibility:visible}
 </style>
 </head>
 <body>
@@ -280,228 +285,162 @@ body.no-webgl #reel-canvas,body.reduced #reel-canvas{opacity:0}
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 
 const chapters = [
- {kicker:"01 / THE HUMAN FRAME",title:"A world<br>in stillness.",description:"A face, a gesture, a moment held just before it disappears. Every image begins with a point of view.",material:"PORTRAIT / PRESENCE",accent:"#b7a58d",file:"01"},
- {kicker:"02 / THE NEAR FIELD",title:"Closer<br>than before.",description:"Distance changes the way a subject speaks. Details surface when the frame gives them room.",material:"PROXIMITY / DETAIL",accent:"#a7b3b4",file:"02"},
- {kicker:"03 / THE SUBJECT",title:"Seen from<br>another side.",description:"The same world can hold several truths. A shift in angle changes everything that follows.",material:"FORM / PERSPECTIVE",accent:"#b88d76",file:"03"},
- {kicker:"04 / THE REVEAL",title:"What lies<br>beneath.",description:"A photograph can expose structure as clearly as it captures a surface. Look a little longer.",material:"STRUCTURE / REVEAL",accent:"#c1b8a8",file:"04"},
- {kicker:"05 / THE OBJECT",title:"A shape<br>of its own.",description:"Light finds the edges. Shadow gives them weight. The object becomes its own landscape.",material:"OBJECT / LIGHT",accent:"#aaa69d",file:"05"},
- {kicker:"06 / THE AFTERIMAGE",title:"Light stays<br>behind.",description:"Some frames keep their presence after the eye has moved on. This is the image that lingers.",material:"MEMORY / AFTERIMAGE",accent:"#b68d79",file:"06"},
- {kicker:"07 / THE LAST FRAME",title:"A moment<br>made still.",description:"The reel slows. The final image settles. What remains is not an answer, but a feeling.",material:"STILLNESS / CLOSURE",accent:"#bd9277",file:"07"}
+ {kicker:"01 / THE HUMAN FRAME",title:"A world<br>in stillness.",description:"A face, a gesture, a moment held just before it disappears. Every image begins with a point of view.",material:"PORTRAIT / PRESENCE",accent:"#b7a58d",file:"01.webp"},
+ {kicker:"02 / THE NEAR FIELD",title:"Closer<br>than before.",description:"Distance changes the way a subject speaks. Details surface when the frame gives them room.",material:"PROXIMITY / DETAIL",accent:"#a7b3b4",file:"02.png"},
+ {kicker:"03 / THE SUBJECT",title:"Seen from<br>another side.",description:"The same world can hold several truths. A shift in angle changes everything that follows.",material:"FORM / PERSPECTIVE",accent:"#b88d76",file:"03.png"},
+ {kicker:"04 / THE REVEAL",title:"What lies<br>beneath.",description:"A photograph can expose structure as clearly as it captures a surface. Look a little longer.",material:"STRUCTURE / REVEAL",accent:"#c1b8a8",file:"04.png"},
+ {kicker:"05 / THE OBJECT",title:"A shape<br>of its own.",description:"Light finds the edges. Shadow gives them weight. The object becomes its own landscape.",material:"OBJECT / LIGHT",accent:"#aaa69d",file:"05.webp"},
+ {kicker:"06 / THE AFTERIMAGE",title:"Light stays<br>behind.",description:"Some frames keep their presence after the eye has moved on. This is the image that lingers.",material:"MEMORY / AFTERIMAGE",accent:"#b68d79",file:"06.webp"},
+ {kicker:"07 / THE LAST FRAME",title:"A moment<br>made still.",description:"The reel slows. The final image settles. What remains is not an answer, but a feeling.",material:"STILLNESS / CLOSURE",accent:"#bd9277",file:"07.webp"}
 ];
-
-const $ = (s)=>document.querySelector(s);
-const stage = $("#stage");
-const canvas = $("#reel-canvas");
-const fallback = $("#fallback-image");
-const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const mobile = matchMedia("(max-width: 700px)").matches;
-const isWebGL = (()=>{try{const c=document.createElement("canvas");return !!(window.WebGLRenderingContext&&(c.getContext("webgl2")||c.getContext("webgl")||c.getContext("experimental-webgl")));}catch{return false;}})();
-let renderer,scene,camera,wheel,cardGroups=[],textures=[],ready=false,activeIndex=0,scrollTrigger=null;
-let wheelRadius = mobile ? 2.18 : 2.72;
-let cardWidth = mobile ? 3.45 : 4.45;
-let cardHeight = cardWidth / 1.72;
-let maxRotation = 6 * Math.PI * 2 / 7;
-const angleStep = Math.PI * 2 / 7;
-const setAccent = (color)=>document.documentElement.style.setProperty("--accent",color);
-
-function setActive(index, force=false){
- index = Math.max(0,Math.min(6,index));
- if(index===activeIndex && !force) return;
- activeIndex=index;
- const data=chapters[index];
- const title=$("#chapter-title"),desc=$("#chapter-description"),kicker=$("#chapter-kicker"),material=$("#chapter-material");
- const swap=()=>{
-  kicker.textContent=data.kicker;
-  title.innerHTML=data.title;
-  desc.textContent=data.description;
-  material.textContent=data.material;
-  $("#current-number").textContent=String(index+1).padStart(2,"0");
-  $("#frame-sub").textContent="FORM — "+String(index+1).padStart(2,"0");
-  fallback.src="/media/"+data.file+(index===1||index===2||index===3?".png":".webp");
-  fallback.alt=data.kicker.toLowerCase()+" — OBSCURA visual study";
-  setAccent(data.accent);
-  $("#chapter-dots").querySelectorAll("button").forEach((b,i)=>{if(i===index)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});
- };
- if(window.gsap && !reduced && !force){
-  gsap.to([title,desc],{opacity:0,y:8,filter:"blur(2px)",duration:.18,ease:"power2.out",onComplete:()=>{
-   swap();
-   gsap.fromTo([title,desc],{opacity:0,y:8,filter:"blur(2px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.48,stagger:.035,ease:"power3.out"});
-  }});
- }else{swap();title.style.opacity=1;desc.style.opacity=1;title.style.transform="none";desc.style.transform="none";}
+const $=s=>document.querySelector(s);
+const stage=$("#stage"),canvas=$("#reel-canvas"),fallback=$("#fallback-image");
+const mobile=matchMedia("(max-width:700px)").matches;
+const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let renderer,scene,camera,reel,frameMeshes=[],targetRotation=0,activeIndex=-1,progress=0;
+let pointer={x:0,y:0,tx:0,ty:0};
+const TAU=Math.PI*2,step=TAU/7,radius=mobile?2.3:2.8,cardW=mobile?3.45:4.55,cardH=cardW/1.72;
+const setAccent=c=>document.documentElement.style.setProperty("--accent",c);
+function chapter(i){
+ i=Math.max(0,Math.min(6,i));
+ if(i===activeIndex)return;
+ activeIndex=i;const c=chapters[i];
+ $("#chapter-kicker").textContent=c.kicker;
+ $("#chapter-title").innerHTML=c.title;
+ $("#chapter-description").textContent=c.description;
+ $("#chapter-material").textContent=c.material;
+ $("#current-number").textContent=String(i+1).padStart(2,"0");
+ $("#frame-sub").textContent="FORM — "+String(i+1).padStart(2,"0");
+ $("#chapter-dots").querySelectorAll("button").forEach((b,n)=>n===i?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current"));
+ setAccent(c.accent);
 }
-
-function updateFromProgress(progress,renderNow=true){
- const p=Math.max(0,Math.min(1,progress));
- if(wheel){wheel.rotation.x=maxRotation*p;wheel.rotation.z=-.035+Math.sin(p*Math.PI*2)*.018;}\n const watermark=$("#watermark");\n if(watermark){const drift=Math.sin(p*Math.PI*2)*10;watermark.style.transform=`perspective(1000px) translate3d(${drift}px,${(p-.5)*-12}px,-180px) rotateY(${-22+p*3}deg) rotateX(${3+Math.sin(p*Math.PI)*1.5}deg)`;}
- $("#progress-fill").style.transform="scaleY("+p+")";
- const next=Math.min(6,Math.round(p*6));
- setActive(next);
- if(renderNow && renderer && scene && camera) renderer.render(scene,camera);
+function progressFromScroll(){
+ const rect=$("#sequence").getBoundingClientRect();
+ const span=Math.max(1,$("#sequence").offsetHeight-innerHeight);
+ progress=Math.max(0,Math.min(1,-rect.top/span));
+ targetRotation=-progress*step*6;
+ chapter(Math.min(6,Math.round(progress*6)));
+ $("#progress-fill").style.transform="scaleY("+progress+")";
 }
-function resize(){
- if(!renderer||!camera)return;
- const w=stage.clientWidth,h=stage.clientHeight;
- renderer.setSize(w,h,false);
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?1:1.35));
- camera.aspect=w/h;
- camera.fov=mobile?35:37;
- camera.position.set(mobile?0:.58,mobile?.08:.12,mobile?9.65:10.3);
- camera.lookAt(0,0,0);
- camera.updateProjectionMatrix();
- if(wheel){wheel.position.x=mobile?0:1.18;wheel.position.y=mobile?.82:0;}
- renderer.render(scene,camera);
+function makeFrame(i,texture){
+ const g=new THREE.Group(),angle=i*step;
+ g.position.set(Math.sin(angle)*.12,radius*Math.sin(angle),radius*Math.cos(angle));
+ g.rotation.x=angle;
+ g.rotation.y=-Math.sin(angle)*.08;
+ const frame=new THREE.Mesh(
+  new THREE.BoxGeometry(cardW+.18,cardH+.18,.13),
+  new THREE.MeshStandardMaterial({color:0x151513,metalness:.68,roughness:.32})
+ );
+ g.add(frame);
+ const plate=new THREE.Mesh(
+  new THREE.PlaneGeometry(cardW,cardH),
+  new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide,toneMapped:false})
+ );
+ plate.position.z=.071;g.add(plate);
+ const edge=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(cardW+.18,cardH+.18,.13)),new THREE.LineBasicMaterial({color:0xaaa397,transparent:true,opacity:.58}));
+ g.add(edge);
+ const glass=new THREE.Mesh(new THREE.PlaneGeometry(cardW,cardH),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.025,side:THREE.DoubleSide}));
+ glass.position.z=.074;g.add(glass);
+ g.userData.index=i;reel.add(g);frameMeshes.push(g);
 }
-
-function createWheel(){
- scene=new THREE.Scene();
- scene.background=new THREE.Color(0x050505);
- camera=new THREE.PerspectiveCamera(37,stage.clientWidth/stage.clientHeight,.1,80);
- renderer=new THREE.WebGLRenderer({canvas,alpha:false,antialias:!mobile,powerPreference:"low-power",precision:"mediump"});
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?1:1.35));
+function buildReel(){
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x050505);
+ camera=new THREE.PerspectiveCamera(38,stage.clientWidth/stage.clientHeight,.1,100);
+ camera.position.set(mobile?0:.5,.1,10.6);camera.lookAt(0,0,0);
+ renderer=new THREE.WebGLRenderer({canvas,alpha:false,antialias:!mobile,powerPreference:"high-performance",precision:"highp"});
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.25:1.75));
  renderer.setSize(stage.clientWidth,stage.clientHeight,false);
  renderer.outputColorSpace=THREE.SRGBColorSpace;
- renderer.toneMapping=THREE.NoToneMapping;
- renderer.setClearColor(0x050505,1);
-
- const ambient=new THREE.AmbientLight(0xffffff,.86);scene.add(ambient);
- const key=new THREE.DirectionalLight(0xe7e0d2,1.05);key.position.set(-3,5,8);scene.add(key);
- const edge=new THREE.DirectionalLight(0x8495a5,.38);edge.position.set(5,-3,-4);scene.add(edge);
-
- wheel=new THREE.Group();
- wheel.position.x=mobile?0:1.18;
- wheel.rotation.z=-.035;
- scene.add(wheel);
-
- // Two machined rims and a narrow axle establish the reel's physical structure.
- const rimMat=new THREE.MeshStandardMaterial({color:0x504e49,metalness:.76,roughness:.38});
- const rimInnerMat=new THREE.MeshStandardMaterial({color:0x242321,metalness:.66,roughness:.48});
- for(const x of [-cardWidth*.52,cardWidth*.52]){
-  const rim=new THREE.Mesh(new THREE.TorusGeometry(wheelRadius,.025,8,112),rimMat);
-  rim.rotation.y=Math.PI/2;rim.position.x=x;wheel.add(rim);
-  const inner=new THREE.Mesh(new THREE.TorusGeometry(wheelRadius-.12,.009,6,112),rimInnerMat);
-  inner.rotation.y=Math.PI/2;inner.position.x=x;wheel.add(inner);
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.12;
+ scene.add(new THREE.HemisphereLight(0xc9d1da,0x171513,1.25));
+ const key=new THREE.DirectionalLight(0xffe8ce,2.1);key.position.set(-4,5,8);scene.add(key);
+ const rimLight=new THREE.PointLight(0x7895b5,18,18,2);rimLight.position.set(4,1,-2);scene.add(rimLight);
+ reel=new THREE.Group();reel.position.x=mobile?0:1.15;scene.add(reel);
+ const metal=new THREE.MeshStandardMaterial({color:0x77736b,metalness:.82,roughness:.27});
+ const darkMetal=new THREE.MeshStandardMaterial({color:0x252421,metalness:.74,roughness:.38});
+ for(const x of [-cardW*.53,cardW*.53]){
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(radius,.035,10,128),metal);
+  rim.rotation.y=Math.PI/2;rim.position.x=x;reel.add(rim);
+  const inner=new THREE.Mesh(new THREE.TorusGeometry(radius-.14,.012,8,128),darkMetal);
+  inner.rotation.y=Math.PI/2;inner.position.x=x;reel.add(inner);
  }
- const axle=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,cardWidth+1.1,32),rimMat);
- axle.rotation.z=Math.PI/2;wheel.add(axle);
- for(const x of [-cardWidth*.52-.04,cardWidth*.52+.04]){
-  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.26,.26,.14,40),rimMat);
-  hub.rotation.z=Math.PI/2;hub.position.x=x;wheel.add(hub);
-  const cap=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.15,32),rimInnerMat);
-  cap.rotation.z=Math.PI/2;cap.position.x=x+(x>0?.09:-.09);wheel.add(cap);
- }
- // Light structural spokes live behind the image plates; no particles or post-processing.
- const spokeMat=new THREE.MeshStandardMaterial({color:0x4b4841,metalness:.55,roughness:.56});
+ const axle=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,cardW+1.1,40),metal);axle.rotation.z=Math.PI/2;reel.add(axle);
  for(let i=0;i<7;i++){
-  const a=i*angleStep;
-  for(const x of [-cardWidth*.52,cardWidth*.52]){
-   const from=new THREE.Vector3(x,0,0);
-   const to=new THREE.Vector3(x,wheelRadius*Math.sin(a),wheelRadius*Math.cos(a));
-   const dir=new THREE.Vector3().subVectors(to,from);
-   const bar=new THREE.Mesh(new THREE.CylinderGeometry(.012,.018,dir.length(),8),spokeMat);
-   bar.position.copy(from).add(to).multiplyScalar(.5);
-   bar.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());
-   wheel.add(bar);
+  const a=i*step;
+  for(const x of [-cardW*.53,cardW*.53]){
+   const from=new THREE.Vector3(x,0,0),to=new THREE.Vector3(x,radius*Math.sin(a),radius*Math.cos(a));
+   const d=new THREE.Vector3().subVectors(to,from);
+   const spoke=new THREE.Mesh(new THREE.CylinderGeometry(.018,.024,d.length(),8),darkMetal);
+   spoke.position.copy(from).add(to).multiplyScalar(.5);
+   spoke.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());reel.add(spoke);
   }
  }
- const boxGeo=new THREE.BoxGeometry(cardWidth+.12,cardHeight+.14,.09);
- const backMat=new THREE.MeshStandardMaterial({color:0x0b0b0a,metalness:.34,roughness:.52});
- const edgeMat=new THREE.LineBasicMaterial({color:0x8a857a,transparent:true,opacity:.38});
- const pinGeo=new THREE.SphereGeometry(.025,8,8);
- const pinMat=new THREE.MeshStandardMaterial({color:0x8b8579,metalness:.8,roughness:.3});
  const loader=new THREE.TextureLoader();
- const imageFiles=[
-  {src:"/media/01.webp",alt:"Blue-lit portrait study"},
-  {src:"/media/02.png",alt:"Quiet close-up portrait"},
-  {src:"/media/03.png",alt:"Sculptural study in perspective"},
-  {src:"/media/04.png",alt:"Abstract layered form"},
-  {src:"/media/05.webp",alt:"Metallic orbital sculpture"},
-  {src:"/media/06.webp",alt:"Amber-lit portrait"},
-  {src:"/media/07.webp",alt:"Orange-lit silhouette"}
- ];
- let completed=0;
- const tasks=imageFiles.map((item,i)=>new Promise(resolve=>{
-  loader.load(item.src,(tex)=>{
-   tex.colorSpace=THREE.SRGBColorSpace;
-   tex.generateMipmaps=true;
-   tex.minFilter=THREE.LinearMipmapLinearFilter;
-   tex.magFilter=THREE.LinearFilter;
-   tex.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
-   const iw=tex.image.width,ih=tex.image.height,ia=iw/ih,fa=cardWidth/cardHeight;
-   if(ia>fa){const rw=fa/ia;tex.repeat.set(rw,1);tex.offset.set((1-rw)/2,0);}
-   else{const rh=ia/fa;tex.repeat.set(1,rh);tex.offset.set(0,(1-rh)/2);}
-   textures[i]=tex;
-   const group=new THREE.Group();
-   const angle=i*angleStep;
-   group.position.set(Math.sin(angle*2)*.13,wheelRadius*Math.sin(angle),wheelRadius*Math.cos(angle));
-   group.rotation.x=angle;
-   const back=new THREE.Mesh(boxGeo,backMat);group.add(back);
-   const image=new THREE.Mesh(new THREE.PlaneGeometry(cardWidth,cardHeight),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide,toneMapped:false}));
-   image.position.z=.052;group.add(image);
-   const outline=new THREE.LineSegments(new THREE.EdgesGeometry(boxGeo),edgeMat);group.add(outline);
-   const pins=[[-cardWidth/2,-cardHeight/2],[cardWidth/2,-cardHeight/2],[-cardWidth/2,cardHeight/2],[cardWidth/2,cardHeight/2]];
-   pins.forEach(([px,py])=>{const pin=new THREE.Mesh(pinGeo,pinMat);pin.position.set(px,py,.102);group.add(pin);});
-   group.userData={index:i,texture:tex};
-   cardGroups[i]=group;wheel.add(group);
-   completed++;$("#loader-fill").style.width=Math.round(completed/7*100)+"%";
-   $("#loader-state").textContent=completed===7?"READY":"LOADING FRAME "+String(completed).padStart(2,"0")+" / 07";
-   resolve(true);
-  },undefined,(error)=>{console.warn("OBSCURA frame unavailable:",item.src,error);completed++;$("#loader-fill").style.width=Math.round(completed/7*100)+"%";$("#loader-state").textContent="RESTORING FRAME "+String(completed).padStart(2,"0")+" / 07";resolve(false);});
+ const tasks=chapters.map((c,i)=>new Promise(resolve=>{
+  loader.load("/media/"+c.file,texture=>{
+   texture.colorSpace=THREE.SRGBColorSpace;
+   texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+   texture.minFilter=THREE.LinearMipmapLinearFilter;
+   texture.magFilter=THREE.LinearFilter;
+   const iw=texture.image.width,ih=texture.image.height,ia=iw/ih,fa=cardW/cardH;
+   if(ia>fa){const rw=fa/ia;texture.repeat.set(rw,1);texture.offset.set((1-rw)/2,0);}
+   else{const rh=ia/fa;texture.repeat.set(1,rh);texture.offset.set(0,(1-rh)/2);}
+   makeFrame(i,texture);resolve();
+  },undefined,err=>{
+   console.error("OBSCURA image load failed",c.file,err);
+   const fallbackTexture=new THREE.Texture();
+   makeFrame(i,fallbackTexture);resolve();
+  });
  }));
- Promise.all(tasks).then(()=>{
-  ready=true;
-  resize();
-  stage.classList.add("ready");
-  document.body.classList.add("webgl-ready");
-  $("#loading").classList.add("done");
-  if(window.gsap&&!reduced){gsap.fromTo(wheel.position,{y:-.12},{y:0,duration:1.2,ease:"power3.out"});}
-  if(window.ScrollTrigger){ScrollTrigger.refresh();}
-  updateFromProgress(currentProgress());
- });
+ return Promise.all(tasks);
 }
-function currentProgress(){
- const sequence=$("#sequence");
- const start=sequence.offsetTop;
- const range=Math.max(1,sequence.offsetHeight-innerHeight);
- return Math.max(0,Math.min(1,(window.scrollY-start)/range));
+function resize(){
+ if(!renderer)return;
+ const w=stage.clientWidth,h=stage.clientHeight;
+ camera.aspect=w/h;camera.updateProjectionMatrix();
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.25:1.75));
+ renderer.setSize(w,h,false);
 }
-function initScroll(){
- if(window.gsap&&window.ScrollTrigger&&!reduced){
-  gsap.registerPlugin(ScrollTrigger);
-  scrollTrigger=ScrollTrigger.create({
-   trigger:"#sequence",start:"top top",end:"bottom bottom",scrub:.82,
-   onUpdate:self=>{updateFromProgress(self.progress);}
-  });
-  ScrollTrigger.addEventListener("refresh",()=>updateFromProgress(currentProgress()));
- }else{
-  let ticking=false;
-  window.addEventListener("scroll",()=>{
-   if(ticking)return;ticking=true;
-   requestAnimationFrame(()=>{currentProgress();updateFromProgress(currentProgress());ticking=false;});
-  },{passive:true});
+function animate(){
+ pointer.x+=(pointer.tx-pointer.x)*.035;
+ pointer.y+=(pointer.ty-pointer.y)*.035;
+ if(reel){
+  reel.rotation.x+=(targetRotation-reel.rotation.x)*.09;
+  reel.rotation.z=Math.sin(performance.now()*.00032)*.012;
+  reel.position.y=Math.sin(performance.now()*.00048)*.045;
  }
- $("#chapter-dots").querySelectorAll("button").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-   const i=Number(btn.dataset.step);
-   const seq=$("#sequence");
-   const top=seq.offsetTop+(seq.offsetHeight-innerHeight)*(i/6);
-   window.scrollTo({top,behavior:reduced?"auto":"smooth"});
-  });
- });
- window.addEventListener("resize",()=>{resize();if(window.ScrollTrigger)ScrollTrigger.refresh();});
- document.addEventListener("visibilitychange",()=>{if(!document.hidden&&renderer)renderer.render(scene,camera);});
- updateFromProgress(currentProgress());
+ if(camera){
+  camera.position.x=(mobile?0:.5)+pointer.x*(mobile?.12:.32);
+  camera.position.y=.1-pointer.y*(mobile?.08:.2);
+  camera.lookAt(mobile?0:.35:0,0,0);
+ }
+ renderer.render(scene,camera);
 }
-
-if(reduced)document.body.classList.add("reduced");
-if(!isWebGL||reduced){
- document.body.classList.add("no-webgl");
- $("#loading").classList.add("done");
- setAccent(chapters[0].accent);
- initScroll();
-}else{
- try{createWheel();initScroll();}
- catch(error){console.error("OBSCURA reel initialization failed",error);document.body.classList.add("no-webgl");$("#loading").classList.add("done");initScroll();}
+function init(){
+ try{
+  buildReel();
+  Promise.all([new Promise(resolve=>requestAnimationFrame(resolve)),new Promise(resolve=>setTimeout(resolve,0))]).then(()=>buildReel);
+  buildReel().then(()=>{
+   document.body.classList.add("webgl-ready");
+   document.body.classList.remove("no-webgl");
+   progressFromScroll();
+   renderer.setAnimationLoop(animate);
+   $("#loading").classList.add("done");
+   const status=document.createElement("div");status.id="render-status";status.textContent="REALTIME 3D / WEBGL ACTIVE";stage.appendChild(status);
+  }).catch(err=>{console.error("OBSCURA 3D init failed",err);document.body.classList.add("no-webgl");});
+ }catch(err){console.error("OBSCURA WebGL unavailable",err);document.body.classList.add("no-webgl");}
 }
+window.addEventListener("scroll",progressFromScroll,{passive:true});
+window.addEventListener("resize",resize);
+window.addEventListener("pointermove",e=>{pointer.tx=(e.clientX/innerWidth-.5)*2;pointer.ty=(e.clientY/innerHeight-.5)*2;},{passive:true});
+window.addEventListener("deviceorientation",e=>{if(e.gamma!=null){pointer.tx=Math.max(-1,Math.min(1,e.gamma/35));pointer.ty=Math.max(-1,Math.min(1,(e.beta-45)/45));}},{passive:true});
+$("#chapter-dots").querySelectorAll("button").forEach(btn=>btn.addEventListener("click",()=>{
+ const i=Number(btn.dataset.step),seq=$("#sequence");
+ window.scrollTo({top:seq.offsetTop+(seq.offsetHeight-innerHeight)*(i/6),behavior:"smooth"});
+}));
+progressFromScroll();
+init();
 </script>
 </body>
 </html>
