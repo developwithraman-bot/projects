@@ -98,8 +98,11 @@ body[data-theme="light"] .theme-toggle .icon-moon{opacity:0;transform:rotate(45d
 .lab-foot{display:grid;grid-template-columns:minmax(150px,.55fr) 1fr;gap:36px;max-width:880px;margin:24px 0 0 auto;padding:0 0 32px}
 .lab-foot span{font:8px var(--mono);letter-spacing:.16em;color:var(--accent)}
 .lab-foot p{margin:0;color:var(--muted);font:300 11px/1.9 Manrope,sans-serif;max-width:56ch}
-body[data-theme="light"] #experience:before{background:radial-gradient(ellipse at 50% 48%,transparent 28%,rgba(220,220,220,.1) 74%,rgba(220,220,220,.58) 120%),linear-gradient(0deg,rgba(220,220,220,.56),transparent 28%,transparent 72%,rgba(220,220,220,.42))}
-body[data-theme="light"] #experience:after{opacity:.025;mix-blend-mode:multiply}
+body[data-theme="light"] #experience:before{background:radial-gradient(ellipse at 50% 48%,transparent 44%,rgba(228,225,218,.06) 82%,rgba(228,225,218,.18) 120%),linear-gradient(0deg,rgba(228,225,218,.1),transparent 22%,transparent 78%,rgba(228,225,218,.08))}
+body[data-theme="light"] #experience:after{opacity:.018;mix-blend-mode:soft-light}
+body[data-theme="light"] #experience{background:#e4e1da}
+body[data-theme="light"] #render{filter:none}
+body[data-theme="light"] h1{text-shadow:0 8px 28px rgba(255,255,255,.18)}
 body[data-theme="light"] .brand{color:#252525}
 body[data-theme="light"] .brand-mark{background:#252525;color:#dedede}
 body[data-theme="light"] .kicker{color:#515151}
@@ -341,7 +344,14 @@ const reducedMotion=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let renderer,scene,camera,frames=[],baseRadius=1.62,targetTurn=0,currentTurn=0,active=-1,pointerX=0,pointerY=0,smoothX=0,smoothY=0;
 const clock=new THREE.Clock();
 const vertexShader="varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}";
-const fragmentShader="uniform sampler2D uMap;uniform float uFocus;uniform float uTime;varying vec2 vUv;void main(){vec2 baseUv=gl_FrontFacing?vUv:vec2(1.0-vUv.x,vUv.y);vec2 p=baseUv-.5;float lens=exp(-dot(p,p)*13.0);float flow=sin(baseUv.y*7.0+uTime*.12)*.0012*uFocus*lens;vec2 uv=clamp(baseUv+vec2(flow,-flow*.55),.001,.999);vec3 src=texture2D(uMap,uv).rgb;float lum=dot(src,vec3(.2126,.7152,.0722));lum=clamp((lum-.46)*1.16+.46,0.0,1.0);vec3 mono=mix(vec3(lum),vec3(lum*.91,lum*.94,lum*.88),.12);gl_FragColor=vec4(mono,1.0);}";
+const fragmentShader="uniform sampler2D uMap;uniform float uFocus;uniform float uTime;varying vec2 vUv;void main(){vec2 baseUv=gl_FrontFacing?vUv:vec2(1.0-vUv.x,vUv.y);vec2 p=baseUv-.5;float lens=exp(-dot(p,p)*13.0);float flow=sin(baseUv.y*7.0+uTime*.12)*.0012*uFocus*lens;vec2 uv=clamp(baseUv+vec2(flow,-flow*.55),.001,.999);vec3 src=texture2D(uMap,uv).rgb;float lum=dot(src,vec3(.2126,.7152,.0722));lum=clamp((lum-.46)*1.16+.46,0.0,1.0);vec3 mono=vec3(lum);gl_FragColor=vec4(mono,1.0);}";
+function applyReelTheme(theme){
+ const light=theme==="light";
+ if(scene)scene.background.set(light?0xe4e1da:0x090a0a);
+ if(renderer){renderer.setClearColor(light?0xe4e1da:0x090a0a,1);renderer.toneMappingExposure=light?1.05:1;}
+ if(renderer&&scene&&camera)renderer.render(scene,camera);
+}
+window.obscuraReelTheme=applyReelTheme;
 function setChapter(index){
  index=((index%4)+4)%4;
  if(index===active)return;
@@ -527,7 +537,7 @@ document.addEventListener("visibilitychange",()=>{
   const plane=new THREE.Mesh(new THREE.PlaneGeometry(4.3,5.05),material);
   plane.position.set(side*9.455,.12,z);plane.rotation.y=side<0?Math.PI/2:-Math.PI/2;
   plane.userData.workIndex=index;scene.add(plane);artworks.push(plane);
-  const spot=new THREE.SpotLight(0xfff8ed,3.1,15,.43,.78,1.4);
+  const spot=new THREE.SpotLight(0xfff5e8,7.5,17,.38,.78,2);
   spot.position.set(side*6.4,4.35,z+2.1);
   const target=new THREE.Object3D();target.position.set(side*9.38,.05,z);scene.add(target);
   spot.target=target;spot.castShadow=false;scene.add(spot);
@@ -546,17 +556,24 @@ document.addEventListener("visibilitychange",()=>{
   const loader=new THREE.TextureLoader();
   loader.load(url,source=>{
    try{
-    const map=configureTexture(source,repeatX,repeatY,THREE.SRGBColorSpace),detail=makeSurfaceDetail(source);
-    detail.repeat.set(repeatX,repeatY);detail.needsUpdate=true;
-    materials.forEach(material=>{material.map=map;material.bumpMap=detail;material.bumpScale=bumpScale;material.roughnessMap=detail;material.roughness=roughness;material.metalness=0;material.needsUpdate=true;});
+    const map=configureTexture(source,repeatX,repeatY,THREE.SRGBColorSpace);
+    materials.forEach(material=>{material.map=map;material.roughness=roughness;material.metalness=0;material.needsUpdate=true;});
     if(reduced){renderer.render(scene,camera);}else start();
    }catch(error){console.warn("Gallery surface texture could not be applied:",url,error);}
   },undefined,error=>console.warn("Gallery surface photograph unavailable:",url,error));
  }
+ function applyWallPBR(){
+  const loader=new THREE.TextureLoader();
+  const load=(path,space)=>new Promise((resolve,reject)=>loader.load(path,t=>{t.colorSpace=space;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(10,2.8);t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());t.needsUpdate=true;resolve(t);},undefined,reject));
+  Promise.all([load("/media/23.webp",THREE.SRGBColorSpace),load("/media/24.webp",THREE.NoColorSpace),load("/media/25.webp",THREE.NoColorSpace)]).then(([color,normal,roughness])=>{
+   wallMat.map=color;wallMat.normalMap=normal;wallMat.normalScale.set(.28,.28);wallMat.roughnessMap=roughness;wallMat.roughness=.94;wallMat.bumpMap=null;wallMat.metalness=0;wallMat.color.set(0xffffff);wallMat.needsUpdate=true;
+   if(reduced)renderer.render(scene,camera);else start();
+  }).catch(error=>console.warn("CC0 wall PBR set unavailable:",error));
+ }
  function buildRoom(){
-  wallMat=new THREE.MeshStandardMaterial({color:0xc2beb5,roughness:.9,metalness:0});
-  floorMat=new THREE.MeshStandardMaterial({color:0xaaa69e,roughness:.82,metalness:0});
-  ceilingMat=new THREE.MeshStandardMaterial({color:0xd8d4cc,roughness:.94,metalness:0});
+  wallMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.94,metalness:0});
+  floorMat=new THREE.MeshStandardMaterial({color:0xc2bfb7,roughness:.9,metalness:0});
+  ceilingMat=new THREE.MeshStandardMaterial({color:0xe0ddd6,roughness:.97,metalness:0});
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(19,92),floorMat);
   floor.rotation.x=-Math.PI/2;floor.position.set(0,-5.5,-34);floor.receiveShadow=true;scene.add(floor);
   const ceiling=new THREE.Mesh(new THREE.PlaneGeometry(19,92),ceilingMat);
@@ -566,14 +583,14 @@ document.addEventListener("visibilitychange",()=>{
   const right=new THREE.Mesh(new THREE.PlaneGeometry(92,11),wallMat);
   right.rotation.y=-Math.PI/2;right.position.set(9.5,0,-34);right.receiveShadow=true;scene.add(right);
   const end=new THREE.Mesh(new THREE.PlaneGeometry(19,11),wallMat);end.position.set(0,0,-80);scene.add(end);
-  applySurface("/media/22.webp",[wallMat],10,2.8,.115,.92);
-  applySurface("/media/20.webp",[ceilingMat],13,3.2,.045,.96);
-  applySurface("/media/21.webp",[floorMat],4.5,19,.022,.88);
-  const ambient=new THREE.HemisphereLight(0xf4f0e7,0x383633,.72);scene.add(ambient);
-  const key=new THREE.DirectionalLight(0xfff2df,1.28);key.position.set(-5,8,5);scene.add(key);
-  const fill=new THREE.DirectionalLight(0xb8b9bb,.16);fill.position.set(6,3,-42);scene.add(fill);
+  applyWallPBR();
+  applySurface("/media/20.webp",[ceilingMat],13,3.2,.045,.97);
+  applySurface("/media/21.webp",[floorMat],4.5,19,.022,.9);
+  const ambient=new THREE.HemisphereLight(0xffffff,0x45413c,.48);scene.add(ambient);
+  const key=new THREE.DirectionalLight(0xfff8ed,.72);key.position.set(-5,8,5);scene.add(key);
+  const fill=new THREE.DirectionalLight(0xe3e5e8,.22);fill.position.set(6,3,-42);scene.add(fill);
   for(let i=0;i<6;i++){
-   const z=-8-i*13,wash=new THREE.SpotLight(0xfff1dd,2.05,25,.58,.82,1.35);
+   const z=-8-i*13,wash=new THREE.SpotLight(0xfff0dc,10,27,.46,.72,2);
    wash.position.set(0,5.05,z+2);const target=new THREE.Object3D();target.position.set(0,-4.4,z-2);
    wash.target=target;scene.add(target,wash);
   }
@@ -634,7 +651,7 @@ document.addEventListener("visibilitychange",()=>{
  async function init(){
   try{
    renderer=new THREE.WebGLRenderer({canvas,alpha:false,antialias:!coarse,powerPreference:"low-power"});
-   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.72:1.05));
+   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.72:1.05));
    renderer.setSize(Math.max(1,stage.clientWidth),Math.max(1,stage.clientHeight),false);
    renderer.setClearColor(0x2a2926,1);
    scene=new THREE.Scene();scene.background=new THREE.Color(0x2a2926);scene.fog=new THREE.Fog(0x2a2926,62,128);
@@ -661,9 +678,9 @@ document.addEventListener("visibilitychange",()=>{
  window.obscuraGalleryTheme=(theme)=>{
   const light=theme==="light";
   if(scene){scene.background.set(light?0xd5d1c9:0x282724);scene.fog.color.set(light?0xd5d1c9:0x282724);}
-  if(wallMat)wallMat.color.set(light?0xd0ccc4:0xc2beb5);
-  if(floorMat)floorMat.color.set(light?0xbab6ae:0xaaa69e);
-  if(ceilingMat)ceilingMat.color.set(light?0xe1ddd5:0xd8d4cc);
+  if(wallMat)wallMat.color.set(0xffffff);
+  if(floorMat)floorMat.color.set(light?0xd0ccc4:0xaaa69e);
+  if(ceilingMat)ceilingMat.color.set(light?0xe8e4dc:0xd8d4cc);
   if(reduced&&renderer)renderer.render(scene,camera);
  };
  init();
@@ -789,7 +806,7 @@ document.querySelectorAll(".observation-tab").forEach(button=>button.addEventLis
   button.setAttribute("aria-label",light?"Switch to dark mode":"Switch to light mode");
   button.title=light?"Switch to dark mode":"Switch to light mode";
   if(meta)meta.setAttribute("content",light?"#dedede":"#090a0a");
-  window.obscuraMaterialTheme?.();window.obscuraGalleryTheme?.(theme);
+  window.obscuraReelTheme?.(theme);window.obscuraMaterialTheme?.();window.obscuraGalleryTheme?.(theme);
  };
  let initial="dark";try{initial=localStorage.getItem("obscura-theme")==="light"?"light":"dark";}catch(_){}
  apply(initial);
