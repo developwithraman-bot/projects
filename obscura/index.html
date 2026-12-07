@@ -475,14 +475,18 @@ document.addEventListener("visibilitychange",()=>{
    scene.add(new THREE.HemisphereLight(0xffffff,0x444444,1.65));
    const light=new THREE.DirectionalLight(0xffffff,1.15);light.position.set(-3,8,7);scene.add(light);
    buildRoom();
+   resize();update();renderer.render(scene,camera);
+   if(!reduced&&visible)start();
+   // Render the room first. Each photograph is added independently as soon as it arrives.
    const loader=new THREE.TextureLoader();
-   loaded=await Promise.all(urls.map(url=>new Promise(resolve=>loader.load(url,t=>{
-    t.colorSpace=THREE.SRGBColorSpace;resolve(t);
-   },undefined,error=>{console.warn("Gallery photograph unavailable:",url,error);resolve(null);}))));
-   const good=loaded.filter(Boolean);
-   // The architectural room remains visible even if an individual image request fails.
-   good.forEach((texture,i)=>artwork(monochromeTexture(texture),i%2===0?-1:1,-9-Math.floor(i/2)*17.5,i));
-   resize();update();renderer.render(scene,camera);if(!reduced&&visible)start();
+   urls.forEach((url,i)=>loader.load(url,texture=>{
+    try{
+     texture.colorSpace=THREE.SRGBColorSpace;
+     artwork(monochromeTexture(texture),i%2===0?-1:1,-9-Math.floor(i/2)*17.5,i);
+     if(reduced){update();renderer.render(scene,camera);}
+     else start();
+    }catch(error){console.warn("Gallery artwork could not be prepared:",url,error);}
+   },undefined,error=>console.warn("Gallery photograph unavailable:",url,error)));
   }catch(error){console.error("OBSCURA gallery failed to initialise",error);canvas.style.display="none";}
  }
  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)start();else stop();},{threshold:.01});
