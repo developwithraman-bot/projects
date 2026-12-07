@@ -220,7 +220,7 @@ function setActive(index, force=false){
 
 function updateFromProgress(progress,renderNow=true){
  const p=Math.max(0,Math.min(1,progress));
- if(wheel){wheel.rotation.x=-maxRotation*p;wheel.rotation.z=-.035+Math.sin(p*Math.PI*2)*.018;}
+ if(wheel){wheel.rotation.x=maxRotation*p;wheel.rotation.z=-.035+Math.sin(p*Math.PI*2)*.018;}
  $("#progress-fill").style.transform="scaleY("+p+")";
  const next=Math.min(6,Math.round(p*6));
  setActive(next);
