@@ -445,6 +445,68 @@ body[data-theme="light"] .gallery-detail-credit{color:rgba(38,37,33,.48)}
  body[data-theme="light"] .gallery-detail.is-right::before,body[data-theme="light"] .gallery-detail.is-left::before{background:#e9e6df}
 }
 @media(prefers-reduced-motion:reduce){.gallery-detail{transition:none}}
+
+/* Stable artwork inspection: use the source photograph, not a camera-dependent zoom. */
+.gallery-detail{
+ position:absolute!important;inset:0!important;z-index:12;width:auto!important;height:100%!important;
+ max-width:none!important;display:block;overflow:hidden;background:#080808!important;
+ opacity:0;visibility:hidden;pointer-events:none;text-shadow:none;
+ transform:translate3d(0,12px,0)!important;translate:none!important;
+ transition:opacity .3s ease,transform .38s cubic-bezier(.2,.72,.2,1),visibility .3s;
+}
+.gallery-detail.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translate3d(0,0,0)!important}
+.gallery-detail::before,.gallery-detail.is-right::before,.gallery-detail.is-left::before{
+ content:none!important;display:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important
+}
+.gallery-detail-media{
+ position:absolute;inset:0 46% 0 0;display:grid;place-items:center;
+ padding:clamp(20px,4vw,56px);background:#080808;overflow:hidden
+}
+.gallery-detail-media img{
+ display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+ object-fit:contain;object-position:center;filter:grayscale(1) contrast(1.06);
+ transform:scale(1.025);opacity:0;transition:transform .65s cubic-bezier(.2,.72,.2,1),opacity .28s ease
+}
+.gallery-detail.is-visible .gallery-detail-media img{opacity:1;transform:scale(1)}
+.gallery-detail-panel{
+ position:absolute;top:0;right:0;bottom:0;width:46%;display:flex;flex-direction:column;
+ justify-content:space-between;gap:28px;padding:clamp(28px,5vw,76px);
+ background:#10100f;border-left:1px solid rgba(255,255,255,.1);overflow-y:auto
+}
+.gallery-detail-head,.gallery-detail-copy,.gallery-detail-credit{
+ position:static!important;width:auto!important;max-width:none!important;margin:0!important;
+ transform:none!important;text-align:left;color:#f1efe9
+}
+.gallery-detail-head{display:flex;align-items:center;justify-content:space-between;gap:16px;font:7px var(--mono);letter-spacing:.18em;color:rgba(255,255,255,.62)}
+.gallery-detail-head button{padding:8px 0;border:0;background:transparent;color:#f1efe9;font:8px var(--mono);letter-spacing:.16em;cursor:pointer}
+.gallery-detail-head button span{margin-left:7px;font:18px/1 Manrope,sans-serif;vertical-align:-2px}
+.gallery-detail-copy>span{font:7px var(--mono);letter-spacing:.2em;color:rgba(255,255,255,.55)}
+.gallery-detail-copy h2{max-width:11ch;margin:18px 0 22px;font:400 clamp(30px,3.7vw,54px)/.94 var(--display);letter-spacing:-.065em;color:#f1efe9}
+.gallery-detail-copy p{max-width:42ch;margin:0;font:300 12px/1.95 Manrope,sans-serif;color:rgba(255,255,255,.74)}
+.gallery-detail-credit{font:7px var(--mono);letter-spacing:.15em;color:rgba(255,255,255,.4)}
+body[data-theme="light"] .gallery-detail{background:#e9e6df!important}
+body[data-theme="light"] .gallery-detail-media{background:#e9e6df}
+body[data-theme="light"] .gallery-detail-panel{background:#e9e6df;border-left-color:rgba(38,37,33,.14)}
+body[data-theme="light"] .gallery-detail-head,body[data-theme="light"] .gallery-detail-head button,
+body[data-theme="light"] .gallery-detail-copy h2{color:#292824}
+body[data-theme="light"] .gallery-detail-copy>span{color:rgba(38,37,33,.6)}
+body[data-theme="light"] .gallery-detail-copy p{color:rgba(38,37,33,.78)}
+body[data-theme="light"] .gallery-detail-credit{color:rgba(38,37,33,.48)}
+@media(max-width:700px){
+ .gallery-detail-media{inset:0 0 49% 0;padding:calc(54px + env(safe-area-inset-top)) 16px 12px}
+ .gallery-detail-panel{
+  top:51%;left:0;right:0;bottom:0;width:100%;gap:16px;
+  padding:15px 20px calc(18px + env(safe-area-inset-bottom));border-left:0;
+  border-top:1px solid rgba(255,255,255,.12);overflow-y:auto
+ }
+ .gallery-detail-head{font-size:6px}
+ .gallery-detail-head button{font-size:7px}
+ .gallery-detail-copy h2{font-size:clamp(27px,7.8vw,36px);margin:10px 0 12px}
+ .gallery-detail-copy p{font-size:10px;line-height:1.7}
+ .gallery-detail-credit{font-size:6px}
+ body[data-theme="light"] .gallery-detail-panel{border-top-color:rgba(38,37,33,.14)}
+}
+@media(prefers-reduced-motion:reduce){.gallery-detail,.gallery-detail-media img{transition:none}}
 </style>
 </head>
 <body>
@@ -496,9 +558,12 @@ body[data-theme="light"] .gallery-detail-credit{color:rgba(38,37,33,.48)}
    <p>The room falls away. The image remains.</p>
   </div>
   <aside class="gallery-detail" id="gallery-detail" role="dialog" aria-modal="true" aria-labelledby="gallery-detail-title" tabindex="-1" aria-hidden="true">
+   <div class="gallery-detail-media"><img id="gallery-detail-image" alt="" decoding="async"></div>
+   <div class="gallery-detail-panel">
    <div class="gallery-detail-head"><span id="gallery-detail-index">PLATE 01 / 07</span><button type="button" id="gallery-detail-close" aria-label="Return to the gallery">RETURN <span>×</span></button></div>
    <div class="gallery-detail-copy"><span id="gallery-detail-category">PORTRAIT / SHADOW</span><h2 id="gallery-detail-title">THE HUMAN FORM</h2><p id="gallery-detail-description"></p></div>
    <div class="gallery-detail-credit" id="gallery-detail-credit">OBSCURA / PLATE 01</div>
+   </div>
   </aside>
   <div class="gallery-progress" aria-hidden="true"><span id="gallery-progress-fill"></span></div>
  </div></div>
@@ -692,6 +757,7 @@ document.addEventListener("visibilitychange",()=>{
  const galleryTrack=document.getElementById("portal-track"),caption=document.getElementById("gallery-caption");
  const progressFill=document.getElementById("gallery-progress-fill"),lastPlateCopy=document.getElementById("last-plate-copy");
  const detail=document.getElementById("gallery-detail"),detailIndex=document.getElementById("gallery-detail-index");
+ const detailImage=document.getElementById("gallery-detail-image");
  const detailTitle=document.getElementById("gallery-detail-title"),detailCategory=document.getElementById("gallery-detail-category");
  const detailDescription=document.getElementById("gallery-detail-description"),detailCredit=document.getElementById("gallery-detail-credit");
  const detailClose=document.getElementById("gallery-detail-close");
@@ -907,6 +973,7 @@ document.addEventListener("visibilitychange",()=>{
   detailTitle.textContent=item.title;
   detailDescription.textContent=item.note;
   detailCredit.textContent=item.credit;
+  detailImage.src=urls[index];detailImage.alt=item.title+" — "+item.category;
   detail.classList.toggle("is-right",isLeftArtwork);
   detail.classList.toggle("is-left",!isLeftArtwork);
   detail.classList.add("is-visible");
@@ -925,47 +992,20 @@ document.addEventListener("visibilitychange",()=>{
  }
  function focusOnArtwork(index,mesh){
   if(!mesh||isViewingArtwork)return;
-  if(focusTween)focusTween.kill();
-  const side=mesh.position.x<-.1?-1:mesh.position.x>.1?1:0;
-  // Keep the plate in the open half of the viewport; the opposite half is a dedicated notes panel.
-  const targetX=coarse?(side===0?0:side*pictureX):(side===0?1.35:side*(pictureX-1.35));
-  const targetY=mesh.position.y-(coarse?3.8:0);
-  const cameraX=side===0?0:side*(coarse?.25:.6);
-  const cameraZ=mesh.position.z+(coarse?8.2:(side===0?6.2:4.1));
-  focusRig={x:camera.position.x,y:camera.position.y,z:camera.position.z,tx:lookTarget.x,ty:lookTarget.y,tz:lookTarget.z,fov:camera.fov};
+  if(focusTween){focusTween.kill();focusTween=null;}
+  // Keep the Three.js runway at its current position. The selected source image is rendered in the dedicated detail view.
   focusActive=true;
+  focusRig=null;
   lockGalleryScroll();
-  showArtworkDetail(index,side||-1);
-  if(reduced||!gsap){
-   Object.assign(focusRig,{x:cameraX,y:.08,z:cameraZ,tx:targetX,ty:targetY,tz:mesh.position.z});
-   camera.position.set(cameraX,.08,cameraZ);
-   lookTarget.set(targetX,targetY,mesh.position.z);camera.lookAt(lookTarget);
-   if(renderer)renderer.render(scene,camera);
-   return;
-  }
-  focusTween=gsap.to(focusRig,{
-   x:cameraX,y:.08,z:cameraZ,tx:targetX,ty:targetY,tz:mesh.position.z,
-   fov:focusRig.fov,duration:.92,ease:"power2.inOut",onComplete:()=>{focusTween=null;}
-  });
+  showArtworkDetail(index,mesh.position.x<-.1?-1:mesh.position.x>.1?1:0);
+  update(1);
+  if(renderer)renderer.render(scene,camera);
  }
  function returnCameraFocus(){
-  if(!focusActive||!focusRig){unlockGalleryScroll();return;}
-  if(focusTween)focusTween.kill();
-  const targetZ=runwayCameraZ(),baseFov=coarse?86:46;
-  const finishReturn=()=>{
-   focusTween=null;focusActive=false;focusRig=null;update(1);
-   if(renderer)renderer.render(scene,camera);
-   unlockGalleryScroll();
-  };
-  if(reduced||!gsap){
-   camera.position.set(0,0,targetZ);camera.fov=baseFov;camera.updateProjectionMatrix();
-   lookTarget.set(0,0,targetZ-10);camera.lookAt(lookTarget);
-   finishReturn();return;
-  }
-  focusTween=gsap.to(focusRig,{
-   x:0,y:0,z:targetZ,tx:0,ty:0,tz:targetZ-10,fov:baseFov,
-   duration:.78,ease:"power2.inOut",onComplete:finishReturn
-  });
+  focusActive=false;focusRig=null;focusTween=null;
+  update(1);
+  if(renderer)renderer.render(scene,camera);
+  unlockGalleryScroll();
  }
  function closeArtwork(){
   if(!isViewingArtwork)return;
