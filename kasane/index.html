@@ -50,6 +50,8 @@
       mix-blend-mode: normal !important;
     }
     body.ready #particles { opacity: 1; }
+    body[data-render-mode="solid"] #particles { opacity: 0 !important; }
+    body[data-render-mode="solid"] #photo-state { opacity: 1; }
     #still {
       position: absolute;
       width: min(88vw, 78vh * 1.67);
@@ -856,7 +858,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"></script>
   </head>
-<body>
+<body data-render-mode="solid">
   <div id="custom-cursor" aria-hidden="true"><span class="cursor-orbit"></span><span class="cursor-core"></span></div>
   <main id="experience" aria-label="A sequence of transforming images">
     <canvas id="particles" aria-hidden="true"></canvas>
@@ -870,7 +872,7 @@
         <span class="particle-stat-unit">PARTICLES GENERATED</span>
       </div>
       <div id="image-world">
-        <img id="photo-state" alt="" decoding="async" draggable="false">
+        <img id="photo-state" src="./photos/silueta-azul-v20261005.webp" alt="" decoding="async" draggable="false">
         <img id="photo-incoming" alt="" decoding="async" draggable="false">
         <div class="chapter-copy" data-chapter="0">
           <div class="chapter-kicker">01 / EVERYDAY EARPHONES</div>
