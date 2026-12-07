@@ -9,7 +9,7 @@ assert.match(html, /<body data-render-mode="solid">/, "Solid mode must be the in
 assert.match(html, /const renderModeState = \{ blend: 1 \};[\s\S]*?let renderModeTarget = 1;[\s\S]*?let renderMode = "solid"/, "Solid mode must initialize without a particle-mode flash");
 assert.match(html, /id="mode-particles" type="button" aria-pressed="false"/);
 assert.match(html, /id="mode-solid" type="button" aria-pressed="true"/);
-assert.match(html, /font:400 18px\/1\.12 var\(--display\)/, "Popup heading must use the chapter heading display font");
+assert.match(html, /font:400 18px\/1\.08 var\(--display\)/, "Popup heading must use the chapter heading display font");
 assert.match(html, /jpNoteTitle\.textContent = chapterHeading\?\.textContent\.trim\(\)/, "Popup heading must reuse the English chapter heading");
 
 const profileMatch = html.match(/window\.KASANE_PRODUCT_PROFILES = (\[[\s\S]*?\]);/);
