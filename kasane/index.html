@@ -50,8 +50,6 @@
       mix-blend-mode: normal !important;
     }
     body.ready #particles { opacity: 1; }
-    body[data-render-mode="solid"] #particles { opacity: 0 !important; }
-    body[data-render-mode="solid"] #photo-state { opacity: 1; }
     #still {
       position: absolute;
       width: min(88vw, 78vh * 1.67);
@@ -223,6 +221,7 @@
       pointer-events:auto !important;
       cursor:pointer;
       transition:color 620ms cubic-bezier(.22,1,.36,1),
+        letter-spacing 680ms cubic-bezier(.22,1,.36,1),
         text-shadow 680ms cubic-bezier(.22,1,.36,1),
         opacity 620ms ease,filter 680ms cubic-bezier(.22,1,.36,1);
       -webkit-tap-highlight-color:transparent;
@@ -305,6 +304,9 @@
     .jp-note-spec { display:grid; gap:3px; margin:0; color:var(--paper-62); font:9px/1.4 var(--sans); }
     .jp-note-spec span:first-child { color:var(--accent); font:6px/1 var(--mono); letter-spacing:.16em; }
     @media (prefers-reduced-motion:reduce) { .jp-note-popover { transition:none !important; } }
+    @media (hover:hover) and (pointer:fine) {
+      .jp-interactive:hover { letter-spacing:.17em; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .jp-interactive { transition:none !important; }
       .jp-glyph { transition:none !important; }
@@ -312,7 +314,7 @@
     .chapter-title {
       margin:0; max-width:11ch; font:400 clamp(29px,3.8vw,49px)/1.08 var(--display);
       letter-spacing:-.055em; text-transform:none; color:var(--paper-97);
-      text-wrap:stable;
+      text-wrap:balance;
     }
     /* Chapter 03's line needs enough horizontal room to stay fully readable. */
     .chapter-copy[data-chapter="2"] { width:min(50%,540px); }
@@ -325,6 +327,9 @@
       transform:translate3d(var(--jp-x,0px),var(--jp-y,0px),0) rotate(var(--jp-r,0deg));
       transition:transform 260ms cubic-bezier(.2,.8,.2,1);
       will-change:transform;
+    }
+    @media (hover:hover) and (pointer:fine) {
+      .chapter-copy[data-chapter="2"] .chapter-title { max-width:18ch; }
     }
     .chapter-description {
       margin:15px 0 0; max-width:300px; color:var(--paper-62);
@@ -858,7 +863,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"></script>
   </head>
-<body data-render-mode="solid">
+<body>
   <div id="custom-cursor" aria-hidden="true"><span class="cursor-orbit"></span><span class="cursor-core"></span></div>
   <main id="experience" aria-label="A sequence of transforming images">
     <canvas id="particles" aria-hidden="true"></canvas>
@@ -872,7 +877,7 @@
         <span class="particle-stat-unit">PARTICLES GENERATED</span>
       </div>
       <div id="image-world">
-        <img id="photo-state" src="./photos/silueta-azul-v20261005.webp" alt="" decoding="async" draggable="false">
+        <img id="photo-state" alt="" decoding="async" draggable="false">
         <img id="photo-incoming" alt="" decoding="async" draggable="false">
         <div class="chapter-copy" data-chapter="0">
           <div class="chapter-kicker">01 / EVERYDAY EARPHONES</div>
@@ -939,8 +944,8 @@
         <button class="zoom-symbol" id="zoom-in" type="button" aria-label="Zoom in">+</button>
         <button id="recenter-view" type="button" aria-label="Recenter artwork" title="Recenter artwork">↺</button>
         <div class="mode-toggle" id="mode-toggle" role="group" aria-label="Artwork rendering mode">
-          <button id="mode-particles" type="button" aria-pressed="false">PARTICLES</button>
-          <button id="mode-solid" type="button" aria-pressed="true">SOLID</button>
+          <button id="mode-particles" type="button" aria-pressed="true">PARTICLES</button>
+          <button id="mode-solid" type="button" aria-pressed="false">SOLID</button>
         </div>
         <button class="tilt-toggle" id="tilt-toggle" type="button" aria-label="Enable phone motion perspective" aria-pressed="false" title="Phone motion perspective">TILT</button>
       </div>
@@ -1230,8 +1235,8 @@
           uImageProgress: { value: 0 },
           uZoom: { value: 1 },
           uGestureZoom: { value: 1 },
-          uParticleMorph: { value: 0 },
-          uSolidMode: { value: 1 },
+          uParticleMorph: { value: 1 },
+          uSolidMode: { value: 0 },
           uPortal: { value: 1 },
           uFocusX: { value: 0.5 },
           uFocusY: { value: 0.5 },
@@ -1598,10 +1603,6 @@
           if (canvas.style.opacity !== canvasOpacity) canvas.style.opacity = canvasOpacity;
         }
 
-        // Prime the DOM photograph before the first WebGL frame. In SOLID mode
-        // the canvas must remain hidden from the first paint, not only after a toggle.
-        syncArtworkPhotos(1 / 60);
-
         function resize() {
           const width = window.innerWidth;
           const height = window.innerHeight;
@@ -1752,10 +1753,9 @@
         }
         const clock = new THREE.Clock();
         const touchPointers = new Map();
-        const renderModeState = { blend: 1 };
-        let renderModeTarget = 1;
-        let renderMode = "solid";
-        document.body.dataset.renderMode = "solid";
+        const renderModeState = { blend: 0 };
+        let renderModeTarget = 0;
+        let renderMode = "particles";
         const particleModeButton = document.querySelector("#mode-particles");
         const solidModeButton = document.querySelector("#mode-solid");
         function setRenderMode(mode) {
@@ -2462,28 +2462,10 @@
               sequence.to(elements, {
                 autoAlpha:1, duration:1.9, ease:"sine.inOut", stagger:.025
               }, copyHandoffAt);
-              const chapterCopy = elements.find((element) => element.classList.contains("chapter-copy"));
-              if (chapterCopy) {
-                const movingText = [...chapterCopy.querySelectorAll(".chapter-kicker,.chapter-jp,.chapter-title,.chapter-description")];
-                sequence.fromTo(movingText,
-                  { x:20, y:4, autoAlpha:0 },
-                  { x:0, y:0, autoAlpha:1, duration:.58, ease:"power3.out", stagger:.04, immediateRender:false },
-                  copyHandoffAt + .08
-                );
-              }
             } else {
               sequence.to(elements, {
                 autoAlpha:1, duration:1.28, ease:"sine.inOut", stagger:.025
               }, 0);
-              const firstChapterCopy = elements.find((element) => element.classList.contains("chapter-copy"));
-              if (firstChapterCopy) {
-                const movingText = [...firstChapterCopy.querySelectorAll(".chapter-kicker,.chapter-jp,.chapter-title,.chapter-description")];
-                sequence.fromTo(movingText,
-                  { x:20, y:4, autoAlpha:0 },
-                  { x:0, y:0, autoAlpha:1, duration:.58, ease:"power3.out", stagger:.04, immediateRender:false },
-                  .12
-                );
-              }
             }
             if (index === 0) sequence.set(elements, { autoAlpha:1 }, 0);
           });
