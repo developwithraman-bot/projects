@@ -53,9 +53,28 @@ const server = http.createServer((req, res) => {
       await page.waitForTimeout(300);
 
       assert.equal(await page.locator("#jp-note-popover").count(), 1, device.name + ": popup must be a single shared element");
-      assert.equal(await page.locator("body").getAttribute("data-render-mode"), "solid", device.name + ": solid mode must be default");
-      assert.equal(await page.locator("#mode-solid").getAttribute("aria-pressed"), "true", device.name + ": solid toggle must be selected by default");
-      assert.equal(await page.locator("#mode-particles").getAttribute("aria-pressed"), "false", device.name + ": particles toggle must be unselected by default");
+      assert.equal(await page.locator("body").getAttribute("data-render-mode"), "particles", device.name + ": particle mode must be default");
+      assert.equal(await page.locator("#mode-solid").getAttribute("aria-pressed"), "false", device.name + ": solid toggle must be unselected by default");
+      assert.equal(await page.locator("#mode-particles").getAttribute("aria-pressed"), "true", device.name + ": particles toggle must be selected by default");
+      const themeButton = page.locator("#theme-toggle");
+      assert.equal((await themeButton.textContent()).trim(), "LIGHT", device.name + ": dark theme should offer the LIGHT action");
+      const themeStyle = await themeButton.evaluate(element => {
+        const style = getComputedStyle(element);
+        const rect = element.getBoundingClientRect();
+        return { fontFamily:style.fontFamily, fontSize:style.fontSize, letterSpacing:style.letterSpacing, border:style.borderTopWidth, radius:style.borderTopLeftRadius, background:style.backgroundColor, width:rect.width, right:rect.right };
+      });
+      assert.ok(themeStyle.fontFamily.includes("monospace") || themeStyle.fontFamily.includes("mono"), device.name + ": theme control must use the menu's monospaced typography");
+      assert.equal(themeStyle.letterSpacing, "1.17px", device.name + ": theme control must use menu tracking");
+      assert.equal(themeStyle.border, "0px", device.name + ": theme control must be borderless like the menu");
+      assert.equal(themeStyle.radius, "0px", device.name + ": theme control must not use a pill radius");
+      assert.equal(themeStyle.background, "rgba(0, 0, 0, 0)", device.name + ": theme control must use a transparent menu surface");
+      assert.ok(themeStyle.width >= 38, device.name + ": theme label tap target is too narrow");
+      await themeButton.click();
+      assert.equal((await themeButton.textContent()).trim(), "DARK", device.name + ": light theme should offer the DARK action");
+      assert.equal(await themeButton.getAttribute("aria-pressed"), "true", device.name + ": light theme state was not announced");
+      await themeButton.click();
+      assert.equal((await themeButton.textContent()).trim(), "LIGHT", device.name + ": dark theme label did not restore");
+      assert.equal(await themeButton.getAttribute("aria-pressed"), "false", device.name + ": dark theme state was not announced");
       const signatures = [];
       for (const [selector, expected] of targets) {
         const target = page.locator(selector);
@@ -92,7 +111,7 @@ const server = http.createServer((req, res) => {
       await context.close();
     }
     assert.deepEqual(failures, [], "Browser runtime errors: " + failures.join(" | "));
-    console.log("KASANE AUDIO browser regression passed on desktop, mobile and compact mobile: all 16 component popups are unique, visible, and scrollbar-free.");
+    console.log("KASANE AUDIO browser regression passed on desktop, mobile and compact mobile: particle mode defaults correctly, theme control matches the menu format, and all 16 component popups are unique, visible, and scrollbar-free.");
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));

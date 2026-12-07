@@ -5,10 +5,12 @@ const path = require("node:path");
 const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
 assert.match(html, /<title>KASANE AUDIO — Personal Audio<\/title>/);
 assert.equal((html.match(/id="jp-note-popover"/g) || []).length, 1, "The page must reuse exactly one popup");
-assert.match(html, /<body data-render-mode="solid">/, "Solid mode must be the initial render mode");
-assert.match(html, /const renderModeState = \{ blend: 1 \};[\s\S]*?let renderModeTarget = 1;[\s\S]*?let renderMode = "solid"/, "Solid mode must initialize without a particle-mode flash");
-assert.match(html, /id="mode-particles" type="button" aria-pressed="false"/);
-assert.match(html, /id="mode-solid" type="button" aria-pressed="true"/);
+assert.match(html, /<body data-render-mode="particles">/, "Particle mode must be the initial render mode");
+assert.match(html, /const renderModeState = \{ blend: 0 \};[\s\S]*?let renderModeTarget = 0;[\s\S]*?let renderMode = "particles"/, "Particle mode must initialize without a solid-mode flash");
+assert.match(html, /id="mode-particles" type="button" aria-pressed="true"/);
+assert.match(html, /id="mode-solid" type="button" aria-pressed="false"/);
+assert.match(html, /font:9px\/1 var\(--mono\);[\s\S]*?letter-spacing:\.13em/, "Theme control must share the menu's compact monospaced button style");
+assert.match(html, /themeToggle\.textContent = isLight \? "DARK" : "LIGHT"/, "Theme control must show the action label instead of a separate icon");
 assert.match(html, /font:400 18px\/1\.08 var\(--display\)/, "Popup heading must use the chapter heading display font");
 assert.match(html, /jpNoteTitle\.textContent = chapterHeading\?\.textContent\.trim\(\)/, "Popup heading must reuse the English chapter heading");
 
@@ -61,4 +63,4 @@ for (const [index, script] of scripts.entries()) {
     assert.fail(`Inline script ${index} failed syntax validation: ${error.message}`);
   }
 }
-console.log("KASANE AUDIO smoke tests passed: solid default, interactive chapter headings, shared display typography, 16 unique component notes, and scrollbar-free popup.");
+console.log("KASANE AUDIO smoke tests passed: particle default, menu-matched theme control, interactive chapter headings, shared display typography, 16 unique component notes, and scrollbar-free popup.");
