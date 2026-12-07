@@ -4,4 +4,4 @@ A standalone headphone-design edition of KASANE. It reuses the original blue-lit
 
 Four scroll chapters reinterpret the same portrait through acoustic components: dynamic driver, diaphragm and voice coil, acoustic chamber, and ear-pad fit. Japanese annotations are interactive and open component notes.
 
-The `kasane-audio` Cloudflare Worker serves this folder from GitHub and maps the single portrait request to the original `kasane/photos/silueta-azul-v20261005.webp` asset. No additional photographs are used.
+The `kasane-audio` Cloudflare Worker is self-contained: its deployment bundles this HTML and the original `kasane/photos/silueta-azul-v20261005.webp` portrait. It does not fetch source files from GitHub at runtime. No additional photographs are used.
