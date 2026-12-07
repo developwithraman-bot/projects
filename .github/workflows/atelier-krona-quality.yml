@@ -1,0 +1,43 @@
+name: ATELIER KRONA quality gate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "atelier-krona/**"
+      - ".github/workflows/atelier-krona-quality.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "atelier-krona/**"
+      - ".github/workflows/atelier-krona-quality.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Typecheck, build and smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Expand project source
+        run: |
+          base64 --decode atelier-krona/atelier-krona-source.tar.xz.b64 | tar -xJf - -C .
+      - name: Install dependencies
+        working-directory: atelier-krona
+        run: npm install --no-audit --no-fund
+      - name: Typecheck
+        working-directory: atelier-krona
+        run: npm run typecheck
+      - name: Build production assets
+        working-directory: atelier-krona
+        run: npm run build
+      - name: Smoke test built storefront
+        working-directory: atelier-krona
+        run: node tests/smoke.mjs

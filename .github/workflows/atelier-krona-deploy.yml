@@ -1,0 +1,50 @@
+name: Deploy ATELIER KRONA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "atelier-krona/**"
+      - ".github/workflows/atelier-krona-deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atelier-krona-worker
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Build and deploy the storefront
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Expand project source
+        run: |
+          base64 --decode atelier-krona/atelier-krona-source.tar.xz.b64 | tar -xJf - -C .
+      - name: Install dependencies
+        working-directory: atelier-krona
+        run: npm install --no-audit --no-fund
+      - name: Typecheck
+        working-directory: atelier-krona
+        run: npm run typecheck
+      - name: Build production assets
+        working-directory: atelier-krona
+        run: npm run build
+      - name: Smoke test built storefront
+        working-directory: atelier-krona
+        run: node tests/smoke.mjs
+      - name: Deploy Worker and static assets
+        working-directory: atelier-krona
+        run: npx --yes wrangler@latest deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.DEVELOPWITHRAMAN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
