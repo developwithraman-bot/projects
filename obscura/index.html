@@ -735,6 +735,7 @@ function updateScroll(){
  $("#progress-fill").style.transform="scaleY("+progress+")";
  const frame=Math.min(3,Math.round(progress*3));
  setChapter(frame);
+ if(reducedMotion)startReel();
 }
 function coverTexture(texture){
  const image=texture.image;
