@@ -1,3 +1,4 @@
+// Visual build: premium monochrome reference photography, served through same-origin media routes.
 const MEDIA = {
   "/media/01-earbuds.png": "https://images.pexels.com/photos/30009009/pexels-photo-30009009.jpeg?cs=srgb&dl=pexels-nascimento-jr-1451812733-30009009.jpg&fm=jpg",
   "/media/02-headphones.jpg": "https://images.pexels.com/photos/3721941/pexels-photo-3721941.jpeg?cs=srgb&dl=pexels-daniel-reche-718241-3721941.jpg&fm=jpg",
