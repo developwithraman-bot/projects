@@ -401,6 +401,50 @@ body[data-theme="light"] .gallery-detail-credit{color:rgba(38,37,33,.48)}
  .gallery-threshold{transform:translate3d(-50%,var(--threshold-rise,0px),0)!important}
 }
 
+
+/* OBSCURA gallery viewing state: dedicated artwork inspection, no blur layers. */
+html.gallery-view-open,body.gallery-view-open{overflow:hidden!important;overscroll-behavior:none!important;touch-action:none!important}
+.gallery-threshold{display:none!important}
+.gallery-threshold::before,.gallery-detail::before{content:none!important;display:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.gallery-detail{
+ position:absolute!important;inset:0!important;top:0!important;bottom:0!important;left:0!important;right:0!important;
+ width:auto!important;height:100%!important;max-width:none!important;z-index:12;display:block;overflow:hidden;
+ opacity:0;visibility:hidden;pointer-events:none;color:#f3f1ec;text-shadow:none;
+ transform:translate3d(0,14px,0)!important;translate:none!important;
+ transition:opacity .32s ease,transform .42s cubic-bezier(.2,.72,.2,1),visibility .32s;
+}
+.gallery-detail.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translate3d(0,0,0)!important}
+.gallery-detail.is-right::before,.gallery-detail.is-left::before{
+ content:"";display:block;position:absolute;z-index:0;top:0;bottom:0;width:44%;border-radius:0;
+ background:#090909;opacity:1;-webkit-mask-image:none;mask-image:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.gallery-detail.is-right::before{left:56%;right:0}
+.gallery-detail.is-left::before{left:0;right:56%}
+.gallery-detail-head,.gallery-detail-copy,.gallery-detail-credit{position:absolute;z-index:1}
+.gallery-detail-head{top:clamp(26px,4vh,48px);left:auto;right:clamp(24px,5.5vw,86px);width:min(34vw,480px);margin:0;color:rgba(255,255,255,.66)}
+.gallery-detail-head button{color:rgba(255,255,255,.88);padding:8px 0}
+.gallery-detail-copy{top:50%;left:auto;right:clamp(24px,5.5vw,86px);width:min(34vw,480px);max-width:480px;transform:translateY(-50%)}
+.gallery-detail-copy>span{color:rgba(255,255,255,.58)}
+.gallery-detail-copy h2{max-width:11ch;margin:18px 0 22px;font-size:clamp(30px,3.7vw,54px);line-height:.94}
+.gallery-detail-copy p{max-width:42ch;color:rgba(255,255,255,.78);font-size:12px;line-height:1.95}
+.gallery-detail-credit{left:auto;right:clamp(24px,5.5vw,86px);bottom:clamp(26px,4vh,48px);width:min(34vw,480px);margin:0;color:rgba(255,255,255,.46)}
+.gallery-detail.is-left .gallery-detail-head,.gallery-detail.is-left .gallery-detail-copy,.gallery-detail.is-left .gallery-detail-credit{left:clamp(24px,5.5vw,86px);right:auto;text-align:left}
+body[data-theme="light"] .gallery-detail.is-right::before,body[data-theme="light"] .gallery-detail.is-left::before{background:#e9e6df}
+body[data-theme="light"] .gallery-detail-head{color:rgba(38,37,33,.68)}
+body[data-theme="light"] .gallery-detail-head button{color:#292824}
+body[data-theme="light"] .gallery-detail-copy>span{color:rgba(38,37,33,.6)}
+body[data-theme="light"] .gallery-detail-copy p{color:rgba(38,37,33,.78)}
+body[data-theme="light"] .gallery-detail-credit{color:rgba(38,37,33,.48)}
+@media(max-width:700px){
+ .gallery-detail.is-right::before,.gallery-detail.is-left::before{top:36%;bottom:0;left:0;right:0;width:100%;background:#090909}
+ .gallery-detail-head,.gallery-detail.is-left .gallery-detail-head{top:calc(18px + env(safe-area-inset-top));left:20px;right:20px;width:auto}
+ .gallery-detail-copy,.gallery-detail.is-left .gallery-detail-copy{top:auto;left:20px;right:20px;bottom:calc(76px + env(safe-area-inset-bottom));width:auto;max-width:none;transform:none}
+ .gallery-detail-copy h2{font-size:clamp(28px,8vw,38px);margin:12px 0 14px}
+ .gallery-detail-copy p{font-size:11px;line-height:1.8;max-width:52ch}
+ .gallery-detail-credit,.gallery-detail.is-left .gallery-detail-credit{left:20px;right:20px;bottom:calc(22px + env(safe-area-inset-bottom));width:auto}
+ body[data-theme="light"] .gallery-detail.is-right::before,body[data-theme="light"] .gallery-detail.is-left::before{background:#e9e6df}
+}
+@media(prefers-reduced-motion:reduce){.gallery-detail{transition:none}}
 </style>
 </head>
 <body>
@@ -441,9 +485,9 @@ body[data-theme="light"] .gallery-detail-credit{color:rgba(38,37,33,.48)}
  </section>
 <section class="portal" id="portal" aria-label="OBSCURA dark photographic runway">
  <div class="portal-track" id="portal-track"><div class="portal-stage" id="portal-stage">
-  <canvas id="portal-canvas" aria-label="A dark three-dimensional photographic runway. Scroll to travel between illuminated artworks; click an artwork to inspect it."></canvas>
+  <canvas id="portal-canvas" tabindex="0" aria-label="A three-dimensional photographic gallery. Scroll to travel between artworks; select an artwork to enter its dedicated viewing state."></canvas>
   <div class="gallery-vignette" aria-hidden="true"></div>
-  <header class="gallery-top"><span>OBSCURA</span><span>THE PHOTOGRAPHIC RUNWAY</span></header>
+  <header class="gallery-top"><span>OBSCURA</span><span>FROM MATERIAL TO IMAGE / 01</span></header>
   <div class="gallery-bottom"><span>07 PLATES / ONE CONTINUOUS STUDY</span><span>SCROLL TO WALK · CLICK TO STUDY · ESC TO RETURN</span></div>
   <div class="gallery-caption" id="gallery-caption"><span>01 / 07</span><strong>THE HUMAN FORM</strong><i>PORTRAIT STUDY</i></div>
   <div class="last-plate-copy" id="last-plate-copy" aria-live="polite">
@@ -451,8 +495,7 @@ body[data-theme="light"] .gallery-detail-credit{color:rgba(38,37,33,.48)}
    <h2>THE LIGHT<br>STAYS.</h2>
    <p>The room falls away. The image remains.</p>
   </div>
-  <div class="gallery-threshold" id="gallery-threshold" aria-hidden="true"><span>THE MATERIAL LAB / EXPERIMENT 01</span><i></i><strong>FROM MATERIAL<br>TO IMAGE</strong></div>
-  <aside class="gallery-detail" id="gallery-detail" aria-hidden="true">
+  <aside class="gallery-detail" id="gallery-detail" role="dialog" aria-modal="true" aria-labelledby="gallery-detail-title" tabindex="-1" aria-hidden="true">
    <div class="gallery-detail-head"><span id="gallery-detail-index">PLATE 01 / 07</span><button type="button" id="gallery-detail-close" aria-label="Return to the gallery">RETURN <span>×</span></button></div>
    <div class="gallery-detail-copy"><span id="gallery-detail-category">PORTRAIT / SHADOW</span><h2 id="gallery-detail-title">THE HUMAN FORM</h2><p id="gallery-detail-description"></p></div>
    <div class="gallery-detail-credit" id="gallery-detail-credit">OBSCURA / PLATE 01</div>
@@ -651,7 +694,7 @@ document.addEventListener("visibilitychange",()=>{
  const detail=document.getElementById("gallery-detail"),detailIndex=document.getElementById("gallery-detail-index");
  const detailTitle=document.getElementById("gallery-detail-title"),detailCategory=document.getElementById("gallery-detail-category");
  const detailDescription=document.getElementById("gallery-detail-description"),detailCredit=document.getElementById("gallery-detail-credit");
- const detailClose=document.getElementById("gallery-detail-close"),galleryThreshold=document.getElementById("gallery-threshold");
+ const detailClose=document.getElementById("gallery-detail-close");
  const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches,coarse=matchMedia("(pointer:coarse)").matches;
  const roomHalfWidth=coarse?3.4:5.4,pictureX=roomHalfWidth-.38,frameX=roomHalfWidth-.31;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
@@ -676,7 +719,7 @@ document.addEventListener("visibilitychange",()=>{
  ];
  let renderer,scene,camera,raf=0,visible=false,progress=0,lastFrameTime=0,lastCaption=-1;
  let sx=0,sy=0,downX=0,downY=0,pointerDown=false,artworks=[];
- let focusActive=false,focusRig=null,focusTween=null;
+ let focusActive=false,focusRig=null,focusTween=null,isViewingArtwork=false;
  let galleryTheme=document.body.dataset.theme==="light"?"light":"dark";
  let runwayMaterials=null,runwaySpotlights=[],galleryFrameMaterials=[];
  let lookTarget=new THREE.Vector3(0,0,-7),targetPosition=new THREE.Vector3();
@@ -811,13 +854,6 @@ document.addEventListener("visibilitychange",()=>{
   vignette.style.opacity=String(1-finalProgress*.35);
   lastPlateCopy.style.opacity=String(finalProgress);
   lastPlateCopy.style.transform="translate3d(0,"+((1-finalProgress)*26)+"px,0)";
-  const thresholdExit=clamp(progress/.07,0,1);
-  galleryThreshold.style.opacity=String(1-thresholdExit);
-  galleryThreshold.style.setProperty("--threshold-rise",(-10*thresholdExit)+"px");
-  galleryThreshold.style.setProperty("--threshold-px",(reduced?0:sx*18)+"px");
-  galleryThreshold.style.setProperty("--threshold-py",(reduced?0:sy*9)+"px");
-  galleryThreshold.style.setProperty("--threshold-rx",(reduced?0:-sy*3.2)+"deg");
-  galleryThreshold.style.setProperty("--threshold-ry",(reduced?0:sx*4.2)+"deg");
   detail.style.setProperty("--detail-px",(reduced?0:sx*9)+"px");
   detail.style.setProperty("--detail-py",(reduced?0:sy*5)+"px");
   updateCaption();
@@ -838,6 +874,31 @@ document.addEventListener("visibilitychange",()=>{
   if(reduced){update(1);renderer.render(scene,camera);}
  }
 
+ function lockGalleryScroll(){
+  if(isViewingArtwork)return;
+  isViewingArtwork=true;
+  siteLenis?.stop();
+  document.documentElement.classList.add("gallery-view-open");
+  document.body.classList.add("gallery-view-open");
+ }
+ function unlockGalleryScroll(){
+  if(!isViewingArtwork)return;
+  isViewingArtwork=false;
+  document.documentElement.classList.remove("gallery-view-open");
+  document.body.classList.remove("gallery-view-open");
+  siteLenis?.start();
+  canvas.focus({preventScroll:true});
+ }
+ function blockGalleryScroll(event){
+  if(!isViewingArtwork)return;
+  if(event.type==="keydown"){
+   if(event.key==="Escape"){event.preventDefault();closeArtwork();return;}
+   if(event.key==="Tab"){event.preventDefault();detailClose.focus();return;}
+   if(["ArrowUp","ArrowDown","PageUp","PageDown","Home","End"," "].includes(event.key)){event.preventDefault();return;}
+   return;
+  }
+  event.preventDefault();
+ }
  function showArtworkDetail(index,side){
   const item=works[index];if(!item)return;
   const isLeftArtwork=side<0;
@@ -850,6 +911,7 @@ document.addEventListener("visibilitychange",()=>{
   detail.classList.toggle("is-left",!isLeftArtwork);
   detail.classList.add("is-visible");
   detail.setAttribute("aria-hidden","false");
+  requestAnimationFrame(()=>detailClose.focus({preventScroll:true}));
  }
  function hideArtworkDetail(){
   detail.classList.remove("is-visible","is-left","is-right");
@@ -862,44 +924,53 @@ document.addEventListener("visibilitychange",()=>{
   return lerp(imageZ+6.8,finalArtworkZ+8.9,finalProgress);
  }
  function focusOnArtwork(index,mesh){
-  if(!mesh)return;
+  if(!mesh||isViewingArtwork)return;
   if(focusTween)focusTween.kill();
   const side=mesh.position.x<-.1?-1:mesh.position.x>.1?1:0;
-  focusRig={
-   x:camera.position.x,y:camera.position.y,z:camera.position.z,
-   tx:lookTarget.x,ty:lookTarget.y,tz:lookTarget.z,fov:camera.fov
-  };
-  showArtworkDetail(index,side||1);
-  if(reduced)return;
-  focusActive=true;
-  const targetX=side===0?0:side*pictureX;
+  // Keep the plate in the open half of the viewport; the opposite half is a dedicated notes panel.
+  const targetX=coarse?(side===0?0:side*pictureX):(side===0?1.35:side*(pictureX-1.35));
+  const targetY=mesh.position.y-(coarse?1.05:0);
   const cameraX=side===0?0:side*(coarse?.25:.6);
   const cameraZ=mesh.position.z+(side===0?6.2:(coarse?6.2:4.1));
-  focusTween=gsap?gsap.to(focusRig,{
-   x:cameraX,y:.08,z:cameraZ,
-   tx:targetX,ty:mesh.position.y,tz:mesh.position.z,
-   fov:focusRig.fov,duration:.92,ease:"power2.inOut",
-   onComplete:()=>{focusTween=null;}
-  }):null;
-  if(!gsap){camera.position.set(cameraX,.08,cameraZ);lookTarget.set(targetX,mesh.position.y,mesh.position.z);camera.lookAt(lookTarget);}
+  focusRig={x:camera.position.x,y:camera.position.y,z:camera.position.z,tx:lookTarget.x,ty:lookTarget.y,tz:lookTarget.z,fov:camera.fov};
+  focusActive=true;
+  lockGalleryScroll();
+  showArtworkDetail(index,side||-1);
+  if(reduced||!gsap){
+   Object.assign(focusRig,{x:cameraX,y:.08,z:cameraZ,tx:targetX,ty:targetY,tz:mesh.position.z});
+   camera.position.set(cameraX,.08,cameraZ);
+   lookTarget.set(targetX,targetY,mesh.position.z);camera.lookAt(lookTarget);
+   if(renderer)renderer.render(scene,camera);
+   return;
+  }
+  focusTween=gsap.to(focusRig,{
+   x:cameraX,y:.08,z:cameraZ,tx:targetX,ty:targetY,tz:mesh.position.z,
+   fov:focusRig.fov,duration:.92,ease:"power2.inOut",onComplete:()=>{focusTween=null;}
+  });
  }
  function returnCameraFocus(){
-  if(!focusActive||!focusRig)return;
+  if(!focusActive||!focusRig){unlockGalleryScroll();return;}
   if(focusTween)focusTween.kill();
   const targetZ=runwayCameraZ(),baseFov=coarse?86:46;
+  const finishReturn=()=>{
+   focusTween=null;focusActive=false;focusRig=null;update(1);
+   if(renderer)renderer.render(scene,camera);
+   unlockGalleryScroll();
+  };
   if(reduced||!gsap){
-   focusActive=false;focusRig=null;focusTween=null;update(1);return;
+   camera.position.set(0,0,targetZ);camera.fov=baseFov;camera.updateProjectionMatrix();
+   lookTarget.set(0,0,targetZ-10);camera.lookAt(lookTarget);
+   finishReturn();return;
   }
   focusTween=gsap.to(focusRig,{
    x:0,y:0,z:targetZ,tx:0,ty:0,tz:targetZ-10,fov:baseFov,
-   duration:.74,ease:"power2.inOut",
-   onComplete:()=>{focusTween=null;focusActive=false;focusRig=null;update(1);}
+   duration:.78,ease:"power2.inOut",onComplete:finishReturn
   });
  }
  function closeArtwork(){
-  if(!detail.classList.contains("is-visible"))return;
+  if(!isViewingArtwork)return;
   hideArtworkDetail();
-  if(focusActive)returnCameraFocus();
+  returnCameraFocus();
  }
  function pickArtwork(event){
   if(!renderer||!camera||detail.classList.contains("is-visible")||focusActive)return;
@@ -952,7 +1023,9 @@ document.addEventListener("visibilitychange",()=>{
  canvas.addEventListener("pointerup",event=>{if(!pointerDown)return;pointerDown=false;if(Math.hypot(event.clientX-downX,event.clientY-downY)>9)return;pickArtwork(event);},{passive:true});
  canvas.addEventListener("pointercancel",()=>{pointerDown=false;},{passive:true});
  detailClose.addEventListener("click",closeArtwork);
- document.addEventListener("keydown",event=>{if(event.key==="Escape")closeArtwork();});
+ document.addEventListener("wheel",blockGalleryScroll,{capture:true,passive:false});
+ document.addEventListener("touchmove",blockGalleryScroll,{capture:true,passive:false});
+ document.addEventListener("keydown",blockGalleryScroll,true);
  function applyGalleryTheme(theme){
   galleryTheme=theme==="light"?"light":"dark";
   const light=galleryTheme==="light",background=light?0xe9e6df:0x000000;
