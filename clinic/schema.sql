@@ -65,6 +65,8 @@ CREATE TABLE IF NOT EXISTS admins (
   last_login_at TEXT
 );
 
+CREATE UNIQUE INDEX IF NOT EXISTS idx_admins_single_owner ON admins(role) WHERE role='owner';
+
 CREATE TABLE IF NOT EXISTS admin_sessions (
   token_hash TEXT PRIMARY KEY,
   admin_id TEXT NOT NULL REFERENCES admins(id) ON DELETE CASCADE,
