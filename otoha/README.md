@@ -5,8 +5,8 @@ OTOHA is a Japanese-inspired audio company concept and full-stack storefront. Th
 ## Customer experience
 - Responsive shop header, hero, product collection, category filters, search, editorial product story, customer benefits, newsletter and footer.
 - Four curated product studies: true-wireless earbuds, over-ear headphones, wired in-ear monitors and a portable Bluetooth speaker.
-- Product imagery is served through same-origin media routes, cached by the Worker and reused by the Three.js texture loader. The particle field has increased sampling density and suppresses near-white studio-paper pixels.
-- The original WebGL shaders, GSAP ScrollTrigger sequence, cursor-focused zoom, recenter, particle/solid modes, chapter rail, theme mode and mobile tilt remain in the Sound Lab.
+- Product imagery is served through same-origin media routes, cached by the Worker and reused by the Three.js texture loader. The particle field uses a denser 600×360 desktop grid and 320×192 mobile grid, suppressing near-white and near-black studio backgrounds while keeping the particle counter tied to the actual geometry vertex count.
+- The original WebGL shaders, GSAP ScrollTrigger sequence, cursor-focused zoom, recenter, particle/solid modes, chapter rail and mobile tilt remain in the Sound Lab.
 - Public-facing Japanese lettering and the old click-to-open language popovers have been removed.
 
 ## Full-stack store
@@ -18,18 +18,19 @@ OTOHA is a Japanese-inspired audio company concept and full-stack storefront. Th
 - Newsletter signups and order requests are rate limited. The API only accepts same-origin browser calls.
 
 ## Image references
-This is a fictional brand concept. Reference photographs show third-party products and remain the property of their respective owners:
-- Skullcandy Dime wireless earbuds — https://skullcandy.ae/
-- Beyerdynamic DT 900 PRO X over-ear headphone reference — https://www.editions-oreilly.fr/shop/produit/beyerdynamic-dt-900-pro-x
-- Enya Music wired in-ear monitor reference — https://enyamusicglobal.com/
-- Portable speaker image reference — https://unsplash.com/
+The current projection set uses dark, monochrome product photography with clear silhouettes and controlled highlights:
+- Wireless earbuds — Pexels, https://www.pexels.com/photo/close-up-of-wireless-earphones-16229165/
+- Over-ear headphones — Unsplash, https://unsplash.com/photos/black-and-silver-headphones-on-black-surface-Ql3TP3pDSRM
+- Wired in-ear monitors — Pexels, https://www.pexels.com/photo/close-up-of-stylish-in-ear-headphones-on-textured-background-37217131/
+- Portable speaker — Vifa Reykjavik product photography, https://vifa.jp/products.html
 
-For commercial resale or a live branded shop, replace these images with licensed or commissioned OTOHA photography, verify all specifications and prices, and replace illustrative catalogue copy with real inventory data.
+The Worker proxies and caches these source images under same-origin /media routes. For commercial resale or a live branded shop, confirm each asset's license and replace reference photography with licensed or commissioned OTOHA product images. Verify all specifications and prices before selling.
 
 ## Deploy and verify
 GitHub Actions runs OTOHA smoke checks and deploys the Worker using the repository's DEVELOPWITHRAMAN and CLOUDFLARE_ACCOUNT_ID secrets. The production D1 binding is declared in wrangler.toml.
 
 ## Visual direction
 - The full-viewport particle object is the primary hero; the catalogue follows as an asymmetrical editorial layout.
-- The palette uses mineral black, warm ivory and muted brass. Typography uses only system serif fallbacks, upright and horizontal throughout the artwork.
-- The canvas and hero share viewport dimensions so the 3D product forms retain their intended proportions on desktop and touch screens.
+- The palette is graphite, smoked silver and slate with a restrained cool undertone; no neon gradients or glow panels.
+- Typography uses system serif fallbacks, upright and horizontal throughout the artwork.
+- The hero canvas matches viewport dimensions. Particle density is increased substantially on desktop and mobile, with a real geometry point count shown in the interface.
