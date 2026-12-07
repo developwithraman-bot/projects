@@ -24,7 +24,7 @@ body{overflow-x:hidden;overscroll-behavior-x:none;font-family:Manrope,sans-serif
 .brand-mark{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#dedede;color:#050505;font:500 16px Georgia,serif;letter-spacing:0}
 .edition{position:absolute;z-index:6;right:var(--pad);top:clamp(26px,4.5vh,52px);text-align:right;color:var(--muted);font:8px var(--mono);letter-spacing:.17em;line-height:1.8;pointer-events:none}
 .edition b{display:block;color:#aaa;font-weight:400}
-.copy{position:absolute;z-index:6;left:var(--pad);bottom:clamp(68px,10vh,108px);width:min(390px,36vw);pointer-events:none;transform:translate3d(calc(var(--depth-x,0)*-10px),calc(var(--depth-y,0)*-7px),34px);transform-style:preserve-3d;will-change:transform}
+.copy{position:absolute;z-index:6;left:var(--pad);bottom:clamp(68px,10vh,108px);width:min(390px,36vw);pointer-events:none;transform:translate3d(var(--depth-x,0px),var(--depth-y,0px),34px);transform-style:preserve-3d;will-change:transform}
 .kicker{display:flex;align-items:center;gap:10px;margin-bottom:17px;color:#aaa;font:8px var(--mono);letter-spacing:.18em}
 .kicker:before{content:"";width:22px;height:1px;background:currentColor}
 h1{margin:0;max-width:9ch;font:400 clamp(40px,5.3vw,76px)/.96 var(--display);letter-spacing:-.075em;text-wrap:balance;text-shadow:0 12px 32px rgba(0,0,0,.5);transform:translateZ(22px);transform-style:preserve-3d;transition:opacity .25s,transform .3s,filter .25s}
@@ -232,14 +232,14 @@ function init(){
     const delta=clock.getDelta();
     smoothX+=(pointerX-smoothX)*(1-Math.exp(-delta*5));smoothY+=(pointerY-smoothY)*(1-Math.exp(-delta*5));
     camera.position.x=smoothX*(mobile?.025:.075);camera.position.y=-smoothY*(mobile?.02:.055);camera.lookAt(0,0,0);
-    copy.style.setProperty('--depth-x',String(smoothX));copy.style.setProperty('--depth-y',String(smoothY));
+    copy.style.setProperty('--depth-x',(smoothX*-10)+'px');copy.style.setProperty('--depth-y',(smoothY*-7)+'px');
     const elapsed=clock.elapsedTime;
     currentTurn+=(targetTurn-currentTurn)*(reducedMotion?1:1-Math.exp(-delta*8.5));
     frames.forEach((mesh,i)=>{
      const angle=i*(Math.PI/2)-currentTurn;
+     const focus=Math.pow(Math.max(0,Math.cos(angle)),2.2);
      mesh.position.set(smoothX*.10*focus,baseRadius*Math.sin(angle)+smoothY*.08*focus,baseRadius*Math.cos(angle));
      mesh.rotation.set(-angle+smoothY*.018*focus,smoothX*.022*focus,0);
-     const focus=Math.pow(Math.max(0,Math.cos(angle)),2.2);
      mesh.userData.material.uniforms.uFocus.value=focus;
      mesh.userData.material.uniforms.uTime.value=elapsed;
      const scale=1+focus*.045;
@@ -261,7 +261,7 @@ document.addEventListener("visibilitychange",()=>{
   const delta=clock.getDelta(),elapsed=clock.elapsedTime;
   smoothX+=(pointerX-smoothX)*(1-Math.exp(-delta*5));smoothY+=(pointerY-smoothY)*(1-Math.exp(-delta*5));
   camera.position.x=smoothX*(mobile?.025:.075);camera.position.y=-smoothY*(mobile?.02:.055);camera.lookAt(0,0,0);
-  copy.style.setProperty('--depth-x',String(smoothX));copy.style.setProperty('--depth-y',String(smoothY));
+  copy.style.setProperty('--depth-x',(smoothX*-10)+'px');copy.style.setProperty('--depth-y',(smoothY*-7)+'px');
   currentTurn+=(targetTurn-currentTurn)*(reducedMotion?1:1-Math.exp(-delta*8.5));
   frames.forEach((mesh,i)=>{
    const angle=i*(Math.PI/2)-currentTurn;
@@ -270,7 +270,7 @@ document.addEventListener("visibilitychange",()=>{
    const focus=Math.pow(Math.max(0,Math.cos(angle)),2.2);
    mesh.userData.material.uniforms.uFocus.value=focus;
    mesh.userData.material.uniforms.uTime.value=elapsed;
-   const scale=1+focus*.035;mesh.scale.set(scale,scale,1);
+   const scale=1+focus*.045;mesh.scale.set(scale,scale,1);
   });
   renderer.render(scene,camera);
  });
