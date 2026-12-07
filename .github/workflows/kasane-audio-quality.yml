@@ -1,7 +1,7 @@
 name: KASANE AUDIO quality
 
 concurrency:
-  group: kasane-audio-quality-${{ github.ref }}
+  group: kasane-audio-quality-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: true
 
 on:
