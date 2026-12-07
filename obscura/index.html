@@ -167,6 +167,66 @@ body[data-theme="light"] .compare-button[aria-pressed="true"]{background:#252525
  .gallery-caption{left:18px;bottom:calc(62px + env(safe-area-inset-bottom));max-width:74vw}
 }
 @media(prefers-reduced-motion:reduce){.portal-track{height:100svh}.gallery-caption{transition:none}}
+
+/* Gallery refinement — real surface maps, architectural wall wash and image detail. */
+.portal{background:#11110f;color:#e9e7e1}.portal-track{height:285vh;position:relative}
+.portal-stage{position:sticky;top:0;height:100svh;height:100dvh;min-height:480px;overflow:hidden;background:#77736b;isolation:isolate}
+#portal-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:zoom-in;touch-action:pan-y}
+.gallery-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(12,12,11,.25),transparent 17%,transparent 83%,rgba(12,12,11,.29)),linear-gradient(0deg,rgba(10,10,9,.55),transparent 25%,transparent 75%,rgba(10,10,9,.3))}
+.gallery-top,.gallery-bottom{position:absolute;z-index:3;left:clamp(18px,4vw,58px);right:clamp(18px,4vw,58px);display:flex;justify-content:space-between;align-items:center;gap:16px;color:rgba(245,243,238,.78);font:8px var(--mono);letter-spacing:.17em;pointer-events:none;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.gallery-top{top:calc(24px + env(safe-area-inset-top))}.gallery-bottom{bottom:calc(24px + env(safe-area-inset-bottom))}
+.gallery-top span,.gallery-bottom span{min-width:0;max-width:48%;overflow-wrap:anywhere}
+.gallery-top span:first-child{font:500 11px var(--display);letter-spacing:.24em;color:#fff}
+.gallery-caption{position:absolute;z-index:3;left:clamp(18px,4vw,58px);bottom:clamp(64px,10vh,104px);display:flex;flex-direction:column;gap:7px;max-width:min(360px,72vw);color:#fff;pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.65);transition:opacity .22s,transform .22s}
+.gallery-caption span,.gallery-caption i{font:7px var(--mono);font-style:normal;letter-spacing:.17em;color:rgba(255,255,255,.69)}
+.gallery-caption strong{font:400 clamp(16px,2.2vw,24px)/1.15 var(--display);letter-spacing:-.035em;overflow-wrap:anywhere}
+.gallery-progress{position:absolute;z-index:4;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.14);pointer-events:none}
+.gallery-progress span{display:block;width:100%;height:100%;background:rgba(245,243,238,.88);transform:scaleX(0);transform-origin:left}
+.gallery-finale{position:relative;height:100svh;min-height:520px;overflow:hidden;background:#141412;color:#f1eee8;isolation:isolate}
+.gallery-finale-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%;filter:grayscale(1) contrast(1.08) brightness(.62);transform:scale(1.015)}
+.gallery-finale-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.53),rgba(0,0,0,.08) 68%),linear-gradient(0deg,rgba(0,0,0,.58),transparent 25%,transparent 75%,rgba(0,0,0,.26))}
+.gallery-finale-top,.gallery-finale-bottom{position:absolute;z-index:2;left:clamp(20px,4vw,62px);right:clamp(20px,4vw,62px);display:flex;justify-content:space-between;gap:16px;color:rgba(255,255,255,.72);font:8px var(--mono);letter-spacing:.16em}
+.gallery-finale-top{top:calc(26px + env(safe-area-inset-top))}.gallery-finale-bottom{bottom:calc(24px + env(safe-area-inset-bottom))}
+.gallery-finale-copy{position:absolute;z-index:2;left:clamp(20px,8vw,116px);bottom:clamp(100px,18vh,180px);max-width:min(640px,78vw)}
+.gallery-finale-kicker{font:8px var(--mono);letter-spacing:.2em;color:rgba(255,255,255,.72)}
+.gallery-finale-copy h2{margin:22px 0 16px;font:400 clamp(58px,10vw,144px)/.82 var(--display);letter-spacing:-.09em;text-shadow:0 5px 40px rgba(0,0,0,.35)}
+.gallery-finale-copy p{margin:0;color:rgba(255,255,255,.74);font:300 12px/1.8 Manrope,sans-serif;letter-spacing:.025em}
+.obscura-footer{background:#11110f;color:#e7e4dc;padding:clamp(42px,7vh,76px) clamp(20px,4vw,62px) 22px}
+.obscura-footer-main{display:grid;grid-template-columns:1fr 1.2fr auto;gap:28px;align-items:start;padding-bottom:clamp(42px,7vh,74px);border-bottom:1px solid rgba(230,226,217,.16)}
+.obscura-footer-main>span{font:500 13px var(--display);letter-spacing:.28em}
+.obscura-footer-main p{max-width:30ch;margin:0;color:rgba(231,228,220,.54);font:300 12px/1.8 Manrope,sans-serif}
+.obscura-footer-main a{color:rgba(231,228,220,.78);font:8px var(--mono);letter-spacing:.13em;text-decoration:none}.obscura-footer-main a:hover{color:#fff}
+.obscura-footer-meta{display:flex;justify-content:space-between;gap:18px;padding-top:18px;color:rgba(231,228,220,.38);font:7px var(--mono);letter-spacing:.12em}
+.art-modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:clamp(14px,3vw,42px);visibility:hidden;opacity:0;pointer-events:none}
+.art-modal.is-open{visibility:visible;opacity:1;pointer-events:auto}
+.art-modal-backdrop{position:absolute;inset:0;border:0;background:rgba(8,8,7,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:zoom-out}
+.art-dialog{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(270px,.88fr);width:min(1040px,100%);max-height:min(760px,calc(100svh - 48px));overflow:hidden;background:#e6e2d9;color:#22211f;box-shadow:0 28px 100px rgba(0,0,0,.42);transform-origin:center}
+.art-dialog-visual{position:relative;min-height:390px;background:#1c1c1b;overflow:hidden}
+.art-dialog-visual img{width:100%;height:100%;min-height:390px;display:block;object-fit:cover;filter:grayscale(1) contrast(1.06)}
+.art-dialog-index{position:absolute;left:22px;top:20px;color:rgba(255,255,255,.8);font:8px var(--mono);letter-spacing:.16em;text-shadow:0 2px 12px #000}
+.art-dialog-copy{display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:clamp(22px,3vw,38px)}
+.art-dialog-top,.art-dialog-foot{display:flex;justify-content:space-between;gap:12px;color:#77736c;font:7px var(--mono);letter-spacing:.14em}
+.art-dialog-top button{display:flex;align-items:center;gap:9px;border:0;background:none;color:#33312d;padding:0;font:8px var(--mono);letter-spacing:.12em;cursor:pointer}
+.art-dialog-top button span{font:22px/1 Manrope,sans-serif}
+.art-dialog-content{padding:50px 0}.art-dialog-content>span{color:#77736c;font:8px var(--mono);letter-spacing:.17em}
+.art-dialog-content h2{margin:18px 0 20px;font:400 clamp(32px,4.2vw,58px)/.92 var(--display);letter-spacing:-.07em}
+.art-dialog-content p{max-width:35ch;margin:0;color:#615e58;font:300 12px/1.95 Manrope,sans-serif}
+.art-dialog-foot{padding-top:17px;border-top:1px solid rgba(30,29,26,.16)}
+body.art-modal-open{overflow:hidden}
+@media(max-width:700px){
+ .portal-track{height:245vh}.gallery-top,.gallery-bottom{left:18px;right:18px;font-size:6px;letter-spacing:.09em}
+ .gallery-top{top:calc(18px + env(safe-area-inset-top))}.gallery-bottom{bottom:calc(17px + env(safe-area-inset-bottom));align-items:flex-end}
+ .gallery-top span,.gallery-bottom span{max-width:48%}.gallery-caption{left:18px;bottom:calc(64px + env(safe-area-inset-bottom));max-width:76vw}
+ .gallery-finale{min-height:540px}.gallery-finale-top,.gallery-finale-bottom{left:18px;right:18px;font-size:6px;letter-spacing:.09em}
+ .gallery-finale-copy{left:22px;right:22px;bottom:calc(100px + env(safe-area-inset-bottom));max-width:80vw}
+ .gallery-finale-copy h2{font-size:clamp(58px,16vw,84px)}.gallery-finale-copy p{font-size:11px}
+ .obscura-footer-main{grid-template-columns:1fr;gap:18px}.obscura-footer-meta{flex-direction:column;font-size:6px;line-height:1.8}
+ .art-modal{padding:10px}.art-dialog{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;max-height:calc(100svh - 20px);width:100%}
+ .art-dialog-visual{min-height:0;height:min(51svh,420px)}.art-dialog-visual img{min-height:0;height:100%}
+ .art-dialog-copy{padding:20px 20px 18px}.art-dialog-content{padding:24px 0 26px}
+ .art-dialog-content h2{font-size:36px;margin:12px 0 13px}.art-dialog-content p{font-size:11px;line-height:1.8}
+}
+@media(prefers-reduced-motion:reduce){.gallery-caption,.gallery-finale-image{transition:none;transform:none}.art-modal-backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}}
 </style>
 </head>
 <body>
@@ -206,16 +266,37 @@ body[data-theme="light"] .compare-button[aria-pressed="true"]{background:#252525
   <div class="lab-foot"><span>WHAT TO NOTICE</span><p>A convex lens magnifies and bends what sits behind it. Move slowly across an edge: the distortion is strongest where the image changes direction. Increase the strength to exaggerate the bend; compare with the original to see that the material—not the object—is changing what you perceive.</p></div>
  </section>
 <section class="portal" id="portal" aria-label="Monochrome photographic art gallery">
- <div class="portal-track">
-  <div class="portal-stage" id="portal-stage">
-   <canvas id="portal-canvas" aria-label="A three-dimensional gallery corridor with photographic artworks"></canvas>
-   <div class="gallery-vignette"></div>
-   <header class="gallery-top"><span>OBSCURA</span><span>THE PHOTOGRAPHIC GALLERY</span></header>
-   <div class="gallery-bottom"><span>08 PHOTOGRAPHIC STUDIES / MONOCHROME</span><span>MOVE TO LOOK · SCROLL TO WALK</span></div>
-   <div class="gallery-caption" id="gallery-caption"><span>01 / 08</span><strong>THE CREATION OF ADAM</strong><i>MICHELANGELO · C. 1511</i></div>
-  </div>
- </div>
+ <div class="portal-track"><div class="portal-stage" id="portal-stage">
+  <canvas id="portal-canvas" aria-label="Interactive three-dimensional photographic gallery. Click an artwork to read its notes."></canvas>
+  <div class="gallery-vignette"></div>
+  <header class="gallery-top"><span>OBSCURA</span><span>THE PHOTOGRAPHIC GALLERY</span></header>
+  <div class="gallery-bottom"><span>08 PHOTOGRAPHIC STUDIES / MONOCHROME</span><span>MOVE TO LOOK · SCROLL TO WALK · CLICK A WORK</span></div>
+  <div class="gallery-caption" id="gallery-caption"><span>01 / 08</span><strong>THE HUMAN FORM</strong><i>PORTRAIT / SHADOW</i></div>
+  <div class="gallery-progress" aria-hidden="true"><span id="gallery-progress-fill"></span></div>
+ </div></div>
 </section>
+<section class="gallery-finale" id="gallery-finale" aria-label="Final featured artwork">
+ <img class="gallery-finale-image" src="/media/22.webp" alt="A monumental artwork displayed in a contemporary museum gallery" loading="lazy">
+ <div class="gallery-finale-shade"></div>
+ <div class="gallery-finale-top"><span>OBSCURA / THE FINAL FRAME</span><span>08 — 08</span></div>
+ <div class="gallery-finale-copy"><span class="gallery-finale-kicker">THE COLLECTION / LAST IMAGE</span><h2>Stay with<br>the image.</h2><p>The room ends here. The image does not.</p></div>
+ <div class="gallery-finale-bottom"><span>END OF THE EXHIBITION</span><span>SCROLL TO CLOSE THE COLLECTION ↓</span></div>
+</section>
+<footer class="obscura-footer">
+ <div class="obscura-footer-main"><span>OBSCURA</span><p>A visual field guide to light, form, image and perception.</p><a href="#reel-track">RETURN TO THE FIRST FRAME ↑</a></div>
+ <div class="obscura-footer-meta"><span>INDEPENDENT VISUAL STUDY / 2026</span><span>SURFACE PHOTOGRAPHY: INGMAR & FREDDIE / UNSPLASH · FINAL IMAGE: CHRISTIAN WIEDIGER / UNSPLASH</span></div>
+</footer>
+<div class="art-modal" id="art-modal" aria-hidden="true">
+ <button class="art-modal-backdrop" id="art-modal-backdrop" aria-label="Close artwork details"></button>
+ <article class="art-dialog" id="art-dialog" role="dialog" aria-modal="true" aria-labelledby="art-modal-title">
+  <div class="art-dialog-visual"><img id="art-modal-image" src="" alt=""><span class="art-dialog-index" id="art-modal-index">PLATE 01 / 08</span></div>
+  <div class="art-dialog-copy">
+   <div class="art-dialog-top"><span>OBSCURA / COLLECTION NOTES</span><button type="button" id="art-modal-close" aria-label="Close artwork details">CLOSE <span>×</span></button></div>
+   <div class="art-dialog-content"><span id="art-modal-category">PORTRAIT / SHADOW</span><h2 id="art-modal-title">THE HUMAN FORM</h2><p id="art-modal-description"></p></div>
+   <div class="art-dialog-foot"><span>IMAGE STUDY</span><span id="art-modal-credit">OBSCURA / PLATE 01</span></div>
+  </div>
+ </article>
+</div>
 <script type="module">
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
 import { gsap } from "https://cdn.jsdelivr.net/npm/gsap@3.14.2/+esm";
@@ -375,141 +456,181 @@ document.addEventListener("visibilitychange",()=>{
  });
 });
  init();
- /* OBSCURA — one continuous, photographic monochrome gallery. */
+ /* OBSCURA — photographic gallery, material response, image detail and final frame. */
 (()=>{
  const stage=document.getElementById("portal-stage"),canvas=document.getElementById("portal-canvas");
- const caption=document.getElementById("gallery-caption");
- const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
- const coarse=matchMedia("(pointer:coarse)").matches;
+ const caption=document.getElementById("gallery-caption"),progressFill=document.getElementById("gallery-progress-fill");
+ const modal=document.getElementById("art-modal"),dialog=document.getElementById("art-dialog"),modalBackdrop=document.getElementById("art-modal-backdrop");
+ const modalImage=document.getElementById("art-modal-image"),modalIndex=document.getElementById("art-modal-index"),modalTitle=document.getElementById("art-modal-title");
+ const modalCategory=document.getElementById("art-modal-category"),modalDescription=document.getElementById("art-modal-description"),modalCredit=document.getElementById("art-modal-credit");
+ const closeButton=document.getElementById("art-modal-close");
+ const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches,coarse=matchMedia("(pointer:coarse)").matches;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
- let renderer,scene,camera,raf=0,visible=false,progress=0;
- let px=0,py=0,sx=0,sy=0,lastCaption=-1,loaded=[];
- const works=[
-  ["THE HUMAN FORM","PORTRAIT / SHADOW"],
-  ["GEOMETRY & SPACE","ARCHITECTURE / STUDY"],
-  ["MATERIAL & FORM","SURFACE / LIGHT"],
-  ["COMPOSITION","BALANCE / NEGATIVE SPACE"],
-  ["THE QUIET FRAME","PHOTOGRAPHIC STUDY"],
-  ["LIGHT IN SPACE","EXHIBITION / DETAIL"],
-  ["SURFACE STUDIES","FORM / PERCEPTION"],
-  ["BETWEEN PLANES","MONOCHROME / SERIES"]
- ];
  const urls=["/media/01.webp","/media/02.webp","/media/03.webp","/media/04.webp","/media/05.webp","/media/06.webp","/media/07.webp","/media/08.webp"];
- const vertex="varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}";
- const fragment="uniform sampler2D map;varying vec2 vUv;void main(){vec4 c=texture2D(map,vUv);float y=dot(c.rgb,vec3(.2126,.7152,.0722));y=clamp((y-.5)*1.12+.5,0.0,1.0);gl_FragColor=vec4(vec3(y),c.a);}";
+ const works=[
+  {title:"THE HUMAN FORM",category:"01 / PORTRAIT STUDY",note:"An investigation of presence and absence. Notice how a small area of light can carry the weight of the whole frame.",credit:"OBSCURA / PLATE 01"},
+  {title:"GEOMETRY & SPACE",category:"02 / ARCHITECTURAL STUDY",note:"A study of structure, proportion and negative space. Follow the edges and see how the frame creates direction.",credit:"OBSCURA / PLATE 02"},
+  {title:"MATERIAL & FORM",category:"03 / SURFACE STUDY",note:"Texture changes the way a subject is read. Look for the shift between reflection, shadow and the surface itself.",credit:"OBSCURA / PLATE 03"},
+  {title:"THE QUIET BALANCE",category:"04 / COMPOSITION STUDY",note:"A composition is held together as much by what is left empty as by what is placed inside the frame.",credit:"OBSCURA / PLATE 04"},
+  {title:"A ROOM BETWEEN",category:"05 / SPATIAL STUDY",note:"Architecture becomes an image through scale and perspective. Let the lines guide your eye toward the quieter details.",credit:"OBSCURA / PLATE 05"},
+  {title:"AFTER THE LIGHT",category:"06 / LIGHT STUDY",note:"The brightest point is only the beginning. Notice how the surrounding shadows shape the atmosphere of the photograph.",credit:"OBSCURA / PLATE 06"},
+  {title:"SURFACE / MEMORY",category:"07 / MATERIAL STUDY",note:"Marks, grain and imperfection give a surface its character. Read the image slowly, from broad tones to small details.",credit:"OBSCURA / PLATE 07"},
+  {title:"THE LAST FRAME",category:"08 / CLOSING STUDY",note:"The final plate brings the collection back to a single image. What remains is the way light, form and memory meet.",credit:"OBSCURA / PLATE 08"}
+ ];
+ let renderer,scene,camera,raf=0,visible=false,progress=0,lastCaption=-1,wallMat,floorMat,ceilingMat;
+ let sx=0,sy=0,downX=0,downY=0,pointerDown=false,artworks=[];
+ const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+ function configureTexture(texture,repeatX,repeatY,colorSpace=THREE.SRGBColorSpace){
+  texture.wrapS=THREE.RepeatWrapping;texture.wrapT=THREE.RepeatWrapping;
+  texture.repeat.set(repeatX,repeatY);texture.colorSpace=colorSpace;
+  texture.anisotropy=Math.min(4,renderer?.capabilities?.getMaxAnisotropy?.()||4);
+  texture.needsUpdate=true;return texture;
+ }
  function monochromeTexture(source){
-  const image=source.image;
-  const scale=Math.min(1,1100/Math.max(image.width,image.height));
+  const image=source.image,scale=Math.min(1,1200/Math.max(image.width,image.height));
   const surface=document.createElement("canvas");
-  surface.width=Math.max(1,Math.round(image.width*scale));
-  surface.height=Math.max(1,Math.round(image.height*scale));
+  surface.width=Math.max(1,Math.round(image.width*scale));surface.height=Math.max(1,Math.round(image.height*scale));
   const context=surface.getContext("2d",{willReadFrequently:true});
   context.drawImage(image,0,0,surface.width,surface.height);
-  const pixels=context.getImageData(0,0,surface.width,surface.height);
-  const data=pixels.data;
-  for(let i=0;i<data.length;i+=4){
-   const luminance=Math.round(data[i]*.2126+data[i+1]*.7152+data[i+2]*.0722);
-   data[i]=data[i+1]=data[i+2]=luminance;
-  }
+  const pixels=context.getImageData(0,0,surface.width,surface.height),data=pixels.data;
+  for(let i=0;i<data.length;i+=4){const y=Math.round(data[i]*.2126+data[i+1]*.7152+data[i+2]*.0722);data[i]=data[i+1]=data[i+2]=y;}
   context.putImageData(pixels,0,0);
-  const texture=new THREE.CanvasTexture(surface);
-  texture.colorSpace=THREE.SRGBColorSpace;
-  texture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
-  return texture;
+  const texture=new THREE.CanvasTexture(surface);texture.colorSpace=THREE.SRGBColorSpace;
+  texture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());return texture;
  }
  function artwork(texture,side,z,index){
   const material=new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide,toneMapped:false});
-  const plane=new THREE.Mesh(new THREE.PlaneGeometry(4.25,4.95),material);
-  plane.position.set(side*9.46,.05,z);
-  plane.rotation.y=side<0?Math.PI/2:-Math.PI/2;
-  plane.userData.workIndex=index;
-  scene.add(plane);
+  const plane=new THREE.Mesh(new THREE.PlaneGeometry(4.3,5.05),material);
+  plane.position.set(side*9.455,.12,z);plane.rotation.y=side<0?Math.PI/2:-Math.PI/2;
+  plane.userData.workIndex=index;scene.add(plane);artworks.push(plane);
+  const spot=new THREE.SpotLight(0xfff8ed,3.1,15,.43,.78,1.4);
+  spot.position.set(side*6.4,4.35,z+2.1);
+  const target=new THREE.Object3D();target.position.set(side*9.38,.05,z);scene.add(target);
+  spot.target=target;spot.castShadow=false;scene.add(spot);
+ }
+ function applySurface(url,materials,repeatX,repeatY,bumpScale,roughnessMap=false){
+  const loader=new THREE.TextureLoader();
+  loader.load(url,source=>{
+   try{
+    const map=configureTexture(source,repeatX,repeatY,THREE.SRGBColorSpace);
+    materials.forEach(material=>{
+     material.map=map;
+     const bump=map.clone();bump.colorSpace=THREE.NoColorSpace;bump.needsUpdate=true;
+     material.bumpMap=bump;material.bumpScale=bumpScale;
+     if(roughnessMap){material.roughnessMap=bump.clone();material.roughness=.34;}
+     material.needsUpdate=true;
+    });
+    if(reduced){renderer.render(scene,camera);}else start();
+   }catch(error){console.warn("Gallery surface texture could not be applied:",url,error);}
+  },undefined,error=>console.warn("Gallery surface photograph unavailable:",url,error));
  }
  function buildRoom(){
-  const wall=new THREE.MeshStandardMaterial({color:0x777777,roughness:.96,metalness:0});
-  const floorMat=new THREE.MeshStandardMaterial({color:0x3a3a3a,roughness:.9,metalness:.02});
-  const ceilingMat=new THREE.MeshStandardMaterial({color:0x4b4b4b,roughness:1,metalness:0});
+  wallMat=new THREE.MeshStandardMaterial({color:0xbab5aa,roughness:.94,metalness:0});
+  floorMat=new THREE.MeshStandardMaterial({color:0xb1ada4,roughness:.34,metalness:.035});
+  ceilingMat=new THREE.MeshStandardMaterial({color:0xd2cdc3,roughness:.96,metalness:0});
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(19,92),floorMat);
-  floor.rotation.x=-Math.PI/2;floor.position.set(0,-5.5,-34);scene.add(floor);
+  floor.rotation.x=-Math.PI/2;floor.position.set(0,-5.5,-34);floor.receiveShadow=true;scene.add(floor);
   const ceiling=new THREE.Mesh(new THREE.PlaneGeometry(19,92),ceilingMat);
   ceiling.rotation.x=Math.PI/2;ceiling.position.set(0,5.5,-34);scene.add(ceiling);
-  const left=new THREE.Mesh(new THREE.PlaneGeometry(92,11),wall);
-  left.rotation.y=Math.PI/2;left.position.set(-9.5,0,-34);scene.add(left);
-  const right=new THREE.Mesh(new THREE.PlaneGeometry(92,11),wall);
-  right.rotation.y=-Math.PI/2;right.position.set(9.5,0,-34);scene.add(right);
-  const end=new THREE.Mesh(new THREE.PlaneGeometry(19,11),wall);
-  end.position.set(0,0,-80);scene.add(end);
+  const left=new THREE.Mesh(new THREE.PlaneGeometry(92,11),wallMat);
+  left.rotation.y=Math.PI/2;left.position.set(-9.5,0,-34);left.receiveShadow=true;scene.add(left);
+  const right=new THREE.Mesh(new THREE.PlaneGeometry(92,11),wallMat);
+  right.rotation.y=-Math.PI/2;right.position.set(9.5,0,-34);right.receiveShadow=true;scene.add(right);
+  const end=new THREE.Mesh(new THREE.PlaneGeometry(19,11),wallMat);end.position.set(0,0,-80);scene.add(end);
+  applySurface("/media/20.webp",[wallMat,ceilingMat],14,2.8,.075,false);
+  applySurface("/media/21.webp",[floorMat],4.5,19,.028,true);
+  const ambient=new THREE.HemisphereLight(0xf4f0e7,0x4c4944,1.12);scene.add(ambient);
+  const key=new THREE.DirectionalLight(0xfff5e9,.9);key.position.set(-5,8,5);scene.add(key);
+  const fill=new THREE.DirectionalLight(0xb8b9bb,.3);fill.position.set(6,3,-42);scene.add(fill);
+  for(let i=0;i<6;i++){
+   const z=-8-i*13,wash=new THREE.SpotLight(0xfff4e4,1.15,25,.62,.8,1.2);
+   wash.position.set(0,5.05,z+2);const target=new THREE.Object3D();target.position.set(0,-4.4,z-2);
+   wash.target=target;scene.add(target,wash);
+  }
  }
  function updateCaption(){
-  const idx=Math.min(7,Math.floor(progress*8));
-  if(idx===lastCaption)return;lastCaption=idx;
-  caption.innerHTML="<span>"+String(idx+1).padStart(2,"0")+" / 08</span><strong>"+works[idx][0]+"</strong><i>"+works[idx][1]+"</i>";
+  const idx=Math.min(7,Math.floor(progress*8));if(idx===lastCaption)return;lastCaption=idx;
+  caption.innerHTML="<span>"+String(idx+1).padStart(2,"0")+" / 08</span><strong>"+works[idx].title+"</strong><i>"+works[idx].category.split(" / ")[1]+"</i>";
  }
  function update(){
-  if(!camera)return;
-  const targetZ=12-progress*88;
-  camera.position.x+=(sx*(coarse?.28:.72)-camera.position.x)*.075;
-  camera.position.y+=(sy*(coarse?.18:.42)-camera.position.y)*.075;
+  if(!camera)return;const targetZ=12-progress*88;
+  camera.position.x+=(sx*(coarse?.24:.55)-camera.position.x)*.075;
+  camera.position.y+=(sy*(coarse?.16:.3)-camera.position.y)*.075;
   camera.position.z+=(targetZ-camera.position.z)*.12;
-  camera.lookAt(sx*(coarse?.16:.35),sy*(coarse?.1:.22),camera.position.z-16);
-  updateCaption();
+  camera.lookAt(sx*(coarse?.12:.26),sy*(coarse?.08:.17),camera.position.z-16);
+  progressFill.style.transform="scaleX("+progress.toFixed(4)+")";updateCaption();
  }
  function draw(){raf=0;if(!visible||!renderer)return;update();renderer.render(scene,camera);raf=requestAnimationFrame(draw);}
  function start(){if(!reduced&&visible&&renderer&&!raf)raf=requestAnimationFrame(draw);}
  function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}}
  function resize(){
-  if(!renderer||!camera)return;
-  const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);
+  if(!renderer||!camera)return;const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);
   renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.72:1.05));
-  camera.aspect=w/h;camera.updateProjectionMatrix();
-  if(reduced){update();renderer.render(scene,camera);}
+  camera.aspect=w/h;camera.updateProjectionMatrix();if(reduced){update();renderer.render(scene,camera);}
+ }
+ function openArtwork(index,x,y){
+  const item=works[index];if(!item)return;
+  modalImage.src=urls[index];modalImage.alt=item.title+" — monochrome photographic study";
+  modalIndex.textContent="PLATE "+String(index+1).padStart(2,"0")+" / 08";
+  modalTitle.textContent=item.title;modalCategory.textContent=item.category;
+  modalDescription.textContent=item.note;modalCredit.textContent=item.credit;
+  modal.classList.add("is-open");modal.setAttribute("aria-hidden","false");document.body.classList.add("art-modal-open");
+  const rect=dialog.getBoundingClientRect();
+  dialog.style.transformOrigin=clamp(x-rect.left,0,rect.width)+"px "+clamp(y-rect.top,0,rect.height)+"px";
+  if(!reduced&&window.gsap){
+   gsap.killTweensOf([modalBackdrop,dialog]);
+   gsap.fromTo(modalBackdrop,{autoAlpha:0},{autoAlpha:1,duration:.34,ease:"power2.out"});
+   gsap.fromTo(dialog,{autoAlpha:0,scale:.13,filter:"blur(8px)"},{autoAlpha:1,scale:1,filter:"blur(0px)",duration:.7,ease:"power4.out"});
+  }else{modalBackdrop.style.opacity="1";dialog.style.opacity="1";dialog.style.transform="none";}
+  closeButton.focus({preventScroll:true});
+ }
+ function closeArtwork(){
+  if(!modal.classList.contains("is-open"))return;
+  const finish=()=>{modal.classList.remove("is-open");modal.setAttribute("aria-hidden","true");document.body.classList.remove("art-modal-open");modalBackdrop.style.opacity="";dialog.style.opacity="";dialog.style.transform="";};
+  if(!reduced&&window.gsap){
+   gsap.killTweensOf([modalBackdrop,dialog]);
+   gsap.to(dialog,{autoAlpha:0,scale:.93,filter:"blur(5px)",duration:.22,ease:"power2.in"});
+   gsap.to(modalBackdrop,{autoAlpha:0,duration:.25,ease:"power1.in",onComplete:finish});
+  }else finish();
+ }
+ function pickArtwork(event){
+  if(!renderer||!camera||modal.classList.contains("is-open"))return;
+  const rect=canvas.getBoundingClientRect();
+  pointer.set(((event.clientX-rect.left)/rect.width)*2-1,-((event.clientY-rect.top)/rect.height)*2+1);
+  raycaster.setFromCamera(pointer,camera);
+  const hit=raycaster.intersectObjects(artworks,false)[0];
+  if(hit)openArtwork(hit.object.userData.workIndex,event.clientX,event.clientY);
  }
  async function init(){
   try{
    renderer=new THREE.WebGLRenderer({canvas,alpha:false,antialias:!coarse,powerPreference:"low-power"});
-   renderer.outputColorSpace=THREE.SRGBColorSpace;
-   renderer.setClearColor(0x242424,1);
-   scene=new THREE.Scene();scene.background=new THREE.Color(0x242424);
-   camera=new THREE.PerspectiveCamera(coarse?54:48,stage.clientWidth/stage.clientHeight,.1,140);
-   camera.position.set(0,0,12);
-   scene.add(new THREE.HemisphereLight(0xffffff,0x444444,1.65));
-   const light=new THREE.DirectionalLight(0xffffff,1.15);light.position.set(-3,8,7);scene.add(light);
-   buildRoom();
-   resize();update();renderer.render(scene,camera);
-   if(!reduced&&visible)start();
-   // Render the room first. Each photograph is added independently as soon as it arrives.
+   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.72:1.05));
+   renderer.setSize(Math.max(1,stage.clientWidth),Math.max(1,stage.clientHeight),false);
+   renderer.setClearColor(0x2a2926,1);
+   scene=new THREE.Scene();scene.background=new THREE.Color(0x2a2926);scene.fog=new THREE.Fog(0x2a2926,62,128);
+   camera=new THREE.PerspectiveCamera(coarse?53:47,stage.clientWidth/stage.clientHeight,.1,140);camera.position.set(0,0,12);
+   buildRoom();resize();update();renderer.render(scene,camera);if(!reduced&&visible)start();
    const loader=new THREE.TextureLoader();
    urls.forEach((url,i)=>loader.load(url,texture=>{
-    try{
-     texture.colorSpace=THREE.SRGBColorSpace;
-     artwork(monochromeTexture(texture),i%2===0?-1:1,-9-Math.floor(i/2)*17.5,i);
-     if(reduced){update();renderer.render(scene,camera);}
-     else start();
-    }catch(error){console.warn("Gallery artwork could not be prepared:",url,error);}
-   },undefined,error=>console.warn("Gallery photograph unavailable:",url,error)));
+    try{texture.colorSpace=THREE.SRGBColorSpace;artwork(monochromeTexture(texture),i%2===0?-1:1,-8.5-i*9.45,i);if(reduced)renderer.render(scene,camera);else start();}
+    catch(error){console.warn("Artwork preparation failed:",url,error);}
+   },undefined,error=>console.warn("Gallery artwork unavailable:",url,error)));
   }catch(error){console.error("OBSCURA gallery failed to initialise",error);canvas.style.display="none";}
  }
- const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)start();else stop();},{threshold:.01});
- observer.observe(stage);
- stage.addEventListener("pointermove",e=>{
-  const r=stage.getBoundingClientRect();
-  px=clamp((e.clientX-r.left)/r.width*2-1,-1,1);
-  py=clamp((e.clientY-r.top)/r.height*2-1,-1,1);
-  sx=px;sy=-py;
-  if(reduced){update();renderer?.render(scene,camera);}
- },{passive:true});
- stage.addEventListener("pointerleave",()=>{px=py=sx=sy=0;},{passive:true});
- window.addEventListener("scroll",()=>{
-  const r=document.querySelector(".portal-track").getBoundingClientRect();
-  const span=Math.max(1,r.height-stage.clientHeight);
-  progress=clamp(-r.top/span,0,1);
-  if(reduced&&renderer){update();renderer.render(scene,camera);}
-  else start();
- },{passive:true});
- window.addEventListener("resize",resize,{passive:true});
- document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start();});
+ const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)start();else stop();},{threshold:.01});observer.observe(stage);
+ stage.addEventListener("pointermove",event=>{const r=stage.getBoundingClientRect();sx=clamp((event.clientX-r.left)/r.width*2-1,-1,1);sy=clamp((event.clientY-r.top)/r.height*2-1,-1,1);if(reduced){update();renderer?.render(scene,camera);}},{passive:true});
+ stage.addEventListener("pointerleave",()=>{sx=sy=0;},{passive:true});
+ canvas.addEventListener("pointerdown",event=>{pointerDown=true;downX=event.clientX;downY=event.clientY;},{passive:true});
+ canvas.addEventListener("pointerup",event=>{if(!pointerDown)return;pointerDown=false;if(Math.hypot(event.clientX-downX,event.clientY-downY)>9)return;pickArtwork(event);},{passive:true});
+ canvas.addEventListener("pointercancel",()=>{pointerDown=false;},{passive:true});
+ const galleryTrack=document.querySelector(".portal-track");
+ window.addEventListener("scroll",()=>{const r=galleryTrack.getBoundingClientRect(),span=Math.max(1,r.height-stage.clientHeight);progress=clamp(-r.top/span,0,1);if(reduced&&renderer){update();renderer.render(scene,camera);}else start();},{passive:true});
+ window.addEventListener("resize",resize,{passive:true});document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start();});
+ closeButton.addEventListener("click",closeArtwork);modalBackdrop.addEventListener("click",closeArtwork);
+ document.addEventListener("keydown",event=>{if(event.key==="Escape")closeArtwork();});
  init();
-})();
+})(); 
+
 /* Restored optical refraction lens: renderer, pointer state and lifecycle. */
 (()=>{
  const host=document.getElementById("material-study"),materialCanvas=document.getElementById("material-canvas"),crosshair=document.getElementById("material-crosshair");
