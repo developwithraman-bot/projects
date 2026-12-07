@@ -185,6 +185,8 @@
       pointer-events:none; will-change:opacity,transform,filter;
     }
     #photo-incoming { opacity:0; }
+    body[data-render-mode="solid"] #photo-state { opacity:1 !important; }
+    body[data-render-mode="solid"] #particles { opacity:0 !important; }
     #image-world::before {
       content:""; position:absolute; z-index:0; inset:5% 4%;
       background:radial-gradient(ellipse at 50% 52%, rgba(255,255,255,.055) 0%, var(--accent-soft) 36%, transparent 76%);
@@ -896,7 +898,7 @@
         <span class="particle-stat-unit">PARTICLES GENERATED</span>
       </div>
       <div id="image-world">
-        <img id="photo-state" alt="" decoding="async" draggable="false">
+        <img id="photo-state" src="https://raw.githubusercontent.com/developwithraman-bot/projects/main/ElevenLabs_image_seedream-5-5_make%20her%20wear%20w_2026-12-07T16_47_02.png" alt="" decoding="async" draggable="false">
         <img id="photo-incoming" alt="" decoding="async" draggable="false">
         <div class="chapter-copy" data-chapter="0">
           <div class="chapter-kicker">01 / DRIVER ARCHITECTURE</div>
@@ -1264,8 +1266,8 @@
           uImageProgress: { value: 0 },
           uZoom: { value: 1 },
           uGestureZoom: { value: 1 },
-          uParticleMorph: { value: 1 },
-          uSolidMode: { value: 0 },
+          uParticleMorph: { value: 0 },
+          uSolidMode: { value: 1 },
           uPortal: { value: 1 },
           uFocusX: { value: 0.5 },
           uFocusY: { value: 0.5 },
