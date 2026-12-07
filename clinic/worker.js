@@ -138,7 +138,7 @@ async function adminApi(req,env,url){
    await audit(env,admin,"record_updated","appointment",id,status)
   }else{
    const status=clean(d.status,20);if(!["new","in_progress","resolved"].includes(status))return json({error:"Invalid enquiry status."},400);
-   const result=await env.DB.prepare("UPDATE enquiries SET status=?,staff_note=?,updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(status,note,id).run();
+   const result=await env.DB.prepare("UPDATE enquiries SET status=?,staff_note=?,updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(status,sealedNote,id).run();
    if(!result.meta?.changes)return json({error:"Enquiry not found."},404);
    await audit(env,admin,"record_updated","enquiry",id,status)
   }
