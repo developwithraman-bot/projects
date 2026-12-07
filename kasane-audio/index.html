@@ -1172,10 +1172,10 @@
     try { history.scrollRestoration = "manual"; window.scrollTo(0, 0); } catch {}
 
     const imagePaths = [
-      "/media/01-over-ear-headphones.png",
-      "/media/02-wired-in-ear.png",
-      "/media/03-red-speaker-system.png",
-      "/media/04-exploded-driver.png"
+      "https://raw.githubusercontent.com/developwithraman-bot/projects/main/ElevenLabs_image_seedream-5-5_make%20her%20wear%20h_2026-12-07T16_45_32.png",
+      "https://raw.githubusercontent.com/developwithraman-bot/projects/main/ElevenLabs_image_seedream-5-5_make%20her%20wear%20w_2026-12-07T16_47_02.png",
+      "https://raw.githubusercontent.com/developwithraman-bot/projects/main/ElevenLabs_image_seedream-5-5_make%20make%20him%20h_2026-12-07T16_50_35.png",
+      "https://raw.githubusercontent.com/developwithraman-bot/projects/main/ElevenLabs_image_seedream-5-5_make%20make%20into%20_2026-12-07T16_49_24.png"
     ];
 
     const canvas = document.querySelector("#particles");
@@ -1527,6 +1527,37 @@
             resolve(texture);
           }, undefined, reject);
         })));
+
+        // Sample each source image once and derive its editorial accent from
+        // its dominant chromatic pixels. If a browser blocks canvas sampling,
+        // retain a restrained per-image fallback rather than failing the scene.
+        const imageAccentFallbacks = ["#91a8bd", "#8ba9b5", "#c87959", "#aeb8c4"];
+        const imageAccentColors = textures.map((texture, index) => {
+          try {
+            const source = texture.image;
+            const sample = document.createElement("canvas");
+            sample.width = 36;
+            sample.height = 36;
+            const context = sample.getContext("2d", { willReadFrequently:true });
+            context.drawImage(source, 0, 0, 36, 36);
+            const pixels = context.getImageData(0, 0, 36, 36).data;
+            const buckets = new Map();
+            for (let i = 0; i < pixels.length; i += 16) {
+              const red = pixels[i], green = pixels[i + 1], blue = pixels[i + 2];
+              const max = Math.max(red, green, blue), min = Math.min(red, green, blue);
+              const saturation = max === 0 ? 0 : (max - min) / max;
+              if (max < 42 || (max > 238 && saturation < 0.16) || saturation < 0.18) continue;
+              const key = [red >> 4, green >> 4, blue >> 4].join(",");
+              buckets.set(key, (buckets.get(key) || 0) + saturation);
+            }
+            const winner = [...buckets.entries()].sort((a,b) => b[1] - a[1])[0];
+            if (!winner) return imageAccentFallbacks[index];
+            const rgb = winner[0].split(",").map((value) => Math.min(255, (Number(value) * 16) + 8));
+            return "#" + rgb.map((value) => value.toString(16).padStart(2,"0")).join("");
+          } catch {
+            return imageAccentFallbacks[index];
+          }
+        });
 
         [uniforms.uTex0, uniforms.uTex1, uniforms.uTex2, uniforms.uTex3].forEach((uniform, index) => {
           uniform.value = textures[index];
@@ -2200,12 +2231,7 @@
           });
           const chapterNumber = document.querySelector("#chapter-number");
           const progressFill = document.querySelector("#chapter-progress-fill");
-          const chapterPaletteColors = [
-            new THREE.Color("#287DFA"),
-            new THREE.Color("#55BDEB"),
-            new THREE.Color("#E65A32"),
-            new THREE.Color("#AEB8C4")
-          ];
+          const chapterPaletteColors = imageAccentColors.map((color) => new THREE.Color(color));
           const mixedChapterColor = new THREE.Color();
           const editorialWorldElement = document.querySelector(".editorial-world");
           let lastChapterAccent = "";
@@ -2259,10 +2285,10 @@
             });
           }
           const archiveWorks = [
-            { title:"Over-Ear Listening", jp:"密閉型 · 装着感", meta:"01 / BLUE — OVER-EAR", copy:"A closed-back headphone surrounds the ear with a soft physical boundary. The headband supports the cups, while the cushions form a comfortable seal. Together, fit and enclosure influence isolation, bass consistency and long-session comfort." },
-            { title:"Wired In-Ear Listening", jp:"有線 · 小型ドライバー", meta:"02 / CYAN — IN-EAR", copy:"A miniature driver sits inside a compact earpiece and converts the incoming signal into diaphragm movement close to the ear canal. The cable carries the signal from the source and includes strain relief to protect the connection." },
-            { title:"The Loudspeaker System", jp:"スピーカー · ウーファー", meta:"03 / RED — SPEAKER SYSTEM", copy:"A loudspeaker driver turns electrical energy into air movement. The woofer handles lower frequencies with a larger cone and suspension, creating bass weight and physical presence. Different driver sizes can be combined to cover a wider frequency range." },
-            { title:"Inside the Driver", jp:"内部構造 · 磁気回路", meta:"04 / GRAPHITE — DRIVER STUDY", copy:"The exploded assembly reveals the moving diaphragm and surround, voice coil, magnetic circuit and structural frame. The magnet concentrates flux in a narrow gap, the voice coil converts current into force, and the suspension keeps diaphragm movement controlled." }
+            { title:"Sound, worn close", jp:"装着 · 音の輪郭", meta:"01 / FORM — OVER-EAR", copy:"A listening object becomes part of the silhouette. The over-ear form surrounds the listener without losing its sense of proportion: a cushioned seal, a supported headband and a controlled acoustic space, designed to stay comfortable beyond the first track." },
+            { title:"A smaller acoustic form", jp:"小型 · 有線設計", meta:"02 / DETAIL — IN-EAR", copy:"Compact does not mean simple. A miniature transducer brings the signal close to the ear, while the housing, nozzle and cable connection each play a role in fit, isolation and reliable everyday listening." },
+            { title:"Sound enters the room", jp:"空間 · スピーカー", meta:"03 / SPACE — LOUDSPEAKER", copy:"A loudspeaker gives sound a physical presence in the room. Its driver moves air through a carefully controlled diaphragm, translating electrical energy into low-frequency weight, vocal detail and the space between notes." },
+            { title:"The driver, resolved", jp:"磁気回路 · 振動板", meta:"04 / MECHANISM — DRIVER", copy:"At the centre of every transducer is a precise mechanical exchange: current passes through the voice coil, the magnetic gap produces force, and the diaphragm moves air. The suspension keeps that movement stable and repeatable." }
           ];
           let activeChapter = 0;
           const archivePanel = document.querySelector("#archive-panel");
