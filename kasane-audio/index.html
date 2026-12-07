@@ -16,7 +16,7 @@
   <style>
     :root {
       color-scheme:dark; background:#000;
-      --brand-spectrum:linear-gradient(112deg,#91a8bd 0%,var(--accent) 22%,#8aa4bb 42%,#7896b4 68%,#aebdca 100%);
+      --brand-spectrum:linear-gradient(112deg,#91a8bd 0%,var(--accent) 22%,#d5a06b 42%,#e0784d 68%,#aebdca 100%);
       transition:background-color 520ms cubic-bezier(.22,1,.36,1);
     }
     * { box-sizing: border-box; }
@@ -94,7 +94,7 @@
     }
     body[data-theme="light"] {
       color-scheme:light;
-      --brand-spectrum:linear-gradient(112deg,#577c9b 0%,var(--accent) 22%,#7898b4 42%,#6f91aa 68%,#778e9f 100%);
+      --brand-spectrum:linear-gradient(112deg,#577c9b 0%,var(--accent) 22%,#b77b3e 42%,#c65e3d 68%,#778e9f 100%);
       --paper:#191b1f;
       --paper-97:rgba(25,27,31,.97); --paper-92:rgba(25,27,31,.92);
       --paper-70:rgba(25,27,31,.70); --paper-72:rgba(25,27,31,.72); --paper-68:rgba(25,27,31,.68);
@@ -110,7 +110,7 @@
     #experience { perspective: 1400px; }
     #particles { z-index: 1; }
     .editorial-world {
-      position: absolute; inset: 0; z-index: 6; pointer-events: none;
+      position: absolute; inset: 0; z-index: 4; pointer-events: none;
       color: var(--paper); overflow: hidden; perspective: 1400px;
       --accent: #91a8bd; --accent-soft: rgba(145,168,189,.18);
     }
@@ -180,12 +180,12 @@
     }
     #image-world {
       position:absolute; left:50%; top:50%; width: min(88vw, 78vh * 1.67); height:auto;
-      aspect-ratio: 3.05 / 1.83; z-index:2; pointer-events:none; overflow:visible;
+      aspect-ratio: 3.05 / 1.83; z-index:5; pointer-events:none; overflow:visible;
       transform-style:preserve-3d; translate:-50% -50%; will-change:transform;
     }
     #photo-state,#photo-incoming {
       position:absolute; inset:0; z-index:1; display:block; width:100%; height:100%;
-      object-fit:contain; opacity:0; filter:none; transform:translateZ(-48px) scale(1.006);
+      object-fit:contain; opacity:0; filter:none; transform:translateZ(18px) scale(1.006);
       transform-style:preserve-3d; backface-visibility:hidden;
       pointer-events:none; will-change:opacity,transform,filter;
     }
@@ -222,7 +222,7 @@
     }
     .chapter-copy {
       position:absolute; left:4.5%; bottom:7%; width:min(42%,430px); min-width:0;
-      opacity:0; position:absolute; z-index:12; transform:translate3d(0,0,42px); transform-style:preserve-3d;
+      opacity:0; transform:none; transform-style:flat;
       will-change:opacity; color:var(--paper);
     }
     /* Chapter four is a wide landscape study; keep the image dominant and copy in its left-side negative space. */
@@ -366,8 +366,8 @@
       font:300 11px/1.85 var(--sans); letter-spacing:.015em;
     }
     .world-whisper,.world-kanji,.world-coordinate,.world-poem {
-      position:absolute; z-index:11; color:var(--paper-68); pointer-events:none;
-      text-shadow:0 0 24px var(--accent-soft); transform:translate3d(0,0,34px); transform-style:preserve-3d;
+      position:absolute; color:var(--paper-68); pointer-events:none;
+      text-shadow:0 0 24px var(--accent-soft); transform-style:preserve-3d;
     }
     .world-whisper { right:5%; top:13%; width:27%; text-align:right; font:400 10px/1.8 var(--sans); letter-spacing:.025em; }
     .world-whisper strong { display:block; color:var(--accent); font:400 clamp(17px,2vw,25px)/1.7 var(--jp); letter-spacing:.18em; }
@@ -428,43 +428,14 @@
     .explore-controls #recenter-view:hover { opacity:1; transform:rotate(-35deg); }
     .explore-controls #recenter-view { transition:color 320ms ease,opacity 320ms ease,transform 420ms cubic-bezier(.22,1,.36,1); }
     #zoom-readout { min-width:40px; text-align:center; color:var(--paper-58); font:8px/1 var(--mono); letter-spacing:.08em; }
-    .mode-switch-dock {
-      position:absolute; z-index:24; top:clamp(18px,3.2vh,32px); left:50%;
-      transform:translateX(-50%); display:flex; flex-direction:column; align-items:center;
-      gap:9px; pointer-events:auto; isolation:isolate;
-    }
-    .mode-switch-label {
-      color:var(--paper-48); font:7px/1 var(--mono); letter-spacing:.28em;
-      text-transform:uppercase; white-space:nowrap;
-    }
-    .mode-toggle {
-      display:flex; align-items:center; gap:5px; padding:5px;
-      border:1px solid var(--paper-18); border-radius:999px;
-      background:rgba(8,8,8,.56); backdrop-filter:blur(18px);
-      -webkit-backdrop-filter:blur(18px);
-      box-shadow:0 8px 34px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.06);
-    }
+        .mode-toggle { display:flex; align-items:center; gap:9px; padding:0; border:0; background:transparent; }
     .mode-toggle button {
-      position:relative; display:flex; align-items:center; justify-content:center; gap:9px;
-      min-width:124px; height:42px; padding:0 18px; cursor:pointer;
-      border:1px solid transparent; border-radius:999px;
-      color:var(--paper-58); background:transparent;
-      font:9px/1 var(--mono); letter-spacing:.16em; opacity:.82;
-      transition:color 260ms ease,background 260ms ease,border-color 260ms ease,box-shadow 260ms ease,transform 260ms ease,opacity 260ms ease;
+      min-width:0; height:29px; padding:0 2px; cursor:pointer; border:0; border-radius:0;
+      background:transparent; color:var(--paper-42);
+      font:8px/1 var(--mono); letter-spacing:.12em; opacity:.72;
+      transition:color 320ms ease,opacity 320ms ease;
     }
-    .mode-toggle button::before {
-      content:""; width:6px; height:6px; flex:0 0 6px; border-radius:50%;
-      background:currentColor; opacity:.65; box-shadow:0 0 0 3px rgba(255,255,255,.045);
-    }
-    .mode-toggle button:hover { opacity:1; color:var(--paper); transform:translateY(-1px); }
-    .mode-toggle button[aria-pressed="true"] {
-      color:var(--paper); opacity:1; border-color:var(--accent);
-      background:linear-gradient(135deg,var(--accent-soft),rgba(255,255,255,.055));
-      box-shadow:0 0 22px var(--accent-soft),inset 0 1px rgba(255,255,255,.12);
-    }
-    .mode-toggle button[aria-pressed="true"]::before {
-      background:var(--accent); box-shadow:0 0 10px var(--accent),0 0 0 4px var(--accent-soft);
-    }
+    .mode-toggle button[aria-pressed="true"] { color:var(--accent); opacity:1; background:transparent; box-shadow:none; }
     .mode-current {
       display:block; padding:7px 10px; color:var(--paper);
       font:8px/1 var(--mono); letter-spacing:.12em;
@@ -535,10 +506,7 @@
       .explore-controls .zoom-symbol { min-width:34px; font-size:18px; }
       .explore-controls #recenter-view { min-width:34px; font-size:17px; }
       #zoom-readout { min-width:35px; }
-      .mode-switch-dock { top:calc(12px + env(safe-area-inset-top)); gap:7px; }
-      .mode-switch-label { font-size:6px; letter-spacing:.22em; }
-      .mode-toggle { gap:3px; padding:4px; }
-      .mode-toggle button { min-width:112px; height:38px; padding:0 13px; font-size:8px; }
+      .mode-toggle button { min-width:51px; height:28px; padding:0 6px; font-size:7px; }
       .tilt-toggle { height:34px; min-width:38px; }
       .scroll-hint { left:50%; bottom:calc(137px + env(safe-area-inset-bottom)); transform:translateX(-50%); gap:8px; font-size:6px; letter-spacing:.17em; }
       .chapter-progress { display:none !important; }
@@ -787,9 +755,8 @@
       .explore-controls .zoom-symbol { min-width:30px; font-size:17px; }
       .explore-controls #recenter-view { min-width:30px; font-size:16px; }
       #zoom-readout { min-width:33px; font-size:7px; }
-      .mode-switch-dock { top:calc(10px + env(safe-area-inset-top)); gap:6px; }
-      .mode-toggle { gap:2px; padding:3px; }
-      .mode-toggle button { min-width:94px; height:35px; padding:0 10px; font-size:7px; letter-spacing:.12em; }
+      .mode-toggle { gap:6px; }
+      .mode-toggle button { min-width:43px; height:25px; padding:0 4px; font-size:6px; }
       .tilt-toggle { height:30px; min-width:34px; }
       .scroll-hint { display:none !important; }
       .archive-panel {
@@ -927,208 +894,11 @@
       .jp-note-popover::after { inset:-5px; }
     }
 
-  
-    /* Single-row prism-glass island: convex lens surface, refracted backdrop,
-       cool spectral rim, bevel lighting and a deep optical shadow. */
-    .control-island {
-      position:absolute; z-index:24; top:9px; left:50%;
-      width:max-content; max-width:calc(100vw - 28px);
-      min-height:58px; padding:9px 19px;
-      display:flex; flex-direction:row; align-items:center; justify-content:center;
-      gap:11px; white-space:nowrap; overflow:visible;
-      transform:translateX(-50%);
-      color:var(--paper);
-      background:
-        radial-gradient(120% 180% at 50% -22%,rgba(244,250,255,.22),transparent 56%),
-        linear-gradient(180deg,rgba(158,190,216,.14),rgba(23,33,45,.40) 52%,rgba(8,14,21,.43));
-      background-color:rgba(10,17,25,.34);
-      border:1px solid rgba(221,238,250,.28);
-      border-radius:25px;
-      box-shadow:
-        0 18px 42px rgba(0,0,0,.34),
-        0 4px 12px rgba(18,40,59,.22),
-        inset 0 1px 0 rgba(255,255,255,.42),
-        inset 0 -1px 0 rgba(134,181,213,.30),
-        inset 0 -10px 24px rgba(82,133,169,.12);
-      -webkit-backdrop-filter:blur(15px) saturate(1.48) brightness(1.08);
-      backdrop-filter:blur(15px) saturate(1.48) brightness(1.08);
-      isolation:isolate; pointer-events:auto;
-    }
-    @supports (backdrop-filter:url(#prism-island-refraction)) {
-      .control-island {
-        -webkit-backdrop-filter:url(#prism-island-refraction) blur(15px) saturate(1.48) brightness(1.08);
-        backdrop-filter:url(#prism-island-refraction) blur(15px) saturate(1.48) brightness(1.08);
-      }
-    }
-    .control-island::before {
-      content:""; position:absolute; z-index:0; pointer-events:none;
-      inset:1px 12px auto; height:1px; border-radius:99px;
-      background:linear-gradient(90deg,transparent,rgba(255,255,255,.76) 16%,rgba(198,226,246,.68) 50%,rgba(255,255,255,.48) 84%,transparent);
-      filter:blur(.25px); opacity:.92;
-    }
-    .control-island::after {
-      content:""; position:absolute; z-index:2; inset:0; padding:1px;
-      border-radius:inherit; pointer-events:none; opacity:.9;
-      background:linear-gradient(112deg,
-        rgba(255,255,255,.58) 0%,
-        rgba(148,197,232,.28) 18%,
-        rgba(255,255,255,.055) 42%,
-        rgba(130,185,224,.42) 74%,
-        rgba(255,255,255,.34) 100%);
-      -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-      -webkit-mask-composite:xor;
-      mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-      mask-composite:exclude;
-    }
-    .island-mode-row,.island-subrow,.island-tools { display:contents; }
-    .control-island .mode-switch-dock {
-      position:relative; z-index:1; transform:none; display:flex; flex-direction:row;
-      align-items:center; justify-content:center; gap:9px; pointer-events:auto; flex:none;
-    }
-    .control-island .mode-switch-label { font-size:7px; letter-spacing:.17em; color:var(--paper-48); }
-    .control-island .mode-toggle {
-      position:relative; z-index:1; display:flex; align-items:center; padding:3px; gap:3px;
-      border-radius:999px; border-color:rgba(222,238,250,.22);
-      background:rgba(235,245,252,.075); flex:none;
-      box-shadow:inset 0 1px rgba(255,255,255,.18),0 2px 8px rgba(0,0,0,.12);
-      -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
-    }
-    .control-island .mode-toggle button {
-      min-width:96px; height:34px; padding:0 13px;
-      font-size:8px; letter-spacing:.12em;
-    }
-    .control-island .scene-rail {
-      position:relative; z-index:1; left:auto; bottom:auto; transform:none;
-      display:flex; align-items:center; justify-content:center; gap:2px;
-      pointer-events:auto; flex:none;
-    }
-    .control-island .scene-rail button {
-      min-width:29px; width:29px; height:29px; padding:0;
-      border:1px solid transparent; border-radius:50%;
-      color:var(--paper-58); opacity:.72; font-size:8px; background:transparent;
-      transition:color 240ms ease,background 240ms ease,border-color 240ms ease,opacity 240ms ease;
-    }
-    .control-island .scene-rail button[aria-current="step"] {
-      color:var(--accent); opacity:1; border-color:rgba(161,199,225,.28);
-      background:linear-gradient(145deg,rgba(174,211,236,.22),rgba(96,143,177,.12));
-      box-shadow:inset 0 1px rgba(255,255,255,.22),0 0 12px rgba(125,174,207,.12);
-    }
-    .island-divider { display:block; width:1px; height:22px; background:rgba(220,238,250,.20); flex:none; }
-    .control-island .explore-controls {
-      position:relative; z-index:1; left:auto; right:auto; bottom:auto; transform:none;
-      display:flex; align-items:center; justify-content:center; gap:1px;
-      padding:2px 4px; border:1px solid rgba(220,238,250,.19); border-radius:999px;
-      background:rgba(230,242,251,.055); pointer-events:auto; flex:none;
-      box-shadow:inset 0 1px rgba(255,255,255,.15),0 2px 7px rgba(0,0,0,.10);
-    }
-    .control-island .explore-controls button {
-      min-width:27px; height:28px; padding:0 5px; border-radius:999px;
-      color:var(--paper-70); font-size:8px; background:transparent;
-    }
-    .control-island .explore-controls .zoom-symbol { min-width:22px; font-size:16px; }
-    .control-island #zoom-readout { min-width:32px; text-align:center; font-size:7px; }
-    .control-island .theme-toggle,.control-island .tilt-toggle,.control-island .archive-toggle {
-      position:relative; z-index:1; top:auto; right:auto; bottom:auto; left:auto;
-      display:inline-flex; align-items:center; justify-content:center;
-      width:auto; min-width:31px; height:31px; padding:0 8px;
-      border:1px solid rgba(220,238,250,.2); border-radius:999px;
-      color:var(--paper-70); background:rgba(230,242,251,.055);
-      font:7px/1 var(--mono); letter-spacing:.08em; opacity:.9;
-      pointer-events:auto; flex:none;
-      box-shadow:inset 0 1px rgba(255,255,255,.15),0 2px 7px rgba(0,0,0,.10);
-      transition:color 240ms ease,border-color 240ms ease,background 240ms ease,opacity 240ms ease;
-    }
-    .control-island .theme-toggle { width:31px; min-width:31px; padding:0; font:17px/1 var(--sans); }
-    .control-island .tilt-toggle { display:none; }
-    .control-island .archive-toggle { white-space:nowrap; }
-    .control-island .archive-toggle span { margin-left:3px; color:var(--accent); }
-    .control-island .theme-toggle:hover,.control-island .tilt-toggle:hover,
-    .control-island .archive-toggle:hover,.control-island .explore-controls button:hover {
-      color:var(--paper); border-color:rgba(180,218,244,.58);
-      background:rgba(150,192,222,.14); opacity:1;
-    }
-    body[data-theme="light"] .control-island {
-      color:#191b1f;
-      background:
-        radial-gradient(120% 180% at 50% -22%,rgba(255,255,255,.84),transparent 56%),
-        linear-gradient(180deg,rgba(220,235,246,.58),rgba(196,215,230,.38) 52%,rgba(240,245,248,.52));
-      background-color:rgba(226,237,245,.48);
-      border-color:rgba(255,255,255,.72);
-      box-shadow:0 18px 42px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.88),inset 0 -1px 0 rgba(104,157,195,.24);
-    }
-    body[data-theme="light"] .control-island .mode-toggle,
-    body[data-theme="light"] .control-island .explore-controls,
-    body[data-theme="light"] .control-island .theme-toggle,
-    body[data-theme="light"] .control-island .tilt-toggle,
-    body[data-theme="light"] .control-island .archive-toggle {
-      border-color:rgba(49,76,98,.18); background:rgba(255,255,255,.24);
-    }
-    @media (max-width:1050px) {
-      .control-island { gap:8px; padding-inline:14px; }
-      .control-island .mode-switch-label { display:none; }
-      .control-island .mode-toggle button { min-width:86px; }
-      .control-island .scene-rail button { min-width:27px; width:27px; }
-      .control-island .archive-toggle { font-size:6px; padding-inline:7px; }
-    }
-    @media (max-width:700px) {
-      .control-island {
-        top:7px; width:calc(100vw - 10px); max-width:none;
-        min-height:0; padding:7px 5px; gap:3px;
-        border-radius:23px; justify-content:space-between;
-        overflow-x:auto; overflow-y:hidden; scrollbar-width:none;
-      }
-      .control-island::-webkit-scrollbar { display:none; }
-      .control-island .mode-switch-dock { gap:0; }
-      .control-island .mode-toggle { gap:2px; padding:2px; }
-      .control-island .mode-toggle button {
-        min-width:54px; height:29px; padding:0 5px;
-        font-size:6px; letter-spacing:.06em;
-      }
-      .control-island .scene-rail { gap:1px; }
-      .control-island .scene-rail button { min-width:22px; width:22px; height:25px; font-size:6px; }
-      .island-divider { display:none; }
-      .control-island .explore-controls { padding:1px 2px; gap:0; }
-      .control-island .explore-controls button { min-width:19px; height:25px; padding:0 2px; }
-      .control-island .explore-controls .zoom-symbol { min-width:17px; font-size:13px; }
-      .control-island #zoom-readout { min-width:25px; font-size:6px; }
-      .control-island .theme-toggle { width:25px; min-width:25px; height:27px; }
-      .control-island .archive-toggle { min-width:25px; height:27px; padding:0 6px; font-size:0; }
-      .control-island .archive-toggle span { margin:0; font-size:11px; }
-      .control-island .tilt-toggle { display:inline-flex; min-width:26px; height:27px; padding:0 5px; font-size:6px; }
-      .brand-lockup { top:72px !important; left:15px !important; }
-      .edition { display:none !important; }
-      .archive-panel { top:calc(104px + env(safe-area-inset-top)); bottom:auto; right:10px; }
-      .scene-rail::after { display:none; }
-    }
-    @media (max-width:380px) {
-      .control-island { gap:2px; padding-inline:4px; }
-      .control-island .mode-toggle button { min-width:49px; padding-inline:3px; font-size:5.5px; }
-      .control-island .scene-rail button { min-width:19px; width:19px; }
-      .control-island .explore-controls button { min-width:17px; }
-      .control-island .explore-controls .zoom-symbol { min-width:15px; }
-      .control-island #zoom-readout { display:none; }
-      .control-island .tilt-toggle { min-width:23px; padding-inline:3px; }
-      .control-island .theme-toggle { min-width:23px; width:23px; }
-      .control-island .archive-toggle { min-width:23px; padding-inline:4px; }
-    }
-    @media (prefers-reduced-motion:reduce) {
-      .control-island,.control-island * { transition:none !important; }
-    }
-
-</style>
+  </style>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"></script>
   </head>
 <body data-render-mode="solid">
-  <svg class="effect-definitions" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden">
-    <defs>
-      <filter id="prism-island-refraction" x="-8%" y="-18%" width="116%" height="136%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.035" numOctaves="1" seed="13" result="prismNoise"/>
-        <feDisplacementMap in="SourceGraphic" in2="prismNoise" scale="8" xChannelSelector="R" yChannelSelector="G" result="prismBend"/>
-        <feGaussianBlur in="prismBend" stdDeviation="0.18"/>
-      </filter>
-    </defs>
-  </svg>
   <div id="custom-cursor" aria-hidden="true"><span class="cursor-orbit"></span><span class="cursor-core"></span></div>
   <main id="experience" aria-label="KASANE personal audio and earphone collection">
     <canvas id="particles" aria-hidden="true"></canvas>
@@ -1136,37 +906,6 @@
     <div class="editorial-world" aria-label="KASANE interactive visual archive">
       <div class="brand-lockup"><span class="brand-mark" aria-label="ne">ね</span><span class="brand-name">KASA<span class="brand-colon">:</span><span class="brand-ne">NE</span> <span class="brand-sub">/ PERSONAL AUDIO</span></span></div>
       <div class="edition">KASANE AUDIO COLLECTION<span>FORM / FIT / LISTENING</span></div>
-      <section class="control-island" aria-label="KASANE experience controls">
-        <div class="island-mode-row">
-          <div class="mode-switch-dock" aria-label="Choose artwork view">
-            <span class="mode-switch-label">EXPLORE THE FORM</span>
-            <div class="mode-toggle" id="mode-toggle" role="group" aria-label="Artwork rendering mode">
-              <button id="mode-particles" type="button" aria-pressed="false">PARTICLES</button>
-              <button id="mode-solid" type="button" aria-pressed="true">SOLID</button>
-            </div>
-          </div>
-        </div>
-        <div class="island-subrow">
-          <nav class="scene-rail" id="scene-rail" aria-label="Select a KASANE product">
-            <button type="button" data-go-chapter="0" aria-label="Open artwork one" aria-current="step">01</button>
-            <button type="button" data-go-chapter="1" aria-label="Open artwork two">02</button>
-            <button type="button" data-go-chapter="2" aria-label="Open artwork three">03</button>
-            <button type="button" data-go-chapter="3" aria-label="Open artwork four">04</button>
-          </nav>
-          <span class="island-divider" aria-hidden="true"></span>
-          <div class="island-tools">
-            <div class="explore-controls" aria-label="Artwork controls">
-              <button class="zoom-symbol" id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
-              <span id="zoom-readout" aria-live="polite">1.0×</span>
-              <button class="zoom-symbol" id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
-              <button id="recenter-view" type="button" aria-label="Recenter artwork" title="Recenter artwork">↺</button>
-            </div>
-            <button class="tilt-toggle" id="tilt-toggle" type="button" aria-label="Enable phone motion perspective" aria-pressed="false" title="Phone motion perspective">TILT</button>
-            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">☼</button>
-            <button class="archive-toggle" id="archive-toggle" type="button" aria-expanded="false" aria-controls="archive-panel">FIELD NOTES <span aria-hidden="true">+</span></button>
-          </div>
-        </div>
-      </section>
       <div class="particle-stat" id="particle-stat" aria-label="Particle field count" aria-hidden="true">
         <span class="particle-stat-mark" aria-hidden="true"></span>
         <strong class="particle-stat-value" id="particle-count">—</strong>
@@ -1226,7 +965,25 @@
         <span class="chapter-index-total">04</span>
       </div>
       <div class="scroll-hint" aria-hidden="true"><span>SCROLL TO TRANSFORM</span></div>
-
+      <nav class="scene-rail" id="scene-rail" aria-label="Select a KASANE product">
+        <button type="button" data-go-chapter="0" aria-label="Open artwork one" aria-current="step">01</button>
+        <button type="button" data-go-chapter="1" aria-label="Open artwork two">02</button>
+        <button type="button" data-go-chapter="2" aria-label="Open artwork three">03</button>
+        <button type="button" data-go-chapter="3" aria-label="Open artwork four">04</button>
+      </nav>
+      <button class="archive-toggle" id="archive-toggle" type="button" aria-expanded="false" aria-controls="archive-panel">FIELD NOTES +</button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">☼</button>
+      <div class="explore-controls" aria-label="Artwork and appearance controls">
+        <button class="zoom-symbol" id="zoom-out" type="button" aria-label="Zoom out">−</button>
+        <span id="zoom-readout" aria-live="polite">1.0×</span>
+        <button class="zoom-symbol" id="zoom-in" type="button" aria-label="Zoom in">+</button>
+        <button id="recenter-view" type="button" aria-label="Recenter artwork" title="Recenter artwork">↺</button>
+        <div class="mode-toggle" id="mode-toggle" role="group" aria-label="Artwork rendering mode">
+          <button id="mode-particles" type="button" aria-pressed="false">PARTICLES</button>
+          <button id="mode-solid" type="button" aria-pressed="true">SOLID</button>
+        </div>
+        <button class="tilt-toggle" id="tilt-toggle" type="button" aria-label="Enable phone motion perspective" aria-pressed="false" title="Phone motion perspective">TILT</button>
+      </div>
       <aside class="archive-panel" id="archive-panel" role="dialog" aria-modal="false" aria-labelledby="archive-panel-title" aria-hidden="true" data-open="false">
         <div class="archive-panel-head"><span>KASANE / PRODUCT COLLECTION</span><button class="archive-close" id="archive-close" type="button" aria-label="Close field notes">×</button></div>
         <h2 id="archive-panel-title">KASANE / Product 01 — Driver Architecture</h2>
@@ -1420,7 +1177,7 @@
           powerPreference: "low-power"
         });
         const isMobile = matchMedia("(max-width: 700px), (pointer: coarse)").matches;
-        const pixelRatioCap = isMobile ? 0.78 : 1.1;
+        const pixelRatioCap = isMobile ? 0.84 : 1.25;
         const mobileTextureMaxEdge = 1024;
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelRatioCap));
         renderer.setClearColor(activeTheme === "light" ? 0xf2efe8 : 0x000000, 1);
@@ -1676,100 +1433,66 @@
         // Increase point sampling by roughly one third without an excessive mobile GPU load.
         // A small mobile density lift (~13% more vertices) keeps the field richer
         // without sacrificing the existing low pixel ratio and lightweight textures.
-        const grid = isMobile ? { x: 128, y: 78 } : { x: 270, y: 162 };
+        const grid = isMobile ? { x: 152, y: 92 } : { x: 316, y: 190 };
         const geometry = new THREE.PlaneGeometry(3.05, 1.83, grid.x, grid.y);
         const particleCount = geometry.attributes.position.count;
         if (particleStat && particleCountDisplay && particleCount > 0) {
-          // Report the actual geometry count; avoid a decorative interval that
-          // needlessly wakes the main thread while the scene is idle.
-          particleStat.setAttribute("aria-label", particleCount.toLocaleString("en-US") + " particles");
+          // This is an atmospheric live-meter treatment, not a literal vertex
+          // counter: the readout gently wanders inside the requested 55k–65k band.
+          particleStat.setAttribute("aria-label", "Live particle field meter, fluctuating between 55,000 and 65,000");
           particleStat.setAttribute("aria-hidden", "false");
-          particleCountDisplay.textContent = particleCount.toLocaleString("en-US");
           requestAnimationFrame(() => particleStat.classList.add("is-visible"));
+
+          let liveValue = 60000;
+          let meterDirection = 1;
+          const updateParticleCount = () => {
+            liveValue += meterDirection * 180;
+            if (liveValue >= 65000) {
+              liveValue = 65000;
+              meterDirection = -1;
+            } else if (liveValue <= 55000) {
+              liveValue = 55000;
+              meterDirection = 1;
+            }
+            particleCountDisplay.textContent = liveValue.toLocaleString("en-US");
+          };
+          // Start immediately. Browsers already throttle background timers,
+          // so a visibility gate here can leave the meter frozen in embedded
+          // or headless contexts that begin in the hidden state.
+          updateParticleCount();
+          window.setInterval(updateParticleCount, 520);
         }
         const particles = new THREE.Points(geometry, material);
         scene.add(particles);
 
         const loader = new THREE.TextureLoader();
-        const gradedPhotoUrls = [];
-        const smoothMask = (a, b, value) => {
-          const t = THREE.MathUtils.clamp((value - a) / (b - a), 0, 1);
-          return t * t * (3 - 2 * t);
-        };
-        function gradeWarmBackdrop(sourceImage) {
-          const sourceWidth = sourceImage.naturalWidth || sourceImage.width;
-          const sourceHeight = sourceImage.naturalHeight || sourceImage.height;
-          const maxEdge = isMobile ? mobileTextureMaxEdge : 1920;
-          const resizeScale = Math.min(1, maxEdge / Math.max(sourceWidth, sourceHeight));
-          const gradedCanvas = document.createElement("canvas");
-          gradedCanvas.width = Math.max(1, Math.round(sourceWidth * resizeScale));
-          gradedCanvas.height = Math.max(1, Math.round(sourceHeight * resizeScale));
-          const context = gradedCanvas.getContext("2d", { alpha:false, willReadFrequently:true });
-          if (!context) return gradedCanvas;
-          context.imageSmoothingEnabled = true;
-          context.imageSmoothingQuality = "high";
-          context.drawImage(sourceImage, 0, 0, gradedCanvas.width, gradedCanvas.height);
-
-          const pixels = context.getImageData(0, 0, gradedCanvas.width, gradedCanvas.height);
-          const data = pixels.data;
-          for (let i = 0; i < data.length; i += 4) {
-            const red = data[i] / 255;
-            const green = data[i + 1] / 255;
-            const blue = data[i + 2] / 255;
-            const maximum = Math.max(red, green, blue);
-            const minimum = Math.min(red, green, blue);
-            const chroma = maximum - minimum;
-            if (chroma < 0.025 || maximum < 0.12) continue;
-
-            let hue = 0;
-            if (chroma > 0) {
-              if (maximum === red) hue = 60 * (((green - blue) / chroma) % 6);
-              else if (maximum === green) hue = 60 * ((blue - red) / chroma + 2);
-              else hue = 60 * ((red - green) / chroma + 4);
-              if (hue < 0) hue += 360;
+        const textures = await Promise.all(imagePaths.map((path) => new Promise((resolve, reject) => {
+          loader.load(path, (texture) => {
+            texture.colorSpace = THREE.SRGBColorSpace;
+            texture.minFilter = isMobile ? THREE.LinearFilter : THREE.LinearMipmapLinearFilter;
+            texture.magFilter = THREE.LinearFilter;
+            texture.generateMipmaps = !isMobile;
+            texture.anisotropy = isMobile ? 1 : Math.min(4, renderer.capabilities.getMaxAnisotropy());
+            if (isMobile) {
+              const sourceImage = texture.image;
+              const sourceWidth = sourceImage.naturalWidth || sourceImage.width;
+              const sourceHeight = sourceImage.naturalHeight || sourceImage.height;
+              const resizeScale = Math.min(1, mobileTextureMaxEdge / Math.max(sourceWidth, sourceHeight));
+              if (resizeScale < 1) {
+                const resizedImage = document.createElement("canvas");
+                resizedImage.width = Math.max(1, Math.round(sourceWidth * resizeScale));
+                resizedImage.height = Math.max(1, Math.round(sourceHeight * resizeScale));
+                const resizeContext = resizedImage.getContext("2d", { alpha: false });
+                if (resizeContext) {
+                  resizeContext.imageSmoothingEnabled = true;
+                  resizeContext.imageSmoothingQuality = "high";
+                  resizeContext.drawImage(sourceImage, 0, 0, resizedImage.width, resizedImage.height);
+                  texture.image = resizedImage;
+                  texture.needsUpdate = true;
+                }
+              }
             }
-            const warmDistance = Math.min(hue, 360 - hue);
-            const saturation = chroma / Math.max(maximum, 0.001);
-            // Focus on high-chroma red/orange backdrops; low-chroma skin,
-            // neutral highlights and the cool blue lighting stay untouched.
-            const hueWeight = 1 - smoothMask(23, 42, warmDistance);
-            const saturationWeight = smoothMask(0.56, 0.74, saturation);
-            const brightnessWeight = smoothMask(0.12, 0.26, maximum);
-            const amount = Math.min(0.96, hueWeight * saturationWeight * brightnessWeight);
-            if (amount <= 0.005) continue;
-
-            const luminance = red * 0.2126 + green * 0.7152 + blue * 0.0722;
-            const coolRed = luminance * 0.91;
-            const coolGreen = luminance * 0.99;
-            const coolBlue = Math.min(1, luminance * 1.09);
-            data[i] = Math.round((red + (coolRed - red) * amount) * 255);
-            data[i + 1] = Math.round((green + (coolGreen - green) * amount) * 255);
-            data[i + 2] = Math.round((blue + (coolBlue - blue) * amount) * 255);
-          }
-          context.putImageData(pixels, 0, 0);
-          return gradedCanvas;
-        }
-        const textures = await Promise.all(imagePaths.map((path, index) => new Promise((resolve, reject) => {
-          loader.load(path, async (texture) => {
-            try {
-              const gradedCanvas = gradeWarmBackdrop(texture.image);
-              texture.image = gradedCanvas;
-              texture.needsUpdate = true;
-              texture.colorSpace = THREE.SRGBColorSpace;
-              texture.minFilter = isMobile ? THREE.LinearFilter : THREE.LinearMipmapLinearFilter;
-              texture.magFilter = THREE.LinearFilter;
-              texture.generateMipmaps = !isMobile;
-              texture.anisotropy = isMobile ? 1 : Math.min(4, renderer.capabilities.getMaxAnisotropy());
-
-              const gradedBlob = await new Promise((done) => gradedCanvas.toBlob(done, "image/jpeg", 0.94));
-              gradedPhotoUrls[index] = gradedBlob
-                ? URL.createObjectURL(gradedBlob)
-                : gradedCanvas.toDataURL("image/jpeg", 0.94);
-              resolve(texture);
-            } catch (error) {
-              texture.dispose();
-              reject(error);
-            }
+            resolve(texture);
           }, undefined, reject);
         })));
 
@@ -1781,18 +1504,16 @@
           const height = texture.image.naturalHeight || texture.image.height || 1;
           return width / height;
         }));
-        photoState.src = gradedPhotoUrls[0] || imagePaths[0];
+        photoState.src = imagePaths[0];
         photoState.dataset.source = imagePaths[0];
-        photoIncoming.src = gradedPhotoUrls[1] || imagePaths[1];
+        photoIncoming.src = imagePaths[1];
         photoIncoming.dataset.source = imagePaths[1];
 
         function assignPhotoSource(image, index) {
-          const safeIndex = THREE.MathUtils.clamp(index, 0, imagePaths.length - 1);
-          const source = imagePaths[safeIndex];
-          const displaySource = gradedPhotoUrls[safeIndex] || source;
+          const source = imagePaths[THREE.MathUtils.clamp(index, 0, imagePaths.length - 1)];
           if (image.dataset.source !== source) {
             image.dataset.source = source;
-            image.src = displaySource;
+            image.src = source;
           }
         }
         function smoothRange(value, start, end) {
@@ -1908,14 +1629,14 @@
           const sensorResponse = (value) => {
             const wrapped = wrapAngle(value);
             const deadZone = isMobile ? 0.55 : 0.8;
-            const responseRange = isMobile ? 30 : 34;
+            const responseRange = isMobile ? 24 : 28;
             const deadZoned = Math.sign(wrapped) * Math.max(0, Math.abs(wrapped) - deadZone);
             const normalized = THREE.MathUtils.clamp(Math.abs(deadZoned) / responseRange, 0, 1);
             // Phone motion is intentionally more expressive: about 8 degrees at
             // full input, with a slightly lower dead zone for small natural leans.
             // Desktop keeps its previous, quieter response.
-            const responseLimit = isMobile ? 0.085 : 0.065;
-            const responseCurve = isMobile ? 1.12 : 1.14;
+            const responseLimit = isMobile ? 0.145 : 0.09;
+            const responseCurve = isMobile ? 1.04 : 1.08;
             return Math.sign(deadZoned) * Math.pow(normalized, responseCurve) * responseLimit;
           };
           sensorTilt.targetY = sensorResponse(horizontal);
@@ -2141,8 +1862,8 @@
           if (pointer.dragging && !(event.pointerType === "touch" && touchPair())) {
             const viewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
             const viewWidth = viewHeight * camera.aspect;
-            pointer.panX += ((event.clientX - pointer.dragLastX) / window.innerWidth) * viewWidth * 0.72;
-            pointer.panY -= ((event.clientY - pointer.dragLastY) / window.innerHeight) * viewHeight * 0.72;
+            pointer.panX += ((event.clientX - pointer.dragLastX) / window.innerWidth) * viewWidth;
+            pointer.panY -= ((event.clientY - pointer.dragLastY) / window.innerHeight) * viewHeight;
             pointer.dragLastX = event.clientX;
             pointer.dragLastY = event.clientY;
             const zoomForPan = effectiveZoom();
@@ -2155,9 +1876,7 @@
           }
           startRenderLoop();
         }, { passive: true });
-        experience.addEventListener("pointerdown", (event) => {
-          // Keep navigation and utility controls clickable; only the artwork surface is draggable.
-          if (event.target.closest("button, a, input, select, textarea, [role=\"button\"]")) return;
+        canvas.addEventListener("pointerdown", (event) => {
           // Capture the contact point immediately; a stationary first tap must
           // still define the next zoom origin before any pointermove occurs.
           updatePointer(event.clientX, event.clientY, event.timeStamp);
@@ -2166,7 +1885,7 @@
           startRenderLoop();
           if (event.pointerType === "touch") {
             touchPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-            experience.setPointerCapture(event.pointerId);
+            canvas.setPointerCapture(event.pointerId);
             const pair = touchPair();
             if (pair) {
               const measured = measureTouchPair(pair);
@@ -2215,13 +1934,13 @@
           if (!pointer.dragging) return;
           pointer.dragging = false;
           document.body.classList.remove("image-dragging");
-          if (event && experience.hasPointerCapture(event.pointerId)) {
-            experience.releasePointerCapture(event.pointerId);
+          if (event && canvas.hasPointerCapture(event.pointerId)) {
+            canvas.releasePointerCapture(event.pointerId);
           }
         }
-        experience.addEventListener("pointerup", stopImageDrag);
-        experience.addEventListener("pointercancel", stopImageDrag);
-        experience.addEventListener("lostpointercapture", stopImageDrag);
+        canvas.addEventListener("pointerup", stopImageDrag);
+        canvas.addEventListener("pointercancel", stopImageDrag);
+        canvas.addEventListener("lostpointercapture", stopImageDrag);
 
         window.addEventListener("pointerleave", () => {
           pointer.overCanvas = false;
@@ -2232,17 +1951,9 @@
         let rafId = 0;
         let scrollMotionUntil = 0;
         let lastImageTransformOrigin = "";
-        const renderInterval = isMobile ? 1000 / 40 : 1000 / 45;
-        let lastRenderFrame = 0;
         function render() {
-          // Cap active WebGL work below display refresh to reduce sustained GPU
-          // load without changing native scroll, CSS transitions or input latency.
-          const now = performance.now();
-          if (now - lastRenderFrame < renderInterval) {
-            rafId = requestAnimationFrame(render);
-            return;
-          }
-          lastRenderFrame = now;
+          // Let the browser present at the display's native refresh rate.
+          // The previous 30fps mobile cap made the scene feel visibly choppy.
           const frameDelta = Math.min(clock.getDelta(), 0.05);
           renderModeState.blend = damp(renderModeState.blend, renderModeTarget, 3.2, frameDelta);
           if (Math.abs(renderModeState.blend - renderModeTarget) < 0.0005) {
@@ -2286,12 +1997,12 @@
 
           const cursorVelocityX = pointer.dragging ? 0 : pointer.smoothVelocityX;
           const cursorVelocityY = pointer.dragging ? 0 : pointer.smoothVelocityY;
-          const sensorTranslationGain = isMobile ? 0.34 : 0.3;
-          const frameTargetX = pointer.x * viewWidth * 0.022 * frameFollow
-            - cursorVelocityX * viewWidth * 0.0022
+          const sensorTranslationGain = isMobile ? 0.56 : 0.44;
+          const frameTargetX = pointer.x * viewWidth * 0.035 * frameFollow
+            - cursorVelocityX * viewWidth * 0.0035
             + pointer.panX * zoomPan + motion.travelX * viewWidth + sensorTilt.y * viewWidth * sensorTranslationGain;
-          const frameTargetY = pointer.y * viewHeight * 0.022 * frameFollow
-            + cursorVelocityY * viewHeight * 0.0022
+          const frameTargetY = pointer.y * viewHeight * 0.035 * frameFollow
+            + cursorVelocityY * viewHeight * 0.0035
             + pointer.panY * zoomPan + motion.travelY * viewHeight - sensorTilt.x * viewHeight * sensorTranslationGain;
           const frameRate = pointer.dragging ? 6.8 : (frameFollow > 0.02 ? 2.15 : (sensorTilt.enabled && isMobile ? 3.2 : 1.35));
           const frameEase = 1.0 - Math.exp(-frameRate * frameDelta);
@@ -2304,7 +2015,7 @@
           const cursorPresence = pointer.overCanvas ? 1.0 : 0.0;
           // A readable but controlled 3D response: roughly 4.5° on desktop,
           // 3° on touch devices, with frame-rate-independent easing below.
-          const cursorTiltLimit = isMobile ? 0.034 : 0.048;
+          const cursorTiltLimit = isMobile ? 0.052 : 0.078;
           const cursorTiltY = THREE.MathUtils.clamp(pointer.x * cursorTiltLimit * cursorPresence, -cursorTiltLimit, cursorTiltLimit);
           const cursorTiltX = THREE.MathUtils.clamp(pointer.y * cursorTiltLimit * cursorPresence, -cursorTiltLimit, cursorTiltLimit);
           const sensorEase = 1.0 - Math.exp(-7.2 * frameDelta);
@@ -2464,12 +2175,10 @@
           });
           const chapterNumber = document.querySelector("#chapter-number");
           const progressFill = document.querySelector("#chapter-progress-fill");
-          // Keep the entire product sequence in a cool slate / steel-blue family.
-          // Warm chapter accents previously bled into the halo, logo and annotations.
           const chapterPaletteColors = [
             new THREE.Color("#91a8bd"),
-            new THREE.Color("#8aa4bb"),
-            new THREE.Color("#7896b4"),
+            new THREE.Color("#d5a06b"),
+            new THREE.Color("#e0784d"),
             new THREE.Color("#aebdca")
           ];
           const mixedChapterColor = new THREE.Color();
@@ -2874,9 +2583,6 @@
           // A page entering the back-forward cache is paused, not destroyed.
           // Keep its WebGL resources and visibility handler intact for restore.
           if (event.persisted) return;
-          gradedPhotoUrls.forEach((url) => {
-            if (url && url.startsWith("blob:")) URL.revokeObjectURL(url);
-          });
           document.removeEventListener("visibilitychange", handleVisibilityChange);
           textures.forEach((texture) => texture.dispose());
           geometry.dispose();
