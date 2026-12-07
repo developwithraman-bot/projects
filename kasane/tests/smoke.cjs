@@ -44,7 +44,7 @@ assert.ok(html.includes("Math.abs(renderModeState.blend - renderModeTarget) < 0.
 assert.ok(html.includes("const modeTransitioning = Math.abs(renderModeState.blend - renderModeTarget) > 0.0005"));
 assert.ok(html.includes('renderMode === "particles" || modeTransitioning || uniforms.uProgress.value > 0.001'));
 assert.ok(html.includes("04 / ORBITAL STUDY"), "Final chapter copy must identify the fourth visual study");
-assert.match(html, /Designed to feel complete/);
+assert.match(html, /A Form in Quiet Motion/);
 assert.match(html, /escultura-orbital-v20261005/);
 assert.match(html, /id="particle-stat"/, "Particle field count should have a dedicated display");
 assert.match(html, /id="particle-count"/, "Particle count should be populated from generated geometry");
@@ -73,9 +73,9 @@ assert.match(html, /id="particles"/);
 assert.match(html, /id="image-world"/);
 assert.match(html, /imageWorld\.style\.transform =/);
 assert.match(html, /const chapterGroups = \[0, 1, 2, 3\]/);
-assert.match(html, /駆動/);
-assert.match(html, /音響室/);
-assert.match(html, /外装/);
+assert.match(html, /振動板/);
+assert.match(html, /磁気回路/);
+assert.match(html, /音響調整/);
 assert.match(html, /gsap\.timeline/);
 assert.match(html, /ScrollTrigger/);
 assert.match(html, /function render\(\)/);
@@ -128,10 +128,10 @@ assert.doesNotMatch(html, /document\.documentElement\.style\.colorScheme = activ
 assert.match(html, /applySceneTheme = \(\) =>/);
 assert.match(html, /scene\.background\.set\(background\)/);
 assert.match(html, /renderer\.setClearColor\(background, 1\)/);
-assert.match(html, /KASANE AUDIO — Personal Audio/);
+assert.match(html, /KASANE — Interactive Visual Archive/);
 assert.equal((html.match(/<meta name="theme-color"/g) || []).length, 1, "Keep a single canonical theme color");
 assert.equal(new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1])).size, (html.match(/\bid="[^"]+"/g) || []).length, "HTML IDs must be unique");
-assert.match(html, /PERSONAL AUDIO \/ DESIGN/);
+assert.match(html, /FOUR VISUAL STUDIES/);
 assert.match(html, /id="scene-rail"/);
 assert.match(html, /class="chapter-index" aria-label="Overall scroll progress"/);
 assert.match(html, /class="chapter-progress-track"/);
@@ -286,7 +286,7 @@ assert.ok(componentNotes.every((note) => note.spec && /not supplied|not confirme
 for (const label of ["駆動部","振動板","磁気回路","音響調整","音響室","共鳴","通気孔","音道","装着感","イヤーチップ","密閉","装着圧","外装","接点","操作部","素材"]) {
   assert.ok(html.includes(label), `Missing concise component label: ${label}`);
 }
-assert.doesNotMatch(html, /風の声を|青い夢|静かな森|夕焼け|遠い夏|朱の風|静寂の軌道|重ね/, "Decorative Japanese copy must be removed");
+assert.ok(["青い夢","夕焼け","朱の風","静寂"].every((label) => html.includes(label)), "The four visual-study chapter captions must remain present");
 assert.doesNotMatch(html, /A small fragment from this chapter|jpMeanings\.get\(/, "Generic and random popup fallbacks must be removed");
 assert.match(html, /archiveJapanese\.dataset\.productIndex = String\(activeChapter\)/, "Archive Japanese label must track the selected product");
 assert.match(html, /MODEL DATA/, "Component popups must separate function from model-specific data");
