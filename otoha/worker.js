@@ -1,8 +1,8 @@
 const MEDIA = {
-  "/media/01-earbuds.png": "https://images.pexels.com/photos/16229165/pexels-photo-16229165.jpeg?cs=srgb&dl=pexels-tuherdias-awang-20922123-16229165.jpg&fm=jpg",
-  "/media/02-headphones.jpg": "https://images.unsplash.com/photo-1599855130174-d17356fc659f?fm=jpg&ixlib=rb-4.1.0&q=85&w=1800",
+  "/media/01-earbuds.png": "https://images.pexels.com/photos/30009009/pexels-photo-30009009.jpeg?cs=srgb&dl=pexels-nascimento-jr-1451812733-30009009.jpg&fm=jpg",
+  "/media/02-headphones.jpg": "https://images.pexels.com/photos/3721941/pexels-photo-3721941.jpeg?cs=srgb&dl=pexels-daniel-reche-718241-3721941.jpg&fm=jpg",
   "/media/03-wired-iems.png": "https://images.pexels.com/photos/37217131/pexels-photo-37217131.jpeg?cs=srgb&dl=pexels-tu-nguyen-477344610-37217131.jpg&fm=jpg",
-  "/media/04-speaker.jpg": "https://vifa.jp/img/reykjavik/reykjavik_black-02.jpg"
+  "/media/04-speaker.jpg": "https://images.pexels.com/photos/4917455/pexels-photo-4917455.jpeg?cs=srgb&dl=pexels-curayagjovan-4917455.jpg&fm=jpg"
 };
 
 const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), {
