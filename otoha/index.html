@@ -1419,7 +1419,14 @@
             position = mix(solidPosition, position, smoothstep(0.0, 1.0, particleMorph));
 
             vColor = color.rgb * (1.04 + arm * 0.12 * particleMorph);
-            vAlpha = color.a * galaxyMask * smoothstep(0.015, 0.2, particleMorph);
+            // Product cutouts are sourced from studio photography. Remove only
+            // near-white, low-chroma paper pixels so the product itself resolves
+            // into the particle field without a rectangular photo backdrop.
+            float neutralChroma = max(max(color.r, color.g), color.b) - min(min(color.r, color.g), color.b);
+            float paperBackground = smoothstep(0.925, 0.985, luminance)
+              * (1.0 - smoothstep(0.018, 0.085, neutralChroma));
+            vAlpha = color.a * galaxyMask * smoothstep(0.015, 0.2, particleMorph)
+              * (1.0 - paperBackground);
 
             vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
             gl_Position = projectionMatrix * mvPosition;
