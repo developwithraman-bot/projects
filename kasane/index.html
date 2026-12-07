@@ -1102,7 +1102,7 @@
       jpNoteTitle.textContent = component
         ? product.title + " — " + component.title
         : (product?.title || chapterHeading?.textContent.trim() || "Field note");
-      jpNoteDescription.textContent = component?.description || product?.copy || chapterHeading?.textContent.trim() || "";
+      jpNoteDescription.textContent = component?.description || chapterHeading?.textContent.trim() || product?.copy || "";
       jpNoteSpec.textContent = component?.spec || product?.meta || "";
       const noteKicker = jpNote.querySelector(".jp-note-kicker");
       if (noteKicker) noteKicker.textContent = component?.kicker || "FIELD NOTE";
