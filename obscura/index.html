@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#030303">
-<title>OBSCURA — Four Frames</title>
-<meta name="description" content="A monochrome photographic reel. Four frames rotate through a vertical 3D wheel before the exhibition continues.">
+<title>OBSCURA — A Visual Field Guide</title>
+<meta name="description" content="An interactive visual field guide exploring light, form, space and the way we see.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -24,11 +24,11 @@ body{overflow-x:hidden;overscroll-behavior-x:none;font-family:Manrope,sans-serif
 .brand-mark{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#dedede;color:#050505;font:500 16px Georgia,serif;letter-spacing:0}
 .edition{position:absolute;z-index:6;right:var(--pad);top:clamp(26px,4.5vh,52px);text-align:right;color:var(--muted);font:8px var(--mono);letter-spacing:.17em;line-height:1.8;pointer-events:none}
 .edition b{display:block;color:#aaa;font-weight:400}
-.copy{position:absolute;z-index:6;left:var(--pad);bottom:clamp(68px,10vh,108px);width:min(360px,34vw);pointer-events:none}
+.copy{position:absolute;z-index:6;left:var(--pad);bottom:clamp(68px,10vh,108px);width:min(390px,36vw);pointer-events:none;transform:translate3d(calc(var(--depth-x,0)*-10px),calc(var(--depth-y,0)*-7px),34px);transform-style:preserve-3d;will-change:transform}
 .kicker{display:flex;align-items:center;gap:10px;margin-bottom:17px;color:#aaa;font:8px var(--mono);letter-spacing:.18em}
 .kicker:before{content:"";width:22px;height:1px;background:currentColor}
-h1{margin:0;max-width:9ch;font:400 clamp(38px,5vw,72px)/.96 var(--display);letter-spacing:-.075em;text-wrap:balance;text-shadow:0 12px 32px rgba(0,0,0,.5);transition:opacity .25s,transform .3s,filter .25s}
-.description{margin:16px 0 0;max-width:31ch;color:rgba(237,237,237,.55);font:300 11px/1.85 Manrope,sans-serif;transition:opacity .25s,transform .3s}
+h1{margin:0;max-width:9ch;font:400 clamp(40px,5.3vw,76px)/.96 var(--display);letter-spacing:-.075em;text-wrap:balance;text-shadow:0 12px 32px rgba(0,0,0,.5);transform:translateZ(22px);transform-style:preserve-3d;transition:opacity .25s,transform .3s,filter .25s}
+.description{margin:16px 0 0;max-width:33ch;color:rgba(237,237,237,.55);font:300 11px/1.85 Manrope,sans-serif;transform:translateZ(9px);transition:opacity .25s,transform .3s}
 .copy.changing h1,.copy.changing .description{opacity:0;transform:translateY(7px);filter:blur(2px)}
 .chapter-index{position:absolute;z-index:6;left:var(--pad);top:50%;display:flex;align-items:center;gap:10px;transform:translateY(-50%);color:var(--muted);font:8px var(--mono);letter-spacing:.13em;pointer-events:none}
 .chapter-index strong{font:400 16px var(--display);color:var(--white)}
@@ -46,19 +46,22 @@ h1{margin:0;max-width:9ch;font:400 clamp(38px,5vw,72px)/.96 var(--display);lette
 .after-label,.after-meta{font:8px var(--mono);letter-spacing:.18em;color:#858585}
 .after-head h2{margin:22px 0 0;max-width:10ch;font:400 clamp(46px,8vw,112px)/.88 var(--display);letter-spacing:-.085em}
 .after-head p{margin:0;color:#858585;font:300 12px/1.9 Manrope,sans-serif;max-width:34ch}
+.field-note{display:grid;grid-template-columns:minmax(150px,.55fr) 1fr;gap:36px;max-width:880px;margin:38px 0 0 auto;padding:24px 0;border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
+.field-note-index{font:8px var(--mono);letter-spacing:.16em;color:#777}
+.field-note p,.study-card p{margin:0;color:#8c8c8c;font:300 11px/1.9 Manrope,sans-serif;max-width:56ch}
 .study-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,42px);padding:clamp(50px,8vh,90px) 0}
 .study-card{min-width:0}
 .study-card img{display:block;width:100%;aspect-ratio:1.55;object-fit:cover;filter:grayscale(1) brightness(.72);transition:filter .6s,transform .8s}
 .study-card:hover img{filter:grayscale(1) brightness(.95);transform:scale(.99)}
 .study-card span{display:block;margin-top:15px;color:#aaa;font:8px var(--mono);letter-spacing:.15em}
-.study-card h3{margin:8px 0 0;font:400 clamp(20px,2.5vw,32px) var(--display);letter-spacing:-.04em}
+.study-card h3{margin:8px 0 9px;font:400 clamp(20px,2.5vw,32px) var(--display);letter-spacing:-.04em}
 .footer{display:flex;justify-content:space-between;gap:20px;padding-top:24px;border-top:1px solid var(--line);color:#666;font:8px var(--mono);letter-spacing:.15em}
 @media(max-width:700px){
  :root{--pad:20px}
  .brand{top:calc(18px + env(safe-area-inset-top));font-size:9px;gap:9px}
  .brand-mark{width:25px;height:25px;font-size:14px}
  .edition{top:calc(22px + env(safe-area-inset-top));font-size:6px;letter-spacing:.12em}
- .copy{left:22px;right:22px;bottom:calc(76px + env(safe-area-inset-bottom));width:auto}
+ .copy{left:22px;right:22px;bottom:calc(76px + env(safe-area-inset-bottom));width:auto;transform:translateZ(22px)}
  .kicker{font-size:7px;margin-bottom:11px}
  h1{font-size:clamp(38px,10vw,52px);max-width:8.5ch}
  .description{font-size:10px;max-width:28ch;margin-top:9px}
@@ -72,10 +75,11 @@ h1{margin:0;max-width:9ch;font:400 clamp(38px,5vw,72px)/.96 var(--display);lette
  .after-head{grid-template-columns:1fr;gap:24px;padding-bottom:58px}
  .after-head h2{font-size:clamp(48px,14vw,72px)}
  .after-head p{max-width:32ch}
+ .field-note{grid-template-columns:1fr;gap:14px;margin-top:28px}
  .study-grid{grid-template-columns:1fr;gap:34px;padding:46px 0}
  .footer{font-size:7px;flex-wrap:wrap}
 }
-@media(prefers-reduced-motion:reduce){.copy h1,.copy .description,.study-card img{transition:none}}
+@media(prefers-reduced-motion:reduce){.copy,.copy h1,.copy .description,.study-card img{transition:none;transform:none!important;will-change:auto}}
 </style>
 </head>
 <body>
@@ -84,44 +88,45 @@ h1{margin:0;max-width:9ch;font:400 clamp(38px,5vw,72px)/.96 var(--display);lette
   <canvas id="render"></canvas>
   <img id="fallback-image" src="/media/01.webp" alt="Monochrome editorial portrait">
   <div class="brand"><span class="brand-mark">O</span><span>OBSCURA</span></div>
-  <div class="edition">A STUDY IN MONOCHROME<b>FOUR FRAMES / 2026</b></div>
-  <div class="copy" id="copy">
+  <div class="edition">A VISUAL FIELD GUIDE<b>OBSERVATIONS / NO. 01</b></div>
+  <div class="copy" id="copy" data-depth="foreground">
    <div class="kicker" id="kicker">01 / THE HUMAN FORM</div>
    <h1 id="chapter-title">A face<br>in shadow.</h1>
-   <p class="description" id="chapter-description">A study of presence, contrast and the detail held inside darkness.</p>
+   <p class="description" id="chapter-description">Look at the edge where light gives way to shadow. Notice how little of a face is needed to suggest a whole person.</p>
   </div>
   <div class="chapter-index"><strong id="chapter-number">01</strong><span class="index-line"><span id="progress-fill"></span></span><span class="chapter-total">04</span></div>
-  <div class="scroll-cue"><i></i><span>SCROLL TO TURN THE REEL</span></div>
+  <div class="scroll-cue"><i></i><span>SCROLL TO EXPLORE THE FOUR STUDIES</span></div>
   <div id="render-state">LOADING FOUR IMAGE FRAMES</div>
   <div id="load-error">THE IMAGE REEL COULD NOT START.<br>SHOWING THE FIRST FRAME IN STATIC MODE.</div>
  </main>
 </section>
 <section class="after-reel" id="after-reel">
  <div class="after-head">
-  <div><div class="after-label">OBSCURA / IMAGE NOTES</div><h2>Nothing<br>stays still.</h2></div>
-  <p>Four photographs. One rotating frame. The reel ends here; the exhibition continues below, at the pace of the page.</p>
+  <div><div class="after-label">THE OBSCURA METHOD / FIELD NOTES</div><h2>Learn to<br>look again.</h2></div>
+  <p>OBSCURA is a small visual field guide. Each study isolates one element of visual language—light, form, material and composition—so you can understand why an image holds your attention.</p>
  </div>
+ <div class="field-note"><span class="field-note-index">HOW TO USE THIS ARCHIVE / 01—04</span><p>Move through the reel slowly. At each frame, identify the brightest point, the strongest edge and the space left empty. These three observations are a practical starting point for reading any photograph.</p></div>
  <div class="study-grid">
-  <article class="study-card"><img src="/media/02.webp" loading="lazy" alt="Brutalist architecture in monochrome"><span>STUDY 02 — SPACE</span><h3>Geometry of silence</h3></article>
-  <article class="study-card"><img src="/media/04.webp" loading="lazy" alt="Monochrome still life with flowers"><span>STUDY 04 — OBJECT</span><h3>Light leaves a trace</h3></article>
+  <article class="study-card"><img src="/media/02.webp" loading="lazy" alt="Brutalist architecture in monochrome"><span>FIELD NOTE 02 — GEOMETRY</span><h3>Read the structure</h3><p>Follow the strongest vertical and horizontal lines. Notice where the architecture creates tension, and where it gives the eye room to rest.</p></article>
+  <article class="study-card"><img src="/media/04.webp" loading="lazy" alt="Monochrome still life"><span>FIELD NOTE 04 — COMPOSITION</span><h3>Study the arrangement</h3><p>Look at balance, negative space and the direction of light. Small shifts in placement can change the entire feeling of a still life.</p></article>
  </div>
- <footer class="footer"><span>OBSCURA © 2026</span><span>FOUR FRAMES / ONE CONTINUOUS STUDY</span><span>END OF REEL</span></footer>
+ <footer class="footer"><span>OBSCURA © 2026</span><span>A VISUAL FIELD GUIDE / LIGHT · FORM · SPACE · COMPOSITION</span><span>END OF REEL</span></footer>
 </section>
 <script type="module">
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
 
 const chapters=[
- {k:"01 / THE HUMAN FORM",t:"A face<br>in shadow.",d:"A study of presence, contrast and the detail held inside darkness."},
- {k:"02 / THE BUILT WORLD",t:"Space<br>in silence.",d:"Hard edges, long shadows and a structure reduced to its essential lines."},
- {k:"03 / THE OBJECT",t:"Form<br>without noise.",d:"A sculptural surface catches the light, then disappears into black."},
- {k:"04 / THE STILL LIFE",t:"Light<br>leaves a trace.",d:"A quiet arrangement held between the visible and the almost unseen."}
+ {k:"01 / THE HUMAN FORM",t:"A face<br>in shadow.",d:"Look at the edge where light gives way to shadow. Notice how little of a face is needed to suggest a whole person."},
+ {k:"02 / GEOMETRY & SPACE",t:"Space<br>has a shape.",d:"Follow the hard edges. Architecture becomes a composition of lines, weight and carefully held negative space."},
+ {k:"03 / MATERIAL & FORM",t:"Form<br>holds light.",d:"A surface is never just a surface. Texture, reflection and shadow reveal the character of an object."},
+ {k:"04 / COMPOSITION",t:"Every detail<br>has a place.",d:"Study the balance between subject and empty space. Composition is the quiet structure behind an image."}
 ];
 const paths=["/media/01.webp","/media/02.webp","/media/03.webp","/media/04.webp"];
 const $=s=>document.querySelector(s);
-const canvas=$("#render"),track=$("#reel-track"),copy=$("#copy");
+const canvas=$("#render"),track=$("#reel-track"),copy=$("#copy"),experience=$("#experience");
 const mobile=matchMedia("(max-width:700px), (pointer:coarse)").matches;
 const reducedMotion=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let renderer,scene,camera,frames=[],ring,hub,baseRadius=1.62,targetTurn=0,currentTurn=0,active=-1,raf=0;
+let renderer,scene,camera,frames=[],ring,hub,baseRadius=1.62,targetTurn=0,currentTurn=0,active=-1,pointerX=0,pointerY=0,smoothX=0,smoothY=0;
 const clock=new THREE.Clock();
 const vertexShader="varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}";
 const fragmentShader="uniform sampler2D uMap;uniform float uFocus;uniform float uTime;varying vec2 vUv;void main(){vec2 p=vUv-.5;float lens=exp(-dot(p,p)*13.0);float flow=sin(vUv.y*7.0+uTime*.12)*.0012*uFocus*lens;vec2 uv=clamp(vUv+vec2(flow,-flow*.55),.001,.999);vec3 src=texture2D(uMap,uv).rgb;float lum=dot(src,vec3(.2126,.7152,.0722));lum=clamp((lum-.46)*1.16+.46,0.0,1.0);gl_FragColor=vec4(vec3(lum),1.0);}";
@@ -153,7 +158,7 @@ function updateScroll(){
 function coverTexture(texture){
  const image=texture.image;
  const iw=image.naturalWidth||image.width,ih=image.naturalHeight||image.height;
- const imageAspect=iw/ih,frameAspect=2.8/1.82;
+ const imageAspect=iw/ih,frameAspect=3.38/2.18;
  texture.wrapS=THREE.ClampToEdgeWrapping;
  texture.wrapT=THREE.ClampToEdgeWrapping;
  if(imageAspect>frameAspect){
@@ -174,7 +179,7 @@ function resize(){
  if(!renderer)return;
  const w=innerWidth,h=innerHeight,aspect=w/h;
  camera.aspect=aspect;
- camera.position.z=mobile?8.25:7.65;
+ camera.position.z=mobile?8.0:7.35;
  camera.fov=mobile?43:39;
  camera.updateProjectionMatrix();
  renderer.setSize(w,h,false);
@@ -197,8 +202,8 @@ function init(){
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1:1.35));
   scene=new THREE.Scene();scene.background=new THREE.Color(0x030303);
-  camera=new THREE.PerspectiveCamera(mobile?43:39,innerWidth/innerHeight,.1,40);
-  camera.position.set(0,0,mobile?8.25:7.65);camera.lookAt(0,0,0);
+  camera=new THREE.PerspectiveCamera(mobile?42:38,innerWidth/innerHeight,.1,40);
+  camera.position.set(0,0,mobile?8.0:7.35);camera.lookAt(0,0,0);
   const loader=new THREE.TextureLoader();
   const load=paths.map(path=>new Promise((resolve,reject)=>loader.load(path,texture=>{
    coverTexture(texture);
@@ -206,7 +211,7 @@ function init(){
     uniforms:{uMap:{value:texture},uFocus:{value:0},uTime:{value:0}},
     vertexShader,fragmentShader,transparent:false,depthWrite:true,depthTest:true
    });
-   const mesh=new THREE.Mesh(new THREE.PlaneGeometry(2.8,1.82,1,1),material);
+   const mesh=new THREE.Mesh(new THREE.PlaneGeometry(3.38,2.18,1,1),material);
    mesh.userData.material=material;
    scene.add(mesh);
    resolve(mesh);
@@ -225,16 +230,19 @@ function init(){
    updateScroll();
    renderer.setAnimationLoop(()=>{
     const delta=clock.getDelta();
+    smoothX+=(pointerX-smoothX)*(1-Math.exp(-delta*5));smoothY+=(pointerY-smoothY)*(1-Math.exp(-delta*5));
+    camera.position.x=smoothX*(mobile?.025:.075);camera.position.y=-smoothY*(mobile?.02:.055);camera.lookAt(0,0,0);
+    copy.style.setProperty('--depth-x',String(smoothX));copy.style.setProperty('--depth-y',String(smoothY));
     const elapsed=clock.elapsedTime;
     currentTurn+=(targetTurn-currentTurn)*(reducedMotion?1:1-Math.exp(-delta*8.5));
     frames.forEach((mesh,i)=>{
      const angle=i*(Math.PI/2)-currentTurn;
-     mesh.position.set(0,baseRadius*Math.sin(angle),baseRadius*Math.cos(angle));
-     mesh.rotation.x=-angle;
+     mesh.position.set(smoothX*.10*focus,baseRadius*Math.sin(angle)+smoothY*.08*focus,baseRadius*Math.cos(angle));
+     mesh.rotation.set(-angle+smoothY*.018*focus,smoothX*.022*focus,0);
      const focus=Math.pow(Math.max(0,Math.cos(angle)),2.2);
      mesh.userData.material.uniforms.uFocus.value=focus;
      mesh.userData.material.uniforms.uTime.value=elapsed;
-     const scale=1+focus*.035;
+     const scale=1+focus*.045;
      mesh.scale.set(scale,scale,1);
     });
     renderer.render(scene,camera);
@@ -242,6 +250,8 @@ function init(){
   }).catch(showFallback);
  }catch(error){showFallback(error)}
 }
+window.addEventListener("pointermove",event=>{if(reducedMotion||mobile)return;pointerX=(event.clientX/innerWidth-.5)*2;pointerY=(event.clientY/innerHeight-.5)*2;},{passive:true});
+window.addEventListener("pointerleave",()=>{pointerX=0;pointerY=0;},{passive:true});
 window.addEventListener("scroll",updateScroll,{passive:true});
 window.addEventListener("resize",()=>{resize();updateScroll()},{passive:true});
 document.addEventListener("visibilitychange",()=>{
@@ -249,11 +259,14 @@ document.addEventListener("visibilitychange",()=>{
  if(document.hidden)renderer.setAnimationLoop(null);
  else renderer.setAnimationLoop(()=>{
   const delta=clock.getDelta(),elapsed=clock.elapsedTime;
+  smoothX+=(pointerX-smoothX)*(1-Math.exp(-delta*5));smoothY+=(pointerY-smoothY)*(1-Math.exp(-delta*5));
+  camera.position.x=smoothX*(mobile?.025:.075);camera.position.y=-smoothY*(mobile?.02:.055);camera.lookAt(0,0,0);
+  copy.style.setProperty('--depth-x',String(smoothX));copy.style.setProperty('--depth-y',String(smoothY));
   currentTurn+=(targetTurn-currentTurn)*(reducedMotion?1:1-Math.exp(-delta*8.5));
   frames.forEach((mesh,i)=>{
    const angle=i*(Math.PI/2)-currentTurn;
-   mesh.position.set(0,baseRadius*Math.sin(angle),baseRadius*Math.cos(angle));
-   mesh.rotation.x=-angle;
+   mesh.position.set(smoothX*.10*focus,baseRadius*Math.sin(angle)+smoothY*.08*focus,baseRadius*Math.cos(angle));
+   mesh.rotation.set(-angle+smoothY*.018*focus,smoothX*.022*focus,0);
    const focus=Math.pow(Math.max(0,Math.cos(angle)),2.2);
    mesh.userData.material.uniforms.uFocus.value=focus;
    mesh.userData.material.uniforms.uTime.value=elapsed;
