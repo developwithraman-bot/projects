@@ -12,6 +12,10 @@ The UX takes broad inspiration from publicly visible patterns in One Medical (se
 - General enquiry form, newsletter capture, patient-space UI preview and article previews.
 - Same-origin POST checks, input validation, honeypot field, basic D1 request throttling, security headers.
 
+## Image credits
+- Consultation hero: Vitaly Gariev, via Unsplash, licensed under the Unsplash License (https://unsplash.com/photos/doctor-consults-with-patient-in-medical-office-iyeUwItlIPk).
+- Waiting-room image: Amelia Lowell, via Unsplash, licensed under the Unsplash License (https://unsplash.com/photos/modern-waiting-room-with-white-chairs-and-plants-VBzRklOb7JA).
+
 ## Fictional template data
 Every doctor, qualification, branch, fee, address, schedule, package and programme is fabricated for presentation. Registration identifiers and testimonials are intentionally not fabricated. Replace all sample facts with evidence-backed clinic details before a client launch.
 
