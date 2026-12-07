@@ -154,6 +154,16 @@ body.no-webgl #reel-canvas,body.reduced #reel-canvas{opacity:0}
  .end-top,.end-bottom{font-size:8px}
 }
 
+
+/* Fail-open presentation: never cover the exhibition with a loading screen. */
+#loading{display:none!important}
+#fallback-image{opacity:1!important;z-index:2;transition:opacity .45s,transform .65s cubic-bezier(.2,.75,.2,1)}
+#reel-canvas{opacity:0;transition:opacity .6s}
+body.webgl-ready #reel-canvas{opacity:1}
+body.webgl-ready #fallback-image{opacity:0!important;pointer-events:none}
+body.no-webgl #fallback-image,body.reduced #fallback-image{opacity:1!important}
+body.no-webgl #reel-canvas,body.reduced #reel-canvas{opacity:0}
+
 </style>
 </head>
 <body>
@@ -165,7 +175,7 @@ body.no-webgl #reel-canvas,body.reduced #reel-canvas{opacity:0}
   </div>
   <div id="watermark" aria-hidden="true">OBSCURA</div>
   <canvas id="reel-canvas" aria-label="A seven-image 3D reel, advanced by scrolling"></canvas>
-  <img id="fallback-image" src="/media/01.webp" alt="A blue-lit portrait in the Obscura photographic archive">
+  <img id="fallback-image" src="/media/01.webp" alt="A blue-lit portrait in the Obscura photographic archive" loading="eager" decoding="async" fetchpriority="high">
   <div class="copy-plane" id="chapter-copy" aria-live="polite">
    <div class="copy-top"><span id="chapter-kicker">01 / THE HUMAN FRAME</span></div>
    <h1 id="chapter-title">A world<br>in stillness.</h1>
@@ -215,6 +225,52 @@ body.no-webgl #reel-canvas,body.reduced #reel-canvas{opacity:0}
  window.addEventListener("error",event=>{
   if(event.target&&event.target.tagName==="SCRIPT")release();
  },true);
+})();
+</script>
+
+
+<script>
+(()=> {
+ const frames=[
+  {src:"/media/01.webp",alt:"Blue-lit portrait study",k:"01 / THE HUMAN FRAME",t:"A world<br>in stillness.",d:"A face, a gesture, a moment held just before it disappears. Every image begins with a point of view.",m:"PORTRAIT / PRESENCE",a:"#b7a58d"},
+  {src:"/media/02.png",alt:"Quiet close-up portrait",k:"02 / THE NEAR FIELD",t:"Closer<br>than before.",d:"Distance changes the way a subject speaks. Details surface when the frame gives them room.",m:"PROXIMITY / DETAIL",a:"#a7b3b4"},
+  {src:"/media/03.png",alt:"Sculptural study in perspective",k:"03 / THE SUBJECT",t:"Seen from<br>another side.",d:"The same world can hold several truths. A shift in angle changes everything that follows.",m:"FORM / PERSPECTIVE",a:"#b88d76"},
+  {src:"/media/04.png",alt:"Abstract layered form",k:"04 / THE REVEAL",t:"What lies<br>beneath.",d:"A photograph can expose structure as clearly as it captures a surface. Look a little longer.",m:"STRUCTURE / REVEAL",a:"#c1b8a8"},
+  {src:"/media/05.webp",alt:"Metallic orbital sculpture",k:"05 / THE OBJECT",t:"A shape<br>of its own.",d:"Light finds the edges. Shadow gives them weight. The object becomes its own landscape.",m:"OBJECT / LIGHT",a:"#aaa69d"},
+  {src:"/media/06.webp",alt:"Amber-lit portrait",k:"06 / THE AFTERIMAGE",t:"Light stays<br>behind.",d:"Some frames keep their presence after the eye has moved on. This is the image that lingers.",m:"MEMORY / AFTERIMAGE",a:"#b68d79"},
+  {src:"/media/07.webp",alt:"Orange-lit silhouette",k:"07 / THE LAST FRAME",t:"A moment<br>made still.",d:"The reel slows. The final image settles. What remains is not an answer, but a feeling.",m:"STILLNESS / CLOSURE",a:"#bd9277"}
+ ];
+ const $=s=>document.querySelector(s);
+ const seq=$("#sequence"),img=$("#fallback-image");
+ if(!seq||!img)return;
+ let last=-1,raf=0;
+ const update=()=>{
+  raf=0;
+  const rect=seq.getBoundingClientRect();
+  const range=Math.max(1,seq.offsetHeight-innerHeight);
+  const p=Math.max(0,Math.min(1,-rect.top/range));
+  const i=Math.min(6,Math.round(p*6));
+  if(i!==last){
+   last=i;const f=frames[i];
+   if(!document.body.classList.contains("webgl-ready")){
+    img.src=f.src;img.alt=f.alt;
+    $("#chapter-kicker").textContent=f.k;
+    $("#chapter-title").innerHTML=f.t;
+    $("#chapter-description").textContent=f.d;
+    $("#chapter-material").textContent=f.m;
+    $("#current-number").textContent=String(i+1).padStart(2,"0");
+    $("#frame-sub").textContent="FORM — "+String(i+1).padStart(2,"0");
+    document.documentElement.style.setProperty("--accent",f.a);
+    $("#chapter-dots")?.querySelectorAll("button").forEach((b,n)=>n===i?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current"));
+    $("#progress-fill").style.transform="scaleY("+p+")";
+    img.style.transform="translate(-50%,-50%) perspective(1200px) rotateY("+(i%2? "-":"")+Math.min(7,2+i*.7)+"deg) rotateX("+(i-3)*.65+"deg) scale("+(1.015+i*.006)+")";
+   }
+  }
+ };
+ const onScroll=()=>{if(!raf)raf=requestAnimationFrame(update)};
+ window.addEventListener("scroll",onScroll,{passive:true});
+ window.addEventListener("resize",onScroll);
+ update();
 })();
 </script>
 
@@ -395,6 +451,7 @@ function createWheel(){
   ready=true;
   resize();
   stage.classList.add("ready");
+  document.body.classList.add("webgl-ready");
   $("#loading").classList.add("done");
   if(window.gsap&&!reduced){gsap.fromTo(wheel.position,{y:-.12},{y:0,duration:1.2,ease:"power3.out"});}
   if(window.ScrollTrigger){ScrollTrigger.refresh();}
