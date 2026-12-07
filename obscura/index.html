@@ -558,7 +558,7 @@ document.addEventListener("visibilitychange",()=>{
  const closeButton=document.getElementById("art-modal-close");
  const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches,coarse=matchMedia("(pointer:coarse)").matches;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
- const urls=["/media/01.webp","/media/02.webp","/media/03.webp","/media/04.webp","/media/05.webp","/media/06.webp","/media/07.webp","/media/22.webp"];
+ const urls=["/media/01.webp","/media/02.webp","/media/03.webp","/media/04.webp","/media/05.webp","/media/06.webp","/media/07.webp","/media/26.webp"];
  const works=[
   {title:"THE HUMAN FORM",category:"01 / PORTRAIT STUDY",note:"A study of presence and absence. A small area of light carries the weight of the whole frame.",credit:"OBSCURA / PLATE 01"},
   {title:"GEOMETRY & SPACE",category:"02 / ARCHITECTURAL STUDY",note:"Structure becomes composition. Follow the hard edges, then notice the negative space holding them together.",credit:"OBSCURA / PLATE 02"},
@@ -567,7 +567,7 @@ document.addEventListener("visibilitychange",()=>{
   {title:"A ROOM BETWEEN",category:"05 / SPATIAL STUDY",note:"Architecture becomes an image through scale and perspective. Let the lines guide your eye toward the quieter details.",credit:"OBSCURA / PLATE 05"},
   {title:"AFTER THE LIGHT",category:"06 / LIGHT STUDY",note:"The brightest point is only the beginning. The surrounding darkness gives the image its weight.",credit:"OBSCURA / PLATE 06"},
   {title:"SURFACE / MEMORY",category:"07 / MATERIAL STUDY",note:"Marks, grain and imperfection give a surface its character. Read the photograph slowly, from broad tones to small details.",credit:"OBSCURA / PLATE 07"},
-  {title:"THE LAST WALK",category:"08 / RUNWAY STUDY",note:"A lone figure passes beneath a sequence of vaulted arches. Repetition and shadow pull the eye towards the vanishing point.",credit:"OTTO FREIJSER / UNSPLASH · OBSCURA PLATE 08"}
+  {title:"A STUDY IN SOLITUDE",category:"08 / LIGHT & FORM",note:"A solitary figure crosses a monumental field of shadow. Scale, geometry and a narrow passage of light hold the composition in balance.",credit:"UNSPLASH · OBSCURA PLATE 08"}
  ];
  let renderer,scene,camera,raf=0,visible=false,progress=0,lastFrameTime=0,lastCaption=-1;
  let sx=0,sy=0,downX=0,downY=0,pointerDown=false,artworks=[];
@@ -594,51 +594,47 @@ document.addEventListener("visibilitychange",()=>{
   return texture;
  }
 
- function addSpot(side,z,power=1120){
-  const spot=new THREE.SpotLight(0xfff8f0,1,0,.46,.86,2);
+ function addSpot(z,power=1580){
+  const spot=new THREE.SpotLight(0xfff8f0,1,0,.5,.9,2);
   spot.power=power;spot.distance=0;spot.decay=2;
-  spot.position.set(side*4.55,3.7,z+1.75);
-  const target=new THREE.Object3D();target.position.set(side*7.22,.05,z);
+  spot.position.set(0,4.35,z+3.15);
+  const target=new THREE.Object3D();target.position.set(0,0,z);
   scene.add(target);spot.target=target;scene.add(spot);
  }
 
  function addWallArtwork(source,index){
-  const side=index%2===0?-1:1,z=-7-index*9.35;
-  const width=4.25,height=5.0,rotation=side<0?Math.PI/2:-Math.PI/2;
-  const frameMaterial=new THREE.MeshStandardMaterial({color:0x101010,roughness:.56,metalness:.22});
+  const z=-7-index*9.35;
+  const width=5.35,height=6.35;
+  const frameMaterial=new THREE.MeshStandardMaterial({color:0x101010,roughness:.56,metalness:.18});
   const frame=new THREE.Mesh(new THREE.BoxGeometry(width+.28,height+.3,.12),frameMaterial);
-  frame.position.set(side*7.34,.05,z);frame.rotation.y=rotation;scene.add(frame);
-  const material=new THREE.MeshStandardMaterial({
-   map:source,color:0xffffff,roughness:.92,metalness:0,
-   emissive:0x080808,emissiveMap:source,emissiveIntensity:.12,
-   side:THREE.DoubleSide
-  });
-  const picture=new THREE.Mesh(new THREE.PlaneGeometry(width,height),material);
-  picture.position.set(side*7.25,.05,z);picture.rotation.y=rotation;
-  picture.userData.workIndex=index;picture.userData.artWidth=width;picture.userData.artHeight=height;
-  scene.add(picture);artworks.push(picture);
-  addSpot(side,z,1180);
- }
-
- function addFinalArtwork(source){
-  const image=source.image,aspect=(image.naturalWidth||image.width)/(image.naturalHeight||image.height);
-  const height=7,width=Math.min(6.4,height*aspect),z=-82.82;
-  const frameMaterial=new THREE.MeshStandardMaterial({color:0x121212,roughness:.52,metalness:.24});
-  const frame=new THREE.Mesh(new THREE.BoxGeometry(width+.3,height+.3,.15),frameMaterial);
   frame.position.set(0,0,z-.06);scene.add(frame);
   const material=new THREE.MeshStandardMaterial({
    map:source,color:0xffffff,roughness:.92,metalness:0,
-   emissive:0x090909,emissiveMap:source,emissiveIntensity:.14,
+   emissive:0x0c0c0c,emissiveMap:source,emissiveIntensity:.16,
+   side:THREE.DoubleSide
+  });
+  const picture=new THREE.Mesh(new THREE.PlaneGeometry(width,height),material);
+  picture.position.set(0,0,z+.04);
+  picture.userData.workIndex=index;picture.userData.artWidth=width;picture.userData.artHeight=height;
+  scene.add(picture);artworks.push(picture);
+  addSpot(z,1580);
+ }
+
+ function addFinalArtwork(source){
+  const width=5.35,height=6.35,z=-82.82;
+  const frameMaterial=new THREE.MeshStandardMaterial({color:0x101010,roughness:.56,metalness:.18});
+  const frame=new THREE.Mesh(new THREE.BoxGeometry(width+.28,height+.3,.12),frameMaterial);
+  frame.position.set(0,0,z-.06);scene.add(frame);
+  const material=new THREE.MeshStandardMaterial({
+   map:source,color:0xffffff,roughness:.92,metalness:0,
+   emissive:0x0c0c0c,emissiveMap:source,emissiveIntensity:.16,
    side:THREE.DoubleSide
   });
   const picture=new THREE.Mesh(new THREE.PlaneGeometry(width,height),material);
   picture.position.set(0,0,z+.04);
   picture.userData.workIndex=7;picture.userData.artWidth=width;picture.userData.artHeight=height;
   scene.add(picture);artworks.push(picture);
-  const spot=new THREE.SpotLight(0xfff8ef,1,0,.34,.9,2);
-  spot.power=1850;spot.distance=0;spot.decay=2;spot.position.set(0,4.7,z+5.3);
-  const target=new THREE.Object3D();target.position.set(0,0,z+.04);
-  scene.add(target);spot.target=target;scene.add(spot);
+  addSpot(z,1650);
  }
 
  function buildRunway(){
@@ -786,8 +782,8 @@ document.addEventListener("visibilitychange",()=>{
    renderer.setClearColor(0x000000,1);
    scene=new THREE.Scene();scene.background=new THREE.Color(0x000000);
    camera=new THREE.PerspectiveCamera(coarse?51:47,stage.clientWidth/stage.clientHeight,.1,140);
-   camera.position.set(-1.58,0,-.2);camera.lookAt(-7.22,0,-7);
-   lookTarget.set(-7.22,0,-7);
+   camera.position.set(0,0,-.2);camera.lookAt(0,0,-10);
+   lookTarget.set(0,0,-10);
    buildRunway();resize();update(reduced?1:1/60);renderer.render(scene,camera);
    const loader=new THREE.TextureLoader();
    urls.slice(0,7).forEach((url,index)=>loader.load(url,texture=>{
@@ -797,7 +793,7 @@ document.addEventListener("visibilitychange",()=>{
    loader.load(urls[7],texture=>{
     try{
      texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-     addFinalArtwork(texture);if(reduced)renderer.render(scene,camera);else start();
+     addFinalArtwork(monoTexture(texture));if(reduced)renderer.render(scene,camera);else start();
     }catch(error){console.warn("Final runway plate could not be mounted:",error);}
    },undefined,error=>console.warn("Final runway plate unavailable:",error));
   }catch(error){console.error("OBSCURA runway failed to initialise",error);canvas.style.display="none";}
