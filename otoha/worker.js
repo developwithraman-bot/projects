@@ -2,7 +2,7 @@ const MEDIA = {
   "/media/01-earbuds.png": "https://audiospares.co.uk/cdn/shop/files/o1_abcce7b5-80b2-44cd-aa91-8ffa394adf84_1000x1000.png?v=1696884568",
   "/media/02-headphones.jpg": "https://dfnqgzctqh74q.cloudfront.net/files/67bc699a3787030008ca05eb/Amiron-wireless-copper-slide-1-xs.jpg",
   "/media/03-wired-iems.png": "https://www.headphonezone.in/cdn/shop/files/Hedaphone-Zone-KZ-Thunder-Type-C-001.png?v=1773741456&width=1160",
-  "/media/04-speaker.jpg": "https://niceboy.eu/files/produkt/raze-supersonic-xl/raze-supersonic-xl-gallery-03.jpg"
+  "/media/04-speaker.jpg": "https://images.unsplash.com/photo-1558537348-c0f8e733989d?fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDI1fHx8ZW58MHx8fHx8&ixlib=rb-4.1.0&q=60&w=1800"
 };
 
 export default {
