@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050505">
-<meta name="description" content="OBSCURA — a live seven-frame photographic motion study.">
 <title>OBSCURA — Live Image Field</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,33 +14,33 @@
 html,body{margin:0;width:100%;min-height:100%;background:#050505;color:var(--paper);scrollbar-width:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
 body{overflow-x:hidden}
-#experience{position:relative;width:100%;height:100svh;height:100dvh;min-height:560px;overflow:hidden;background:#050505;isolation:isolate;perspective:1400px}
+#experience{position:fixed;inset:0;width:100%;height:100svh;height:100dvh;min-height:0;overflow:hidden;background:#050505;isolation:isolate;z-index:2}
 #particles{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;outline:0;touch-action:pan-y}
-#experience:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 52% 48%,transparent 22%,rgba(0,0,0,.2) 70%,rgba(0,0,0,.55) 100%),linear-gradient(0deg,rgba(0,0,0,.36),transparent 28%,transparent 72%,rgba(0,0,0,.28)}
-#experience:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
-.brand{position:absolute;z-index:5;top:clamp(22px,4.2vh,48px);left:var(--pad);display:flex;align-items:center;gap:12px;font:500 12px var(--display);letter-spacing:.22em}
+#experience:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 52% 48%,transparent 22%,rgba(0,0,0,.18) 70%,rgba(0,0,0,.5) 100%),linear-gradient(0deg,rgba(0,0,0,.36),transparent 28%,transparent 72%,rgba(0,0,0,.28)}
+#experience:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.1;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+#scroll-track{height:720vh;width:1px;position:relative;z-index:0;pointer-events:none}
+.brand{position:absolute;z-index:5;top:clamp(22px,4.2vh,48px);left:var(--pad);display:flex;align-items:center;gap:12px;font:500 12px var(--display);letter-spacing:.22em;pointer-events:none}
 .brand-mark{width:29px;height:29px;border:1px solid rgba(239,237,231,.48);border-radius:50%;display:grid;place-items:center;font:400 16px Georgia,serif;color:var(--accent)}
-.edition{position:absolute;z-index:5;right:var(--pad);top:clamp(26px,4.5vh,52px);text-align:right;color:var(--muted);font:8px var(--mono);letter-spacing:.17em;line-height:1.7}
+.edition{position:absolute;z-index:5;right:var(--pad);top:clamp(26px,4.5vh,52px);text-align:right;color:var(--muted);font:8px var(--mono);letter-spacing:.17em;line-height:1.7;pointer-events:none}
 .edition b{display:block;color:var(--accent);font-weight:400}
-.copy{position:absolute;z-index:5;left:var(--pad);bottom:clamp(64px,11vh,112px);width:min(390px,42vw);pointer-events:none;transform:translateZ(50px)}
+.copy{position:absolute;z-index:5;left:var(--pad);bottom:clamp(64px,11vh,112px);width:min(390px,42vw);pointer-events:none}
 .kicker{display:flex;align-items:center;gap:10px;margin-bottom:18px;color:var(--accent);font:8px var(--mono);letter-spacing:.18em}
 .kicker:before{content:"";width:22px;height:1px;background:currentColor}
-h1{margin:0;max-width:9ch;font:400 clamp(38px,5.3vw,76px)/.96 var(--display);letter-spacing:-.075em;text-wrap:balance;text-shadow:0 12px 32px rgba(0,0,0,.3);transition:opacity .24s,transform .35s,filter .24s}
-.description{margin:17px 0 0;max-width:30ch;color:rgba(239,237,231,.58);font:300 12px/1.8 Manrope,sans-serif;transition:opacity .24s,transform .35s}
+h1{margin:0;max-width:9ch;font:400 clamp(38px,5.3vw,76px)/.96 var(--display);letter-spacing:-.075em;text-wrap:balance;text-shadow:0 12px 32px rgba(0,0,0,.3);transition:opacity .22s,transform .3s,filter .22s}
+.description{margin:17px 0 0;max-width:30ch;color:rgba(239,237,231,.58);font:300 12px/1.8 Manrope,sans-serif;transition:opacity .22s,transform .3s}
 .copy.changing h1,.copy.changing .description{opacity:0;transform:translateY(8px);filter:blur(3px)}
-.chapter-index{position:absolute;z-index:5;left:var(--pad);top:50%;display:flex;align-items:center;gap:10px;transform:translateY(-50%);color:var(--muted);font:8px var(--mono);letter-spacing:.13em}
+.chapter-index{position:absolute;z-index:5;left:var(--pad);top:50%;display:flex;align-items:center;gap:10px;transform:translateY(-50%);color:var(--muted);font:8px var(--mono);letter-spacing:.13em;pointer-events:none}
 .chapter-index strong{font:400 16px var(--display);color:var(--paper)}
 .index-line{width:1px;height:116px;background:rgba(239,237,231,.17);position:relative;margin:0 2px}
 .index-line span{position:absolute;inset:0;background:var(--accent);transform:scaleY(0);transform-origin:top}
 .chapter-total{color:rgba(239,237,231,.28)}
-.scroll-cue{position:absolute;z-index:5;right:var(--pad);bottom:clamp(28px,5vh,54px);display:flex;align-items:center;gap:12px;color:var(--muted);font:8px var(--mono);letter-spacing:.17em}
+.scroll-cue{position:absolute;z-index:5;right:var(--pad);bottom:clamp(28px,5vh,54px);display:flex;align-items:center;gap:12px;color:var(--muted);font:8px var(--mono);letter-spacing:.17em;pointer-events:none}
 .scroll-cue i{width:42px;height:1px;background:var(--accent)}
-#render-state{position:absolute;z-index:8;left:var(--pad);top:auto;bottom:26px;color:rgba(239,237,231,.28);font:7px var(--mono);letter-spacing:.14em}
+#render-state{position:absolute;z-index:8;left:var(--pad);bottom:26px;color:rgba(239,237,231,.3);font:7px var(--mono);letter-spacing:.14em;pointer-events:none}
 #render-state b{color:var(--accent);font-weight:400}
 #load-error{position:absolute;z-index:20;inset:0;display:none;place-items:center;padding:28px;background:#050505;color:#efede7;text-align:center;font:11px/1.8 var(--mono);letter-spacing:.08em}
 #load-error.show{display:grid}
 @media(max-width:700px){
- #experience{min-height:100svh}
  .brand{top:calc(18px + env(safe-area-inset-top));left:18px;font-size:10px;gap:9px}
  .brand-mark{width:25px;height:25px;font-size:14px}
  .edition{top:calc(22px + env(safe-area-inset-top));right:17px;font-size:6px;letter-spacing:.12em}
@@ -56,14 +55,11 @@ h1{margin:0;max-width:9ch;font:400 clamp(38px,5.3vw,76px)/.96 var(--display);let
  .scroll-cue i{width:22px}
  #render-state{left:22px;bottom:calc(27px + env(safe-area-inset-bottom));font-size:6px}
 }
-@media(prefers-reduced-motion:reduce){.copy h1,.copy .description{transition:none}}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"></script>
 </head>
 <body>
 <main id="experience" aria-label="OBSCURA real-time 3D photographic field">
- <canvas id="particles" aria-label="A live GPU-rendered particle image field"></canvas>
+ <canvas id="particles"></canvas>
  <div class="brand"><span class="brand-mark">O</span><span>OBSCURA</span></div>
  <div class="edition">LIVE IMAGE FIELD<b>SEVEN STUDIES / 2026</b></div>
  <div class="copy" id="copy">
@@ -73,9 +69,10 @@ h1{margin:0;max-width:9ch;font:400 clamp(38px,5.3vw,76px)/.96 var(--display);let
  </div>
  <div class="chapter-index"><strong id="chapter-number">01</strong><span class="index-line"><span id="progress-fill"></span></span><span class="chapter-total">07</span></div>
  <div class="scroll-cue"><i></i><span>SCROLL TO TRANSFORM</span></div>
- <div id="render-state">INITIALISING <b>WEBGL FIELD</b></div>
- <div id="load-error">THE GPU RENDER COULD NOT START.<br>OBSCURA REQUIRES A WEBGL-CAPABLE BROWSER.</div>
+ <div id="render-state">LOADING IMAGE FIELD</div>
+ <div id="load-error">THE GPU RENDER COULD NOT START.<br>WEBGL ERROR: <span id="error-detail">UNKNOWN</span></div>
 </main>
+<div id="scroll-track" aria-hidden="true"></div>
 <script type="module">
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
 
@@ -90,101 +87,212 @@ const chapters=[
 ];
 const paths=["/media/01.webp","/media/02.png","/media/03.png","/media/04.png","/media/05.webp","/media/06.webp","/media/07.webp"];
 const $=s=>document.querySelector(s);
-const canvas=$("#particles"),experience=$("#experience"),copy=$("#copy");
+const canvas=$("#particles"),copy=$("#copy");
 const mobile=matchMedia("(max-width:700px), (pointer:coarse)").matches;
+let renderer,scene,camera,particles,geometry,material,textures=[],active=-1,raf=0,progress=0,pointerX=0,pointerY=0,pointerPresence=0;
 const uniforms={
- uTex0:{value:null},uTex1:{value:null},uTex2:{value:null},uTex3:{value:null},uTex4:{value:null},uTex5:{value:null},uTex6:{value:null},
- uAspect0:{value:1},uAspect1:{value:1},uAspect2:{value:1},uAspect3:{value:1},uAspect4:{value:1},uAspect5:{value:1},uAspect6:{value:1},
- uScroll:{value:0},uTime:{value:0},uAspect:{value:innerWidth/innerHeight},uPointer:{value:new THREE.Vector2()},uPointerPresence:{value:0},uPointSize:{value:1.8}
+ uTex0:{value:null},uTex1:{value:null},uTextureAspect:{value:new THREE.Vector2(1,1)},
+ uProgress:{value:0},uTime:{value:0},uAspect:{value:innerWidth/innerHeight},
+ uPointer:{value:new THREE.Vector2()},uPointerPresence:{value:0},uPointSize:{value:1.8}
 };
-let renderer,scene,camera,particles,geometry,material,textures=[],raf=0,active=-1;
-const vertexShader = [
-"precision highp float;",
-"uniform sampler2D uTex0; uniform sampler2D uTex1; uniform sampler2D uTex2; uniform sampler2D uTex3; uniform sampler2D uTex4; uniform sampler2D uTex5; uniform sampler2D uTex6;",
-"uniform float uAspect0; uniform float uAspect1; uniform float uAspect2; uniform float uAspect3; uniform float uAspect4; uniform float uAspect5; uniform float uAspect6;",
-"uniform float uScroll; uniform float uTime; uniform float uAspect; uniform vec2 uPointer; uniform float uPointerPresence; uniform float uPointSize;",
-"varying vec3 vColor; varying float vAlpha;",
-"float hash21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123);}",
-"vec4 sampleImage(float n,vec2 p){float a=1.0;if(n<0.5)a=uAspect0;else if(n<1.5)a=uAspect1;else if(n<2.5)a=uAspect2;else if(n<3.5)a=uAspect3;else if(n<4.5)a=uAspect4;else if(n<5.5)a=uAspect5;else a=uAspect6;const float frame=3.05/1.83;vec2 q=p;float inside=1.0;if(a>frame){float h=frame/a;float e=(1.0-h)*.5;q.y=(p.y-e)/h;inside=step(e,p.y)*step(p.y,1.0-e);}else{float w=a/frame;float e=(1.0-w)*.5;q.x=(p.x-e)/w;inside=step(e,p.x)*step(p.x,1.0-e);}vec4 c;if(n<0.5)c=texture2D(uTex0,q);else if(n<1.5)c=texture2D(uTex1,q);else if(n<2.5)c=texture2D(uTex2,q);else if(n<3.5)c=texture2D(uTex3,q);else if(n<4.5)c=texture2D(uTex4,q);else if(n<5.5)c=texture2D(uTex5,q);else c=texture2D(uTex6,q);c.a*=inside;return c;}",
-"float silhouette(vec2 p,float seed){vec2 q=(p-.5)*vec2(1.8,1.0);float r=length(q);float a=atan(q.y,q.x);float x=hash21(vec2(seed+2.1,7.3));float y=hash21(vec2(seed+8.4,3.7));float z=hash21(vec2(seed+4.6,9.2));float lobes=2.0+floor(x*4.0);float wave=sin(a*lobes+y*6.2831+r*(5.0+z*7.0));float fine=sin(a*(lobes+2.0)-r*13.0+x*4.0);float edge=.855+(y-.5)*.12+wave*(.025+z*.035)+fine*.012;return 1.0-smoothstep(edge-.045,edge+.045,r);}",
-"void main(){float s=clamp(uScroll,0.0,6.0);float from=floor(min(s,5.9999));float to=min(from+1.0,6.0);float blend=smoothstep(.015,.985,fract(s));if(s>=6.0){from=6.0;to=6.0;blend=0.0;}vec4 a=sampleImage(from,uv);vec4 b=sampleImage(to,uv);vec4 color=mix(a,b,blend);float mask=mix(silhouette(uv,from+1.0),silhouette(uv,to+1.0),blend);float lum=dot(color.rgb,vec3(.2126,.7152,.0722));float angle=atan(uv.y-.5,uv.x-.5);float radius=length((uv-.5)*vec2(1.8,1.0));float armWave=sin(angle*(2.0+mix(from,to,blend))-radius*8.0+uTime*.045);float arm=pow(max(0.0,armWave),7.0)*mask;vec3 pos=vec3((uv.x-.5)*3.05,(uv.y-.5)*1.83,(lum-.42)*.18);pos.xy+=vec2(cos(angle+1.1),sin(angle+1.1))*arm*.065;pos.z+=arm*.11;",
-"vec2 randomDirection=vec2(hash21(uv+.37),hash21(uv+8.4))-.5;vec3 cloud=vec3(randomDirection*vec2(2.05,1.2),(hash21(uv+4.1)-.5)*1.45);float transition=sin(fract(s)*3.14159265);float scatter=transition*.25;pos+=cloud*scatter;pos.z+=sin(uTime*.32+hash21(uv)*6.2831)*.036+sin(uv.x*18.0+uTime*.22)*cos(uv.y*13.0)*.024+arm*.065;",
-"vec4 projected=projectionMatrix*modelViewMatrix*vec4(pos,1.0);vec2 delta=projected.xy/projected.w-uPointer;float dist=length(vec2(delta.x*uAspect,delta.y));float influence=exp(-dist*dist*39.0)*uPointerPresence;float ripple=sin(dist*31.0-uTime*2.35)*influence*.038;pos.xy+=normalize(delta+vec2(.00001))*ripple;pos.z+=influence*.022+ripple*.55;",
-"float zoom=1.0+transition*.105;pos.xy*=zoom;vec4 mv=modelViewMatrix*vec4(pos,1.0);gl_Position=projectionMatrix*mv;float perspectiveSize=5.8/max(1.0,-mv.z);gl_PointSize=uPointSize*(.82+hash21(uv)*.52)*perspectiveSize;vColor=color.rgb*(1.04+arm*.12);vAlpha=color.a*mask*(.88+.12*(1.0-transition));}"
-].join("\n");
-const fragmentShader=[
-"precision highp float;varying vec3 vColor;varying float vAlpha;",
-"void main(){float d=length(gl_PointCoord-.5);float a=1.0-smoothstep(.28,.5,d);if(a<.015)discard;gl_FragColor=vec4(vColor,a*vAlpha);}", "#include <tonemapping_fragment>", "#include <colorspace_fragment>"
-].join("\n");
+const vertexShader=`
+precision highp float;
+uniform sampler2D uTex0;
+uniform sampler2D uTex1;
+uniform vec2 uTextureAspect;
+uniform float uProgress;
+uniform float uTime;
+uniform float uAspect;
+uniform vec2 uPointer;
+uniform float uPointerPresence;
+uniform float uPointSize;
+varying vec3 vColor;
+varying float vAlpha;
+float hash21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123);}
+vec2 fitCoord(vec2 coord,float imageAspect,out float insideImage){
+ const float frameAspect=3.05/1.83;
+ vec2 q=coord;
+ insideImage=1.0;
+ if(imageAspect>frameAspect){
+  float visibleHeight=frameAspect/imageAspect;
+  float edge=(1.0-visibleHeight)*0.5;
+  q.y=(coord.y-edge)/visibleHeight;
+  insideImage=step(edge,coord.y)*step(coord.y,1.0-edge);
+ }else{
+  float visibleWidth=imageAspect/frameAspect;
+  float edge=(1.0-visibleWidth)*0.5;
+  q.x=(coord.x-edge)/visibleWidth;
+  insideImage=step(edge,coord.x)*step(coord.x,1.0-edge);
+ }
+ return q;
+}
+float imageSilhouette(vec2 coord,float seed){
+ vec2 p=(coord-.5)*vec2(1.8,1.0);
+ float radius=length(p),angle=atan(p.y,p.x);
+ float a=hash21(vec2(seed+2.1,7.3));
+ float b=hash21(vec2(seed+8.4,3.7));
+ float c=hash21(vec2(seed+4.6,9.2));
+ float lobes=2.0+floor(a*4.0);
+ float wave=sin(angle*lobes+b*6.2831+radius*(5.0+c*7.0));
+ float fine=sin(angle*(lobes+2.0)-radius*13.0+a*4.0);
+ float edge=.855+(b-.5)*.12+wave*(.025+c*.035)+fine*.012;
+ return 1.0-smoothstep(edge-.045,edge+.045,radius);
+}
+void main(){
+ float insideA,insideB;
+ vec2 coordA=fitCoord(uv,uTextureAspect.x,insideA);
+ vec2 coordB=fitCoord(uv,uTextureAspect.y,insideB);
+ vec4 fromColor=texture2D(uTex0,coordA);fromColor.a*=insideA;
+ vec4 toColor=texture2D(uTex1,coordB);toColor.a*=insideB;
+ float imageBlend=smoothstep(.02,.98,clamp(uProgress,0.0,1.0));
+ vec4 color=mix(fromColor,toColor,imageBlend);
+ float luminance=dot(color.rgb,vec3(.2126,.7152,.0722));
+ float angle=atan(uv.y-.5,uv.x-.5);
+ float radius=length((uv-.5)*vec2(1.8,1.0));
+ float fromMask=imageSilhouette(uv,1.0);
+ float toMask=imageSilhouette(uv,2.0);
+ float mask=mix(fromMask,toMask,imageBlend);
+ float armWave=sin(angle*mix(2.0,4.0,imageBlend)-radius*8.0+uTime*.045);
+ float arm=pow(max(0.0,armWave),7.0)*mask;
+ vec3 position=vec3((uv.x-.5)*3.05,(uv.y-.5)*1.83,(luminance-.42)*.18);
+ position.xy+=vec2(cos(angle+1.1),sin(angle+1.1))*arm*.065;
+ position.z+=arm*.11;
+ vec2 randomDirection=vec2(hash21(uv+.37),hash21(uv+8.4))-.5;
+ vec3 cloud=vec3(randomDirection*vec2(2.05,1.2),(hash21(uv+4.1)-.5)*1.45);
+ float transition=sin(imageBlend*3.14159265);
+ position+=cloud*transition*.22;
+ position.z+=sin(uTime*.32+hash21(uv)*6.2831)*.036;
+ position.z+=sin(uv.x*18.0+uTime*.22)*cos(uv.y*13.0)*.024+arm*.065;
+ vec4 projected=projectionMatrix*modelViewMatrix*vec4(position,1.0);
+ vec2 delta=projected.xy/projected.w-uPointer;
+ float dist=length(vec2(delta.x*uAspect,delta.y));
+ float influence=exp(-dist*dist*39.0)*uPointerPresence;
+ float ripple=sin(dist*31.0-uTime*2.35)*influence*.038;
+ position.xy+=normalize(delta+vec2(.00001))*ripple;
+ position.z+=influence*.022+ripple*.55;
+ vec4 mv=modelViewMatrix*vec4(position,1.0);
+ gl_Position=projectionMatrix*mv;
+ float perspectiveSize=5.8/max(1.0,-mv.z);
+ gl_PointSize=uPointSize*(.82+hash21(uv)*.52)*perspectiveSize;
+ vColor=color.rgb*(1.04+arm*.12);
+ vAlpha=color.a*mask;
+}
+`;
+const fragmentShader=`
+precision highp float;
+varying vec3 vColor;
+varying float vAlpha;
+void main(){
+ float distanceFromCenter=length(gl_PointCoord-.5);
+ float alpha=1.0-smoothstep(.28,.5,distanceFromCenter);
+ if(alpha<.015)discard;
+ gl_FragColor=vec4(vColor,alpha*vAlpha);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+}
+`;
 function setChapter(index){
- index=Math.max(0,Math.min(6,index));if(index===active)return;active=index;
- const c=chapters[index];copy.classList.add("changing");
- window.setTimeout(()=>{ $("#kicker").textContent=c.k;$("#chapter-title").innerHTML=c.t;$("#chapter-description").textContent=c.d;copy.classList.remove("changing");},150);
+ index=Math.max(0,Math.min(6,index));
+ if(index===active)return;
+ active=index;
+ const c=chapters[index];
+ copy.classList.add("changing");
+ window.setTimeout(()=>{
+  $("#kicker").textContent=c.k;
+  $("#chapter-title").innerHTML=c.t;
+  $("#chapter-description").textContent=c.d;
+  copy.classList.remove("changing");
+ },120);
  $("#chapter-number").textContent=String(index+1).padStart(2,"0");
  document.documentElement.style.setProperty("--accent",c.a);
 }
-function onScroll(progress){
- uniforms.uScroll.value=progress*6;
- const index=Math.min(6,Math.floor(progress*6+0.00001));
- setChapter(index);
+function applyProgress(value){
+ progress=THREE.MathUtils.clamp(value,0,1);
+ const scaled=progress*6;
+ const index=Math.min(5,Math.floor(scaled));
+ const blend=progress>=1?1:scaled-index;
+ const textureIndex=progress>=1?5:index;
+ uniforms.uTex0.value=textures[textureIndex];
+ uniforms.uTex1.value=textures[Math.min(6,textureIndex+1)];
+ uniforms.uTextureAspect.value.set(
+  (textures[textureIndex].image.naturalWidth||textures[textureIndex].image.width)/(textures[textureIndex].image.naturalHeight||textures[textureIndex].image.height),
+  (textures[Math.min(6,textureIndex+1)].image.naturalWidth||textures[Math.min(6,textureIndex+1)].image.width)/(textures[Math.min(6,textureIndex+1)].image.naturalHeight||textures[Math.min(6,textureIndex+1)].image.height)
+ );
+ uniforms.uProgress.value=blend;
+ setChapter(Math.min(6,Math.floor(scaled+.5)));
  $("#progress-fill").style.transform="scaleY("+progress+")";
+}
+function readScroll(){
+ const maxScroll=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+ applyProgress(window.scrollY/maxScroll);
 }
 function resize(){
  if(!renderer)return;
- const w=innerWidth,h=innerHeight,aspect=w/h;uniforms.uAspect.value=aspect;
+ const w=innerWidth,h=innerHeight,aspect=w/h;
+ uniforms.uAspect.value=aspect;
  camera.aspect=aspect;camera.updateProjectionMatrix();
  const viewH=2*camera.position.z*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5));
- const viewW=viewH*aspect;const scale=Math.min(.92*viewW/3.05,.88*viewH/1.83);
+ const viewW=viewH*aspect;
+ const scale=Math.min(.92*viewW/3.05,.88*viewH/1.83);
  particles.scale.setScalar(scale);
  renderer.setSize(w,h,false);
  uniforms.uPointSize.value=Math.max(1.45,Math.min(2.35,w/720))*renderer.getPixelRatio();
 }
-function render(){
- raf=0;
- if(!renderer||document.hidden)return;
+function animate(){
+ if(document.hidden)return;
  uniforms.uTime.value=performance.now()*.001;
- const p=uniforms.uPointer.value;
- uniforms.uPointerPresence.value+=((pointerInside?1:0)-uniforms.uPointerPresence.value)*.06;
- particles.rotation.y+=(pointerX*.035+uniforms.uScroll.value*.012-particles.rotation.y)*.035;
+ uniforms.uPointerPresence.value+=(pointerPresence-uniforms.uPointerPresence.value)*.06;
+ particles.rotation.y+=(pointerX*.035+progress*.018-particles.rotation.y)*.035;
  particles.rotation.x+=(pointerY*.025-particles.rotation.x)*.035;
  particles.rotation.z+=(Math.sin(uniforms.uTime.value*.16)*.006-particles.rotation.z)*.018;
  renderer.render(scene,camera);
- raf=requestAnimationFrame(render);
 }
-let pointerX=0,pointerY=0,pointerInside=false;
-function start(){if(!raf&&!document.hidden)raf=requestAnimationFrame(render);}
 async function init(){
  try{
   renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:"low-power"});
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?.84:1.25));
-  renderer.setClearColor(0x050505,1);renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.setClearColor(0x050505,1);
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
   scene=new THREE.Scene();scene.background=new THREE.Color(0x050505);
-  camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,40);camera.position.set(0,0,5.8);camera.lookAt(0,0,0);
+  camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,40);
+  camera.position.set(0,0,5.8);camera.lookAt(0,0,0);
   const grid=mobile?{x:152,y:92}:{x:316,y:190};
   geometry=new THREE.PlaneGeometry(3.05,1.83,grid.x,grid.y);
   material=new THREE.ShaderMaterial({uniforms,vertexShader,fragmentShader,transparent:true,depthWrite:false,blending:THREE.NormalBlending});
   particles=new THREE.Points(geometry,material);scene.add(particles);resize();
   const loader=new THREE.TextureLoader();
-  textures=await Promise.all(paths.map((path)=>new Promise((resolve,reject)=>loader.load(path,(texture)=>{
-   texture.colorSpace=THREE.SRGBColorSpace;texture.minFilter=mobile?THREE.LinearFilter:THREE.LinearMipmapLinearFilter;texture.magFilter=THREE.LinearFilter;texture.generateMipmaps=!mobile;texture.anisotropy=mobile?1:Math.min(4,renderer.capabilities.getMaxAnisotropy());
-   if(mobile){const im=texture.image,w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,scale=Math.min(1,1024/Math.max(w,h));if(scale<1){const c=document.createElement("canvas");c.width=Math.round(w*scale);c.height=Math.round(h*scale);const ctx=c.getContext("2d",{alpha:false});ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(im,0,0,c.width,c.height);texture.image=c;texture.needsUpdate=true;}}
+  textures=await Promise.all(paths.map(path=>new Promise((resolve,reject)=>loader.load(path,texture=>{
+   texture.colorSpace=THREE.SRGBColorSpace;
+   texture.minFilter=mobile?THREE.LinearFilter:THREE.LinearMipmapLinearFilter;
+   texture.magFilter=THREE.LinearFilter;
+   texture.generateMipmaps=!mobile;
+   texture.anisotropy=mobile?1:Math.min(4,renderer.capabilities.getMaxAnisotropy());
+   if(mobile){
+    const im=texture.image,w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,scale=Math.min(1,1024/Math.max(w,h));
+    if(scale<1){const c=document.createElement("canvas");c.width=Math.round(w*scale);c.height=Math.round(h*scale);const ctx=c.getContext("2d",{alpha:false});ctx.drawImage(im,0,0,c.width,c.height);texture.image=c;texture.needsUpdate=true;}
+   }
    resolve(texture);
   },undefined,reject))));
-  const textureUniforms=["uTex0","uTex1","uTex2","uTex3","uTex4","uTex5","uTex6"];
-  const aspectUniforms=["uAspect0","uAspect1","uAspect2","uAspect3","uAspect4","uAspect5","uAspect6"];
-  textures.forEach((texture,i)=>{uniforms[textureUniforms[i]].value=texture;uniforms[aspectUniforms[i]].value=(texture.image.naturalWidth||texture.image.width)/(texture.image.naturalHeight||texture.image.height);});
+  applyProgress(0);
   $("#render-state").innerHTML="60K POINT FIELD <b> / REALTIME WEBGL</b>";
-  start();
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.to(uniforms.uScroll,{value:6,ease:"none",scrollTrigger:{trigger:experience,start:"top top",end:()=>"+="+Math.round(innerHeight*7.2),scrub:mobile?.62:.9,pin:true,pinSpacing:true,anticipatePin:1,invalidateOnRefresh:true,onUpdate:self=>onScroll(self.progress)}});
-  ScrollTrigger.refresh();
-  onScroll(0);
-  window.addEventListener("resize",()=>{resize();ScrollTrigger.refresh();},{passive:true});
-  window.addEventListener("scroll",start,{passive:true});
-  document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;}else start();});
-  window.addEventListener("pointermove",e=>{pointerX=(e.clientX/innerWidth-.5)*2;pointerY=(.5-e.clientY/innerHeight)*2;uniforms.uPointer.value.set(pointerX,-pointerY);pointerInside=true;start();},{passive:true});
-  window.addEventListener("pointerleave",()=>{pointerInside=false;},{passive:true});
- }catch(error){console.error("OBSCURA shader renderer failed",error);$("#render-state").textContent="WEBGL INITIALISATION FAILED";$("#load-error").classList.add("show");}
+  renderer.setAnimationLoop(animate);
+  readScroll();
+  window.addEventListener("scroll",readScroll,{passive:true});
+  window.addEventListener("resize",()=>{resize();readScroll();},{passive:true});
+  window.addEventListener("pointermove",e=>{
+   pointerX=(e.clientX/innerWidth-.5)*2;
+   pointerY=(.5-e.clientY/innerHeight)*2;
+   uniforms.uPointer.value.set(pointerX,-pointerY);
+   pointerPresence=1;
+  },{passive:true});
+  window.addEventListener("pointerleave",()=>{pointerPresence=0;},{passive:true});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)renderer.setAnimationLoop(animate);else renderer.setAnimationLoop(null);});
+ }catch(error){
+  console.error("OBSCURA render failed:",error);
+  $("#render-state").textContent="WEBGL INITIALISATION FAILED";
+  $("#error-detail").textContent=String(error?.message||error).slice(0,180);
+  $("#load-error").classList.add("show");
+ }
 }
 init();
 </script>
