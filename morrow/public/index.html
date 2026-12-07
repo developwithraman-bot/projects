@@ -1,126 +1,405 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#edf0e8"><meta name="description" content="MORROW — considered pieces for the everyday. Contemporary clothing, accessories and objects.">
-<meta property="og:title" content="MORROW — Considered for everyday"><meta property="og:description" content="A contemporary wardrobe, thoughtfully assembled.">
-<title>MORROW — Considered for everyday</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111318">
+<meta name="description" content="MORROW — everyday pieces for the hours between. A contemporary wardrobe designed to move with you.">
+<meta property="og:title" content="MORROW — Wear the next thing">
+<meta property="og:description" content="Everyday pieces for the hours between.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1783701329615-87ab36763f9b?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1800">
+<title>MORROW — Wear the next thing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.unsplash.com">
 <style>
-:root{--paper:#edf0e8;--ink:#1d2c24;--muted:#707d73;--line:rgba(29,44,36,.17);--accent:#82945d;--white:#f8faf5;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Plus Jakarta Sans',Arial,sans-serif;--mono:'DM Mono',monospace}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}button,a,input{font:inherit}button{color:inherit}a{color:inherit;text-decoration:none}button{border:0;background:none;cursor:pointer}.announcement{height:31px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font:9px var(--mono);letter-spacing:.14em;text-transform:uppercase}.nav{height:74px;padding:0 5vw;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid var(--line);position:relative;z-index:5}.navlinks{display:flex;gap:26px;font-size:10px;letter-spacing:.11em;text-transform:uppercase}.wordmark{font-size:27px;font-weight:800;letter-spacing:-.095em}.wordmark span{color:var(--accent)}.navright{display:flex;justify-content:flex-end;gap:22px;font:10px var(--mono);letter-spacing:.08em}.navright button{font:inherit}.bagcount{color:var(--accent)}.menu-toggle{display:none}.hero{padding:22px 5vw 0}.hero-meta{display:flex;justify-content:space-between;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:4px 0 13px}.hero-frame{height:min(71vw,690px);min-height:450px;position:relative;overflow:hidden;background:#a99a87}.hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;filter:saturate(.78)}.hero-frame:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.34),transparent 70%),linear-gradient(0deg,rgba(0,0,0,.23),transparent 40%)}.hero-copy{position:absolute;z-index:1;left:6%;bottom:8%;color:#fff;max-width:560px}.eyebrow{font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase}.hero h1{font-family:var(--serif);font-size:clamp(64px,10vw,146px);line-height:.76;letter-spacing:-.055em;font-weight:500;margin:22px 0 30px;max-width:760px}.hero h1 em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.055em}.hero-cta{display:inline-flex;align-items:center;gap:28px;padding:14px 17px;border:1px solid rgba(255,255,255,.72);font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;transition:.25s}.hero-cta:hover{background:white;color:var(--ink)}.hero-index{position:absolute;z-index:1;right:5%;bottom:8%;color:white;font:10px var(--mono)}.ticker{border-bottom:1px solid var(--line);padding:16px 5vw;display:flex;justify-content:space-between;gap:20px;font:9px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}.section{padding:105px 5vw}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:34px}.section-kicker{font:9px var(--mono);letter-spacing:.15em;color:var(--accent);text-transform:uppercase}.section h2{font-family:var(--serif);font-size:clamp(45px,6vw,82px);letter-spacing:-.045em;line-height:.84;font-weight:500;margin:12px 0 0}.section-note{max-width:220px;color:var(--muted);font-size:11px;line-height:1.7}.filters{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 22px}.filter{border:1px solid var(--line);padding:9px 13px;border-radius:30px;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;transition:.2s}.filter.active,.filter:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 13px}.product{min-width:0}.product-photo{position:relative;overflow:hidden;background:#d7d1c6;aspect-ratio: .76}.product-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}.product:hover .product-photo img{transform:scale(1.045)}.product-tag{position:absolute;left:10px;top:10px;background:var(--paper);padding:7px 9px;font:8px var(--mono);letter-spacing:.1em;text-transform:uppercase}.quick{position:absolute;bottom:10px;left:10px;right:10px;background:rgba(248,246,241,.94);padding:12px;text-align:left;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;transform:translateY(140%);transition:.25s}.product:hover .quick,.quick:focus{transform:translateY(0)}.product-info{display:flex;justify-content:space-between;gap:10px;padding-top:12px;font-size:11px}.product-info small{display:block;color:var(--muted);font-size:9px;margin-top:5px}.price{font:10px var(--mono);white-space:nowrap}.editorial{display:grid;grid-template-columns:1fr 1fr;min-height:560px;background:#dce2d7}.editorial-image{width:100%;height:100%;min-height:560px;object-fit:cover}.editorial-copy{padding:9%;display:flex;flex-direction:column;justify-content:center}.editorial-copy h2{font-family:var(--serif);font-size:clamp(54px,7vw,100px);line-height:.82;letter-spacing:-.05em;font-weight:500;margin:20px 0}.editorial-copy p{font-size:12px;line-height:1.8;color:#59675d;max-width:310px;margin:0 0 30px}.text-link{font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:8px;width:max-content}.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.category{height:390px;position:relative;overflow:hidden;background:#c8d0c3}.category img{width:100%;height:100%;object-fit:cover;transition:transform .7s}.category:hover img{transform:scale(1.04)}.category:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.45))}.category-label{position:absolute;z-index:1;bottom:20px;left:20px;color:#fff}.category-label strong{display:block;font-size:27px;letter-spacing:-.06em;font-weight:500}.category-label small{font:9px var(--mono);letter-spacing:.13em;text-transform:uppercase}.manifesto{background:var(--ink);color:var(--paper);padding:105px 8vw;display:grid;grid-template-columns:1fr 2fr;gap:40px}.manifesto p{font:clamp(32px,4.8vw,64px)/1.03 var(--serif);letter-spacing:-.025em;margin:0;max-width:850px}.manifesto p em{color:#b5c58c}.newsletter{padding:95px 5vw;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;border-bottom:1px solid var(--line)}.newsletter h2{font-family:var(--serif);font-size:clamp(48px,6vw,78px);font-weight:500;letter-spacing:-.045em;line-height:.82;margin:12px 0}.newsletter p{color:var(--muted);font-size:11px;line-height:1.7}.signup{display:flex;border-bottom:1px solid var(--ink);padding:12px 0;gap:10px}.signup input{background:transparent;border:0;outline:0;flex:1;min-width:0;font-size:12px}.signup button{font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}.footer{padding:38px 5vw 25px}.footer-top{display:flex;justify-content:space-between;gap:30px;padding-bottom:45px}.footer-brand{font-size:48px;font-weight:800;letter-spacing:-.1em}.footer-links{display:flex;gap:65px}.footer-links div{display:grid;gap:12px;align-content:start;font-size:10px;color:var(--muted)}.footer-links b{font:9px var(--mono);color:var(--ink);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}.footer-bottom{border-top:1px solid var(--line);padding-top:15px;display:flex;justify-content:space-between;color:var(--muted);font:8px var(--mono);letter-spacing:.08em;text-transform:uppercase}.overlay{position:fixed;inset:0;background:rgba(20,19,17,.45);z-index:20;opacity:0;pointer-events:none;transition:opacity .25s}.overlay.open{opacity:1;pointer-events:auto}.drawer{position:absolute;right:0;top:0;height:100%;width:min(440px,100%);background:var(--paper);padding:27px;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}.overlay.open .drawer{transform:translateX(0)}.drawer-head{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:20px;font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase}.drawer-items{overflow:auto;flex:1}.cart-item{display:grid;grid-template-columns:82px 1fr auto;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);font-size:11px}.cart-item img{width:82px;height:105px;object-fit:cover}.cart-item small{display:block;color:var(--muted);margin-top:7px}.cart-item button{font:9px var(--mono);color:var(--accent);margin-top:12px}.drawer-foot{border-top:1px solid var(--line);padding-top:18px}.subtotal{display:flex;justify-content:space-between;font:11px var(--mono);margin-bottom:15px}.checkout{width:100%;background:var(--ink);color:var(--paper);padding:16px;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase}.empty{padding:40px 0;color:var(--muted);font-size:12px;line-height:1.7}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:13px 18px;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;z-index:40;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.mobile-menu{display:none}
-
-/* MORROW interactive storefront: product details and cart controls */
-.product-view{position:absolute;inset:0;width:100%;height:100%;padding:0;display:block;background:transparent;text-align:inherit}
-.product-view img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.product:hover .product-view img{transform:scale(1.045)}
-.product-photo{cursor:pointer}
-.product-tag{z-index:2}
-.quick{z-index:3}
-.product-name{padding:0;text-align:left;font-size:11px;font-weight:600}
-.product-name:hover{text-decoration:underline;text-underline-offset:3px}
-.detail-overlay{position:fixed;inset:0;background:rgba(15,25,20,.64);z-index:31;display:grid;place-items:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .24s}
-.detail-overlay.open{opacity:1;pointer-events:auto}
-.detail-modal{position:relative;width:min(900px,100%);max-height:min(760px,calc(100dvh - 48px));overflow:auto;background:var(--paper);display:grid;grid-template-columns:1.05fr .95fr;transform:translateY(16px) scale(.985);transition:transform .28s cubic-bezier(.2,.7,.2,1)}
-.detail-overlay.open .detail-modal{transform:translateY(0) scale(1)}
-.detail-media{min-height:540px;background:#dce2d7}
-.detail-media img{width:100%;height:100%;min-height:540px;object-fit:cover;display:block}
-.detail-content{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:center}
-.detail-close{position:absolute;right:15px;top:15px;z-index:2;width:38px;height:38px;border:1px solid var(--line);background:var(--paper);font:16px var(--sans)}
-.detail-close:hover{background:var(--ink);color:var(--paper)}
-.detail-kicker{font:9px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-.detail-name{font:500 clamp(40px,5vw,64px)/.86 var(--serif);letter-spacing:-.04em;margin:17px 0 12px}
-.detail-price{font:12px var(--mono);margin-bottom:20px}
-.detail-description{font-size:12px;line-height:1.8;color:var(--muted);max-width:360px}
-.detail-label{font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:28px 0 10px}
-.detail-sizes{display:flex;gap:8px;flex-wrap:wrap}
-.detail-size{min-width:42px;padding:10px 12px;border:1px solid var(--line);font:10px var(--mono)}
-.detail-size.selected{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.detail-size:disabled{opacity:.35;cursor:not-allowed}
-.detail-qty{display:flex;align-items:center;width:max-content;border:1px solid var(--line);margin-bottom:20px}
-.detail-qty button{width:38px;height:38px;font-size:16px}
-.detail-qty output{min-width:34px;text-align:center;font:11px var(--mono)}
-.detail-add{width:100%;padding:16px;background:var(--ink);color:var(--paper);font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase}
-.detail-add:hover,.checkout:not(:disabled):hover{background:var(--accent);color:#fff}
-.cart-item{grid-template-columns:76px minmax(0,1fr) auto;align-items:start}
+:root{
+  --ink:#111318;--ink-soft:#1b1d23;--paper:#eeeae2;--paper-deep:#dcd6cc;
+  --white:#f8f6f1;--red:#e84f38;--red-dark:#c63b2a;--blue:#4563c7;
+  --muted:#85847f;--line:rgba(238,234,226,.17);--line-dark:rgba(17,19,24,.18);
+  --sans:"Archivo",Arial,sans-serif;--mono:"IBM Plex Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;background:var(--ink);scrollbar-color:var(--red) var(--ink)}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body,button,a,input{font-family:var(--sans)}
+button{border:0;background:none;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:var(--red);color:white}
+.lenis.lenis-smooth{scroll-behavior:auto}
+.lenis.lenis-stopped{overflow:hidden}
+.scroll-progress{height:3px;position:fixed;z-index:60;top:0;left:0;right:0;background:transparent;pointer-events:none}
+.scroll-progress i{display:block;width:100%;height:100%;background:var(--red);transform:scaleX(0);transform-origin:left center}
+.announcement{height:31px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 12px;font:9px var(--mono);letter-spacing:.15em;text-transform:uppercase}
+.nav{height:76px;padding:0 5vw;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:var(--ink);border-bottom:1px solid var(--line);position:relative;z-index:20}
+.navlinks{display:flex;gap:27px;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(238,234,226,.72)}
+.navlinks a,.navright a,.navright button{transition:color .2s ease}
+.navlinks a:hover,.navright a:hover,.navright button:hover{color:var(--red)}
+.wordmark{font:900 26px/1 var(--sans);letter-spacing:-.09em;color:var(--paper);text-transform:uppercase}
+.wordmark span{color:var(--red)}
+.navright{display:flex;justify-content:flex-end;align-items:center;gap:22px;font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.navright button{font:inherit}
+.bagcount{color:var(--red)}
+.menu-toggle{display:none;font:10px var(--mono);letter-spacing:.1em}
+.mobile-menu{display:none}
+.hero{min-height:calc(100svh - 107px);height:790px;max-height:920px;position:relative;overflow:hidden;background:#34363b;isolation:isolate}
+.hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 43%;transform:scale(1.06);will-change:transform}
+.hero-wash{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,12,16,.74) 0%,rgba(10,12,16,.42) 38%,rgba(10,12,16,.03) 78%),linear-gradient(0deg,rgba(10,12,16,.52),transparent 42%);z-index:1}
+.hero-watermark{position:absolute;z-index:1;right:-.03em;top:7%;font:900 clamp(160px,30vw,440px)/.75 var(--sans);letter-spacing:-.12em;color:rgba(255,255,255,.11);pointer-events:none;white-space:nowrap}
+.hero-side-note{position:absolute;z-index:2;right:4.7%;top:50%;writing-mode:vertical-rl;transform:translateY(-50%);font:8px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.hero-content{position:absolute;z-index:3;left:8%;bottom:10%;max-width:780px;color:#fff}
+.hero-kicker{display:flex;align-items:center;gap:11px;font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.hero-kicker:before{content:"";width:28px;height:2px;background:var(--red)}
+.hero-title{font:800 clamp(72px,10.4vw,154px)/.78 var(--sans);letter-spacing:-.085em;text-transform:uppercase;margin:26px 0 31px}
+.hero-title .line{display:block;overflow:hidden;padding:0 .07em .09em 0}
+.hero-title .line>span{display:inline-block;will-change:transform}
+.hero-title .line:last-child{color:var(--red)}
+.hero-foot{display:flex;align-items:end;justify-content:space-between;gap:30px;max-width:640px}
+.hero-description{max-width:255px;margin:0;font-size:12px;line-height:1.7;color:rgba(255,255,255,.79)}
+.hero-cta{display:inline-flex;align-items:center;gap:30px;padding:16px 18px;background:var(--red);color:#fff;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;transition:background .2s,transform .2s}
+.hero-cta:hover{background:var(--red-dark);transform:translateY(-3px)}
+.hero-cta b{font-size:15px;font-weight:400}
+.hero-index{position:absolute;z-index:3;right:5%;bottom:5%;font:9px var(--mono);letter-spacing:.12em;color:rgba(255,255,255,.76)}
+.marquee{overflow:hidden;background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line-dark);padding:15px 0;white-space:nowrap}
+.marquee-track{display:flex;width:max-content;align-items:center;gap:35px;animation:marquee-run 35s linear infinite;font:10px var(--mono);letter-spacing:.15em;text-transform:uppercase}
+.marquee-track span{display:inline-flex;align-items:center;gap:35px}
+.marquee-track i{font-style:normal;color:var(--red);font-size:16px}
+@keyframes marquee-run{to{transform:translateX(-50%)}}
+.section-light{background:var(--paper);color:var(--ink)}
+.collection{padding:112px 5vw 120px}
+.section-topline{display:flex;justify-content:space-between;gap:20px;align-items:center;border-bottom:1px solid var(--line-dark);padding-bottom:15px;font:9px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:#73716c}
+.section-topline strong{font-weight:400;color:var(--red)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin:33px 0 38px}
+.section-kicker{font:9px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.section-head h2{font:800 clamp(54px,7.6vw,108px)/.84 var(--sans);letter-spacing:-.085em;text-transform:uppercase;margin:13px 0 0;max-width:800px}
+.section-head h2 em{font-style:normal;color:var(--red)}
+.section-note{max-width:225px;font-size:11px;line-height:1.75;color:#73716c;margin:0 0 4px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 23px}
+.filter{border:1px solid var(--line-dark);padding:10px 14px;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#55534f;transition:background .2s,color .2s,border .2s}
+.filter.active,.filter:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 14px}
+.product{min-width:0;position:relative}
+.product-photo{position:relative;overflow:hidden;aspect-ratio:.78;background:#d4cec4;cursor:pointer}
+.product-view{position:absolute;inset:0;width:100%;height:100%;padding:0;display:block;text-align:inherit;background:transparent}
+.product-view img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .85s cubic-bezier(.2,.7,.2,1),filter .5s}
+.product:hover .product-view img{transform:scale(1.055);filter:saturate(1.05)}
+.product-tag{position:absolute;left:10px;top:10px;z-index:2;padding:8px 10px;background:var(--red);color:white;font:8px var(--mono);letter-spacing:.11em;text-transform:uppercase}
+.quick{position:absolute;z-index:3;left:10px;right:10px;bottom:10px;padding:14px;text-align:left;background:var(--ink);color:white;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;transform:translateY(150%);transition:transform .28s ease,background .2s}
+.quick:hover{background:var(--red)}
+.product:hover .quick,.quick:focus{transform:translateY(0)}
+.product-info{display:flex;justify-content:space-between;gap:10px;padding-top:13px}
+.product-name{padding:0;text-align:left;font:700 12px var(--sans);letter-spacing:-.02em}
+.product-name:hover{color:var(--red)}
+.product-info small{display:block;color:#77746d;font:9px var(--mono);margin-top:6px}
+.price{font:10px var(--mono);white-space:nowrap}
+.collection-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--line-dark);margin-top:50px;padding-top:16px;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#79766e}
+.collection-bottom a{color:var(--red);border-bottom:1px solid var(--red);padding-bottom:5px}
+.story{padding:110px 5vw 120px;background:var(--ink);color:var(--paper);overflow:hidden}
+.story-top{display:grid;grid-template-columns:.75fr 1.25fr;gap:40px;align-items:end;margin-bottom:50px}
+.story-top h2{font:800 clamp(54px,7.5vw,106px)/.82 var(--sans);letter-spacing:-.085em;text-transform:uppercase;margin:12px 0 0}
+.story-top h2 em{font-style:normal;color:var(--red)}
+.story-intro{max-width:290px;font-size:12px;line-height:1.8;color:rgba(238,234,226,.64);justify-self:end}
+.story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.story-card{position:relative;min-width:0}
+.story-photo{height:clamp(290px,36vw,500px);overflow:hidden;background:#292b31;position:relative}
+.story-photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);will-change:transform;filter:saturate(.83)}
+.story-card:nth-child(2){margin-top:76px}
+.story-card:nth-child(3){margin-top:152px}
+.story-card:nth-child(2) .story-photo{height:clamp(260px,32vw,430px)}
+.story-card:nth-child(3) .story-photo{height:clamp(230px,29vw,390px)}
+.story-card:after{content:"";position:absolute;inset:0 0 72px;background:linear-gradient(0deg,rgba(9,10,13,.4),transparent 44%);pointer-events:none}
+.story-card-meta{display:flex;justify-content:space-between;gap:10px;padding:14px 0 9px;border-bottom:1px solid var(--line);font:9px var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--red)}
+.story-card h3{font:700 clamp(21px,2.5vw,34px)/.98 var(--sans);letter-spacing:-.06em;margin:13px 0 9px;text-transform:uppercase}
+.story-card p{font-size:10px;line-height:1.7;color:rgba(238,234,226,.56);max-width:270px;margin:0}
+.editorial{display:grid;grid-template-columns:1.08fr .92fr;background:var(--red);color:#fff;min-height:620px;overflow:hidden}
+.editorial-media{min-height:620px;overflow:hidden;position:relative;background:#a8a29a}
+.editorial-image{width:100%;height:100%;min-height:620px;object-fit:cover;object-position:center;filter:saturate(.78)}
+.editorial-copy{padding:10%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.editorial-copy .section-kicker{color:rgba(255,255,255,.7)}
+.editorial-copy h2{font:800 clamp(58px,7vw,100px)/.82 var(--sans);letter-spacing:-.085em;text-transform:uppercase;margin:23px 0}
+.editorial-copy h2 em{font-style:normal;color:var(--ink)}
+.editorial-copy p{font-size:12px;line-height:1.8;color:rgba(255,255,255,.82);max-width:330px;margin:0 0 32px}
+.text-link{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.7);padding-bottom:9px}
+.categories-section{padding:112px 5vw 120px;background:var(--paper);color:var(--ink)}
+.categories{display:grid;grid-template-columns:1.15fr .85fr .85fr;gap:13px;align-items:start}
+.category{height:450px;position:relative;overflow:hidden;background:#c8c1b7}
+.category:nth-child(2){margin-top:76px;height:390px}
+.category:nth-child(3){margin-top:145px;height:330px}
+.category img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1);filter:saturate(.82)}
+.category:hover img{transform:scale(1.055)}
+.category:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(10,11,14,.65))}
+.category-label{position:absolute;z-index:1;bottom:19px;left:19px;right:16px;color:#fff}
+.category-label small{font:8px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+.category-label strong{display:block;font:800 clamp(27px,3.2vw,43px)/.95 var(--sans);letter-spacing:-.07em;text-transform:uppercase;margin-top:9px}
+.manifesto{background:#292b32;color:var(--paper);padding:110px 7vw 120px;display:grid;grid-template-columns:.55fr 1.45fr;gap:40px;position:relative;overflow:hidden}
+.manifesto:after{content:"M";position:absolute;right:-.09em;bottom:-.39em;font:900 46vw/.8 var(--sans);letter-spacing:-.13em;color:rgba(238,234,226,.035);pointer-events:none}
+.manifesto .section-kicker{color:var(--red);position:relative;z-index:1}
+.manifesto p{font:700 clamp(38px,5.5vw,76px)/.98 var(--sans);letter-spacing:-.07em;margin:0;max-width:1020px;position:relative;z-index:1}
+.manifesto p em{font-style:normal;color:var(--red)}
+.newsletter{padding:92px 5vw 100px;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:end;background:var(--paper);color:var(--ink)}
+.newsletter h2{font:800 clamp(52px,7vw,92px)/.82 var(--sans);letter-spacing:-.085em;text-transform:uppercase;margin:14px 0}
+.newsletter p{color:#77746d;font-size:11px;line-height:1.8;max-width:290px}
+.signup{display:flex;border-bottom:1px solid var(--ink);padding:12px 0;gap:12px}
+.signup input{background:transparent;border:0;outline:0;flex:1;min-width:0;font-size:12px;color:var(--ink)}
+.signup button{font:10px var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--red)}
+.footer{padding:45px 5vw 25px;background:var(--ink);color:var(--paper)}
+.footer-top{display:flex;justify-content:space-between;gap:30px;padding-bottom:53px}
+.footer-brand{font:900 52px/1 var(--sans);letter-spacing:-.1em}
+.footer-brand span{color:var(--red)}
+.footer-links{display:flex;gap:68px}
+.footer-links div{display:grid;gap:13px;align-content:start;font-size:10px;color:rgba(238,234,226,.56)}
+.footer-links b{font:9px var(--mono);color:var(--paper);letter-spacing:.13em;text-transform:uppercase;margin-bottom:5px}
+.footer-links a:hover{color:var(--red)}
+.footer-bottom{border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;gap:14px;color:rgba(238,234,226,.45);font:8px var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.overlay{position:fixed;inset:0;background:rgba(4,5,8,.72);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:absolute;right:0;top:0;height:100%;width:min(440px,100%);background:var(--paper);color:var(--ink);padding:27px;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+.overlay.open .drawer{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;border-bottom:1px solid var(--line-dark);padding-bottom:20px;font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.drawer-items{overflow:auto;flex:1}
+.cart-item{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:start;gap:14px;padding:18px 0;border-bottom:1px solid var(--line-dark);font-size:11px}
 .cart-item img{width:76px;height:96px;object-fit:cover}
 .cart-line-name{font-size:11px;font-weight:700}
-.cart-line-meta{display:block;color:var(--muted);font-size:9px;margin-top:6px}
+.cart-line-meta{display:block;color:#77746d;font-size:9px;margin-top:6px}
 .cart-line-controls{display:flex;align-items:center;gap:11px;margin-top:12px}
-.cart-line-controls button{width:25px;height:25px;border:1px solid var(--line);font:13px var(--mono)}
+.cart-line-controls button{width:25px;height:25px;border:1px solid var(--line-dark);font:13px var(--mono)}
 .cart-line-controls output{font:10px var(--mono);min-width:10px;text-align:center}
-.cart-remove{font:8px var(--mono)!important;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
-.drawer-foot{padding-top:15px}
-.shipping-note{font-size:9px;color:var(--muted);margin:0 0 8px}
-.shipping-track{height:3px;background:rgba(29,44,36,.12);margin-bottom:15px;overflow:hidden}
-.shipping-fill{height:100%;width:0;background:var(--accent);transition:width .25s}
+.cart-remove{font:8px var(--mono)!important;letter-spacing:.08em;text-transform:uppercase;color:#77746d;text-decoration:underline;text-underline-offset:3px}
+.drawer-foot{border-top:1px solid var(--line-dark);padding-top:15px}
+.shipping-note{font-size:9px;color:#77746d;margin:0 0 8px}
+.shipping-track{height:3px;background:rgba(17,19,24,.12);margin-bottom:15px;overflow:hidden}
+.shipping-fill{height:100%;width:0;background:var(--red);transition:width .25s}
+.subtotal{display:flex;justify-content:space-between;font:11px var(--mono);margin-bottom:15px}
+.checkout{width:100%;background:var(--ink);color:var(--paper);padding:16px;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;transition:background .2s}
+.checkout:not(:disabled):hover{background:var(--red)}
 .checkout:disabled{opacity:.35;cursor:not-allowed}
-.empty{min-height:190px;display:flex;flex-direction:column;justify-content:center;gap:13px}
-.empty a{font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
-@media(max-width:700px){.detail-overlay{padding:10px}.detail-modal{grid-template-columns:1fr;max-height:calc(100dvh - 20px)}.detail-media,.detail-media img{min-height:0;height:43vh;max-height:420px}.detail-content{padding:24px}.detail-name{font-size:48px}.detail-label{margin-top:19px}}
-@media(max-width:420px){.detail-media,.detail-media img{height:37vh}.detail-content{padding:19px}.detail-name{font-size:42px}}
-
-@media(max-width:800px){.nav{height:65px;padding:0 5vw;grid-template-columns:1fr auto 1fr}.navlinks{display:none}.menu-toggle{display:block;justify-self:start;font:9px var(--mono);letter-spacing:.1em}.navright{gap:12px}.navright .account{display:none}.wordmark{font-size:24px}.hero{padding:14px 3vw 0}.hero-frame{height:76svh;min-height:500px}.hero-copy{left:6%;bottom:9%}.hero h1{font-size:clamp(57px,14vw,100px)}.hero-index{right:6%;bottom:5%}.ticker{padding:14px 4vw;font-size:8px}.ticker span:nth-child(2){display:none}.section{padding:72px 4vw}.section-head{align-items:start;gap:20px}.section-note{max-width:140px;font-size:10px}.products{grid-template-columns:repeat(2,1fr);gap:22px 10px}.quick{transform:none;left:7px;right:7px;bottom:7px;padding:10px;font-size:8px}.editorial{grid-template-columns:1fr}.editorial-image{min-height:420px;height:65vw}.editorial-copy{padding:12% 8% 14%}.categories{gap:8px}.category{height:250px}.category-label{left:12px;bottom:13px}.category-label strong{font-size:20px}.category-label small{font-size:7px}.manifesto{grid-template-columns:1fr;padding:75px 7vw;gap:25px}.newsletter{grid-template-columns:1fr;padding:72px 4vw}.footer-top{display:block}.footer-links{gap:45px;margin-top:35px}.footer-bottom{gap:12px;flex-wrap:wrap}.mobile-menu{position:absolute;top:65px;left:0;right:0;background:var(--paper);padding:22px 5vw;display:none;border-bottom:1px solid var(--line)}.mobile-menu.open{display:grid;gap:18px}.mobile-menu a{font-size:13px;letter-spacing:.05em;text-transform:uppercase}.hero-meta{font-size:8px}}
-@media(max-width:420px){.hero-frame{min-height:460px}.section-head{display:block}.section-note{margin-top:14px}.category{height:205px}.footer-links{gap:28px}.footer-links div{font-size:9px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+.empty{min-height:190px;display:flex;flex-direction:column;justify-content:center;gap:13px;color:#77746d;font-size:12px;line-height:1.7}
+.empty a{font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red);text-decoration:underline;text-underline-offset:4px}
+.detail-overlay{position:fixed;inset:0;background:rgba(4,5,8,.78);z-index:50;display:grid;place-items:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .24s}
+.detail-overlay.open{opacity:1;pointer-events:auto}
+.detail-modal{position:relative;width:min(900px,100%);max-height:min(760px,calc(100dvh - 48px));overflow:auto;background:var(--paper);color:var(--ink);display:grid;grid-template-columns:1.05fr .95fr;transform:translateY(16px) scale(.985);transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+.detail-overlay.open .detail-modal{transform:translateY(0) scale(1)}
+.detail-media{min-height:540px;background:#d4cec4}
+.detail-media img{width:100%;height:100%;min-height:540px;object-fit:cover;display:block}
+.detail-content{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:center}
+.detail-close{position:absolute;right:15px;top:15px;z-index:2;width:38px;height:38px;border:1px solid var(--line-dark);background:var(--paper);font:16px var(--sans)}
+.detail-close:hover{background:var(--red);color:white;border-color:var(--red)}
+.detail-kicker{font:9px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.detail-name{font:800 clamp(40px,5vw,64px)/.86 var(--sans);letter-spacing:-.075em;text-transform:uppercase;margin:17px 0 12px}
+.detail-price{font:12px var(--mono);margin-bottom:20px}
+.detail-description{font-size:12px;line-height:1.8;color:#77746d;max-width:360px}
+.detail-label{font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:28px 0 10px}
+.detail-sizes{display:flex;gap:8px;flex-wrap:wrap}
+.detail-size{min-width:42px;padding:10px 12px;border:1px solid var(--line-dark);font:10px var(--mono)}
+.detail-size.selected{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.detail-size:disabled{opacity:.35;cursor:not-allowed}
+.detail-qty{display:flex;align-items:center;width:max-content;border:1px solid var(--line-dark);margin-bottom:20px}
+.detail-qty button{width:38px;height:38px;font-size:16px}
+.detail-qty output{min-width:34px;text-align:center;font:11px var(--mono)}
+.detail-add{width:100%;padding:16px;background:var(--red);color:#fff;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.detail-add:hover{background:var(--red-dark)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--red);color:#fff;padding:13px 18px;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;z-index:70;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobile-menu{display:none}
+@media(max-width:900px){
+ .nav{padding:0 4vw}.navlinks{gap:16px}.navright{gap:14px}
+ .hero{height:760px;min-height:calc(100svh - 107px);max-height:850px}.hero-content{left:6%;bottom:9%}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}
+ .story-grid{gap:10px}.story-card:nth-child(2){margin-top:48px}.story-card:nth-child(3){margin-top:96px}
+ .category{height:370px}.category:nth-child(2){height:320px;margin-top:55px}.category:nth-child(3){height:280px;margin-top:105px}
+}
+@media(max-width:700px){
+ .nav{height:65px;grid-template-columns:1fr auto 1fr}.navlinks{display:none}.menu-toggle{display:block;justify-self:start}.navright{gap:12px}.navright .account{display:none}.wordmark{font-size:24px}
+ .mobile-menu{position:absolute;top:65px;left:0;right:0;z-index:20;background:var(--ink);padding:22px 5vw;display:none;border-bottom:1px solid var(--line)}
+ .mobile-menu.open{display:grid;gap:18px}.mobile-menu a{font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--paper)}
+ .hero{height:calc(88svh - 10px);min-height:620px;max-height:820px}.hero-image{object-position:54% center}
+ .hero-wash{background:linear-gradient(90deg,rgba(10,12,16,.62),rgba(10,12,16,.1)),linear-gradient(0deg,rgba(10,12,16,.68),transparent 58%)}
+ .hero-watermark{top:16%;right:-.08em;font-size:45vw}.hero-content{left:6%;right:6%;bottom:10%}.hero-title{font-size:clamp(66px,15vw,108px);margin:22px 0 25px}
+ .hero-foot{align-items:start;flex-direction:column;gap:20px}.hero-description{font-size:11px;max-width:245px}
+ .hero-side-note{right:4%;top:38%;font-size:7px}
+ .marquee{padding:13px 0}.marquee-track{font-size:9px}
+ .collection,.story,.categories-section{padding:78px 4vw 84px}
+ .section-head{display:block;margin:27px 0 30px}.section-head h2{font-size:clamp(53px,13vw,78px)}
+ .section-note{margin-top:18px;max-width:300px}
+ .collection-bottom{margin-top:35px;align-items:start;flex-direction:column}
+ .story-top{grid-template-columns:1fr;gap:21px;margin-bottom:30px}.story-top h2{font-size:clamp(55px,13vw,82px)}.story-intro{justify-self:start;font-size:11px}
+ .story-grid{grid-template-columns:1fr;gap:34px}
+ .story-card:nth-child(2),.story-card:nth-child(3){margin-top:0}
+ .story-photo,.story-card:nth-child(2) .story-photo,.story-card:nth-child(3) .story-photo{height:118vw;max-height:500px}
+ .story-card:nth-child(2){margin-left:9%}.story-card:nth-child(3){margin-right:9%}
+ .story-card h3{font-size:27px}
+ .editorial{grid-template-columns:1fr}
+ .editorial-media,.editorial-image{min-height:0;height:76vw;max-height:540px}
+ .editorial-copy{padding:12% 7% 14%}.editorial-copy h2{font-size:clamp(58px,13vw,86px)}
+ .categories{grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+ .category,.category:nth-child(2),.category:nth-child(3){height:64vw;max-height:370px;margin:0}
+ .category:nth-child(2){margin-top:44px}.category:nth-child(3){grid-column:1 / -1;width:72%;height:58vw;margin-top:-20px;justify-self:center}
+ .category-label{left:12px;bottom:13px}.category-label strong{font-size:clamp(23px,6vw,34px)}.category-label small{font-size:7px}
+ .manifesto{grid-template-columns:1fr;padding:78px 6vw 84px;gap:24px}.manifesto p{font-size:clamp(40px,9vw,62px)}
+ .newsletter{grid-template-columns:1fr;padding:75px 4vw 82px;gap:24px}.newsletter h2{font-size:clamp(54px,13vw,78px)}
+ .footer-top{display:block}.footer-links{gap:36px;margin-top:35px}.footer-bottom{flex-wrap:wrap;font-size:7px}
+ .quick{transform:none;left:7px;right:7px;bottom:7px;padding:11px;font-size:8px}
+ .detail-overlay{padding:10px}.detail-modal{grid-template-columns:1fr;max-height:calc(100dvh - 20px)}
+ .detail-media,.detail-media img{min-height:0;height:39vh;max-height:360px}.detail-content{padding:23px}.detail-name{font-size:46px}.detail-label{margin-top:18px}
+}
+@media(max-width:420px){
+ .announcement{font-size:8px;letter-spacing:.1em}.hero{min-height:590px}.hero-title{font-size:64px}
+ .navright{font-size:9px;gap:9px}.section-topline{font-size:8px}
+ .category-label strong{font-size:22px}.footer-links{gap:22px}.footer-links div{font-size:9px}
+ .detail-media,.detail-media img{height:34vh}.detail-content{padding:18px}.detail-name{font-size:40px}
+}
+@media(hover:none),(pointer:coarse){
+ .quick{transform:none}
+ .product:hover .product-view img,.category:hover img{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+ .marquee-track{animation:none}
+}
 </style>
 </head>
 <body>
-<div class="announcement">Complimentary shipping on orders over $150 <span style="padding:0 9px;color:#b5c58c">/</span> New season, considered</div>
+
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
+<div class="announcement">MORROW FIELD NOTES / COLLECTION 01 — 2026 / MADE FOR THE HOURS BETWEEN</div>
 <header class="nav">
-<button class="menu-toggle" id="menuToggle" aria-label="Open menu">MENU</button>
-<nav class="navlinks"><a href="#new">New arrivals</a><a href="#shop">Clothing</a><a href="#objects">Objects</a></nav>
-<a class="wordmark" href="#">MORROW<span>.</span></a>
-<div class="navright"><a class="account" href="#about">Our approach</a><button id="searchBtn">SEARCH</button><button id="bagBtn">BAG <span class="bagcount" id="bagCount">(0)</span></button></div>
-<div class="mobile-menu" id="mobileMenu"><a href="#new">New arrivals</a><a href="#shop">Clothing</a><a href="#objects">Objects</a><a href="#about">Our approach</a></div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">MENU</button>
+  <nav class="navlinks" aria-label="Main navigation"><a href="#new">Collection</a><a href="#story">Field notes</a><a href="#shop">Categories</a></nav>
+  <a class="wordmark" href="#top" aria-label="MORROW home">MORROW<span>.</span></a>
+  <div class="navright"><a class="account" href="#about">Our approach</a><button id="searchBtn">SEARCH</button><button id="bagBtn">BAG <span class="bagcount" id="bagCount">(0)</span></button></div>
+  <div class="mobile-menu" id="mobileMenu"><a href="#new">Collection</a><a href="#story">Field notes</a><a href="#shop">Categories</a><a href="#about">Our approach</a></div>
 </header>
 <main>
-<section class="hero">
-<div class="hero-meta"><span>Collection 01 — 2026</span><span>Designed for the in-between</span><span>01 / 04</span></div>
-<div class="hero-frame">
-<img class="hero-image" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2200&q=88" alt="MORROW editorial campaign">
-<div class="hero-copy"><div class="eyebrow">The everyday, reimagined</div><h1>Wear the<br><em>in-between.</em></h1><a class="hero-cta" href="#new">Explore the collection <span>↗</span></a></div>
-<div class="hero-index">M / 001 — 026</div>
-</div>
-</section>
-<div class="ticker"><span>Thoughtful by design</span><span>Pieces to live in, not just look at</span><span>Made to move with you ↗</span></div>
-<section class="section" id="new">
-<div class="section-head"><div><div class="section-kicker">01 — The edit</div><h2>New, not more.</h2></div><p class="section-note">A considered rotation of modern essentials. Fewer pieces, better possibilities.</p></div>
-<div class="filters" id="filters"><button class="filter active" data-filter="all">View all</button><button class="filter" data-filter="clothing">Clothing</button><button class="filter" data-filter="bags">Bags</button><button class="filter" data-filter="objects">Objects</button></div>
-<div class="products" id="products"></div>
-</section>
-<section class="editorial" id="about">
-<img class="editorial-image" src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=1400&q=85" alt="Street style editorial">
-<div class="editorial-copy"><div class="section-kicker">A note on getting dressed</div><h2>Less noise.<br>More <em style="font-family:var(--serif)">feeling.</em></h2><p>MORROW is a wardrobe for real days and the spaces between them. Familiar shapes, considered details, and pieces that become more yours with every wear.</p><a class="text-link" href="#manifesto">Read our point of view ↗</a></div>
-</section>
-<section class="section" id="shop">
-<div class="section-head"><div><div class="section-kicker">02 — Find your rhythm</div><h2>Built around you.</h2></div><p class="section-note">Three starting points. No rules about where you take them.</p></div>
-<div class="categories">
-<a class="category" href="#new" data-category="clothing"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80" alt="Clothing collection"><div class="category-label"><small>01 / The wardrobe</small><strong>Clothing ↗</strong></div></a>
-<a class="category" href="#new" data-category="bags"><img src="https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=900&q=80" alt="Leather bag"><div class="category-label"><small>02 / Carry it well</small><strong>Bags ↗</strong></div></a>
-<a class="category" id="objects" href="#new" data-category="objects"><img src="https://images.unsplash.com/photo-1490481651871-ab64016e0aa9?auto=format&fit=crop&w=900&q=80" alt="Lifestyle objects"><div class="category-label"><small>03 / Small details</small><strong>Objects ↗</strong></div></a>
-</div>
-</section>
-<section class="manifesto" id="manifesto"><div class="section-kicker">03 — Our point of view</div><p>Good clothes don't ask for attention. They earn a place in your life — through <em>how they feel,</em> how they move, and how often you reach for them.</p></section>
-<section class="newsletter"><div><div class="section-kicker">A letter from MORROW</div><h2>Keep in<br>good company.</h2><p>New collections, thoughtful notes and things worth keeping. Never the noise.</p></div><form class="signup" id="signup"><input type="email" placeholder="Your email address" aria-label="Your email address" required><button type="submit">Sign me up ↗</button></form></section>
-</main>
-<footer class="footer"><div class="footer-top"><a class="footer-brand" href="#">MORROW<span style="color:var(--accent)">.</span></a><div class="footer-links"><div><b>Explore</b><a href="#new">New arrivals</a><a href="#shop">Collections</a><a href="#about">Our approach</a></div><div><b>Information</b><a href="#footer">Shipping & returns</a><a href="#footer">Care guide</a><a href="mailto:hello@morrow-studio.example">Contact</a></div><div><b>Follow along</b><a href="#footer">Instagram ↗</a><a href="#footer">Pinterest ↗</a></div></div></div><div class="footer-bottom" id="footer"><span>© MORROW STUDIO 2026</span><span>Considered for everyday.</span><span>Independent by nature.</span></div></footer>
-<div class="overlay" id="cartOverlay"><aside class="drawer"><div class="drawer-head"><span>Your bag <span id="drawerCount">(0)</span></span><button id="closeBag">CLOSE ×</button></div><div class="drawer-items" id="cartItems"></div><div class="drawer-foot"><p class="shipping-note" id="shippingNote">Complimentary shipping on orders over $150</p><div class="shipping-track"><div class="shipping-fill" id="shippingFill"></div></div><div class="subtotal"><span>Subtotal</span><span id="subtotal">$0</span></div><button class="checkout" id="checkout">Continue to checkout ↗</button><p style="font-size:9px;color:var(--muted);line-height:1.6">Demo storefront — checkout and payments are not connected.</p></div></aside></div>
-<div class="detail-overlay" id="detailOverlay" aria-hidden="true">
-<section class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailName">
-<button class="detail-close" id="detailClose" aria-label="Close product details">×</button>
-<div class="detail-media"><img id="detailImage" src="" alt=""></div>
-<div class="detail-content"><div class="detail-kicker" id="detailKicker">MORROW / THE EDIT</div>
-<h2 class="detail-name" id="detailName"></h2><div class="detail-price" id="detailPrice"></div>
-<p class="detail-description" id="detailDescription"></p>
-<div id="detailSizeWrap"><div class="detail-label" id="detailOptionLabel">Select a size</div><div class="detail-sizes" id="detailSizes"></div></div>
-<div class="detail-label">Quantity</div>
-<div class="detail-qty"><button type="button" id="detailQtyMinus" aria-label="Decrease quantity">−</button><output id="detailQty">1</output><button type="button" id="detailQtyPlus" aria-label="Increase quantity">+</button></div>
-<button class="detail-add" id="detailAdd">Add to bag — <span id="detailAddPrice"></span></button></div>
-</section></div><div class="toast" id="toast"></div>
-<script>
+  <section class="hero" id="top">
+    <img class="hero-image" src="https://images.unsplash.com/photo-1783701329615-87ab36763f9b?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000" alt="Fashion editorial in a red dress against a city skyline" fetchpriority="high">
+    <div class="hero-wash"></div>
+    <div class="hero-watermark" aria-hidden="true">M.</div>
+    <div class="hero-side-note">An everyday uniform / never an ordinary day</div>
+    <div class="hero-content">
+      <div class="hero-kicker">MORROW / Field study 001</div>
+      <h1 class="hero-title"><span class="line"><span>Wear the</span></span><span class="line"><span>next thing.</span></span></h1>
+      <div class="hero-foot">
+        <p class="hero-description">For the long way home, the last-minute plan and every version of the day in between.</p>
+        <a class="hero-cta" href="#new">Enter the collection <b>↗</b></a>
+      </div>
+    </div>
+    <div class="hero-index">CITY STUDY / 01—26</div>
+  </section>
 
+  <div class="marquee" aria-label="MORROW collection statement">
+    <div class="marquee-track">
+      <span>Move at your own pace <i>✳</i> Clothes for real life <i>✳</i> Keep the good pieces close <i>✳</i> Built to be worn out <i>✳</i></span>
+      <span>Move at your own pace <i>✳</i> Clothes for real life <i>✳</i> Keep the good pieces close <i>✳</i> Built to be worn out <i>✳</i></span>
+    </div>
+  </div>
+
+  <section class="collection section-light" id="new">
+    <div class="section-topline"><span>01 / The collection</span><strong>Edition 001 — 2026</strong><span>Objects in motion</span></div>
+    <div class="section-head">
+      <div><div class="section-kicker">The current rotation</div><h2>Pieces that<br><em>keep pace.</em></h2></div>
+      <p class="section-note">A small, deliberate line-up for days that rarely go to plan. Choose what moves with you.</p>
+    </div>
+    <div class="filters" id="filters"><button class="filter active" data-filter="all">View all</button><button class="filter" data-filter="clothing">Clothing</button><button class="filter" data-filter="bags">Bags</button><button class="filter" data-filter="objects">Objects</button></div>
+    <div class="products" id="products"></div>
+    <div class="collection-bottom"><span>Eight pieces / No unnecessary extras</span><a href="#shop">Find your starting point ↗</a></div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="story-top">
+      <div><div class="section-kicker">02 / Field notes</div><h2>A day in<br><em>three acts.</em></h2></div>
+      <p class="story-intro">The same pieces, a different pace. MORROW is designed around the way a day actually unfolds — not the way a lookbook says it should.</p>
+    </div>
+    <div class="story-grid">
+      <article class="story-card" data-reveal>
+        <div class="story-photo"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1100&q=85" alt="Street-style fashion portrait in natural light" loading="lazy"></div>
+        <div class="story-card-meta"><span>08:12 / First light</span><span>01</span></div>
+        <h3>Out before the city wakes.</h3><p>Layers that work without asking for attention. The rest can wait.</p>
+      </article>
+      <article class="story-card" data-reveal>
+        <div class="story-photo"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=85" alt="Contemporary fashion editorial on a city street" loading="lazy"></div>
+        <div class="story-card-meta"><span>14:46 / Detour</span><span>02</span></div>
+        <h3>Plans change. Good.</h3><p>Comfortable enough to keep moving. Sharp enough to walk into anything.</p>
+      </article>
+      <article class="story-card" data-reveal>
+        <div class="story-photo"><img src="https://images.unsplash.com/photo-1783701329615-87ab36763f9b?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1100" alt="Red fashion editorial against the evening city" loading="lazy"></div>
+        <div class="story-card-meta"><span>21:08 / After hours</span><span>03</span></div>
+        <h3>Leave room for later.</h3><p>Nothing precious. Nothing saved for an occasion that never comes.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="editorial" id="about">
+    <div class="editorial-media"><img class="editorial-image" src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=1600&q=88" alt="Contemporary streetwear editorial with layered everyday clothing" loading="lazy"></div>
+    <div class="editorial-copy">
+      <div class="section-kicker">03 / The MORROW point of view</div>
+      <h2>Wear it.<br><em>Live in it.</em></h2>
+      <p>We believe the best pieces become part of the background of a good life. Familiar shapes, considered details and no pressure to be anyone other than yourself.</p>
+      <a class="text-link" href="#manifesto">Read the field guide ↗</a>
+    </div>
+  </section>
+
+  <section class="categories-section" id="shop">
+    <div class="section-topline"><span>04 / Choose your route</span><strong>Start anywhere</strong><span>Make it yours</span></div>
+    <div class="section-head">
+      <div><div class="section-kicker">The categories</div><h2>Find your<br><em>own rhythm.</em></h2></div>
+      <p class="section-note">Three ways in. Nothing here needs to stay in its lane.</p>
+    </div>
+    <div class="categories">
+      <a class="category" href="#new" data-category="clothing"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=85" alt="Clothing collection" loading="lazy"><div class="category-label"><small>01 / The wardrobe</small><strong>Clothing ↗</strong></div></a>
+      <a class="category" href="#new" data-category="bags"><img src="https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=900&q=85" alt="Everyday carry bag" loading="lazy"><div class="category-label"><small>02 / Carry it well</small><strong>Bags ↗</strong></div></a>
+      <a class="category" id="objects" href="#new" data-category="objects"><img src="https://images.unsplash.com/photo-1490481651871-ab64016e0aa9?auto=format&fit=crop&w=900&q=85" alt="Everyday objects and accessories" loading="lazy"><div class="category-label"><small>03 / Small details</small><strong>Objects ↗</strong></div></a>
+    </div>
+  </section>
+
+  <section class="manifesto" id="manifesto">
+    <div class="section-kicker">05 / A simple rule</div>
+    <p>Good clothes don't need a special day. They make the <em>ordinary ones</em> worth remembering.</p>
+  </section>
+
+  <section class="newsletter">
+    <div><div class="section-kicker">A letter from MORROW</div><h2>Stay in<br>the loop.</h2><p>New releases, notes from the studio and things worth keeping. Never the noise.</p></div>
+    <form class="signup" id="signup"><input type="email" placeholder="Your email address" aria-label="Your email address" required><button type="submit">Sign me up ↗</button></form>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-top"><a class="footer-brand" href="#top">MORROW<span>.</span></a><div class="footer-links">
+    <div><b>Explore</b><a href="#new">The collection</a><a href="#story">Field notes</a><a href="#shop">Categories</a></div>
+    <div><b>Information</b><a href="#footer">Shipping & returns</a><a href="#footer">Care guide</a><a href="mailto:hello@morrow-studio.example">Contact</a></div>
+    <div><b>Follow along</b><a href="#footer">Instagram ↗</a><a href="#footer">Pinterest ↗</a></div>
+  </div></div>
+  <div class="footer-bottom" id="footer"><span>© MORROW STUDIO 2026</span><span>Made for the hours between.</span><span>Independent by nature.</span></div>
+</footer>
+
+<div class="overlay" id="cartOverlay">
+  <aside class="drawer">
+    <div class="drawer-head"><span>Your bag <span id="drawerCount">(0)</span></span><button id="closeBag">CLOSE ×</button></div>
+    <div class="drawer-items" id="cartItems"></div>
+    <div class="drawer-foot"><p class="shipping-note" id="shippingNote">Complimentary shipping on orders over $150</p><div class="shipping-track"><div class="shipping-fill" id="shippingFill"></div></div><div class="subtotal"><span>Subtotal</span><span id="subtotal">$0</span></div><button class="checkout" id="checkout">Continue to checkout ↗</button><p style="font-size:9px;color:#77746d;line-height:1.6">Demo storefront — checkout and payments are not connected.</p></div>
+  </aside>
+</div>
+
+<div class="detail-overlay" id="detailOverlay" aria-hidden="true">
+  <section class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailName">
+    <button class="detail-close" id="detailClose" aria-label="Close product details">×</button>
+    <div class="detail-media"><img id="detailImage" src="" alt=""></div>
+    <div class="detail-content"><div class="detail-kicker" id="detailKicker">MORROW / THE EDIT</div>
+      <h2 class="detail-name" id="detailName"></h2><div class="detail-price" id="detailPrice"></div>
+      <p class="detail-description" id="detailDescription"></p>
+      <div id="detailSizeWrap"><div class="detail-label" id="detailOptionLabel">Select a size</div><div class="detail-sizes" id="detailSizes"></div></div>
+      <div class="detail-label">Quantity</div><div class="detail-qty"><button type="button" id="detailQtyMinus" aria-label="Decrease quantity">−</button><output id="detailQty">1</output><button type="button" id="detailQtyPlus" aria-label="Increase quantity">+</button></div>
+      <button class="detail-add" id="detailAdd">Add to bag — <span id="detailAddPrice"></span></button>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
+<script>
 const products = [
 {id:1,name:"The Form Shirt",category:"clothing",type:"Cotton poplin / Chalk",price:118,tag:"New",description:"A relaxed, clean-lined shirt in crisp cotton poplin. An easy layer that holds its shape from morning to late.",image:"https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=900&q=85"},
 {id:2,name:"Everyday Trouser",category:"clothing",type:"Relaxed tailoring / Umber",price:164,tag:"Bestseller",description:"A softly tailored trouser with room to move and a considered, easy drape.",image:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85"},
@@ -214,5 +493,107 @@ $("cartItems").addEventListener("click",e=>{if(e.target.closest("#emptyBagExplor
 $("signup").addEventListener("submit",e=>{e.preventDefault();toast("Thank you — this demo does not store email addresses");e.target.reset()});
 renderProducts();renderBag();
 
+
 </script>
-</body></html>
+<script>
+
+(() => {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!window.gsap || !window.ScrollTrigger || reducedMotion) return;
+
+  const gsap = window.gsap;
+  const ScrollTrigger = window.ScrollTrigger;
+  gsap.registerPlugin(ScrollTrigger);
+
+  let lenis = null;
+  if (window.Lenis) {
+    lenis = new Lenis({
+      lerp: 0.085,
+      smoothWheel: true,
+      syncTouch: false,
+      touchMultiplier: 1,
+      anchors: true
+    });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  const intro = gsap.timeline({ defaults: { ease: "power4.out" } });
+  intro
+    .from(".hero-image", { scale: 1.13, duration: 1.7, ease: "power2.out" }, 0)
+    .from(".hero-wash", { opacity: 0, duration: 1.1 }, 0)
+    .from(".hero-kicker", { opacity: 0, x: -24, duration: .75 }, .25)
+    .fromTo(".hero-title .line > span", { yPercent: 112 }, { yPercent: 0, duration: 1.08, stagger: .12 }, .32)
+    .from(".hero-description", { opacity: 0, y: 18, duration: .7 }, .82)
+    .from(".hero-cta", { opacity: 0, y: 20, duration: .7 }, .94)
+    .from(".hero-index,.hero-side-note", { opacity: 0, duration: .8, stagger: .1 }, .9);
+
+  gsap.to(".scroll-progress i", {
+    scaleX: 1,
+    ease: "none",
+    scrollTrigger: { trigger: document.documentElement, start: "top top", end: "bottom bottom", scrub: .2 }
+  });
+
+  gsap.to(".hero-image", {
+    yPercent: 13,
+    ease: "none",
+    scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: .7 }
+  });
+
+  gsap.utils.toArray(".section-head,.story-top,.editorial-copy,.category,.manifesto p,.newsletter > *,.footer-top").forEach((node) => {
+    gsap.fromTo(node, { y: 38, opacity: 0 }, {
+      y: 0, opacity: 1, duration: .9, ease: "power3.out",
+      scrollTrigger: { trigger: node, start: "top 88%", once: true }
+    });
+  });
+
+  gsap.utils.toArray(".product").forEach((node, index) => {
+    gsap.fromTo(node, { y: 30, opacity: 0 }, {
+      y: 0, opacity: 1, duration: .75, delay: (index % 4) * .055, ease: "power3.out",
+      scrollTrigger: { trigger: node, start: "top 92%", once: true }
+    });
+  });
+
+  gsap.utils.toArray(".story-card").forEach((card, index) => {
+    const photo = card.querySelector(".story-photo img");
+    gsap.fromTo(photo, { scale: 1.18 }, {
+      scale: 1, ease: "none",
+      scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: .8 }
+    });
+    gsap.fromTo(card, { y: 44, opacity: 0 }, {
+      y: 0, opacity: 1, duration: .9, delay: index * .08, ease: "power3.out",
+      scrollTrigger: { trigger: card, start: "top 84%", once: true }
+    });
+  });
+
+  gsap.fromTo(".editorial-image", { scale: 1.17 }, {
+    scale: 1, ease: "none",
+    scrollTrigger: { trigger: ".editorial", start: "top bottom", end: "bottom top", scrub: .8 }
+  });
+
+  gsap.utils.toArray(".category img").forEach((img) => {
+    gsap.fromTo(img, { scale: 1.12 }, {
+      scale: 1, ease: "none",
+      scrollTrigger: { trigger: img, start: "top bottom", end: "bottom top", scrub: .7 }
+    });
+  });
+
+  gsap.fromTo(".manifesto", { backgroundColor: "#181a20" }, {
+    backgroundColor: "#292b32", ease: "none",
+    scrollTrigger: { trigger: ".manifesto", start: "top 85%", end: "center center", scrub: .6 }
+  });
+
+  const refresh = () => ScrollTrigger.refresh();
+  window.addEventListener("load", refresh, { once: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+  setTimeout(refresh, 600);
+
+  window.addEventListener("pagehide", () => {
+    if (lenis) lenis.destroy();
+  }, { once: true });
+})();
+
+</script>
+</body>
+</html>
