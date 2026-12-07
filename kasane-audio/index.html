@@ -865,6 +865,22 @@
     .world-coordinate { font-size:7px; line-height:1.8; }
     @media(min-width:701px){.chapter-copy[data-chapter="0"],.chapter-copy[data-chapter="2"]{left:-2%;right:auto;text-align:left}.chapter-copy[data-chapter="1"],.chapter-copy[data-chapter="3"]{left:auto;right:-2%;text-align:right}.chapter-copy[data-chapter="1"] .chapter-title,.chapter-copy[data-chapter="3"] .chapter-title{margin-left:auto}}
     @media(max-width:700px){#image-world{width:96vw}.world-kanji,.world-whisper{display:block!important;font-size:8px!important;line-height:1.55!important;opacity:.9;max-width:30%!important}.chapter-copy{top:-40%!important;bottom:auto!important;width:86%!important}.chapter-copy .chapter-title{max-width:18ch;font-size:clamp(20px,5.2vw,27px)}.chapter-description{display:block!important;font-size:8px;max-width:34ch}.world-kanji{top:12%!important;left:auto!important;right:-1%!important}.world-whisper{left:-1%!important;right:auto!important;top:58%!important;text-align:left!important}.world-poem,.world-coordinate{display:none!important}}
+  
+    /* Explicit per-chapter placements: keep feature annotations outside the face silhouette. */
+    @media (min-width:701px) {
+      .chapter-copy[data-chapter="0"] { left:-2% !important; right:auto !important; top:auto !important; bottom:1% !important; width:31% !important; text-align:left !important; }
+      .chapter-copy[data-chapter="1"] { left:auto !important; right:-2% !important; top:auto !important; bottom:1% !important; width:31% !important; text-align:right !important; }
+      .chapter-copy[data-chapter="2"] { left:-2% !important; right:auto !important; top:-2% !important; bottom:auto !important; width:34% !important; text-align:left !important; }
+      .chapter-copy[data-chapter="3"] { left:auto !important; right:-2% !important; top:-2% !important; bottom:auto !important; width:34% !important; text-align:right !important; }
+      .chapter-copy[data-chapter="1"] .chapter-title,.chapter-copy[data-chapter="3"] .chapter-title { margin-left:auto !important; }
+      .world-kanji[data-chapter="0"],.world-kanji[data-chapter="2"] { left:auto !important; right:-1% !important; top:12% !important; }
+      .world-kanji[data-chapter="1"],.world-kanji[data-chapter="3"] { left:-1% !important; right:auto !important; top:12% !important; }
+      .world-whisper[data-chapter="0"],.world-whisper[data-chapter="2"] { left:auto !important; right:-1% !important; top:auto !important; bottom:22% !important; }
+      .world-whisper[data-chapter="1"],.world-whisper[data-chapter="3"] { left:-1% !important; right:auto !important; top:auto !important; bottom:22% !important; text-align:left !important; }
+      .world-poem[data-chapter="0"],.world-poem[data-chapter="2"] { left:38% !important; right:auto !important; top:-2% !important; bottom:auto !important; }
+      .world-poem[data-chapter="1"],.world-poem[data-chapter="3"] { left:auto !important; right:18% !important; top:-2% !important; bottom:auto !important; }
+    }
+
   </style>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"></script>
