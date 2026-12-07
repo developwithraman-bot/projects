@@ -280,33 +280,7 @@ html.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
 .last-plate-copy>span{font:8px var(--mono);letter-spacing:.2em;color:rgba(255,255,255,.72)}
 .last-plate-copy h2{margin:22px 0 14px;font:400 clamp(62px,10vw,132px)/.8 var(--display);letter-spacing:-.09em}
 .last-plate-copy p{margin:0;color:rgba(255,255,255,.74);font:300 12px/1.8 Manrope,sans-serif}
-.gallery-afterword-track{height:340vh;position:relative;background:#020202;color:#f2f0eb}
-.gallery-afterword-stage{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:#020202;isolation:isolate;perspective:1500px}
-.gallery-afterword-media{position:absolute;inset:-2%;transform-origin:center center;will-change:transform}
-.gallery-afterword-media img,.gallery-afterword-media canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
-.gallery-afterword-media img{filter:grayscale(1) contrast(1.1) brightness(.52);transform:scale(1.04);transition:opacity .4s}
-.gallery-afterword-media canvas{opacity:0;transition:opacity .45s}
-.gallery-afterword-stage.ogl-ready .gallery-afterword-media img{opacity:0}
-.gallery-afterword-stage.ogl-ready .gallery-afterword-media canvas{opacity:1}
-.gallery-afterword-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.2) 70%),linear-gradient(0deg,rgba(0,0,0,.68),transparent 28%,transparent 70%,rgba(0,0,0,.32))}
-.afterword-top,.afterword-bottom{position:absolute;z-index:3;left:clamp(20px,4vw,62px);right:clamp(20px,4vw,62px);display:flex;justify-content:space-between;gap:16px;color:rgba(255,255,255,.68);font:8px var(--mono);letter-spacing:.17em;pointer-events:none}
-.afterword-top{top:calc(26px + env(safe-area-inset-top))}
-.afterword-bottom{bottom:calc(24px + env(safe-area-inset-bottom))}
-.afterword-copy{position:absolute;z-index:3;opacity:0;visibility:hidden;color:#fff;text-shadow:0 3px 32px rgba(0,0,0,.42);will-change:transform,opacity,filter}
-.afterword-copy>span{font:8px var(--mono);letter-spacing:.2em;color:rgba(255,255,255,.72)}
-.afterword-copy h2{margin:22px 0 16px;font:400 clamp(68px,10vw,142px)/.82 var(--display);letter-spacing:-.09em}
-.afterword-copy p{max-width:42ch;margin:0;color:rgba(255,255,255,.76);font:300 12px/1.9 Manrope,sans-serif;letter-spacing:.01em}
-.afterword-one{left:clamp(20px,8vw,116px);bottom:clamp(110px,18vh,184px);max-width:min(720px,78vw)}
-.afterword-two{left:52%;top:24%;max-width:min(430px,38vw)}
-.afterword-two h2{font-size:clamp(58px,8vw,112px)}
-.afterword-final{left:clamp(20px,8vw,116px);right:24px;bottom:clamp(86px,13vh,132px);max-width:1100px}
-.afterword-final h2{margin:18px 0 15px;font-size:clamp(68px,15vw,196px);line-height:.76;letter-spacing:-.105em}
-.afterword-final p{font-size:11px;line-height:1.8}
-.afterword-final a{display:inline-flex;align-items:center;gap:18px;margin-top:24px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.55);color:#fff;text-decoration:none;font:8px var(--mono);letter-spacing:.16em;transition:gap .25s ease,border-color .25s ease}
-.afterword-final a:hover{gap:28px;border-color:#fff}
-.afterword-final a span{font:14px Manrope,sans-serif}
-.afterword-progress{position:absolute;z-index:4;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.12)}
-.afterword-progress span{display:block;width:100%;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+
 body[data-theme="light"] .portal{background:#000!important;color:#f4f2ee!important}
 body[data-theme="light"] .portal-stage{background:#000!important}
 body[data-theme="light"] .gallery-top,body[data-theme="light"] .gallery-bottom,body[data-theme="light"] .gallery-caption,body[data-theme="light"] .last-plate-copy{color:#fff!important}
@@ -321,27 +295,9 @@ body[data-theme="light"] .gallery-caption span,body[data-theme="light"] .gallery
  .gallery-caption{left:18px;bottom:calc(64px + env(safe-area-inset-bottom));max-width:76vw}
  .last-plate-copy{left:22px;right:20px;top:45%;max-width:84vw}
  .last-plate-copy h2{font-size:clamp(62px,16vw,94px)}
- .gallery-afterword-track{height:340vh}
- .gallery-afterword-stage{min-height:540px}
- .afterword-top,.afterword-bottom{left:18px;right:18px;font-size:6px;letter-spacing:.1em}
- .afterword-copy h2{font-size:clamp(58px,15vw,92px)}
- .afterword-one{left:22px;right:22px;bottom:calc(112px + env(safe-area-inset-bottom));max-width:85vw}
- .afterword-two{left:22px;right:22px;top:22%;max-width:78vw}
- .afterword-final{left:22px;right:22px;bottom:calc(94px + env(safe-area-inset-bottom));max-width:88vw}
- .afterword-final h2{font-size:clamp(62px,17vw,108px)}
- .afterword-final p{font-size:10px}
- .afterword-final a{font-size:7px;letter-spacing:.12em}
 }
 @media(prefers-reduced-motion:reduce){
- .gallery-caption,.last-plate-copy,.gallery-afterword-media,.afterword-final a{transition:none}
- .gallery-afterword-track{height:auto}
- .gallery-afterword-stage{position:relative;height:auto;min-height:0;padding:100px 22px 90px;display:flex;flex-direction:column;gap:78px;overflow:hidden}
- .gallery-afterword-media{position:absolute;inset:0}
- .gallery-afterword-shade{position:absolute;inset:0}
- .afterword-top,.afterword-bottom{position:relative;left:auto;right:auto;top:auto;bottom:auto}
- .afterword-copy{position:relative;left:auto;right:auto;top:auto;bottom:auto;max-width:100%;opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important}
- .afterword-copy h2{font-size:clamp(62px,14vw,110px)}
- .afterword-final h2{font-size:clamp(62px,15vw,116px)}
+ .gallery-caption,.last-plate-copy{transition:none}
 }
 
 </style>
@@ -396,34 +352,7 @@ body[data-theme="light"] .gallery-caption span,body[data-theme="light"] .gallery
   </div>
   <div class="gallery-progress" aria-hidden="true"><span id="gallery-progress-fill"></span></div>
  </div></div>
- <div class="gallery-afterword-track" id="gallery-afterword">
-  <div class="gallery-afterword-stage" id="gallery-afterword-stage">
-   <div class="gallery-afterword-media" id="gallery-afterword-media">
-    <img id="afterword-fallback" src="/media/22.webp" alt="" loading="lazy" decoding="async">
-    <canvas id="afterword-canvas" aria-hidden="true"></canvas>
-   </div>
-   <div class="gallery-afterword-shade" aria-hidden="true"></div>
-   <header class="afterword-top"><span>OBSCURA</span><span>AFTER THE LAST FRAME</span></header>
-   <article class="afterword-copy afterword-one">
-    <span>AFTERWORD / 01</span>
-    <h2>THE LAST<br>IMAGE.</h2>
-    <p>Some images outlast the moment that made them. The light moves on; the impression does not.</p>
-   </article>
-   <article class="afterword-copy afterword-two">
-    <span>A NOTE ON SEEING / 02</span>
-    <h2>LOOK<br>BEYOND.</h2>
-    <p>Eight photographic studies. One passage through shadow, geometry, material and form. A study of what light reveals — and what it leaves unseen.</p>
-   </article>
-   <article class="afterword-copy afterword-final">
-    <span>OBSCURA / FINAL CHAPTER</span>
-    <h2>OBSCURA</h2>
-    <p>A visual field guide to light, form and perception.<br>End of the reel. Beginning of another way of seeing.</p>
-    <a href="#reel-track">REPLAY THE FIRST FRAME <span aria-hidden="true">↗</span></a>
-   </article>
-   <div class="afterword-bottom"><span>08 PLATES / COMPLETE</span><span>END OF TRANSMISSION</span></div>
-   <div class="afterword-progress" aria-hidden="true"><span id="afterword-progress-fill"></span></div>
-  </div>
- </div>
+
 </section>
 <div class="art-modal" id="art-modal" aria-hidden="true">
  <button class="art-modal-backdrop" id="art-modal-backdrop" aria-label="Close artwork details"></button>
@@ -638,7 +567,7 @@ document.addEventListener("visibilitychange",()=>{
   {title:"A ROOM BETWEEN",category:"05 / SPATIAL STUDY",note:"Architecture becomes an image through scale and perspective. Let the lines guide your eye toward the quieter details.",credit:"OBSCURA / PLATE 05"},
   {title:"AFTER THE LIGHT",category:"06 / LIGHT STUDY",note:"The brightest point is only the beginning. The surrounding darkness gives the image its weight.",credit:"OBSCURA / PLATE 06"},
   {title:"SURFACE / MEMORY",category:"07 / MATERIAL STUDY",note:"Marks, grain and imperfection give a surface its character. Read the photograph slowly, from broad tones to small details.",credit:"OBSCURA / PLATE 07"},
-  {title:"THE LAST WALK",category:"08 / RUNWAY STUDY",note:"A lone figure moves through a corridor of light. The final plate turns the runway into a single, human gesture.",credit:"BEN IWARA / UNSPLASH · OBSCURA PLATE 08"}
+  {title:"THE LAST WALK",category:"08 / RUNWAY STUDY",note:"A lone figure passes beneath a sequence of vaulted arches. Repetition and shadow pull the eye towards the vanishing point.",credit:"OTTO FREIJSER / UNSPLASH · OBSCURA PLATE 08"}
  ];
  let renderer,scene,camera,raf=0,visible=false,progress=0,lastFrameTime=0,lastCaption=-1;
  let sx=0,sy=0,downX=0,downY=0,pointerDown=false,artworks=[];
@@ -908,105 +837,7 @@ document.addEventListener("visibilitychange",()=>{
  setProgress(0);init();requestAnimationFrame(()=>ScrollTrigger.refresh());
 })();
 
-/* The afterword uses a small OGL shader for a restrained, image-led depth field. */
-(()=>{
- const host=document.getElementById("gallery-afterword-stage");
- const media=document.getElementById("gallery-afterword-media");
- const fallback=document.getElementById("afterword-fallback");
- const canvas=document.getElementById("afterword-canvas");
- const track=document.getElementById("gallery-afterword");
- const progressFill=document.getElementById("afterword-progress-fill");
- if(!host||!canvas||!track)return;
- const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
- let renderer,program,mesh,scene,camera,frame=0,visible=false,progress=0,px=0,py=0,tx=0,ty=0,last=0,resizeObserver;
- const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
- const observer=new IntersectionObserver(entries=>{
-  visible=entries[0].isIntersecting;
-  if(visible&&!reduced)initOGL();
-  if(visible)start();else stop();
- },{threshold:.01});
- observer.observe(track);
-
- function stop(){if(frame){cancelAnimationFrame(frame);frame=0;}}
- function start(){if(renderer&&!reduced&&visible&&!frame){last=performance.now();frame=requestAnimationFrame(draw);}}
- function resize(){
-  if(!renderer||!camera||!host.clientWidth||!host.clientHeight)return;
-  const w=host.clientWidth,h=host.clientHeight;
-  renderer.setSize(w,h);camera.perspective({aspect:w/h});
-  mesh.scale.set(2.08*w/h,2.08,1);
-  program.uniforms.uResolution.value.set([w,h]);
- }
- function draw(now){
-  frame=0;if(!visible||!renderer)return;
-  const dt=Math.min(.05,Math.max(.001,(now-last)/1000||1/60));last=now;
-  tx=lerp(tx,px,1-Math.exp(-dt*5));ty=lerp(ty,py,1-Math.exp(-dt*5));
-  program.uniforms.uPointer.value.set([tx,ty]);
-  program.uniforms.uProgress.value=progress;
-  program.uniforms.uTime.value=now*.001;
-  mesh.rotation.y=tx*.025+Math.sin(now*.00012)*.003;
-  mesh.rotation.x=-ty*.018;
-  renderer.render({scene,camera});
-  frame=requestAnimationFrame(draw);
- }
- async function initOGL(){
-  if(renderer||reduced)return;
-  try{
-   const OGL=await import("https://cdn.jsdelivr.net/npm/ogl@1.0.11/+esm");
-   const coarse=matchMedia("(pointer:coarse)").matches;
-   renderer=new OGL.Renderer({canvas,alpha:true,antialias:false,dpr:Math.min(devicePixelRatio||1,coarse?.82:1.2)});
-   const gl=renderer.gl;gl.clearColor(0,0,0,0);
-   scene=new OGL.Transform();
-   camera=new OGL.Camera(gl,{fov:45,near:.1,far:100});
-   camera.position.z=5;
-   const texture=new OGL.Texture(gl,{generateMipmaps:true,minFilter:gl.LINEAR_MIPMAP_LINEAR,magFilter:gl.LINEAR});
-   program=new OGL.Program(gl,{
-    vertex:"attribute vec3 position; attribute vec2 uv; uniform mat4 modelViewMatrix; uniform mat4 projectionMatrix; uniform vec2 uPointer; uniform float uTime; uniform float uProgress; varying vec2 vUv; void main(){ vUv=uv; vec3 p=position; float mask=sin(uv.x*3.14159265)*sin(uv.y*3.14159265); float wave=sin(uv.y*5.4+uTime*.18)*.012; p.z += mask*(wave+uPointer.x*.045+uPointer.y*.028+uProgress*.018); p.x += mask*uPointer.x*.018; p.y += mask*uPointer.y*.015; gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0); }",
-    fragment:"precision highp float; uniform sampler2D tMap; uniform vec2 uResolution; uniform vec2 uImageSize; uniform vec2 uPointer; uniform float uProgress; varying vec2 vUv; void main(){ vec2 uv=vUv; float imageAspect=uImageSize.x/max(1.0,uImageSize.y); float viewAspect=uResolution.x/max(1.0,uResolution.y); if(viewAspect>imageAspect){ float s=imageAspect/viewAspect; uv.y=(uv.y-.5)*s+.5; } else { float s=viewAspect/imageAspect; uv.x=(uv.x-.5)*s+.5; } vec2 centered=uv-.5; float lens=exp(-dot(centered,centered)*7.0); uv += uPointer*.009*lens; float fringe=.0012*lens*(.35+uProgress); vec3 c; c.r=texture2D(tMap,uv+vec2(fringe,0.0)).r; c.g=texture2D(tMap,uv).g; c.b=texture2D(tMap,uv-vec2(fringe,0.0)).b; float gray=dot(c,vec3(.2126,.7152,.0722)); gray=clamp((gray-.46)*1.16+.46,0.0,1.0); gl_FragColor=vec4(vec3(gray),1.0); }",
-    uniforms:{
-     tMap:{value:texture},uResolution:{value:new Float32Array([1,1])},
-     uImageSize:{value:new Float32Array([1,1])},uPointer:{value:new Float32Array([0,0])},
-     uProgress:{value:0},uTime:{value:0}
-    },
-    transparent:false,depthTest:false,depthWrite:false
-   });
-   const geometry=new OGL.Plane(gl,{width:1,height:1,widthSegments:48,heightSegments:32});
-   mesh=new OGL.Mesh(gl,{geometry,program});mesh.setParent(scene);
-   const image=new Image();image.crossOrigin="anonymous";image.decoding="async";
-   image.onload=()=>{
-    texture.image=image;texture.needsUpdate=true;
-    program.uniforms.uImageSize.value.set([image.naturalWidth||image.width,image.naturalHeight||image.height]);
-    host.classList.add("ogl-ready");resize();start();
-   };
-   image.onerror=()=>{console.warn("OBSCURA afterword image failed to load; retaining the static image.");};
-   image.src="/media/22.webp";
-   resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host);
-   resize();start();
-  }catch(error){console.warn("OBSCURA OGL afterword unavailable; retaining the static image.",error);canvas.style.display="none";}
- }
- const timeline=gsap.timeline({
-  scrollTrigger:{trigger:track,start:"top top",end:"bottom bottom",scrub:1.05,invalidateOnRefresh:true,
-   onUpdate:self=>{progress=self.progress;progressFill.style.transform="scaleX("+progress.toFixed(4)+")";}
-  }
- });
- if(!reduced){
-  timeline.fromTo(media,{scale:1.12,xPercent:0,yPercent:2,rotationY:4,rotationX:-2},{scale:1.035,xPercent:-1.8,yPercent:-1,rotationY:0,rotationX:0,duration:1,ease:"none"},0);
-  timeline.fromTo(".afterword-one",{autoAlpha:0,y:68,filter:"blur(10px)"},{autoAlpha:1,y:0,filter:"blur(0px)",duration:.17,ease:"none",immediateRender:false},.045);
-  timeline.to(".afterword-one",{autoAlpha:0,y:-48,filter:"blur(8px)",duration:.1,ease:"none"},.29);
-  timeline.fromTo(".afterword-two",{autoAlpha:0,y:62,filter:"blur(10px)"},{autoAlpha:1,y:0,filter:"blur(0px)",duration:.17,ease:"none",immediateRender:false},.37);
-  timeline.to(".afterword-two",{autoAlpha:0,y:-42,filter:"blur(8px)",duration:.1,ease:"none"},.64);
-  timeline.fromTo(".afterword-final",{autoAlpha:0,y:58,filter:"blur(12px)"},{autoAlpha:1,y:0,filter:"blur(0px)",duration:.2,ease:"none",immediateRender:false},.72);
-  timeline.to(".afterword-final",{y:0,duration:.2,ease:"none"},.9);
- }else{
-  host.classList.add("reduced-motion");
-  document.querySelectorAll(".afterword-copy").forEach(node=>{node.style.opacity="1";node.style.visibility="visible";node.style.transform="none";node.style.filter="none";});
- }
- host.addEventListener("pointermove",event=>{
-  const rect=host.getBoundingClientRect();px=clamp((event.clientX-rect.left)/rect.width*2-1,-1,1);py=clamp((event.clientY-rect.top)/rect.height*2-1,-1,1);
- },{passive:true});
- host.addEventListener("pointerleave",()=>{px=py=0;},{passive:true});
- window.addEventListener("resize",()=>{resize();ScrollTrigger.refresh();},{passive:true});
- requestAnimationFrame(()=>ScrollTrigger.refresh());
-})();/* Restored optical refraction lens: renderer, pointer state and lifecycle. */
+/* Restored optical refraction lens: renderer, pointer state and lifecycle. */
 (()=>{
  const host=document.getElementById("material-study"),materialCanvas=document.getElementById("material-canvas"),crosshair=document.getElementById("material-crosshair");
  const strength=document.getElementById("refraction-strength"),strengthValue=document.getElementById("strength-value"),readout=document.getElementById("lens-readout"),compare=document.getElementById("compare-material");
