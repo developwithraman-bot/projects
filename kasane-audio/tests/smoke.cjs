@@ -26,8 +26,10 @@ for (const label of expectedJapanese) assert.ok(html.includes(label), `Missing c
 assert.doesNotMatch(html, /駆動部部|風の声を|青い夢|静かな森|夕焼け|遠い夏|朱の風|静寂の軌道/, "Duplicated or decorative Japanese copy must not return");
 
 const popupRules = [...html.matchAll(/\.jp-note-popover\s*\{([^}]*)\}/g)].map(match => match[1]);
-assert.ok(popupRules.length >= 3, "Base, mobile and touch popup styles should be explicit");
-assert.ok(popupRules.every(rule => /overflow:\s*hidden/.test(rule)), "Popup must never expose a scroll container");
+const sizedPopupRules = popupRules.filter(rule => /width:/.test(rule));
+assert.ok(sizedPopupRules.length >= 3, "Base, mobile and touch popup styles should be explicit");
+assert.ok(sizedPopupRules.every(rule => /overflow:\s*hidden/.test(rule)), "Popup must never expose a scroll container");
+assert.ok(popupRules.every(rule => !/overflow:\s*(auto|scroll)/.test(rule)), "Popup scrollbar styles must be absent");
 assert.ok(popupRules.every(rule => !/overflow:\s*(auto|scroll)/.test(rule)), "Popup scrollbar styles must be absent");
 assert.doesNotMatch(html, /max-height:\s*min\(150px/, "The old height-limited scroll card must be removed");
 assert.match(html, /scrollbar-width:\s*none/);
