@@ -915,7 +915,7 @@ document.addEventListener("visibilitychange",()=>{
    focusActive=false;focusRig=null;focusTween=null;update(1);return;
   }
   focusTween=gsap.to(focusRig,{
-   x:0,y:0,z:targetZ,tx:0,ty:0,tz:targetZ-10,fov:baseFov,
+   x:0,y:0,z:targetZ,tx:0,ty:0,tz:targetZ-10,fov:baseFov,roll:0,
    duration:.74,ease:"power2.inOut",
    onComplete:()=>{focusTween=null;focusActive=false;focusRig=null;update(1);}
   });
