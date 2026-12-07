@@ -61,13 +61,21 @@ const server = http.createServer((req, res) => {
       const themeStyle = await themeButton.evaluate(element => {
         const style = getComputedStyle(element);
         const rect = element.getBoundingClientRect();
-        return { fontFamily:style.fontFamily, fontSize:style.fontSize, letterSpacing:style.letterSpacing, border:style.borderTopWidth, radius:style.borderTopLeftRadius, background:style.backgroundColor, width:rect.width, right:rect.right };
+        const menu = getComputedStyle(document.querySelector("#archive-toggle"));
+        return {
+          fontFamily:style.fontFamily, fontSize:style.fontSize, letterSpacing:style.letterSpacing,
+          border:style.borderTopWidth, radius:style.borderTopLeftRadius, background:style.backgroundColor,
+          menuFontFamily:menu.fontFamily, menuFontSize:menu.fontSize, menuLetterSpacing:menu.letterSpacing,
+          menuBorder:menu.borderTopWidth, menuRadius:menu.borderTopLeftRadius, menuBackground:menu.backgroundColor,
+          width:rect.width
+        };
       });
-      assert.ok(themeStyle.fontFamily.includes("monospace") || themeStyle.fontFamily.includes("mono"), device.name + ": theme control must use the menu's monospaced typography");
-      assert.equal(themeStyle.letterSpacing, "1.17px", device.name + ": theme control must use menu tracking");
-      assert.equal(themeStyle.border, "0px", device.name + ": theme control must be borderless like the menu");
-      assert.equal(themeStyle.radius, "0px", device.name + ": theme control must not use a pill radius");
-      assert.equal(themeStyle.background, "rgba(0, 0, 0, 0)", device.name + ": theme control must use a transparent menu surface");
+      assert.equal(themeStyle.fontFamily, themeStyle.menuFontFamily, device.name + ": theme control must use the menu font");
+      assert.equal(themeStyle.fontSize, themeStyle.menuFontSize, device.name + ": theme control must match the menu font size");
+      assert.equal(themeStyle.letterSpacing, themeStyle.menuLetterSpacing, device.name + ": theme control must match menu tracking");
+      assert.equal(themeStyle.border, themeStyle.menuBorder, device.name + ": theme control must match the menu border");
+      assert.equal(themeStyle.radius, themeStyle.menuRadius, device.name + ": theme control must match the menu corner format");
+      assert.equal(themeStyle.background, themeStyle.menuBackground, device.name + ": theme control must match the menu surface");
       assert.ok(themeStyle.width >= 38, device.name + ": theme label tap target is too narrow");
       await themeButton.click();
       assert.equal((await themeButton.textContent()).trim(), "DARK", device.name + ": light theme should offer the DARK action");
