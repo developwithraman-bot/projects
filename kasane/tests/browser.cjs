@@ -125,7 +125,7 @@ const server = http.createServer((req, res) => {
         ];
         const componentSignatures = [];
         for (const [selector, expectedTitle] of componentTargets) {
-          await page.locator(selector).dispatchEvent("click");
+          await page.locator(selector).evaluate(element => element.click());
           try {
             await page.waitForFunction((expected) => document.querySelector("#jp-note-title")?.textContent.trim().endsWith(expected), expectedTitle, {timeout:1800});
           } catch {
