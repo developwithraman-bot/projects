@@ -9,7 +9,7 @@ The UX takes broad inspiration from publicly visible patterns in One Medical (se
 - Editorial private-clinic visual identity, responsive layout, theme switch, reduced-motion support, responsive sticky mobile actions.
 - Service directory, six fictional clinician profiles, search, sample programme pricing, two fictional clinic branches, FAQ, health-journal previews.
 - Multi-step appointment request flow, clinician/day-based availability API, D1 persistence, unique clinician/date/time constraint, booking reference.
-- General enquiry form, newsletter capture, patient-space UI preview and article previews.
+- General enquiry form, newsletter capture, patient-space and clinic-workspace UI previews using synthetic records only, plus article previews.
 - Same-origin POST checks, input validation, honeypot field, basic D1 request throttling, security headers.
 
 ## Image credits
@@ -21,7 +21,7 @@ Every doctor, qualification, branch, fee, address, schedule, package and program
 
 ## Demo limitations / patient safety
 - A saved appointment is a request only, never a confirmed clinical appointment.
-- No diagnosis, treatment advice, EMR, patient portal authentication, OTP, staff/admin dashboard, secure records, document upload, prescription, telemedicine video, insurance, payment, invoice, SMS/email reminders or patient-management actions are enabled.
+- No diagnosis, treatment advice, EMR, patient portal authentication, OTP, operational staff/admin dashboard (the workspace is a static preview only), secure records, document upload, prescription, telemedicine video, insurance, payment, invoice, SMS/email reminders or patient-management actions are enabled.
 - D1 stores demo contact data as plain fields. Do not use real patient data. Production requires field-level encryption, strict RBAC, secure authentication, audit logs, retention controls, Turnstile, managed rate limiting, and reviewed consent and privacy implementation.
 - Newsletter rows remain pending; there is no double-opt-in email delivery configured.
 - No SMS, WhatsApp, email, payments, maps or analytics credentials have been supplied.
