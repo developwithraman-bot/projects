@@ -228,7 +228,7 @@ function updateScroll(){
  const progress=travelled/total;
  targetTurn=progress*(Math.PI*1.5);
  $("#progress-fill").style.transform="scaleY("+progress+")";
- const frame=Math.min(3,Math.floor(progress*4));
+ const frame=Math.min(3,Math.round(progress*3));
  setChapter(frame);
 }
 function coverTexture(texture){
