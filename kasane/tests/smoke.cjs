@@ -280,15 +280,18 @@ assert.equal(componentNotes.length, 16, "Each product must expose four component
 assert.equal(new Set(componentNotes.map((note) => note.title)).size, 16, "Every component popup title must be unique");
 assert.equal(new Set(componentNotes.map((note) => note.description)).size, 16, "Every component popup description must be unique");
 assert.ok(componentNotes.every((note) => note.spec && /Not supplied|Not confirmed/.test(note.spec)), "Unverified hardware specifications must remain explicitly unconfirmed");
-for (const label of ["駆動","振動板","磁気回路","音響設計","音響室","共鳴","通気孔","音道","装着","イヤーチップ","密閉","装着圧","筐体","接点","操作部","素材"]) {
+for (const label of ["駆動部","振動板","磁気回路","音響調整","音響室","共鳴","通気孔","音道","装着感","イヤーチップ","密閉","装着圧","外装","接点","操作部","素材"]) {
   assert.ok(html.includes(label), `Missing concise component label: ${label}`);
 }
 assert.doesNotMatch(html, /風の声を|青い夢|静かな森|夕焼け|遠い夏|朱の風|静寂の軌道|重ね/, "Decorative Japanese copy must be removed");
 assert.doesNotMatch(html, /A small fragment from this chapter|jpMeanings\.get\(/, "Generic and random popup fallbacks must be removed");
 assert.match(html, /archiveJapanese\.dataset\.productIndex = String\(activeChapter\)/, "Archive Japanese label must track the selected product");
-assert.match(html, /MODEL DATA ·/, "Component popups must separate function from model-specific data");
+assert.match(html, /MODEL DATA/, "Component popups must separate function from model-specific data");
+assert.match(html, /max-height:none; overflow:hidden/, "Component popups must fit their content without a scrollbar");
+assert.match(html, /id="jp-note-description"/, "Component descriptions must have a dedicated content node");
+assert.match(html, /id="jp-note-spec"/, "Model data must have a dedicated content node");
 
-assert.match(html, /transform 560ms cubic-bezier\(\.16,1,\.3,1\)/, "Japanese note should use a smooth eased entrance");
+assert.match(html, /transform 420ms cubic-bezier\(\.16,1,\.3,1\)/, "Japanese note should use a smooth eased entrance");
 assert.match(html, /@keyframes jp-note-materialize/, "Japanese note should materialize with a subtle particle-like distortion");
 assert.match(html, /@keyframes jp-note-particles/, "Japanese note should use a short-lived particle fleck accent");
 assert.match(html, /function toggleJapaneseNote\(element\)/, "Japanese note should toggle closed when the same text is clicked again");
