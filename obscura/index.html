@@ -344,6 +344,63 @@ body[data-theme="light"] .gallery-caption span,body[data-theme="light"] .gallery
  .afterword-final h2{font-size:clamp(62px,15vw,116px)}
 }
 
+
+/* OBSCURA focus runway — semantic artwork stops drive native page scroll. */
+.portal{background:#000!important;color:#f4f2ee!important}
+.portal-track{height:auto!important;min-height:0!important;position:relative;overflow:visible}
+.portal-stage{position:sticky;top:0;height:100svh;height:100dvh;min-height:480px;margin-bottom:-100svh;z-index:0;overflow:hidden;background:#000!important;isolation:isolate}
+#portal-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:zoom-in;touch-action:pan-y}
+.gallery-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 28%,rgba(0,0,0,.45) 100%);opacity:.82}
+.gallery-top,.gallery-bottom{position:absolute;z-index:3;left:clamp(18px,4vw,58px);right:clamp(18px,4vw,58px);display:flex;justify-content:space-between;align-items:center;gap:16px;color:rgba(255,255,255,.72);font:8px var(--mono);letter-spacing:.18em;pointer-events:none;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.gallery-top{top:calc(24px + env(safe-area-inset-top))}
+.gallery-bottom{bottom:calc(24px + env(safe-area-inset-bottom))}
+.gallery-top span,.gallery-bottom span{min-width:0;max-width:48%;overflow-wrap:anywhere}
+.gallery-top span:first-child{font:500 11px var(--display);letter-spacing:.24em;color:#fff}
+.last-plate-copy{position:absolute;z-index:5;left:clamp(20px,6vw,84px);right:24px;top:50%;max-width:min(600px,78vw);color:#fff;opacity:0;transform:translate3d(0,22px,0);pointer-events:none;text-shadow:0 3px 32px rgba(0,0,0,.8)}
+.last-plate-copy>span{font:8px var(--mono);letter-spacing:.2em;color:rgba(255,255,255,.72)}
+.last-plate-copy h2{margin:22px 0 14px;font:400 clamp(62px,10vw,132px)/.8 var(--display);letter-spacing:-.09em}
+.last-plate-copy p{margin:0;color:rgba(255,255,255,.74);font:300 12px/1.8 Manrope,sans-serif}
+.gallery-progress{position:absolute;z-index:4;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.12);pointer-events:none}
+.gallery-progress span{display:block;width:100%;height:100%;background:rgba(255,255,255,.9);transform:scaleX(0);transform-origin:left}
+.gallery-stops{position:relative;z-index:2;display:block}
+.gallery-stop{position:relative;min-height:76svh;height:76svh;isolation:isolate;pointer-events:none}
+.gallery-stop:first-child{min-height:100svh;height:100svh}
+.gallery-stop-copy{position:absolute;top:50%;width:min(280px,25vw);max-width:calc(100vw - 44px);color:#fff;opacity:0;visibility:hidden;pointer-events:none;text-shadow:0 2px 22px rgba(0,0,0,.88);transform:translate3d(0,calc(-50% + var(--copy-lift,20px)),0);will-change:opacity,transform}
+.gallery-stop-copy>span{display:block;margin-bottom:12px;font:8px var(--mono);letter-spacing:.18em;color:rgba(255,255,255,.67)}
+.gallery-stop-copy h3{margin:0 0 12px;font:400 clamp(21px,2.3vw,30px)/1.02 var(--display);letter-spacing:-.055em}
+.gallery-stop-copy p{margin:0;max-width:34ch;color:rgba(255,255,255,.74);font:300 11px/1.85 Manrope,sans-serif;letter-spacing:.01em}
+body[data-theme="light"] .portal,body[data-theme="light"] .portal-stage{background:#000!important;color:#fff!important}
+body[data-theme="light"] .gallery-top,body[data-theme="light"] .gallery-bottom,body[data-theme="light"] .last-plate-copy,body[data-theme="light"] .gallery-stop-copy{color:#fff!important}
+body[data-theme="light"] .gallery-stop-copy>span,body[data-theme="light"] .last-plate-copy>span{color:rgba(255,255,255,.67)!important}
+.gallery-afterword-track{height:300vh!important}
+.afterword-bottom{display:none!important}
+@media(max-width:700px){
+ .gallery-top,.gallery-bottom{left:18px;right:18px;font-size:6px;letter-spacing:.09em}
+ .gallery-top{top:calc(18px + env(safe-area-inset-top))}
+ .gallery-bottom{bottom:calc(17px + env(safe-area-inset-bottom));align-items:flex-end}
+ .gallery-top span,.gallery-bottom span{max-width:48%}
+ .gallery-stop{min-height:74svh;height:74svh}
+ .gallery-stop:first-child{min-height:100svh;height:100svh}
+ .gallery-stop-copy{top:auto;bottom:calc(78px + env(safe-area-inset-bottom));left:20px!important;right:20px!important;width:auto;max-width:min(300px,82vw);text-align:left!important;transform:translate3d(0,var(--copy-lift,20px),0)}
+ .gallery-stop-copy h3{font-size:23px}
+ .gallery-stop-copy p{font-size:10px;line-height:1.75}
+ .last-plate-copy{left:22px;right:20px;top:45%;max-width:84vw}
+ .last-plate-copy h2{font-size:clamp(62px,16vw,94px)}
+ .gallery-afterword-track{height:300vh!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .gallery-stop-copy,.last-plate-copy,.gallery-afterword-media,.afterword-final a{transition:none;will-change:auto}
+ .gallery-afterword-track{height:auto!important}
+ .gallery-afterword-stage{position:relative;height:auto;min-height:0;padding:100px 22px 90px;display:flex;flex-direction:column;gap:78px;overflow:hidden}
+ .gallery-afterword-media{position:absolute;inset:0}
+ .gallery-afterword-shade{position:absolute;inset:0}
+ .afterword-top{position:relative;left:auto;right:auto;top:auto;bottom:auto}
+ .afterword-copy{position:relative;left:auto;right:auto;top:auto;bottom:auto;max-width:100%;opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important}
+ .afterword-copy h2{font-size:clamp(62px,14vw,110px)}
+ .afterword-final h2{font-size:clamp(62px,15vw,116px)}
+ .gallery-stop-copy{opacity:1!important;visibility:visible!important;transform:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -383,19 +440,21 @@ body[data-theme="light"] .gallery-caption span,body[data-theme="light"] .gallery
   <div class="lab-foot"><span>WHAT TO NOTICE</span><p>A convex lens magnifies and bends what sits behind it. Move slowly across an edge: the distortion is strongest where the image changes direction. Increase the strength to exaggerate the bend; compare with the original to see that the material—not the object—is changing what you perceive.</p></div>
  </section>
 <section class="portal" id="portal" aria-label="OBSCURA dark photographic runway">
- <div class="portal-track" id="portal-track"><div class="portal-stage" id="portal-stage">
-  <canvas id="portal-canvas" aria-label="A dark three-dimensional photographic runway. Scroll to travel between illuminated artworks; click an artwork to inspect it."></canvas>
-  <div class="gallery-vignette" aria-hidden="true"></div>
-  <header class="gallery-top"><span>OBSCURA</span><span>THE PHOTOGRAPHIC RUNWAY</span></header>
-  <div class="gallery-bottom"><span>08 PLATES / ONE CONTINUOUS PASSAGE</span><span>MOVE TO LOOK · SCROLL TO WALK · CLICK A WORK</span></div>
-  <div class="gallery-caption" id="gallery-caption"><span>01 / 08</span><strong>THE HUMAN FORM</strong><i>PORTRAIT STUDY</i></div>
-  <div class="last-plate-copy" id="last-plate-copy" aria-live="polite">
-   <span>08 / THE FINAL PLATE</span>
-   <h2>THE LIGHT<br>STAYS.</h2>
-   <p>The room falls away. The image remains.</p>
+ <div class="portal-track" id="portal-track">
+  <div class="portal-stage" id="portal-stage">
+   <canvas id="portal-canvas" aria-label="Interactive three-dimensional photographic gallery. Scroll to bring each artwork into focus; click an artwork to inspect it."></canvas>
+   <div class="gallery-vignette" aria-hidden="true"></div>
+   <header class="gallery-top"><span>OBSCURA</span><span>THE PHOTOGRAPHIC RUNWAY</span></header>
+   <div class="gallery-bottom"><span>08 PHOTOGRAPHIC STUDIES / MONOCHROME</span><span>SCROLL TO FOCUS · MOVE TO LOOK · CLICK A WORK</span></div>
+   <div class="last-plate-copy" id="last-plate-copy" aria-live="polite">
+    <span>08 / THE FINAL PLATE</span>
+    <h2>THE LIGHT<br>STAYS.</h2>
+    <p>The room falls away. The image remains.</p>
+   </div>
+   <div class="gallery-progress" aria-hidden="true"><span id="gallery-progress-fill"></span></div>
   </div>
-  <div class="gallery-progress" aria-hidden="true"><span id="gallery-progress-fill"></span></div>
- </div></div>
+  <div class="gallery-stops" id="gallery-stops" aria-label="Artwork information"></div>
+ </div>
  <div class="gallery-afterword-track" id="gallery-afterword">
   <div class="gallery-afterword-stage" id="gallery-afterword-stage">
    <div class="gallery-afterword-media" id="gallery-afterword-media">
@@ -420,7 +479,6 @@ body[data-theme="light"] .gallery-caption span,body[data-theme="light"] .gallery
     <p>A visual field guide to light, form and perception.<br>End of the reel. Beginning of another way of seeing.</p>
     <a href="#reel-track">REPLAY THE FIRST FRAME <span aria-hidden="true">↗</span></a>
    </article>
-   <div class="afterword-bottom"><span>08 PLATES / COMPLETE</span><span>END OF TRANSMISSION</span></div>
    <div class="afterword-progress" aria-hidden="true"><span id="afterword-progress-fill"></span></div>
   </div>
  </div>
@@ -618,17 +676,19 @@ document.addEventListener("visibilitychange",()=>{
  });
 });
  init();
- /* OBSCURA — the black runway, continuous camera path and staged afterword. */
+ /* OBSCURA — natural-scroll focal artwork runway. */
 (()=>{
  const stage=document.getElementById("portal-stage"),canvas=document.getElementById("portal-canvas");
- const galleryTrack=document.getElementById("portal-track"),caption=document.getElementById("gallery-caption");
+ const track=document.getElementById("portal-track"),stopsHost=document.getElementById("gallery-stops");
  const progressFill=document.getElementById("gallery-progress-fill"),lastPlateCopy=document.getElementById("last-plate-copy");
  const modal=document.getElementById("art-modal"),dialog=document.getElementById("art-dialog"),modalBackdrop=document.getElementById("art-modal-backdrop");
  const modalImage=document.getElementById("art-modal-image"),modalIndex=document.getElementById("art-modal-index"),modalTitle=document.getElementById("art-modal-title");
  const modalCategory=document.getElementById("art-modal-category"),modalDescription=document.getElementById("art-modal-description"),modalCredit=document.getElementById("art-modal-credit");
  const closeButton=document.getElementById("art-modal-close");
  const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches,coarse=matchMedia("(pointer:coarse)").matches;
- const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const smooth=(v)=>v*v*(3-2*v);
+ const lerp=(a,b,t)=>a+(b-a)*t;
  const urls=["/media/01.webp","/media/02.webp","/media/03.webp","/media/04.webp","/media/05.webp","/media/06.webp","/media/07.webp","/media/22.webp"];
  const works=[
   {title:"THE HUMAN FORM",category:"01 / PORTRAIT STUDY",note:"A study of presence and absence. A small area of light carries the weight of the whole frame.",credit:"OBSCURA / PLATE 01"},
@@ -638,24 +698,62 @@ document.addEventListener("visibilitychange",()=>{
   {title:"A ROOM BETWEEN",category:"05 / SPATIAL STUDY",note:"Architecture becomes an image through scale and perspective. Let the lines guide your eye toward the quieter details.",credit:"OBSCURA / PLATE 05"},
   {title:"AFTER THE LIGHT",category:"06 / LIGHT STUDY",note:"The brightest point is only the beginning. The surrounding darkness gives the image its weight.",credit:"OBSCURA / PLATE 06"},
   {title:"SURFACE / MEMORY",category:"07 / MATERIAL STUDY",note:"Marks, grain and imperfection give a surface its character. Read the photograph slowly, from broad tones to small details.",credit:"OBSCURA / PLATE 07"},
-  {title:"THE LAST WALK",category:"08 / RUNWAY STUDY",note:"A lone figure moves through a corridor of light. The final plate turns the runway into a single, human gesture.",credit:"BEN IWARA / UNSPLASH · OBSCURA PLATE 08"}
+  {title:"THE LAST WALK",category:"08 / RUNWAY STUDY",note:"A figure moves through a corridor of light. The final plate turns the runway into a single, human gesture.",credit:"YAREN KILIÇ / UNSPLASH · OBSCURA PLATE 08"}
  ];
- let renderer,scene,camera,raf=0,visible=false,progress=0,lastFrameTime=0,lastCaption=-1;
- let sx=0,sy=0,downX=0,downY=0,pointerDown=false,artworks=[];
- let lookTarget=new THREE.Vector3(0,0,-7),targetPosition=new THREE.Vector3();
+
+ const stopElements=[];
+ works.forEach((item,index)=>{
+  const stop=document.createElement("article");
+  stop.className="gallery-stop";
+  stop.dataset.index=String(index);
+  stop.setAttribute("aria-label",item.title+" — "+item.category);
+  const copy=document.createElement("div");
+  copy.className="gallery-stop-copy";
+  copy.style.visibility="hidden";
+  const eyebrow=document.createElement("span");
+  eyebrow.textContent=String(index+1).padStart(2,"0")+" / "+item.category.split(" / ")[1];
+  const heading=document.createElement("h3");
+  heading.textContent=item.title;
+  const description=document.createElement("p");
+  description.textContent=item.note;
+  copy.append(eyebrow,heading,description);
+  if(index<7&&index%2===0){
+   copy.style.right="clamp(22px,5vw,76px)";
+   copy.style.left="auto";
+  }else{
+   copy.style.left="clamp(22px,5vw,76px)";
+   copy.style.right="auto";
+  }
+  stop.append(copy);
+  stopsHost.append(stop);
+  stopElements.push({element:stop,copy});
+ });
+
+ let renderer,scene,camera,raf=0,visible=false,lastFrameTime=0;
+ let focusIndex=0,sx=0,sy=0,downX=0,downY=0,pointerDown=false,artworks=[];
+ let scrollTrigger=null;
+ const lookTarget=new THREE.Vector3(0,0,-7),desiredCamera=new THREE.Vector3();
  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
  const galleryStageTop=stage.querySelector(".gallery-top"),galleryStageBottom=stage.querySelector(".gallery-bottom"),vignette=stage.querySelector(".gallery-vignette");
+ const activeKeyLightTarget=new THREE.Object3D();
+ let activeKeyLight=null,activeFillLight=null;
+ let stopCentres=[];
 
- function monoTexture(source){
-  const image=source.image,scale=Math.min(1,1600/Math.max(image.width,image.height));
-  const surface=document.createElement("canvas");
-  surface.width=Math.max(1,Math.round(image.width*scale));surface.height=Math.max(1,Math.round(image.height*scale));
+ function createMonoTexture(source,targetAspect=null){
+  const image=source.image,iw=image.naturalWidth||image.width,ih=image.naturalHeight||image.height;
+  let sx=0,sy=0,sw=iw,sh=ih;
+  if(targetAspect&&iw/ih>targetAspect){sw=ih*targetAspect;sx=(iw-sw)/2;}
+  else if(targetAspect&&iw/ih<targetAspect){sh=iw/targetAspect;sy=(ih-sh)/2;}
+  const width=targetAspect?Math.round(1000*targetAspect):Math.min(2400,iw);
+  const height=targetAspect?1000:Math.max(1,Math.round(width*ih/iw));
+  const surface=document.createElement("canvas");surface.width=width;surface.height=height;
   const context=surface.getContext("2d",{willReadFrequently:true});
-  context.drawImage(image,0,0,surface.width,surface.height);
-  const frame=context.getImageData(0,0,surface.width,surface.height),data=frame.data;
+  context.drawImage(image,sx,sy,sw,sh,0,0,width,height);
+  const frame=context.getImageData(0,0,width,height),data=frame.data;
   for(let i=0;i<data.length;i+=4){
-   const y=Math.max(0,Math.min(255,Math.round((data[i]*.2126+data[i+1]*.7152+data[i+2]*.0722-112)*1.16+112)));
-   data[i]=data[i+1]=data[i+2]=y;
+   const gray=Math.round((data[i]*.2126+data[i+1]*.7152+data[i+2]*.0722-112)*1.12+112);
+   const value=clamp(gray,0,255);
+   data[i]=data[i+1]=data[i+2]=value;
   }
   context.putImageData(frame,0,0);
   const texture=new THREE.CanvasTexture(surface);
@@ -665,125 +763,187 @@ document.addEventListener("visibilitychange",()=>{
   return texture;
  }
 
- function addSpot(side,z,power=1120){
-  const spot=new THREE.SpotLight(0xfff8f0,1,0,.46,.86,2);
-  spot.power=power;spot.distance=0;spot.decay=2;
-  spot.position.set(side*4.55,3.7,z+1.75);
-  const target=new THREE.Object3D();target.position.set(side*7.22,.05,z);
-  scene.add(target);spot.target=target;scene.add(spot);
+ function createArtworkMaterial(texture){
+  return new THREE.MeshStandardMaterial({
+   map:texture,color:0xffffff,roughness:.88,metalness:0,
+   emissive:0x292929,emissiveMap:texture,emissiveIntensity:.2,
+   side:THREE.DoubleSide
+  });
  }
 
  function addWallArtwork(source,index){
   const side=index%2===0?-1:1,z=-7-index*9.35;
   const width=4.25,height=5.0,rotation=side<0?Math.PI/2:-Math.PI/2;
-  const frameMaterial=new THREE.MeshStandardMaterial({color:0x101010,roughness:.56,metalness:.22});
+  const frameMaterial=new THREE.MeshStandardMaterial({color:0x111111,roughness:.52,metalness:.2});
   const frame=new THREE.Mesh(new THREE.BoxGeometry(width+.28,height+.3,.12),frameMaterial);
   frame.position.set(side*7.34,.05,z);frame.rotation.y=rotation;scene.add(frame);
-  const material=new THREE.MeshStandardMaterial({
-   map:source,color:0xffffff,roughness:.92,metalness:0,
-   emissive:0x080808,emissiveMap:source,emissiveIntensity:.12,
-   side:THREE.DoubleSide
-  });
+  const material=createArtworkMaterial(createMonoTexture(source,width/height));
   const picture=new THREE.Mesh(new THREE.PlaneGeometry(width,height),material);
   picture.position.set(side*7.25,.05,z);picture.rotation.y=rotation;
   picture.userData.workIndex=index;picture.userData.artWidth=width;picture.userData.artHeight=height;
   scene.add(picture);artworks.push(picture);
-  addSpot(side,z,1180);
  }
 
  function addFinalArtwork(source){
   const image=source.image,aspect=(image.naturalWidth||image.width)/(image.naturalHeight||image.height);
-  const height=7,width=Math.min(6.4,height*aspect),z=-82.82;
-  const frameMaterial=new THREE.MeshStandardMaterial({color:0x121212,roughness:.52,metalness:.24});
+  let height=7.0,width=height*aspect;
+  if(width>10.2){width=10.2;height=width/aspect;}
+  const z=-82.82;
+  const frameMaterial=new THREE.MeshStandardMaterial({color:0x121212,roughness:.5,metalness:.2});
   const frame=new THREE.Mesh(new THREE.BoxGeometry(width+.3,height+.3,.15),frameMaterial);
-  frame.position.set(0,0,z-.06);scene.add(frame);
-  const material=new THREE.MeshStandardMaterial({
-   map:source,color:0xffffff,roughness:.92,metalness:0,
-   emissive:0x090909,emissiveMap:source,emissiveIntensity:.14,
-   side:THREE.DoubleSide
-  });
+  frame.position.set(0,0,z-.07);scene.add(frame);
+  const material=createArtworkMaterial(createMonoTexture(source));
   const picture=new THREE.Mesh(new THREE.PlaneGeometry(width,height),material);
-  picture.position.set(0,0,z+.04);
+  picture.position.set(0,0,z+.02);
   picture.userData.workIndex=7;picture.userData.artWidth=width;picture.userData.artHeight=height;
   scene.add(picture);artworks.push(picture);
-  const spot=new THREE.SpotLight(0xfff8ef,1,0,.34,.9,2);
-  spot.power=1850;spot.distance=0;spot.decay=2;spot.position.set(0,4.7,z+5.3);
-  const target=new THREE.Object3D();target.position.set(0,0,z+.04);
-  scene.add(target);spot.target=target;scene.add(spot);
  }
 
  function buildRunway(){
-  const wallMaterial=new THREE.MeshStandardMaterial({color:0x010101,roughness:.98,metalness:0});
-  const floorMaterial=new THREE.MeshStandardMaterial({color:0x030303,roughness:.38,metalness:.08});
-  const ceilingMaterial=new THREE.MeshStandardMaterial({color:0x010101,roughness:.98,metalness:0});
-  const floor=new THREE.Mesh(new THREE.PlaneGeometry(15.2,94),floorMaterial);
+  const blackWall=new THREE.MeshBasicMaterial({color:0x000000});
+  const blackFloor=new THREE.MeshStandardMaterial({color:0x030303,roughness:.95,metalness:.02});
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(15.2,94),blackFloor);
   floor.rotation.x=-Math.PI/2;floor.position.set(0,-5.35,-38.4);scene.add(floor);
-  const ceiling=new THREE.Mesh(new THREE.PlaneGeometry(15.2,94),ceilingMaterial);
+  const ceiling=new THREE.Mesh(new THREE.PlaneGeometry(15.2,94),blackWall);
   ceiling.rotation.x=Math.PI/2;ceiling.position.set(0,5.35,-38.4);scene.add(ceiling);
-  const left=new THREE.Mesh(new THREE.PlaneGeometry(94,10.7),wallMaterial);
+  const left=new THREE.Mesh(new THREE.PlaneGeometry(94,10.7),blackWall);
   left.rotation.y=Math.PI/2;left.position.set(-7.6,0,-38.4);scene.add(left);
-  const right=new THREE.Mesh(new THREE.PlaneGeometry(94,10.7),wallMaterial);
+  const right=new THREE.Mesh(new THREE.PlaneGeometry(94,10.7),blackWall);
   right.rotation.y=-Math.PI/2;right.position.set(7.6,0,-38.4);scene.add(right);
-  const end=new THREE.Mesh(new THREE.PlaneGeometry(15.2,10.7),wallMaterial);
+  const end=new THREE.Mesh(new THREE.PlaneGeometry(15.2,10.7),blackWall);
   end.position.set(0,0,-83.08);scene.add(end);
+
+  scene.add(new THREE.AmbientLight(0xffffff,.035));
+  activeKeyLight=new THREE.SpotLight(0xfff7ed,1,0,.72,.84,2);
+  activeKeyLight.power=1420;activeKeyLight.distance=0;activeKeyLight.decay=2;
+  activeKeyLight.position.set(-4.5,3.6,-5.4);
+  scene.add(activeKeyLightTarget);activeKeyLight.target=activeKeyLightTarget;scene.add(activeKeyLight);
+  activeFillLight=new THREE.PointLight(0xfff4e9,4.4,5.8,2);
+  activeFillLight.position.set(-5.2,.2,-6.8);scene.add(activeFillLight);
  }
 
- function updateCaption(){
-  let index=7;
-  if(progress<.88)index=Math.min(6,Math.floor(clamp(progress/.88,0,.9999)*7));
-  if(index===lastCaption)return;lastCaption=index;
-  const item=works[index];
-  caption.innerHTML="<span>"+String(index+1).padStart(2,"0")+" / 08</span><strong>"+item.title+"</strong><i>"+item.category.split(" / ")[1]+"</i>";
+ const poses=works.map((_,index)=>{
+  if(index===7){
+   return {x:0,y:0,z:-74.15,lx:0,ly:0,lz:-82.72,zoom:1.08};
+  }
+  const side=index%2===0?-1:1,z=-7-index*9.35;
+  return {x:side*2.18,y:.12,z:z+.78,lx:side*7.23,ly:.05,lz:z,zoom:1.2};
+ });
+
+ function getInterpolatedPose(value){
+  const index=Math.min(6,Math.floor(value)),local=clamp(value-index,0,1),t=smooth(local);
+  const a=poses[index],b=poses[index+1];
+  return {
+   x:lerp(a.x,b.x,t),y:lerp(a.y,b.y,t),z:lerp(a.z,b.z,t),
+   lx:lerp(a.lx,b.lx,t),ly:lerp(a.ly,b.ly,t),lz:lerp(a.lz,b.lz,t),
+   zoom:lerp(a.zoom,b.zoom,t)
+  };
  }
 
- function update(dt=1/60){
-  if(!camera)return;
-  const travel=clamp(progress/.88,0,1),cursor=travel*6;
-  const index=Math.min(6,Math.floor(cursor)),local=clamp(cursor-index,0,1),ease=local*local*(3-2*local);
-  const sideA=index%2===0?-1:1,sideB=Math.min(6,index+1)%2===0?-1:1;
-  const side=lerp(sideA,sideB,ease);
-  const imageZ=-7-(index+local)*9.35;
-  const finalRaw=clamp((progress-.88)/.12,0,1),finalProgress=finalRaw*finalRaw*(3-2*finalRaw);
-  const desiredX=lerp(side*1.58,0,finalProgress)+sx*(coarse?.34:.62)*(1-finalProgress);
-  const desiredY=sy*(coarse?.22:.34)*(1-finalProgress);
-  const desiredZ=lerp(imageZ+6.8,-73.9,finalProgress);
-  const desiredLookX=lerp(side*7.22,0,finalProgress)+sx*.38*(1-finalProgress);
-  const desiredLookY=sy*.18*(1-finalProgress);
-  const desiredLookZ=lerp(imageZ,-82.72,finalProgress);
-  const damping=reduced?1:1-Math.exp(-Math.max(.001,dt)*8.8);
-  camera.position.x+=(desiredX-camera.position.x)*damping;
-  camera.position.y+=(desiredY-camera.position.y)*damping;
-  camera.position.z+=(desiredZ-camera.position.z)*damping;
-  lookTarget.x+=(desiredLookX-lookTarget.x)*damping;
-  lookTarget.y+=(desiredLookY-lookTarget.y)*damping;
-  lookTarget.z+=(desiredLookZ-lookTarget.z)*damping;
-  camera.lookAt(lookTarget);
-  camera.rotateZ(-sx*.009*(1-finalProgress));
-  progressFill.style.transform="scaleX("+progress.toFixed(4)+")";
+ function updateStopCopies(value){
+  stopElements.forEach((entry,index)=>{
+   const distance=Math.abs(value-index);
+   const weight=1-THREE.MathUtils.smoothstep(distance,0,1);
+   entry.copy.style.opacity=String(weight);
+   entry.copy.style.visibility=weight>.012?"visible":"hidden";
+   entry.copy.style.setProperty("--copy-lift",((1-weight)*20)+"px");
+  });
+ }
+
+ function updateScrollFocus(){
+  const viewportCenter=window.scrollY+window.innerHeight*.5;
+  stopCentres=stopElements.map(({element})=>{
+   const rect=element.getBoundingClientRect();
+   return window.scrollY+rect.top+rect.height*.5;
+  });
+  if(stopCentres.length<2){focusIndex=0;return;}
+  if(viewportCenter<=stopCentres[0])focusIndex=0;
+  else if(viewportCenter>=stopCentres[stopCentres.length-1])focusIndex=7;
+  else{
+   let index=0;
+   while(index<stopCentres.length-2&&viewportCenter>stopCentres[index+1])index++;
+   const local=clamp((viewportCenter-stopCentres[index])/Math.max(1,stopCentres[index+1]-stopCentres[index]),0,1);
+   focusIndex=index+local;
+  }
+  progressFill.style.transform="scaleX("+(focusIndex/7).toFixed(4)+")";
+  const finalProgress=THREE.MathUtils.smoothstep(focusIndex,6.42,7);
   progressFill.parentElement.style.opacity=String(1-finalProgress*.9);
-  caption.style.opacity=String(1-finalProgress);
-  caption.style.transform="translate3d(0,"+(finalProgress*16)+"px,0)";
   galleryStageTop.style.opacity=String(1-finalProgress*.8);
   galleryStageBottom.style.opacity=String(1-finalProgress*.8);
-  vignette.style.opacity=String(1-finalProgress*.35);
+  vignette.style.opacity=String(.82-finalProgress*.35);
   lastPlateCopy.style.opacity=String(finalProgress);
-  lastPlateCopy.style.transform="translate3d(0,"+((1-finalProgress)*26)+"px,0)";
-  updateCaption();
+  lastPlateCopy.style.transform="translate3d(0,"+((1-finalProgress)*22)+"px,0)";
+  updateStopCopies(focusIndex);
+  if(reduced&&renderer&&camera){renderFrame(1/60);}
+  else start();
  }
 
+ function updateLighting(pose,value){
+  activeKeyLightTarget.position.set(pose.lx,pose.ly,pose.lz);
+  activeKeyLight.position.set(
+   lerp(pose.x,pose.lx,.48),
+   3.25,
+   lerp(pose.z,pose.lz,.48)+.55
+  );
+  activeKeyLight.power=lerp(1280,1560,THREE.MathUtils.smoothstep(value,6.4,7));
+  activeFillLight.position.set(
+   lerp(pose.x,pose.lx,.72),
+   .05,
+   lerp(pose.z,pose.lz,.72)+.2
+  );
+  activeFillLight.intensity=5.2;
+  artworks.forEach(mesh=>{
+   const index=mesh.userData.workIndex;
+   const weight=1-THREE.MathUtils.smoothstep(Math.abs(value-index),0,1);
+   mesh.material.emissiveIntensity=.18+.15*weight;
+   const scale=1+.028*weight;
+   mesh.scale.set(scale,scale,1);
+  });
+ }
+
+ function updateCamera(dt=1/60){
+  if(!camera)return;
+  const pose=getInterpolatedPose(focusIndex);
+  const pointerFade=1-THREE.MathUtils.smoothstep(focusIndex,6.5,7);
+  const targetX=pose.x+sx*(coarse?.12:.22)*pointerFade;
+  const targetY=pose.y-sy*(coarse?.1:.16)*pointerFade;
+  const targetZ=pose.z;
+  const lookX=pose.lx+sx*(coarse?.14:.24)*pointerFade;
+  const lookY=pose.ly-sy*(coarse?.1:.14)*pointerFade;
+  const lookZ=pose.lz;
+  const damping=reduced?1:1-Math.exp(-Math.max(.001,dt)*(coarse?6.6:7.8));
+  camera.position.x+=(targetX-camera.position.x)*damping;
+  camera.position.y+=(targetY-camera.position.y)*damping;
+  camera.position.z+=(targetZ-camera.position.z)*damping;
+  lookTarget.x+=(lookX-lookTarget.x)*damping;
+  lookTarget.y+=(lookY-lookTarget.y)*damping;
+  lookTarget.z+=(lookZ-lookTarget.z)*damping;
+  const oldZoom=camera.zoom;
+  camera.zoom+=(pose.zoom-camera.zoom)*damping;
+  if(Math.abs(camera.zoom-oldZoom)>.0005)camera.updateProjectionMatrix();
+  camera.lookAt(lookTarget);
+  camera.rotateZ(-sx*.006*pointerFade);
+  updateLighting(pose,focusIndex);
+ }
+
+ function renderFrame(dt){
+  if(!renderer||!camera)return;
+  updateCamera(dt);
+  renderer.render(scene,camera);
+ }
  function draw(now){
   raf=0;if(!visible||!renderer)return;
   const dt=Math.min(.05,Math.max(.001,(now-lastFrameTime)/1000||1/60));lastFrameTime=now;
-  update(dt);renderer.render(scene,camera);raf=requestAnimationFrame(draw);
+  renderFrame(dt);raf=requestAnimationFrame(draw);
  }
  function start(){if(!reduced&&visible&&renderer&&!raf){lastFrameTime=performance.now();raf=requestAnimationFrame(draw);}}
  function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}}
  function resize(){
   if(!renderer||!camera)return;
   const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);
-  renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.72:1.1));
+  renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.7:1.12));
   camera.aspect=w/h;camera.updateProjectionMatrix();
-  if(reduced){update(1);renderer.render(scene,camera);}
+  if(reduced)renderFrame(1/60);
  }
 
  function projectedArtworkRect(mesh){
@@ -836,6 +996,7 @@ document.addEventListener("visibilitychange",()=>{
   }
   closeButton.focus({preventScroll:true});
  }
+
  function closeArtwork(){
   if(!modal.classList.contains("is-open"))return;
   const finish=()=>{modal.classList.remove("is-open");modal.setAttribute("aria-hidden","true");document.body.classList.remove("art-modal-open");modalBackdrop.style.opacity="";dialog.style.opacity="";dialog.style.transform="";};
@@ -845,6 +1006,7 @@ document.addEventListener("visibilitychange",()=>{
    gsap.to(modalBackdrop,{autoAlpha:0,duration:.25,ease:"power1.in",onComplete:finish});
   }else finish();
  }
+
  function pickArtwork(event){
   if(!renderer||!camera||modal.classList.contains("is-open"))return;
   const rect=canvas.getBoundingClientRect();
@@ -854,58 +1016,66 @@ document.addEventListener("visibilitychange",()=>{
   if(hit)openArtwork(hit.object.userData.workIndex,hit.object);
  }
 
- function setProgress(next){
-  progress=clamp(next,0,1);
-  if(reduced&&renderer&&camera){update(1);renderer.render(scene,camera);}else start();
- }
-
  async function init(){
   try{
    renderer=new THREE.WebGLRenderer({canvas,alpha:false,antialias:!coarse,powerPreference:"high-performance"});
-   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
-   renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.72:1.1));
+   renderer.outputColorSpace=THREE.SRGBColorSpace;
+   renderer.toneMapping=THREE.ACESFilmicToneMapping;
+   renderer.toneMappingExposure=1.12;
+   renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.7:1.12));
    renderer.setSize(Math.max(1,stage.clientWidth),Math.max(1,stage.clientHeight),false);
    renderer.setClearColor(0x000000,1);
    scene=new THREE.Scene();scene.background=new THREE.Color(0x000000);
-   camera=new THREE.PerspectiveCamera(coarse?51:47,stage.clientWidth/stage.clientHeight,.1,140);
-   camera.position.set(-1.58,0,-.2);camera.lookAt(-7.22,0,-7);
-   lookTarget.set(-7.22,0,-7);
-   buildRunway();resize();update(reduced?1:1/60);renderer.render(scene,camera);
+   camera=new THREE.PerspectiveCamera(coarse?52:50,stage.clientWidth/stage.clientHeight,.1,140);
+   const initial=poses[0];
+   camera.position.set(initial.x,initial.y,initial.z);
+   camera.zoom=initial.zoom;camera.updateProjectionMatrix();
+   lookTarget.set(initial.lx,initial.ly,initial.lz);camera.lookAt(lookTarget);
+   buildRunway();renderFrame(1/60);
    const loader=new THREE.TextureLoader();
    urls.slice(0,7).forEach((url,index)=>loader.load(url,texture=>{
-    try{texture.colorSpace=THREE.SRGBColorSpace;addWallArtwork(monoTexture(texture),index);if(reduced)renderer.render(scene,camera);else start();}
+    try{texture.colorSpace=THREE.SRGBColorSpace;addWallArtwork(texture,index);if(reduced)renderFrame(1/60);else start();}
     catch(error){console.warn("Runway artwork preparation failed:",url,error);}
    },undefined,error=>console.warn("Runway artwork unavailable:",url,error)));
    loader.load(urls[7],texture=>{
-    try{
-     texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-     addFinalArtwork(texture);if(reduced)renderer.render(scene,camera);else start();
-    }catch(error){console.warn("Final runway plate could not be mounted:",error);}
+    try{texture.colorSpace=THREE.SRGBColorSpace;addFinalArtwork(texture);if(reduced)renderFrame(1/60);else start();}
+    catch(error){console.warn("Final runway plate could not be mounted:",error);}
    },undefined,error=>console.warn("Final runway plate unavailable:",error));
   }catch(error){console.error("OBSCURA runway failed to initialise",error);canvas.style.display="none";}
  }
 
- const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)start();else stop();},{threshold:.01});
+ const observer=new IntersectionObserver(entries=>{
+  visible=entries[0].isIntersecting;
+  if(visible)start();else stop();
+ },{threshold:.01});
  observer.observe(stage);
+
  stage.addEventListener("pointermove",event=>{
-  const r=stage.getBoundingClientRect();sx=clamp((event.clientX-r.left)/r.width*2-1,-1,1);sy=clamp((event.clientY-r.top)/r.height*2-1,-1,1);
-  if(reduced){update(1);renderer?.render(scene,camera);}
+  const rect=stage.getBoundingClientRect();
+  sx=clamp((event.clientX-rect.left)/rect.width*2-1,-1,1);
+  sy=clamp((event.clientY-rect.top)/rect.height*2-1,-1,1);
+  if(reduced)renderFrame(1/60);
  },{passive:true});
  stage.addEventListener("pointerleave",()=>{sx=sy=0;},{passive:true});
  canvas.addEventListener("pointerdown",event=>{pointerDown=true;downX=event.clientX;downY=event.clientY;},{passive:true});
- canvas.addEventListener("pointerup",event=>{if(!pointerDown)return;pointerDown=false;if(Math.hypot(event.clientX-downX,event.clientY-downY)>9)return;pickArtwork(event);},{passive:true});
+ canvas.addEventListener("pointerup",event=>{
+  if(!pointerDown)return;pointerDown=false;
+  if(Math.hypot(event.clientX-downX,event.clientY-downY)>9)return;
+  pickArtwork(event);
+ },{passive:true});
  canvas.addEventListener("pointercancel",()=>{pointerDown=false;},{passive:true});
  closeButton.addEventListener("click",closeArtwork);modalBackdrop.addEventListener("click",closeArtwork);
  document.addEventListener("keydown",event=>{if(event.key==="Escape")closeArtwork();});
- window.obscuraGalleryTheme=()=>{if(reduced&&renderer&&camera){update(1);renderer.render(scene,camera);}else start();};
- ScrollTrigger.create({
-  trigger:galleryTrack,start:"top top",end:"bottom bottom",
-  onUpdate:self=>setProgress(self.progress),
-  onRefresh:self=>setProgress(self.progress)
+ window.obscuraGalleryTheme=()=>{if(reduced)renderFrame(1/60);else start();};
+
+ scrollTrigger=ScrollTrigger.create({
+  trigger:track,start:"top top",end:"bottom bottom",invalidateOnRefresh:true,
+  onUpdate:updateScrollFocus,onRefresh:updateScrollFocus
  });
  window.addEventListener("resize",()=>{resize();ScrollTrigger.refresh();},{passive:true});
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start();});
- setProgress(0);init();requestAnimationFrame(()=>ScrollTrigger.refresh());
+ updateScrollFocus();init();
+ requestAnimationFrame(()=>ScrollTrigger.refresh());
 })();
 
 /* The afterword uses a small OGL shader for a restrained, image-led depth field. */
