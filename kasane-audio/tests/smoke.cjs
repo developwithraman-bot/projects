@@ -12,7 +12,7 @@ assert.match(html, /id="mode-solid" type="button" aria-pressed="false"/);
 assert.match(html, /font:9px\/1 var\(--mono\);[\s\S]*?letter-spacing:\.13em/, "Theme control must share the menu's compact monospaced button style");
 assert.match(html, /themeToggle\.textContent = isLight \? "DARK" : "LIGHT"/, "Theme control must show the action label instead of a separate icon");
 assert.match(html, /font:400 18px\/1\.08 var\(--display\)/, "Popup heading must use the chapter heading display font");
-assert.match(html, /jpNoteTitle\.textContent = chapterHeading\?\.textContent\.trim\(\)/, "Popup heading must reuse the English chapter heading");
+assert.match(html, /jpNoteTitle\.textContent = component\.title \|\| chapterHeading\?\.textContent\.trim\(\) \|\| product\.title/, "Popup heading must prefer the component title and fall back to the English chapter heading");
 
 const profileMatch = html.match(/window\.KASANE_PRODUCT_PROFILES = (\[[\s\S]*?\]);/);
 assert.ok(profileMatch, "Shared product profile data is missing");
