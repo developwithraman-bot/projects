@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#030303">
+<meta name="theme-color" content="#090a0a" id="theme-color">
 <title>OBSCURA — A Visual Field Guide</title>
-<meta name="description" content="An interactive visual field guide exploring light, form, space and the way we see.">
+<meta name="description" content="An interactive material and light laboratory: explore how light, geometry, texture and composition shape perception.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--black:#030303;--white:#ededed;--muted:rgba(237,237,237,.45);--line:rgba(237,237,237,.15);--mono:"DM Mono",monospace;--display:"Space Grotesk",sans-serif;--pad:clamp(20px,4vw,64px)}
+:root{color-scheme:dark;--black:#090a0a;--white:#e9e7e1;--muted:rgba(233,231,225,.48);--line:rgba(233,231,225,.15);--panel:#111312;--accent:#a5a99d;--mono:"DM Mono",monospace;--display:"Space Grotesk",sans-serif;--pad:clamp(20px,4vw,64px)}
+body[data-theme="light"]{color-scheme:light;--black:#e8e5de;--white:#242725;--muted:rgba(36,39,37,.52);--line:rgba(36,39,37,.16);--panel:#dedbd3;--accent:#858d7e}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;min-height:100%;background:var(--black);color:var(--white);scrollbar-width:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
@@ -39,9 +40,9 @@ h1{margin:0;max-width:9ch;font:400 clamp(40px,5.3vw,76px)/.96 var(--display);let
 .scroll-cue i{width:42px;height:1px;background:#aaa}
 #render-state{position:absolute;z-index:6;left:var(--pad);bottom:25px;color:rgba(237,237,237,.25);font:7px var(--mono);letter-spacing:.14em;pointer-events:none}
 #fallback-image{display:none;position:absolute;z-index:1;left:50%;top:50%;width:min(76vw,720px);height:min(56vh,460px);object-fit:cover;transform:translate(-50%,-50%);filter:grayscale(1) contrast(1.08)}
-#load-error{position:absolute;z-index:20;inset:0;display:none;place-items:center;padding:28px;background:#030303;color:#ddd;text-align:center;font:10px/1.8 var(--mono);letter-spacing:.08em}
+#load-error{position:absolute;z-index:20;inset:0;display:none;place-items:center;padding:28px;background:var(--black);color:var(--white);text-align:center;font:10px/1.8 var(--mono);letter-spacing:.08em}
 #load-error.show{display:grid}
-.after-reel{position:relative;min-height:100svh;background:#080808;padding:clamp(88px,14vh,160px) var(--pad) 56px;z-index:4}
+.after-reel{position:relative;min-height:100svh;background:var(--panel);padding:clamp(88px,14vh,160px) var(--pad) 56px;z-index:4}
 .after-head{display:grid;grid-template-columns:1fr minmax(220px,390px);gap:40px;align-items:end;padding-bottom:clamp(64px,10vh,120px);border-bottom:1px solid var(--line)}
 .after-label,.after-meta{font:8px var(--mono);letter-spacing:.18em;color:#858585}
 .after-head h2{margin:22px 0 0;max-width:10ch;font:400 clamp(46px,8vw,112px)/.88 var(--display);letter-spacing:-.085em}
@@ -80,15 +81,52 @@ h1{margin:0;max-width:9ch;font:400 clamp(40px,5.3vw,76px)/.96 var(--display);let
  .footer{font-size:7px;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){.copy,.copy h1,.copy .description,.study-card img{transition:none;transform:none!important;will-change:auto}}
+
+/* OBSCURA material lab + theme system */
+.theme-toggle{position:absolute;z-index:8;right:var(--pad);top:clamp(68px,9vh,94px);display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(90,90,90,.08);backdrop-filter:blur(16px);color:var(--white);font:8px var(--mono);letter-spacing:.14em;cursor:pointer;transition:background .25s,border-color .25s}
+.theme-toggle:hover{background:rgba(128,128,128,.16);border-color:var(--accent)}
+.theme-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px color-mix(in srgb,var(--accent),transparent 45%)}
+.field-lab{padding:clamp(80px,12vh,138px) 0 34px;border-bottom:1px solid var(--line)}
+.lab-topline,.particle-caption{display:flex;justify-content:space-between;gap:18px;color:var(--muted);font:8px var(--mono);letter-spacing:.16em}
+.lab-intro{display:grid;grid-template-columns:1fr minmax(220px,390px);gap:40px;align-items:end;padding:42px 0 48px}
+.lab-intro h2{margin:20px 0 0;font:400 clamp(48px,8vw,112px)/.86 var(--display);letter-spacing:-.085em}
+.lab-intro p{margin:0;color:var(--muted);font:300 12px/1.95 Manrope,sans-serif;max-width:37ch}
+.particle-stage{height:clamp(340px,58vw,640px);min-height:340px;position:relative;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--accent),transparent 94%),transparent 65%),var(--black);isolation:isolate;cursor:crosshair}
+#particle-field{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.particle-caption{position:absolute;left:22px;right:22px;bottom:19px;z-index:2;pointer-events:none}
+.particle-orbit{position:absolute;width:clamp(100px,16vw,190px);aspect-ratio:1;border:1px solid color-mix(in srgb,var(--accent),transparent 75%);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;opacity:.55}
+.lab-foot{display:grid;grid-template-columns:minmax(150px,.55fr) 1fr;gap:36px;max-width:880px;margin:24px 0 0 auto;padding:0 0 32px}
+.lab-foot span{font:8px var(--mono);letter-spacing:.16em;color:var(--accent)}
+.lab-foot p{margin:0;color:var(--muted);font:300 11px/1.9 Manrope,sans-serif;max-width:56ch}
+body[data-theme="light"] #experience:before{background:radial-gradient(ellipse at 50% 48%,transparent 28%,rgba(220,218,210,.1) 74%,rgba(220,218,210,.58) 120%),linear-gradient(0deg,rgba(220,218,210,.56),transparent 28%,transparent 72%,rgba(220,218,210,.42))}
+body[data-theme="light"] #experience:after{opacity:.025;mix-blend-mode:multiply}
+body[data-theme="light"] .brand{color:#252825}
+body[data-theme="light"] .brand-mark{background:#252825;color:#e8e5de}
+body[data-theme="light"] .edition b,body[data-theme="light"] .kicker{color:#51564f}
+body[data-theme="light"] .description{color:rgba(36,39,37,.68)}
+body[data-theme="light"] .chapter-index strong{color:#252825}
+body[data-theme="light"] .index-line{background:rgba(36,39,37,.2)}
+body[data-theme="light"] .index-line span{background:#343a33}
+body[data-theme="light"] .scroll-cue{color:rgba(36,39,37,.6)}
+body[data-theme="light"] .scroll-cue i{background:#5b6259}
+body[data-theme="light"] #render-state{color:rgba(36,39,37,.45)}
+body[data-theme="light"] .after-label,body[data-theme="light"] .after-meta,body[data-theme="light"] .study-card span{color:#70766e}
+body[data-theme="light"] .after-head p,body[data-theme="light"] .field-note p,body[data-theme="light"] .study-card p{color:#656b64}
+body[data-theme="light"] .study-card img{filter:grayscale(.72) sepia(.12) brightness(.92)}
+body[data-theme="light"] .study-card:hover img{filter:grayscale(.35) sepia(.1) brightness(.98)}
+body[data-theme="light"] .footer{color:#70766e}
+@media(max-width:700px){.theme-toggle{top:calc(58px + env(safe-area-inset-top));right:20px;padding:8px 10px;font-size:7px}.lab-topline{font-size:7px}.lab-intro{grid-template-columns:1fr;gap:22px;padding:30px 0}.lab-intro h2{font-size:clamp(50px,14vw,76px)}.particle-stage{height:430px}.particle-caption{left:12px;right:12px;font-size:6px}.lab-foot{grid-template-columns:1fr;gap:12px;margin-top:18px}}
+@media(prefers-reduced-motion:reduce){.theme-toggle{transition:none}}
 </style>
 </head>
 <body>
-<section id="reel-track" aria-label="OBSCURA four-frame photographic reel">
- <main id="experience" aria-label="Four monochrome photographs arranged on a vertical 3D reel">
+<section id="reel-track" aria-label="OBSCURA interactive visual field guide">
+ <main id="experience" aria-label="An interactive photographic study of light, form and perception">
   <canvas id="render"></canvas>
   <img id="fallback-image" src="/media/01.webp" alt="Monochrome editorial portrait">
   <div class="brand"><span class="brand-mark">O</span><span>OBSCURA</span></div>
-  <div class="edition">A VISUAL FIELD GUIDE<b>OBSERVATIONS / NO. 01</b></div>
+  <div class="edition">A MATERIAL & LIGHT LAB<b>FIELD STUDIES / 001</b></div>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode"><span class="theme-dot"></span><span id="theme-label">LIGHT MODE</span></button>
   <div class="copy" id="copy" data-depth="foreground">
    <div class="kicker" id="kicker">01 / THE HUMAN FORM</div>
    <h1 id="chapter-title">A face<br>in shadow.</h1>
@@ -102,11 +140,17 @@ h1{margin:0;max-width:9ch;font:400 clamp(40px,5.3vw,76px)/.96 var(--display);let
 </section>
 <section class="after-reel" id="after-reel">
  <div class="after-head">
-  <div><div class="after-label">THE OBSCURA METHOD / FIELD NOTES</div><h2>Learn to<br>look again.</h2></div>
-  <p>OBSCURA is a small visual field guide. Each study isolates one element of visual language—light, form, material and composition—so you can understand why an image holds your attention.</p>
+  <div><div class="after-label">A STUDY OF PERCEPTION / FIELD NOTES</div><h2>See what<br>moves you.</h2></div>
+  <p>OBSCURA is an interactive study of perception. It explores how light, geometry, texture and motion shape what we notice—and how a small change in one element can alter the whole image.</p>
  </div>
- <div class="field-note"><span class="field-note-index">HOW TO USE THIS ARCHIVE / 01—04</span><p>Move through the reel slowly. At each frame, identify the brightest point, the strongest edge and the space left empty. These three observations are a practical starting point for reading any photograph.</p></div>
- <div class="study-grid">
+ <div class="field-note"><span class="field-note-index">THE METHOD / LOOK · TRACE · COMPARE</span><p>Look for the brightest point. Trace the strongest edge. Compare the subject with the space around it. The same three observations can help you read a photograph, a product, an object or an entire room.</p></div>
+<section class="field-lab" id="field-lab" aria-labelledby="lab-title">
+  <div class="lab-topline"><span>INTERACTIVE STUDY / 05</span><span>POINTER-RESPONSIVE PARTICLE FIELD</span></div>
+  <div class="lab-intro"><div><div class="after-label">THE MATERIAL LAB / EXPERIMENT 01</div><h2 id="lab-title">Touch the<br>invisible.</h2></div><p>Light reveals structure. Motion reveals material. Move your cursor through the field and watch the points bend, gather and flow around it—like a surface disturbed by a passing current.</p></div>
+  <div class="particle-stage" id="particle-stage"><canvas id="particle-field" aria-label="Interactive particle field that bends and flows around the pointer"></canvas><div class="particle-caption"><span>01 / PARTICLE DISPLACEMENT</span><span>MOVE YOUR CURSOR THROUGH THE FIELD</span></div><div class="particle-orbit"></div></div>
+  <div class="lab-foot"><span>OBSERVATION</span><p>The field returns to equilibrium when the cursor leaves. The motion is local: only particles near the pointer respond, while the rest of the structure remains still.</p></div>
+ </section>
+  <div class="study-grid">
   <article class="study-card"><img src="/media/02.webp" loading="lazy" alt="Brutalist architecture in monochrome"><span>FIELD NOTE 02 — GEOMETRY</span><h3>Read the structure</h3><p>Follow the strongest vertical and horizontal lines. Notice where the architecture creates tension, and where it gives the eye room to rest.</p></article>
   <article class="study-card"><img src="/media/04.webp" loading="lazy" alt="Monochrome still life"><span>FIELD NOTE 04 — COMPOSITION</span><h3>Study the arrangement</h3><p>Look at balance, negative space and the direction of light. Small shifts in placement can change the entire feeling of a still life.</p></article>
  </div>
@@ -129,7 +173,7 @@ const reducedMotion=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let renderer,scene,camera,frames=[],ring,hub,baseRadius=1.62,targetTurn=0,currentTurn=0,active=-1,pointerX=0,pointerY=0,smoothX=0,smoothY=0;
 const clock=new THREE.Clock();
 const vertexShader="varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}";
-const fragmentShader="uniform sampler2D uMap;uniform float uFocus;uniform float uTime;varying vec2 vUv;void main(){vec2 p=vUv-.5;float lens=exp(-dot(p,p)*13.0);float flow=sin(vUv.y*7.0+uTime*.12)*.0012*uFocus*lens;vec2 uv=clamp(vUv+vec2(flow,-flow*.55),.001,.999);vec3 src=texture2D(uMap,uv).rgb;float lum=dot(src,vec3(.2126,.7152,.0722));lum=clamp((lum-.46)*1.16+.46,0.0,1.0);gl_FragColor=vec4(vec3(lum),1.0);}";
+const fragmentShader="uniform sampler2D uMap;uniform float uFocus;uniform float uTime;varying vec2 vUv;void main(){vec2 p=vUv-.5;float lens=exp(-dot(p,p)*13.0);float flow=sin(vUv.y*7.0+uTime*.12)*.0012*uFocus*lens;vec2 uv=clamp(vUv+vec2(flow,-flow*.55),.001,.999);vec3 src=texture2D(uMap,uv).rgb;float lum=dot(src,vec3(.2126,.7152,.0722));lum=clamp((lum-.46)*1.16+.46,0.0,1.0);vec3 mono=mix(vec3(lum),vec3(lum*.91,lum*.94,lum*.88),.12);gl_FragColor=vec4(mono,1.0);}";
 function setChapter(index){
  index=((index%4)+4)%4;
  if(index===active)return;
@@ -197,11 +241,11 @@ function showFallback(error){
 function init(){
  try{
   renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile,alpha:false,powerPreference:"high-performance"});
-  renderer.setClearColor(0x030303,1);
+  renderer.setClearColor(0x090a0a,1);
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1:1.35));
-  scene=new THREE.Scene();scene.background=new THREE.Color(0x030303);
+  scene=new THREE.Scene();scene.background=new THREE.Color(0x090a0a);
   camera=new THREE.PerspectiveCamera(mobile?42:38,innerWidth/innerHeight,.1,40);
   camera.position.set(0,0,mobile?8.0:7.35);camera.lookAt(0,0,0);
   const loader=new THREE.TextureLoader();
@@ -276,6 +320,81 @@ document.addEventListener("visibilitychange",()=>{
  });
 });
 init();
+
+// Interactive particle field: local, pointer-triggered viscous displacement.
+const themeButton=document.getElementById("theme-toggle");
+const themeLabel=document.getElementById("theme-label");
+const themeMeta=document.getElementById("theme-color");
+function setTheme(mode){document.body.dataset.theme=mode;const light=mode==="light";themeLabel.textContent=light?"DARK MODE":"LIGHT MODE";themeButton.setAttribute("aria-label",light?"Switch to dark mode":"Switch to light mode");themeMeta.content=light?"#e8e5de":"#090a0a";if(window.obscuraFieldTheme)window.obscuraFieldTheme(mode);}
+themeButton.addEventListener("click",()=>setTheme(document.body.dataset.theme==="light"?"dark":"light"));
+
+(()=>{
+ const canvas=document.getElementById("particle-field"),stage=document.getElementById("particle-stage");
+ if(!canvas||!stage)return;
+ const ctx=canvas.getContext("2d",{alpha:true,desynchronized:true});
+ const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ let width=0,height=0,dpr=1,cols=0,rows=0,points=[],raf=0,visible=false,hover=false,time=0;
+ const pointer={x:-9999,y:-9999,active:false};
+ const spacing=mobile?17:19;
+ const palette=()=>document.body.dataset.theme==="light"?{dot:"rgba(56,65,55,.62)",line:"rgba(73,82,70,.16)",accent:"rgba(119,132,112,.34)"}:{dot:"rgba(202,207,194,.62)",line:"rgba(179,190,174,.14)",accent:"rgba(170,184,157,.34)"};
+ function resize(){
+  const rect=stage.getBoundingClientRect();width=rect.width;height=rect.height;dpr=Math.min(devicePixelRatio||1,1.5);
+  canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  cols=Math.max(16,Math.floor(width/spacing));rows=Math.max(12,Math.floor(height/spacing));points=[];
+  const gapX=width/(cols+1),gapY=height/(rows+1);
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+   const bx=(x+1)*gapX,by=(y+1)*gapY;
+   points.push({bx,by,x:bx,y:by,vx:0,vy:0,phase:Math.sin(x*12.9898+y*78.233)*.5+.5});
+  }
+  draw();
+ }
+ function draw(){
+  if(!width||!height)return;
+  ctx.clearRect(0,0,width,height);
+  const colors=palette(),radius=Math.min(width,height)*.26;
+  for(let i=0;i<points.length;i++){
+   const p=points[i],dx=p.bx-pointer.x,dy=p.by-pointer.y,dist=Math.hypot(dx,dy),influence=pointer.active?Math.max(0,1-dist/radius):0;
+   const wave=pointer.active?Math.sin(dist*.055-time*2.8+p.phase*2)*influence*13:0;
+   const inv=dist>0?1/dist:0;
+   const push=pointer.active?influence*(26+wave):0;
+   const tx=p.bx+(dx*inv)*push+(pointer.active?-dy*inv*influence*12:0);
+   const ty=p.by+(dy*inv)*push+(pointer.active?dx*inv*influence*12:0);
+   const spring=reduced?1:.105;
+   p.vx+=(tx-p.x)*spring;p.vy+=(ty-p.y)*spring;
+   p.vx*=reduced?0:.79;p.vy*=reduced?0:.79;
+   p.x+=p.vx;p.y+=p.vy;
+  }
+  ctx.lineWidth=.55;ctx.strokeStyle=colors.line;ctx.beginPath();
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+   const i=y*cols+x,p=points[i];
+   if(x<cols-1){const q=points[i+1];ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y)}
+   if(y<rows-1){const q=points[i+cols];ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y)}
+  }
+  ctx.stroke();
+  for(const p of points){
+   const dx=p.x-p.bx,dy=p.y-p.by,energy=Math.min(1,Math.hypot(dx,dy)/28);
+   ctx.fillStyle=energy>.12?colors.accent:colors.dot;
+   ctx.beginPath();ctx.arc(p.x,p.y,1.05+energy*.85,0,Math.PI*2);ctx.fill();
+  }
+  if(pointer.active){
+   const g=ctx.createRadialGradient(pointer.x,pointer.y,2,pointer.x,pointer.y,radius*.8);
+   g.addColorStop(0,colors.accent);g.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=g;ctx.beginPath();ctx.arc(pointer.x,pointer.y,radius*.8,0,Math.PI*2);ctx.fill();
+  }
+ }
+ function loop(){raf=0;if(!visible)return;time+=.016;draw();raf=requestAnimationFrame(loop)}
+ function start(){if(!visible||raf)return;raf=requestAnimationFrame(loop)}
+ function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
+ const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)start();else stop()},{threshold:.05});observer.observe(stage);
+ const local=e=>{const r=canvas.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top;pointer.active=true;hover=true;if(reduced)draw();else start()};
+ canvas.addEventListener("pointerenter",local,{passive:true});canvas.addEventListener("pointermove",local,{passive:true});
+ canvas.addEventListener("pointerleave",()=>{pointer.active=false;hover=false;if(reduced)draw()},{passive:true});
+ canvas.addEventListener("touchstart",e=>{const t=e.touches[0];if(t)local({clientX:t.clientX,clientY:t.clientY})},{passive:true});
+ canvas.addEventListener("touchmove",e=>{const t=e.touches[0];if(t)local({clientX:t.clientX,clientY:t.clientY})},{passive:true});
+ canvas.addEventListener("touchend",()=>{pointer.active=false},{passive:true});
+ window.addEventListener("resize",resize,{passive:true});
+ window.obscuraFieldTheme=()=>draw();
+ resize();
+})();
 </script>
 </body>
 </html>
