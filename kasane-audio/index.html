@@ -298,7 +298,7 @@
       .jp-note-popover[data-open="true"],.jp-note-popover[data-open="true"]::after { animation:none; }
     }
     .jp-note-kicker { display:block; margin-bottom:7px; color:var(--accent); font:7px/1 var(--mono); letter-spacing:.19em; }
-    .jp-note-title { margin:0 0 5px; color:var(--paper); font:500 14px/1.3 var(--jp); letter-spacing:.04em; }
+    .jp-note-title { margin:0 0 5px; color:var(--paper); font:400 20px/1.12 var(--display); letter-spacing:-.055em; text-wrap:balance; }
     .jp-note-meaning { display:grid; gap:7px; margin:0; }
     .jp-note-description { margin:0; color:var(--paper-82); font:10px/1.48 var(--sans); letter-spacing:.005em; }
     .jp-note-spec { display:grid; gap:3px; margin:0; color:var(--paper-62); font:9px/1.4 var(--sans); }
@@ -316,6 +316,20 @@
       letter-spacing:-.055em; text-transform:none; color:var(--paper-97);
       text-wrap:balance;
     }
+    .chapter-title-interactive {
+      pointer-events:auto; cursor:pointer; display:inline-block;
+      transition:color 620ms cubic-bezier(.22,1,.36,1), letter-spacing 680ms cubic-bezier(.22,1,.36,1),
+        text-shadow 680ms cubic-bezier(.22,1,.36,1), filter 680ms cubic-bezier(.22,1,.36,1);
+      -webkit-tap-highlight-color:transparent;
+    }
+    .chapter-title-interactive:hover,.chapter-title-interactive:focus-visible,.chapter-title-interactive:active {
+      color:var(--paper) !important;
+      text-shadow:0 0 10px var(--accent-soft),0 0 22px var(--accent-soft),0 0 38px var(--accent-soft);
+      filter:drop-shadow(0 0 7px var(--accent-soft)) drop-shadow(0 0 15px var(--accent-soft));
+    }
+    .chapter-title-interactive:focus-visible { outline:1px solid var(--accent); outline-offset:6px; border-radius:2px; }
+    @media (hover:hover) and (pointer:fine) { .chapter-title-interactive:hover { letter-spacing:-.025em; } }
+    @media (prefers-reduced-motion:reduce) { .chapter-title-interactive { transition:none !important; } }
     /* Chapter 03's line needs enough horizontal room to stay fully readable. */
     .chapter-copy[data-chapter="2"] { width:min(50%,540px); }
     .chapter-copy[data-chapter="2"] .chapter-title {
@@ -868,7 +882,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"></script>
   </head>
-<body>
+<body data-render-mode="solid">
   <div id="custom-cursor" aria-hidden="true"><span class="cursor-orbit"></span><span class="cursor-core"></span></div>
   <main id="experience" aria-label="KASANE personal audio and earphone collection">
     <canvas id="particles" aria-hidden="true"></canvas>
@@ -949,8 +963,8 @@
         <button class="zoom-symbol" id="zoom-in" type="button" aria-label="Zoom in">+</button>
         <button id="recenter-view" type="button" aria-label="Recenter artwork" title="Recenter artwork">↺</button>
         <div class="mode-toggle" id="mode-toggle" role="group" aria-label="Artwork rendering mode">
-          <button id="mode-particles" type="button" aria-pressed="true">PARTICLES</button>
-          <button id="mode-solid" type="button" aria-pressed="false">SOLID</button>
+          <button id="mode-particles" type="button" aria-pressed="false">PARTICLES</button>
+          <button id="mode-solid" type="button" aria-pressed="true">SOLID</button>
         </div>
         <button class="tilt-toggle" id="tilt-toggle" type="button" aria-label="Enable phone motion perspective" aria-pressed="false" title="Phone motion perspective">TILT</button>
       </div>
@@ -1098,11 +1112,12 @@
       const componentKey = componentMap[productIndex][componentSlot];
       const component = product?.components?.[componentKey];
       if (!component) return;
-      jpNoteTitle.textContent = component.title;
+      const chapterHeading = document.querySelector('.chapter-copy[data-chapter="' + productIndex + '"] .chapter-title');
+      jpNoteTitle.textContent = chapterHeading?.textContent.trim() || product.title;
       jpNoteDescription.textContent = component.description;
       jpNoteSpec.textContent = component.spec;
       const noteKicker = jpNote.querySelector(".jp-note-kicker");
-      if (noteKicker) noteKicker.textContent = component.kicker;
+      if (noteKicker) noteKicker.textContent = component.title + " / " + component.kicker;
       if (jpNoteFrame) cancelAnimationFrame(jpNoteFrame);
       jpNoteFrame = 0;
       const rect = element.getBoundingClientRect();
@@ -1767,9 +1782,10 @@
         }
         const clock = new THREE.Clock();
         const touchPointers = new Map();
-        const renderModeState = { blend: 0 };
-        let renderModeTarget = 0;
-        let renderMode = "particles";
+        const renderModeState = { blend: 1 };
+        let renderModeTarget = 1;
+        let renderMode = "solid";
+        document.body.dataset.renderMode = "solid";
         const particleModeButton = document.querySelector("#mode-particles");
         const solidModeButton = document.querySelector("#mode-solid");
         function setRenderMode(mode) {
@@ -2334,6 +2350,21 @@
             button.addEventListener("click", () => goToChapter(Number(button.dataset.goChapter)));
           });
           archiveToggle.addEventListener("click", () => setArchiveOpen(archivePanel.dataset.open !== "true"));
+          document.querySelectorAll(".chapter-title").forEach((heading) => {
+            const chapterCopy = heading.closest(".chapter-copy");
+            const chapterIndex = Number(chapterCopy?.dataset.chapter || 0);
+            heading.classList.add("chapter-title-interactive");
+            heading.setAttribute("role", "button");
+            heading.setAttribute("tabindex", "0");
+            heading.setAttribute("aria-haspopup", "dialog");
+            heading.setAttribute("aria-controls", "archive-panel");
+            heading.setAttribute("aria-label", heading.textContent.trim() + " — open Field Notes");
+            const openChapterNotes = () => { setArchiveChapter(chapterIndex); setArchiveOpen(true); };
+            heading.addEventListener("click", openChapterNotes);
+            heading.addEventListener("keydown", (event) => {
+              if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openChapterNotes(); }
+            });
+          });
           document.querySelector("#archive-close").addEventListener("click", () => setArchiveOpen(false));
           document.querySelector("#zoom-in").addEventListener("click", () => setZoomBy(0.35));
           document.querySelector("#zoom-out").addEventListener("click", () => setZoomBy(-0.35));
