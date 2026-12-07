@@ -211,7 +211,7 @@ body[data-theme="light"] .compare-button[aria-pressed="true"]{background:#252525
    <canvas id="portal-canvas" aria-label="A three-dimensional gallery corridor with photographic artworks"></canvas>
    <div class="gallery-vignette"></div>
    <header class="gallery-top"><span>OBSCURA</span><span>THE PHOTOGRAPHIC GALLERY</span></header>
-   <div class="gallery-bottom"><span>08 WORKS / RENAISSANCE & CLASSICAL STUDIES</span><span>MOVE TO LOOK · SCROLL TO WALK</span></div>
+   <div class="gallery-bottom"><span>08 PHOTOGRAPHIC STUDIES / MONOCHROME</span><span>MOVE TO LOOK · SCROLL TO WALK</span></div>
    <div class="gallery-caption" id="gallery-caption"><span>01 / 08</span><strong>THE CREATION OF ADAM</strong><i>MICHELANGELO · C. 1511</i></div>
   </div>
  </div>
@@ -385,22 +385,42 @@ document.addEventListener("visibilitychange",()=>{
  let renderer,scene,camera,raf=0,visible=false,progress=0;
  let px=0,py=0,sx=0,sy=0,lastCaption=-1,loaded=[];
  const works=[
-  ["THE CREATION OF ADAM","MICHELANGELO · C. 1511"],
-  ["THE TRIUMPH OF GALATEA","RAPHAEL · C. 1512"],
-  ["APOLLO & DAPHNE","POMPEII · FRESCO"],
-  ["VENUS & EROS","ROMAN · C. 2ND CENTURY"],
-  ["APOLLO AND DAPHNE","BERNINI · 1625"],
-  ["PRIMAVERA","SANDRO BOTTICELLI · C. 1482"],
-  ["THE BIRTH OF VENUS","SANDRO BOTTICELLI · C. 1485"],
-  ["VENUS OF URBINO","TITIAN · C. 1534"]
+  ["THE HUMAN FORM","PORTRAIT / SHADOW"],
+  ["GEOMETRY & SPACE","ARCHITECTURE / STUDY"],
+  ["MATERIAL & FORM","SURFACE / LIGHT"],
+  ["COMPOSITION","BALANCE / NEGATIVE SPACE"],
+  ["THE QUIET FRAME","PHOTOGRAPHIC STUDY"],
+  ["LIGHT IN SPACE","EXHIBITION / DETAIL"],
+  ["SURFACE STUDIES","FORM / PERCEPTION"],
+  ["BETWEEN PLANES","MONOCHROME / SERIES"]
  ];
- const urls=Array.from({length:8},(_,i)=>"/media/"+String(i+12).padStart(2,"0")+".webp");
+ const urls=["/media/01.webp","/media/02.webp","/media/03.webp","/media/04.webp","/media/05.webp","/media/06.webp","/media/07.webp","/media/08.webp"];
  const vertex="varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}";
  const fragment="uniform sampler2D map;varying vec2 vUv;void main(){vec4 c=texture2D(map,vUv);float y=dot(c.rgb,vec3(.2126,.7152,.0722));y=clamp((y-.5)*1.12+.5,0.0,1.0);gl_FragColor=vec4(vec3(y),c.a);}";
+ function monochromeTexture(source){
+  const image=source.image;
+  const scale=Math.min(1,1100/Math.max(image.width,image.height));
+  const surface=document.createElement("canvas");
+  surface.width=Math.max(1,Math.round(image.width*scale));
+  surface.height=Math.max(1,Math.round(image.height*scale));
+  const context=surface.getContext("2d",{willReadFrequently:true});
+  context.drawImage(image,0,0,surface.width,surface.height);
+  const pixels=context.getImageData(0,0,surface.width,surface.height);
+  const data=pixels.data;
+  for(let i=0;i<data.length;i+=4){
+   const luminance=Math.round(data[i]*.2126+data[i+1]*.7152+data[i+2]*.0722);
+   data[i]=data[i+1]=data[i+2]=luminance;
+  }
+  context.putImageData(pixels,0,0);
+  const texture=new THREE.CanvasTexture(surface);
+  texture.colorSpace=THREE.SRGBColorSpace;
+  texture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+  return texture;
+ }
  function artwork(texture,side,z,index){
-  const material=new THREE.ShaderMaterial({uniforms:{map:{value:texture}},vertexShader:vertex,fragmentShader:fragment,side:THREE.DoubleSide,toneMapped:false});
-  const plane=new THREE.Mesh(new THREE.PlaneGeometry(4.1,4.9),material);
-  plane.position.set(side*9.47,.05,z);
+  const material=new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide,toneMapped:false});
+  const plane=new THREE.Mesh(new THREE.PlaneGeometry(4.25,4.95),material);
+  plane.position.set(side*9.46,.05,z);
   plane.rotation.y=side<0?Math.PI/2:-Math.PI/2;
   plane.userData.workIndex=index;
   scene.add(plane);
@@ -457,12 +477,11 @@ document.addEventListener("visibilitychange",()=>{
    buildRoom();
    const loader=new THREE.TextureLoader();
    loaded=await Promise.all(urls.map(url=>new Promise(resolve=>loader.load(url,t=>{
-    t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());resolve(t);
-   },undefined,()=>resolve(null)))));
+    t.colorSpace=THREE.SRGBColorSpace;resolve(t);
+   },undefined,error=>{console.warn("Gallery photograph unavailable:",url,error);resolve(null);}))));
    const good=loaded.filter(Boolean);
-   if(good.length<4)throw new Error("Gallery photographs failed to load");
-   for(let i=0;i<8;i++)artwork(good[i%good.length],i%2===0?-1:1,-9-Math.floor(i/2)*17.5,i);
-   // Keep a restrained sequence of photographs on both walls; no sculptures, props, frames or generated artwork.
+   // The architectural room remains visible even if an individual image request fails.
+   good.forEach((texture,i)=>artwork(monochromeTexture(texture),i%2===0?-1:1,-9-Math.floor(i/2)*17.5,i));
    resize();update();renderer.render(scene,camera);if(!reduced&&visible)start();
   }catch(error){console.error("OBSCURA gallery failed to initialise",error);canvas.style.display="none";}
  }
