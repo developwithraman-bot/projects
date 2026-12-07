@@ -429,7 +429,9 @@ document.addEventListener("visibilitychange",()=>{
   });
   renderer.render(scene,camera);
  });
-});/* Two image thresholds, two independent camera-travel worlds. */
+});
+ init();
+ /* Two image thresholds, two independent camera-travel worlds. */
 (()=>{
  const stage=document.getElementById("portal-stage"),platform=document.getElementById("portal-platform"),canvas=document.getElementById("portal-canvas");
  const cards=[...document.querySelectorAll(".portal-study-card")],worldUI=document.getElementById("portal-world-ui");
