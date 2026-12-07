@@ -1077,23 +1077,50 @@ document.addEventListener("visibilitychange",()=>{
  function updateGalleryEnding(value){
   const clamp01=v=>Math.max(0,Math.min(1,v));
   const easeOut=t=>1-Math.pow(1-t,3);
+  const smoothstep=(a,b,x)=>{const t=clamp01((x-a)/(b-a));return t*t*(3-2*t);};
   const leftIn=easeOut(clamp01(value/.42));
   const rightIn=easeOut(clamp01((value-.08)/.42));
   const pop=easeOut(clamp01(value/.48));
-  const fall=Math.pow(clamp01((value-.48)/.52),2.05);
+  // Scroll-mapped, analytic pendulum motion: a small suspended sway,
+  // followed by an accelerating gravity-like drop and a weighted rotation.
+  const hang=smoothstep(.46,.53,value)*(1-smoothstep(.62,.69,value));
+  const release=clamp01((value-.65)/.35);
+  const fall=release*release*(3-2*release);
   const finalPicture=artworks.find(mesh=>mesh.userData.workIndex===sideWorkCount);
   const finalFrame=finalPicture?.userData.frame;
   if(finalPicture&&finalFrame&&camera){
+   camera.updateMatrixWorld(true);
    const basePicture=finalPicture.userData.basePosition,baseFrame=finalFrame.userData.basePosition;
    const basePictureRotation=finalPicture.userData.baseRotation,baseFrameRotation=finalFrame.userData.baseRotation;
    const pictureTarget=camera.localToWorld(new THREE.Vector3(0,0,-9));
    const frameTarget=camera.localToWorld(new THREE.Vector3(0,0,-9.09));
-   const fallY=fall*(coarse?7.4:8.8),fallX=fall*(coarse?-.22:.32),fallZ=fall*.8;
-   finalPicture.position.set(lerp(basePicture.x,pictureTarget.x,pop)+fallX,lerp(basePicture.y,pictureTarget.y,pop)-fallY,lerp(basePicture.z,pictureTarget.z,pop)-fallZ);
-   finalFrame.position.set(lerp(baseFrame.x,frameTarget.x,pop)+fallX,lerp(baseFrame.y,frameTarget.y,pop)-fallY,lerp(baseFrame.z,frameTarget.z,pop)-fallZ);
-   finalPicture.quaternion.slerpQuaternions(basePictureRotation,camera.quaternion,pop);
-   finalFrame.quaternion.slerpQuaternions(baseFrameRotation,camera.quaternion,pop);
-   const scale=1-fall*.12;finalPicture.scale.setScalar(scale);finalFrame.scale.setScalar(scale);
+   const swingPhase=clamp01((value-.46)/.23);
+   const swing=Math.sin(swingPhase*Math.PI*2.15)*hang;
+   const settle=Math.sin(swingPhase*Math.PI*3.1)*hang;
+   const dropDistance=(coarse?8.8:10.4)*fall;
+   const dropX=(coarse?-.34:.48)*fall;
+   const dropZ=.95*fall;
+   const bobY=.16*swing-.08*settle;
+   const bobX=.24*swing;
+   const pictureX=lerp(basePicture.x,pictureTarget.x,pop)+bobX+dropX;
+   const pictureY=lerp(basePicture.y,pictureTarget.y,pop)+bobY-dropDistance;
+   const pictureZ=lerp(basePicture.z,pictureTarget.z,pop)-dropZ;
+   const frameX=lerp(baseFrame.x,frameTarget.x,pop)+bobX+dropX;
+   const frameY=lerp(baseFrame.y,frameTarget.y,pop)+bobY-dropDistance;
+   const frameZ=lerp(baseFrame.z,frameTarget.z,pop)-dropZ;
+   finalPicture.position.set(pictureX,pictureY,pictureZ);
+   finalFrame.position.set(frameX,frameY,frameZ);
+   const pictureFacing=basePictureRotation.clone().slerp(camera.quaternion,pop);
+   const frameFacing=baseFrameRotation.clone().slerp(camera.quaternion,pop);
+   const hangRotation=new THREE.Quaternion().setFromEuler(new THREE.Euler(.035*swing,.045*settle,.105*swing,"XYZ"));
+   const fallRotation=new THREE.Quaternion().setFromEuler(new THREE.Euler(.18*fall,-.12*fall,-.58*fall,"XYZ"));
+   const pictureRotation=pictureFacing.clone().multiply(hangRotation).multiply(fallRotation);
+   const frameRotation=frameFacing.clone().multiply(hangRotation).multiply(fallRotation);
+   finalPicture.quaternion.copy(pictureRotation);
+   finalFrame.quaternion.copy(frameRotation);
+   const scale=1-.1*fall;
+   finalPicture.scale.setScalar(scale);
+   finalFrame.scale.setScalar(scale);
   }
   const convergence=clamp01((value-.62)/.34);
   if(endingLeft){
