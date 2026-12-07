@@ -158,6 +158,48 @@ body[data-theme="light"] .compare-button[aria-pressed="true"]{background:#252525
 .portal-footer{z-index:6;bottom:clamp(22px,4vh,42px);pointer-events:auto}.portal-footer a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:5px}
 @media(max-width:700px){#warp-text{padding:76px 20px 58px}#warp-text .lab-topline{font-size:6px}#warp-text .lab-intro{padding:26px 0 22px}#warp-text .lab-intro h2{font-size:clamp(52px,14vw,76px)}#warp-text .material-study{height:430px}.warp-type strong{font-size:clamp(38px,11vw,68px)}.warp-type span{font-size:6px}.warp-type i{font-size:6px;letter-spacing:.18em}.material-crosshair{width:clamp(62px,18vw,86px)}.portal-track{height:330vh}.portal-stage{min-height:500px}.portal-image{filter:grayscale(1) brightness(.46) contrast(1.1)}.portal-header,.portal-footer{left:20px;right:20px;font-size:6px;letter-spacing:.1em}.portal-entry{left:22px;right:22px;top:40%;width:auto}.portal-entry h2{font-size:clamp(50px,13vw,76px)}.portal-world-copy{left:22px;right:22px;top:43%;width:auto}.portal-world-copy h3{font-size:clamp(58px,15vw,82px)}.portal-coordinate{right:22px;bottom:86px}.portal-coordinate strong{font-size:32px}.portal-depth-a{width:74vw;height:48vh;right:-14vw;top:14vh}.portal-depth-b{width:46vw;height:58vh;left:-10vw;top:12vh}.portal-grid{background-size:48px 48px}.portal-annotation{font-size:6px;gap:7px}.portal-annotation-one{right:8%;top:24%}.portal-annotation-two{left:48%;bottom:29%}.portal-footer{flex-wrap:wrap;bottom:calc(18px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.portal-track{height:auto}.portal-stage{position:relative;min-height:100svh;height:auto;padding:110px 0 90px}.portal-image{transform:scale(1)!important;border-radius:0}.portal-entry,.portal-world-copy{position:relative;left:auto;top:auto;width:auto;margin:0 22px 48px;opacity:1!important;transform:none!important}.portal-world-copy{margin-top:80px}.portal-coordinate{display:none}.portal-depth,.portal-grid,.portal-annotation{display:none}.portal-footer{position:relative;left:auto;right:auto;margin:60px 22px 0;flex-wrap:wrap}}
+
+/* Dual 3D portal: the entire study platform travels forward as one composition. */
+.portal{position:relative;background:#070707;color:#ededed;isolation:isolate}
+.portal-track{position:relative;height:440vh}
+.portal-stage{position:sticky;top:0;height:100svh;height:100dvh;min-height:620px;overflow:hidden;isolation:isolate;perspective:1250px;background:#080808}
+#portal-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;opacity:0;pointer-events:none;will-change:opacity}
+.portal-vignette{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.45;background:radial-gradient(ellipse at 50% 48%,transparent 10%,rgba(0,0,0,.25) 70%,#030303 120%),linear-gradient(0deg,rgba(0,0,0,.8),transparent 32%,rgba(0,0,0,.18))}
+.portal-platform{position:absolute;inset:0;z-index:3;padding:clamp(24px,4vh,46px) var(--pad) clamp(22px,3.5vh,40px);display:flex;flex-direction:column;justify-content:space-between;transform:translateZ(0) scale(1);transform-style:preserve-3d;transform-origin:50% 50%;will-change:transform,opacity;background:radial-gradient(ellipse at 50% 55%,#222 0%,#111 46%,#080808 100%)}
+.portal-topline,.portal-platform-footer,.portal-world-top,.portal-world-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;color:rgba(240,240,240,.52);font:8px var(--mono);letter-spacing:.17em}
+.portal-intro{display:flex;justify-content:space-between;align-items:end;gap:28px;margin:clamp(22px,4vh,48px) 0 clamp(22px,3.5vh,38px)}
+.portal-eyebrow{font:8px var(--mono);letter-spacing:.2em;color:rgba(240,240,240,.5)}
+.portal-intro h2{margin:16px 0 0;font:400 clamp(44px,6.5vw,84px)/.88 var(--display);letter-spacing:-.085em}
+.portal-intro p{max-width:34ch;margin:0 2vw 5px 0;color:rgba(240,240,240,.55);font:300 11px/1.9 Manrope,sans-serif}
+.portal-study-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.2vw,30px);min-height:0;flex:1}
+.portal-study-card{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;padding:0 0 14px;border:1px solid rgba(240,240,240,.15);background:rgba(255,255,255,.025);color:#ededed;cursor:pointer;outline:none;transform-style:preserve-3d;transition:border-color .35s,background .35s,opacity .35s;overflow:hidden}
+.portal-study-card:hover,.portal-study-card:focus-visible,.portal-study-card.is-selected{border-color:rgba(240,240,240,.72);background:rgba(255,255,255,.065)}
+.portal-study-visual{position:relative;flex:1;min-height:0;overflow:hidden;background:#171717;transform:translateZ(18px);transform-style:preserve-3d}
+.portal-study-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.5),transparent 40%),linear-gradient(90deg,rgba(0,0,0,.14),transparent 55%);pointer-events:none}
+.portal-study-visual img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.66) contrast(1.08);transition:transform .8s cubic-bezier(.2,.7,.15,1),filter .6s;transform:scale(1.02)}
+.portal-study-card:hover .portal-study-visual img,.portal-study-card.is-selected .portal-study-visual img{transform:scale(1.055);filter:grayscale(1) brightness(.86) contrast(1.08)}
+.portal-image-index,.portal-image-enter{position:absolute;z-index:2;top:18px;color:rgba(255,255,255,.78);font:7px var(--mono);letter-spacing:.16em}
+.portal-image-index{left:18px}.portal-image-enter{right:18px;opacity:.72}
+.portal-study-meta{display:flex;justify-content:space-between;gap:10px;padding:17px 17px 0;color:rgba(240,240,240,.45);font:7px var(--mono);letter-spacing:.13em}
+.portal-study-card h3{margin:12px 17px 5px;font:400 clamp(24px,3vw,42px)/.95 var(--display);letter-spacing:-.065em}
+.portal-study-card p{margin:0 17px;color:rgba(240,240,240,.5);font:300 10px/1.7 Manrope,sans-serif;max-width:46ch}
+.portal-platform-footer{padding-top:16px}
+.portal-world-ui{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;visibility:hidden;color:#f2f2f2;transform-style:preserve-3d}
+.portal-world-top,.portal-world-bottom{position:absolute;left:var(--pad);right:var(--pad);z-index:3}
+.portal-world-top{top:clamp(24px,4vh,46px)}
+.portal-world-bottom{bottom:clamp(22px,3.5vh,40px)}
+.portal-world-bottom a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:5px;pointer-events:auto}
+.portal-world-title{position:absolute;z-index:3;left:var(--pad);top:47%;width:min(460px,43vw);transform:translate3d(0,30px,180px);opacity:0}
+.portal-world-title>span{font:8px var(--mono);letter-spacing:.2em;color:rgba(255,255,255,.55)}
+.portal-world-title h2{margin:18px 0 15px;font:400 clamp(52px,7vw,100px)/.86 var(--display);letter-spacing:-.085em}
+.portal-world-title p{max-width:34ch;margin:0;color:rgba(255,255,255,.65);font:300 11px/1.9 Manrope,sans-serif}
+.portal-world-note{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.7);font:7px var(--mono);letter-spacing:.16em;opacity:0;transform-style:preserve-3d}
+.portal-world-note i{width:28px;height:28px;border:1px solid rgba(255,255,255,.55);border-radius:50%;display:grid;place-items:center;font-style:normal}
+.portal-note-a{right:17%;top:30%;transform:translate3d(0,0,320px)}.portal-note-b{left:54%;bottom:27%;transform:translate3d(0,0,80px)}
+.portal-world-coordinate{position:absolute;right:var(--pad);bottom:clamp(90px,13vh,140px);display:flex;flex-direction:column;align-items:flex-end;gap:8px;color:rgba(255,255,255,.45);font:7px var(--mono);letter-spacing:.15em}
+.portal-world-coordinate strong{font:300 clamp(30px,4vw,52px) var(--display);letter-spacing:-.05em;color:#fff}
+@media(max-width:700px){.portal-track{height:420vh}.portal-stage{min-height:650px}.portal-platform{padding:calc(22px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom))}.portal-topline,.portal-platform-footer,.portal-world-top,.portal-world-bottom{font-size:6px;letter-spacing:.1em}.portal-intro{align-items:start;flex-direction:column;gap:12px;margin:26px 0 20px}.portal-intro h2{font-size:clamp(42px,11vw,60px)}.portal-intro p{font-size:9px;max-width:33ch}.portal-study-grid{gap:10px}.portal-study-card{padding-bottom:10px}.portal-study-meta{display:block;padding:11px 10px 0;font-size:5px;line-height:1.8}.portal-study-meta span{display:block}.portal-study-card h3{font-size:clamp(18px,4.8vw,25px);margin:8px 10px 4px}.portal-study-card p{font-size:8px;line-height:1.55;margin:0 10px}.portal-image-index,.portal-image-enter{font-size:5px;top:10px}.portal-image-index{left:9px}.portal-image-enter{right:9px}.portal-platform-footer{padding-top:12px}.portal-platform-footer span:last-child{display:none}.portal-world-top,.portal-world-bottom{left:18px;right:18px}.portal-world-title{left:20px;right:20px;top:43%;width:auto}.portal-world-title h2{font-size:clamp(52px,13vw,76px)}.portal-world-title p{font-size:10px;max-width:30ch}.portal-note-a{right:8%;top:25%}.portal-note-b{left:45%;bottom:29%}.portal-world-note{font-size:5px;gap:7px}.portal-world-note i{width:23px;height:23px}.portal-world-coordinate{right:20px;bottom:90px}.portal-world-coordinate strong{font-size:32px}.portal-world-bottom{flex-wrap:wrap;gap:8px;bottom:calc(18px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.portal-track{height:auto}.portal-stage{position:relative;height:auto;min-height:0;padding:24px 0}.portal-platform{position:relative;inset:auto;min-height:100svh;transform:none!important;opacity:1!important}#portal-canvas,.portal-world-ui{display:none!important}.portal-study-grid{grid-template-columns:1fr}.portal-study-visual{height:35vh;flex:none}}
 </style>
 </head>
 <body>
@@ -196,7 +238,23 @@ body[data-theme="light"] .compare-button[aria-pressed="true"]{background:#252525
   </div>
   <div class="lab-foot"><span>WHAT TO NOTICE</span><p>A convex lens magnifies and bends what sits behind it. Move slowly across an edge: the distortion is strongest where the image changes direction. Increase the strength to exaggerate the bend; compare with the original to see that the material—not the object—is changing what you perceive.</p></div>
  </section>
-<section class="portal" id="portal" aria-label="The Portal"><div class="portal-track"><div class="portal-stage"><div class="portal-image-wrap"><img class="portal-image" src="/media/05.webp" alt="Monumental monochrome architecture with deep perspective and sculptural geometry"></div><div class="portal-atmosphere"></div><div class="portal-depth portal-depth-a"></div><div class="portal-depth portal-depth-b"></div><div class="portal-grid"></div><header class="portal-header"><span>OBSCURA / THE PORTAL</span><span>AN IMAGE BECOMES A PLACE</span></header><div class="portal-entry"><span>THRESHOLD / 01</span><h2>There is<br>more beyond.</h2><p>Keep moving. The frame will give way to a space you can enter.</p></div><div class="portal-coordinate"><span>DEPTH STUDY</span><strong>00.00</strong><span>SCROLL TO PASS THROUGH</span></div><div class="portal-world-copy"><span>INSIDE THE FRAME / 001</span><h3>Space<br>without edges.</h3><p>Architecture, light and negative space become a navigable field. The image is no longer something you look at. It is somewhere you are.</p></div><div class="portal-annotation portal-annotation-one"><i>01</i><span>PLANE / OVERLAP</span></div><div class="portal-annotation portal-annotation-two"><i>02</i><span>VOID / DISTANCE</span></div><div class="portal-footer"><span>OBSCURA © 2026</span><span>ENDLESS DEPTH / CONTINUE LOOKING</span><a href="#reel-track">RETURN TO THE REEL ↑</a></div></div></div></section>
+<section class="portal" id="portal" aria-label="Two immersive 3D studies">
+<div class="portal-track"><div class="portal-stage" id="portal-stage">
+<canvas id="portal-canvas" aria-hidden="true"></canvas><div class="portal-vignette"></div>
+<div class="portal-platform" id="portal-platform">
+<header class="portal-topline"><span>OBSCURA / SPATIAL STUDIES</span><span>02 WORLDS / SELECT A THRESHOLD</span></header>
+<div class="portal-intro"><div><span class="portal-eyebrow">THE PORTAL / INTERACTIVE ENVIRONMENTS</span><h2>Choose a<br>way through.</h2></div><p>Move across either study, then scroll. The entire composition will travel forward and open into a different spatial world.</p></div>
+<div class="portal-study-grid">
+<article class="portal-study-card is-selected" data-world="0" tabindex="0" role="button" aria-pressed="true" aria-label="Select The Archive study"><div class="portal-study-visual"><img src="/media/05.webp" alt="Monochrome spiral concrete passage with a bright central opening"><span class="portal-image-index">STUDY 01 / 05</span><span class="portal-image-enter">ENTER WORLD ↗</span></div><div class="portal-study-meta"><span>01 — ARCHITECTURE / DEPTH</span><span>01: THE ARCHIVE</span></div><h3>THE ARCHIVE</h3><p>A monumental passage of repeating structures, suspended planes and distant light.</p></article>
+<article class="portal-study-card" data-world="1" tabindex="0" role="button" aria-pressed="false" aria-label="Select The Orbit study"><div class="portal-study-visual"><img src="/media/06.webp" alt="Black and white brutalist colonnade with long shadows and deep perspective"><span class="portal-image-index">STUDY 02 / 06</span><span class="portal-image-enter">ENTER WORLD ↗</span></div><div class="portal-study-meta"><span>02 — FORM / ORBIT</span><span>02: THE ORBIT</span></div><h3>THE ORBIT</h3><p>A suspended field of curved forms, orbiting objects and shifting distances.</p></article>
+</div>
+<footer class="portal-platform-footer"><span>HOVER / SELECT A STUDY</span><span>SCROLL TO ENTER THE WORLD ↓</span><span>OBSCURA — 2026</span></footer>
+</div>
+<div class="portal-world-ui" id="portal-world-ui" aria-hidden="true"><div class="portal-world-top"><span id="portal-world-index">WORLD 01 / THE ARCHIVE</span><span>SPATIAL FIELD / LIVE DEPTH</span></div>
+<div class="portal-world-title"><span id="portal-world-kicker">ARCHITECTURE / PASSAGE</span><h2 id="portal-world-heading">Beyond<br>the frame.</h2><p id="portal-world-description">Move through the structure. Each plane occupies its own distance.</p></div>
+<div class="portal-world-note portal-note-a"><i>01</i><span id="portal-note-a">REPEATING STRUCTURE</span></div><div class="portal-world-note portal-note-b"><i>02</i><span id="portal-note-b">LIGHT / NEGATIVE SPACE</span></div>
+<div class="portal-world-coordinate"><span>CAMERA POSITION</span><strong id="portal-depth-value">00.00</strong></div><div class="portal-world-bottom"><span>SCROLL / MOVE THROUGH THE SPACE</span><span>OBSCURA / SPATIAL STUDIES</span><a href="#reel-track">RETURN TO THE REEL ↑</a></div>
+</div></div></div></section>
 <script type="module">
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
 import { gsap } from "https://cdn.jsdelivr.net/npm/gsap@3.14.2/+esm";
@@ -354,38 +412,31 @@ document.addEventListener("visibilitychange",()=>{
   });
   renderer.render(scene,camera);
  });
-});
-init();
-
-// Theme system shared by the reel and optical study.
-const themeButton=document.getElementById("theme-toggle");
-const themeLabel=document.getElementById("theme-label");
-const themeMeta=document.getElementById("theme-color");
-function setTheme(mode){
- document.body.dataset.theme=mode;
- const light=mode==="light";
- themeLabel.textContent=light?"DARK MODE":"LIGHT MODE";
- themeButton.setAttribute("aria-label",light?"Switch to dark mode":"Switch to light mode");
- themeMeta.content=light?"#dedede":"#090a0a";
- if(renderer){renderer.setClearColor(light?0xdedede:0x090a0a,1);if(scene&&scene.background)scene.background.set(light?0xdedede:0x090a0a);}
- if(window.obscuraMaterialTheme)window.obscuraMaterialTheme(mode);
-}
-themeButton.addEventListener("click",()=>setTheme(document.body.dataset.theme==="light"?"dark":"light"));
-
-// A real-time refraction lens: the cursor bends the specimen image locally.
+});/* Select a threshold, then travel through its own Three.js world. */
 (()=>{
- const host=document.getElementById("material-study");
- const materialCanvas=document.getElementById("material-canvas");
- const strength=document.getElementById("refraction-strength");
- const strengthValue=document.getElementById("strength-value");
- const readout=document.getElementById("lens-readout");
- const compare=document.getElementById("compare-material");
- const crosshair=document.getElementById("material-crosshair");
- if(!host||!materialCanvas)return;
- const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
- const isCoarse=matchMedia("(pointer:coarse)").matches;
- let studyRenderer,studyScene,studyCamera,studyMaterial,studyMesh,texture;
- let visible=false,raf=0,active=false,compareOriginal=false,lastTime=0;
+ const stage=document.getElementById("portal-stage"),platform=document.getElementById("portal-platform"),canvas=document.getElementById("portal-canvas"),cards=[...document.querySelectorAll(".portal-study-card")],worldUI=document.getElementById("portal-world-ui"),worldTitle=document.getElementById("portal-world-heading"),worldKicker=document.getElementById("portal-world-kicker"),worldDesc=document.getElementById("portal-world-description"),worldIndex=document.getElementById("portal-world-index"),noteA=document.getElementById("portal-note-a"),noteB=document.getElementById("portal-note-b"),depthValue=document.getElementById("portal-depth-value");
+ const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches,coarse=matchMedia("(pointer:coarse)").matches;
+ let selected=0,renderer=null,scene=null,camera=null,worlds=[],raf=0,visible=false,scrollProgress=0,pointerX=0,pointerY=0,smoothX=0,smoothY=0,clock=new THREE.Clock();
+ const copy=[{index:"WORLD 01 / THE ARCHIVE",kicker:"ARCHITECTURE / PASSAGE",title:"Beyond<br>the frame.",desc:"Move through the structure. Each plane occupies its own distance.",a:"REPEATING STRUCTURE",b:"LIGHT / NEGATIVE SPACE"},{index:"WORLD 02 / THE ORBIT",kicker:"FORM / ORBITAL FIELD",title:"A different<br>kind of space.",desc:"Pass through suspended forms. Near objects move faster; distant forms hold their place.",a:"ORBITAL GEOMETRY",b:"FORM / DISTANCE"}];
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ function selectWorld(index){selected=index;cards.forEach((card,i)=>{const active=i===index;card.classList.toggle("is-selected",active);card.setAttribute("aria-pressed",String(active));});const card=cards[index],root=platform.getBoundingClientRect(),r=card.getBoundingClientRect(),x=r.left+r.width*.5-root.left,y=r.top+r.height*.46-root.top;platform.style.transformOrigin=x+"px "+y+"px 0px";const c=copy[index];worldIndex.textContent=c.index;worldKicker.textContent=c.kicker;worldTitle.innerHTML=c.title;worldDesc.textContent=c.desc;noteA.textContent=c.a;noteB.textContent=c.b;worlds.forEach((g,i)=>g.visible=i===index);}
+ cards.forEach((card,i)=>{card.addEventListener("pointerenter",()=>selectWorld(i),{passive:true});card.addEventListener("focus",()=>selectWorld(i));card.addEventListener("click",()=>selectWorld(i));card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectWorld(i);}});});
+ function material(color,wire=false,opacity=1){return new THREE.MeshStandardMaterial({color,metalness:.24,roughness:.72,wireframe:wire,transparent:opacity<1,opacity,side:THREE.DoubleSide});}
+ function box(group,w,h,d,x,y,z,mat,rx=0,ry=0,rz=0){const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);mesh.position.set(x,y,z);mesh.rotation.set(rx,ry,rz);mesh.userData.floatY=y;mesh.userData.phase=(group.children.length+1)*.73;group.add(mesh);return mesh;}
+ function frame(group,w,h,z,mat,tilt=0){const t=.13;box(group,t,h,.16,-w/2,0,z,mat,0,tilt,0);box(group,t,h,.16,w/2,0,z,mat,0,-tilt,0);box(group,w+t,t,.16,0,h/2,z,mat,0,0,tilt*.15);box(group,w+t,t,.16,0,-h/2,z,mat,0,0,-tilt*.15);}
+ function archive(group,texture){const silver=material(0xaaaaaa,false,.72),wire=material(0xc8c8c8,true,.54),dark=material(0x444444,false,.85),photo=new THREE.MeshBasicMaterial({map:texture,transparent:true,opacity:.2,depthWrite:false,side:THREE.DoubleSide});const plane=new THREE.Mesh(new THREE.PlaneGeometry(25,15),photo);plane.position.z=-26;group.add(plane);for(let i=0;i<8;i++)frame(group,10-i*.38,6-i*.22,7-i*4.2,i%2?wire:silver,(i%2?1:-1)*.025);for(let i=0;i<12;i++){const z=5-i*2.8,x=(i%2?1:-1)*(4.8+(i%3)*.45),y=-1.1+(i%4)*.62;box(group,.34,2.8,.38,x,y,z,dark,0,(i%2?-.08:.08),0);}for(let i=0;i<18;i++){const z=5-(i%9)*3.1,x=((i*37)%13-6)*.48,y=((i*19)%9-4)*.62;box(group,.35+(i%3)*.24,.22+(i%4)*.15,.42,x,y,z,silver,.1*i,.17*i,0);}const floor=new THREE.Mesh(new THREE.PlaneGeometry(22,48),new THREE.MeshStandardMaterial({color:0x242424,metalness:.15,roughness:.86,side:THREE.DoubleSide}));floor.rotation.x=-Math.PI/2;floor.position.set(0,-3.35,-8);group.add(floor);const grid=new THREE.GridHelper(22,28,0x888888,0x444444);grid.position.set(0,-3.31,-8);grid.material.transparent=true;grid.material.opacity=.24;group.add(grid);for(let i=0;i<8;i++){const orb=new THREE.Mesh(new THREE.SphereGeometry(.16+(i%3)*.08,16,12),material(0xd7d7d7));orb.position.set(Math.sin(i*2.1)*4,Math.cos(i*1.4)*2.3,4-i*3.7);orb.userData.floatY=orb.position.y;orb.userData.phase=i;group.add(orb);}}
+ function orbit(group,texture){const silver=material(0xc7c7c7,false,.78),wire=material(0xc5c5c5,true,.58),photo=new THREE.MeshBasicMaterial({map:texture,transparent:true,opacity:.18,depthWrite:false,side:THREE.DoubleSide});const plane=new THREE.Mesh(new THREE.PlaneGeometry(25,15),photo);plane.position.z=-28;group.add(plane);for(let i=0;i<12;i++){const z=7-i*3,ring=new THREE.Mesh(new THREE.TorusGeometry(2.2+(i%4)*.42,.035+(i%2)*.025,12,90),i%2?silver:wire);ring.position.set(Math.sin(i*1.3)*1.9,Math.cos(i*.8)*1.15,z);ring.rotation.set(.5+i*.13,.28*i,.18*i);ring.userData.phase=i;ring.userData.rotY=ring.rotation.y;group.add(ring);}for(let i=0;i<20;i++){const geo=i%3===0?new THREE.IcosahedronGeometry(.42+(i%4)*.09,0):new THREE.BoxGeometry(.38+(i%4)*.08,.38+(i%3)*.12,.38);const mesh=new THREE.Mesh(geo,i%2?silver:wire);mesh.position.set(Math.sin(i*1.7)*4.2,Math.cos(i*1.19)*2.7,6-(i%10)*3.2);mesh.rotation.set(i*.3,i*.47,i*.21);mesh.userData.floatY=mesh.position.y;mesh.userData.phase=i*.8;mesh.userData.rotY=mesh.rotation.y;group.add(mesh);}for(let i=0;i<9;i++){const sphere=new THREE.Mesh(new THREE.SphereGeometry(.24+(i%3)*.12,20,16),material(0x999999));sphere.position.set(Math.sin(i*2.4)*3.2,Math.cos(i*1.8)*2.1,3-i*3.8);sphere.userData.floatY=sphere.position.y;sphere.userData.phase=i*1.2;group.add(sphere);}const floor=new THREE.Mesh(new THREE.PlaneGeometry(25,50),new THREE.MeshStandardMaterial({color:0x1b1b1b,metalness:.3,roughness:.75,side:THREE.DoubleSide}));floor.rotation.x=-Math.PI/2;floor.position.set(0,-4,-8);group.add(floor);}
+ function initScene(){try{renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:!coarse,powerPreference:"low-power"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?1:.9));renderer.setSize(stage.clientWidth,stage.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x080808,.025);camera=new THREE.PerspectiveCamera(52,stage.clientWidth/stage.clientHeight,.1,100);camera.position.set(0,0,16);camera.lookAt(0,0,-5);scene.add(new THREE.AmbientLight(0xffffff,1.5));const key=new THREE.DirectionalLight(0xffffff,2.1);key.position.set(-5,8,8);scene.add(key);const rim=new THREE.PointLight(0xbcbcbc,38,38);rim.position.set(5,3,-8);scene.add(rim);const loader=new THREE.TextureLoader(),textures=[loader.load("/media/05.webp"),loader.load("/media/06.webp")];textures.forEach(t=>{t.colorSpace=THREE.SRGBColorSpace;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;});worlds=[new THREE.Group(),new THREE.Group()];worlds[0].visible=true;worlds[1].visible=false;worlds.forEach(g=>scene.add(g));archive(worlds[0],textures[0]);orbit(worlds[1],textures[1]);selectWorld(0);render();}catch(error){console.error("OBSCURA portal scene failed",error);canvas.style.display="none";}}
+ function resize(){if(!renderer||!camera)return;const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?1:.9));camera.aspect=w/h;camera.updateProjectionMatrix();ScrollTrigger.refresh();}
+ function updateWorld(p){scrollProgress=p;const travel=clamp((p-.23)/.77,0,1);if(camera){camera.position.z=16-travel*34;camera.position.x=smoothX*(coarse?.18:.62);camera.position.y=smoothY*(coarse?.12:.42);camera.lookAt(smoothX*.15,smoothY*.1,-6);depthValue.textContent=(travel*34).toFixed(2);}}
+ function render(){if(!renderer||!visible){raf=0;return;}const delta=Math.min(clock.getDelta(),.04),elapsed=clock.elapsedTime;smoothX+=(pointerX-smoothX)*(1-Math.exp(-delta*4));smoothY+=(pointerY-smoothY)*(1-Math.exp(-delta*4));updateWorld(scrollProgress);const group=worlds[selected];if(group)group.children.forEach((obj,i)=>{if(obj.userData.floatY!==undefined)obj.position.y=obj.userData.floatY+Math.sin(elapsed*.65+(obj.userData.phase||i))*(coarse?.035:.075);if(obj.userData.rotY!==undefined)obj.rotation.y=obj.userData.rotY+Math.sin(elapsed*.2+i)*.025;});renderer.render(scene,camera);raf=requestAnimationFrame(render);}
+ function start(){if(visible&&renderer&&!raf&&!reduced)raf=requestAnimationFrame(render);else if(visible&&renderer&&reduced)renderer.render(scene,camera);}
+ function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}}
+ const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)start();else stop();},{threshold:.01});observer.observe(stage);
+ stage.addEventListener("pointermove",e=>{const r=stage.getBoundingClientRect();pointerX=(e.clientX-r.left)/r.width*2-1;pointerY=(e.clientY-r.top)/r.height*2-1;},{passive:true});stage.addEventListener("pointerleave",()=>{pointerX=0;pointerY=0;},{passive:true});window.addEventListener("resize",resize,{passive:true});
+ if(!reduced){const timeline=gsap.timeline({scrollTrigger:{trigger:".portal-track",start:"top top",end:"bottom bottom",scrub:1.1,invalidateOnRefresh:true,onUpdate:self=>updateWorld(self.progress)}});timeline.to(platform,{scale:3.55,z:1450,opacity:0,duration:.38,ease:"none"},0).to(canvas,{opacity:1,duration:.16,ease:"none"},.19).to(worldUI,{autoAlpha:1,duration:.08,ease:"none"},.35).to(".portal-world-title",{opacity:1,y:0,z:190,duration:.2,ease:"none"},.53).to(".portal-note-a",{opacity:1,duration:.12,ease:"none"},.62).to(".portal-note-b",{opacity:1,duration:.12,ease:"none"},.72).to(".portal-world-coordinate",{opacity:1,duration:.12,ease:"none"},.58);window.addEventListener("load",()=>ScrollTrigger.refresh(),{once:true});}else{worldUI.style.display="none";platform.style.transform="none";platform.style.opacity="1";}
+ initScene();
+})();areOriginal=false,lastTime=0;
  const pointer=new THREE.Vector2(.5,.5),target=new THREE.Vector2(.5,.5);
  const vertex="varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}";
  const fragment=`uniform sampler2D uMap;uniform vec2 uPointer;uniform float uAspect;uniform float uStrength;uniform float uActive;uniform float uTime;varying vec2 vUv;
@@ -395,7 +446,7 @@ themeButton.addEventListener("click",()=>setTheme(document.body.dataset.theme===
   float aspect=uAspect;
   delta.x*=aspect;
   float dist=length(delta);
-  float radius=.16
+  float radius=.16;
   float lens=1.0-smoothstep(radius*.56,radius,dist);
   vec2 direction=normalize(delta+vec2(.00001));
   float edge=sin(dist*54.0-uTime*1.15)*.0018*lens*uActive;
