@@ -224,7 +224,6 @@
       pointer-events:auto !important;
       cursor:pointer;
       transition:color 620ms cubic-bezier(.22,1,.36,1),
-        letter-spacing 680ms cubic-bezier(.22,1,.36,1),
         text-shadow 680ms cubic-bezier(.22,1,.36,1),
         opacity 620ms ease,filter 680ms cubic-bezier(.22,1,.36,1);
       -webkit-tap-highlight-color:transparent;
@@ -311,7 +310,6 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .jp-interactive { transition:none !important; }
-      .jp-glyph { transition:none !important; }
     }
     .chapter-title {
       margin:0; width:min(100%, 13.5em); max-width:13.5em; min-height:3.24em;
@@ -321,7 +319,7 @@
     }
     .chapter-title-interactive {
       pointer-events:auto; cursor:pointer; display:inline-block;
-      transition:color 620ms cubic-bezier(.22,1,.36,1), letter-spacing 680ms cubic-bezier(.22,1,.36,1),
+      transition:color 620ms cubic-bezier(.22,1,.36,1),
         text-shadow 680ms cubic-bezier(.22,1,.36,1), filter 680ms cubic-bezier(.22,1,.36,1);
       -webkit-tap-highlight-color:transparent;
     }
@@ -338,12 +336,6 @@
     .chapter-copy[data-chapter="2"] .chapter-title {
       width:100%; max-width:18em; min-height:3.3em; font-size:clamp(27px,3.45vw,44px);
       line-height:1.1; text-wrap:balance; overflow-wrap:normal;
-    }
-    .jp-glyph {
-      display:inline-block;
-      transform:translate3d(var(--jp-x,0px),var(--jp-y,0px),0) rotate(var(--jp-r,0deg));
-      transition:transform 260ms cubic-bezier(.2,.8,.2,1);
-      will-change:transform;
     }
     @media (hover:hover) and (pointer:fine) {
       .chapter-copy[data-chapter="2"] .chapter-title { max-width:18em; }
@@ -2439,10 +2431,26 @@
               sequence.to(elements, {
                 autoAlpha:1, duration:1.9, ease:"sine.inOut", stagger:.025
               }, copyHandoffAt);
+              const incomingHeading = elements.find((element) => element.classList.contains("chapter-copy"))?.querySelector(".chapter-title");
+              if (incomingHeading) {
+                sequence.fromTo(incomingHeading,
+                  { x:-24, autoAlpha:0, filter:"blur(5px)" },
+                  { x:0, autoAlpha:1, filter:"blur(0px)", duration:.78, ease:"power3.out", immediateRender:false },
+                  copyHandoffAt + .08
+                );
+              }
             } else {
               sequence.to(elements, {
                 autoAlpha:1, duration:1.28, ease:"sine.inOut", stagger:.025
               }, 0);
+              const openingHeading = elements.find((element) => element.classList.contains("chapter-copy"))?.querySelector(".chapter-title");
+              if (openingHeading) {
+                sequence.fromTo(openingHeading,
+                  { x:-24, autoAlpha:0, filter:"blur(5px)" },
+                  { x:0, autoAlpha:1, filter:"blur(0px)", duration:.82, ease:"power3.out", immediateRender:false },
+                  .08
+                );
+              }
             }
             if (index === 0) sequence.set(elements, { autoAlpha:1 }, 0);
           });
