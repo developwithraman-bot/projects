@@ -240,7 +240,7 @@
     .jp-note-popover {
       position:fixed; z-index:30; left:50%; top:50%;
       width:min(320px,calc(100vw - 32px)); max-height:none; overflow:hidden; scrollbar-width:none; -ms-overflow-style:none;
-      padding:10px 15px 10px; box-sizing:border-box;
+      padding:8px 15px 8px; box-sizing:border-box;
       color:var(--paper); background:var(--panel-bg);
       border:1px solid var(--panel-border); border-radius:3px;
       -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
@@ -297,9 +297,9 @@
     @media (prefers-reduced-motion:reduce) {
       .jp-note-popover[data-open="true"],.jp-note-popover[data-open="true"]::after { animation:none; }
     }
-    .jp-note-kicker { display:block; margin-bottom:7px; color:var(--accent); font:7px/1 var(--mono); letter-spacing:.19em; }
-    .jp-note-title { margin:0 0 5px; color:var(--paper); font:400 20px/1.12 var(--display); letter-spacing:-.055em; text-wrap:balance; }
-    .jp-note-meaning { display:grid; gap:7px; margin:0; }
+    .jp-note-kicker { display:block; margin-bottom:5px; color:var(--accent); font:7px/1 var(--mono); letter-spacing:.15em; }
+    .jp-note-title { margin:0 0 4px; color:var(--paper); font:400 18px/1.08 var(--display); letter-spacing:-.055em; text-wrap:balance; }
+    .jp-note-meaning { display:grid; gap:5px; margin:0; }
     .jp-note-description { margin:0; color:var(--paper-82); font:10px/1.48 var(--sans); letter-spacing:.005em; }
     .jp-note-spec { display:grid; gap:3px; margin:0; color:var(--paper-62); font:9px/1.4 var(--sans); }
     .jp-note-spec span:first-child { color:var(--accent); font:6px/1 var(--mono); letter-spacing:.16em; }
@@ -1117,7 +1117,7 @@
       jpNoteDescription.textContent = component.description;
       jpNoteSpec.textContent = component.spec;
       const noteKicker = jpNote.querySelector(".jp-note-kicker");
-      if (noteKicker) noteKicker.textContent = component.title + " / " + component.kicker;
+      if (noteKicker) noteKicker.textContent = component.title;
       if (jpNoteFrame) cancelAnimationFrame(jpNoteFrame);
       jpNoteFrame = 0;
       const rect = element.getBoundingClientRect();
