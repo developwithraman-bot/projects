@@ -388,7 +388,7 @@ themeButton.addEventListener("click",()=>setTheme(document.body.dataset.theme===
  void main(){
   vec2 uv=vUv;
   vec2 delta=vUv-uPointer;
-  float aspect=1.62;
+  float aspect=uAspect;
   delta.x*=aspect;
   float dist=length(delta);
   float radius=.235;
@@ -414,7 +414,9 @@ themeButton.addEventListener("click",()=>setTheme(document.body.dataset.theme===
   const r=host.getBoundingClientRect();
   studyRenderer.setSize(Math.max(1,r.width),Math.max(1,r.height),false);
   studyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,isCoarse?1:1.25));
-  studyCamera.left=-r.width/2;studyCamera.right=r.width/2;studyCamera.top=r.height/2;studyCamera.bottom=-r.height/2;studyCamera.updateProjectionMatrix();\n  if(studyMaterial)studyMaterial.uniforms.uAspect.value=r.width/Math.max(1,r.height);\n  if(studyMesh)studyMesh.scale.set(r.width,r.height,1);
+  studyCamera.left=-r.width/2;studyCamera.right=r.width/2;studyCamera.top=r.height/2;studyCamera.bottom=-r.height/2;studyCamera.updateProjectionMatrix();
+  if(studyMaterial)studyMaterial.uniforms.uAspect.value=r.width/Math.max(1,r.height);
+  if(studyMesh)studyMesh.scale.set(r.width,r.height,1);
   if(texture&&texture.image){
    const image=texture.image,ia=(image.naturalWidth||image.width)/(image.naturalHeight||image.height),fa=r.width/r.height;
    if(ia>fa){const repeat=fa/ia;texture.repeat.set(repeat,1);texture.offset.set((1-repeat)/2,0);}
