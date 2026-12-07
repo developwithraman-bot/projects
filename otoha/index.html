@@ -11,6 +11,9 @@
   <meta property="og:description" content="Four audio objects shaped around form, material and the experience of listening.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505' stroke='%23c98d65' stroke-opacity='.65'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='serif' font-size='43' fill='%23f4f1e9'%3E%4F%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="./storefront.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme:dark; background:#0b1016;
@@ -1106,6 +1109,151 @@
     .editorial-visual img{min-height:290px!important}
   }
 </style>
+
+  <style id="otoha-agency-flat">
+    :root{
+      color-scheme:dark;
+      --o-ink:#030303;--o-panel:#080808;--o-panel-raised:#111;
+      --o-bone:#f1f1ee;--o-muted:#9a9a98;--o-dim:#626260;
+      --o-brass:#9dc8d8;--o-line:rgba(255,255,255,.13);--o-line-strong:rgba(255,255,255,.25);
+      --accent:#9dc8d8;--accent-soft:rgba(157,200,216,.16);
+      --agency:"Agency FB","Barlow Condensed","Arial Narrow",sans-serif;
+      --body:"Barlow","Arial",sans-serif;
+    }
+    html,body,#storefront-main,.sound-lab-stage,#experience,
+    .store-section,.store-newsletter,.store-footer{background:#030303!important;color:#f1f1ee!important}
+    body,button,input,textarea,select,option,label,small,strong,em,i,b,h1,h2,h3,p,a,span,div,li,time{
+      font-family:var(--agency)!important;font-style:normal!important;writing-mode:horizontal-tb!important;
+      text-orientation:mixed!important;
+    }
+    body{font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+    p,.chapter-description,.section-heading p,.product-description,.editorial-copy p,
+    .store-newsletter p,.footer-brand p,.footer-column a,.footer-column span,
+    .checkout-terms,.cart-note,.cart-empty,.modal-head p{
+      font-family:var(--body)!important;letter-spacing:0!important;
+    }
+    button,input,textarea,select{border-radius:0!important}
+    ::selection{background:#9dc8d8;color:#030303}
+    .announcement{background:#050505!important;color:#9dc8d8!important;border-color:var(--o-line)!important;
+      text-transform:uppercase!important;letter-spacing:.13em!important;font-size:11px!important}
+    .store-header{background:#030303!important;border-color:var(--o-line)!important;box-shadow:none!important}
+    .store-logo-word,.brand-name{font-family:var(--agency)!important;font-weight:700!important;
+      letter-spacing:.19em!important;text-transform:uppercase!important}
+    .store-logo-word span,.brand-colon,.brand-ne{color:#9dc8d8!important}
+    .store-logo-mark,.brand-mark{border:1px solid rgba(157,200,216,.65)!important;color:#f1f1ee!important;
+      background:none!important;background-image:none!important;filter:none!important;animation:none!important;
+      -webkit-text-fill-color:currentColor!important;font-family:var(--agency)!important;font-size:20px!important}
+    .store-nav a,.store-actions button,.cart-trigger{font-family:var(--agency)!important;
+      font-size:13px!important;letter-spacing:.1em!important;text-transform:uppercase!important}
+    .sound-lab-stage,#experience{background:#030303!important;border-color:var(--o-line)!important}
+    #experience{perspective:none!important;isolation:isolate}
+    #particles{filter:none!important;pointer-events:none!important;mix-blend-mode:normal!important}
+    #still{filter:grayscale(1) contrast(1.12)!important}
+    .editorial-world{perspective:none!important;transform-style:flat!important;--accent:#9dc8d8!important;
+      --accent-soft:rgba(157,200,216,.16)!important;background:transparent!important}
+    .editorial-world::after{
+      content:"OTOHA";position:absolute;z-index:0;left:50%;top:49%;transform:translate(-50%,-50%);
+      color:rgba(255,255,255,.035);font:700 clamp(150px,31vw,470px)/.8 var(--agency);
+      letter-spacing:-.045em;white-space:nowrap;pointer-events:none
+    }
+    .brand-lockup,.edition,.chapter-copy,.scene-rail,.explore-controls,.archive-toggle,.particle-stat,.scroll-hint{
+      font-family:var(--agency)!important;text-transform:uppercase!important;letter-spacing:.14em!important}
+    .brand-lockup,.edition,.chapter-copy,.scene-rail,.explore-controls,.archive-toggle,.particle-stat,.scroll-hint{
+      z-index:6!important}
+    .brand-lockup{top:clamp(22px,4vh,42px)!important;left:clamp(20px,5vw,76px)!important}
+    .brand-sub{font-family:var(--agency)!important;color:#666!important;letter-spacing:.16em!important}
+    .edition{color:#8c8c8c!important;font-size:11px!important;letter-spacing:.14em!important}
+    .edition span{color:var(--accent)!important}
+    #image-world{perspective:none!important;transform-style:flat!important;will-change:auto!important}
+    #image-world::before,#image-world::after{filter:none!important;box-shadow:none!important}
+    #photo-state,#photo-incoming{filter:none!important;transform:none!important;box-shadow:none!important;will-change:opacity!important}
+    .chapter-copy{transform:none!important;filter:none!important;transform-style:flat!important;
+      text-align:left!important;left:0!important;right:auto!important;width:min(56%,640px)!important}
+    .chapter-kicker,.section-index,.product-category,.editorial-points span,
+    .checkout-field label,.particle-stat-value{color:var(--accent)!important;font-family:var(--agency)!important;
+      text-transform:uppercase!important;letter-spacing:.16em!important}
+    .chapter-jp{color:rgba(255,255,255,.58)!important;font-family:var(--agency)!important;letter-spacing:.13em!important}
+    .chapter-title{max-width:13ch!important;color:#f5f5f2!important;font:700 clamp(48px,7.2vw,104px)/.87 var(--agency)!important;
+      letter-spacing:-.025em!important;text-transform:uppercase!important;text-wrap:balance!important}
+    .type-accent{color:var(--accent)!important}
+    .chapter-description{max-width:360px!important;color:#aaa!important;font:400 13px/1.65 var(--body)!important}
+    .scene-rail button{font:600 13px/1 var(--agency)!important;letter-spacing:.12em!important;
+      color:#707070!important;border-color:transparent!important}
+    .scene-rail button[aria-current="step"]{color:var(--accent)!important;border-bottom-color:var(--accent)!important}
+    .explore-controls{top:auto!important;bottom:clamp(26px,5vh,54px)!important;right:clamp(20px,5vw,76px)!important;
+      background:transparent!important;border:0!important;box-shadow:none!important}
+    .explore-controls button,.archive-toggle,.archive-close,.archive-share{
+      border:1px solid var(--o-line)!important;background:transparent!important;color:#aaa!important;
+      font:600 11px/1 var(--agency)!important;letter-spacing:.12em!important}
+    .explore-controls .zoom-symbol,.explore-controls #recenter-view,.explore-controls #zoom-readout,
+    .tilt-toggle{display:none!important}
+    .mode-toggle{border:1px solid var(--o-line)!important}
+    .mode-toggle button[aria-pressed="true"]{background:#191919!important;color:var(--accent)!important}
+    .archive-toggle{bottom:clamp(80px,12vh,120px)!important}
+    .particle-stat{bottom:clamp(28px,5vh,54px)!important;color:#737373!important;font-size:10px!important}
+    .scroll-hint{bottom:clamp(28px,5vh,54px)!important;color:#757575!important;font-size:10px!important}
+    .archive-panel{background:#090909!important;border-color:var(--o-line-strong)!important;border-radius:0!important}
+    .archive-panel h2,.drawer-head h2,.modal-head h2{font-family:var(--agency)!important;text-transform:uppercase!important}
+    .chapter-kicker{font-size:13px!important}
+    #storefront-main{background:#030303!important}
+    .store-section{background:#030303!important}
+    .section-index{font-size:14px!important}
+    .section-heading h2,.editorial-copy h2,.store-newsletter h2{
+      font:700 clamp(44px,7vw,94px)/.9 var(--agency)!important;letter-spacing:-.025em!important;
+      text-transform:uppercase!important;color:#f2f2ef!important}
+    .section-heading p{font-size:14px!important;color:#aaa!important}
+    .filter-chip,.shop-search,.product-title,.product-price,.add-to-cart,.store-benefit strong,
+    .newsletter-form button,.footer-column strong,.drawer-head h2,.cart-trigger{
+      font-family:var(--agency)!important;text-transform:uppercase!important;letter-spacing:.1em!important}
+    .filter-chip[aria-pressed="true"]{border-color:var(--accent)!important;color:var(--accent)!important}
+    .product-grid{gap:54px 24px!important}
+    .product-card{border-color:rgba(255,255,255,.2)!important}
+    .product-image-wrap,.editorial-visual{background:#070707!important;border:1px solid rgba(255,255,255,.1)!important}
+    .product-image-wrap img,.editorial-visual img{mix-blend-mode:screen!important;filter:grayscale(1) contrast(1.14) brightness(1.05)!important}
+    .product-title{color:#f1f1ee!important;font-size:clamp(25px,3vw,39px)!important}
+    .product-price{color:#bdbdb9!important}
+    .product-description{color:#999!important}
+    .product-badge{background:#090909!important;color:var(--accent)!important;border-color:var(--o-line-strong)!important}
+    .add-to-cart,.cart-trigger{border-color:var(--o-line-strong)!important;background:transparent!important;color:#f1f1ee!important}
+    .add-to-cart:hover,.cart-trigger:hover{border-color:var(--accent)!important;color:var(--accent)!important;background:#101010!important}
+    .editorial-band,.store-benefits,.store-newsletter,.store-footer{background:#050505!important;border-color:var(--o-line)!important}
+    .editorial-band{border-top:1px solid var(--o-line)!important;border-bottom:1px solid var(--o-line)!important}
+    .store-benefit strong{color:#eee!important}
+    .store-benefit span,.footer-column a,.footer-column span{color:#999!important}
+    .store-newsletter h2{font-size:clamp(40px,5vw,70px)!important}
+    .newsletter-form{border-color:var(--o-line-strong)!important}
+    .newsletter-form input{font-family:var(--body)!important;background:transparent!important;color:#eee!important}
+    .newsletter-form button,.footer-column strong{color:var(--accent)!important}
+    .store-footer{background:#020202!important}
+    .cart-drawer,.store-modal{background:#080808!important;border-color:var(--o-line-strong)!important;border-radius:0!important}
+    .cart-line img{background:#111!important;filter:grayscale(1)!important}
+    .cart-line small,.checkout-field label{color:var(--accent)!important}
+    .drawer-checkout,.checkout-submit{background:#e8e8e5!important;color:#080808!important;border-color:#e8e8e5!important;
+      font-family:var(--agency)!important;font-weight:700!important;letter-spacing:.11em!important;text-transform:uppercase!important}
+    .checkout-field input,.checkout-field textarea{background:#050505!important;color:#f1f1ee!important;
+      border-color:var(--o-line-strong)!important;font-family:var(--body)!important}
+    .store-toast{background:#101010!important;border-color:var(--o-line-strong)!important}
+    @media(max-width:760px){
+      .editorial-world::after{font-size:42vw!important;top:44%!important}
+      #image-world{width:98vw!important;max-width:98vw!important}
+      .chapter-copy{left:0!important;right:auto!important;top:auto!important;bottom:-42%!important;width:88%!important;text-align:left!important}
+      .chapter-title{font-size:clamp(43px,12vw,68px)!important;max-width:12ch!important;line-height:.9!important}
+      .chapter-description{font-size:12px!important;max-width:300px!important}
+      .edition{font-size:8px!important}
+      .explore-controls{bottom:calc(20px + env(safe-area-inset-bottom))!important;right:18px!important}
+      .scene-rail{bottom:calc(18px + env(safe-area-inset-bottom))!important;right:18px!important}
+      .particle-stat,.scroll-hint{display:none!important}
+      .archive-toggle{bottom:calc(64px + env(safe-area-inset-bottom))!important;right:18px!important}
+      .product-grid{gap:34px 12px!important}
+      .product-title{font-size:clamp(17px,4.7vw,24px)!important}
+      .section-heading h2{font-size:clamp(43px,12vw,66px)!important}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .brand-mark,.editorial-world::after{animation:none!important}
+      #image-world,#photo-state,#photo-incoming,.chapter-copy{transition:none!important;will-change:auto!important}
+    }
+  </style>
+
 </head>
 <body>
   <div id="custom-cursor" aria-hidden="true"><span class="cursor-orbit"></span><span class="cursor-core"></span></div>
@@ -1130,7 +1278,7 @@
         <div class="chapter-copy" data-chapter="0">
           <div class="chapter-kicker">01 / TRUE WIRELESS</div>
           <div class="chapter-jp">NAMI / POCKET FORM / DAILY LISTENING</div>
-          <div class="chapter-title">Small form. Full presence.</div>
+          <div class="chapter-title">SMALL FORM. <span class="type-accent">FULL PRESENCE.</span></div>
           <div class="chapter-description">A pocket-sized listening companion shaped for movement, with a bold silhouette and sound that travels easily.</div>
         </div>
         <div class="world-kanji" data-chapter="0">WIRELESS SOUND<br>MADE PERSONAL</div>
@@ -1141,7 +1289,7 @@
         <div class="chapter-copy" data-chapter="1">
           <div class="chapter-kicker">02 / OVER-EAR</div>
           <div class="chapter-jp">KUMO / OVER-EAR FORM / DEEP LISTENING</div>
-          <div class="chapter-title">Find your own quiet.</div>
+          <div class="chapter-title">FIND YOUR <span class="type-accent">OWN QUIET.</span></div>
           <div class="chapter-description">A considered over-ear form that draws the outside world back and brings the music closer.</div>
         </div>
         <div class="world-kanji" data-chapter="1">IMMERSIVE SOUND<br>WITHOUT DISTRACTION</div>
@@ -1152,7 +1300,7 @@
         <div class="chapter-copy" data-chapter="2">
           <div class="chapter-kicker">03 / WIRED MONITOR</div>
           <div class="chapter-jp">SEN / DIRECT CONNECTION / DETAIL</div>
-          <div class="chapter-title">Every detail, in its place.</div>
+          <div class="chapter-title">EVERY DETAIL, <span class="type-accent">IN ITS PLACE.</span></div>
           <div class="chapter-description">A direct connection to the recording, shaped around clarity, separation and the craft of listening.</div>
         </div>
         <div class="world-kanji" data-chapter="2">DETAIL IN EVERY<br>NOTE YOU HEAR</div>
@@ -1163,7 +1311,7 @@
         <div class="chapter-copy" data-chapter="3">
           <div class="chapter-kicker">04 / PORTABLE SOUND</div>
           <div class="chapter-jp">OTO / PORTABLE FORM / SHARED SOUND</div>
-          <div class="chapter-title">Sound made to travel.</div>
+          <div class="chapter-title">SOUND MADE <span class="type-accent">TO TRAVEL.</span></div>
           <div class="chapter-description">A compact speaker turns a room, a table or an open afternoon into a shared listening space.</div>
         </div>
         <div class="world-kanji" data-chapter="3">TAKE GOOD SOUND<br>WITH YOU</div>
@@ -1428,46 +1576,24 @@
             vec4 color = mix(fromColor, toColor, imageBlend);
 
             float luminance = dot(color.rgb, vec3(0.2126, 0.7152, 0.0722));
-            float depthShape = (luminance - 0.42) * 0.18;
-            float organicDepth = sin(uv.x * 9.0 + uTime * 0.12) * cos(uv.y * 7.0 - uTime * 0.1) * 0.016;
-            vec3 basePosition = vec3((uv.x - 0.5) * 3.05, (uv.y - 0.5) * 1.83, depthShape + organicDepth);
-
-            // Each image owns a different silhouette and depth contour. Blend the
-            // masks during handoff so the outgoing edge cannot ghost into the next.
-            float fromMask = imageSilhouette(uv, uFrom + 1.0);
-            float toMask = imageSilhouette(uv, uTo + 1.0);
-            float galaxyMask = mix(fromMask, toMask, imageBlend);
-            float galaxyAngle = atan((uv.y - 0.5), (uv.x - 0.5));
-            float galaxyRadius = length((uv - 0.5) * vec2(1.8, 1.0));
-            // Morph the depth structure with the image blend; never snap the
-            // spiral frequency to the incoming image at the start of a handoff.
-            float armFrequency = mix(2.0 + uFrom, 2.0 + uTo, imageBlend);
-            float armWave = sin(galaxyAngle * armFrequency - galaxyRadius * 8.0 + uTime * 0.045);
-            float arm = pow(max(0.0, armWave), 7.0) * (0.35 + 0.65 * galaxyMask);
-            float spiralBend = arm * smoothstep(0.12, 0.9, galaxyRadius);
-            basePosition.xy += vec2(cos(galaxyAngle + 1.1), sin(galaxyAngle + 1.1)) * spiralBend * 0.065;
-            basePosition.z += arm * 0.11;
+            // Flat image-space composition: no luminance displacement, spiral
+            // contour, perspective depth or Z-axis motion.
+            vec3 basePosition = vec3((uv.x - 0.5) * 3.05, (uv.y - 0.5) * 1.83, 0.0);
+            float galaxyMask = 1.0;
+            float arm = 0.0;
 
             // Zoom around the cursor's selected image coordinate without pulling
             // that point toward viewport centre. This preserves the original framing
             // while keeping the camera movement aligned to the cursor.
-            float zoomLevel = clamp(uZoom * uGestureZoom, 1.0, 3.6);
+            float zoomLevel = 1.0; // Fixed framing; no depth zoom or parallax.
             vec3 focusPosition = vec3((uFocusX - 0.5) * 3.05, (uFocusY - 0.5) * 1.83, 0.0);
             vec3 zoomPosition = basePosition * zoomLevel
               - focusPosition * (zoomLevel - 1.0);
 
-            // Each incoming image first exists as a compact portal centred at the
-            // actual screen-space cursor, then unfolds into the focused image-space.
-            vec3 cursorAnchor = vec3(uCursorX, uCursorY, 0.0);
-            vec3 portalSeed = cursorAnchor + basePosition * 0.22;
-            // The incoming image inherits the same live camera transform as
-            // the outgoing image. Keeping zoomPosition on both sides of the
-            // texture blend prevents the zoom-out from disappearing at uProgress=1.
-            vec3 portalOpen = zoomPosition;
-            float portalProgress = mix(uPortal, 1.0, uSolidMode);
-            vec3 destination = mix(portalSeed, portalOpen, smoothstep(0.0, 1.0, portalProgress));
+            // Chapter changes now dissolve and re-form in one flat image plane.
+            vec3 destination = zoomPosition;
             vec2 randomDirection = hash22(uv + 0.37) - 0.5;
-            vec3 cloud = vec3(randomDirection * vec2(2.05, 1.2), (hash21(uv + 8.4) - 0.5) * 1.45);
+            vec3 cloud = vec3(randomDirection * vec2(1.55, 0.92), 0.0);
 
             // The particle positions follow the exact same handoff curve.
             // Scatter is a restrained pulse, not an independently animated state.
@@ -1481,29 +1607,8 @@
             // the live image graph. The cursor field only exists during that morph.
             // The cursor field is expensive per point. Only evaluate its
             // projection/ripple field while a pointer is actually nearby.
-            if (uPointerPresence > 0.001) {
-              vec4 cursorProjection = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-              vec2 screenDelta = cursorProjection.xy / cursorProjection.w - vec2(uPointerX, uPointerY);
-              vec2 metricDelta = vec2(screenDelta.x * uAspect, screenDelta.y);
-              float rippleDistance = length(metricDelta);
-              vec2 rippleDirection = rippleDistance > 0.0001
-                ? metricDelta / rippleDistance
-                : vec2(0.0);
-
-              // Original single circular cursor ripple — no velocity shaping or directional trail.
-              // Soft radial falloff keeps the particle response smooth at the circle's edge.
-              float influence = exp(-rippleDistance * rippleDistance * 39.0) * particleMorph;
-              float radialWave = sin(rippleDistance * 31.0 - uTime * 2.35);
-              float ripple = influence * radialWave * 0.038;
-              float pressure = influence * 0.012;
-
-              position.xy += vec2(rippleDirection.x / uAspect, rippleDirection.y) * (ripple + pressure);
-              position.z += influence * 0.022 + ripple * 0.55;
-            }
-
-            position.z += sin(uTime * 0.32 + hash21(uv) * 6.2831) * 0.036 * particleMorph;
-            position.z += sin(uv.x * 18.0 + uTime * 0.22) * cos(uv.y * 13.0) * 0.024 * particleMorph;
-            position.z += arm * 0.065 * particleMorph;
+            // Pointer field, ripples and Z-axis particle displacement are disabled.
+            position.z = 0.0;
 
             float graphBreath = sin(particleMorph * 3.14159265);
             position += cloud * graphBreath * 0.42;
@@ -1529,7 +1634,7 @@
 
             vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
             gl_Position = projectionMatrix * mvPosition;
-            float perspectiveSize = 6.15 / max(1.0, -mvPosition.z);
+            float perspectiveSize = 1.0;
             gl_PointSize = uPointSize * (0.82 + hash21(uv) * 0.52)
               * mix(0.72, 1.0, sqrt(max(0.001, particleMorph))) * perspectiveSize;
           }
@@ -2071,63 +2176,22 @@
           const velocityEase = 1.0 - Math.exp(-6.0 * frameDelta);
           pointer.smoothVelocityX += (pointer.velocityX - pointer.smoothVelocityX) * velocityEase;
           pointer.smoothVelocityY += (pointer.velocityY - pointer.smoothVelocityY) * velocityEase;
-          // Subtle cursor-led parallax: the image only leans a little toward the
-          // cursor's intent. It never locks its centre to the cursor.
-          // After the pointer rests, this small offset eases back to neutral.
-          const viewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
-          const viewWidth = viewHeight * camera.aspect;
-          const interactionAge = performance.now() / 1000 - pointer.lastInteraction;
-          const pointerPresenceTarget = pointer.dragging || pointer.overCanvas ? 1 : 0;
-          uniforms.uPointerPresence.value = damp(uniforms.uPointerPresence.value, pointerPresenceTarget, 8.5, frameDelta);
-          const idleReturn = THREE.MathUtils.smoothstep(interactionAge, 0.85, 2.15);
-          // During a drag, the pointer is only the hand input. Do not also
-          // apply cursor-follow translation or the artwork appears to recenter.
-          const frameFollow = pointer.dragging ? 0.0 : (pointer.overCanvas ? 1.0 - idleReturn : 0.0);
-          const baseZoom = Math.max(1, uniforms.uZoom.value);
-          const gestureEase = 1.0 - Math.exp(-6.2 * frameDelta);
-          gestureZoom.value += (gestureZoom.target - gestureZoom.value) * gestureEase;
-          uniforms.uGestureZoom.value = gestureZoom.value;
-          const zoomNow = effectiveZoom();
-          // Keep native vertical gestures available for chapter travel. Horizontal
-          // drags pan the artwork; two-finger gestures control magnification.
-          const zoomPan = panActive ? 1 : THREE.MathUtils.smoothstep(zoomNow, 1.02, 1.2);
-          // Preserve the user's chosen inspection position at every zoom level.
-          // Extra travel beyond the image bounds reveals the black void around it.
-          const maxPanX = Math.max(0, (3.05 * motion.scale * zoomNow - viewWidth) * 0.5) + viewWidth * 0.42;
-          const maxPanY = Math.max(0, (1.83 * motion.scale * zoomNow - viewHeight) * 0.5) + viewHeight * 0.42;
-          pointer.panX = THREE.MathUtils.clamp(pointer.panX, -maxPanX, maxPanX);
-          pointer.panY = THREE.MathUtils.clamp(pointer.panY, -maxPanY, maxPanY);
+          // Fixed orthographic-feeling composition: no cursor follow, drag pan,
+          // device tilt, rotation, perspective or depth offsets.
+          particles.position.set(0, 0, 0);
+          particles.rotation.set(0, 0, 0);
+          particles.scale.setScalar(motion.scale);
 
-          const cursorVelocityX = pointer.dragging ? 0 : pointer.smoothVelocityX;
-          const cursorVelocityY = pointer.dragging ? 0 : pointer.smoothVelocityY;
-          const sensorTranslationGain = isMobile ? 0.56 : 0.44;
-          const frameTargetX = pointer.x * viewWidth * 0.035 * frameFollow
-            - cursorVelocityX * viewWidth * 0.0035
-            + pointer.panX * zoomPan + motion.travelX * viewWidth + sensorTilt.y * viewWidth * sensorTranslationGain;
-          const frameTargetY = pointer.y * viewHeight * 0.035 * frameFollow
-            + cursorVelocityY * viewHeight * 0.0035
-            + pointer.panY * zoomPan + motion.travelY * viewHeight - sensorTilt.x * viewHeight * sensorTranslationGain;
-          const frameRate = pointer.dragging ? 6.8 : (frameFollow > 0.02 ? 2.15 : (sensorTilt.enabled && isMobile ? 3.2 : 1.35));
-          const frameEase = 1.0 - Math.exp(-frameRate * frameDelta);
-          particles.position.x += (frameTargetX - particles.position.x) * frameEase;
-          particles.position.y += (frameTargetY - particles.position.y) * frameEase;
-
-          // Eye-follow perspective: the artwork gently turns toward the pointer,
-          // like a physical plane staying aligned with the viewer's changing angle.
-          // Translation and rotation share the same direction; neither is cursor-locked.
-          const cursorPresence = pointer.overCanvas ? 1.0 : 0.0;
-          const cursorTiltLimit = isMobile ? 0.018 : 0.035;
-          const cursorTiltY = THREE.MathUtils.clamp(pointer.x * cursorTiltLimit * cursorPresence, -cursorTiltLimit, cursorTiltLimit);
-          const cursorTiltX = THREE.MathUtils.clamp(pointer.y * cursorTiltLimit * cursorPresence, -cursorTiltLimit, cursorTiltLimit);
-          const sensorEase = 1.0 - Math.exp(-7.2 * frameDelta);
-          sensorTilt.x += (sensorTilt.targetX - sensorTilt.x) * sensorEase;
-          sensorTilt.y += (sensorTilt.targetY - sensorTilt.y) * sensorEase;
-          const transformEase = 1.0 - Math.exp(-2.9 * frameDelta);
-          const tiltEase = 1.0 - Math.exp(-(isMobile ? 4.6 : 2.9) * frameDelta);
-          particles.rotation.x += (motion.tiltX + sensorTilt.x + cursorTiltX - particles.rotation.x) * tiltEase;
-          particles.rotation.y += (motion.tiltY + sensorTilt.y + cursorTiltY - particles.rotation.y) * tiltEase;
-          particles.rotation.z += (motion.roll - particles.rotation.z) * transformEase;
-          particles.scale.setScalar(particles.scale.x + (motion.scale - particles.scale.x) * transformEase);
+          const worldViewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
+          const worldViewWidth = worldViewHeight * camera.aspect;
+          const pixelsPerWorldX = window.innerWidth / worldViewWidth;
+          const pixelsPerWorldY = window.innerHeight / worldViewHeight;
+          const imageOrigin = "50% 50%";
+          if (imageOrigin !== lastImageTransformOrigin) {
+            imageWorld.style.transformOrigin = imageOrigin;
+            lastImageTransformOrigin = imageOrigin;
+          }
+          imageWorld.style.transform = "translate3d(0,0,0) scale(1)";
 
           // The editorial layer is a second view of the same image plane.
           // It inherits the particle plane's position, tilt, scale and shader zoom,
@@ -2277,10 +2341,10 @@
           const chapterNumber = document.querySelector("#chapter-number");
           const progressFill = document.querySelector("#chapter-progress-fill");
           const chapterPaletteColors = [
-            new THREE.Color("#91a8bd"),
-            new THREE.Color("#d5a06b"),
-            new THREE.Color("#e0784d"),
-            new THREE.Color("#aebdca")
+            new THREE.Color("#9dc8d8"),
+            new THREE.Color("#c6ad8a"),
+            new THREE.Color("#c77e73"),
+            new THREE.Color("#a4b9a8")
           ];
           const mixedChapterColor = new THREE.Color();
           const editorialWorldElement = document.querySelector(".editorial-world");
@@ -2570,20 +2634,12 @@
 
             // Explore the current image. Reversing this portion zooms back out
             // to the complete current image, not to the opening image.
-            sequence.to(uniforms.uZoom, {
-              value: chapterZoom,
-              duration: zoomInDuration,
-              ease: "sine.inOut"
-            }, index === 0 ? chapterAt + 0.08 : chapterAt);
+
 
             // Begin the return just after the image reaches its zoomed pose.
             // This camera move continues across the portal and finishes only
             // after the incoming image is fully established.
-            sequence.to(uniforms.uZoom, {
-              value: 1,
-              duration: zoomOutDuration,
-              ease: "sine.inOut"
-            }, zoomOutAt);
+
 
             // Artwork retains its subtle spatial route; editorial copy stays
             // anchored and cross-fades independently without flying across the frame.
@@ -2608,7 +2664,7 @@
             sequence.set(uniforms.uFrom, { value: index }, portalAt);
             sequence.set(uniforms.uTo, { value: index + 1 }, portalAt);
             sequence.set(uniforms.uProgress, { value: 0 }, portalAt);
-            sequence.set(uniforms.uPortal, { value: 0 }, portalAt);
+            sequence.set(uniforms.uPortal, { value: 1 }, portalAt);
 
             // Phase one: resolve the incoming image into a compact formation
             // whose centre is the live cursor position. Keep the cursor itself
@@ -2621,11 +2677,7 @@
 
             // Phase two: after the new image has gathered beneath the cursor,
             // unfold it outward from that exact point into its full frame.
-            sequence.to(uniforms.uPortal, {
-              value: 1,
-              duration: 5.7,
-              ease: "sine.inOut"
-            }, portalAt + 0.78);
+
 
             // The new image now owns the scene at its own full-frame scale.
             // This reset is hidden inside the portal handoff and is reversible.
@@ -2640,18 +2692,10 @@
           // The final chapter has a deliberate local exit: scroll back to its
           // complete image before leaving the pinned world.
           const finalChapterAt = 3 * chapterDuration;
-          sequence.to(uniforms.uZoom, {
-            value: chapterZoom,
-            duration: zoomInDuration,
-            ease: "sine.inOut"
-          }, finalChapterAt);
+
 
           const finalZoomOutAt = finalChapterAt + chapterDuration - zoomOutDuration;
-          sequence.to(uniforms.uZoom, {
-            value: 1,
-            duration: zoomOutDuration,
-            ease: "sine.inOut"
-          }, finalZoomOutAt);
+
 
           // Let the final camera pose settle over the same slow return rather
           // than snapping the tilt independently from the zoom.
