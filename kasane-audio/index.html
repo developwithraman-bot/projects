@@ -1757,9 +1757,9 @@
         }
         const clock = new THREE.Clock();
         const touchPointers = new Map();
-        const renderModeState = { blend: 0 };
-        let renderModeTarget = 0;
-        let renderMode = "particles";
+        const renderModeState = { blend: 1 };
+        let renderModeTarget = 1;
+        let renderMode = "solid";
         const particleModeButton = document.querySelector("#mode-particles");
         const solidModeButton = document.querySelector("#mode-solid");
         function setRenderMode(mode) {
@@ -1771,6 +1771,9 @@
           solidModeButton.setAttribute("aria-pressed", String(nextMode === "solid"));
           startRenderLoop();
         }
+        document.body.dataset.renderMode = "solid";
+        particleModeButton.setAttribute("aria-pressed", "false");
+        solidModeButton.setAttribute("aria-pressed", "true");
         particleModeButton.addEventListener("click", () => setRenderMode("particles"));
         solidModeButton.addEventListener("click", () => setRenderMode("solid"));
         let pinchStart = null;
@@ -2328,32 +2331,36 @@
           document.querySelector("#zoom-in").addEventListener("click", () => setZoomBy(0.35));
           document.querySelector("#zoom-out").addEventListener("click", () => setZoomBy(-0.35));
           function recenterArtwork() {
+            // Recenter only the user's inspection transform. The chapter zoom is
+            // owned by the scroll timeline and must never be counter-animated here.
+            gsap.killTweensOf(gestureZoom);
+            gsap.killTweensOf(pointer, "panX,panY");
             pointer.dragging = false;
             panActive = false;
-            // Neutralize both the gesture zoom and any chapter camera zoom.
-            // The gesture factor eases toward the reciprocal base zoom so the
-            // combined shader zoom returns to exactly 1 without fighting ScrollTrigger.
-            const baseZoom = Math.max(1, uniforms.uZoom.value);
-            const fullFrameGestureZoom = 1 / baseZoom;
-            // Ease the zoom target itself as well as the renderer's damped value.
-            // This makes recenter visibly travel back to 1.0× instead of only
-            // changing the pan position or snapping the zoom readout.
-            gsap.to(gestureZoom, {
-              target:fullFrameGestureZoom, duration:1.55, ease:"power2.inOut",
-              overwrite:true,
-              onUpdate:() => { updateZoomReadout(); startRenderLoop(); }
-            });
+            pinchStart = null;
             pointer.smoothVelocityX = 0;
             pointer.smoothVelocityY = 0;
             pointer.velocityX = 0;
             pointer.velocityY = 0;
-            pointer.overCanvas = true;
+            pointer.panX = 0;
+            pointer.panY = 0;
+            gestureZoom.value = 1;
+            gestureZoom.target = 1;
+            pointer.worldX = 0;
+            pointer.worldY = 0;
+            pointer.localPositionDirty = false;
+            pointer.overCanvas = false;
             pointer.lastInteraction = performance.now() / 1000;
             zoomFocusTargetX = 0.5;
             zoomFocusTargetY = 0.5;
-            gsap.to(pointer, { panX:0, panY:0, duration:1.6, ease:"power2.inOut", overwrite:true });
+            uniforms.uFocusX.value = 0.5;
+            uniforms.uFocusY.value = 0.5;
+            zoomFocusActive = true;
+            uniforms.uCursorX.value = 0;
+            uniforms.uCursorY.value = 0;
             document.body.classList.remove("image-dragging");
             updateZoomReadout();
+            persistExperienceState(true);
             startRenderLoop();
           }
           document.querySelector("#recenter-view").addEventListener("click", recenterArtwork);
