@@ -85,8 +85,12 @@ const server = http.createServer((req, res) => {
       // desktop stability heuristic so the test models a real direct tap.
       await jpLine.click({ force:true });
       await page.waitForFunction(() => document.querySelector("#jp-note-popover")?.dataset.open === "true", { timeout:1200 });
-      const driverNote = (await page.locator("#jp-note-meaning").textContent()).trim();
-      assert.ok(driverNote.includes("The driver converts an electrical signal into movement") && driverNote.includes("MODEL DATA"), device.name + ": Japanese text click did not reveal the driver component note");
+      const driverNoteTitle = (await page.locator("#jp-note-title").textContent()).trim();
+      const driverNoteDescription = (await page.locator("#jp-note-description").textContent()).trim();
+      const driverNoteIndex = (await page.locator("#jp-note-spec").textContent()).trim();
+      assert.equal(driverNoteTitle, "The Quiet Between", device.name + ": Japanese text click did not reveal the first visual-study note");
+      assert.ok(driverNoteDescription.includes("A study in stillness"), device.name + ": archive note description is missing");
+      assert.equal(driverNoteIndex, "01 / BLUE STUDY", device.name + ": archive note index is incorrect");
       const noteMotion = await page.locator("#jp-note-popover").evaluate(el => ({
         opacity:getComputedStyle(el).transitionDuration,
         animation:getComputedStyle(el).animationName,
@@ -107,39 +111,23 @@ const server = http.createServer((req, res) => {
       assert.equal(await page.locator("#jp-note-popover").getAttribute("aria-hidden"), "false", device.name + ": Japanese note should reopen on the next click");
       if (!device.isMobile) {
         await page.locator("#experience").click({ position:{x:8,y:8} });
-        const componentTargets = [
-          [".chapter-copy[data-chapter='0'] .chapter-jp","Driver unit"],
-          [".world-kanji[data-chapter='0']","Diaphragm"],
-          [".world-whisper[data-chapter='0'] strong","Magnet and voice coil"],
-          [".world-poem[data-chapter='0']","Acoustic tuning"],
-          [".chapter-copy[data-chapter='1'] .chapter-jp","Acoustic chamber"],
-          [".world-kanji[data-chapter='1']","Resonance control"],
-          [".world-whisper[data-chapter='1'] strong","Pressure vent"],
-          [".world-poem[data-chapter='1']","Sound nozzle"],
-          [".chapter-copy[data-chapter='2'] .chapter-jp","Ergonomic fit"],
-          [".world-kanji[data-chapter='2']","Ear tips"],
-          [".world-whisper[data-chapter='2'] strong","Acoustic seal"],
-          [".world-poem[data-chapter='2']","Wearing pressure"],
-          [".chapter-copy[data-chapter='3'] .chapter-jp","Outer housing"],
-          [".world-kanji[data-chapter='3']","Electrical contacts"],
-          [".world-whisper[data-chapter='3'] strong","Controls and microphones"],
-          [".world-poem[data-chapter='3']","Materials and finish"]
+        const archiveTargets = [
+          [".chapter-copy[data-chapter='0'] .chapter-jp","The Quiet Between","A study in stillness"],
+          [".chapter-copy[data-chapter='1'] .chapter-jp","A Memory of Summer","An amber recollection"],
+          [".chapter-copy[data-chapter='2'] .chapter-jp","The Unfamiliar Path","A vivid passage"],
+          [".chapter-copy[data-chapter='3'] .chapter-jp","A Form in Quiet Motion","A sculptural form"]
         ];
-        const componentSignatures = [];
-        for (const [selector, expectedTitle] of componentTargets) {
+        const archiveSignatures = [];
+        for (const [selector, expectedTitle, expectedDescription] of archiveTargets) {
           await page.locator(selector).evaluate(element => element.click());
-          try {
-            await page.waitForFunction((expected) => document.querySelector("#jp-note-title")?.textContent.trim().endsWith(expected), expectedTitle, {timeout:1800});
-          } catch {
-            const actual = (await page.locator("#jp-note-title").textContent()).trim();
-            throw new Error(device.name + ": " + selector + " opened [" + actual + "] instead of [" + expectedTitle + "]");
-          }
+          await page.waitForFunction((expected) => document.querySelector("#jp-note-title")?.textContent.trim() === expected, expectedTitle, {timeout:1800});
           const title = (await page.locator("#jp-note-title").textContent()).trim();
-          const meaning = (await page.locator("#jp-note-meaning").textContent()).trim();
-          componentSignatures.push(title + "|" + meaning);
-          assert.equal(await page.locator("#jp-note-popover").count(), 1, device.name + ": component click created a duplicate popup");
+          const description = (await page.locator("#jp-note-description").textContent()).trim();
+          archiveSignatures.push(title + "|" + description);
+          assert.ok(description.includes(expectedDescription), device.name + ": " + selector + " opened the wrong archive description");
+          assert.equal(await page.locator("#jp-note-popover").count(), 1, device.name + ": archive click created a duplicate popup");
         }
-        assert.equal(new Set(componentSignatures).size, 16, device.name + ": each Japanese component label must open unique content");
+        assert.equal(new Set(archiveSignatures).size, 4, device.name + ": each visual study must open its own archive note");
       }
       await page.locator("#experience").click({ position:{x:8,y:8} });
       assert.equal(await page.locator("#jp-note-popover").getAttribute("aria-hidden"), "true", device.name + ": language note did not dismiss on outside click");
