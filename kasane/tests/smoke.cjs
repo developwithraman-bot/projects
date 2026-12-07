@@ -43,7 +43,7 @@ assert.match(html, /renderModeState\.blend = damp\(renderModeState\.blend, rende
 assert.ok(html.includes("Math.abs(renderModeState.blend - renderModeTarget) < 0.0005"));
 assert.ok(html.includes("const modeTransitioning = Math.abs(renderModeState.blend - renderModeTarget) > 0.0005"));
 assert.ok(html.includes('renderMode === "particles" || modeTransitioning || uniforms.uProgress.value > 0.001'));
-assert.ok(html.includes("04 / SIGNATURE DETAILS"), "Final chapter copy must identify the fourth product chapter");
+assert.ok(html.includes("04 / ORBITAL STUDY"), "Final chapter copy must identify the fourth visual study");
 assert.match(html, /Designed to feel complete/);
 assert.match(html, /escultura-orbital-v20261005/);
 assert.match(html, /id="particle-stat"/, "Particle field count should have a dedicated display");
