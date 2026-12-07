@@ -1,0 +1,4 @@
+name = "kasane-audio"
+compatibility_date = "2026-12-07"
+
+# The Worker serves the versioned source from the projects repository.
