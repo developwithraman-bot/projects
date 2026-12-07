@@ -2,25 +2,25 @@
 
 Live: https://obscura.ramans.workers.dev
 
-## Three-part experience
+## Experience
 1. **The Reel** — the original four-frame 3D photographic reel.
-2. **The Warp Text** — the original `/media/03.webp` specimen and Three.js refraction lens, with expressive warped typography.
-3. **The Portal** — two selectable studies. Hover, focus or tap a study to select it, then scroll to move the complete study platform forward in 3D. The portal transitions into one of two distinct Three.js environments.
+2. **The Warp Text** — restored interactive optical refraction, animated displacement typography and a moving lens.
+3. **The Portal** — two independent image studies. Hover or focus either study to select its world, then scroll to zoom the complete study platform forward in perspective and pass through the selected image into a real 3D environment.
 
-## Two worlds
-- **The Archive** — a deep architectural passage with repeating structural frames, columns, suspended blocks, a floor grid and layered image planes.
-- **The Orbit** — a separate orbital environment with rings, floating polyhedra, spheres and a distinct image plane.
+## Spatial studies
+- **The Archive** — a spiral photographic threshold leading into nested circular frames, suspended concrete forms, a deep floor plane and spatial dust.
+- **The Passage** — a colonnade threshold leading into repeating pillars, crossbeams, suspended panels and a receding floor grid.
 
-The entire portal platform (both images, framing, text, labels and composition) advances in perspective as one unit. After the threshold, the camera travels through the selected 3D environment. Pointer movement subtly shifts the camera. The scene renders only while the portal is visible.
+The full HTML platform moves as one 3D composition while a shared Three.js camera dolly travels through the selected environment along the Z axis. Spatial labels occupy separate CSS 3D depths. Pointer movement adds restrained camera parallax.
 
 ## Implementation
-- Three.js 0.180.0 for the reel, refraction specimen and two portal environments.
-- GSAP 3.14.2 + ScrollTrigger for pinned, scroll-scrubbed platform zoom and camera travel.
-- Two separate monochrome Unsplash photographs served through the Worker media proxy.
-- Reduced-motion mode keeps the two studies accessible without scroll zoom.
-- Mobile uses reduced pixel ratio, lower antialiasing cost and smaller parallax.
+- Three.js 0.180.0 for the reel, refraction study and both portal environments.
+- GSAP 3.14.2 + ScrollTrigger for full-platform perspective zoom and scroll-scrubbed camera travel.
+- One portal WebGL renderer; scene groups switch on hover, focus or tap.
+- Two separate monochrome photographs served through the Worker media proxy.
+- Visibility-aware rendering, reduced pixel ratio on touch devices and reduced-motion fallback.
 
 ## Files
 - `index.html` — experience markup, styles and interaction logic
-- `worker.js` — embedded HTML, media proxy and cache headers
+- `worker.js` — embedded HTML, image proxy and cache headers
 - `wrangler.toml` — Worker configuration
