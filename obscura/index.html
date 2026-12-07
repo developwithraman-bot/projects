@@ -725,7 +725,7 @@ document.addEventListener("visibilitychange",()=>{
  let sx=0,sy=0,downX=0,downY=0,pointerDown=false,artworks=[];
  let focusActive=false,focusRig=null,focusTween=null,focusedWorkIndex=-1,focusedArtwork=null,focusTiltTween=null,focusFrameTiltTween=null;
  let galleryTheme=document.body.dataset.theme==="light"?"light":"dark";
- let runwayMaterials=null,runwaySpotlights=[],galleryFrameMaterials=[];
+ let runwayMaterials=null,runwaySpotlights=[],galleryFrameMaterials=[],firstArtwork=null;
  let lookTarget=new THREE.Vector3(0,0,-7),targetPosition=new THREE.Vector3();
  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
  const galleryStageTop=stage.querySelector(".gallery-top"),galleryStageBottom=stage.querySelector(".gallery-bottom"),vignette=stage.querySelector(".gallery-vignette");
@@ -762,19 +762,21 @@ document.addEventListener("visibilitychange",()=>{
   const z=firstArtworkZ-index*artSpacing,layout=artworkLayouts[index%artworkLayouts.length];
   const side=index%2===0?-1:1,rotation=side<0?Math.PI/2:-Math.PI/2;
   const width=layout.width,height=layout.height,y=layout.y;
+  const revealFirst=index===0;
   const material=new THREE.MeshStandardMaterial({
    map:source,color:0xffffff,roughness:.92,metalness:0,
+   transparent:revealFirst,opacity:revealFirst?0:1,
    emissive:galleryTheme==="light"?0x000000:0x090909,emissiveMap:source,
    emissiveIntensity:galleryTheme==="light"?.025:.13,side:THREE.DoubleSide
   });
-  const frameMaterial=new THREE.MeshStandardMaterial({color:galleryTheme==="light"?0xbab7b0:0x101010,roughness:.62,metalness:.12});
+  const frameMaterial=new THREE.MeshStandardMaterial({color:galleryTheme==="light"?0xbab7b0:0x101010,roughness:.62,metalness:.12,transparent:revealFirst,opacity:revealFirst?0:1});
   galleryFrameMaterials.push(frameMaterial);
   const frame=new THREE.Mesh(new THREE.BoxGeometry(width+.28,height+.3,.12),frameMaterial);
   frame.position.set(side*frameX,y,z);frame.rotation.set(0,rotation+layout.yaw,layout.tilt);scene.add(frame);
   const picture=new THREE.Mesh(new THREE.PlaneGeometry(width,height),material);
   picture.position.set(side*pictureX,y,z+.075);picture.rotation.set(0,rotation+layout.yaw,layout.tilt);
   picture.userData.workIndex=index;picture.userData.artWidth=width;picture.userData.artHeight=height;picture.userData.gallerySide=side;picture.userData.baseTilt=layout.tilt;picture.userData.frame=frame;
-  scene.add(picture);artworks.push(picture);
+  scene.add(picture);artworks.push(picture);if(revealFirst)firstArtwork=picture;
   addSpot(side,z,layout.width>5?1260:1160);
  }
 
@@ -820,8 +822,9 @@ document.addEventListener("visibilitychange",()=>{
  }
 
  function updateCaption(){
-  const index=progress<.88
-   ?Math.min(sideWorkCount-1,Math.floor(clamp(progress/.88,0,.999999)*sideWorkCount))
+  const travel=clamp((progress-.34)/(.88-.34),0,1);
+  const index=travel<1
+   ?Math.min(sideWorkCount-1,Math.floor(clamp(travel,0,.999999)*sideWorkCount))
    :sideWorkCount;
   if(index===lastCaption)return;lastCaption=index;
   const item=works[index],total=String(works.length).padStart(2,"0");
@@ -830,7 +833,7 @@ document.addEventListener("visibilitychange",()=>{
 
  function update(dt=1/60){
   if(!camera)return;
-  const travel=clamp(progress/.88,0,1);
+  const travel=clamp((progress-.34)/(.88-.34),0,1);
   const imageZ=firstArtworkZ-travel*(sideWorkCount-1)*artSpacing;
   const finalRaw=clamp((progress-.88)/.12,0,1),finalProgress=finalRaw*finalRaw*(3-2*finalRaw);
   const desiredZ=lerp(imageZ+6.8,finalArtworkZ+8.9,finalProgress);
@@ -858,7 +861,13 @@ document.addEventListener("visibilitychange",()=>{
   vignette.style.opacity=String(1-finalProgress*.35);
   lastPlateCopy.style.opacity=String(finalProgress);
   lastPlateCopy.style.transform="translate3d(0,"+((1-finalProgress)*26)+"px,0)";
-  const thresholdExit=clamp(progress/.09,0,1);
+  const thresholdExit=clamp(progress/.12,0,1);
+  const firstReveal=clamp((progress-.12)/.08,0,1);
+  const firstRevealEase=firstReveal*firstReveal*(3-2*firstReveal);
+  if(firstArtwork){
+   firstArtwork.material.opacity=firstRevealEase;
+   if(firstArtwork.userData.frame)firstArtwork.userData.frame.material.opacity=firstRevealEase;
+  }
   galleryThreshold.style.opacity=String(1-thresholdExit);
   galleryThreshold.style.setProperty("--threshold-scale",(1+thresholdExit*.34).toFixed(4));
   galleryThreshold.style.setProperty("--threshold-rise",(-10*thresholdExit)+"px");
@@ -904,7 +913,7 @@ document.addEventListener("visibilitychange",()=>{
   detail.setAttribute("aria-hidden","true");
  }
  function runwayCameraZ(){
-  const travel=clamp(progress/.88,0,1);
+  const travel=clamp((progress-.34)/(.88-.34),0,1);
   const imageZ=firstArtworkZ-travel*(sideWorkCount-1)*artSpacing;
   const finalRaw=clamp((progress-.88)/.12,0,1),finalProgress=finalRaw*finalRaw*(3-2*finalRaw);
   return lerp(imageZ+6.8,finalArtworkZ+8.9,finalProgress);
@@ -989,7 +998,7 @@ document.addEventListener("visibilitychange",()=>{
   if(focusActive)returnCameraFocus();
  }
  function pickArtwork(event){
-  if(!renderer||!camera||progress<.09)return;
+  if(!renderer||!camera||progress<.20)return;
   const rect=canvas.getBoundingClientRect();
   pointer.set(((event.clientX-rect.left)/rect.width)*2-1,-((event.clientY-rect.top)/rect.height)*2+1);
   raycaster.setFromCamera(pointer,camera);
