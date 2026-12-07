@@ -677,8 +677,9 @@ function init(){
    $("#render-state").textContent="FOUR-FRAME REEL / REALTIME 3D";
    updateScroll();
    renderer.setAnimationLoop(()=>{
-    const delta=clock.getDelta();
-    smoothX+=(pointerX-smoothX)*(1-Math.exp(-delta*5));smoothY+=(pointerY-smoothY)*(1-Math.exp(-delta*5));
+    const delta=Math.min(.05,Math.max(.001,clock.getDelta()));
+    const pointerEase=1-Math.exp(-delta*3.2);
+    smoothX+=(pointerX-smoothX)*pointerEase;smoothY+=(pointerY-smoothY)*pointerEase;
     camera.position.x=smoothX*(mobile?.025:.075);camera.position.y=-smoothY*(mobile?.02:.055);camera.lookAt(0,0,0);
     copy.style.setProperty('--depth-x',(smoothX*-10)+'px');copy.style.setProperty('--depth-y',(smoothY*-7)+'px');
     const elapsed=clock.elapsedTime;
@@ -760,7 +761,7 @@ document.addEventListener("visibilitychange",()=>{
   {width:4.2,height:4.2,y:.18,tilt:-.017,yaw:-.01}
  ];
  let renderer,scene,camera,raf=0,visible=false,progress=0,lastFrameTime=0,lastCaption=-1;
- let sx=0,sy=0,downX=0,downY=0,pointerDown=false,artworks=[];
+ let sx=0,sy=0,easedPointerX=0,easedPointerY=0,downX=0,downY=0,pointerDown=false,artworks=[];
  let focusActive=false,focusRig=null,focusTween=null,focusedWorkIndex=-1;
  let galleryTheme="dark";
  let runwayMaterials=null,runwaySpotlights=[],galleryFrameMaterials=[];
@@ -877,7 +878,12 @@ document.addEventListener("visibilitychange",()=>{
   const imageZ=firstArtworkZ-travel*(sideWorkCount-1)*artSpacing;
   const finalRaw=clamp((progress-.88)/.12,0,1),finalProgress=finalRaw*finalRaw*(3-2*finalRaw);
   const desiredZ=lerp(imageZ+6.8,finalArtworkZ+8.9,finalProgress);
-  const damping=reduced?1:1-Math.exp(-Math.max(.001,dt)*9.8);
+  const frameDelta=Math.min(.05,Math.max(.001,dt));
+  const pointerEase=reduced?1:1-Math.exp(-frameDelta*3.2);
+  easedPointerX+=(sx-easedPointerX)*pointerEase;
+  easedPointerY+=(sy-easedPointerY)*pointerEase;
+  const parallaxX=reduced?0:easedPointerX,parallaxY=reduced?0:easedPointerY;
+  const damping=reduced?1:1-Math.exp(-frameDelta*6.4);
   if(focusActive&&focusRig){
    camera.position.set(focusRig.x,focusRig.y,focusRig.z);
    camera.fov=focusRig.fov;camera.updateProjectionMatrix();
@@ -885,11 +891,14 @@ document.addEventListener("visibilitychange",()=>{
    camera.lookAt(lookTarget);
   }else{
    camera.fov=coarse?86:46;camera.updateProjectionMatrix();
-   const targetCameraX=reduced?0:sx*(coarse?.045:.24),targetCameraY=reduced?0:-sy*(coarse?.025:.12);
+   const targetCameraX=parallaxX*(coarse?.045:.24),targetCameraY=-parallaxY*(coarse?.025:.12);
+   const targetLookX=parallaxX*(coarse?.06:.32),targetLookY=-parallaxY*(coarse?.035:.15);
    camera.position.x+=(targetCameraX-camera.position.x)*damping;
    camera.position.y+=(targetCameraY-camera.position.y)*damping;
    camera.position.z+=(desiredZ-camera.position.z)*damping;
-   lookTarget.set((reduced?0:sx*(coarse?.06:.32)),(reduced?0:-sy*(coarse?.035:.15)),camera.position.z-10);
+   lookTarget.x+=(targetLookX-lookTarget.x)*damping;
+   lookTarget.y+=(targetLookY-lookTarget.y)*damping;
+   lookTarget.z=camera.position.z-10;
    camera.lookAt(lookTarget);
   }
   progressFill.style.transform="scaleX("+progress.toFixed(4)+")";
@@ -905,12 +914,12 @@ document.addEventListener("visibilitychange",()=>{
   galleryThreshold.style.opacity=String(focusActive?0:1-thresholdExit);
   galleryThreshold.style.setProperty("--threshold-scale",(1+thresholdExit*.82).toFixed(4));
   galleryThreshold.style.setProperty("--threshold-rise",(-10*thresholdExit)+"px");
-  galleryThreshold.style.setProperty("--threshold-px",(reduced?0:sx*18)+"px");
-  galleryThreshold.style.setProperty("--threshold-py",(reduced?0:sy*9)+"px");
-  galleryThreshold.style.setProperty("--threshold-rx",(reduced?0:-sy*3.2)+"deg");
-  galleryThreshold.style.setProperty("--threshold-ry",(reduced?0:sx*4.2)+"deg");
-  detail.style.setProperty("--detail-px",(reduced?0:sx*9)+"px");
-  detail.style.setProperty("--detail-py",(reduced?0:sy*5)+"px");
+  galleryThreshold.style.setProperty("--threshold-px",(parallaxX*18)+"px");
+  galleryThreshold.style.setProperty("--threshold-py",(parallaxY*9)+"px");
+  galleryThreshold.style.setProperty("--threshold-rx",(-parallaxY*3.2)+"deg");
+  galleryThreshold.style.setProperty("--threshold-ry",(parallaxX*4.2)+"deg");
+  detail.style.setProperty("--detail-px",(parallaxX*9)+"px");
+  detail.style.setProperty("--detail-py",(parallaxY*5)+"px");
   updateCaption();
  }
 
