@@ -604,8 +604,8 @@ document.addEventListener("visibilitychange",()=>{
  }
 
  function addWallArtwork(source,index){
-  const z=-7-index*10.25;
-  const width=4.15,height=5.15;
+  const z=-7-index*10.9;
+  const width=4.35,height=5.15;
   const material=new THREE.MeshStandardMaterial({
    map:source,color:0xffffff,roughness:.92,metalness:0,
    emissive:0x090909,emissiveMap:source,emissiveIntensity:.13,
@@ -671,7 +671,7 @@ document.addEventListener("visibilitychange",()=>{
  function update(dt=1/60){
   if(!camera)return;
   const travel=clamp(progress/.88,0,1);
-  const imageZ=-7-travel*61.5;
+  const imageZ=-7-travel*65.4;
   const finalRaw=clamp((progress-.88)/.12,0,1),finalProgress=finalRaw*finalRaw*(3-2*finalRaw);
   const desiredZ=lerp(imageZ+6.8,-73.9,finalProgress);
   const damping=reduced?1:1-Math.exp(-Math.max(.001,dt)*8.8);
@@ -730,7 +730,7 @@ document.addEventListener("visibilitychange",()=>{
  }
 
  function runwayCameraZ(){
-  const travel=clamp(progress/.88,0,1),imageZ=-7-travel*61.5;
+  const travel=clamp(progress/.88,0,1),imageZ=-7-travel*65.4;
   const finalRaw=clamp((progress-.88)/.12,0,1),finalProgress=finalRaw*finalRaw*(3-2*finalRaw);
   return lerp(imageZ+6.8,-73.9,finalProgress);
  }
@@ -743,11 +743,18 @@ document.addEventListener("visibilitychange",()=>{
    tx:lookTarget.x,ty:lookTarget.y,tz:lookTarget.z,fov:camera.fov
   };
   focusActive=true;
-  focusTween=gsap.to(focusRig,{
-   x:side*.55,y:.05,z:mesh.position.z+6.2,
-   tx:mesh.position.x,ty:mesh.position.y,tz:mesh.position.z,
-   fov:coarse?54:42,duration:1.08,ease:"power3.inOut",
+  focusTween=gsap.timeline({
    onComplete:()=>{focusTween=null;openArtwork(index,mesh);}
+  });
+  focusTween.to(focusRig,{
+   x:side*.58,y:.06,z:mesh.position.z+4.25,
+   tx:side*1.55,ty:mesh.position.y,tz:mesh.position.z+.15,
+   fov:coarse?78:58,duration:.82,ease:"power2.inOut"
+  });
+  focusTween.to(focusRig,{
+   x:side*.14,y:.02,z:mesh.position.z+2.15,
+   tx:mesh.position.x,ty:mesh.position.y,tz:mesh.position.z,
+   fov:coarse?76:72,duration:.88,ease:"power3.inOut"
   });
  }
  function returnCameraFocus(){
