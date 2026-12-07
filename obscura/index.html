@@ -919,7 +919,7 @@ document.addEventListener("visibilitychange",()=>{
  if(!host||!canvas||!track)return;
  const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
  let renderer,program,mesh,scene,camera,frame=0,visible=false,progress=0,px=0,py=0,tx=0,ty=0,last=0,resizeObserver;
- const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
  const observer=new IntersectionObserver(entries=>{
   visible=entries[0].isIntersecting;
   if(visible&&!reduced)initOGL();
