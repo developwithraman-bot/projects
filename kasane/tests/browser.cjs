@@ -103,6 +103,37 @@ const server = http.createServer((req, res) => {
       assert.equal(await page.locator("#jp-note-popover").getAttribute("aria-hidden"), "true", device.name + ": clicking the same Japanese text should close its note");
       await jpLine.click({ force:true });
       assert.equal(await page.locator("#jp-note-popover").getAttribute("aria-hidden"), "false", device.name + ": Japanese note should reopen on the next click");
+      if (!device.isMobile) {
+        await page.locator("#experience").click({ position:{x:8,y:8} });
+        const componentTargets = [
+          [".chapter-copy[data-chapter='0'] .chapter-jp","Driver unit"],
+          [".world-kanji[data-chapter='0']","Diaphragm"],
+          [".world-whisper[data-chapter='0'] strong","Magnet and voice coil"],
+          [".world-poem[data-chapter='0']","Acoustic tuning"],
+          [".chapter-copy[data-chapter='1'] .chapter-jp","Acoustic chamber"],
+          [".world-kanji[data-chapter='1']","Resonance control"],
+          [".world-whisper[data-chapter='1'] strong","Pressure vent"],
+          [".world-poem[data-chapter='1']","Sound nozzle"],
+          [".chapter-copy[data-chapter='2'] .chapter-jp","Ergonomic fit"],
+          [".world-kanji[data-chapter='2']","Ear tips"],
+          [".world-whisper[data-chapter='2'] strong","Acoustic seal"],
+          [".world-poem[data-chapter='2']","Wearing pressure"],
+          [".chapter-copy[data-chapter='3'] .chapter-jp","Outer housing"],
+          [".world-kanji[data-chapter='3']","Electrical contacts"],
+          [".world-whisper[data-chapter='3'] strong","Controls and microphones"],
+          [".world-poem[data-chapter='3']","Materials and finish"]
+        ];
+        const componentSignatures = [];
+        for (const [selector, expectedTitle] of componentTargets) {
+          await page.locator(selector).click({ force:true });
+          await page.waitForFunction((expected) => document.querySelector("#jp-note-title")?.textContent.trim().endsWith(expected), expectedTitle, {timeout:1200});
+          const title = (await page.locator("#jp-note-title").textContent()).trim();
+          const meaning = (await page.locator("#jp-note-meaning").textContent()).trim();
+          componentSignatures.push(title + "|" + meaning);
+          assert.equal(await page.locator("#jp-note-popover").count(), 1, device.name + ": component click created a duplicate popup");
+        }
+        assert.equal(new Set(componentSignatures).size, 16, device.name + ": each Japanese component label must open unique content");
+      }
       await page.locator("#experience").click({ position:{x:8,y:8} });
       assert.equal(await page.locator("#jp-note-popover").getAttribute("aria-hidden"), "true", device.name + ": language note did not dismiss on outside click");
 
