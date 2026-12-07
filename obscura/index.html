@@ -436,7 +436,7 @@ body[data-theme="light"] .gallery-detail-copy>span{color:rgba(38,37,33,.6)}
 body[data-theme="light"] .gallery-detail-copy p{color:rgba(38,37,33,.78)}
 body[data-theme="light"] .gallery-detail-credit{color:rgba(38,37,33,.48)}
 @media(max-width:700px){
- .gallery-detail.is-right::before,.gallery-detail.is-left::before{top:36%;bottom:0;left:0;right:0;width:100%;background:#090909}
+ .gallery-detail.is-right::before,.gallery-detail.is-left::before{top:46%;bottom:0;left:0;right:0;width:100%;background:#090909}
  .gallery-detail-head,.gallery-detail.is-left .gallery-detail-head{top:calc(18px + env(safe-area-inset-top));left:20px;right:20px;width:auto}
  .gallery-detail-copy,.gallery-detail.is-left .gallery-detail-copy{top:auto;left:20px;right:20px;bottom:calc(76px + env(safe-area-inset-bottom));width:auto;max-width:none;transform:none}
  .gallery-detail-copy h2{font-size:clamp(28px,8vw,38px);margin:12px 0 14px}
@@ -929,9 +929,9 @@ document.addEventListener("visibilitychange",()=>{
   const side=mesh.position.x<-.1?-1:mesh.position.x>.1?1:0;
   // Keep the plate in the open half of the viewport; the opposite half is a dedicated notes panel.
   const targetX=coarse?(side===0?0:side*pictureX):(side===0?1.35:side*(pictureX-1.35));
-  const targetY=mesh.position.y-(coarse?1.05:0);
+  const targetY=mesh.position.y-(coarse?3.8:0);
   const cameraX=side===0?0:side*(coarse?.25:.6);
-  const cameraZ=mesh.position.z+(side===0?6.2:(coarse?6.2:4.1));
+  const cameraZ=mesh.position.z+(coarse?8.2:(side===0?6.2:4.1));
   focusRig={x:camera.position.x,y:camera.position.y,z:camera.position.z,tx:lookTarget.x,ty:lookTarget.y,tz:lookTarget.z,fov:camera.fov};
   focusActive=true;
   lockGalleryScroll();
