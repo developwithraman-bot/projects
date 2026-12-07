@@ -1892,11 +1892,8 @@
         tiltButton.title = "Phone motion perspective";
         // Auto-start on browsers that do not gate sensor access. iOS still
         // requires a deliberate tap to grant permission from a user gesture.
-        if (isMobile && typeof DeviceOrientationEvent !== "undefined"
-          && typeof DeviceOrientationEvent.requestPermission !== "function") {
-          setDeviceTiltEnabled(true);
-        }
-        tiltButton.addEventListener("click", () => setDeviceTiltEnabled(!sensorTilt.enabled));
+        tiltButton.setAttribute("aria-pressed", "false");
+        tiltButton.disabled = true;
         const pointer = {
           x: 0, y: 0, worldX: 0, worldY: 0,
           lastX: null, lastY: null, lastTime: 0, velocityX: 0, velocityY: 0,
@@ -2176,75 +2173,18 @@
           const velocityEase = 1.0 - Math.exp(-6.0 * frameDelta);
           pointer.smoothVelocityX += (pointer.velocityX - pointer.smoothVelocityX) * velocityEase;
           pointer.smoothVelocityY += (pointer.velocityY - pointer.smoothVelocityY) * velocityEase;
-          // Fixed orthographic-feeling composition: no cursor follow, drag pan,
-          // device tilt, rotation, perspective or depth offsets.
+          // Flat, fixed projection: the image and its particles share one plane.
+          // No cursor follow, pan, zoom, perspective, rotation or device tilt.
           particles.position.set(0, 0, 0);
           particles.rotation.set(0, 0, 0);
           particles.scale.setScalar(motion.scale);
-
-          const worldViewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
-          const worldViewWidth = worldViewHeight * camera.aspect;
-          const pixelsPerWorldX = window.innerWidth / worldViewWidth;
-          const pixelsPerWorldY = window.innerHeight / worldViewHeight;
-          const imageOrigin = "50% 50%";
-          if (imageOrigin !== lastImageTransformOrigin) {
-            imageWorld.style.transformOrigin = imageOrigin;
-            lastImageTransformOrigin = imageOrigin;
-          }
+          imageWorld.style.transformOrigin = "50% 50%";
           imageWorld.style.transform = "translate3d(0,0,0) scale(1)";
-
-          // The editorial layer is a second view of the same image plane.
-          // It inherits the particle plane's position, tilt, scale and shader zoom,
-          // including the exact zoom focus, so typography never floats in screen space.
-          const worldViewHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
-          const worldViewWidth = worldViewHeight * camera.aspect;
-          const pixelsPerWorldX = window.innerWidth / worldViewWidth;
-          const pixelsPerWorldY = window.innerHeight / worldViewHeight;
-          const imageOrigin = (uniforms.uFocusX.value * 100).toFixed(3) + "% " + ((1 - uniforms.uFocusY.value) * 100).toFixed(3) + "%";
-          if (imageOrigin !== lastImageTransformOrigin) {
-            imageWorld.style.transformOrigin = imageOrigin;
-            lastImageTransformOrigin = imageOrigin;
-          }
-          imageWorld.style.transform =
-            "translate3d(" + (particles.position.x * pixelsPerWorldX) + "px," +
-            (-particles.position.y * pixelsPerWorldY) + "px,0) " +
-            "rotateX(" + particles.rotation.x + "rad) " +
-            "rotateY(" + particles.rotation.y + "rad) " +
-            "rotateZ(" + particles.rotation.z + "rad) " +
-            "scale(" + zoomNow + ")";
-
-          const zoomingImage = zoomNow > 1.015;
-          const portalOpening = uniforms.uPortal.value < 0.995;
-          // Ray/plane projection is only needed after pointer input, when a zoom
-          // first acquires focus, or as a portal opens—not on every idle frame.
-          if (pointer.localPositionDirty || (zoomingImage && !zoomFocusActive) || (portalOpening && !portalWasOpening)) {
-            updatePointerLocalPosition();
-            pointer.localPositionDirty = false;
-          }
-          if (zoomingImage && !zoomFocusActive) {
-            // Capture the live pointer once per zoom, then ease the focal
-            // origin onto it instead of shifting the projection in one frame.
-            zoomFocusTargetX = THREE.MathUtils.clamp(0.5 + pointer.worldX / 3.05, 0.02, 0.98);
-            zoomFocusTargetY = THREE.MathUtils.clamp(0.5 + pointer.worldY / 1.83, 0.02, 0.98);
-          } else if (!zoomingImage) {
-            zoomFocusTargetX = 0.5;
-            zoomFocusTargetY = 0.5;
-          }
-          const focusEase = 1.0 - Math.exp(-(zoomingImage ? 4.8 : 2.6) * frameDelta);
-          uniforms.uFocusX.value += (zoomFocusTargetX - uniforms.uFocusX.value) * focusEase;
-          uniforms.uFocusY.value += (zoomFocusTargetY - uniforms.uFocusY.value) * focusEase;
-          zoomFocusActive = zoomingImage;
-
-          // The portal uses the same true image-space pointer coordinate.
-          if (portalOpening && !portalWasOpening) {
-            uniforms.uCursorX.value = pointer.worldX;
-            uniforms.uCursorY.value = pointer.worldY;
-          } else if (!portalOpening) {
-            const portalEase = 1.0 - Math.exp(-3.6 * frameDelta);
-            uniforms.uCursorX.value += (pointer.worldX - uniforms.uCursorX.value) * portalEase;
-            uniforms.uCursorY.value += (pointer.worldY - uniforms.uCursorY.value) * portalEase;
-          }
-          portalWasOpening = portalOpening;
+          uniforms.uFocusX.value = 0.5;
+          uniforms.uFocusY.value = 0.5;
+          uniforms.uCursorX.value = 0.0;
+          uniforms.uCursorY.value = 0.0;
+          const interactionAge = Infinity;
           updateZoomReadout();
           // Keep the artwork/photo crossfade alive for the entire mode transition.
           // Gating this on particle opacity caused SOLID to stop short of its final state.
