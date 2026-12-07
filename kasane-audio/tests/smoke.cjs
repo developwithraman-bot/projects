@@ -49,8 +49,8 @@ assert.equal(JSON.parse(componentMap[1]).flat().length, 16, "All sixteen Japanes
 assert.match(html, /window\.addEventListener\("scroll", \(\) => \{/);
 assert.match(html, /const placeAbove = above >= gutter/);
 assert.match(html, /archiveJapanese\.dataset\.productIndex = String\(activeChapter\)/);
-assert.match(html, /heading\.addEventListener\("click", openChapterNotes\)/, "Clicking a chapter heading must open Field Notes");
-assert.match(html, /heading\.addEventListener\("keydown"/, "Chapter headings must support keyboard activation");
+assert.match(html, /archiveToggle\.addEventListener\("click", \(\) => setArchiveOpen\(archivePanel\.dataset\.open !== "true"\)\)/, "The dedicated Field Notes menu must open and close the archive panel");
+assert.match(html, /White chapter headlines are intentionally non-interactive/, "Chapter headlines must remain non-interactive; Field Notes has a dedicated menu control");
 assert.match(html, /document\.addEventListener\("click", \(event\) => \{/);
 
 const scripts = [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)].filter(match => match[2].trim());
@@ -63,4 +63,4 @@ for (const [index, script] of scripts.entries()) {
     assert.fail(`Inline script ${index} failed syntax validation: ${error.message}`);
   }
 }
-console.log("KASANE AUDIO smoke tests passed: particle default, menu-matched theme control, interactive chapter headings, shared display typography, 16 unique component notes, and scrollbar-free popup.");
+console.log("KASANE AUDIO smoke tests passed: particle default, menu-matched theme control, dedicated Field Notes menu, shared display typography, 16 unique component notes, and scrollbar-free popup.");

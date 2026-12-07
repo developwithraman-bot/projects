@@ -112,10 +112,11 @@ const server = http.createServer((req, res) => {
       assert.equal(new Set(signatures).size, 16, device.name + ": component popups are not unique");
       await page.keyboard.press("Escape");
       assert.equal(await page.locator("#jp-note-popover").getAttribute("aria-hidden"), "true", device.name + ": Escape did not close the popup");
-      const chapterHeading = page.locator('.chapter-copy[data-chapter="1"] .chapter-title');
-      await chapterHeading.evaluate(element => element.click());
-      assert.equal(await page.locator("#archive-panel").getAttribute("data-open"), "true", device.name + ": clicking the English chapter heading must open Field Notes");
-      assert.equal((await page.locator("#archive-panel-title").textContent()).trim(), "KASANE / Product 02 — Acoustic Engineering", device.name + ": Field Notes should show the matching chapter");
+      await page.locator("#archive-toggle").click();
+      assert.equal(await page.locator("#archive-panel").getAttribute("data-open"), "true", device.name + ": the dedicated Field Notes menu must open the archive panel");
+      assert.equal((await page.locator("#archive-panel-title").textContent()).trim(), "KASANE / Product 01 — Driver Architecture", device.name + ": Field Notes should show the default chapter");
+      await page.locator("#archive-close").click();
+      assert.equal(await page.locator("#archive-panel").getAttribute("data-open"), "false", device.name + ": the Field Notes close control must close the panel");
       await context.close();
     }
     assert.deepEqual(failures, [], "Browser runtime errors: " + failures.join(" | "));
