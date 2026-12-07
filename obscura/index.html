@@ -575,7 +575,7 @@ document.addEventListener("visibilitychange",()=>{
  const detailDescription=document.getElementById("gallery-detail-description"),detailCredit=document.getElementById("gallery-detail-credit");
  const detailClose=document.getElementById("gallery-detail-close"),galleryThreshold=document.getElementById("gallery-threshold");
  const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches,coarse=matchMedia("(pointer:coarse)").matches;
- const roomHalfWidth=coarse?3.9:5.4,pictureX=roomHalfWidth-.38,frameX=roomHalfWidth-.31;
+ const roomHalfWidth=coarse?3.4:5.4,pictureX=roomHalfWidth-.38,frameX=roomHalfWidth-.31;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
  const urls=["/media/01.webp","/media/02.webp","/media/03.webp","/media/04.webp","/media/05.webp","/media/06.webp","/media/07.webp","/media/08.webp","/media/09.webp","/media/10.webp","/media/11.webp","/media/20.webp","/media/21.webp","/media/26.webp"];
  const works=[
@@ -651,7 +651,7 @@ document.addEventListener("visibilitychange",()=>{
  }
 
  function addFinalArtwork(source){
-  const width=5.8,height=6.6,z=finalArtworkZ;
+  const width=coarse?5.2:5.8,height=coarse?6.0:6.6,z=finalArtworkZ;
   const frameMaterial=new THREE.MeshStandardMaterial({color:0x101010,roughness:.56,metalness:.18});
   const frame=new THREE.Mesh(new THREE.BoxGeometry(width+.28,height+.3,.12),frameMaterial);
   frame.position.set(0,0,z-.06);scene.add(frame);
@@ -709,7 +709,7 @@ document.addEventListener("visibilitychange",()=>{
    lookTarget.set(focusRig.tx,focusRig.ty,focusRig.tz);
    camera.lookAt(lookTarget);
   }else{
-   camera.fov=coarse?74:46;camera.updateProjectionMatrix();
+   camera.fov=coarse?86:46;camera.updateProjectionMatrix();
    camera.position.x=0;camera.position.y=0;
    camera.position.z+=(desiredZ-camera.position.z)*damping;
    lookTarget.set(0,0,camera.position.z-10);
@@ -779,8 +779,8 @@ document.addEventListener("visibilitychange",()=>{
   if(reduced)return;
   focusActive=true;
   const targetX=side===0?0:side*pictureX;
-  const cameraX=side===0?0:side*(coarse?1.15:.6);
-  const cameraZ=mesh.position.z+(side===0?6.2:(coarse?1.85:2.15));
+  const cameraX=side===0?0:side*(coarse?.25:.6);
+  const cameraZ=mesh.position.z+(side===0?6.2:(coarse?6.2:4.1));
   focusTween=gsap?gsap.to(focusRig,{
    x:cameraX,y:.08,z:cameraZ,
    tx:targetX,ty:mesh.position.y,tz:mesh.position.z,
@@ -792,7 +792,7 @@ document.addEventListener("visibilitychange",()=>{
  function returnCameraFocus(){
   if(!focusActive||!focusRig)return;
   if(focusTween)focusTween.kill();
-  const targetZ=runwayCameraZ(),baseFov=coarse?74:46;
+  const targetZ=runwayCameraZ(),baseFov=coarse?86:46;
   if(reduced||!gsap){
    focusActive=false;focusRig=null;focusTween=null;update(1);return;
   }
@@ -829,7 +829,7 @@ document.addEventListener("visibilitychange",()=>{
    renderer.setSize(Math.max(1,stage.clientWidth),Math.max(1,stage.clientHeight),false);
    renderer.setClearColor(0x000000,1);
    scene=new THREE.Scene();scene.background=new THREE.Color(0x000000);
-   camera=new THREE.PerspectiveCamera(coarse?78:44,stage.clientWidth/stage.clientHeight,.1,140);
+   camera=new THREE.PerspectiveCamera(coarse?86:46,stage.clientWidth/stage.clientHeight,.1,140);
    camera.position.set(0,0,-.2);camera.lookAt(0,0,-10);
    lookTarget.set(0,0,-10);
    buildRunway();resize();update(reduced?1:1/60);renderer.render(scene,camera);
