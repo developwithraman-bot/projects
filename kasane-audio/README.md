@@ -1,7 +1,13 @@
-# KASANE — Acoustic Form
+# KASANE Audio — Fluid Reel
 
-A standalone headphone-design edition of KASANE. It reuses the original blue-lit portrait as its only photographic asset and retains the Three.js particle field, GSAP/ScrollTrigger chapter choreography, Japanese glyph motion, touch tilt, zoom and render-mode controls.
+A self-contained, scroll-driven 3D image reel for KASANE Audio.
 
-Four scroll chapters reinterpret the same portrait through acoustic components: dynamic driver, diaphragm and voice coil, acoustic chamber, and ear-pad fit. Japanese annotations are interactive and open component notes.
+- Four original product images arranged around a centred 3D carousel.
+- Infinite wheel/touch input with eased motion, subtle pointer parallax and direct chapter navigation.
+- SVG turbulence displacement creates a restrained liquid transition as images move into focus.
+- No particle renderer, no WebGL dependency, and no separate smooth-scroll loop.
+- Reduced-motion support, keyboard navigation, responsive sizing, theme toggle and field notes.
 
-The `kasane-audio` Cloudflare Worker is self-contained: its deployment bundles this HTML and the original `kasane/photos/silueta-azul-v20261005.webp` portrait. It does not fetch source files from GitHub at runtime. No additional photographs are used.
+The experience uses GSAP Observer for unified wheel/touch input and GSAP's ticker for frame-synchronised interpolation. If GSAP fails to load, native wheel/touch input and a requestAnimationFrame fallback remain available.
+
+The Cloudflare Worker serves the standalone HTML directly.
