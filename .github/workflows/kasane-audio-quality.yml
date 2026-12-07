@@ -31,7 +31,7 @@ jobs:
       - name: Install browser test runner
         run: |
           npm install --no-save --no-package-lock playwright
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
       - name: Run static and script regression tests
         run: node kasane-audio/tests/smoke.cjs
       - name: Run desktop and mobile popup regression tests
