@@ -34,7 +34,7 @@ Open `/admin` on the deployed Worker.
 4. Save the password in a password manager. The setup endpoint becomes permanently unavailable once the first owner has been created.
 5. For every customer deployment, generate a new setup token and use a separate Worker and D1 database. Do not reuse the demo token across clients.
 
-The current demo deployment has an owner setup key held as a Worker secret; the key is provided separately to the template operator and should be rotated before any client deployment.
+The current demo deployment has an owner setup key and data-encryption key held as Worker secrets. Both must be replaced with unique values for each client deployment.
 
 ## Optional email notifications
 
@@ -50,6 +50,7 @@ The notification message contains no customer details; staff sign in to the work
 
 - Worker name: `clinic`; D1 binding name: `DB`.
 - D1 database name: `clinic-bookings`.
+- `DATA_ENCRYPTION_KEY` is a required 32-byte random hex Worker secret. It encrypts names, contact fields, enquiry message text, internal notes and newsletter addresses using AES-256-GCM. Newsletter deduplication uses a keyed HMAC lookup hash.
 - Use the Workers Paid Standard plan for production authentication. Current baseline is USD $5/month per Cloudflare account, with 10 million Worker requests and 30 million CPU milliseconds included monthly; overages apply beyond included usage.
 - D1 is included with Free and Paid Workers plans. Free allowance: 5 million rows read/day, 100,000 rows written/day and 5 GB storage across the account; Paid includes 25 billion reads/month, 50 million writes/month and 5 GB-month before usage charges.
 - Set a spending limit and monitor D1/Worker usage. Current pricing and limits can change; confirm in the client's Cloudflare dashboard before quoting.
@@ -59,7 +60,8 @@ The notification message contains no customer details; staff sign in to the work
 ## Current template limitations
 
 - All clinic names, clinicians, qualifications, fees, branch names/addresses, schedules, programmes and sample content are fictional.
-- The live demo stores request contact details in plain D1 columns. Do not use real patient data on this public demo.
+- Names, email addresses, phone numbers, enquiry text, staff notes and newsletter emails are encrypted before they are written to D1. Appointment scheduling fields (service, clinician, date/time, branch and status) remain queryable operational metadata; do not store clinical histories or diagnoses.
+- Back up the `DATA_ENCRYPTION_KEY` securely and separately from the database. Losing it makes encrypted customer fields unrecoverable. Generate a different key per client deployment; plan key rotation and test restores before real production use.
 - The current owner workspace is a single-owner account model; team invites, role-based staff permissions and password-reset emails are not included.
 - No patient portal, electronic medical record, clinical notes, diagnoses, prescriptions, telemedicine, medical document uploads, insurance, payments, invoices, customer OTP, SMS, WhatsApp or automated reminders are implemented.
 - Newsletter signups remain pending; no double-opt-in email flow is configured.
