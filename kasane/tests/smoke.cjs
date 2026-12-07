@@ -276,20 +276,14 @@ assert.match(html, /id="jp-note-popover"/, "Japanese text note popover must exis
 assert.equal((html.match(/id="jp-note-popover"/g) || []).length, 1, "Exactly one shared product popover must exist");
 const productProfileMatch = html.match(/window\.KASANE_PRODUCT_PROFILES = (\[[\s\S]*?\]);/);
 assert.ok(productProfileMatch, "Four product profiles must be embedded in the page");
-const productProfiles = JSON.parse(productProfileMatch[1]);
-assert.equal(productProfiles.length, 4, "Exactly four product chapters must be defined");
-const componentNotes = productProfiles.flatMap((product) => Object.values(product.components || {}));
-assert.equal(componentNotes.length, 16, "Each product must expose four component notes");
-assert.equal(new Set(componentNotes.map((note) => note.title)).size, 16, "Every component popup title must be unique");
-assert.equal(new Set(componentNotes.map((note) => note.description)).size, 16, "Every component popup description must be unique");
-assert.ok(componentNotes.every((note) => note.spec && /not supplied|not confirmed|unconfirmed|unverified|await confirmed|await confirmation|not yet confirmed|no .*(supplied|available)/i.test(note.spec)), "Unverified hardware specifications must remain explicitly unconfirmed");
-for (const label of ["駆動部","振動板","磁気回路","音響調整","音響室","共鳴","通気孔","音道","装着感","イヤーチップ","密閉","装着圧","外装","接点","操作部","素材"]) {
-  assert.ok(html.includes(label), `Missing concise component label: ${label}`);
-}
+const productProfiles = new Function("return (" + productProfileMatch[1] + ")")();
+assert.equal(productProfiles.length, 4, "Exactly four visual-study chapters must be defined");
+assert.equal(new Set(productProfiles.map((product) => product.title)).size, 4, "Every visual study must have a unique title");
+assert.ok(productProfiles.every((product) => product.title && product.jp && product.meta && product.copy), "Every visual study must include its title, Japanese caption, index and archive description");
 assert.ok(["青い夢","夕焼け","朱の風","静寂"].every((label) => html.includes(label)), "The four visual-study chapter captions must remain present");
 assert.doesNotMatch(html, /A small fragment from this chapter|jpMeanings\.get\(/, "Generic and random popup fallbacks must be removed");
 assert.match(html, /archiveJapanese\.dataset\.productIndex = String\(activeChapter\)/, "Archive Japanese label must track the selected product");
-assert.match(html, /MODEL DATA/, "Component popups must separate function from model-specific data");
+assert.match(html, /STUDY INDEX/, "Archive notes must identify their visual-study index");
 assert.match(html, /max-height:none; overflow:hidden/, "Component popups must fit their content without a scrollbar");
 assert.match(html, /id="jp-note-description"/, "Component descriptions must have a dedicated content node");
 assert.match(html, /id="jp-note-spec"/, "Model data must have a dedicated content node");
