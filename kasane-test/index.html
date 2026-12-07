@@ -240,7 +240,7 @@
     }
     .jp-note-popover {
       position:fixed; z-index:30; left:50%; top:50%;
-      width:min(310px,calc(100vw - 32px)); max-height:min(58vh,420px); overflow:auto; padding:13px 16px 15px;
+      width:min(224px,calc(100vw - 36px)); max-height:min(150px,calc(100dvh - 24px)); overflow:auto; padding:13px 16px 15px;
       color:var(--paper); background:var(--panel-bg);
       border:1px solid var(--panel-border);
       -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
@@ -979,7 +979,7 @@
     function installJapaneseHoverMotion() {
       const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
       const coarsePointer = matchMedia("(pointer: coarse)").matches;
-      const selector = ".chapter-jp,.world-kanji,.world-whisper strong,.world-poem,.world-coordinate,.archive-jp";
+      const selector = ".chapter-jp,.world-kanji,.world-whisper strong,.world-poem,.archive-jp";
       document.querySelectorAll(selector).forEach((element) => {
         const label = element.textContent;
         if (element.dataset.jpMotionReady === "true" && element.dataset.jpMotionText === label) return;
