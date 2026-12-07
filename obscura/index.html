@@ -469,18 +469,18 @@ body[data-theme="light"] .gallery-detail::before{
   <canvas id="portal-canvas" aria-label="A dark three-dimensional photographic runway. Scroll to travel between illuminated artworks; click an artwork to inspect it."></canvas>
   <div class="gallery-vignette" aria-hidden="true"></div>
   <header class="gallery-top"><span>OBSCURA</span><span>THE PHOTOGRAPHIC RUNWAY</span></header>
-  <div class="gallery-bottom"><span>07 PLATES / ONE CONTINUOUS STUDY</span><span>SCROLL TO WALK · CLICK TO STUDY · CLICK IMAGE AGAIN TO RETURN</span></div>
-  <div class="gallery-caption" id="gallery-caption"><span>01 / 07</span><strong>THE HUMAN FORM</strong><i>PORTRAIT STUDY</i></div>
+  <div class="gallery-bottom"><span>06 PLATES / ONE CONTINUOUS STUDY</span><span>SCROLL TO WALK · CLICK TO STUDY · CLICK IMAGE AGAIN TO RETURN</span></div>
+  <div class="gallery-caption" id="gallery-caption"><span>01 / 06</span><strong>THE HUMAN TRACE</strong><i>SHADOW STUDY</i></div>
   <div class="last-plate-copy" id="last-plate-copy" aria-live="polite">
-   <span>07 / THE FINAL PLATE</span>
+   <span>06 / THE FINAL PLATE</span>
    <h2>THE LIGHT<br>STAYS.</h2>
    <p>The room falls away. The image remains.</p>
   </div>
   <div class="gallery-threshold" id="gallery-threshold" aria-hidden="true"><span>THE MATERIAL LAB / EXPERIMENT 01</span><i></i><strong>FROM MATERIAL<br>TO IMAGE</strong></div>
   <aside class="gallery-detail" id="gallery-detail" aria-hidden="true">
-   <div class="gallery-detail-head"><span id="gallery-detail-index">PLATE 01 / 07</span></div>
-   <div class="gallery-detail-copy"><span id="gallery-detail-category">PORTRAIT / SHADOW</span><h2 id="gallery-detail-title">THE HUMAN FORM</h2><p id="gallery-detail-description"></p></div>
-   <div class="gallery-detail-credit" id="gallery-detail-credit">OBSCURA / PLATE 01</div>
+   <div class="gallery-detail-head"><span id="gallery-detail-index">PLATE 01 / 06</span></div>
+   <div class="gallery-detail-copy"><span id="gallery-detail-category">01 / SHADOW STUDY</span><h2 id="gallery-detail-title">THE HUMAN TRACE</h2><p id="gallery-detail-description">The body leaves a second image behind. Here, the shadow becomes a portrait of its own — presence reduced to outline and light.</p></div>
+   <div class="gallery-detail-credit" id="gallery-detail-credit">ANDREW LVOV / UNSPLASH</div>
   </aside>
   <div class="gallery-progress" aria-hidden="true"><span id="gallery-progress-fill"></span></div>
  </div></div>
@@ -680,19 +680,17 @@ document.addEventListener("visibilitychange",()=>{
  const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches,coarse=matchMedia("(pointer:coarse)").matches;
  const roomHalfWidth=coarse?3.4:5.4,pictureX=roomHalfWidth-.38,frameX=roomHalfWidth-.31;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
- const urls=["/media/gallery-01.webp","/media/gallery-02.webp","/media/gallery-03.webp","/media/gallery-04.webp","/media/gallery-05.webp","/media/gallery-06.webp","/media/26.webp"];
+ const urls=["/media/gallery-01.webp","/media/gallery-03.webp","/media/gallery-04.webp","/media/gallery-05.webp","/media/gallery-06.webp","/media/26.webp"];
  const works=[
-  {title:"THE HUMAN FORM",category:"01 / SCULPTURE & LIGHT",note:"The figure begins as volume. Side light reveals the sculpted plane of the face while the surrounding darkness removes everything unnecessary.",credit:"ELIANNA GILL / UNSPLASH"},
-  {title:"THE HUMAN TRACE",category:"02 / SHADOW STUDY",note:"The body leaves a second image behind. Here, the shadow becomes a portrait of its own — presence reduced to outline and light.",credit:"ANDREW LVOV / UNSPLASH"},
-  {title:"THE PASSAGE",category:"03 / FIGURE IN SPACE",note:"A lone visitor moves through a vaulted corridor. Repeated arches turn a simple walk into a study of scale, rhythm and distance.",credit:"OTTO FREIJSER / UNSPLASH"},
-  {title:"THE VANISHING POINT",category:"04 / ARCHITECTURE",note:"A covered walkway narrows toward a single point of light. Perspective gives the space its direction; shadow gives it weight.",credit:"OLLIE SINGLETON / UNSPLASH"},
-  {title:"THE SKIN OF A SPACE",category:"05 / MATERIAL & SHADOW",note:"Concrete, surface and daylight become the subject. The photograph asks you to read a building through its texture rather than its outline.",credit:"RONAN FURUTA / UNSPLASH"},
-  {title:"LIGHT THROUGH MATTER",category:"06 / OPTICS STUDY",note:"A clear prism bends daylight into shape. The light itself becomes visible, moving from an idea into something you can almost touch.",credit:"AZIMBEK ASSAROV / UNSPLASH"},
-  {title:"A STUDY IN SOLITUDE",category:"07 / LIGHT & FORM",note:"A solitary figure crosses a monumental field of shadow. The journey ends with a single human presence held against a vast, quiet space.",credit:"UNSPLASH / OBSCURA FINAL PLATE"}
+  {title:"THE HUMAN TRACE",category:"01 / SHADOW STUDY",note:"The body leaves a second image behind. Here, the shadow becomes a portrait of its own — presence reduced to outline and light.",credit:"ANDREW LVOV / UNSPLASH"},
+  {title:"THE PASSAGE",category:"02 / FIGURE IN SPACE",note:"A lone visitor moves through a vaulted corridor. Repeated arches turn a simple walk into a study of scale, rhythm and distance.",credit:"OTTO FREIJSER / UNSPLASH"},
+  {title:"THE VANISHING POINT",category:"03 / ARCHITECTURE",note:"A covered walkway narrows toward a single point of light. Perspective gives the space its direction; shadow gives it weight.",credit:"OLLIE SINGLETON / UNSPLASH"},
+  {title:"THE SKIN OF A SPACE",category:"04 / MATERIAL & SHADOW",note:"Concrete, surface and daylight become the subject. The photograph asks you to read a building through its texture rather than its outline.",credit:"RONAN FURUTA / UNSPLASH"},
+  {title:"LIGHT THROUGH MATTER",category:"05 / OPTICS STUDY",note:"A clear prism bends daylight into shape. The light itself becomes visible, moving from an idea into something you can almost touch.",credit:"AZIMBEK ASSAROV / UNSPLASH"},
+  {title:"A STUDY IN SOLITUDE",category:"06 / LIGHT & FORM",note:"A solitary figure crosses a monumental field of shadow. The journey ends with a single human presence held against a vast, quiet space.",credit:"UNSPLASH / OBSCURA FINAL PLATE"}
  ];
  const sideWorkCount=works.length-1,artSpacing=14.2,firstArtworkZ=-7,finalArtworkZ=firstArtworkZ-(sideWorkCount-1)*artSpacing-10.4;
  const artworkLayouts=[
-  {width:4.15,height:5.3,y:.02,tilt:-.026,yaw:.012},
   {width:5.15,height:3.72,y:.15,tilt:.018,yaw:-.015},
   {width:4.25,height:5.1,y:-.12,tilt:.014,yaw:.018},
   {width:5.35,height:3.82,y:.08,tilt:-.02,yaw:-.012},
@@ -738,7 +736,7 @@ document.addEventListener("visibilitychange",()=>{
 
  function addWallArtwork(source,index){
   const z=firstArtworkZ-index*artSpacing,layout=artworkLayouts[index%artworkLayouts.length];
-  const side=index%2===0?-1:1,rotation=side<0?Math.PI/2:-Math.PI/2;
+  const side=index%2===0?1:-1,rotation=side<0?Math.PI/2:-Math.PI/2;
   const width=layout.width,height=layout.height,y=layout.y;
   const material=new THREE.MeshStandardMaterial({
    map:source,color:0xffffff,roughness:.92,metalness:0,
@@ -838,7 +836,7 @@ document.addEventListener("visibilitychange",()=>{
   lastPlateCopy.style.transform="translate3d(0,"+((1-finalProgress)*26)+"px,0)";
   const thresholdExit=clamp(progress/.09,0,1);
   galleryThreshold.style.opacity=String(focusActive?0:1-thresholdExit);
-  galleryThreshold.style.setProperty("--threshold-scale",(1+thresholdExit*.34).toFixed(4));
+  galleryThreshold.style.setProperty("--threshold-scale",(1+thresholdExit*.82).toFixed(4));
   galleryThreshold.style.setProperty("--threshold-rise",(-10*thresholdExit)+"px");
   galleryThreshold.style.setProperty("--threshold-px",(reduced?0:sx*18)+"px");
   galleryThreshold.style.setProperty("--threshold-py",(reduced?0:sy*9)+"px");
