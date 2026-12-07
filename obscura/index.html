@@ -114,7 +114,7 @@ const vertexShader = [
 ].join("\n");
 const fragmentShader=[
 "precision highp float;varying vec3 vColor;varying float vAlpha;",
-"void main(){float d=length(gl_PointCoord-.5);float a=1.0-smoothstep(.28,.5,d);if(a<.015)discard;gl_FragColor=vec4(vColor,a*vAlpha);#include <tonemapping_fragment>#include <colorspace_fragment>}"
+"void main(){float d=length(gl_PointCoord-.5);float a=1.0-smoothstep(.28,.5,d);if(a<.015)discard;gl_FragColor=vec4(vColor,a*vAlpha);}", "#include <tonemapping_fragment>", "#include <colorspace_fragment>"
 ].join("\n");
 function setChapter(index){
  index=Math.max(0,Math.min(6,index));if(index===active)return;active=index;
@@ -144,7 +144,7 @@ function render(){
  if(!renderer||document.hidden)return;
  uniforms.uTime.value=performance.now()*.001;
  const p=uniforms.uPointer.value;
- uniforms.uPointerPresence.value+=(pointerInside?1:0-uniforms.uPointerPresence.value)*.06;
+ uniforms.uPointerPresence.value+=((pointerInside?1:0)-uniforms.uPointerPresence.value)*.06;
  particles.rotation.y+=(pointerX*.035+uniforms.uScroll.value*.012-particles.rotation.y)*.035;
  particles.rotation.x+=(pointerY*.025-particles.rotation.x)*.035;
  particles.rotation.z+=(Math.sin(uniforms.uTime.value*.16)*.006-particles.rotation.z)*.018;
