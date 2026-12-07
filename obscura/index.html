@@ -117,7 +117,7 @@ body[data-theme="light"] .footer{color:#707070}
 .material-fallback{position:absolute;inset:0;background:center/cover no-repeat url('/media/03.webp');filter:grayscale(1) brightness(.72);z-index:0}
 .material-readout,.material-caption{position:absolute;z-index:3;left:22px;right:22px;display:flex;justify-content:space-between;gap:16px;color:rgba(235,235,235,.62);font:8px var(--mono);letter-spacing:.15em;pointer-events:none}
 .material-readout{top:20px}.material-caption{bottom:18px}
-.material-crosshair{position:absolute;z-index:2;left:50%;top:50%;width:clamp(110px,17vw,210px);aspect-ratio:1;border:1px solid rgba(221,221,221,.45);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 0 12px rgba(221,221,221,.035),inset 0 0 28px rgba(221,221,221,.07);transition:opacity .2s}
+.material-crosshair{position:absolute;z-index:4;left:50%;top:50%;width:clamp(70px,9vw,116px);aspect-ratio:1;border:1px solid rgba(221,221,221,.45);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 0 12px rgba(221,221,221,.035),inset 0 0 28px rgba(221,221,221,.07);transition:opacity .2s}
 .material-crosshair:before,.material-crosshair:after{content:"";position:absolute;background:rgba(221,221,221,.38)}
 .material-crosshair:before{width:1px;height:12px;left:50%;top:-6px}.material-crosshair:after{height:1px;width:12px;top:50%;left:-6px}
 .material-controls{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
@@ -130,91 +130,34 @@ body[data-theme="light"] .material-study{background:#d6d6d6}
 body[data-theme="light"] .material-readout,body[data-theme="light"] .material-caption{color:rgba(245,245,245,.86)}
 body[data-theme="light"] .material-crosshair{border-color:rgba(255,255,255,.72);box-shadow:0 0 0 12px rgba(255,255,255,.08),inset 0 0 28px rgba(255,255,255,.12)}
 body[data-theme="light"] .compare-button[aria-pressed="true"]{background:#252525;color:#dedede;border-color:#252525}
-@media(max-width:700px){.material-study{height:430px}.material-readout,.material-caption{left:12px;right:12px;font-size:6px;letter-spacing:.1em}.material-readout{top:13px}.material-caption{bottom:13px}.material-controls{align-items:flex-start;flex-direction:column;gap:18px}.strength-control{width:100%;grid-template-columns:auto 1fr 34px}.compare-button{font-size:7px}}
+@media(max-width:700px){.material-study{height:430px}.material-crosshair{width:clamp(62px,18vw,86px)}.material-readout,.material-caption{left:12px;right:12px;font-size:6px;letter-spacing:.1em}.material-readout{top:13px}.material-caption{bottom:13px}.material-controls{align-items:flex-start;flex-direction:column;gap:18px}.strength-control{width:100%;grid-template-columns:auto 1fr 34px}.compare-button{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.material-crosshair,.compare-button{transition:none}}
-.field-index{padding:clamp(76px,10vw,132px) 0 clamp(66px,8vw,100px);border-top:1px solid var(--line)}
-.field-index-top{display:flex;justify-content:space-between;gap:18px;color:var(--muted);font:8px var(--mono);letter-spacing:.16em}
-.field-index-layout{display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1.28fr);gap:clamp(36px,8vw,120px);align-items:center;padding-top:clamp(42px,7vw,84px)}
-.field-index-heading h2{margin:20px 0 22px;font:400 clamp(52px,7vw,94px)/.88 var(--display);letter-spacing:-.085em}
-.field-index-heading>p{max-width:32ch;margin:0;color:var(--muted);font:300 12px/1.9 Manrope,sans-serif}
-.revisit-link{display:inline-flex;align-items:center;gap:20px;margin-top:38px;padding-bottom:9px;border-bottom:1px solid var(--accent);color:var(--white);font:8px var(--mono);letter-spacing:.14em;text-decoration:none;transition:gap .25s}
-.revisit-link:hover{gap:28px}.revisit-link span{font-size:13px}.observation-tool{min-width:0}
-.observation-image{position:relative;height:clamp(190px,27vw,330px);overflow:hidden;background:var(--black)}
-.observation-image img{width:100%;height:100%;display:block;object-fit:cover;filter:grayscale(.82) brightness(.78);transition:transform .7s,filter .5s}
-.observation-tool:hover .observation-image img{transform:scale(1.025);filter:grayscale(.55) brightness(.9)}
-.observation-image>span{position:absolute;left:16px;bottom:14px;color:rgba(255,255,255,.78);font:7px var(--mono);letter-spacing:.16em}
-.observation-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
-.observation-tab{display:flex;align-items:center;gap:10px;padding:16px 10px 14px 0;border:0;border-bottom:1px solid transparent;margin-bottom:-1px;background:transparent;color:var(--muted);font:8px var(--mono);letter-spacing:.14em;text-align:left;cursor:pointer;transition:color .2s,border-color .2s}
-.observation-tab span{color:var(--accent);font-size:7px}.observation-tab.is-active{color:var(--white);border-color:var(--accent)}
-.observation-reading{display:grid;grid-template-columns:minmax(120px,.5fr) 1fr;gap:24px;padding-top:20px}
-.observation-reading>span{color:var(--accent);font:8px var(--mono);letter-spacing:.14em}
-.observation-reading p{margin:0;max-width:45ch;color:var(--muted);font:300 11px/1.9 Manrope,sans-serif}
-body[data-theme="light"] .observation-image img{filter:grayscale(.62)  brightness(.96)}
-@media(max-width:700px){.field-index-top{font-size:6px}.field-index-layout{grid-template-columns:1fr;gap:42px;padding-top:38px}.field-index-heading h2{font-size:clamp(54px,15vw,78px)}.field-index-heading>p{font-size:11px}.revisit-link{margin-top:24px}.observation-image{height:250px}.observation-reading{grid-template-columns:1fr;gap:10px}.observation-tab{gap:6px;font-size:7px}}
-@media(max-width:700px){.chapter-index{right:20px;left:auto}}
 @media(prefers-reduced-motion:reduce){.revisit-link,.observation-image img,.observation-tab{transition:none}}
 
-/* Cursor-origin, scroll-scrubbed 3D portals. */
-.closing-world{position:relative;isolation:isolate;overflow:clip;background:#08090a;color:#ededed;min-height:100vh}
-.world-backdrop{position:absolute;z-index:0;inset:0;background:linear-gradient(180deg,rgba(5,6,7,.8),rgba(5,6,7,.58) 42%,rgba(5,6,7,.88)),url('/media/05.webp') center/cover;filter:grayscale(1)}
-.world-content{position:relative;z-index:1;padding:1px var(--pad) 0}
-.closing-world .study-grid{grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,46px);padding:clamp(66px,10vh,112px) 0 80px}
-.closing-world .study-card{display:block;min-width:0;color:inherit}
-.study-image{display:block;position:relative;overflow:hidden;aspect-ratio:1.36;background:#111}
-.study-image img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.76)}
-.study-meta{display:block;margin-top:20px;color:rgba(240,240,240,.54);font:8px var(--mono);letter-spacing:.17em}
-.study-title{display:block;margin-top:12px;font:400 clamp(28px,4vw,54px)/.98 var(--display);letter-spacing:-.065em}
-.study-description{display:block;max-width:39ch;margin-top:12px;color:rgba(240,240,240,.62);font:300 11px/1.9 Manrope,sans-serif}
-.study-open{display:flex;justify-content:space-between;max-width:180px;margin-top:26px;padding-bottom:10px;border-bottom:1px solid rgba(240,240,240,.42);color:#eee;font:8px var(--mono);letter-spacing:.15em}
-.world-chapter{position:relative;height:270vh;background:#050505;color:#f1f1f1}
-.world-stage{position:sticky;top:0;width:100%;height:100svh;height:100dvh;min-height:520px;overflow:hidden;isolation:isolate;perspective:1400px;--focus-x:50%;--focus-y:50%;--pointer-x:0;--pointer-y:0}
-.world-image-wrap{position:absolute;inset:0;z-index:-4;overflow:hidden;transform-style:preserve-3d}
-.world-image{width:100%;height:100%;display:block;object-fit:cover;filter:grayscale(1) brightness(.5) contrast(1.12);transform:scale(.34);transform-origin:var(--focus-x) var(--focus-y);will-change:transform;backface-visibility:hidden}
-.world-atmosphere{position:absolute;inset:0;z-index:-3;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,.12) 42%,rgba(0,0,0,.74)),linear-gradient(0deg,rgba(0,0,0,.82),transparent 28%,transparent 68%,rgba(0,0,0,.45));opacity:.25;pointer-events:none}
-.world-depth-grid{position:absolute;inset:-25%;z-index:-2;opacity:0;transform:translateZ(-220px) rotateX(62deg) scale(1.5);transform-origin:center bottom;background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:80px 80px;mask-image:linear-gradient(transparent 4%,#000 45%,transparent 95%);pointer-events:none}
-.world-plane{position:absolute;z-index:-1;pointer-events:none;border:1px solid rgba(255,255,255,.22);opacity:0;transform-style:preserve-3d}
-.world-plane-a{width:44vw;height:58vh;right:8vw;top:18vh;transform:translateZ(-90px) rotateY(-24deg) rotateX(8deg);box-shadow:0 0 90px rgba(255,255,255,.035) inset}
-.world-plane-b{width:26vw;height:74vh;left:14vw;top:10vh;transform:translateZ(70px) rotateY(18deg) rotateX(-4deg);border-color:rgba(255,255,255,.12)}
-.world-header,.world-footer{position:absolute;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;gap:20px;color:rgba(255,255,255,.55);font:8px var(--mono);letter-spacing:.16em;pointer-events:none}
-.world-header{top:clamp(22px,4vh,44px)}
-.world-title{position:absolute;left:var(--pad);top:50%;width:min(520px,44vw);transform:translate3d(0,-42%,80px);transform-style:preserve-3d;opacity:0;will-change:transform,opacity}
-.world-title>span{font:8px var(--mono);letter-spacing:.2em;color:rgba(255,255,255,.58)}
-.world-title h2{margin:22px 0 18px;font:400 clamp(48px,7.2vw,104px)/.88 var(--display);letter-spacing:-.085em}
-.world-title p{max-width:35ch;margin:0;color:rgba(255,255,255,.68);font:300 12px/1.95 Manrope,sans-serif}
-.world-hud{position:absolute;right:var(--pad);bottom:clamp(82px,12vh,128px);width:min(330px,31vw);opacity:0;transform:translate3d(0,35px,100px);transform-style:preserve-3d}
-.world-hotspots{display:flex;gap:18px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.28);padding-bottom:13px}
-.world-hotspot{display:flex;gap:7px;align-items:center;border:0;padding:0;background:transparent;color:rgba(255,255,255,.54);font:8px var(--mono);letter-spacing:.12em;cursor:pointer;transition:color .25s}
-.world-hotspot i{font-style:normal;color:rgba(255,255,255,.35);font-size:7px}
-.world-hotspot.is-active,.world-hotspot:hover{color:#fff}
-.world-hotspot.is-active i{color:#fff}
-.world-note{padding-top:15px}
-.world-note span{color:rgba(255,255,255,.55);font:7px var(--mono);letter-spacing:.17em}
-.world-note p{margin:9px 0 0;color:rgba(255,255,255,.78);font:300 11px/1.85 Manrope,sans-serif}
-.world-footer{bottom:clamp(22px,4vh,44px)}
-.world-scroll-indicator b{font-size:13px;font-weight:400;padding-left:9px}
-.closing-world .field-index{position:relative;z-index:2;border-top:1px solid rgba(240,240,240,.22)}
-.closing-world .field-index-top,.closing-world .field-index-heading>p,.closing-world .observation-reading p{color:rgba(240,240,240,.64)}
-.closing-world .field-index-heading h2,.closing-world .observation-tab.is-active,.closing-world .revisit-link{color:#f0f0f0}
-.closing-world .observation-tab{color:rgba(240,240,240,.55)}
-.closing-world .observation-tab.is-active{border-color:#eee}
-.closing-world .observation-image{background:#111}
-.closing-world .observation-image img{filter:grayscale(1) brightness(.7)}
-.closing-world .footer{border-color:rgba(240,240,240,.22);color:rgba(240,240,240,.48)}
-@media(max-width:700px){
- .closing-world .study-grid{grid-template-columns:1fr;gap:48px;padding:54px 0 66px}
- .study-image{aspect-ratio:1.22}.study-meta{margin-top:15px;font-size:7px}.study-title{font-size:clamp(32px,9vw,46px)}
- .study-description{font-size:10px}.study-open{margin-top:20px}
- .world-chapter{height:225vh}.world-stage{min-height:480px}
- .world-image{transform:scale(.48);filter:grayscale(1) brightness(.46) contrast(1.08)}
- .world-title{left:22px;right:22px;top:39%;width:auto;transform:translate3d(0,-30%,35px)}
- .world-title h2{font-size:clamp(48px,13vw,76px);margin:16px 0 12px}.world-title p{font-size:10px;max-width:31ch}
- .world-hud{left:22px;right:22px;bottom:76px;width:auto;transform:translate3d(0,24px,40px)}
- .world-hotspots{gap:14px}.world-hotspot{font-size:7px}.world-note p{font-size:10px}
- .world-header,.world-footer{left:22px;right:22px;font-size:6px;letter-spacing:.11em}
- .world-plane-a{width:72vw;height:45vh;right:-18vw;top:14vh}.world-plane-b{width:44vw;height:56vh;left:-12vw;top:12vh}
- .world-depth-grid{background-size:48px 48px}.closing-world .field-index{padding-top:64px}
-}
-@media(prefers-reduced-motion:reduce){.world-image{transform:scale(1)!important;transform-origin:center!important}.world-title,.world-hud{opacity:1!important;transform:none!important}.world-depth-grid,.world-plane{opacity:.18!important;transform:none!important}}
+
+/* Three-part experience */
+#warp-text{position:relative;z-index:4;background:#101010;color:#ededed;padding:clamp(68px,9vh,108px) var(--pad) clamp(54px,7vh,80px);border:0}
+#warp-text .lab-topline{padding-bottom:24px;border-bottom:1px solid rgba(237,237,237,.14)}
+#warp-text .lab-intro{grid-template-columns:1fr;gap:16px;padding:34px 0 28px}#warp-text .lab-intro h2{font-size:clamp(48px,8vw,104px);margin:0}#warp-text .lab-intro p{max-width:44ch;font-size:11px}
+#warp-text .material-study{height:clamp(390px,55vw,680px);border:0;background:#090909}.warp-filter-defs{position:absolute;width:0;height:0;overflow:hidden}
+.warp-type{position:absolute;z-index:3;left:50%;top:50%;width:92%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none;color:#f0f0f0;mix-blend-mode:difference;filter:url(#warp-displacement)}
+.warp-type span{font:8px var(--mono);letter-spacing:.32em;margin-bottom:14px;opacity:.8}.warp-type strong{font:500 clamp(44px,10vw,142px)/.82 var(--display);letter-spacing:-.095em;white-space:nowrap}.warp-type i{margin-top:22px;font:normal 7px var(--mono);letter-spacing:.28em;opacity:.7}
+.material-crosshair{width:clamp(70px,9vw,116px);z-index:4;box-shadow:0 0 0 7px rgba(221,221,221,.025),inset 0 0 18px rgba(221,221,221,.055)}.material-crosshair:before{height:8px;top:-4px}.material-crosshair:after{width:8px;left:-4px}.material-readout,.material-caption{z-index:5}
+#warp-text .material-controls{border-color:rgba(237,237,237,.15)}#warp-text .lab-foot{padding-bottom:0}
+.portal{position:relative;background:#050505;color:#f0f0f0}.portal-track{height:360vh;position:relative}.portal-stage{position:sticky;top:0;height:100svh;height:100dvh;min-height:560px;overflow:hidden;isolation:isolate;perspective:1500px;background:#050505}
+.portal-image-wrap{position:absolute;inset:0;overflow:hidden;z-index:0;transform-style:preserve-3d}.portal-image{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.54) contrast(1.12);transform:scale(.34);border-radius:3px;will-change:transform;backface-visibility:hidden}
+.portal-atmosphere{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.3),transparent 45%,rgba(0,0,0,.58)),linear-gradient(0deg,rgba(0,0,0,.85),transparent 36%,rgba(0,0,0,.36));opacity:.3;pointer-events:none}
+.portal-depth{position:absolute;z-index:2;pointer-events:none;opacity:0;transform-style:preserve-3d;border:1px solid rgba(255,255,255,.2)}.portal-depth-a{width:48vw;height:68vh;right:8vw;top:15vh;transform:translateZ(-180px) rotateY(-25deg);box-shadow:inset 0 0 90px rgba(255,255,255,.04)}.portal-depth-b{width:30vw;height:78vh;left:11vw;top:10vh;transform:translateZ(110px) rotateY(18deg);border-color:rgba(255,255,255,.12)}
+.portal-grid{position:absolute;inset:-24%;z-index:2;opacity:0;pointer-events:none;transform:translateZ(-250px) rotateX(62deg) scale(1.5);transform-origin:center bottom;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:76px 76px;mask-image:linear-gradient(transparent 3%,#000 48%,transparent 96%)}
+.portal-header,.portal-footer{position:absolute;z-index:5;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;gap:18px;color:rgba(255,255,255,.62);font:8px var(--mono);letter-spacing:.17em}.portal-header{top:clamp(22px,4vh,44px)}
+.portal-entry{position:absolute;z-index:4;left:var(--pad);top:50%;width:min(480px,42vw);transform:translateY(-40%);will-change:transform,opacity}.portal-entry>span,.portal-world-copy>span{font:8px var(--mono);letter-spacing:.2em;color:rgba(255,255,255,.62)}
+.portal-entry h2,.portal-world-copy h3{margin:20px 0 16px;font:400 clamp(48px,7vw,98px)/.88 var(--display);letter-spacing:-.085em}.portal-entry p,.portal-world-copy p{max-width:34ch;margin:0;color:rgba(255,255,255,.7);font:300 11px/1.9 Manrope,sans-serif}
+.portal-coordinate{position:absolute;z-index:4;right:var(--pad);bottom:clamp(76px,11vh,112px);display:flex;flex-direction:column;align-items:flex-end;gap:9px;color:rgba(255,255,255,.58);font:7px var(--mono);letter-spacing:.16em}.portal-coordinate strong{font:300 clamp(28px,4vw,54px) var(--display);letter-spacing:-.06em;color:#fff}
+.portal-world-copy{position:absolute;z-index:4;left:var(--pad);top:49%;width:min(480px,42vw);opacity:0;transform:translate3d(0,50px,120px);will-change:transform,opacity}.portal-world-copy h3{font-size:clamp(54px,8vw,112px)}
+.portal-annotation{position:absolute;z-index:4;display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.7);font:7px var(--mono);letter-spacing:.16em;opacity:0;transform:translateZ(150px)}.portal-annotation i{display:grid;place-items:center;width:27px;height:27px;border:1px solid rgba(255,255,255,.5);border-radius:50%;font-style:normal}.portal-annotation-one{top:30%;right:22%}.portal-annotation-two{bottom:27%;left:53%}
+.portal-footer{z-index:6;bottom:clamp(22px,4vh,42px);pointer-events:auto}.portal-footer a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:5px}
+@media(max-width:700px){#warp-text{padding:76px 20px 58px}#warp-text .lab-topline{font-size:6px}#warp-text .lab-intro{padding:26px 0 22px}#warp-text .lab-intro h2{font-size:clamp(52px,14vw,76px)}#warp-text .material-study{height:430px}.warp-type strong{font-size:clamp(38px,11vw,68px)}.warp-type span{font-size:6px}.warp-type i{font-size:6px;letter-spacing:.18em}.material-crosshair{width:clamp(62px,18vw,86px)}.portal-track{height:330vh}.portal-stage{min-height:500px}.portal-image{filter:grayscale(1) brightness(.46) contrast(1.1)}.portal-header,.portal-footer{left:20px;right:20px;font-size:6px;letter-spacing:.1em}.portal-entry{left:22px;right:22px;top:40%;width:auto}.portal-entry h2{font-size:clamp(50px,13vw,76px)}.portal-world-copy{left:22px;right:22px;top:43%;width:auto}.portal-world-copy h3{font-size:clamp(58px,15vw,82px)}.portal-coordinate{right:22px;bottom:86px}.portal-coordinate strong{font-size:32px}.portal-depth-a{width:74vw;height:48vh;right:-14vw;top:14vh}.portal-depth-b{width:46vw;height:58vh;left:-10vw;top:12vh}.portal-grid{background-size:48px 48px}.portal-annotation{font-size:6px;gap:7px}.portal-annotation-one{right:8%;top:24%}.portal-annotation-two{left:48%;bottom:29%}.portal-footer{flex-wrap:wrap;bottom:calc(18px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.portal-track{height:auto}.portal-stage{position:relative;min-height:100svh;height:auto;padding:110px 0 90px}.portal-image{transform:scale(1)!important;border-radius:0}.portal-entry,.portal-world-copy{position:relative;left:auto;top:auto;width:auto;margin:0 22px 48px;opacity:1!important;transform:none!important}.portal-world-copy{margin-top:80px}.portal-coordinate{display:none}.portal-depth,.portal-grid,.portal-annotation{display:none}.portal-footer{position:relative;left:auto;right:auto;margin:60px 22px 0;flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -231,22 +174,16 @@ body[data-theme="light"] .observation-image img{filter:grayscale(.62)  brightnes
    <p class="description" id="chapter-description">Look at the edge where light gives way to shadow. Notice how little of a face is needed to suggest a whole person.</p>
   </div>
   <div class="chapter-index"><strong id="chapter-number">01</strong><span class="index-line"><span id="progress-fill"></span></span><span class="chapter-total">04</span></div>
-  <div class="scroll-cue"><i></i><span>SCROLL TO EXPLORE THE FOUR STUDIES</span></div>
+  <div class="scroll-cue"><i></i><span>SCROLL TO EXPLORE THE REEL</span></div>
   <div id="render-state">LOADING FOUR IMAGE FRAMES</div>
   <div id="load-error">THE IMAGE REEL COULD NOT START.<br>SHOWING THE FIRST FRAME IN STATIC MODE.</div>
  </main>
 </section>
 <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode"><span class="theme-dot"></span><span id="theme-label">LIGHT MODE</span></button>
-<section class="after-reel" id="after-reel">
- <div class="after-head">
-  <div><div class="after-label">A STUDY OF PERCEPTION / FIELD NOTES</div><h2>See what<br>moves you.</h2></div>
-  <p>OBSCURA is an interactive study of perception. It explores how light, geometry, texture and motion shape what we notice—and how a small change in one element can alter the whole image.</p>
- </div>
- <div class="field-note"><span class="field-note-index">THE METHOD / LOOK · TRACE · COMPARE</span><p>Look for the brightest point. Trace the strongest edge. Compare the subject with the space around it. The same three observations can help you read a photograph, a product, an object or an entire room.</p></div>
-<section class="field-lab" id="field-lab" aria-labelledby="lab-title">
+<section class="field-lab" id="warp-text" aria-label="The Warp Text" aria-labelledby="lab-title">
   <div class="lab-topline"><span>INTERACTIVE STUDY / 05</span><span>LIGHT · REFRACTION · MATERIAL</span></div>
   <div class="lab-intro"><div><div class="after-label">THE MATERIAL LAB / EXPERIMENT 01</div><h2 id="lab-title">Bend the<br>light.</h2></div><p>Light changes direction when it passes through a material. Move the lens across the specimen to study how a curved surface bends the image beneath it. Adjust the refractive strength, then compare it with the untouched photograph.</p></div>
-  <div class="material-study" id="material-study">
+  <div class="material-study" id="material-study"><svg class="warp-filter-defs" aria-hidden="true" focusable="false"><filter id="warp-displacement"><feTurbulence type="fractalNoise" baseFrequency=".012 .035" numOctaves="2" seed="8" result="noise"><animate attributeName="baseFrequency" dur="12s" values=".012 .035;.018 .025;.012 .035" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter></svg><div class="warp-type" aria-hidden="true"><span>THE IMAGE IS</span><strong>NEVER STILL.</strong><i>LIGHT / FORM / PERCEPTION</i></div>
    <canvas id="material-canvas" aria-label="Interactive optical refraction study. Move the lens across the photograph to distort the image."></canvas>
    <div class="material-fallback" aria-hidden="true"></div>
    <div class="material-readout"><span>SPECIMEN 03 / SCULPTURAL FORM</span><span id="lens-readout">REFRACTION STRENGTH · 1.24</span></div>
@@ -259,36 +196,7 @@ body[data-theme="light"] .observation-image img{filter:grayscale(.62)  brightnes
   </div>
   <div class="lab-foot"><span>WHAT TO NOTICE</span><p>A convex lens magnifies and bends what sits behind it. Move slowly across an edge: the distortion is strongest where the image changes direction. Increase the strength to exaggerate the bend; compare with the original to see that the material—not the object—is changing what you perceive.</p></div>
  </section>
-  <section class="closing-world" id="closing-world" aria-label="The closing visual world"><div class="world-backdrop" aria-hidden="true"></div><div class="world-content"><div class="study-grid">
-<article class="study-card"><span class="study-image"><img src="/media/05.webp" loading="lazy" alt="Monochrome concrete architecture and layered staircase"></span><span class="study-meta">FIELD STUDY 01 / GEOMETRY</span><span class="study-title">Read the structure</span><span class="study-description">Planes, mass, scale and the architecture of negative space.</span><span class="study-open">SCROLL TO ENTER <b>↓</b></span></article>
-<article class="study-card"><span class="study-image"><img src="/media/06.webp" loading="lazy" alt="Abstract white sculptural form against deep black"></span><span class="study-meta">FIELD STUDY 02 / ARRANGEMENT</span><span class="study-title">Study the arrangement</span><span class="study-description">Balance, curvature, reflected light and the space between forms.</span><span class="study-open">SCROLL TO ENTER <b>↓</b></span></article>
-</div><article class="world-chapter" id="world-structure" data-world="structure" aria-label="SPATIAL STUDY 01">
-<div class="world-stage"><div class="world-image-wrap"><img class="world-image" src="/media/05.webp" alt="Concrete architecture with layered stairs and deep structural shadows"></div><div class="world-atmosphere"></div><div class="world-depth-grid" aria-hidden="true"></div><div class="world-plane world-plane-a" aria-hidden="true"></div><div class="world-plane world-plane-b" aria-hidden="true"></div>
-<div class="world-header"><span>OBSCURA / SPATIAL STUDY 01</span><span>GEOMETRY — 01/02</span></div>
-<div class="world-title"><span>THE BUILT</span><h2>Read the<br>structure.</h2><p>Scroll through the image. The facade becomes a field of planes, edges and measured voids.</p></div>
-<div class="world-hud"><div class="world-hotspots" role="group" aria-label="SPATIAL STUDY 01 annotations"><button class="world-hotspot is-active" type="button" data-note="mass" aria-pressed="true"><i>01</i> MASS</button><button class="world-hotspot" type="button" data-note="plane" aria-pressed="false"><i>02</i> PLANE</button><button class="world-hotspot" type="button" data-note="void" aria-pressed="false"><i>03</i> VOID</button></div><div class="world-note" aria-live="polite"><span id="structure-note-label">01 / MASS</span><p id="structure-note">Broad concrete surfaces establish weight and anchor the frame.</p></div></div>
-<div class="world-footer"><span>DEPTH IS BUILT FROM OVERLAP</span><span class="world-scroll-indicator">SCROLL TO MOVE THROUGH <b>↓</b></span></div></div></article><article class="world-chapter" id="world-arrangement" data-world="arrangement" aria-label="SPATIAL STUDY 02">
-<div class="world-stage"><div class="world-image-wrap"><img class="world-image" src="/media/06.webp" alt="Abstract white sculptural form with layered curved surfaces on black"></div><div class="world-atmosphere"></div><div class="world-depth-grid" aria-hidden="true"></div><div class="world-plane world-plane-a" aria-hidden="true"></div><div class="world-plane world-plane-b" aria-hidden="true"></div>
-<div class="world-header"><span>OBSCURA / SPATIAL STUDY 02</span><span>COMPOSITION — 02/02</span></div>
-<div class="world-title"><span>THE ARRANGED</span><h2>Study the<br>arrangement.</h2><p>Move through the form. Read how balance, reflection and negative space define its presence.</p></div>
-<div class="world-hud"><div class="world-hotspots" role="group" aria-label="SPATIAL STUDY 02 annotations"><button class="world-hotspot is-active" type="button" data-note="balance" aria-pressed="true"><i>01</i> BALANCE</button><button class="world-hotspot" type="button" data-note="light" aria-pressed="false"><i>02</i> LIGHT</button><button class="world-hotspot" type="button" data-note="space" aria-pressed="false"><i>03</i> SPACE</button></div><div class="world-note" aria-live="polite"><span id="arrangement-note-label">01 / BALANCE</span><p id="arrangement-note">Opposing curves distribute visual weight. The composition stays stable without relying on symmetry.</p></div></div>
-<div class="world-footer"><span>FORM IS A RELATIONSHIP</span><span class="world-scroll-indicator">SCROLL TO MOVE THROUGH <b>↓</b></span></div></div></article><section class="field-index" id="field-index" aria-labelledby="field-index-title">
- <div class="field-index-top"><span>THE FIELD INDEX / TAKE IT WITH YOU</span><span>THREE WAYS TO READ A FRAME</span></div>
- <div class="field-index-layout">
-  <div class="field-index-heading"><div class="after-label">A PRACTICE IN LOOKING</div><h2 id="field-index-title">Notice<br>more.</h2><p>Good observation is a skill. Choose a lens and use it the next time you look at a photograph, an object or a space.</p><a class="revisit-link" href="#reel-track">REVISIT THE FOUR STUDIES <span>↗</span></a></div>
-  <div class="observation-tool">
-   <div class="observation-image"><img src="/media/04.webp" alt="Still life arranged in a quiet composition" loading="lazy"><span id="observation-image-label">STUDY 04 / STILL LIFE</span></div>
-   <div class="observation-tabs" role="group" aria-label="Choose an observation principle">
-    <button class="observation-tab is-active" type="button" data-observation="light" aria-pressed="true"><span>01</span> LIGHT</button>
-    <button class="observation-tab" type="button" data-observation="edge" aria-pressed="false"><span>02</span> EDGE</button>
-    <button class="observation-tab" type="button" data-observation="space" aria-pressed="false"><span>03</span> SPACE</button>
-   </div>
-   <div class="observation-reading" aria-live="polite"><span id="observation-kicker">FOLLOW THE HIGHLIGHT</span><p id="observation-copy">Find the brightest area first. Let your eye travel outward from it and notice how light directs attention before you consciously choose where to look.</p></div>
-  </div>
- </div>
-</section>
-<footer class="footer"><span>OBSCURA © 2026</span><span>A VISUAL FIELD GUIDE / LIGHT · FORM · SPACE · COMPOSITION</span><span>END OF REEL</span></footer></div></section>
-</section>
+<section class="portal" id="portal" aria-label="The Portal"><div class="portal-track"><div class="portal-stage"><div class="portal-image-wrap"><img class="portal-image" src="/media/05.webp" alt="Monumental monochrome architecture with deep perspective and sculptural geometry"></div><div class="portal-atmosphere"></div><div class="portal-depth portal-depth-a"></div><div class="portal-depth portal-depth-b"></div><div class="portal-grid"></div><header class="portal-header"><span>OBSCURA / THE PORTAL</span><span>AN IMAGE BECOMES A PLACE</span></header><div class="portal-entry"><span>THRESHOLD / 01</span><h2>There is<br>more beyond.</h2><p>Keep moving. The frame will give way to a space you can enter.</p></div><div class="portal-coordinate"><span>DEPTH STUDY</span><strong>00.00</strong><span>SCROLL TO PASS THROUGH</span></div><div class="portal-world-copy"><span>INSIDE THE FRAME / 001</span><h3>Space<br>without edges.</h3><p>Architecture, light and negative space become a navigable field. The image is no longer something you look at. It is somewhere you are.</p></div><div class="portal-annotation portal-annotation-one"><i>01</i><span>PLANE / OVERLAP</span></div><div class="portal-annotation portal-annotation-two"><i>02</i><span>VOID / DISTANCE</span></div><div class="portal-footer"><span>OBSCURA © 2026</span><span>ENDLESS DEPTH / CONTINUE LOOKING</span><a href="#reel-track">RETURN TO THE REEL ↑</a></div></div></div></section>
 <script type="module">
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
 import { gsap } from "https://cdn.jsdelivr.net/npm/gsap@3.14.2/+esm";
@@ -306,7 +214,7 @@ const $=s=>document.querySelector(s);
 const canvas=$("#render"),track=$("#reel-track"),copy=$("#copy"),experience=$("#experience");
 const mobile=matchMedia("(max-width:700px), (pointer:coarse)").matches;
 const reducedMotion=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let renderer,scene,camera,frames=[],ring,hub,baseRadius=1.62,targetTurn=0,currentTurn=0,active=-1,pointerX=0,pointerY=0,smoothX=0,smoothY=0;
+let renderer,scene,camera,frames=[],baseRadius=1.62,targetTurn=0,currentTurn=0,active=-1,pointerX=0,pointerY=0,smoothX=0,smoothY=0;
 const clock=new THREE.Clock();
 const vertexShader="varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}";
 const fragmentShader="uniform sampler2D uMap;uniform float uFocus;uniform float uTime;varying vec2 vUv;void main(){vec2 baseUv=gl_FrontFacing?vUv:vec2(1.0-vUv.x,vUv.y);vec2 p=baseUv-.5;float lens=exp(-dot(p,p)*13.0);float flow=sin(baseUv.y*7.0+uTime*.12)*.0012*uFocus*lens;vec2 uv=clamp(baseUv+vec2(flow,-flow*.55),.001,.999);vec3 src=texture2D(uMap,uv).rgb;float lum=dot(src,vec3(.2126,.7152,.0722));lum=clamp((lum-.46)*1.16+.46,0.0,1.0);vec3 mono=mix(vec3(lum),vec3(lum*.91,lum*.94,lum*.88),.12);gl_FragColor=vec4(mono,1.0);}";
@@ -365,7 +273,6 @@ function resize(){
  renderer.setSize(w,h,false);
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1:1.35));
  baseRadius=mobile?1.43:1.62;
- if(ring)ring.scale.setScalar(mobile?.9:1);
 }
 function showFallback(error){
  console.error("OBSCURA reel fallback",error);
@@ -396,13 +303,6 @@ function init(){
    scene.add(mesh);
    resolve(mesh);
   },undefined,reject)));
-  const ringGeometry=new THREE.TorusGeometry(1.62,.012,8,96);
-  ring=new THREE.Mesh(ringGeometry,new THREE.MeshBasicMaterial({color:0x777777,transparent:true,opacity:.23}));
-  ring.rotation.y=Math.PI/2;
-  scene.add(ring);
-  const hubGeometry=new THREE.CylinderGeometry(.13,.13,.42,32);
-  hub=new THREE.Mesh(hubGeometry,new THREE.MeshBasicMaterial({color:0x252525,metalness:.4,roughness:.7}));
-  hub.rotation.z=Math.PI/2;scene.add(hub);
   resize();
   Promise.all(load).then(loaded=>{
    frames=loaded;
@@ -495,7 +395,7 @@ themeButton.addEventListener("click",()=>setTheme(document.body.dataset.theme===
   float aspect=uAspect;
   delta.x*=aspect;
   float dist=length(delta);
-  float radius=.235;
+  float radius=.16
   float lens=1.0-smoothstep(radius*.56,radius,dist);
   vec2 direction=normalize(delta+vec2(.00001));
   float edge=sin(dist*54.0-uTime*1.15)*.0018*lens*uActive;
@@ -588,27 +488,7 @@ themeButton.addEventListener("click",()=>setTheme(document.body.dataset.theme===
 const observations={light:{k:"FOLLOW THE HIGHLIGHT",c:"Find the brightest area first. Let your eye travel outward from it and notice how light directs attention before you consciously choose where to look."},edge:{k:"TRACE THE BOUNDARY",c:"Follow the edge where one surface meets another. Hard edges create structure; soft edges create ambiguity. Notice how that changes the weight of the subject."},space:{k:"READ WHAT IS MISSING",c:"Look at the empty area around the object. Negative space is not leftover room: it balances the frame and determines how large, quiet or isolated a subject feels."}};
 document.querySelectorAll(".observation-tab").forEach(button=>button.addEventListener("click",()=>{const item=observations[button.dataset.observation];document.querySelectorAll(".observation-tab").forEach(tab=>{const selected=tab===button;tab.classList.toggle("is-active",selected);tab.setAttribute("aria-pressed",String(selected));});document.getElementById("observation-kicker").textContent=item.k;document.getElementById("observation-copy").textContent=item.c;}));
 
-/* Scroll-scrubbed zoom portals. The scroll position controls every stage. */
-(()=>{
- const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches,coarse=matchMedia("(pointer:coarse)").matches;
- let px=innerWidth/2,py=innerHeight/2,raf=0;
- window.addEventListener("pointermove",e=>{if(coarse)return;px=e.clientX;py=e.clientY;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;document.querySelectorAll(".world-stage").forEach(s=>{const r=s.getBoundingClientRect(),x=Math.max(0,Math.min(100,(px-r.left)/r.width*100)),y=Math.max(0,Math.min(100,(py-r.top)/r.height*100));s.style.setProperty("--focus-x",x+"%");s.style.setProperty("--focus-y",y+"%");s.style.setProperty("--pointer-x",((px/innerWidth-.5)*2).toFixed(3));s.style.setProperty("--pointer-y",((py/innerHeight-.5)*2).toFixed(3));const dx=(px/innerWidth-.5)*2,dy=(py/innerHeight-.5)*2,pa=s.querySelector(".world-plane-a"),pb=s.querySelector(".world-plane-b");pa.style.marginLeft=(-dx*12)+"px";pa.style.marginTop=(-dy*8)+"px";pb.style.marginLeft=(dx*9)+"px";pb.style.marginTop=(dy*7)+"px";});});},{passive:true});
- const notes={structure:{mass:["01 / MASS","Broad concrete surfaces establish weight and anchor the frame."],plane:["02 / PLANE","Walls and stairs form separate planes. Their overlap gives the image measurable depth."],void:["03 / VOID","The dark opening cuts into the mass and gives the surrounding geometry scale."]},arrangement:{balance:["01 / BALANCE","Opposing curves distribute visual weight. The composition stays stable without relying on symmetry."],light:["02 / LIGHT","Highlights reveal the changing surface angle. Light becomes a guide to the form's curvature."],space:["03 / SPACE","The black gaps around and within the sculpture are part of its shape. The void completes the object."]}};
- document.querySelectorAll(".world-chapter").forEach(chapter=>{
-  const kind=chapter.dataset.world,stage=chapter.querySelector(".world-stage"),img=chapter.querySelector(".world-image"),atmos=chapter.querySelector(".world-atmosphere"),grid=chapter.querySelector(".world-depth-grid"),pa=chapter.querySelector(".world-plane-a"),pb=chapter.querySelector(".world-plane-b"),title=chapter.querySelector(".world-title"),hud=chapter.querySelector(".world-hud"),buttons=[...chapter.querySelectorAll(".world-hotspot")],label=chapter.querySelector(".world-note span"),copy=chapter.querySelector(".world-note p");
-  buttons.forEach(button=>button.addEventListener("click",()=>{const n=notes[kind][button.dataset.note];if(!n)return;buttons.forEach(b=>{const active=b===button;b.classList.toggle("is-active",active);b.setAttribute("aria-pressed",String(active));});label.textContent=n[0];copy.textContent=n[1];gsap.fromTo(copy,{y:7,opacity:.25},{y:0,opacity:1,duration:.35,ease:"power2.out"});}));
-  if(reduced){img.style.transform="scale(1)";title.style.opacity="1";title.style.transform="translateY(-42%)";hud.style.opacity="1";hud.style.transform="none";grid.style.opacity=".12";pa.style.opacity=".12";pb.style.opacity=".1";return;}
-  const tl=gsap.timeline({scrollTrigger:{trigger:chapter,start:"top top",end:"bottom bottom",scrub:1.1,invalidateOnRefresh:true,onToggle:self=>chapter.classList.toggle("is-active",self.isActive)}});
-  tl.fromTo(img,{scale:coarse?.48:.34,borderRadius:"3px"},{scale:1.12,borderRadius:"0px",ease:"none",duration:.58},0)
-   .fromTo(atmos,{opacity:.22},{opacity:1,ease:"none",duration:.65},.12)
-   .fromTo(grid,{opacity:0,rotationX:68,z:-260},{opacity:.2,rotationX:58,z:-80,ease:"none",duration:.7},.2)
-   .fromTo(pa,{opacity:0,rotationY:-34,z:-220,x:80},{opacity:.62,rotationY:-22,z:-80,x:0,ease:"none",duration:.7},.2)
-   .fromTo(pb,{opacity:0,rotationY:28,z:120,x:-70},{opacity:.38,rotationY:16,z:60,x:0,ease:"none",duration:.7},.25)
-   .fromTo(title,{opacity:0,y:42,z:10},{opacity:1,y:0,z:90,ease:"none",duration:.34},.43)
-   .fromTo(hud,{opacity:0,y:34,z:0},{opacity:1,y:0,z:110,ease:"none",duration:.34},.58);
- });
- window.addEventListener("load",()=>ScrollTrigger.refresh(),{once:true});
-})();
+/* One continuous scroll-driven portal: image -> spatial environment. */(()=>{const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;const image=document.querySelector(".portal-image"),entry=document.querySelector(".portal-entry"),coordinate=document.querySelector(".portal-coordinate"),world=document.querySelector(".portal-world-copy"),depthA=document.querySelector(".portal-depth-a"),depthB=document.querySelector(".portal-depth-b"),grid=document.querySelector(".portal-grid"),annotations=[...document.querySelectorAll(".portal-annotation")];if(reduced){image.style.transform="scale(1)";return;}const tl=gsap.timeline({scrollTrigger:{trigger:".portal-track",start:"top top",end:"bottom bottom",scrub:1.15,invalidateOnRefresh:true}});tl.fromTo(image,{scale:.34,borderRadius:"3px"},{scale:1.12,borderRadius:"0px",ease:"none",duration:.48},0).fromTo(entry,{opacity:1,y:0},{opacity:0,y:-42,ease:"none",duration:.2},.24).fromTo(coordinate,{opacity:1,y:0},{opacity:0,y:-18,ease:"none",duration:.18},.28).fromTo(depthA,{opacity:0,rotationY:-32,z:-250,x:70},{opacity:.58,rotationY:-22,z:-90,x:0,ease:"none",duration:.48},.34).fromTo(depthB,{opacity:0,rotationY:26,z:150,x:-70},{opacity:.38,rotationY:15,z:70,x:0,ease:"none",duration:.5},.38).fromTo(grid,{opacity:0,rotationX:68,z:-260},{opacity:.17,rotationX:58,z:-90,ease:"none",duration:.52},.38).fromTo(world,{opacity:0,y:48,z:30},{opacity:1,y:0,z:140,ease:"none",duration:.3},.55).fromTo(annotations,{opacity:0,y:18,z:30},{opacity:1,y:0,z:170,ease:"none",duration:.25,stagger:.08},.66);window.addEventListener("load",()=>ScrollTrigger.refresh(),{once:true});})();
 
 </script>
 </body>
