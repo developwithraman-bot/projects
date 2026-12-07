@@ -927,6 +927,141 @@
       .jp-note-popover::after { inset:-5px; }
     }
 
+  
+    /* One continuous, edge-attached control surface: controls share a single
+       visual rail instead of floating as unrelated overlays around the canvas. */
+    .top-control-bar {
+      position:absolute; z-index:24; inset:0 0 auto; min-height:76px;
+      display:grid; grid-template-columns:minmax(190px,1fr) auto minmax(300px,1fr);
+      align-items:center; gap:clamp(12px,2vw,30px);
+      padding:10px clamp(18px,3.8vw,58px);
+      background:linear-gradient(180deg,rgba(7,7,7,.84),rgba(7,7,7,.62));
+      border-bottom:1px solid rgba(243,240,233,.12);
+      -webkit-backdrop-filter:blur(22px) saturate(125%);
+      backdrop-filter:blur(22px) saturate(125%);
+      box-shadow:0 12px 34px rgba(0,0,0,.12);
+      pointer-events:auto;
+    }
+    .top-bar-brand,.top-bar-main,.top-bar-tools {
+      min-width:0; display:flex; align-items:center;
+    }
+    .top-bar-brand { gap:16px; justify-content:flex-start; }
+    .top-control-bar .brand-lockup,.top-control-bar .edition {
+      position:static; z-index:auto; flex:none;
+    }
+    .top-control-bar .brand-lockup { gap:10px; font-size:10px; }
+    .top-control-bar .brand-mark { min-width:29px; height:29px; font-size:24px; }
+    .top-control-bar .brand-sub { display:none; }
+    .top-control-bar .edition {
+      padding-left:14px; border-left:1px solid var(--paper-18);
+      text-align:left; font-size:7px; line-height:1.3; letter-spacing:.12em;
+    }
+    .top-control-bar .edition span { margin-top:4px; font-size:6px; }
+    .top-bar-main { justify-content:center; gap:clamp(12px,2vw,28px); }
+    .top-control-bar .mode-switch-dock {
+      position:static; transform:none; display:flex; flex-direction:row;
+      align-items:center; gap:12px; white-space:nowrap;
+    }
+    .top-control-bar .mode-switch-label { font-size:6px; letter-spacing:.18em; }
+    .top-control-bar .mode-toggle {
+      gap:3px; padding:3px; border-radius:999px;
+      background:rgba(255,255,255,.045); border-color:var(--paper-18);
+      box-shadow:inset 0 1px rgba(255,255,255,.07);
+    }
+    .top-control-bar .mode-toggle button {
+      min-width:94px; height:34px; padding:0 13px; font-size:8px; letter-spacing:.12em;
+    }
+    .top-control-bar .scene-rail {
+      position:static; transform:none; gap:3px; flex:none;
+    }
+    .top-control-bar .scene-rail button {
+      min-width:31px; height:32px; padding:0 7px; border-radius:999px;
+      border:1px solid transparent; opacity:.58;
+      transition:color 240ms ease,background 240ms ease,border-color 240ms ease,opacity 240ms ease;
+    }
+    .top-control-bar .scene-rail button[aria-current="step"] {
+      color:var(--accent); opacity:1; border-color:var(--accent-soft);
+      background:var(--accent-soft);
+    }
+    .top-bar-tools { justify-content:flex-end; gap:8px; }
+    .top-control-bar .explore-controls {
+      position:static; transform:none; display:flex; align-items:center; gap:2px;
+      padding:3px 5px; border:1px solid var(--paper-18); border-radius:999px;
+      background:rgba(255,255,255,.035);
+    }
+    .top-control-bar .explore-controls button {
+      min-width:29px; height:30px; padding:0 6px; border-radius:999px;
+      color:var(--paper-70); font-size:8px;
+    }
+    .top-control-bar .explore-controls .zoom-symbol { min-width:25px; font-size:16px; }
+    .top-control-bar #zoom-readout { min-width:36px; font-size:7px; }
+    .top-control-bar .theme-toggle,.top-control-bar .tilt-toggle,.top-control-bar .archive-toggle {
+      position:static; z-index:auto; display:inline-flex; align-items:center; justify-content:center;
+      min-width:34px; width:auto; height:34px; padding:0 10px;
+      border:1px solid var(--paper-18); border-radius:999px;
+      color:var(--paper-70); background:rgba(255,255,255,.035);
+      font:7px/1 var(--mono); letter-spacing:.1em; opacity:.88;
+      transition:color 240ms ease,border-color 240ms ease,background 240ms ease,opacity 240ms ease;
+    }
+    .top-control-bar .theme-toggle { font:17px/1 var(--sans); padding:0; width:34px; }
+    .top-control-bar .archive-toggle { white-space:nowrap; }
+    .top-control-bar .archive-toggle span { color:var(--accent); margin-left:4px; }
+    .top-control-bar .tilt-toggle { display:none; }
+    .top-control-bar .theme-toggle:hover,.top-control-bar .tilt-toggle:hover,
+    .top-control-bar .archive-toggle:hover,.top-control-bar .explore-controls button:hover {
+      color:var(--paper); border-color:var(--accent); background:var(--accent-soft); opacity:1;
+    }
+    body[data-theme="light"] .top-control-bar {
+      background:linear-gradient(180deg,rgba(245,242,235,.94),rgba(245,242,235,.82));
+      border-bottom-color:rgba(25,27,31,.14);
+    }
+    @media (max-width:1100px) {
+      .top-control-bar { grid-template-columns:auto 1fr auto; gap:12px; padding-inline:18px; }
+      .top-control-bar .edition { display:none; }
+      .top-bar-main { gap:10px; }
+      .top-control-bar .mode-switch-label { display:none; }
+      .top-control-bar .mode-toggle button { min-width:82px; }
+      .top-bar-tools { gap:5px; }
+      .top-control-bar .archive-toggle { font-size:6px; padding-inline:8px; }
+    }
+    @media (max-width:700px) {
+      .top-control-bar {
+        min-height:0; grid-template-columns:1fr auto; grid-template-areas:"brand mode" "nav tools";
+        gap:8px 10px; padding:calc(8px + env(safe-area-inset-top)) 12px 9px;
+      }
+      .top-bar-brand { grid-area:brand; }
+      .top-bar-main { display:contents; }
+      .top-control-bar .brand-lockup { gap:7px; font-size:9px; }
+      .top-control-bar .brand-mark { min-width:25px; height:25px; font-size:21px; padding-right:8px; }
+      .top-control-bar .mode-switch-dock { grid-area:mode; justify-self:end; }
+      .top-control-bar .mode-toggle { padding:2px; }
+      .top-control-bar .mode-toggle button { min-width:74px; height:31px; padding:0 8px; font-size:7px; }
+      .top-control-bar .scene-rail {
+        grid-area:nav; justify-content:flex-start; gap:2px;
+      }
+      .top-control-bar .scene-rail button { min-width:27px; height:28px; font-size:7px; }
+      .top-bar-tools { grid-area:tools; gap:4px; }
+      .top-control-bar .explore-controls { gap:0; padding:2px; }
+      .top-control-bar .explore-controls button { min-width:24px; height:27px; padding:0 4px; }
+      .top-control-bar .explore-controls .zoom-symbol { min-width:21px; font-size:14px; }
+      .top-control-bar #zoom-readout { min-width:29px; font-size:6px; }
+      .top-control-bar .theme-toggle { width:29px; min-width:29px; height:29px; }
+      .top-control-bar .archive-toggle { min-width:29px; height:29px; padding:0 7px; font-size:6px; }
+      .top-control-bar .tilt-toggle { display:inline-flex; min-width:30px; height:29px; padding:0 6px; }
+      .scene-rail::after { display:none; }
+      .archive-panel { top:calc(112px + env(safe-area-inset-top)); bottom:auto; right:10px; }
+    }
+    @media (max-width:380px) {
+      .top-control-bar { padding-inline:8px; gap:7px 6px; }
+      .top-control-bar .brand-lockup { font-size:8px; }
+      .top-control-bar .mode-toggle button { min-width:65px; font-size:6px; }
+      .top-control-bar .explore-controls button { min-width:21px; }
+      .top-control-bar .explore-controls .zoom-symbol { min-width:18px; }
+      .top-control-bar #zoom-readout { min-width:25px; }
+      .top-control-bar .archive-toggle { font-size:0; min-width:28px; }
+      .top-control-bar .archive-toggle span { font-size:12px; margin:0; }
+    }
+
   </style>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"></script>
@@ -937,8 +1072,38 @@
     <canvas id="particles" aria-hidden="true"></canvas>
     <img id="still" src="https://raw.githubusercontent.com/developwithraman-bot/projects/main/ElevenLabs_image_seedream-5-5_make%20her%20wear%20w_2026-12-07T16_47_02.png" alt="KASANE wireless earphone product portrait">
     <div class="editorial-world" aria-label="KASANE interactive visual archive">
-      <div class="brand-lockup"><span class="brand-mark" aria-label="ne">ね</span><span class="brand-name">KASA<span class="brand-colon">:</span><span class="brand-ne">NE</span> <span class="brand-sub">/ PERSONAL AUDIO</span></span></div>
-      <div class="edition">KASANE AUDIO COLLECTION<span>FORM / FIT / LISTENING</span></div>
+      <header class="top-control-bar" aria-label="KASANE experience controls">
+        <div class="top-bar-brand">
+          <div class="brand-lockup"><span class="brand-mark" aria-label="ne">ね</span><span class="brand-name">KASA<span class="brand-colon">:</span><span class="brand-ne">NE</span> <span class="brand-sub">/ PERSONAL AUDIO</span></span></div>
+          <div class="edition">KASANE AUDIO COLLECTION<span>FORM / FIT / LISTENING</span></div>
+        </div>
+        <div class="top-bar-main">
+          <div class="mode-switch-dock" aria-label="Choose artwork view">
+            <span class="mode-switch-label">EXPLORE THE FORM</span>
+            <div class="mode-toggle" id="mode-toggle" role="group" aria-label="Artwork rendering mode">
+              <button id="mode-particles" type="button" aria-pressed="false">PARTICLES</button>
+              <button id="mode-solid" type="button" aria-pressed="true">SOLID</button>
+            </div>
+          </div>
+          <nav class="scene-rail" id="scene-rail" aria-label="Select a KASANE product">
+            <button type="button" data-go-chapter="0" aria-label="Open artwork one" aria-current="step">01</button>
+            <button type="button" data-go-chapter="1" aria-label="Open artwork two">02</button>
+            <button type="button" data-go-chapter="2" aria-label="Open artwork three">03</button>
+            <button type="button" data-go-chapter="3" aria-label="Open artwork four">04</button>
+          </nav>
+        </div>
+        <div class="top-bar-tools">
+          <div class="explore-controls" aria-label="Artwork controls">
+            <button class="zoom-symbol" id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+            <span id="zoom-readout" aria-live="polite">1.0×</span>
+            <button class="zoom-symbol" id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+            <button id="recenter-view" type="button" aria-label="Recenter artwork" title="Recenter artwork">↺</button>
+          </div>
+          <button class="tilt-toggle" id="tilt-toggle" type="button" aria-label="Enable phone motion perspective" aria-pressed="false" title="Phone motion perspective">TILT</button>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">☼</button>
+          <button class="archive-toggle" id="archive-toggle" type="button" aria-expanded="false" aria-controls="archive-panel">FIELD NOTES <span aria-hidden="true">+</span></button>
+        </div>
+      </header>
       <div class="particle-stat" id="particle-stat" aria-label="Particle field count" aria-hidden="true">
         <span class="particle-stat-mark" aria-hidden="true"></span>
         <strong class="particle-stat-value" id="particle-count">—</strong>
@@ -998,28 +1163,7 @@
         <span class="chapter-index-total">04</span>
       </div>
       <div class="scroll-hint" aria-hidden="true"><span>SCROLL TO TRANSFORM</span></div>
-      <nav class="scene-rail" id="scene-rail" aria-label="Select a KASANE product">
-        <button type="button" data-go-chapter="0" aria-label="Open artwork one" aria-current="step">01</button>
-        <button type="button" data-go-chapter="1" aria-label="Open artwork two">02</button>
-        <button type="button" data-go-chapter="2" aria-label="Open artwork three">03</button>
-        <button type="button" data-go-chapter="3" aria-label="Open artwork four">04</button>
-      </nav>
-      <button class="archive-toggle" id="archive-toggle" type="button" aria-expanded="false" aria-controls="archive-panel">FIELD NOTES +</button>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">☼</button>
-      <div class="explore-controls" aria-label="Artwork and appearance controls">
-        <button class="zoom-symbol" id="zoom-out" type="button" aria-label="Zoom out">−</button>
-        <span id="zoom-readout" aria-live="polite">1.0×</span>
-        <button class="zoom-symbol" id="zoom-in" type="button" aria-label="Zoom in">+</button>
-        <button id="recenter-view" type="button" aria-label="Recenter artwork" title="Recenter artwork">↺</button>
-        <button class="tilt-toggle" id="tilt-toggle" type="button" aria-label="Enable phone motion perspective" aria-pressed="false" title="Phone motion perspective">TILT</button>
-      </div>
-      <div class="mode-switch-dock" aria-label="Choose artwork view">
-        <span class="mode-switch-label">EXPLORE THE FORM</span>
-        <div class="mode-toggle" id="mode-toggle" role="group" aria-label="Artwork rendering mode">
-          <button id="mode-particles" type="button" aria-pressed="false">PARTICLES</button>
-          <button id="mode-solid" type="button" aria-pressed="true">SOLID</button>
-        </div>
-      </div>
+
       <aside class="archive-panel" id="archive-panel" role="dialog" aria-modal="false" aria-labelledby="archive-panel-title" aria-hidden="true" data-open="false">
         <div class="archive-panel-head"><span>KASANE / PRODUCT COLLECTION</span><button class="archive-close" id="archive-close" type="button" aria-label="Close field notes">×</button></div>
         <h2 id="archive-panel-title">KASANE / Product 01 — Driver Architecture</h2>
