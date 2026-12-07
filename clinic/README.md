@@ -1,21 +1,27 @@
-# Haven Clinic — demo build
+# Aurelis Medical — premium clinic website template
 
-Cloudflare Worker + D1-backed appointment-request and general-enquiry demo.
+A polished fictional private-clinic website running on a Cloudflare Worker with a D1-backed demo booking-request API.
+
+## Design / product references
+The UX takes broad inspiration from publicly visible patterns in One Medical (self-service appointment changes and virtual care), premium private-clinic journeys (clear clinician credentials and booking access), and clinic website refresh work that reduces friction between service discovery and booking. No third-party brand assets or page layouts have been copied.
 
 ## Included
-- Responsive clinic landing page with services, fictional doctor placeholders, FAQ and contact form.
-- Appointment-request API with server-side validation, same-origin checks, honeypot, basic per-IP throttling and a unique clinician/date/time constraint.
-- D1 persistence for requests and enquiries; health endpoint at /api/health.
-- Security headers, no analytics, no payment capture and no medical document uploads.
+- Editorial private-clinic visual identity, responsive layout, theme switch, reduced-motion support, responsive sticky mobile actions.
+- Service directory, six fictional clinician profiles, search, sample programme pricing, two fictional clinic branches, FAQ, health-journal previews.
+- Multi-step appointment request flow, clinician/day-based availability API, D1 persistence, unique clinician/date/time constraint, booking reference.
+- General enquiry form, newsletter capture, patient-space UI preview and article previews.
+- Same-origin POST checks, input validation, honeypot field, basic D1 request throttling, security headers.
 
-## Important: not production-ready for real patients
-- Replace all clinic details, doctor names, credentials, registration numbers, schedules, address, hours, emergency number and copy with verified information.
-- This is a REQUEST system only. Demo slots are not real availability and requests are not confirmed appointments.
-- No patient portal, OTP, staff dashboard, doctor scheduling engine, slot holds, reschedule/cancel links, waitlist, reminders, email/SMS, teleconsultation, payments, invoices, prescriptions, document storage or audit dashboard is enabled.
-- Do not enter symptoms, diagnoses, reports or other health information. This demo does not implement healthcare-grade field encryption, staff access controls, 2FA, verified OTP, retention workflows or breach response.
-- No Turnstile keys or transactional messaging credentials were supplied. Basic D1 throttling is not a substitute for a production rate-limiting service.
-- Privacy policy, terms, consent, retention and advertising compliance require review by qualified legal counsel and relevant regulators before launch.
+## Fictional template data
+Every doctor, qualification, branch, fee, address, schedule, package and programme is fabricated for presentation. Registration identifiers and testimonials are intentionally not fabricated. Replace all sample facts with evidence-backed clinic details before a client launch.
 
-## Local commands
-Install Wrangler in your development environment, then run: wrangler dev; wrangler deploy.
-Set RATE_SALT as a Worker secret before public use. Never commit secrets.
+## Demo limitations / patient safety
+- A saved appointment is a request only, never a confirmed clinical appointment.
+- No diagnosis, treatment advice, EMR, patient portal authentication, OTP, staff/admin dashboard, secure records, document upload, prescription, telemedicine video, insurance, payment, invoice, SMS/email reminders or patient-management actions are enabled.
+- D1 stores demo contact data as plain fields. Do not use real patient data. Production requires field-level encryption, strict RBAC, secure authentication, audit logs, retention controls, Turnstile, managed rate limiting, and reviewed consent and privacy implementation.
+- Newsletter rows remain pending; there is no double-opt-in email delivery configured.
+- No SMS, WhatsApp, email, payments, maps or analytics credentials have been supplied.
+- Privacy policy, terms, consent, data-retention and advertising materials are not provided; have them reviewed by qualified legal counsel and relevant healthcare regulators before real-world use.
+
+## Deploy
+The Worker is bound to Cloudflare D1 database clinic-bookings. Run `wrangler dev` for local development and `wrangler deploy` to deploy. Never commit real credentials.
