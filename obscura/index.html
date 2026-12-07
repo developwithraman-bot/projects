@@ -452,8 +452,6 @@ body[data-theme="light"] .gallery-detail::before{
 .gallery-ending-right{right:clamp(22px,7vw,112px);text-align:right}
 .gallery-ending-side>span{display:block;margin-bottom:18px;color:rgba(255,255,255,.54);font:8px var(--mono);letter-spacing:.2em}
 .gallery-ending-side h2{margin:0;font:400 clamp(42px,6.2vw,86px)/.84 var(--display);letter-spacing:-.085em;text-shadow:0 4px 28px rgba(0,0,0,.36)}
-.gallery-ending-portrait{position:absolute;z-index:1;left:50%;top:48%;width:clamp(220px,23vw,340px);height:clamp(320px,57vh,540px);margin:0;padding:9px;background:#111;border:1px solid rgba(255,255,255,.22);box-shadow:0 24px 90px rgba(0,0,0,.55);transform:translate3d(calc(-50% + var(--fall-x,0px)),calc(-50% + var(--fall-y,0px)),0) rotate(var(--fall-rotation,0deg)) scale(var(--fall-scale,1));transform-origin:50% 8%;will-change:transform}
-.gallery-ending-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:grayscale(1) contrast(1.08) brightness(.78)}
 .gallery-ending-meta{position:absolute;z-index:3;left:clamp(20px,4vw,62px);right:clamp(20px,4vw,62px);bottom:calc(24px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:18px;color:rgba(255,255,255,.42);font:7px var(--mono);letter-spacing:.14em}
 @media(max-width:700px){
  .gallery-ending{height:175svh;height:175vh}
@@ -461,10 +459,9 @@ body[data-theme="light"] .gallery-detail::before{
  .gallery-ending-left{left:18px}.gallery-ending-right{right:18px}
  .gallery-ending-side>span{font-size:6px;margin-bottom:12px;letter-spacing:.16em}
  .gallery-ending-side h2{font-size:clamp(25px,7vw,38px);line-height:.88}
- .gallery-ending-portrait{top:58%;width:clamp(150px,43vw,220px);height:clamp(260px,43vh,390px);padding:7px}
  .gallery-ending-meta{left:18px;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));font-size:5px;letter-spacing:.08em;line-height:1.6}
 }
-@media(prefers-reduced-motion:reduce){.gallery-ending-portrait{will-change:auto}}
+@media(prefers-reduced-motion:reduce){.gallery-ending-side{transition:none}}
 
 </style>
 </head>
@@ -529,10 +526,7 @@ body[data-theme="light"] .gallery-detail::before{
    <div class="gallery-ending-side gallery-ending-left" id="gallery-ending-left">
     <span>THE ROOM</span><h2>FALLS<br>AWAY.</h2>
    </div>
-   <figure class="gallery-ending-portrait" id="gallery-ending-portrait">
-    <img src="/media/26.webp" alt="The final portrait from the OBSCURA photographic study">
-   </figure>
-   <div class="gallery-ending-side gallery-ending-right" id="gallery-ending-right">
+      <div class="gallery-ending-side gallery-ending-right" id="gallery-ending-right">
     <span>THE IMAGE</span><h2>REMAINS.</h2>
    </div>
    <div class="gallery-ending-meta">
@@ -735,7 +729,6 @@ document.addEventListener("visibilitychange",()=>{
  const detailDescription=document.getElementById("gallery-detail-description"),detailCredit=document.getElementById("gallery-detail-credit");
  const galleryThreshold=document.getElementById("gallery-threshold");
  const galleryEnding=document.getElementById("gallery-ending");
- const endingPortrait=document.getElementById("gallery-ending-portrait");
  const endingLeft=document.getElementById("gallery-ending-left");
  const endingRight=document.getElementById("gallery-ending-right");
  const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches,coarse=matchMedia("(pointer:coarse)").matches;
@@ -822,7 +815,7 @@ document.addEventListener("visibilitychange",()=>{
   const frameMaterial=new THREE.MeshStandardMaterial({color:galleryTheme==="light"?0xbab7b0:0x101010,roughness:.62,metalness:.12});
   galleryFrameMaterials.push(frameMaterial);
   const frame=new THREE.Mesh(new THREE.BoxGeometry(width+.28,height+.3,.12),frameMaterial);
-  frame.position.set(0,0,z-.06);scene.add(frame);
+  frame.position.set(0,0,z-.06);frame.userData.basePosition=frame.position.clone();frame.userData.baseRotation=frame.quaternion.clone();scene.add(frame);
   const material=new THREE.MeshStandardMaterial({
    map:source,color:0xffffff,roughness:.92,metalness:0,
    emissive:galleryTheme==="light"?0x000000:0x0c0c0c,emissiveMap:source,
@@ -831,6 +824,7 @@ document.addEventListener("visibilitychange",()=>{
   const picture=new THREE.Mesh(new THREE.PlaneGeometry(width,height),material);
   picture.position.set(0,0,z+.04);
   picture.userData.workIndex=works.length-1;picture.userData.artWidth=width;picture.userData.artHeight=height;picture.userData.gallerySide=0;
+  picture.userData.frame=frame;picture.userData.basePosition=picture.position.clone();picture.userData.baseRotation=picture.quaternion.clone();
   scene.add(picture);artworks.push(picture);
   const spot=new THREE.SpotLight(galleryTheme==="light"?0xffffff:0xfff8f0,1,0,.34,.9,2);
   spot.power=galleryTheme==="light"?1180:1650;spot.userData.basePower=1650;
@@ -1088,20 +1082,32 @@ document.addEventListener("visibilitychange",()=>{
   const easeOut=t=>1-Math.pow(1-t,3);
   const leftIn=easeOut(clamp01(value/.42));
   const rightIn=easeOut(clamp01((value-.08)/.42));
-  const fall=Math.pow(clamp01((value-.12)/.88),2.15);
+  const pop=easeOut(clamp01(value/.48));
+  const fall=Math.pow(clamp01((value-.48)/.52),2.05);
+  const finalPicture=artworks.find(mesh=>mesh.userData.workIndex===sideWorkCount);
+  const finalFrame=finalPicture?.userData.frame;
+  if(finalPicture&&finalFrame&&camera){
+   const basePicture=finalPicture.userData.basePosition,baseFrame=finalFrame.userData.basePosition;
+   const basePictureRotation=finalPicture.userData.baseRotation,baseFrameRotation=finalFrame.userData.baseRotation;
+   const pictureTarget=camera.localToWorld(new THREE.Vector3(0,0,-9));
+   const frameTarget=camera.localToWorld(new THREE.Vector3(0,0,-9.09));
+   const fallY=fall*(coarse?7.4:8.8),fallX=fall*(coarse?-.22:.32),fallZ=fall*.8;
+   finalPicture.position.set(lerp(basePicture.x,pictureTarget.x,pop)+fallX,lerp(basePicture.y,pictureTarget.y,pop)-fallY,lerp(basePicture.z,pictureTarget.z,pop)-fallZ);
+   finalFrame.position.set(lerp(baseFrame.x,frameTarget.x,pop)+fallX,lerp(baseFrame.y,frameTarget.y,pop)-fallY,lerp(baseFrame.z,frameTarget.z,pop)-fallZ);
+   finalPicture.quaternion.slerpQuaternions(basePictureRotation,camera.quaternion,pop);
+   finalFrame.quaternion.slerpQuaternions(baseFrameRotation,camera.quaternion,pop);
+   const scale=1-fall*.12;finalPicture.scale.setScalar(scale);finalFrame.scale.setScalar(scale);
+  }
+  const convergence=clamp01((value-.62)/.34);
   if(endingLeft){
    endingLeft.style.opacity=String(leftIn);
-   endingLeft.style.transform="translate3d("+((-116*(1-leftIn)).toFixed(2))+"%,0,0)";
+   const meet=window.innerWidth*.5-(window.innerWidth*.07)-endingLeft.offsetWidth;
+   endingLeft.style.transform="translate3d(calc("+(-116*(1-leftIn)).toFixed(2)+"% + "+(meet*convergence).toFixed(1)+"px),0,0)";
   }
   if(endingRight){
    endingRight.style.opacity=String(rightIn);
-   endingRight.style.transform="translate3d("+((116*(1-rightIn)).toFixed(2))+"%,0,0)";
-  }
-  if(endingPortrait){
-   endingPortrait.style.setProperty("--fall-y",(fall*window.innerHeight*1.34).toFixed(1)+"px");
-   endingPortrait.style.setProperty("--fall-x",(fall*window.innerWidth*.035).toFixed(1)+"px");
-   endingPortrait.style.setProperty("--fall-rotation",(fall*13).toFixed(2)+"deg");
-   endingPortrait.style.setProperty("--fall-scale",(1-fall*.09).toFixed(3));
+   const meet=window.innerWidth*.5-(window.innerWidth*.07)-endingRight.offsetWidth;
+   endingRight.style.transform="translate3d(calc("+(116*(1-rightIn)).toFixed(2)+"% - "+(meet*convergence).toFixed(1)+"px),0,0)";
   }
  }
  updateGalleryEnding(0);
