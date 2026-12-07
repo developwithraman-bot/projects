@@ -1,29 +1,27 @@
 # OBSCURA — Interactive Material & Light Laboratory
 
-An interactive visual-literacy experience about how light, geometry, texture and motion shape perception.
+An editorial visual field guide that teaches how light, geometry, texture and composition shape perception.
 
 ## Release
-Version 3.0 — material and light laboratory, pointer-driven liquid particle field, persistent theme switch.
+Version 3.1 — reel visibility repair and an interactive optical refraction study.
 
 ## Live
 https://obscura.ramans.workers.dev
 
-## Purpose
-OBSCURA is an experimental visual field guide. It moves from four photographic observations into a hands-on material laboratory. Visitors learn to inspect contrast, edges, negative space and composition, then explore a responsive particle field that makes invisible forces visible.
-
 ## Experience
 - A four-image 3D vertical reel introduces the human form, geometry, material and composition.
-- The reel advances with native scroll and releases into the editorial experience after one full rotation.
-- The second act is an interactive particle lattice. Pointer proximity creates local displacement, a tangential current and a damped return to equilibrium. The effect is limited to the field around the cursor.
-- A dark/light theme switch changes the full visual system between charcoal/stone and warm paper/graphite, with restrained sage-grey accents.
-- The particle field is a separate canvas experiment; it is not a second 3D image reel and does not use Kasane's particle aesthetic.
-- The page respects reduced-motion preferences, uses a capped device pixel ratio, and pauses the particle animation when the field leaves the viewport.
+- Reel frames render on both sides, so photographs remain visible as they rotate behind the camera.
+- The second act is a hands-on optical study. A cursor-controlled lens locally refracts a sculptural photograph in real time.
+- A strength control changes the magnitude of the simulated refraction; holding the compare control reveals the untouched specimen.
+- The study explains the difference between an image and the material bending the light that reaches the eye.
+- A persistent dark/light theme switch changes the experience between charcoal/stone and warm paper/graphite.
+- The optical study pauses offscreen, uses a capped device pixel ratio, and supports reduced-motion preferences.
 
-## Visual direction
-Editorial instrument-panel meets material research journal. Warm charcoal, mineral grey, muted sage and paper tones. Motion is used to explain light, pressure, displacement and return—not as decoration.
+## Art direction
+Editorial material-research journal: mineral greys, warm charcoal, muted sage and paper. Motion exists to explain optical behaviour, not to decorate the page.
 
-## Interaction inspiration
-The interaction language is informed by MotionSites' separation of scroll, hover, parallax and shader patterns, and Scrolltide's component-first approach to 3D, shaders and tactile interactions. The implementation is purpose-built for OBSCURA rather than copying a reference.
+## Interaction research
+The interaction language was informed by MotionSites' separation of scroll, hover, parallax and shader patterns, Scrolltide's component-first motion examples and shader library, and scrollytelling examples where pinned scenes and scroll position explain a sequence. OBSCURA uses these ideas to make the visual experiment understandable rather than copying a reference.
 
 ## Media
 Four monochrome editorial photographs are proxied through the Worker and cached at the edge:
@@ -33,6 +31,6 @@ Four monochrome editorial photographs are proxied through the Worker and cached 
 - Vase still life — Maria Lupan / Unsplash
 
 ## Files
-- `index.html` — standalone page, reel, theme switch and interactive particle field
+- `index.html` — reel, optical study, theme switch and responsive presentation
 - `worker.js` — Cloudflare Worker, embedded HTML and cached image proxy
 - `wrangler.toml` — Worker configuration
