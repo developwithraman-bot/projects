@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="OBSCURA — seven frames exploring light, form and perspective.">
+<meta property="og:title" content="OBSCURA — The Photographic Reel">
+<meta property="og:description" content="Seven frames. One continuous study of perspective.">
+<title>OBSCURA — The Photographic Reel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050505;--paper:#efede7;--muted:rgba(239,237,231,.52);--line:rgba(239,237,231,.14);--accent:#91a8bd;--mono:"DM Mono",monospace;--sans:"Manrope",sans-serif;--display:"Space Grotesk",sans-serif;--pad:clamp(20px,4.2vw,66px)}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:auto;scrollbar-width:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
+body{margin:0;background:var(--bg);color:var(--paper);font-family:var(--sans);overflow-x:hidden}
+::selection{background:var(--paper);color:#080808}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+#sequence{position:relative;height:700svh;background:#050505}
+#stage{perspective:1400px;transform-style:preserve-3d;position:sticky;top:0;height:100svh;height:100dvh;min-height:560px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 68% 49%,rgba(135,127,112,.075),transparent 47%),#050505}
+#stage:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.45),transparent 52%),linear-gradient(0deg,rgba(0,0,0,.42),transparent 25%,transparent 76%,rgba(0,0,0,.25))}
+#stage:after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.14;background:linear-gradient(90deg,transparent calc(100% - 1px),rgba(255,255,255,.09) 100%);background-size:12.5% 100%;mask-image:linear-gradient(90deg,transparent,black 18%,black 82%,transparent)}
+#reel-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;outline:0;pointer-events:none}
+#fallback-image{position:absolute;z-index:1;left:57%;top:48%;width:min(49vw,720px);height:auto;aspect-ratio:1.72;object-fit:cover;transform:translate(-50%,-50%);opacity:0;transition:opacity .35s;filter:drop-shadow(0 22px 34px rgba(0,0,0,.5))}
+body.no-webgl #fallback-image,body.reduced #fallback-image{opacity:1}
+body.no-webgl #reel-canvas,body.reduced #reel-canvas{opacity:0}
+.header{position:absolute;z-index:12;top:0;left:0;right:0;height:82px;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.08)}
+.wordmark{display:flex;align-items:center;gap:12px;font:600 13px var(--display);letter-spacing:.19em}
+.wordmark-mark{width:26px;height:26px;border:1px solid rgba(239,237,231,.52);border-radius:50%;display:grid;place-items:center;font:400 12px Georgia,serif;letter-spacing:0;color:var(--accent)}
+.wordmark small{display:block;margin-top:3px;color:rgba(239,237,231,.42);font:7px var(--mono);letter-spacing:.16em}
+.header-note{font:8px var(--mono);letter-spacing:.19em;text-transform:uppercase;color:rgba(239,237,231,.48)}
+.header-note span{color:var(--accent)}
+.vertical-label{position:absolute;z-index:7;right:var(--pad);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font:8px var(--mono);letter-spacing:.2em;color:rgba(239,237,231,.35);text-transform:uppercase}
+.vertical-label b{font-weight:400;color:var(--accent)}
+.copy-plane{position:absolute;z-index:8;left:var(--pad);top:50%;transform:translateY(-38%) translateZ(80px);width:min(34vw,460px);pointer-events:none;perspective:1000px}
+.copy-top{display:flex;align-items:center;gap:12px;margin-bottom:24px;color:var(--accent);font:8px var(--mono);letter-spacing:.18em;text-transform:uppercase}
+.copy-top:before{content:"";display:block;width:25px;height:1px;background:var(--accent)}
+#chapter-title{margin:0;max-width:8.5ch;font:500 clamp(44px,5.6vw,82px)/.94 var(--display);letter-spacing:-.075em;text-wrap:balance;transition:color .55s}
+#chapter-description{margin:20px 0 0;max-width:31ch;font:400 clamp(12px,1.05vw,14px)/1.85 var(--sans);color:rgba(239,237,231,.61);letter-spacing:.005em}
+.copy-bottom{display:flex;align-items:center;gap:16px;margin-top:34px;color:rgba(239,237,231,.38);font:8px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.copy-bottom .rule{display:block;width:50px;height:1px;background:var(--accent);opacity:.8}
+.chapter-counter{position:absolute;z-index:9;left:var(--pad);bottom:clamp(34px,5vh,56px);display:flex;align-items:baseline;gap:8px;font:10px var(--mono);letter-spacing:.1em;color:rgba(239,237,231,.45);font-variant-numeric:tabular-nums}
+.chapter-counter strong{font:400 25px var(--display);letter-spacing:-.06em;color:var(--paper)}
+.chapter-counter span:last-child{color:rgba(239,237,231,.28)}
+.scroll-cue{position:absolute;z-index:9;right:var(--pad);bottom:clamp(35px,5vh,58px);display:flex;align-items:center;gap:12px;color:rgba(239,237,231,.5);font:8px var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.scroll-cue i{display:block;width:40px;height:1px;background:var(--accent);transform-origin:left}
+.scroll-cue b{font-weight:400;color:var(--accent)}
+.progress-rail{position:absolute;z-index:10;left:calc(var(--pad) + 1px);top:50%;height:clamp(100px,18vh,160px);width:1px;background:rgba(239,237,231,.16);transform:translateY(-50%);margin-top:0}
+.progress-rail span{position:absolute;left:0;top:0;width:1px;height:100%;background:var(--accent);transform:scaleY(0);transform-origin:top}
+.chapter-dots{position:absolute;z-index:10;right:var(--pad);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:11px}
+.chapter-dots button{width:17px;height:17px;padding:0;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
+.chapter-dots button:after{content:"";width:3px;height:3px;border-radius:50%;background:rgba(239,237,231,.32);transition:transform .4s,background .4s}
+.chapter-dots button[aria-current=step]:after{background:var(--accent);transform:scale(2.1)}
+#loading{position:absolute;z-index:20;inset:0;display:flex;align-items:center;justify-content:center;background:#050505;transition:opacity .65s,visibility .65s}
+#loading.done{opacity:0;visibility:hidden}
+.loader-inner{width:190px;text-align:center}
+.loader-word{font:500 11px var(--mono);letter-spacing:.25em;color:var(--paper)}
+.loader-track{margin-top:17px;width:100%;height:1px;background:rgba(239,237,231,.14)}
+#loader-fill{display:block;width:0;height:1px;background:var(--accent);transition:width .2s}
+#loader-state{display:block;margin-top:10px;font:7px var(--mono);letter-spacing:.17em;color:rgba(239,237,231,.38);text-transform:uppercase}
+#chapter-title.is-changing,#chapter-description.is-changing{opacity:0;transform:translateY(7px);filter:blur(2px)}
+#chapter-title,#chapter-description{transition:opacity .35s,transform .45s cubic-bezier(.22,1,.36,1),filter .35s}
+#chapter-title{transform:translateY(0)}
+#chapter-description{transform:translateY(0)}
+#frame-label{position:absolute;z-index:8;right:clamp(80px,9vw,150px);top:clamp(105px,13vh,145px);font:8px var(--mono);letter-spacing:.18em;color:rgba(239,237,231,.3);text-transform:uppercase;text-align:right}
+#frame-label strong{display:block;margin-top:7px;color:var(--accent);font-weight:400;letter-spacing:.12em}
+#watermark{position:absolute;z-index:0;right:-.04em;bottom:-.2em;pointer-events:none;white-space:nowrap;color:rgba(239,237,231,.022);font:700 clamp(120px,23vw,340px)/.8 var(--display);letter-spacing:-.105em;transform:translateZ(-180px);user-select:none}
+.end-section{min-height:88svh;background:#0a0a09;padding:clamp(90px,13vh,160px) var(--pad) 36px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.end-section:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 24%,rgba(156,130,105,.08),transparent 45%);pointer-events:none}
+.end-top,.end-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;gap:24px;color:rgba(239,237,231,.4);font:8px var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.end-title{position:relative;z-index:1;margin:70px 0;font:500 clamp(56px,11vw,156px)/.86 var(--display);letter-spacing:-.095em;max-width:1000px}
+.end-title em{font-family:Georgia,serif;font-weight:400;color:#b5a28d}
+.end-copy{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:end;gap:30px;border-top:1px solid var(--line);padding-top:22px}
+.end-copy p{margin:0;max-width:330px;color:rgba(239,237,231,.52);font-size:12px;line-height:1.8}
+.end-link{display:inline-flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid rgba(239,237,231,.38);font:9px var(--mono);letter-spacing:.16em;text-transform:uppercase;transition:color .3s,border-color .3s}
+.end-link:hover{color:var(--accent);border-color:var(--accent)}
+.end-bottom{padding-top:70px}
+.fallback-copy{display:none}
+@media(max-width:900px){
+ .copy-plane{width:min(39vw,360px);left:4vw}
+ #chapter-title{font-size:clamp(42px,6vw,66px)}
+ .header{height:70px}
+ #frame-label{right:65px}
+}
+@media(max-width:700px){
+ #sequence{height:700svh}
+ #stage{min-height:600px}
+ .header{height:64px;padding:0 20px}
+ .header-note{font-size:7px;letter-spacing:.1em}
+ .wordmark{font-size:11px;gap:9px}
+ .wordmark-mark{width:23px;height:23px}
+ .copy-plane{top:auto;bottom:clamp(112px,16vh,150px);left:22px;right:22px;transform:none;width:auto}
+ #chapter-title{font-size:clamp(38px,11vw,58px);max-width:8ch}
+ #chapter-description{font-size:11px;max-width:30ch;margin-top:12px}
+ .copy-top{margin-bottom:13px;font-size:7px}
+ .copy-bottom{margin-top:18px;font-size:7px}
+ .progress-rail{left:22px;top:48%;height:92px}
+ .chapter-counter{left:22px;bottom:29px}
+ .chapter-counter strong{font-size:21px}
+ .scroll-cue{right:20px;bottom:33px;font-size:7px;gap:8px}
+ .scroll-cue i{width:22px}
+ .vertical-label{display:none}
+ #frame-label{top:82px;right:22px;font-size:7px}
+ .chapter-dots{right:16px;left:auto;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;gap:6px}
+ .chapter-dots button{width:13px;height:13px}
+ #watermark{font-size:36vw;bottom:22vh;right:-.08em}
+ #fallback-image{left:50%;top:30%;width:min(86vw,480px)}
+ .end-section{min-height:90svh;padding:90px 22px 28px}
+ .end-top,.end-bottom{font-size:7px;letter-spacing:.1em;flex-wrap:wrap}
+ .end-title{font-size:clamp(52px,14vw,88px);margin:60px 0}
+ .end-copy{align-items:start;flex-direction:column}
+ .end-bottom{padding-top:45px}
+}
+@media(max-height:700px) and (max-width:700px){.copy-plane{bottom:86px}.copy-top{margin-bottom:9px}#chapter-title{font-size:36px}#chapter-description{font-size:10px;line-height:1.55;margin-top:8px}.copy-bottom{margin-top:11px}.chapter-counter{bottom:18px}.scroll-cue{bottom:22px}}\n@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+</style>
+</head>
+<body>
+<section id="sequence" aria-label="OBSCURA seven-frame photographic reel">
+ <div id="stage">
+  <div class="header">
+   <a class="wordmark" href="#sequence"><span class="wordmark-mark">O</span><span>OBSCURA<small>VISUAL STUDIES</small></span></a>
+   <div class="header-note">A STUDY IN <span>SEVEN</span> FRAMES &nbsp; / &nbsp; 2026</div>
+  </div>
+  <div id="watermark" aria-hidden="true">OBSCURA</div>
+  <canvas id="reel-canvas" aria-label="A seven image 3D reel, advanced by scrolling"></canvas>
+  <img id="fallback-image" src="/media/01.webp" alt="A blue-lit portrait in the OBSCURA listening archive">
+  <div class="copy-plane" id="chapter-copy" aria-live="polite">
+   <div class="copy-top"><span id="chapter-kicker">01 / THE LISTENER</span></div>
+   <h1 id="chapter-title">Before the sound,<br>there is attention.</h1>
+   <p id="chapter-description">The image begins before the shutter. It begins with the person who gives it space.</p>
+   <div class="copy-bottom"><span class="rule"></span><span id="chapter-material">A HUMAN STUDY</span></div>
+  </div>
+  <div id="frame-label">OBSCURA / PHOTOGRAPHIC ARCHIVE<strong id="frame-sub">FORM — 01</strong></div>
+  <div class="vertical-label">SOUND IN <b>PHYSICAL</b> FORM</div>
+  <div class="progress-rail" aria-hidden="true"><span id="progress-fill"></span></div>
+  <div class="chapter-counter"><strong id="current-number">01</strong><span>/</span><span>07</span></div>
+  <div class="chapter-dots" id="chapter-dots" aria-label="Choose a frame">
+   <button type="button" aria-label="Go to frame 1" aria-current="step" data-step="0"></button>
+   <button type="button" aria-label="Go to frame 2" data-step="1"></button>
+   <button type="button" aria-label="Go to frame 3" data-step="2"></button>
+   <button type="button" aria-label="Go to frame 4" data-step="3"></button>
+   <button type="button" aria-label="Go to frame 5" data-step="4"></button>
+   <button type="button" aria-label="Go to frame 6" data-step="5"></button>
+   <button type="button" aria-label="Go to frame 7" data-step="6"></button>
+  </div>
+  <div class="scroll-cue"><i></i><span><b>SCROLL</b> TO TURN</span></div>
+  <div id="loading"><div class="loader-inner"><div class="loader-word">OBSCURA</div><div class="loader-track"><span id="loader-fill"></span></div><span id="loader-state">PREPARING THE ARCHIVE</span></div></div>
+ </div>
+</section>
+<footer class="end-section">
+ <div class="end-top"><span>OBSCURA / IMAGE / FORM / LIGHT</span><span>END OF THE REEL · 07 / 07</span></div>
+ <div>
+  <div class="copy-top">THE LISTENING STUDY / COMPLETE</div>
+  <h2 class="end-title">The sound fades.<br><em>The form remains.</em></h2>
+  <div class="end-copy"><p>Seven stills, one continuous movement. The object is only half the experience; the rest belongs to the listener.</p><a class="end-link" href="#sequence">Return to the first frame <span>↗</span></a></div>
+ </div>
+ <div class="end-bottom"><span>© 2026 OBSCURA</span><span>A STUDY IN PERSPECTIVE.</span><a href="#sequence">RETURN TO THE REEL ↑</a></div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"></script>
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+const chapters = [
+ {kicker:"01 / THE HUMAN FRAME",title:"A world<br>in stillness.",description:"A face, a gesture, a moment held just before it disappears. Every image begins with a point of view.",material:"PORTRAIT / PRESENCE",accent:"#b7a58d",file:"01"},
+ {kicker:"02 / THE NEAR FIELD",title:"Closer<br>than before.",description:"Distance changes the way a subject speaks. Details surface when the frame gives them room.",material:"PROXIMITY / DETAIL",accent:"#a7b3b4",file:"02"},
+ {kicker:"03 / THE SUBJECT",title:"Seen from<br>another side.",description:"The same world can hold several truths. A shift in angle changes everything that follows.",material:"FORM / PERSPECTIVE",accent:"#b88d76",file:"03"},
+ {kicker:"04 / THE REVEAL",title:"What lies<br>beneath.",description:"A photograph can expose structure as clearly as it captures a surface. Look a little longer.",material:"STRUCTURE / REVEAL",accent:"#c1b8a8",file:"04"},
+ {kicker:"05 / THE OBJECT",title:"A shape<br>of its own.",description:"Light finds the edges. Shadow gives them weight. The object becomes its own landscape.",material:"OBJECT / LIGHT",accent:"#aaa69d",file:"05"},
+ {kicker:"06 / THE AFTERIMAGE",title:"Light stays<br>behind.",description:"Some frames keep their presence after the eye has moved on. This is the image that lingers.",material:"MEMORY / AFTERIMAGE",accent:"#b68d79",file:"06"},
+ {kicker:"07 / THE LAST FRAME",title:"A moment<br>made still.",description:"The reel slows. The final image settles. What remains is not an answer, but a feeling.",material:"STILLNESS / CLOSURE",accent:"#bd9277",file:"07"}
+];
+
+const $ = (s)=>document.querySelector(s);
+const stage = $("#stage");
+const canvas = $("#reel-canvas");
+const fallback = $("#fallback-image");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mobile = matchMedia("(max-width: 700px)").matches;
+const isWebGL = (()=>{try{const c=document.createElement("canvas");return !!(window.WebGLRenderingContext&&(c.getContext("webgl2")||c.getContext("webgl")||c.getContext("experimental-webgl")));}catch{return false;}})();
+let renderer,scene,camera,wheel,cardGroups=[],textures=[],ready=false,activeIndex=0,scrollTrigger=null;
+let wheelRadius = mobile ? 2.18 : 2.72;
+let cardWidth = mobile ? 3.45 : 4.45;
+let cardHeight = cardWidth / 1.72;
+let maxRotation = 6 * Math.PI * 2 / 7;
+const angleStep = Math.PI * 2 / 7;
+const setAccent = (color)=>document.documentElement.style.setProperty("--accent",color);
+
+function setActive(index, force=false){
+ index = Math.max(0,Math.min(6,index));
+ if(index===activeIndex && !force) return;
+ activeIndex=index;
+ const data=chapters[index];
+ const title=$("#chapter-title"),desc=$("#chapter-description"),kicker=$("#chapter-kicker"),material=$("#chapter-material");
+ const swap=()=>{
+  kicker.textContent=data.kicker;
+  title.innerHTML=data.title;
+  desc.textContent=data.description;
+  material.textContent=data.material;
+  $("#current-number").textContent=String(index+1).padStart(2,"0");
+  $("#frame-sub").textContent="FORM — "+String(index+1).padStart(2,"0");
+  fallback.src="/media/"+data.file+(index===1||index===2||index===3?".png":".webp");
+  fallback.alt=data.kicker.toLowerCase()+" — OBSCURA visual study";
+  setAccent(data.accent);
+  $("#chapter-dots").querySelectorAll("button").forEach((b,i)=>{if(i===index)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});
+ };
+ if(window.gsap && !reduced && !force){
+  gsap.to([title,desc],{opacity:0,y:8,filter:"blur(2px)",duration:.18,ease:"power2.out",onComplete:()=>{
+   swap();
+   gsap.fromTo([title,desc],{opacity:0,y:8,filter:"blur(2px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.48,stagger:.035,ease:"power3.out"});
+  }});
+ }else{swap();title.style.opacity=1;desc.style.opacity=1;title.style.transform="none";desc.style.transform="none";}
+}
+
+function updateFromProgress(progress,renderNow=true){
+ const p=Math.max(0,Math.min(1,progress));
+ if(wheel){wheel.rotation.x=maxRotation*p;wheel.rotation.z=-.035+Math.sin(p*Math.PI*2)*.018;}
+ $("#progress-fill").style.transform="scaleY("+p+")";
+ const next=Math.min(6,Math.round(p*6));
+ setActive(next);
+ if(renderNow && renderer && scene && camera) renderer.render(scene,camera);
+}
+function resize(){
+ if(!renderer||!camera)return;
+ const w=stage.clientWidth,h=stage.clientHeight;
+ renderer.setSize(w,h,false);
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?1:1.35));
+ camera.aspect=w/h;
+ camera.fov=mobile?35:37;
+ camera.position.set(mobile?0:.58,mobile?.08:.12,mobile?9.65:10.3);
+ camera.lookAt(0,0,0);
+ camera.updateProjectionMatrix();
+ if(wheel){wheel.position.x=mobile?0:1.18;wheel.position.y=mobile?.82:0;}
+ renderer.render(scene,camera);
+}
+
+function createWheel(){
+ scene=new THREE.Scene();
+ scene.background=new THREE.Color(0x050505);
+ camera=new THREE.PerspectiveCamera(37,stage.clientWidth/stage.clientHeight,.1,80);
+ renderer=new THREE.WebGLRenderer({canvas,alpha:false,antialias:!mobile,powerPreference:"low-power",precision:"mediump"});
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?1:1.35));
+ renderer.setSize(stage.clientWidth,stage.clientHeight,false);
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.NoToneMapping;
+ renderer.setClearColor(0x050505,1);
+
+ const ambient=new THREE.AmbientLight(0xffffff,.86);scene.add(ambient);
+ const key=new THREE.DirectionalLight(0xe7e0d2,1.05);key.position.set(-3,5,8);scene.add(key);
+ const edge=new THREE.DirectionalLight(0x8495a5,.38);edge.position.set(5,-3,-4);scene.add(edge);
+
+ wheel=new THREE.Group();
+ wheel.position.x=mobile?0:1.18;
+ wheel.rotation.z=-.035;
+ scene.add(wheel);
+
+ // Two machined rims and a narrow axle establish the reel's physical structure.
+ const rimMat=new THREE.MeshStandardMaterial({color:0x504e49,metalness:.76,roughness:.38});
+ const rimInnerMat=new THREE.MeshStandardMaterial({color:0x242321,metalness:.66,roughness:.48});
+ for(const x of [-cardWidth*.52,cardWidth*.52]){
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(wheelRadius,.025,8,112),rimMat);
+  rim.rotation.y=Math.PI/2;rim.position.x=x;wheel.add(rim);
+  const inner=new THREE.Mesh(new THREE.TorusGeometry(wheelRadius-.12,.009,6,112),rimInnerMat);
+  inner.rotation.y=Math.PI/2;inner.position.x=x;wheel.add(inner);
+ }
+ const axle=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,cardWidth+1.1,32),rimMat);
+ axle.rotation.z=Math.PI/2;wheel.add(axle);
+ for(const x of [-cardWidth*.52-.04,cardWidth*.52+.04]){
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.26,.26,.14,40),rimMat);
+  hub.rotation.z=Math.PI/2;hub.position.x=x;wheel.add(hub);
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.15,32),rimInnerMat);
+  cap.rotation.z=Math.PI/2;cap.position.x=x+(x>0?.09:-.09);wheel.add(cap);
+ }
+ // Light structural spokes live behind the image plates; no particles or post-processing.
+ const spokeMat=new THREE.MeshStandardMaterial({color:0x4b4841,metalness:.55,roughness:.56});
+ for(let i=0;i<7;i++){
+  const a=i*angleStep;
+  for(const x of [-cardWidth*.52,cardWidth*.52]){
+   const from=new THREE.Vector3(x,0,0);
+   const to=new THREE.Vector3(x,wheelRadius*Math.sin(a),wheelRadius*Math.cos(a));
+   const dir=new THREE.Vector3().subVectors(to,from);
+   const bar=new THREE.Mesh(new THREE.CylinderGeometry(.012,.018,dir.length(),8),spokeMat);
+   bar.position.copy(from).add(to).multiplyScalar(.5);
+   bar.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());
+   wheel.add(bar);
+  }
+ }
+ const boxGeo=new THREE.BoxGeometry(cardWidth+.12,cardHeight+.14,.09);
+ const backMat=new THREE.MeshStandardMaterial({color:0x0b0b0a,metalness:.34,roughness:.52});
+ const edgeMat=new THREE.LineBasicMaterial({color:0x8a857a,transparent:true,opacity:.38});
+ const pinGeo=new THREE.SphereGeometry(.025,8,8);
+ const pinMat=new THREE.MeshStandardMaterial({color:0x8b8579,metalness:.8,roughness:.3});
+ const loader=new THREE.TextureLoader();
+ const imageFiles=[
+  {src:"/media/01.webp",alt:"Blue-lit profile portrait"},
+  {src:"/media/02.png",alt:"Listener wearing an audio device"},
+  {src:"/media/03.png",alt:"Listener and speaker driver components"},
+  {src:"/media/04.png",alt:"Exploded speaker diaphragm and driver assembly"},
+  {src:"/media/05.webp",alt:"Brushed metal orbital sculpture"},
+  {src:"/media/06.webp",alt:"Amber-lit portrait"},
+  {src:"/media/07.webp",alt:"Orange-lit silhouette"}
+ ];
+ let completed=0;
+ const tasks=imageFiles.map((item,i)=>new Promise(resolve=>{
+  loader.load(item.src,(tex)=>{
+   tex.colorSpace=THREE.SRGBColorSpace;
+   tex.generateMipmaps=true;
+   tex.minFilter=THREE.LinearMipmapLinearFilter;
+   tex.magFilter=THREE.LinearFilter;
+   tex.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+   const iw=tex.image.width,ih=tex.image.height,ia=iw/ih,fa=cardWidth/cardHeight;
+   if(ia>fa){const rw=fa/ia;tex.repeat.set(rw,1);tex.offset.set((1-rw)/2,0);}
+   else{const rh=ia/fa;tex.repeat.set(1,rh);tex.offset.set(0,(1-rh)/2);}
+   textures[i]=tex;
+   const group=new THREE.Group();
+   const angle=i*angleStep;
+   group.position.set(Math.sin(angle*2)*.13,wheelRadius*Math.sin(angle),wheelRadius*Math.cos(angle));
+   group.rotation.x=angle;
+   const back=new THREE.Mesh(boxGeo,backMat);group.add(back);
+   const image=new THREE.Mesh(new THREE.PlaneGeometry(cardWidth,cardHeight),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide,toneMapped:false}));
+   image.position.z=.052;group.add(image);
+   const outline=new THREE.LineSegments(new THREE.EdgesGeometry(boxGeo),edgeMat);group.add(outline);
+   const pins=[[-cardWidth/2,-cardHeight/2],[cardWidth/2,-cardHeight/2],[-cardWidth/2,cardHeight/2],[cardWidth/2,cardHeight/2]];
+   pins.forEach(([px,py])=>{const pin=new THREE.Mesh(pinGeo,pinMat);pin.position.set(px,py,.102);group.add(pin);});
+   group.userData={index:i,texture:tex};
+   cardGroups[i]=group;wheel.add(group);
+   completed++;$("#loader-fill").style.width=Math.round(completed/7*100)+"%";
+   $("#loader-state").textContent=completed===7?"READY":"LOADING FRAME "+String(completed).padStart(2,"0")+" / 07";
+   resolve(true);
+  },undefined,()=>{completed++;$("#loader-fill").style.width=Math.round(completed/7*100)+"%";resolve(false);});
+ }));
+ Promise.all(tasks).then(()=>{
+  ready=true;
+  resize();
+  stage.classList.add("ready");
+  $("#loading").classList.add("done");
+  if(window.gsap&&!reduced){gsap.fromTo(wheel.position,{y:-.12},{y:0,duration:1.2,ease:"power3.out"});}
+  if(window.ScrollTrigger){ScrollTrigger.refresh();}
+  updateFromProgress(currentProgress());
+ });
+}
+function currentProgress(){
+ const sequence=$("#sequence");
+ const start=sequence.offsetTop;
+ const range=Math.max(1,sequence.offsetHeight-innerHeight);
+ return Math.max(0,Math.min(1,(window.scrollY-start)/range));
+}
+function initScroll(){
+ if(window.gsap&&window.ScrollTrigger&&!reduced){
+  gsap.registerPlugin(ScrollTrigger);
+  scrollTrigger=ScrollTrigger.create({
+   trigger:"#sequence",start:"top top",end:"bottom bottom",scrub:.82,
+   onUpdate:self=>{updateFromProgress(self.progress);}
+  });
+  ScrollTrigger.addEventListener("refresh",()=>updateFromProgress(currentProgress()));
+ }else{
+  let ticking=false;
+  window.addEventListener("scroll",()=>{
+   if(ticking)return;ticking=true;
+   requestAnimationFrame(()=>{currentProgress();updateFromProgress(currentProgress());ticking=false;});
+  },{passive:true});
+ }
+ $("#chapter-dots").querySelectorAll("button").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+   const i=Number(btn.dataset.step);
+   const seq=$("#sequence");
+   const top=seq.offsetTop+(seq.offsetHeight-innerHeight)*(i/6);
+   window.scrollTo({top,behavior:reduced?"auto":"smooth"});
+  });
+ });
+ window.addEventListener("resize",()=>{resize();if(window.ScrollTrigger)ScrollTrigger.refresh();});
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&renderer)renderer.render(scene,camera);});
+ updateFromProgress(currentProgress());
+}
+
+if(reduced)document.body.classList.add("reduced");
+if(!isWebGL||reduced){
+ document.body.classList.add("no-webgl");
+ $("#loading").classList.add("done");
+ setAccent(chapters[0].accent);
+ initScroll();
+}else{
+ try{createWheel();initScroll();}
+ catch(error){console.error("OBSCURA reel initialization failed",error);document.body.classList.add("no-webgl");$("#loading").classList.add("done");initScroll();}
+}
+</script>
+</body>
+</html>
