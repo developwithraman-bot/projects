@@ -239,7 +239,7 @@
     }
     .jp-note-popover {
       position:fixed; z-index:30; left:50%; top:50%;
-      width:min(286px,calc(100vw - 28px)); max-height:none; overflow:hidden;
+      width:min(286px,calc(100vw - 28px)); max-height:none; overflow:hidden; scrollbar-width:none; -ms-overflow-style:none;
       padding:14px 16px 15px; box-sizing:border-box;
       color:var(--paper); background:var(--panel-bg);
       border:1px solid var(--panel-border); border-radius:3px;
@@ -848,10 +848,11 @@
     }
     @media (min-width:701px) and (pointer:coarse) {
       .jp-note-popover {
-        width:min(224px,calc(100vw - 36px));
-        max-height:min(150px,calc(100dvh - 24px));
-        overflow:auto; overscroll-behavior:contain;
-        padding:10px 12px 11px;
+        width:min(276px,calc(100vw - 28px));
+        max-height:none;
+        overflow:hidden; overscroll-behavior:auto;
+        scrollbar-width:none; -ms-overflow-style:none;
+        padding:11px 14px 12px;
         -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
         box-shadow:0 8px 24px rgba(0,0,0,.12);
       }
@@ -883,7 +884,7 @@
         <img id="photo-incoming" alt="" decoding="async" draggable="false">
         <div class="chapter-copy" data-chapter="0">
           <div class="chapter-kicker">01 / DRIVER ARCHITECTURE</div>
-          <div class="chapter-jp">駆動部部</div>
+          <div class="chapter-jp">駆動部</div>
           <div class="chapter-title">The point where sound begins</div>
           <div class="chapter-description">A closer look at the transducer and moving parts that turn an electrical signal into sound. Driver architecture, diaphragm behaviour and tuning define the starting point.</div>
         </div>
