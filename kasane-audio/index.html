@@ -12,7 +12,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505' stroke='%23c98d65' stroke-opacity='.65'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='serif' font-size='43' fill='%23f4f1e9'%3E%E3%81%AD%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme:dark; background:#000;
@@ -1229,6 +1229,39 @@
       #mode-toggle .mode-option,.top-control-group .theme-toggle { transition:none; }
     }
 
+
+    /* Main chapter headlines: lightweight 3D lettering, not heavy faux-bold extrusion. */
+    .chapter-copy .chapter-title {
+      font-family:"Space Grotesk","Manrope",sans-serif;
+      font-weight:300 !important;
+      -webkit-text-stroke:.16px color-mix(in srgb,var(--paper) 48%,transparent);
+      color:color-mix(in srgb,var(--paper) 96%,var(--accent) 4%);
+      text-shadow:
+        .65px .65px 0 rgba(7,8,10,.72),
+        1.3px 1.3px 0 rgba(7,8,10,.48),
+        2.1px 2.1px 0 rgba(7,8,10,.24),
+        0 8px 19px rgba(0,0,0,.34),
+        0 -.55px 0 rgba(255,255,255,.18);
+      transform:perspective(1200px) rotateY(-6deg) rotateX(1.2deg) translate3d(0,0,38px);
+      transform-origin:left center;
+      filter:drop-shadow(0 7px 13px rgba(0,0,0,.16));
+    }
+    @media (max-width:700px) {
+      .chapter-copy .chapter-title {
+        font-weight:300 !important;
+        -webkit-text-stroke:.12px color-mix(in srgb,var(--paper) 42%,transparent);
+        text-shadow:
+          .5px .6px 0 rgba(7,8,10,.7),
+          1.15px 1.25px 0 rgba(7,8,10,.4),
+          1.8px 2px 0 rgba(7,8,10,.2),
+          0 6px 13px rgba(0,0,0,.3),
+          0 -.45px 0 rgba(255,255,255,.16);
+        transform:perspective(900px) rotateY(-4deg) rotateX(.8deg) translateZ(24px);
+      }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .chapter-copy .chapter-title { filter:none; }
+    }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"></script>
