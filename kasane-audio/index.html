@@ -1859,6 +1859,8 @@
           startRenderLoop();
         }, { passive: true });
         experience.addEventListener("pointerdown", (event) => {
+          // Keep navigation and utility controls clickable; only the artwork surface is draggable.
+          if (event.target.closest("button, a, input, select, textarea, [role=\"button\"]")) return;
           // Capture the contact point immediately; a stationary first tap must
           // still define the next zoom origin before any pointermove occurs.
           updatePointer(event.clientX, event.clientY, event.timeStamp);
