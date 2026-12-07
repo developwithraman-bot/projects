@@ -180,7 +180,7 @@ body[data-theme="light"] .compare-button[aria-pressed="true"]{background:#252825
    <label class="strength-control" for="refraction-strength"><span>REFRACTION STRENGTH</span><input id="refraction-strength" type="range" min="0.8" max="1.6" value="1.24" step="0.01"><output id="strength-value">1.24</output></label>
    <button id="compare-material" class="compare-button" type="button" aria-pressed="false">HOLD TO COMPARE / ORIGINAL</button>
   </div>
-  <div class="lab-foot"><span>WHAT TO NOTICE</span><p>A convex lens magnifies and bends what sits behind it. Move slowly across an edge: the distortion is strongest where the image changes direction. Increase the index to exaggerate the bend; compare with the original to see that the material—not the object—is changing what you perceive.</p></div>
+  <div class="lab-foot"><span>WHAT TO NOTICE</span><p>A convex lens magnifies and bends what sits behind it. Move slowly across an edge: the distortion is strongest where the image changes direction. Increase the strength to exaggerate the bend; compare with the original to see that the material—not the object—is changing what you perceive.</p></div>
  </section>
   <div class="study-grid">
   <article class="study-card"><img src="/media/02.webp" loading="lazy" alt="Brutalist architecture in monochrome"><span>FIELD NOTE 02 — GEOMETRY</span><h3>Read the structure</h3><p>Follow the strongest vertical and horizontal lines. Notice where the architecture creates tension, and where it gives the eye room to rest.</p></article>
@@ -205,7 +205,7 @@ const reducedMotion=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let renderer,scene,camera,frames=[],ring,hub,baseRadius=1.62,targetTurn=0,currentTurn=0,active=-1,pointerX=0,pointerY=0,smoothX=0,smoothY=0;
 const clock=new THREE.Clock();
 const vertexShader="varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}";
-const fragmentShader="uniform sampler2D uMap;uniform float uFocus;uniform float uTime;varying vec2 vUv;void main(){vec2 p=vUv-.5;float lens=exp(-dot(p,p)*13.0);float flow=sin(vUv.y*7.0+uTime*.12)*.0012*uFocus*lens;vec2 uv=clamp(vUv+vec2(flow,-flow*.55),.001,.999);vec3 src=texture2D(uMap,uv).rgb;float lum=dot(src,vec3(.2126,.7152,.0722));lum=clamp((lum-.46)*1.16+.46,0.0,1.0);vec3 mono=mix(vec3(lum),vec3(lum*.91,lum*.94,lum*.88),.12);gl_FragColor=vec4(mono,1.0);}";
+const fragmentShader="uniform sampler2D uMap;uniform float uFocus;uniform float uTime;varying vec2 vUv;void main(){vec2 baseUv=gl_FrontFacing?vUv:vec2(1.0-vUv.x,vUv.y);vec2 p=baseUv-.5;float lens=exp(-dot(p,p)*13.0);float flow=sin(baseUv.y*7.0+uTime*.12)*.0012*uFocus*lens;vec2 uv=clamp(baseUv+vec2(flow,-flow*.55),.001,.999);vec3 src=texture2D(uMap,uv).rgb;float lum=dot(src,vec3(.2126,.7152,.0722));lum=clamp((lum-.46)*1.16+.46,0.0,1.0);vec3 mono=mix(vec3(lum),vec3(lum*.91,lum*.94,lum*.88),.12);gl_FragColor=vec4(mono,1.0);}";
 function setChapter(index){
  index=((index%4)+4)%4;
  if(index===active)return;
@@ -226,7 +226,7 @@ function updateScroll(){
  const total=Math.max(1,track.offsetHeight-innerHeight);
  const travelled=clamp(-rect.top,0,total);
  const progress=travelled/total;
- targetTurn=progress*Math.PI*2;
+ targetTurn=progress*(Math.PI*1.5);
  $("#progress-fill").style.transform="scaleY("+progress+")";
  const frame=Math.min(3,Math.floor(progress*4));
  setChapter(frame);
