@@ -419,8 +419,6 @@ function animate(){
 }
 function init(){
  try{
-  buildReel();
-  Promise.all([new Promise(resolve=>requestAnimationFrame(resolve)),new Promise(resolve=>setTimeout(resolve,0))]).then(()=>buildReel);
   buildReel().then(()=>{
    document.body.classList.add("webgl-ready");
    document.body.classList.remove("no-webgl");
