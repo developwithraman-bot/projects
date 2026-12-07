@@ -155,7 +155,7 @@ body[data-theme="light"] .compare-button[aria-pressed="true"]{background:#252525
 #warp-text .material-controls{border-color:rgba(237,237,237,.15)}#warp-text .lab-foot{padding-bottom:0}
 /* Single-world gallery: architectural shell + real photographic works only. */
 .portal{background:#080808;color:#ededed}
-.portal-track{height:245vh;position:relative}
+.portal-track{position:relative}
 .portal-stage{position:sticky;top:0;height:100svh;height:100dvh;min-height:480px;overflow:hidden;background:#242424;isolation:isolate}
 #portal-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .gallery-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(12,12,11,.07),transparent 18%,transparent 82%,rgba(12,12,11,.08)),linear-gradient(0deg,rgba(10,10,9,.12),transparent 20%,transparent 82%,rgba(10,10,9,.08));transition:opacity .25s}
@@ -168,7 +168,7 @@ body[data-theme="light"] .compare-button[aria-pressed="true"]{background:#252525
 .gallery-caption span,.gallery-caption i{font:7px var(--mono);font-style:normal;letter-spacing:.17em;color:rgba(255,255,255,.62)}
 .gallery-caption strong{font:400 clamp(15px,2vw,22px)/1.15 var(--display);letter-spacing:-.035em;overflow-wrap:anywhere}
 @media(max-width:700px){
- .portal-track{height:210vh}
+ 
  .gallery-top,.gallery-bottom{left:18px;right:18px;font-size:6px;letter-spacing:.1em}
  .gallery-top{top:calc(18px + env(safe-area-inset-top))}
  .gallery-bottom{bottom:calc(18px + env(safe-area-inset-bottom));align-items:flex-end}
@@ -178,7 +178,7 @@ body[data-theme="light"] .compare-button[aria-pressed="true"]{background:#252525
 @media(prefers-reduced-motion:reduce){.gallery-caption{transition:none}}
 
 /* Gallery refinement — real surface maps, architectural wall wash and image detail. */
-.portal{background:#11110f;color:#e9e7e1}.portal-track{height:340vh;position:relative}
+.portal{background:#11110f;color:#e9e7e1}.portal-track{position:relative}
 .portal-stage{position:sticky;top:0;height:100svh;height:100dvh;min-height:480px;overflow:hidden;background:#77736b;isolation:isolate}
 #portal-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:zoom-in;touch-action:pan-y}
 .gallery-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(12,12,11,.07),transparent 18%,transparent 82%,rgba(12,12,11,.08)),linear-gradient(0deg,rgba(10,10,9,.12),transparent 20%,transparent 82%,rgba(10,10,9,.08));transition:opacity .25s}
@@ -223,7 +223,7 @@ body[data-theme="light"] .compare-button[aria-pressed="true"]{background:#252525
 .art-dialog-foot{padding-top:17px;border-top:1px solid rgba(30,29,26,.16)}
 body.art-modal-open{overflow:hidden}
 @media(max-width:700px){
- .portal-track{height:245vh}.gallery-top,.gallery-bottom{left:18px;right:18px;font-size:6px;letter-spacing:.09em}
+ .gallery-top,.gallery-bottom{left:18px;right:18px;font-size:6px;letter-spacing:.09em}
  .gallery-top{top:calc(18px + env(safe-area-inset-top))}.gallery-bottom{bottom:calc(17px + env(safe-area-inset-bottom));align-items:flex-end}
  .gallery-top span,.gallery-bottom span{max-width:48%}.gallery-caption{left:18px;bottom:calc(64px + env(safe-area-inset-bottom));max-width:76vw}
  .gallery-finale{min-height:540px}.gallery-finale-top,.gallery-finale-bottom{left:18px;right:18px;font-size:6px;letter-spacing:.09em}
@@ -254,7 +254,7 @@ body[data-theme="light"] .gallery-caption{color:#242321;text-shadow:0 2px 18px r
 body[data-theme="light"] .gallery-caption span,body[data-theme="light"] .gallery-caption i{color:rgba(30,29,27,.68)}
 body[data-theme="light"] .gallery-progress{background:rgba(30,30,30,.2)}
 
-@media(max-width:700px){.portal-track{height:290vh}}
+@media(max-width:700px){}
 @media(prefers-reduced-motion:reduce){.gallery-caption{transition:none}}
 
 /* OBSCURA runway system — absolute black architecture, lit plates, continuous travel. */
@@ -262,7 +262,7 @@ html.lenis,html.lenis body{height:auto}
 html.lenis.lenis-smooth{scroll-behavior:auto!important}
 html.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
 .portal{background:#000!important;color:#f4f2ee!important}
-.portal-track{height:920vh!important;position:relative}
+.portal-track{position:relative}
 .portal-stage{position:sticky;top:0;height:100svh;height:100dvh;min-height:480px;overflow:hidden;background:#000!important;isolation:isolate}
 #portal-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:zoom-in;touch-action:pan-y}
 .gallery-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 28%,rgba(0,0,0,.48) 100%);opacity:.82}
@@ -312,7 +312,7 @@ body[data-theme="light"] .portal-stage{background:#000!important}
 body[data-theme="light"] .gallery-top,body[data-theme="light"] .gallery-bottom,body[data-theme="light"] .gallery-caption,body[data-theme="light"] .last-plate-copy{color:#fff!important}
 body[data-theme="light"] .gallery-caption span,body[data-theme="light"] .gallery-caption i,body[data-theme="light"] .last-plate-copy>span{color:rgba(255,255,255,.68)!important}
 @media(max-width:700px){
- .portal-track{height:780vh!important}
+ 
  .portal-stage{min-height:480px}
  .gallery-top,.gallery-bottom{left:18px;right:18px;font-size:6px;letter-spacing:.09em}
  .gallery-top{top:calc(18px + env(safe-area-inset-top))}
