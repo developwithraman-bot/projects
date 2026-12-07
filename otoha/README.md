@@ -28,3 +28,8 @@ For commercial resale or a live branded shop, replace these images with licensed
 
 ## Deploy and verify
 GitHub Actions runs OTOHA smoke checks and deploys the Worker using the repository's DEVELOPWITHRAMAN and CLOUDFLARE_ACCOUNT_ID secrets. The production D1 binding is declared in wrangler.toml.
+
+## Visual direction
+- The full-viewport particle object is the primary hero; the catalogue follows as an asymmetrical editorial layout.
+- The palette uses mineral black, warm ivory and muted brass. Typography uses only system serif fallbacks, upright and horizontal throughout the artwork.
+- The canvas and hero share viewport dimensions so the 3D product forms retain their intended proportions on desktop and touch screens.
