@@ -71,7 +71,7 @@ const server = http.createServer((req, res) => {
         });
         assert.ok(description.length > 0, device.name + ": component description is empty");
         assert.equal(box.overflowY, "hidden", device.name + ": popup must not be scrollable");
-        assert.ok(box.scrollHeight <= box.clientHeight + 1, device.name + ": popup content is clipped and would require scrolling");
+        assert.ok(box.scrollHeight <= box.clientHeight + 1, device.name + ": popup content is clipped and would require scrolling: " + JSON.stringify(box));
         assert.ok(box.top >= 0 && box.bottom <= box.viewportHeight + 1, device.name + ": popup is outside the viewport");
         assert.equal(await page.locator("#jp-note-popover").count(), 1, device.name + ": duplicate popup created");
         signatures.push(title + "|" + description);
