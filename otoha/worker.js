@@ -1,8 +1,8 @@
 const MEDIA = {
-  "/media/01-earbuds.png": "https://skullcandy.ae/cdn/shop/files/dime_3_buy_box_black_orange_3_e110b260-51dc-4791-8f32-5da6294e2669.png?v=1734449873&width=1445",
-  "/media/02-headphones.jpg": "https://www.editions-oreilly.fr/images/gamer-shop/beyerdynamic-dt-900-pro-x.png",
-  "/media/03-wired-iems.png": "https://enyamusicglobal.com/cdn/shop/files/NEXGEarphone1.jpg?v=1754045662&width=3840",
-  "/media/04-speaker.jpg": "https://images.unsplash.com/photo-1665672630460-fe10b74f4989?fm=jpg&ixlib=rb-4.1.0&q=85&w=1800"
+  "/media/01-earbuds.png": "https://images.pexels.com/photos/16229165/pexels-photo-16229165.jpeg?cs=srgb&dl=pexels-tuherdias-awang-20922123-16229165.jpg&fm=jpg",
+  "/media/02-headphones.jpg": "https://images.unsplash.com/photo-1599855130174-d17356fc659f?fm=jpg&ixlib=rb-4.1.0&q=85&w=1800",
+  "/media/03-wired-iems.png": "https://images.pexels.com/photos/37217131/pexels-photo-37217131.jpeg?cs=srgb&dl=pexels-tu-nguyen-477344610-37217131.jpg&fm=jpg",
+  "/media/04-speaker.jpg": "https://vifa.jp/img/reykjavik/reykjavik_black-02.jpg"
 };
 
 const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), {
