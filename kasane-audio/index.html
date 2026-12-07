@@ -928,90 +928,78 @@
     }
 
   
-    /* A camera-notch-inspired control island: a single centred cut-out
-       that grows down from the top edge without creating a page-wide bar. */
+    /* The island is now a single horizontal control strip, shaped as a
+       rounded hardware-style capsule rather than a stacked dropdown panel. */
     .control-island {
-      position:absolute; z-index:24; top:0; left:50%;
-      width:min(690px,calc(100vw - 48px));
-      padding:18px 25px 14px;
-      display:flex; flex-direction:column; gap:11px;
+      position:absolute; z-index:24; top:9px; left:50%;
+      width:max-content; max-width:calc(100vw - 28px);
+      min-height:58px; padding:9px 19px;
+      display:flex; flex-direction:row; align-items:center; justify-content:center;
+      gap:11px; white-space:nowrap;
       transform:translateX(-50%);
       color:var(--paper);
-      background:linear-gradient(180deg,rgba(5,5,5,.99),rgba(11,11,11,.97));
-      border:1px solid rgba(243,240,233,.16);
-      border-top:0; border-radius:0 0 28px 28px;
-      box-shadow:0 18px 42px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.055);
+      background:linear-gradient(180deg,rgba(7,7,7,.98),rgba(13,13,13,.96));
+      border:1px solid rgba(243,240,233,.17);
+      border-radius:25px;
+      box-shadow:0 16px 38px rgba(0,0,0,.30),inset 0 1px rgba(255,255,255,.075);
       -webkit-backdrop-filter:blur(24px) saturate(135%);
       backdrop-filter:blur(24px) saturate(135%);
       isolation:isolate; pointer-events:auto;
     }
-    .control-island::before {
-      content:""; position:absolute; top:7px; left:50%;
-      width:34px; height:3px; border-radius:99px;
-      transform:translateX(-50%);
-      background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(255,255,255,.24),rgba(255,255,255,.08));
-      box-shadow:0 0 8px rgba(255,255,255,.06);
-      pointer-events:none;
-    }
-    .island-mode-row { display:flex; align-items:center; justify-content:center; min-height:47px; }
+    .island-mode-row,.island-subrow,.island-tools { display:contents; }
     .control-island .mode-switch-dock {
       position:static; transform:none; display:flex; flex-direction:row;
-      align-items:center; justify-content:center; gap:13px; pointer-events:auto;
+      align-items:center; justify-content:center; gap:9px; pointer-events:auto; flex:none;
     }
-    .control-island .mode-switch-label {
-      font-size:7px; letter-spacing:.2em; color:var(--paper-48);
-    }
+    .control-island .mode-switch-label { font-size:7px; letter-spacing:.17em; color:var(--paper-48); }
     .control-island .mode-toggle {
-      padding:3px; gap:3px; border-radius:999px;
-      border-color:var(--paper-18); background:rgba(255,255,255,.045);
+      display:flex; align-items:center; padding:3px; gap:3px;
+      border-radius:999px; border-color:var(--paper-18);
+      background:rgba(255,255,255,.045); flex:none;
       box-shadow:inset 0 1px rgba(255,255,255,.07);
     }
     .control-island .mode-toggle button {
-      min-width:104px; height:35px; padding:0 15px;
-      font-size:8px; letter-spacing:.14em;
+      min-width:96px; height:34px; padding:0 13px;
+      font-size:8px; letter-spacing:.12em;
     }
-    .island-subrow { display:flex; align-items:center; justify-content:center; gap:14px; min-height:34px; }
     .control-island .scene-rail {
       position:static; left:auto; bottom:auto; transform:none;
-      display:flex; align-items:center; justify-content:center; gap:3px;
-      pointer-events:auto;
+      display:flex; align-items:center; justify-content:center; gap:2px;
+      pointer-events:auto; flex:none;
     }
     .control-island .scene-rail button {
-      min-width:30px; width:30px; height:30px; padding:0;
+      min-width:29px; width:29px; height:29px; padding:0;
       border:1px solid transparent; border-radius:50%;
-      color:var(--paper-58); opacity:.68; font-size:8px;
-      background:transparent;
+      color:var(--paper-58); opacity:.68; font-size:8px; background:transparent;
       transition:color 240ms ease,background 240ms ease,border-color 240ms ease,opacity 240ms ease;
     }
     .control-island .scene-rail button[aria-current="step"] {
-      color:var(--accent); opacity:1; border-color:var(--accent-soft);
-      background:var(--accent-soft);
+      color:var(--accent); opacity:1; border-color:var(--accent-soft); background:var(--accent-soft);
     }
-    .island-divider { width:1px; height:20px; background:var(--paper-18); flex:none; }
-    .island-tools { display:flex; align-items:center; justify-content:center; gap:7px; }
+    .island-divider { display:block; width:1px; height:22px; background:var(--paper-18); flex:none; }
     .control-island .explore-controls {
       position:static; left:auto; right:auto; bottom:auto; transform:none;
       display:flex; align-items:center; justify-content:center; gap:1px;
       padding:2px 4px; border:1px solid var(--paper-18); border-radius:999px;
-      background:rgba(255,255,255,.035); pointer-events:auto;
+      background:rgba(255,255,255,.035); pointer-events:auto; flex:none;
     }
     .control-island .explore-controls button {
-      min-width:28px; height:28px; padding:0 5px; border-radius:999px;
+      min-width:27px; height:28px; padding:0 5px; border-radius:999px;
       color:var(--paper-70); font-size:8px; background:transparent;
     }
-    .control-island .explore-controls .zoom-symbol { min-width:23px; font-size:16px; }
-    .control-island #zoom-readout { min-width:34px; text-align:center; font-size:7px; }
+    .control-island .explore-controls .zoom-symbol { min-width:22px; font-size:16px; }
+    .control-island #zoom-readout { min-width:32px; text-align:center; font-size:7px; }
     .control-island .theme-toggle,.control-island .tilt-toggle,.control-island .archive-toggle {
       position:static; top:auto; right:auto; bottom:auto; left:auto; z-index:auto;
       display:inline-flex; align-items:center; justify-content:center;
-      width:auto; min-width:32px; height:32px; padding:0 9px;
+      width:auto; min-width:31px; height:31px; padding:0 8px;
       border:1px solid var(--paper-18); border-radius:999px;
       color:var(--paper-70); background:rgba(255,255,255,.035);
-      font:7px/1 var(--mono); letter-spacing:.09em; opacity:.86;
-      pointer-events:auto;
+      font:7px/1 var(--mono); letter-spacing:.08em; opacity:.86;
+      pointer-events:auto; flex:none;
       transition:color 240ms ease,border-color 240ms ease,background 240ms ease,opacity 240ms ease;
     }
-    .control-island .theme-toggle { width:32px; min-width:32px; padding:0; font:17px/1 var(--sans); }
+    .control-island .theme-toggle { width:31px; min-width:31px; padding:0; font:17px/1 var(--sans); }
     .control-island .tilt-toggle { display:none; }
     .control-island .archive-toggle { white-space:nowrap; }
     .control-island .archive-toggle span { margin-left:3px; color:var(--accent); }
@@ -1021,48 +1009,56 @@
     }
     body[data-theme="light"] .control-island {
       background:linear-gradient(180deg,rgba(245,242,235,.98),rgba(238,235,228,.96));
-      border-color:rgba(25,27,31,.16); border-top:0;
-      box-shadow:0 18px 42px rgba(0,0,0,.13),inset 0 1px rgba(255,255,255,.8);
+      border-color:rgba(25,27,31,.16);
+      box-shadow:0 16px 38px rgba(0,0,0,.13),inset 0 1px rgba(255,255,255,.8);
     }
-    @media (max-width:900px) {
-      .control-island { width:min(650px,calc(100vw - 30px)); padding-inline:18px; }
+    @media (max-width:1050px) {
+      .control-island { gap:8px; padding-inline:14px; }
       .control-island .mode-switch-label { display:none; }
-      .control-island .mode-toggle button { min-width:98px; }
-      .island-subrow { gap:9px; }
-      .island-tools { gap:5px; }
+      .control-island .mode-toggle button { min-width:86px; }
+      .control-island .scene-rail button { min-width:27px; width:27px; }
+      .control-island .archive-toggle { font-size:6px; padding-inline:7px; }
     }
     @media (max-width:700px) {
       .control-island {
-        width:calc(100vw - 18px); padding:17px 12px 11px;
-        gap:7px; border-radius:0 0 23px 23px;
+        top:7px; width:calc(100vw - 10px); max-width:none;
+        min-height:0; padding:7px 5px; gap:3px;
+        border-radius:23px; justify-content:space-between;
+        overflow-x:auto; overflow-y:hidden; scrollbar-width:none;
       }
-      .island-mode-row { min-height:37px; }
+      .control-island::-webkit-scrollbar { display:none; }
       .control-island .mode-switch-dock { gap:0; }
-      .control-island .mode-toggle { gap:3px; padding:2px; }
-      .control-island .mode-toggle button { min-width:91px; height:32px; padding:0 12px; font-size:7px; }
-      .island-subrow { flex-direction:column; gap:4px; }
-      .control-island .scene-rail { gap:5px; }
-      .control-island .scene-rail button { min-width:28px; width:28px; height:27px; font-size:7px; }
+      .control-island .mode-toggle { gap:2px; padding:2px; }
+      .control-island .mode-toggle button {
+        min-width:54px; height:29px; padding:0 5px;
+        font-size:6px; letter-spacing:.06em;
+      }
+      .control-island .scene-rail { gap:1px; }
+      .control-island .scene-rail button { min-width:22px; width:22px; height:25px; font-size:6px; }
       .island-divider { display:none; }
-      .island-tools { gap:5px; }
-      .control-island .explore-controls { padding:1px 3px; gap:0; }
-      .control-island .explore-controls button { min-width:25px; height:27px; padding:0 4px; }
-      .control-island .explore-controls .zoom-symbol { min-width:21px; font-size:14px; }
-      .control-island #zoom-readout { min-width:29px; font-size:6px; }
-      .control-island .theme-toggle { width:29px; min-width:29px; height:29px; }
-      .control-island .archive-toggle { min-width:31px; height:29px; padding:0 8px; font-size:6px; }
-      .control-island .tilt-toggle { display:inline-flex; min-width:31px; height:29px; padding:0 7px; }
-      .archive-panel { top:calc(136px + env(safe-area-inset-top)); bottom:auto; right:10px; }
+      .control-island .explore-controls { padding:1px 2px; gap:0; }
+      .control-island .explore-controls button { min-width:19px; height:25px; padding:0 2px; }
+      .control-island .explore-controls .zoom-symbol { min-width:17px; font-size:13px; }
+      .control-island #zoom-readout { min-width:25px; font-size:6px; }
+      .control-island .theme-toggle { width:25px; min-width:25px; height:27px; }
+      .control-island .archive-toggle { min-width:25px; height:27px; padding:0 6px; font-size:0; }
+      .control-island .archive-toggle span { margin:0; font-size:11px; }
+      .control-island .tilt-toggle { display:inline-flex; min-width:26px; height:27px; padding:0 5px; font-size:6px; }
+      .brand-lockup { top:72px !important; left:15px !important; }
+      .edition { display:none !important; }
+      .archive-panel { top:calc(104px + env(safe-area-inset-top)); bottom:auto; right:10px; }
       .scene-rail::after { display:none; }
     }
     @media (max-width:380px) {
-      .control-island { width:calc(100vw - 12px); padding-inline:8px; gap:6px; }
-      .control-island .mode-toggle button { min-width:82px; }
-      .island-tools { gap:3px; }
-      .control-island .explore-controls button { min-width:22px; }
-      .control-island .explore-controls .zoom-symbol { min-width:19px; }
-      .control-island #zoom-readout { min-width:26px; }
-      .control-island .archive-toggle { min-width:29px; padding-inline:7px; }
+      .control-island { gap:2px; padding-inline:4px; }
+      .control-island .mode-toggle button { min-width:49px; padding-inline:3px; font-size:5.5px; }
+      .control-island .scene-rail button { min-width:19px; width:19px; }
+      .control-island .explore-controls button { min-width:17px; }
+      .control-island .explore-controls .zoom-symbol { min-width:15px; }
+      .control-island #zoom-readout { display:none; }
+      .control-island .tilt-toggle { min-width:23px; padding-inline:3px; }
+      .control-island .theme-toggle { min-width:23px; width:23px; }
+      .control-island .archive-toggle { min-width:23px; padding-inline:4px; }
     }
     @media (prefers-reduced-motion:reduce) {
       .control-island,.control-island * { transition:none !important; }
