@@ -1,23 +1,26 @@
-# OBSCURA — A Visual Field Guide
+# OBSCURA — Interactive Material & Light Laboratory
 
-An interactive monochrome visual field guide exploring light, geometry, material and composition.
+An interactive visual-literacy experience about how light, geometry, texture and motion shape perception.
 
 ## Live
 https://obscura.ramans.workers.dev
 
 ## Purpose
-OBSCURA is a compact visual-literacy archive. Visitors move through four photographic studies and learn to inspect light, edges, negative space and composition. Each frame pairs an image with a practical observation prompt.
+OBSCURA is an experimental visual field guide. It moves from four photographic observations into a hands-on material laboratory. Visitors learn to inspect contrast, edges, negative space and composition, then explore a responsive particle field that makes invisible forces visible.
 
-## Interaction
-- Four image planes arranged around a vertical wheel rotating about its horizontal axis.
-- Native page scroll advances the reel through one complete revolution.
-- Each viewport of scroll advances the reel by one quarter-turn; after the fourth step, the sticky hero releases and the normal editorial page continues below.
-- The prior and next frames travel above and below the focal image, then pass behind the wheel.
-- A restrained lens-like UV ripple is applied only to the image currently facing the viewer. Cursor movement adds subtle camera and image-plane parallax; the heading and supporting text sit on separate depth planes. There is no particle system and no large liquid morph transition.
-- Scroll direction is reversible; touch, trackpad, mouse wheel and keyboard page scrolling use the same native scroll position.
+## Experience
+- A four-image 3D vertical reel introduces the human form, geometry, material and composition.
+- The reel advances with native scroll and releases into the editorial experience after one full rotation.
+- The second act is an interactive particle lattice. Pointer proximity creates local displacement, a tangential current and a damped return to equilibrium. The effect is limited to the field around the cursor.
+- A dark/light theme switch changes the full visual system between charcoal/stone and warm paper/graphite, with restrained sage-grey accents.
+- The particle field is a separate canvas experiment; it is not a second 3D image reel and does not use Kasane's particle aesthetic.
+- The page respects reduced-motion preferences, uses a capped device pixel ratio, and pauses the particle animation when the field leaves the viewport.
 
 ## Visual direction
-Pure black stage, grayscale photographs, neutral typography and a black O mark on a pale disc. The focused frame is enlarged, while pointer and scroll movement create restrained multi-plane parallax.
+Editorial instrument-panel meets material research journal. Warm charcoal, mineral grey, muted sage and paper tones. Motion is used to explain light, pressure, displacement and return—not as decoration.
+
+## Interaction inspiration
+The interaction language is informed by MotionSites' separation of scroll, hover, parallax and shader patterns, and Scrolltide's component-first approach to 3D, shaders and tactile interactions. The implementation is purpose-built for OBSCURA rather than copying a reference.
 
 ## Media
 Four monochrome editorial photographs are proxied through the Worker and cached at the edge:
@@ -27,6 +30,6 @@ Four monochrome editorial photographs are proxied through the Worker and cached 
 - Vase still life — Maria Lupan / Unsplash
 
 ## Files
-- `index.html` — canonical standalone page and 3D reel
-- `worker.js` — Cloudflare Worker, HTML and cached image proxy
+- `index.html` — standalone page, reel, theme switch and interactive particle field
+- `worker.js` — Cloudflare Worker, embedded HTML and cached image proxy
 - `wrangler.toml` — Worker configuration
