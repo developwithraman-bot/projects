@@ -18,19 +18,20 @@ OTOHA is a Japanese-inspired audio company concept and full-stack storefront. Th
 - Newsletter signups and order requests are rate limited. The API only accepts same-origin browser calls.
 
 ## Image references
-The current projection set uses dark, monochrome product photography with clear silhouettes and controlled highlights:
-- Wireless earbuds — Pexels, https://www.pexels.com/photo/close-up-of-wireless-earphones-16229165/
-- Over-ear headphones — Unsplash, https://unsplash.com/photos/black-and-silver-headphones-on-black-surface-Ql3TP3pDSRM
+The current monochrome reference set uses:
+- Wireless earbuds — Pexels, https://www.pexels.com/photo/minimalist-wireless-earbuds-on-black-surface-30009009/
+- Over-ear headphones — Pexels, https://www.pexels.com/photo/black-and-silver-headphones-on-black-surface-3721941/
 - Wired in-ear monitors — Pexels, https://www.pexels.com/photo/close-up-of-stylish-in-ear-headphones-on-textured-background-37217131/
-- Portable speaker — Vifa Reykjavik product photography, https://vifa.jp/products.html
+- Portable Bluetooth speaker — Pexels, https://www.pexels.com/photo/a-close-up-shot-of-a-portable-bluetooth-speakers-4917455/
 
-The Worker proxies and caches these source images under same-origin /media routes. For commercial resale or a live branded shop, confirm each asset's license and replace reference photography with licensed or commissioned OTOHA product images. Verify all specifications and prices before selling.
+The Worker proxies and caches the image files through same-origin /media routes. Pexels currently marks these source pages as free to use; confirm current license terms for the intended deployment, and replace reference photos with owned or client-approved assets before presenting the shop as a live branded catalogue. Verify all specifications and prices before selling.
 
 ## Deploy and verify
 GitHub Actions runs OTOHA smoke checks and deploys the Worker using the repository's DEVELOPWITHRAMAN and CLOUDFLARE_ACCOUNT_ID secrets. The production D1 binding is declared in wrangler.toml.
 
 ## Visual direction
-- The full-viewport particle object is the primary hero; the catalogue follows as an asymmetrical editorial layout.
-- The palette is graphite, smoked silver and slate with a restrained cool undertone; no neon gradients or glow panels.
-- Typography uses system serif fallbacks, upright and horizontal throughout the artwork.
-- The hero canvas matches viewport dimensions. Particle density is increased substantially on desktop and mobile, with a real geometry point count shown in the interface.
+- Premium, pitch-black editorial storefront with a minimal monochrome base and restrained chapter-specific colour in typography.
+- Agency FB is the preferred display face when installed; Barlow Condensed is the web fallback, with Barlow for longer reading text.
+- The four-study hero retains image-to-image particle dissolves, but the projection is flat: no Z-axis displacement, perspective sizing, cursor parallax, rotation, touch tilt or depth zoom.
+- The product catalogue remains an asymmetrical editorial grid with high-contrast monochrome photography.
+- Particle density remains 600×360 on desktop and 320×192 on mobile. The count shown is the actual geometry vertex count.
