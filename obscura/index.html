@@ -262,6 +262,30 @@ body[data-theme="light"] .compare-button[aria-pressed="true"]{background:#252525
  .portal-platform{backdrop-filter:none;-webkit-backdrop-filter:none}
  #portal-canvas{display:none}
 }
+
+/* Single-world gallery: architectural shell + real photographic works only. */
+.portal{background:#080808;color:#ededed}
+.portal-track{height:245vh;position:relative}
+.portal-stage{position:sticky;top:0;height:100svh;height:100dvh;min-height:480px;overflow:hidden;background:#242424;isolation:isolate}
+#portal-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gallery-vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.36),transparent 22%,transparent 78%,rgba(0,0,0,.36)),linear-gradient(0deg,rgba(0,0,0,.62),transparent 22%,transparent 80%,rgba(0,0,0,.45));}
+.gallery-top,.gallery-bottom{position:absolute;z-index:3;left:clamp(18px,4vw,58px);right:clamp(18px,4vw,58px);display:flex;justify-content:space-between;align-items:center;gap:16px;color:rgba(255,255,255,.72);font:8px var(--mono);letter-spacing:.18em;pointer-events:none}
+.gallery-top{top:calc(24px + env(safe-area-inset-top))}
+.gallery-bottom{bottom:calc(24px + env(safe-area-inset-bottom))}
+.gallery-top span,.gallery-bottom span{min-width:0;max-width:48%;overflow-wrap:anywhere}
+.gallery-top span:first-child{font:500 11px var(--display);letter-spacing:.24em;color:#fff}
+.gallery-caption{position:absolute;z-index:4;left:clamp(18px,4vw,58px);bottom:clamp(62px,10vh,104px);display:flex;flex-direction:column;gap:7px;max-width:min(360px,72vw);color:#fff;pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.gallery-caption span,.gallery-caption i{font:7px var(--mono);font-style:normal;letter-spacing:.17em;color:rgba(255,255,255,.62)}
+.gallery-caption strong{font:400 clamp(15px,2vw,22px)/1.15 var(--display);letter-spacing:-.035em;overflow-wrap:anywhere}
+@media(max-width:700px){
+ .portal-track{height:210vh}
+ .gallery-top,.gallery-bottom{left:18px;right:18px;font-size:6px;letter-spacing:.1em}
+ .gallery-top{top:calc(18px + env(safe-area-inset-top))}
+ .gallery-bottom{bottom:calc(18px + env(safe-area-inset-bottom));align-items:flex-end}
+ .gallery-top span,.gallery-bottom span{max-width:46%}
+ .gallery-caption{left:18px;bottom:calc(62px + env(safe-area-inset-bottom));max-width:74vw}
+}
+@media(prefers-reduced-motion:reduce){.portal-track{height:100svh}.gallery-caption{transition:none}}
 </style>
 </head>
 <body>
@@ -300,23 +324,17 @@ body[data-theme="light"] .compare-button[aria-pressed="true"]{background:#252525
   </div>
   <div class="lab-foot"><span>WHAT TO NOTICE</span><p>A convex lens magnifies and bends what sits behind it. Move slowly across an edge: the distortion is strongest where the image changes direction. Increase the strength to exaggerate the bend; compare with the original to see that the material—not the object—is changing what you perceive.</p></div>
  </section>
-<section class="portal" id="portal" aria-label="Two immersive 3D studies">
-<div class="portal-track"><div class="portal-stage" id="portal-stage">
-<canvas id="portal-canvas" aria-hidden="true"></canvas><div class="portal-vignette"></div>
-<div class="portal-platform" id="portal-platform">
-<header class="portal-topline"><span>OBSCURA / SPATIAL STUDIES</span><span>02 WORLDS / SELECT A THRESHOLD</span></header>
-<div class="portal-intro"><div><span class="portal-eyebrow">THE PORTAL / INTERACTIVE ENVIRONMENTS</span><h2>Choose a<br>way through.</h2></div><p>Move across either study, then scroll. The entire composition will travel forward and open into a different spatial world.</p></div>
-<div class="portal-study-grid">
-<article class="portal-study-card is-selected" data-world="0" tabindex="0" role="button" aria-pressed="true" aria-label="Select The Archive study"><div class="portal-study-visual"><img src="/media/05.webp" alt="Monochrome spiral concrete passage with a bright central opening"><span class="portal-image-index">STUDY 01 / 05</span><span class="portal-image-enter">ENTER WORLD ↗</span></div><div class="portal-study-meta"><span>01 — ARCHITECTURE / DEPTH</span><span>01: THE ARCHIVE</span></div><h3>THE ARCHIVE</h3><p>A monumental passage of repeating structures, suspended planes and distant light.</p></article>
-<article class="portal-study-card" data-world="1" tabindex="0" role="button" aria-pressed="false" aria-label="Select The Orbit study"><div class="portal-study-visual"><img src="/media/06.webp" alt="Black and white architectural colonnade with repeating pillars and long shadows"><span class="portal-image-index">STUDY 02 / 06</span><span class="portal-image-enter">ENTER WORLD ↗</span></div><div class="portal-study-meta"><span>02 — ARCHITECTURE / PERSPECTIVE</span><span>02: THE PASSAGE</span></div><h3>THE PASSAGE</h3><p>A monumental colonnade of repeating pillars, suspended planes and deep shadow.</p></article>
-</div>
-<footer class="portal-platform-footer"><span>HOVER / SELECT A STUDY</span><span>SCROLL TO ENTER THE WORLD ↓</span><span>OBSCURA — 2026</span></footer>
-</div>
-<div class="portal-world-ui" id="portal-world-ui" aria-hidden="true"><div class="portal-world-top"><span id="portal-world-index">WORLD 01 / THE ARCHIVE</span><span>SPATIAL FIELD / LIVE DEPTH</span></div>
-<div class="portal-world-title"><span id="portal-world-kicker">ARCHITECTURE / PASSAGE</span><h2 id="portal-world-heading">Beyond<br>the frame.</h2><p id="portal-world-description">Move through the structure. Each plane occupies its own distance.</p></div>
-<div class="portal-world-note portal-note-a"><i>01</i><span id="portal-note-a">REPEATING STRUCTURE</span></div><div class="portal-world-note portal-note-b"><i>02</i><span id="portal-note-b">LIGHT / NEGATIVE SPACE</span></div>
-<div class="portal-world-coordinate"><span>CAMERA POSITION</span><strong id="portal-depth-value">00.00</strong></div><div class="portal-world-bottom"><span>SCROLL / MOVE THROUGH THE SPACE</span><span>OBSCURA / SPATIAL STUDIES</span><a href="#reel-track">RETURN TO THE REEL ↑</a></div>
-</div></div></div></section>
+<section class="portal" id="portal" aria-label="Monochrome photographic art gallery">
+ <div class="portal-track">
+  <div class="portal-stage" id="portal-stage">
+   <canvas id="portal-canvas" aria-label="A three-dimensional gallery corridor with photographic artworks"></canvas>
+   <div class="gallery-vignette"></div>
+   <header class="gallery-top"><span>OBSCURA</span><span>THE PHOTOGRAPHIC GALLERY</span></header>
+   <div class="gallery-bottom"><span>08 WORKS / RENAISSANCE & CLASSICAL STUDIES</span><span>MOVE TO LOOK · SCROLL TO WALK</span></div>
+   <div class="gallery-caption" id="gallery-caption"><span>01 / 08</span><strong>THE CREATION OF ADAM</strong><i>MICHELANGELO · C. 1511</i></div>
+  </div>
+ </div>
+</section>
 <script type="module">
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
 import { gsap } from "https://cdn.jsdelivr.net/npm/gsap@3.14.2/+esm";
@@ -476,239 +494,119 @@ document.addEventListener("visibilitychange",()=>{
  });
 });
  init();
- /* OBSCURA photographic gallery — the selected image becomes the gallery threshold. */
+ /* OBSCURA — one continuous, photographic monochrome gallery. */
 (()=>{
- const stage=document.getElementById("portal-stage"),platform=document.getElementById("portal-platform"),canvas=document.getElementById("portal-canvas");
- const cards=[...document.querySelectorAll(".portal-study-card")],worldUI=document.getElementById("portal-world-ui");
- const worldTitle=document.getElementById("portal-world-heading"),worldKicker=document.getElementById("portal-world-kicker"),worldDesc=document.getElementById("portal-world-description"),worldIndex=document.getElementById("portal-world-index"),noteA=document.getElementById("portal-note-a"),noteB=document.getElementById("portal-note-b"),depthValue=document.getElementById("portal-depth-value");
- const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches,coarse=matchMedia("(pointer:coarse)").matches,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
- const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
- const copy=[
-  {index:"WORLD 01 / THE ARCHIVE",kicker:"COLLECTION 01 / THE PHOTOGRAPHIC ARCHIVE",title:"The<br>Archive.",desc:"A considered collection of image, material and sculptural studies inside a light-filled contemporary gallery.",a:"WEST WALL / PHOTOGRAPHIC WORKS",b:"EAST WALL / FORM & MATERIAL"},
-  {index:"WORLD 02 / THE PASSAGE",kicker:"COLLECTION 02 / THE SPATIAL EXHIBITION",title:"The<br>Passage.",desc:"A quieter, darker exhibition route. Framed works, sculptural pieces and architectural light unfold through the space.",a:"NORTH WING / IMAGE STUDIES",b:"SOUTH WING / SCULPTURAL WORKS"}
+ const stage=document.getElementById("portal-stage"),canvas=document.getElementById("portal-canvas");
+ const caption=document.getElementById("gallery-caption");
+ const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ const coarse=matchMedia("(pointer:coarse)").matches;
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ let renderer,scene,camera,raf=0,visible=false,progress=0;
+ let px=0,py=0,sx=0,sy=0,lastCaption=-1,loaded=[];
+ const works=[
+  ["THE CREATION OF ADAM","MICHELANGELO · C. 1511"],
+  ["THE TRIUMPH OF GALATEA","RAPHAEL · C. 1512"],
+  ["APOLLO & DAPHNE","POMPEII · FRESCO"],
+  ["VENUS & EROS","ROMAN · C. 2ND CENTURY"],
+  ["APOLLO AND DAPHNE","BERNINI · 1625"],
+  ["PRIMAVERA","SANDRO BOTTICELLI · C. 1482"],
+  ["THE BIRTH OF VENUS","SANDRO BOTTICELLI · C. 1485"],
+  ["VENUS OF URBINO","TITIAN · C. 1534"]
  ];
- let selected=0,renderer=null,scene=null,camera=null,worlds=[],raf=0,visible=false,progress=0,px=0,py=0,sx=0,sy=0,thresholdMaterial=null,thresholdTextures=[];
- const clock=new THREE.Clock();
- const standard=(color,roughness=.72,metalness=.04)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
- const physical=(color,roughness=.3,metalness=.35,clearcoat=.3)=>new THREE.MeshPhysicalMaterial({color,roughness,metalness,clearcoat,clearcoatRoughness:.2});
- function box(group,w,h,d,x,y,z,material,ry=0){
-  const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);mesh.position.set(x,y,z);mesh.rotation.y=ry;mesh.castShadow=!coarse;mesh.receiveShadow=true;group.add(mesh);return mesh;
+ const urls=Array.from({length:8},(_,i)=>"/media/"+String(i+12).padStart(2,"0")+".webp");
+ const vertex="varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}";
+ const fragment="uniform sampler2D map;varying vec2 vUv;void main(){vec4 c=texture2D(map,vUv);float y=dot(c.rgb,vec3(.2126,.7152,.0722));y=clamp((y-.5)*1.12+.5,0.0,1.0);gl_FragColor=vec4(vec3(y),c.a);}";
+ function artwork(texture,side,z,index){
+  const material=new THREE.ShaderMaterial({uniforms:{map:{value:texture}},vertexShader:vertex,fragmentShader:fragment,side:THREE.DoubleSide,toneMapped:false});
+  const plane=new THREE.Mesh(new THREE.PlaneGeometry(4.1,4.9),material);
+  plane.position.set(side*9.47,.05,z);
+  plane.rotation.y=side<0?Math.PI/2:-Math.PI/2;
+  plane.userData.workIndex=index;
+  scene.add(plane);
  }
- function coverTexture(source,aspect=1.3){
-  const texture=source.clone();texture.needsUpdate=true;
-  const image=texture.image,ia=(image?.naturalWidth||image?.width||aspect)/(image?.naturalHeight||image?.height||1);
-  texture.wrapS=THREE.ClampToEdgeWrapping;texture.wrapT=THREE.ClampToEdgeWrapping;
-  if(ia>aspect){const r=aspect/ia;texture.repeat.set(r,1);texture.offset.set((1-r)/2,0);}
-  else{const r=ia/aspect;texture.repeat.set(1,r);texture.offset.set(0,(1-r)/2);}
-  return texture;
+ function buildRoom(){
+  const wall=new THREE.MeshStandardMaterial({color:0x777777,roughness:.96,metalness:0});
+  const floorMat=new THREE.MeshStandardMaterial({color:0x3a3a3a,roughness:.9,metalness:.02});
+  const ceilingMat=new THREE.MeshStandardMaterial({color:0x4b4b4b,roughness:1,metalness:0});
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(19,92),floorMat);
+  floor.rotation.x=-Math.PI/2;floor.position.set(0,-5.5,-34);scene.add(floor);
+  const ceiling=new THREE.Mesh(new THREE.PlaneGeometry(19,92),ceilingMat);
+  ceiling.rotation.x=Math.PI/2;ceiling.position.set(0,5.5,-34);scene.add(ceiling);
+  const left=new THREE.Mesh(new THREE.PlaneGeometry(92,11),wall);
+  left.rotation.y=Math.PI/2;left.position.set(-9.5,0,-34);scene.add(left);
+  const right=new THREE.Mesh(new THREE.PlaneGeometry(92,11),wall);
+  right.rotation.y=-Math.PI/2;right.position.set(9.5,0,-34);scene.add(right);
+  const end=new THREE.Mesh(new THREE.PlaneGeometry(19,11),wall);
+  end.position.set(0,0,-80);scene.add(end);
  }
- function addArtwork(group,texture,side,z,index,lightColor){
-  const left=side<0,x=left?-9.34:9.34,rotation=left?Math.PI/2:-Math.PI/2;
-  const mount=new THREE.Group();mount.position.set(x,.15,z);mount.rotation.y=rotation;group.add(mount);
-  const frame=physical(0x242524,.34,.52,.28);
-  box(mount,3.9,3.05,.16,0,0,0,frame);
-  const matBoard=standard(0xe5e2da,.88,0);
-  box(mount,3.72,2.87,.035,0,0,.092,matBoard);
-  const imageTexture=coverTexture(texture,1.32);
-  const imageMaterial=new THREE.MeshBasicMaterial({map:imageTexture,side:THREE.DoubleSide,toneMapped:false});
-  const image=new THREE.Mesh(new THREE.PlaneGeometry(3.48,2.63),imageMaterial);image.position.z=.115;mount.add(image);
-  // Fine metal label rail, kept secondary to the artwork.
-  box(mount,.86,.055,.045,-1.28,-1.59,.13,physical(0x77746d,.38,.72,.15));
-  const spot=new THREE.SpotLight(lightColor,left?24:21,17,.44,.58,1.3);
-  spot.position.set(left?-6.9:6.9,4.6,z+1.4);spot.target.position.set(x*.94,.05,z);
-  spot.castShadow=false;group.add(spot,spot.target);
-  return mount;
+ function updateCaption(){
+  const idx=Math.min(7,Math.floor(progress*8));
+  if(idx===lastCaption)return;lastCaption=idx;
+  caption.innerHTML="<span>"+String(idx+1).padStart(2,"0")+" / 08</span><strong>"+works[idx][0]+"</strong><i>"+works[idx][1]+"</i>";
  }
- function addSculpture(group,type,z,kind){
-  const pedestal=standard(kind?0x565957:0xc4c0b7,.42,.18);
-  box(group,2.1,.18,2.1,0,-5.27,z,pedestal);
-  box(group,1.36,1.12,1.36,0,-4.62,z,standard(kind?0x3d4140:0xd5d1c8,.46,.12));
-  let object;
-  if(type===0){
-   object=new THREE.Mesh(new THREE.TorusGeometry(1.08,.14,32,128),physical(kind?0xaaa9a1:0x777b79,.22,.82,.75));
-   object.rotation.set(1.12,.28,.18);object.position.set(0,-3.48,z);
-  }else if(type===1){
-   object=new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(.22,0),new THREE.Vector2(.42,.2),new THREE.Vector2(.58,.65),new THREE.Vector2(.46,1.1),new THREE.Vector2(.24,1.48),new THREE.Vector2(.2,1.8),new THREE.Vector2(.38,2.05)],64),physical(kind?0x9b9d98:0x9d9b92,.3,.48,.4));
-   object.position.set(0,-4.05,z);object.rotation.y=.38;
-  }else{
-   object=new THREE.Group();
-   const stone=physical(kind?0xc3c0b8:0x777c79,.28,.42,.55);
-   const a=new THREE.Mesh(new THREE.SphereGeometry(.68,48,32),stone);a.scale.set(1.0,1.45,.78);a.position.y=-.25;
-   const b=new THREE.Mesh(new THREE.SphereGeometry(.47,40,28),stone);b.scale.set(1.18,.8,1.05);b.position.set(.42,.66,.08);
-   object.add(a,b);object.position.set(0,-3.62,z);object.rotation.z=-.18;
-  }
-  object.castShadow=!coarse;object.receiveShadow=true;group.add(object);
+ function update(){
+  if(!camera)return;
+  const targetZ=12-progress*88;
+  camera.position.x+=(sx*(coarse?.28:.72)-camera.position.x)*.075;
+  camera.position.y+=(sy*(coarse?.18:.42)-camera.position.y)*.075;
+  camera.position.z+=(targetZ-camera.position.z)*.12;
+  camera.lookAt(sx*(coarse?.16:.35),sy*(coarse?.1:.22),camera.position.z-16);
+  updateCaption();
  }
- function addTrackLighting(group,kind){
-  const rail=physical(kind?0x252827:0x464844,.32,.78,.2);
-  [-3.9,3.9].forEach(x=>{
-   box(group,.075,.075,78,x,5.18,-36,rail);
-   for(let i=0;i<6;i++){
-    const z=-7-i*11.4;
-    const housing=box(group,.24,.12,.5,x,5.02,z,rail);
-    const lamp=new THREE.Mesh(new THREE.CylinderGeometry(.095,.12,.06,20),new THREE.MeshBasicMaterial({color:kind?0xffe4c1:0xfff2db}));
-    lamp.rotation.x=Math.PI/2;lamp.position.set(x,4.94,z);group.add(lamp);
-    const target=new THREE.Object3D();target.position.set(x<0? -7.8:7.8,0,z-1.8);group.add(target);
-    const spot=new THREE.SpotLight(kind?0xffdfbd:0xfff0d7,kind?28:22,19,.46,.72,1.25);
-    spot.position.set(x,4.88,z);spot.target=target;spot.castShadow=false;group.add(spot);
-   }
-  });
- }
- function addGalleryEndView(group,texture,kind){
-  const viewTexture=coverTexture(texture,1.72);
-  const material=new THREE.MeshBasicMaterial({map:viewTexture,toneMapped:false});
-  const view=new THREE.Mesh(new THREE.PlaneGeometry(15.8,9.2),material);
-  view.position.set(0,.05,-77.72);group.add(view);
-  const revealFrame=physical(kind?0x292b2a:0xaaa79e,.32,.58,.25);
-  const rim=new THREE.Mesh(new THREE.BoxGeometry(16.15,9.55,.18),revealFrame);rim.position.set(0,.05,-77.9);group.add(rim);
-  // Place the photograph just in front of the metal surround.
-  view.position.z=-77.79;
- }
- function buildWorld(kind,textures){
-  const g=new THREE.Group();
-  const wall=standard(kind?0x454746:0xe5e1d8,.9,.025);
-  const floorMat=standard(kind?0x333635:0x8a8881,kind?.28:.34,kind?.22:.12);
-  const ceiling=standard(kind?0x262928:0xf1eee6,.92,.02);
-  const trim=physical(kind?0x77756e:0x9a968c,.36,.5,.18);
-  const floor=new THREE.Mesh(new THREE.PlaneGeometry(19,92),floorMat);floor.rotation.x=-Math.PI/2;floor.position.set(0,-5.55,-32);floor.receiveShadow=true;g.add(floor);
-  const ceilingMesh=new THREE.Mesh(new THREE.PlaneGeometry(19,92),ceiling);ceilingMesh.rotation.x=Math.PI/2;ceilingMesh.position.set(0,5.55,-32);g.add(ceilingMesh);
-  const leftWall=box(g,.38,11,92,-9.55,0,-32,wall),rightWall=box(g,.38,11,92,9.55,0,-32,wall);
-  leftWall.receiveShadow=true;rightWall.receiveShadow=true;
-  box(g,19,11,.42,0,0,-78,wall);
-  // A restrained skirting line and ceiling reveal make the corridor read as built architecture.
-  box(g,.075,.16,90,-9.31,-5.36,-32,trim);box(g,.075,.16,90,9.31,-5.36,-32,trim);
-  box(g,.075,.1,90,-9.31,5.34,-32,trim);box(g,.075,.1,90,9.31,5.34,-32,trim);
-  for(let i=0;i<4;i++){
-   const z=-8-i*17;
-   addArtwork(g,textures[(i+2)%textures.length],-1,z,i,kind?0xffdfc0:0xfff0d9);
-   addArtwork(g,textures[(i+4)%textures.length],1,z-5,i+4,kind?0xffdfc0:0xfff0d9);
-  }
-  addSculpture(g,0,-19,kind);addSculpture(g,1,-43,kind);addSculpture(g,2,-66,kind);
-  addTrackLighting(g,kind);
-  addGalleryEndView(g,kind?textures[2]:textures[3],kind);
-  if(kind===1){
-   // Offset gallery partitions create a second route with deeper overlapping planes.
-   for(let i=0;i<3;i++){
-    const z=-21-i*22,side=i%2?1:-1;
-    const partition=box(g,.3,8.8,8.4,side*5.25,-.05,z,standard(0x555957,.86,.04),side===1?-.1:.1);
-    partition.receiveShadow=true;
-
-   }
-  }else{
-   // A sequence of high-level clerestory light slots gives the Archive a brighter ceiling rhythm.
-   for(let i=0;i<8;i++)box(g,4.2,.055,.11,0,5.43,-7-i*9,standard(0xffffff,.4,.04));
-  }
-  return g;
- }
- function selectWorld(i){
-  selected=i;
-  cards.forEach((card,n)=>{card.classList.toggle("is-selected",n===i);card.setAttribute("aria-pressed",String(n===i));});
-  const r=cards[i].getBoundingClientRect(),root=platform.getBoundingClientRect();
-  platform.style.transformOrigin=(r.left+r.width/2-root.left)+"px "+(r.top+r.height*.48-root.top)+"px";
-  const d=copy[i];worldIndex.textContent=d.index;worldKicker.textContent=d.kicker;worldTitle.innerHTML=d.title;worldDesc.textContent=d.desc;noteA.textContent=d.a;noteB.textContent=d.b;
-  worlds.forEach((world,n)=>world.visible=n===i);
-  if(thresholdMaterial&&thresholdTextures[i])thresholdMaterial.map=thresholdTextures[i];
-  if(reduced&&renderer)renderer.render(scene,camera);
- }
- cards.forEach((card,i)=>{
-  card.addEventListener("pointerenter",()=>selectWorld(i),{passive:true});
-  card.addEventListener("focus",()=>selectWorld(i));
-  card.addEventListener("click",()=>selectWorld(i));
-  card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectWorld(i);}});
- });
- function updateCamera(p){
-  progress=p;if(!camera)return;
-  const eased=smooth(0,1,p);
-  const driftX=Math.sin(eased*Math.PI*1.1)*.34;
-  const driftY=Math.sin(eased*Math.PI)*.16;
-  camera.position.set(driftX+sx*(coarse?.22:.48),driftY+sy*(coarse?.14:.3),24-eased*76);
-  camera.lookAt(driftX*.72+sx*.08,driftY*.72+sy*.06,camera.position.z-17);
-  camera.rotateZ(sx*(coarse?.003:.009));
-  camera.rotateX(-sy*(coarse?.002:.006));
-  depthValue.textContent=(eased*76).toFixed(1);
-  if(thresholdMaterial){
-   const appear=smooth(.115,.205,p),disappear=1-smooth(.215,.285,p);
-   thresholdMaterial.opacity=appear*disappear;
-  }
- }
- function draw(){
-  raf=0;if(!visible||!renderer||!scene)return;
-  const dt=Math.min(clock.getDelta(),.04);
-  sx+=(px-sx)*(1-Math.exp(-dt*3.2));sy+=(py-sy)*(1-Math.exp(-dt*3.2));
-  updateCamera(progress);renderer.render(scene,camera);raf=requestAnimationFrame(draw);
- }
- function start(){if(visible&&renderer&&!raf&&!reduced)raf=requestAnimationFrame(draw);}
+ function draw(){raf=0;if(!visible||!renderer)return;update();renderer.render(scene,camera);raf=requestAnimationFrame(draw);}
+ function start(){if(!reduced&&visible&&renderer&&!raf)raf=requestAnimationFrame(draw);}
  function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}}
  function resize(){
   if(!renderer||!camera)return;
   const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);
-  renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.78:1.15));
+  renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.72:1.05));
   camera.aspect=w/h;camera.updateProjectionMatrix();
-  if(reduced)renderer.render(scene,camera);
-  if(window.ScrollTrigger)ScrollTrigger.refresh();
+  if(reduced){update();renderer.render(scene,camera);}
  }
  async function init(){
   try{
+   renderer=new THREE.WebGLRenderer({canvas,alpha:false,antialias:!coarse,powerPreference:"low-power"});
+   renderer.outputColorSpace=THREE.SRGBColorSpace;
+   renderer.setClearColor(0x242424,1);
+   scene=new THREE.Scene();scene.background=new THREE.Color(0x242424);
+   camera=new THREE.PerspectiveCamera(coarse?54:48,stage.clientWidth/stage.clientHeight,.1,140);
+   camera.position.set(0,0,12);
+   scene.add(new THREE.HemisphereLight(0xffffff,0x444444,1.65));
+   const light=new THREE.DirectionalLight(0xffffff,1.15);light.position.set(-3,8,7);scene.add(light);
+   buildRoom();
    const loader=new THREE.TextureLoader();
-   const urls=["/media/05.webp","/media/06.webp","/media/07.webp","/media/08.webp","/media/09.webp","/media/10.webp","/media/11.webp"];
-   const textures=await Promise.all(urls.map(url=>new Promise(resolve=>loader.load(url,t=>{
-    t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(4,renderer?.capabilities?.getMaxAnisotropy?.()||4);resolve(t);
+   loaded=await Promise.all(urls.map(url=>new Promise(resolve=>loader.load(url,t=>{
+    t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());resolve(t);
    },undefined,()=>resolve(null)))));
-   if(!textures[0]||!textures[1])throw new Error("The selected threshold photographs could not be loaded");
-   const usable=textures.map((t,i)=>t||textures[2]||textures[0]);
-   thresholdTextures=[coverTexture(usable[0],1.72),coverTexture(usable[1],1.72)];
-   const thresholdGeometry=new THREE.PlaneGeometry(17.8,10.35);
-   thresholdMaterial=new THREE.MeshBasicMaterial({map:thresholdTextures[0],transparent:true,opacity:0,side:THREE.DoubleSide,toneMapped:false,depthWrite:false});
-   const thresholdPlane=new THREE.Mesh(thresholdGeometry,thresholdMaterial);thresholdPlane.position.set(0,0,13.45);
-   renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:!coarse,powerPreference:"high-performance"});
-   renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.78:1.15));renderer.setSize(stage.clientWidth,stage.clientHeight,false);
-   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
-   renderer.shadowMap.enabled=!coarse;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-   scene=new THREE.Scene();scene.background=new THREE.Color(0x121312);
-   // Recreate the threshold after scene creation so it belongs to the active scene graph.
-   scene.add(thresholdPlane);
-   camera=new THREE.PerspectiveCamera(coarse?47:43,stage.clientWidth/stage.clientHeight,.1,180);
-   camera.position.set(0,0,24);camera.lookAt(0,0,7);
-   scene.add(new THREE.HemisphereLight(0xf5f1e8,0x45413b,kindlessIntensity()));
-   const key=new THREE.DirectionalLight(0xfff1dd,kindlessKey());key.position.set(-4,9,12);key.castShadow=!coarse;
-   if(!coarse){key.shadow.mapSize.set(1024,1024);key.shadow.camera.near=.5;key.shadow.camera.far=100;key.shadow.bias=-.00025;}
-   scene.add(key);
-   worlds=[buildWorld(0,usable),buildWorld(1,usable)];
-   worlds.forEach((world,i)=>{world.visible=i===selected;scene.add(world);});
-   selectWorld(selected);updateCamera(progress);resize();
-   if(reduced)renderer.render(scene,camera);else if(visible)start();
-  }catch(error){console.error("OBSCURA photographic gallery initialisation failed",error);canvas.style.display="none";}
+   const good=loaded.filter(Boolean);
+   if(good.length<4)throw new Error("Gallery photographs failed to load");
+   for(let i=0;i<8;i++)artwork(good[i%good.length],i%2===0?-1:1,-9-Math.floor(i/2)*17.5,i);
+   // Keep a restrained sequence of photographs on both walls; no sculptures, props, frames or generated artwork.
+   resize();update();renderer.render(scene,camera);if(!reduced&&visible)start();
+  }catch(error){console.error("OBSCURA gallery failed to initialise",error);canvas.style.display="none";}
  }
- function kindlessIntensity(){return 1.55;}
- function kindlessKey(){return 1.65;}
- const observer=new IntersectionObserver(entries=>{
-  visible=entries[0].isIntersecting;
-  if(visible){if(reduced&&renderer)renderer.render(scene,camera);else start();}else stop();
- },{threshold:.01});
+ const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)start();else stop();},{threshold:.01});
  observer.observe(stage);
- stage.addEventListener("pointermove",event=>{
-  const r=stage.getBoundingClientRect();px=(event.clientX-r.left)/r.width*2-1;py=(event.clientY-r.top)/r.height*2-1;
-  stage.style.setProperty("--pointer-x",px.toFixed(3));stage.style.setProperty("--pointer-y",py.toFixed(3));
+ stage.addEventListener("pointermove",e=>{
+  const r=stage.getBoundingClientRect();
+  px=clamp((e.clientX-r.left)/r.width*2-1,-1,1);
+  py=clamp((e.clientY-r.top)/r.height*2-1,-1,1);
+  sx=px;sy=-py;
+  if(reduced){update();renderer?.render(scene,camera);}
  },{passive:true});
- stage.addEventListener("pointerleave",()=>{px=0;py=0;stage.style.setProperty("--pointer-x","0");stage.style.setProperty("--pointer-y","0");},{passive:true});
+ stage.addEventListener("pointerleave",()=>{px=py=sx=sy=0;},{passive:true});
+ window.addEventListener("scroll",()=>{
+  const r=document.querySelector(".portal-track").getBoundingClientRect();
+  const span=Math.max(1,r.height-stage.clientHeight);
+  progress=clamp(-r.top/span,0,1);
+  if(reduced&&renderer){update();renderer.render(scene,camera);}
+  else start();
+ },{passive:true});
  window.addEventListener("resize",resize,{passive:true});
- document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(visible&&!reduced)start();});
- if(!reduced){
-  const tl=gsap.timeline({scrollTrigger:{trigger:".portal-track",start:"top top",end:"bottom bottom",scrub:1.55,invalidateOnRefresh:true,onUpdate:self=>{
-   updateCamera(self.progress);worldUI.setAttribute("aria-hidden",String(self.progress<.45));if(!raf&&visible)start();
-  }}});
-  // The HTML selection plane and the photographic threshold share the same image and camera axis.
-  tl.to(platform,{scale:3.35,z:940,rotationX:-1.35,rotationY:0,opacity:0,duration:.265,ease:"none"},0)
-   .to(worldUI,{autoAlpha:1,duration:.16,ease:"none"},.45)
-   .fromTo(".portal-world-title",{opacity:0,y:38,z:70},{opacity:1,y:0,z:180,duration:.2,ease:"none"},.53)
-   .fromTo(".portal-note-a",{opacity:0,x:20,z:160},{opacity:1,x:0,z:300,duration:.16,ease:"none"},.62)
-   .fromTo(".portal-note-b",{opacity:0,y:18,z:20},{opacity:1,y:0,z:100,duration:.16,ease:"none"},.7);
-  window.addEventListener("load",()=>ScrollTrigger.refresh(),{once:true});
- }else{
-  platform.style.transform="none";platform.style.opacity="1";worldUI.style.display="none";canvas.style.display="none";
- }
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start();});
  init();
-})();/* Restored optical refraction lens: renderer, pointer state and lifecycle. */
+})();
+/* Restored optical refraction lens: renderer, pointer state and lifecycle. */
 (()=>{
  const host=document.getElementById("material-study"),materialCanvas=document.getElementById("material-canvas"),crosshair=document.getElementById("material-crosshair");
  const strength=document.getElementById("refraction-strength"),strengthValue=document.getElementById("strength-value"),readout=document.getElementById("lens-readout"),compare=document.getElementById("compare-material");
