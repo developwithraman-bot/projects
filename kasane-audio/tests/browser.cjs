@@ -93,9 +93,7 @@ const server = http.createServer((req, res) => {
           return popup?.dataset.open === "true" && document.querySelector(".jp-note-kicker")?.textContent.includes(expectedComponent);
         }, expected, { timeout:2500 });
         const title = (await page.locator("#jp-note-title").textContent()).trim();
-        const targetIndex = targets.findIndex(item => item[0] === selector);
-        const expectedHeading = ["The point where sound begins","Shape the path of every note","Comfort is part of the sound","Built around every interaction"][Math.floor(targetIndex / 4)];
-        assert.equal(title, expectedHeading, device.name + ": popup must reuse the exact English chapter heading");
+        assert.equal(title, expected, device.name + ": popup title must match the selected component note");
         const description = (await page.locator("#jp-note-description").textContent()).trim();
         const box = await page.locator("#jp-note-popover").evaluate(element => {
           const style = getComputedStyle(element);
