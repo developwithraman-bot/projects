@@ -34,6 +34,10 @@ assert.ok(!html.includes("KASANE") && !html.includes("KASA<span"), "Old brand id
 assert.ok(!html.includes("./photos/"), "Old Kasane image references remain");
 assert.ok(worker.includes("env.ASSETS.fetch(request)"), "Static asset fallback is missing");
 assert.ok(worker.includes("Access-Control-Allow-Origin"), "Media proxy CORS header is missing");
+assert.ok(worker.includes("cdn.media.amplience.net"), "Skullcandy earbud source is missing");
+assert.ok(worker.includes("editions-oreilly.fr"), "Over-ear headphone source is missing");
+assert.ok(worker.includes("enyamusicglobal.com"), "Wired IEM source is missing");
+assert.ok(worker.includes("images.unsplash.com"), "Portable speaker source is missing");
 assert.ok(html.includes("paperBackground"), "Near-white studio backgrounds should be suppressed in the particle shader");
 assert.ok(wrangler.includes('name = "otoha"'), "Wrong Worker name");
 assert.ok(wrangler.includes('run_worker_first = ["/media/*"]'), "Media proxy routing is missing");
