@@ -1128,8 +1128,83 @@
       #mode-toggle { top:98px; }
       #mode-toggle .mode-option { min-width:70px; }
     }
+    /* Compact top-right control cluster: render mode first, theme icon beside it. */
+    .top-control-group {
+      position:absolute;
+      z-index:30;
+      top:clamp(64px,8vh,82px);
+      right:clamp(22px,4.2vw,64px);
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      gap:10px;
+      width:max-content;
+      pointer-events:auto;
+    }
+    .top-control-group #mode-toggle {
+      position:static;
+      top:auto;
+      left:auto;
+      transform:none;
+      z-index:auto;
+      flex:none;
+    }
+    .top-control-group .theme-toggle {
+      position:static;
+      display:grid;
+      place-items:center;
+      flex:none;
+      width:34px;
+      min-width:34px;
+      height:34px;
+      padding:0;
+      border:1px solid color-mix(in srgb,var(--paper) 18%,transparent);
+      border-radius:50%;
+      color:var(--paper);
+      background:color-mix(in srgb,#090a0c 72%,transparent);
+      -webkit-backdrop-filter:blur(14px);
+      backdrop-filter:blur(14px);
+      font:17px/1 var(--sans);
+      opacity:.82;
+      cursor:pointer;
+      pointer-events:auto;
+      transition:opacity 320ms ease,color 320ms ease,border-color 320ms ease,background 320ms ease;
+    }
+    .top-control-group .theme-toggle:hover {
+      opacity:1;
+      color:var(--accent);
+      border-color:color-mix(in srgb,var(--accent) 48%,transparent);
+    }
+    @media (max-width:700px) {
+      .top-control-group {
+        top:calc(98px + env(safe-area-inset-top));
+        right:15px;
+        gap:7px;
+      }
+      .top-control-group #mode-toggle {
+        min-height:35px;
+        padding:3px;
+      }
+      .top-control-group #mode-toggle .mode-option {
+        min-width:77px;
+        min-height:27px;
+        padding:0 11px;
+        font-size:7px;
+      }
+      .top-control-group .theme-toggle {
+        width:32px;
+        min-width:32px;
+        height:32px;
+        font-size:16px;
+      }
+    }
+    @media (max-width:380px) {
+      .top-control-group { top:calc(94px + env(safe-area-inset-top)); right:10px; gap:5px; }
+      .top-control-group #mode-toggle .mode-option { min-width:70px; padding:0 8px; }
+      .top-control-group .theme-toggle { width:30px; min-width:30px; height:30px; }
+    }
     @media (prefers-reduced-motion:reduce) {
-      #mode-toggle .mode-option { transition:none; }
+      #mode-toggle .mode-option,.top-control-group .theme-toggle { transition:none; }
     }
 
   </style>
@@ -1210,11 +1285,13 @@
         <button type="button" data-go-chapter="3" aria-label="Open artwork four">04</button>
       </nav>
       <button class="archive-toggle" id="archive-toggle" type="button" aria-expanded="false" aria-controls="archive-panel">FIELD NOTES +</button>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">☼</button>
-      <div class="mode-toggle" id="mode-toggle" role="group" aria-label="Artwork rendering mode">
+      <div class="top-control-group" role="group" aria-label="Display controls">
+        <div class="mode-toggle" id="mode-toggle" role="group" aria-label="Artwork rendering mode">
           <button class="mode-option" id="mode-solid" type="button" aria-pressed="true">SOLID</button>
           <span class="mode-divider" aria-hidden="true"></span>
           <button class="mode-option" id="mode-particles" type="button" aria-pressed="false">PARTICLES</button>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">☼</button>
       </div>
       <div class="explore-controls" aria-label="Artwork and appearance controls">
         <button class="zoom-symbol" id="zoom-out" type="button" aria-label="Zoom out">−</button>
