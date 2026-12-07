@@ -29,7 +29,7 @@ body{overflow-x:hidden;overscroll-behavior-x:none;font-family:Manrope,sans-serif
 .kicker:before{content:"";width:22px;height:1px;background:currentColor}
 h1{margin:0;max-width:9ch;font:400 clamp(40px,5.3vw,76px)/.96 var(--display);letter-spacing:-.075em;text-wrap:balance;text-shadow:0 12px 32px rgba(0,0,0,.5);transform:translateZ(22px);transform-style:preserve-3d;transition:opacity .25s,transform .3s,filter .25s}
 .description{margin:16px 0 0;max-width:33ch;color:rgba(237,237,237,.55);font:300 11px/1.85 Manrope,sans-serif;transform:translateZ(9px);transition:opacity .25s,transform .3s}
-.copy.changing h1,.copy.changing .description{opacity:0;transform:translateY(7px);filter:blur(2px)}
+.copy.changing h1,.copy.changing .description{opacity:0;transform:translateY(7px);filter:none}
 .chapter-index{position:absolute;z-index:6;right:var(--pad);left:auto;top:50%;display:flex;align-items:center;gap:10px;transform:translateY(-50%);color:var(--muted);font:8px var(--mono);letter-spacing:.13em;pointer-events:none}
 .chapter-index strong{font:400 16px var(--display);color:var(--white)}
 .index-line{width:1px;height:104px;background:var(--line);position:relative;margin:0 2px}
@@ -81,7 +81,7 @@ h1{margin:0;max-width:9ch;font:400 clamp(40px,5.3vw,76px)/.96 var(--display);let
 @media(prefers-reduced-motion:reduce){.copy,.copy h1,.copy .description,.study-card img{transition:none;transform:none!important;will-change:auto}}
 
 /* OBSCURA material lab + theme system */
-.theme-toggle{position:fixed;z-index:30;top:calc(22px + env(safe-area-inset-top));right:var(--pad);width:38px;height:38px;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:rgba(18,18,18,.46);backdrop-filter:blur(18px);color:#f3f1ec;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
+.theme-toggle{position:fixed;z-index:30;top:calc(22px + env(safe-area-inset-top));right:var(--pad);width:38px;height:38px;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:rgba(18,18,18,.46);backdrop-filter:none;-webkit-backdrop-filter:none;color:#f3f1ec;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
 .theme-toggle:hover{background:rgba(120,120,120,.24);border-color:rgba(255,255,255,.48);transform:translateY(-1px)}
 .theme-toggle svg{width:16px;height:16px;grid-area:1/1;transition:opacity .2s,transform .3s}
 .theme-toggle .icon-sun{opacity:0;transform:rotate(-45deg) scale(.65)}
@@ -335,7 +335,7 @@ body[data-theme="light"] .gallery-caption span,body[data-theme="light"] .gallery
 .gallery-threshold::before{
  content:"";position:absolute;z-index:-1;inset:-72px -86px;border-radius:50%;
  background:radial-gradient(ellipse,rgba(0,0,0,.62) 0%,rgba(0,0,0,.28) 44%,transparent 78%);
- -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+ -webkit-backdrop-filter:none;backdrop-filter:none;
  -webkit-mask-image:radial-gradient(ellipse, #000 24%,rgba(0,0,0,.72) 54%,transparent 82%);
  mask-image:radial-gradient(ellipse, #000 24%,rgba(0,0,0,.72) 54%,transparent 82%);
 }
@@ -349,7 +349,7 @@ body[data-theme="light"] .gallery-caption span,body[data-theme="light"] .gallery
 .gallery-detail::before{
  content:"";position:absolute;z-index:-1;inset:-52px -72px;border-radius:50%;
  background:radial-gradient(ellipse,rgba(0,0,0,.5) 0%,rgba(0,0,0,.22) 48%,transparent 80%);
- -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+ -webkit-backdrop-filter:none;backdrop-filter:none;
  -webkit-mask-image:radial-gradient(ellipse,#000 26%,rgba(0,0,0,.7) 55%,transparent 82%);
  mask-image:radial-gradient(ellipse,#000 26%,rgba(0,0,0,.7) 55%,transparent 82%);
 }
@@ -425,6 +425,27 @@ body[data-theme="light"] .gallery-detail::before{
 }
 @media(prefers-reduced-motion:reduce){
  .gallery-threshold{transform:translate3d(0,var(--threshold-rise,0px),0) scale(var(--threshold-scale,1))!important}
+}
+
+/* OBSCURA refinement: visible opening photograph, restrained plate tilt and no blur. */
+.gallery-threshold{
+ inset:auto;left:50%;top:48%;width:min(480px,82vw);height:auto;min-height:0;
+ background:transparent!important;
+ transform:translate3d(calc(-50% + var(--threshold-px,0px)),var(--threshold-rise,0px),0)
+  scale(var(--threshold-scale,1)) rotateX(var(--threshold-rx,0deg)) rotateY(var(--threshold-ry,0deg));
+}
+.gallery-threshold::before,.gallery-detail::before{display:none!important}
+.gallery-threshold span,.gallery-threshold strong{color:#f4f2ed;text-shadow:0 8px 24px rgba(0,0,0,.42)}
+body[data-theme="light"] .gallery-threshold span,
+body[data-theme="light"] .gallery-threshold strong{color:#f4f2ed;text-shadow:0 8px 24px rgba(0,0,0,.42)}
+/* Blur is intentionally disabled across all layers; non-blur image grading remains intact. */
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.copy.changing h1,.copy.changing .description{filter:none!important}
+@media(max-width:700px){
+ .gallery-threshold{inset:auto;left:50%;top:44%;width:min(310px,78vw);height:auto;min-height:0;gap:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .gallery-threshold{transform:translate3d(-50%,var(--threshold-rise,0px),0) scale(var(--threshold-scale,1))!important}
 }
 
 </style>
@@ -702,7 +723,7 @@ document.addEventListener("visibilitychange",()=>{
  ];
  let renderer,scene,camera,raf=0,visible=false,progress=0,lastFrameTime=0,lastCaption=-1;
  let sx=0,sy=0,downX=0,downY=0,pointerDown=false,artworks=[];
- let focusActive=false,focusRig=null,focusTween=null,focusedWorkIndex=-1;
+ let focusActive=false,focusRig=null,focusTween=null,focusedWorkIndex=-1,focusedArtwork=null,focusTiltTween=null,focusFrameTiltTween=null;
  let galleryTheme=document.body.dataset.theme==="light"?"light":"dark";
  let runwayMaterials=null,runwaySpotlights=[],galleryFrameMaterials=[];
  let lookTarget=new THREE.Vector3(0,0,-7),targetPosition=new THREE.Vector3();
@@ -752,7 +773,7 @@ document.addEventListener("visibilitychange",()=>{
   frame.position.set(side*frameX,y,z);frame.rotation.set(0,rotation+layout.yaw,layout.tilt);scene.add(frame);
   const picture=new THREE.Mesh(new THREE.PlaneGeometry(width,height),material);
   picture.position.set(side*pictureX,y,z+.075);picture.rotation.set(0,rotation+layout.yaw,layout.tilt);
-  picture.userData.workIndex=index;picture.userData.artWidth=width;picture.userData.artHeight=height;picture.userData.gallerySide=side;
+  picture.userData.workIndex=index;picture.userData.artWidth=width;picture.userData.artHeight=height;picture.userData.gallerySide=side;picture.userData.baseTilt=layout.tilt;picture.userData.frame=frame;
   scene.add(picture);artworks.push(picture);
   addSpot(side,z,layout.width>5?1260:1160);
  }
@@ -770,7 +791,7 @@ document.addEventListener("visibilitychange",()=>{
   });
   const picture=new THREE.Mesh(new THREE.PlaneGeometry(width,height),material);
   picture.position.set(0,0,z+.04);
-  picture.userData.workIndex=works.length-1;picture.userData.artWidth=width;picture.userData.artHeight=height;picture.userData.gallerySide=0;
+  picture.userData.workIndex=works.length-1;picture.userData.artWidth=width;picture.userData.artHeight=height;picture.userData.gallerySide=0;picture.userData.baseTilt=0;picture.userData.frame=frame;
   scene.add(picture);artworks.push(picture);
   const spot=new THREE.SpotLight(galleryTheme==="light"?0xffffff:0xfff8f0,1,0,.34,.9,2);
   spot.power=galleryTheme==="light"?1180:1650;spot.userData.basePower=1650;
@@ -899,6 +920,7 @@ document.addEventListener("visibilitychange",()=>{
   };
   focusActive=true;
   setGalleryViewLock(true);
+  animateArtworkTilt(mesh,side);
   showArtworkDetail(index,side||1);
   if(reduced)return;
   const targetX=side===0?0:side*pictureX;
@@ -907,7 +929,7 @@ document.addEventListener("visibilitychange",()=>{
   focusTween=gsap?gsap.to(focusRig,{
    x:cameraX,y:.08,z:cameraZ,
    tx:targetX,ty:mesh.position.y,tz:mesh.position.z,
-   fov:focusRig.fov,duration:.92,ease:"power2.inOut",
+   fov:focusRig.fov,duration:1.2,ease:"power3.inOut",
    onComplete:()=>{focusTween=null;}
   }):null;
   if(!gsap){camera.position.set(cameraX,.08,cameraZ);lookTarget.set(targetX,mesh.position.y,mesh.position.z);camera.lookAt(lookTarget);}
@@ -916,16 +938,48 @@ document.addEventListener("visibilitychange",()=>{
   if(locked){document.documentElement.classList.add("gallery-view-lock");window.obscuraLenis?.stop();}
   else{document.documentElement.classList.remove("gallery-view-lock");window.obscuraLenis?.start();}
  }
+ function animateArtworkTilt(mesh,side){
+  if(!mesh)return;
+  focusedArtwork=mesh;
+  if(focusTiltTween)focusTiltTween.kill();
+  if(focusFrameTiltTween)focusFrameTiltTween.kill();
+  const direction=side===0?1:side;
+  const targetTilt=(mesh.userData.baseTilt||0)+direction*.035;
+  if(!gsap||reduced){
+   mesh.rotation.z=targetTilt;
+   if(mesh.userData.frame)mesh.userData.frame.rotation.z=targetTilt;
+   return;
+  }
+  focusTiltTween=gsap.to(mesh.rotation,{z:targetTilt,duration:1.15,ease:"power3.inOut",overwrite:true});
+  if(mesh.userData.frame)focusFrameTiltTween=gsap.to(mesh.userData.frame.rotation,{z:targetTilt,duration:1.15,ease:"power3.inOut",overwrite:true});
+ }
+ function restoreArtworkTilt(){
+  const mesh=focusedArtwork;
+  if(!mesh)return;
+  if(focusTiltTween)focusTiltTween.kill();
+  if(focusFrameTiltTween)focusFrameTiltTween.kill();
+  const baseTilt=mesh.userData.baseTilt||0,frame=mesh.userData.frame;
+  focusedArtwork=null;
+  if(!gsap||reduced){
+   mesh.rotation.z=baseTilt;
+   if(frame)frame.rotation.z=baseTilt;
+   focusTiltTween=null;focusFrameTiltTween=null;
+   return;
+  }
+  focusTiltTween=gsap.to(mesh.rotation,{z:baseTilt,duration:1,ease:"power3.inOut",overwrite:true,onComplete:()=>{focusTiltTween=null;}});
+  if(frame)focusFrameTiltTween=gsap.to(frame.rotation,{z:baseTilt,duration:1,ease:"power3.inOut",overwrite:true,onComplete:()=>{focusFrameTiltTween=null;}});
+ }
  function returnCameraFocus(){
   if(!focusActive||!focusRig)return;
   if(focusTween)focusTween.kill();
+  restoreArtworkTilt();
   const targetZ=runwayCameraZ(),baseFov=coarse?86:46;
   if(reduced||!gsap){
    focusActive=false;focusRig=null;focusTween=null;focusedWorkIndex=-1;setGalleryViewLock(false);update(1);return;
   }
   focusTween=gsap.to(focusRig,{
    x:0,y:0,z:targetZ,tx:0,ty:0,tz:targetZ-10,fov:baseFov,
-   duration:.74,ease:"power2.inOut",
+   duration:1.05,ease:"power3.inOut",
    onComplete:()=>{focusTween=null;focusActive=false;focusRig=null;focusedWorkIndex=-1;setGalleryViewLock(false);update(1);}
   });
  }
