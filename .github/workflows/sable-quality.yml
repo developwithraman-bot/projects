@@ -1,0 +1,28 @@
+name: SABLE quality
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "sable/**"
+      - ".github/workflows/sable-quality.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "sable/**"
+      - ".github/workflows/sable-quality.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check SABLE source and Worker
+        run: node sable/tests/smoke.cjs
