@@ -356,7 +356,7 @@
     }
     return result;
   }
-  $("form[data-enquiry-form],form[data-whatsapp-form]").forEach(form=>{
+  $$("form[data-enquiry-form],form[data-whatsapp-form]").forEach(form=>{
     const started=$('input[name="started_at"]',form);
     if(started&&!started.value)started.value=String(Date.now());
     form.addEventListener("submit",async event=>{
