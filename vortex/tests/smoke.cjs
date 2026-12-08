@@ -20,7 +20,7 @@ assert.match(html,/vortex-theme-change/);
 assert.equal((html.match(/window.addEventListener\("vortex-theme-change"/g)||[]).length,3,"All three WebGL scenes must react to theme changes");
 assert.match(html,/baseFrameColor\.copy\(frameMaterial\.color\)/,"Gallery frame fade must preserve the active theme palette");
 assert.match(html,/localStorage\.setItem\("vortex-theme"/);
-assert.match(html,/vortexAccents=\["#79d9ef","#b18cff","#ff987e","#f4c96b"\]/);
+assert.match(html,/vortexAccents=window\.vortexThemeMode==="light"\?\["#3159be","#7750b8","#c34e57","#a56a12"\]:\["#79d9ef","#b18cff","#ff987e","#f4c96b"\]/);
 assert.match(html,/\[\.34,\.82,1\]/);
 assert.match(worker,/const MEDIA = \{/);
 assert.match(worker,/vortex\/media\/never-still-portrait\.png/);
