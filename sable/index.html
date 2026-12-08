@@ -969,8 +969,9 @@ document.addEventListener("visibilitychange",syncReelLoop);
 
  function addSpot(side,z,power=1180){
 
-  const spot=new THREE.SpotLight(0xfff6ec,1,0,.54,.94,2);
+  const spot=new THREE.SpotLight(0xfff6ec,1,0,.72,.99,2);
   spot.power=power;spot.userData.basePower=power;spot.distance=0;spot.decay=2;
+  spot.penumbra=.99;
   spot.position.set(side*(pictureX-1.55),4.25,z+2.55);
   const target=new THREE.Object3D();target.position.set(side*pictureX,.08,z);
   scene.add(target);spot.target=target;scene.add(spot);runwaySpotlights.push(spot);
@@ -983,7 +984,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
   const material=new THREE.MeshStandardMaterial({
    map:source,color:0xffffff,roughness:.92,metalness:0,
    emissive:0x090705,emissiveMap:source,
-   emissiveIntensity:.13,side:THREE.DoubleSide
+   emissiveIntensity:.055,side:THREE.DoubleSide
   });
   const frameMaterial=new THREE.MeshStandardMaterial({color:0x101010,roughness:.62,metalness:.12});
   galleryFrameMaterials.push(frameMaterial);
@@ -993,7 +994,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
   picture.position.set(side*pictureX,y,z+.075);picture.rotation.set(0,rotation+layout.yaw,layout.tilt);
   picture.userData.workIndex=index;picture.userData.artWidth=width;picture.userData.artHeight=height;picture.userData.gallerySide=side;
   scene.add(picture);artworks.push(picture);
-  addSpot(side,z,layout.width>5?2450:2200);
+  addSpot(side,z,layout.width>5?1650:1450);
  }
 
  function addFinalArtwork(source){
@@ -1005,16 +1006,16 @@ document.addEventListener("visibilitychange",syncReelLoop);
   const material=new THREE.MeshStandardMaterial({
    map:source,color:0xffffff,roughness:.92,metalness:0,
    emissive:0x0b0805,emissiveMap:source,
-   emissiveIntensity:.15,side:THREE.DoubleSide
+   emissiveIntensity:.065,side:THREE.DoubleSide
   });
   const picture=new THREE.Mesh(new THREE.PlaneGeometry(width,height),material);
   picture.position.set(0,0,z+.04);
   picture.userData.workIndex=works.length-1;picture.userData.artWidth=width;picture.userData.artHeight=height;picture.userData.gallerySide=0;
   picture.userData.frame=frame;picture.userData.basePosition=picture.position.clone();picture.userData.baseRotation=picture.quaternion.clone();
   scene.add(picture);artworks.push(picture);
-  const spot=new THREE.SpotLight(0xfff6eb,1,0,.46,.96,2);
-  spot.power=2900;spot.userData.basePower=2900;
-  spot.distance=0;spot.decay=2;spot.position.set(0,4.9,z+5.5);
+  const spot=new THREE.SpotLight(0xfff6eb,1,0,.68,.99,2);
+  spot.power=1900;spot.userData.basePower=1900;
+  spot.distance=0;spot.decay=2;spot.penumbra=.99;spot.position.set(0,4.9,z+5.5);
   const target=new THREE.Object3D();target.position.set(0,0,z+.04);
   scene.add(target);spot.target=target;scene.add(spot);runwaySpotlights.push(spot);
  }
@@ -1026,9 +1027,9 @@ document.addEventListener("visibilitychange",syncReelLoop);
   const ceilingMaterial=new THREE.MeshStandardMaterial({color:0x010101,roughness:.98,metalness:0});
   runwayMaterials={wall:wallMaterial,floor:floorMaterial,ceiling:ceilingMaterial};
   /* Soft gallery fill keeps photographs readable between focused wall washes. */
-  const ambientFill=new THREE.HemisphereLight(0xf2e7d5,0x252b36,.44);scene.add(ambientFill);
-  const warmFill=new THREE.DirectionalLight(0xffe9d8,.58);warmFill.position.set(-3.5,5,4);scene.add(warmFill);
-  const coolRim=new THREE.DirectionalLight(0xdce8ff,.20);coolRim.position.set(4,2,-8);scene.add(coolRim);
+  const ambientFill=new THREE.HemisphereLight(0xf2e7d5,0x252b36,.18);scene.add(ambientFill);
+  const warmFill=new THREE.DirectionalLight(0xffe9d8,.14);warmFill.position.set(-3.5,5,4);scene.add(warmFill);
+  const coolRim=new THREE.DirectionalLight(0xdce8ff,.07);coolRim.position.set(4,2,-8);scene.add(coolRim);
   const roomWidth=roomHalfWidth*2,roomLength=Math.abs(finalArtworkZ)+15,centerZ=finalArtworkZ/2;
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(roomWidth,roomLength),floorMaterial);
   floor.rotation.x=-Math.PI/2;floor.position.set(0,-5.18,centerZ);scene.add(floor);
