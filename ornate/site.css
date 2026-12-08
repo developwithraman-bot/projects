@@ -34,7 +34,7 @@
 
 /* Face-first editorial framing — focal points reviewed against the supplied portraits. */
 .brand{padding:0 5px}
-.brand-copy>span{display:inline-block;padding-right:.14em;font-family:var(--serif);font-size:31px;font-weight:600;line-height:1.12;letter-spacing:.12em;-webkit-text-stroke:.42px currentColor;text-shadow:0 0 .35px currentColor}
+.brand-copy>span{display:inline-block;padding-right:.14em;font-family:var(--serif);font-size:31px;font-weight:700;line-height:1.12;letter-spacing:.12em;-webkit-text-stroke:.72px currentColor;text-shadow:0 0 .55px currentColor}
 .hero{background:#39352e}
 .hero-image{left:auto;right:0;width:63%;height:100%;object-fit:cover;object-position:50% 18%;filter:brightness(.82) saturate(.9);transform:scale(1.015)}
 .hero:after{background:linear-gradient(90deg,rgba(18,16,14,.84) 0%,rgba(18,16,14,.76) 34%,rgba(18,16,14,.28) 55%,rgba(18,16,14,.03) 80%),linear-gradient(0deg,rgba(18,16,14,.25),transparent 50%)}
@@ -108,7 +108,7 @@
  .hero-image{left:0;right:auto;width:100%;height:100%;object-position:53% 21%;filter:brightness(.67) saturate(.9)}
  .hero:after{background:linear-gradient(90deg,rgba(18,16,14,.58),rgba(18,16,14,.08) 100%),linear-gradient(0deg,rgba(18,16,14,.48),transparent 62%)}
  .hero-content{max-width:none;padding-right:6%}
- .brand-copy>span{font-size:26px;letter-spacing:.11em;-webkit-text-stroke:.38px currentColor}
+ .brand-copy>span{font-size:26px;font-weight:700;letter-spacing:.11em;-webkit-text-stroke:.62px currentColor}
  .atelier-marquee{padding:14px 0}
  .atelier-marquee-track{gap:21px;animation-duration:27s}
  .atelier-marquee-track span{font-size:17px}
