@@ -102,7 +102,7 @@ html,body,#reel-track,#experience,.after-reel,.field-lab,#warp-text,.portal,.por
 
 
 
-.tap-ripple{position:fixed;z-index:9999;width:12px;height:12px;border:1px solid rgba(245,245,245,.82);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) scale(.25);opacity:.8;box-shadow:0 0 0 5px rgba(235,235,235,.04);animation:sable-tap-ripple .62s cubic-bezier(.2,.72,.25,1) forwards}@keyframes sable-tap-ripple{0%{transform:translate(-50%,-50%) scale(.25);opacity:.78}100%{transform:translate(-50%,-50%) scale(5.2);opacity:0}}@media(prefers-reduced-motion:reduce){.tap-ripple{display:none;animation:none}}
+#warp-text .material-study,#material-canvas{-webkit-tap-highlight-color:transparent;}
 </style>
 <style>
 /* Final portrait refinements and visible, depth-layered ending typography. */
@@ -1111,7 +1111,13 @@ document.addEventListener("visibilitychange",syncReelLoop);
   const r=materialCanvas.getBoundingClientRect();
   target.set(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),1-Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)));
   velocity.set(target.x-lastTarget.x,target.y-lastTarget.y);
-  impulse=Math.min(.72,impulse+velocity.length()*15);
+  if(e.type==="pointerdown"&&e.pointerType==="touch"){
+   /* A stationary first tap must create a visible warp impulse. */
+   velocity.set(0,0);
+   impulse=Math.max(impulse,.56);
+  }else{
+   impulse=Math.min(.72,impulse+velocity.length()*15);
+  }
   lastTarget.copy(target);
   active=true;host.classList.add("lens-active");
   if(reduced)render(performance.now()*.001);else start();
@@ -1207,16 +1213,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
 
 
 
-/* Mobile tap ripple at the exact touch point. */
-(()=>{
- if(!matchMedia("(pointer:coarse)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
- document.addEventListener("pointerdown",event=>{
-  if(event.pointerType!=="touch")return;
-  const ripple=document.createElement("span");ripple.className="tap-ripple";
-  ripple.style.left=event.clientX+"px";ripple.style.top=event.clientY+"px";document.body.appendChild(ripple);
-  ripple.addEventListener("animationend",()=>ripple.remove(),{once:true});
- },{passive:true});
-})();
+/* Native tap highlight is suppressed on the warp artwork; the warp itself reacts on pointerdown. */
 </script>
 <div class="sable-cursor" id="sable-cursor" aria-hidden="true"><svg class="parallax-crosshair-art" viewBox="0 0 40 40" width="40" height="40"><circle class="parallax-crosshair-ring" cx="20" cy="20" r="10.8"/><path class="parallax-crosshair-slash" d="M10.8 10.8L13.9 13.9 M29.2 10.8L26.1 13.9 M10.8 29.2L13.9 26.1 M29.2 29.2L26.1 26.1"/><circle class="parallax-crosshair-hold-ring" cx="20" cy="20" r="9.35"/></svg></div>
 </body>
