@@ -819,6 +819,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
    duration:.74,ease:"power2.inOut",
    onComplete:()=>{focusTween=null;focusActive=false;focusRig=null;focusedWorkIndex=-1;setGalleryViewLock(false);update(1);}
   });
+  start();
  }
  function closeArtwork(){
   if(!detail.classList.contains("is-visible"))return;
