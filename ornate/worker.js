@@ -61,11 +61,37 @@ function patchHtml(path,html){
  }
 
  const wordmarkStyle = `<style id="ornate-wordmark-refinement">
- .brand .brand-copy>span:first-child,.footer-brand>span{font-family:var(--serif);font-weight:500;letter-spacing:.205em;font-variant:small-caps;line-height:1;-webkit-text-stroke:0;text-shadow:none}
- .brand .brand-copy>span .brand-t{font-weight:500;font-style:italic;-webkit-text-stroke:0;text-shadow:none}
- .brand .brand-copy small,.footer-brand small{letter-spacing:.31em;font-weight:500}
- .brand{gap:0}#custom-enquiry{scroll-margin-top:104px}.brand .brand-copy>span:first-child{font-size:29px}.footer-brand>span{font-size:26px}
- @media(max-width:760px){.brand .brand-copy>span:first-child{font-size:25px;letter-spacing:.18em}.footer-brand>span{font-size:24px}}
+ /* One consistent, sturdy sans-serif wordmark across header and footer. */
+ .brand .brand-copy>span:first-child,
+ .footer-brand>span{
+   font-family:var(--sans)!important;
+   font-weight:800!important;
+   font-style:normal!important;
+   font-variant:normal!important;
+   font-synthesis:none;
+   letter-spacing:.115em!important;
+   line-height:1!important;
+   -webkit-text-stroke:0!important;
+   text-shadow:none!important;
+ }
+ .brand .brand-copy>span .brand-t{
+   font:inherit!important;
+   font-style:normal!important;
+   -webkit-text-stroke:0!important;
+   text-shadow:none!important;
+ }
+ .brand .brand-copy small,.footer-brand small{
+   font-family:var(--sans)!important;
+   font-weight:600!important;
+   letter-spacing:.24em!important;
+ }
+ .brand{gap:0}
+ .brand .brand-copy>span:first-child{font-size:27px!important}
+ .footer-brand>span{font-size:25px!important}
+ @media(max-width:760px){
+   .brand .brand-copy>span:first-child{font-size:23px!important;letter-spacing:.105em!important}
+   .footer-brand>span{font-size:23px!important}
+ }
  </style>`;
  html=html.replace("</head>",wordmarkStyle+"</head>");
 
