@@ -155,6 +155,7 @@ const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const track=$("#reel-track"),rail=$("#horizontal-track"),panels=gsap.utils.toArray(".bot-panel"),fill=$("#horizontal-progress-fill"),current=$("#horizontal-current");
 const imageEls=gsap.utils.toArray(".bot-image");
 let active=0;
+panels.forEach(panel=>{const box=panel.querySelector(".panel-copy");if(!box)return;const k=box.querySelector(".panel-kicker")?.textContent||"";const title=box.querySelector(".panel-headline")?.innerHTML||"";const body=box.querySelector(".panel-body")?.textContent||"";box.innerHTML='<div style="display:block;margin:0 0 26px;color:#83d9f8;font:9px DM Mono,monospace;letter-spacing:.2em;opacity:1;visibility:visible">'+k+'</div><div style="display:block;max-width:9ch;color:#f4f9ff;font:400 clamp(52px,7.2vw,104px)/.9 Space Grotesk,sans-serif;letter-spacing:-.085em;text-shadow:0 12px 42px rgba(0,0,0,.34);opacity:1;visibility:visible">'+title+'</div><div style="display:block;max-width:34ch;margin-top:24px;color:rgba(224,241,255,.88);font:300 12px/1.9 Manrope,sans-serif;opacity:1;visibility:visible">'+body+'</div>';});
 function setPanel(index){const n=clamp(index,0,3);if(n===active)return;active=n;current.textContent=String(n+1).padStart(2,"0");}
 if(reduced){gsap.set(rail,{x:0});gsap.set(fill,{scaleX:1});}
 else{
