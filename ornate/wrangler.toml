@@ -3,6 +3,12 @@ main = "worker.js"
 compatibility_date = "2026-12-08"
 workers_dev = true
 
+[[d1_databases]]
+binding = "DB"
+database_name = "ornate-enquiries"
+database_id = "8119af60-9582-4e2a-b68a-a6fd2ed9658c"
+migrations_dir = "migrations"
+
 [assets]
 directory = "."
 binding = "ASSETS"
