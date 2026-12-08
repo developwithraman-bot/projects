@@ -109,3 +109,8 @@ assert.doesNotMatch(scriptTags[0][2], /const cinematicScale=/, "Do not scale the
 assert.match(scriptTags[0][2], /window\.sableEndingSetProgress\?\.\(value\)/, "Closing NOTHING scene scroll mapping must remain intact");
 
 console.log("SABLE checks passed: source parity, JavaScript syntax, unique IDs, and media assets.");
+
+assert.match(scriptTags[0][2], /scrub:true,invalidateOnRefresh:true/, "Scroll-linked typography must not add a second delayed scrub layer on top of Lenis");
+assert.match(scriptTags[0][2], /lerp: siteCoarsePointer \? \.22 : \.24/, "Lenis must respond without excessive smoothing lag");
+assert.match(scriptTags[0][2], /const finalHit=finalPlate&&progress>=\.88\?raycaster\.intersectObject\(finalPlate,false\)\[0\]:null/, "The final artwork must be raycast directly before competing gallery surfaces");
+assert.match(scriptTags[0][2], /const selected=finalHit\?\.object\|\|\(progress>=\.92\?\(finalFallback\|\|hit\?\.object\):hit\?\.object\)/, "Final plate inspection must prioritize the final artwork hit");
