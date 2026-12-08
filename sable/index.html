@@ -81,9 +81,10 @@ h1{margin:0;max-width:9ch;font:400 clamp(40px,5.3vw,76px)/.96 var(--display);let
  .footer{font-size:7px;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){.copy,.copy h1,.copy .description,.study-card img{transition:none;transform:none!important;will-change:auto}}
-/* Hero intro: keep the interface hidden until the logo has settled. */
+/* Hero intro: hold imagery and interface until the logo has settled. */
+#experience.hero-intro-pending #render,#experience.hero-intro-pending #fallback-image{opacity:0;visibility:hidden}
 #experience.hero-intro-pending .copy,#experience.hero-intro-pending .chapter-index,#experience.hero-intro-pending .scroll-cue,#experience.hero-intro-pending #render-state{opacity:0;visibility:hidden;transform:translate3d(0,12px,0)}
-@media(prefers-reduced-motion:reduce){#experience.hero-intro-pending .copy,#experience.hero-intro-pending .chapter-index,#experience.hero-intro-pending .scroll-cue,#experience.hero-intro-pending #render-state{opacity:1;visibility:visible;transform:none}}
+@media(prefers-reduced-motion:reduce){#experience.hero-intro-pending #render,#experience.hero-intro-pending #fallback-image{opacity:1;visibility:visible}#experience.hero-intro-pending .copy,#experience.hero-intro-pending .chapter-index,#experience.hero-intro-pending .scroll-cue,#experience.hero-intro-pending #render-state{opacity:1;visibility:visible;transform:none}}
 
 /* SABLE material lab + theme system */
 .theme-toggle{position:fixed;z-index:30;top:calc(22px + env(safe-area-inset-top));right:var(--pad);width:38px;height:38px;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:rgba(18,18,18,.46);backdrop-filter:blur(18px);color:#f3f1ec;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
@@ -817,12 +818,13 @@ function setChapter(index){
  },120);
  $("#chapter-number").textContent=String(index+1).padStart(2,"0");
 }
-/* Hero-only SABLE logo handoff, followed by the interface reveal. */
+/* Hero-only SABLE logo handoff, followed by a gentle image and interface reveal. */
 (()=>{
  const hero=$("#experience"),brand=hero?.querySelector(".brand");
  if(!hero||!brand)return;
  if(reducedMotion){hero.classList.remove("hero-intro-pending");return;}
  let handoffStarted=false;
+ const imagery=[hero.querySelector("#render"),hero.querySelector("#fallback-image")].filter(Boolean);
  const reveal=[hero.querySelector(".copy"),hero.querySelector(".chapter-index"),hero.querySelector(".scroll-cue"),hero.querySelector("#render-state")].filter(Boolean);
  const placeLogo=()=>{
   const heroRect=hero.getBoundingClientRect();
@@ -837,8 +839,9 @@ function setChapter(index){
   onEnter:()=>{
    handoffStarted=true;
    const intro=gsap.timeline({defaults:{overwrite:true}});
-   intro.to(brand,{x:0,y:0,scale:1,duration:1.9,ease:"power3.inOut",force3D:true});
-   intro.to(reveal,{autoAlpha:1,y:0,duration:.85,stagger:.12,ease:"power2.out",onStart:()=>hero.classList.remove("hero-intro-pending")},"-=.02");
+   intro.to(brand,{x:0,y:0,scale:1,duration:3.25,ease:"power2.inOut",force3D:true});
+   intro.to(imagery,{autoAlpha:1,duration:1.55,ease:"power1.out",stagger:.12,onStart:()=>hero.classList.remove("hero-intro-pending")});
+   intro.to(reveal,{autoAlpha:1,y:0,duration:1.15,stagger:.16,ease:"power1.out"});
   }
  });
  window.addEventListener("resize",()=>{
