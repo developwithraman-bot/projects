@@ -1138,8 +1138,10 @@ document.addEventListener("visibilitychange",syncReelLoop);
   const dt=Math.min(.05,Math.max(.001,(now-lastFrameTime)/1000||1/60));lastFrameTime=now;
   update(dt);renderer.render(scene,camera);
   const tr=clamp(progress/.88,0,1),fr=clamp((progress-.88)/.12,0,1),fp=fr*fr*(3-2*fr),iz=firstArtworkZ-tr*(sideWorkCount-1)*artSpacing,dz=lerp(iz+6.8,finalArtworkZ+8.9,fp);
-  const tx=focusActive&&focusRig?focusRig.x:easedPointerX*(coarse?.045:.24),ty=focusActive&&focusRig?focusRig.y:-easedPointerY*(coarse?.025:.12),tz=focusActive&&focusRig?focusRig.z:dz;
-  const moving=!!focusTween||(!focusActive&&(Math.abs(camera.position.x-tx)>.001||Math.abs(camera.position.y-ty)>.001||Math.abs(camera.position.z-tz)>.003||Math.abs(easedPointerX-sx)>.001||Math.abs(easedPointerY-sy)>.001));
+  const wallPhase=tr*(sideWorkCount-1),wallGaze=Math.cos(wallPhase*Math.PI)*(1-fp);
+  const tx=focusActive&&focusRig?focusRig.x:easedPointerX*(coarse?.045:.24)+wallGaze*(coarse?.055:.18),ty=focusActive&&focusRig?focusRig.y:-easedPointerY*(coarse?.025:.12),tz=focusActive&&focusRig?focusRig.z:dz;
+  const lx=easedPointerX*(coarse?.06:.32)+wallGaze*(coarse?.12:.46),ly=-easedPointerY*(coarse?.035:.15);
+  const moving=!!focusTween||(!focusActive&&(Math.abs(camera.position.x-tx)>.001||Math.abs(camera.position.y-ty)>.001||Math.abs(camera.position.z-tz)>.003||Math.abs(lookTarget.x-lx)>.001||Math.abs(lookTarget.y-ly)>.001||Math.abs(easedPointerX-sx)>.001||Math.abs(easedPointerY-sy)>.001));
   if(moving)raf=requestAnimationFrame(draw);
  }
  function start(){if(!reduced&&visible&&renderer&&!raf){lastFrameTime=performance.now();raf=requestAnimationFrame(draw);}}
