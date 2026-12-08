@@ -120,6 +120,8 @@ html,body{background:#061727;color:#f2f8ff}body{overflow-x:hidden;background:lin
 
 .panel-headline{display:block;margin:0;max-width:9ch;color:#f4f9ff!important;-webkit-text-fill-color:#f4f9ff!important;font:400 clamp(52px,7.2vw,104px)/.9 var(--display);letter-spacing:-.085em;text-wrap:balance;text-shadow:0 12px 42px rgba(0,0,0,.34)}.panel-body{display:block;max-width:34ch;margin:24px 0 0;color:rgba(224,241,255,.88)!important;-webkit-text-fill-color:rgba(224,241,255,.88)!important;font:300 12px/1.9 Manrope,sans-serif}
 @media(max-width:700px){.panel-headline{font-size:clamp(46px,12vw,66px)}.panel-body{max-width:29ch;margin-top:14px;font-size:10px}}
+
+#horizontal-track .panel-copy,#horizontal-track .panel-copy *{opacity:1!important;visibility:visible!important;clip-path:none!important;transform:none!important}
 </style>
 </head>
 <body>
@@ -157,7 +159,7 @@ function setPanel(index){const n=clamp(index,0,3);if(n===active)return;active=n;
 if(reduced){gsap.set(rail,{x:0});gsap.set(fill,{scaleX:1});}
 else{
  const horizontal=gsap.to(rail,{x:()=>-(rail.scrollWidth-innerWidth),ease:"none",scrollTrigger:{id:"ayesha-horizontal-reel",trigger:track,start:"top top",end:()=>"+="+Math.max(innerHeight*3,rail.scrollWidth-innerWidth),pin:true,scrub:1.05,anticipatePin:1,invalidateOnRefresh:true,onUpdate:self=>{const p=self.progress;gsap.set(fill,{scaleX:Math.max(.001,p)});setPanel(Math.min(3,Math.floor(p*4)));}}});
- panels.forEach((panel,i)=>{const image=panel.querySelector(".bot-image"),copy=panel.querySelector(".panel-copy"),kicker=panel.querySelector(".panel-kicker"),title=panel.querySelector(".panel-headline"),description=panel.querySelector(".panel-body");gsap.fromTo(image,{scale:1.17,xPercent:i%2?-3:3},{scale:1,xPercent:0,ease:"none",scrollTrigger:{trigger:panel,containerAnimation:horizontal,start:"left right",end:"right left",scrub:true}});if(i===0){gsap.set([kicker,title,description],{y:0,autoAlpha:1,clearProps:"clipPath,transform"});}else{gsap.fromTo([kicker,title,description],{y:34,autoAlpha:0,clipPath:"inset(0 0 100% 0)"},{y:0,autoAlpha:1,clipPath:"inset(0 0 0% 0)",duration:.7,stagger:.1,ease:"power3.out",scrollTrigger:{trigger:panel,containerAnimation:horizontal,start:"left 72%",toggleActions:"play none none reverse"}});}});
+ panels.forEach((panel,i)=>{const image=panel.querySelector(".bot-image");gsap.fromTo(image,{scale:1.17,xPercent:i%2?-3:3},{scale:1,xPercent:0,ease:"none",scrollTrigger:{trigger:panel,containerAnimation:horizontal,start:"left right",end:"right left",scrub:true}});});
 }
 function revealBrand(){const brand=$(".nav .brand"),links=$(".nav-links"),cta=$(".nav-cta");if(!brand)return;if(reduced){gsap.set([brand,links,cta],{autoAlpha:1,clearProps:"all"});return;}gsap.set(brand,{clipPath:"inset(0 100% 0 0)",autoAlpha:1});gsap.set([links,cta],{autoAlpha:0,y:-8});gsap.timeline({delay:.2}).to(brand,{clipPath:"inset(0 0% 0 0)",duration:1.15,ease:"power4.inOut"}).to([links,cta],{autoAlpha:1,y:0,duration:.55,stagger:.1,ease:"power3.out"},"-=.35");}
 revealBrand();
