@@ -442,13 +442,22 @@
       background:var(--accent-soft);
     }
     .theme-toggle {
-      position:absolute; top:clamp(64px,8vh,82px); right:calc(clamp(22px,4.2vw,64px) + 126px);
-      display:grid; place-items:center; width:24px; min-width:24px; height:24px;
-      padding:0; border:0; color:var(--paper); background:transparent;
-      font:17px/1 var(--sans); cursor:pointer; pointer-events:auto; z-index:9; opacity:.72;
-      transition:opacity 420ms ease,color 420ms ease;
+      display:inline-flex; align-items:center; gap:2px; flex:none;
+      min-height:31px; padding:3px; border:1px solid var(--paper-18);
+      border-radius:999px; background:rgba(128,128,128,.055); pointer-events:auto;
     }
-    .theme-toggle:hover { opacity:1; color:var(--accent); }
+    .theme-toggle button {
+      min-width:47px; height:23px; padding:0 9px; border:0; border-radius:999px;
+      color:var(--paper-48); background:transparent; cursor:pointer;
+      font:7px/1 var(--mono); letter-spacing:.12em; opacity:.78;
+      transition:color 220ms ease,background-color 220ms ease,opacity 220ms ease;
+    }
+    .theme-toggle button[aria-pressed="true"] {
+      color:var(--paper); background:var(--accent-soft); opacity:1;
+      box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent);
+    }
+    .theme-toggle button:focus-visible { outline:1px solid var(--accent); outline-offset:2px; }
+    .theme-toggle button:hover { color:var(--paper); }
     .tilt-toggle {
       min-width:38px; height:30px; padding:0 5px; cursor:pointer;
       border:0; color:var(--paper-48); background:transparent;
@@ -485,7 +494,7 @@
     body[data-theme="light"] #experience,
     body[data-theme="light"] html { background:#f2efe8; }
     @media (prefers-reduced-motion: reduce) {
-      .theme-toggle { transition:none; }
+      .theme-toggle button { transition:none; }
     }
     .archive-panel {
       position:absolute; z-index:12; top:50%; right:clamp(20px,4vw,64px); width:min(370px,calc(100vw - 40px));
@@ -508,7 +517,6 @@
     body.image-dragging #custom-cursor .cursor-core { width:5px; height:5px; }
     @media (max-width:700px) {
       .archive-toggle { top:64px; right:16px; padding:9px 0; }
-      .theme-toggle { top:66px; right:126px; width:24px; height:24px; }
       .scene-rail {
         left:50%; bottom:calc(12px + env(safe-area-inset-bottom)); gap:5px;
         transform:translateX(-50%);
@@ -629,7 +637,6 @@
       .particle-stat-value { font-size:6.5px; letter-spacing:.025em; }
       .particle-stat-unit { font-size:5.5px; letter-spacing:.09em; }
       .archive-toggle { top:58px; right:15px; font-size:8px; }
-      .theme-toggle { top:59px; right:106px; }
       #image-world {
         width:min(90vw,560px) !important; height:auto !important;
         left:50% !important; top:53% !important;
@@ -1165,29 +1172,7 @@
       z-index:auto;
       flex:none;
     }
-    .top-control-group .theme-toggle {
-      position:static;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      flex:none;
-      min-width:44px;
-      height:29px;
-      padding:11px 0;
-      border:0;
-      border-radius:0;
-      color:var(--paper-70);
-      background:transparent;
-      font:9px/1 var(--mono);
-      letter-spacing:.13em;
-      white-space:nowrap;
-      box-shadow:none;
-      opacity:.72;
-      cursor:pointer;
-      pointer-events:auto;
-      transition:color 320ms ease,opacity 320ms ease;
-    }
-    .top-control-group .theme-toggle:hover { opacity:1; color:var(--accent); background:transparent; }
+    .top-control-group .theme-toggle { position:static; }
     .edition {
       top:auto;
       right:clamp(22px,4.2vw,64px);
@@ -1242,12 +1227,12 @@
     @media (max-width:380px) {
       .top-control-group { right:11px; gap:6px; }
       .top-control-group #mode-toggle .mode-option { min-width:59px; padding:0 5px; font-size:6.5px; }
-      .top-control-group .theme-toggle { min-width:38px; font-size:8px; }
+      .top-control-group .theme-toggle button { min-width:39px; padding:0 6px; font-size:6.5px; }
       .edition { right:11px; bottom:calc(112px + env(safe-area-inset-bottom)); }
       .archive-toggle { right:11px; bottom:calc(80px + env(safe-area-inset-bottom)); }
     }
     @media (prefers-reduced-motion:reduce) {
-      #mode-toggle .mode-option,.top-control-group .theme-toggle { transition:none; }
+      #mode-toggle .mode-option,.theme-toggle button { transition:none; }
     }
 
 
@@ -1367,7 +1352,7 @@
           <span class="mode-divider" aria-hidden="true"></span>
           <button class="mode-option" id="mode-particles" type="button" aria-pressed="false">PARTICLES</button>
         </div>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">☼</button>
+        <div class="theme-toggle" id="theme-toggle" role="group" aria-label="Colour theme"><button type="button" data-theme-choice="light" aria-pressed="false">LIGHT</button><button type="button" data-theme-choice="dark" aria-pressed="true">DARK</button></div>
       </div>
       <div class="explore-controls" aria-label="Artwork and appearance controls">
         <button class="zoom-symbol" id="zoom-out" type="button" aria-label="Zoom out">−</button>
@@ -1407,6 +1392,7 @@
       catch { return "dark"; }
     })();
     const themeToggle = document.querySelector("#theme-toggle");
+    const themeButtons = [...themeToggle.querySelectorAll("[data-theme-choice]")];
 
     // Japanese annotations remain typographically fixed; interaction is handled by the note panel.
     function installJapaneseHoverMotion() {
@@ -1511,16 +1497,19 @@
       activeTheme = theme === "light" ? "light" : "dark";
       document.body.dataset.theme = activeTheme;
       const isLight = activeTheme === "light";
-      themeToggle.setAttribute("aria-pressed", String(isLight));
-      themeToggle.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
-      themeToggle.setAttribute("title", isLight ? "Switch to dark mode" : "Switch to light mode");
-      themeToggle.textContent = isLight ? "DARK" : "LIGHT";
+      themeButtons.forEach((button) => {
+        const selected = button.dataset.themeChoice === activeTheme;
+        button.setAttribute("aria-pressed", String(selected));
+      });
       document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isLight ? "#f2efe8" : "#050505");
       try { localStorage.setItem(themeStorageKey, activeTheme); } catch {}
       applySceneTheme();
     }
     setTheme(activeTheme);
-    themeToggle.addEventListener("click", () => setTheme(activeTheme === "dark" ? "light" : "dark"));
+    themeToggle.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-theme-choice]");
+      if (button) setTheme(button.dataset.themeChoice);
+    });
     const savedExperienceState = (() => {
       try {
         const value = JSON.parse(localStorage.getItem(experienceStorageKey) || "null");
