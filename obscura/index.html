@@ -9,7 +9,7 @@
 <meta name="description" content="An interactive material and light laboratory: explore how light, geometry, texture and composition shape perception.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--black:#090909;--white:#ededed;--muted:rgba(237,237,237,.48);--line:rgba(237,237,237,.15);--panel:#111111;--accent:#a7a7a7;--mono:"DM Mono",monospace;--display:"Space Grotesk",sans-serif;--pad:clamp(20px,4vw,64px)}
 body[data-theme="light"]{color-scheme:light;--black:#dedede;--white:#202020;--muted:rgba(32,32,32,.54);--line:rgba(32,32,32,.17);--panel:#d2d2d2;--accent:#777}
@@ -1380,8 +1380,6 @@ document.addEventListener("visibilitychange",()=>{
  }
  function render(t){
   if(!studyRenderer||!studyMaterial)return;
-  const smooth=reduced?1:.14;
-  pointer.lerp(target,smooth);
   pointer.lerp(target,reduced?1:.14);
   parallax.lerp(targetParallax,reduced?1:.08);
   studyMaterial.uniforms.uPointer.value.copy(pointer);
@@ -1423,14 +1421,14 @@ document.addEventListener("visibilitychange",()=>{
  }
  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible){if(reduced)render(0);else start()}else stop();},{threshold:.02});
  observer.observe(host);
- materialCanvas.addEventListener("pointerenter",e=>{const r=materialCanvas.getBoundingClientRect();target.set(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),1-Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)));lastTarget.copy(target);velocity.set(0,0);active=true;host.classList.add("lens-active");if(reduced)render(0);else start();},{passive:true});
+ materialCanvas.addEventListener("pointerenter",e=>{const r=materialCanvas.getBoundingClientRect();target.set(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),1-Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)));targetParallax.set(Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1)),Math.max(-1,Math.min(1,1-(e.clientY-r.top)/r.height*2)));lastTarget.copy(target);velocity.set(0,0);active=true;host.classList.add("lens-active");if(reduced)render(0);else start();},{passive:true});
  materialCanvas.addEventListener("pointermove",setPointer,{passive:true});
  materialCanvas.addEventListener("pointerleave",()=>{active=false;host.classList.remove("lens-active");velocity.set(0,0);impulse*=.35;target.set(.5,.5);targetParallax.set(0,0);if(reduced)render(0);else start();},{passive:true});
 
  window.addEventListener("resize",resize,{passive:true});
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(visible&&!reduced)start();});
  window.obscuraMaterialTheme=()=>{if(studyRenderer){studyRenderer.setClearColor(document.body.dataset.theme==="light"?0xd6d6d6:0x171717,1);if(reduced)render(0);}};
- initStudy();
+ if(document.fonts?.ready)document.fonts.ready.then(initStudy).catch(initStudy);else initStudy();
 })();
 const observations={light:{k:"FOLLOW THE HIGHLIGHT",c:"Find the brightest area first. Let your eye travel outward from it and notice how light directs attention before you consciously choose where to look."},edge:{k:"TRACE THE BOUNDARY",c:"Follow the edge where one surface meets another. Hard edges create structure; soft edges create ambiguity. Notice how that changes the weight of the subject."},space:{k:"READ WHAT IS MISSING",c:"Look at the empty area around the object. Negative space is not leftover room: it balances the frame and determines how large, quiet or isolated a subject feels."}};
 document.querySelectorAll(".observation-tab").forEach(button=>button.addEventListener("click",()=>{const item=observations[button.dataset.observation];document.querySelectorAll(".observation-tab").forEach(tab=>{const selected=tab===button;tab.classList.toggle("is-active",selected);tab.setAttribute("aria-pressed",String(selected));});document.getElementById("observation-kicker").textContent=item.k;document.getElementById("observation-copy").textContent=item.c;}));
