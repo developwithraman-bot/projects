@@ -351,7 +351,7 @@ const chapters=[
  {k:"03 / MATERIAL & FORM",t:"Form<br>holds light.",d:"A surface is never just a surface. Texture, reflection and shadow reveal the character of an object."},
  {k:"04 / COMPOSITION",t:"Every detail<br>has a place.",d:"Study the balance between subject and empty space. Composition is the quiet structure behind an image."}
 ];
-const paths=["/media/01.webp","/media/02.webp","/media/03.webp","/media/04.webp","/media/gallery-01.webp","/media/gallery-03.webp","/media/gallery-04.webp","/media/gallery-05.webp","/media/gallery-06.webp","/media/26.webp"];
+const paths=["/media/reel-01.webp","/media/reel-02.webp","/media/reel-03.webp","/media/reel-04.webp","/media/reel-05.webp","/media/reel-06.webp","/media/reel-07.webp","/media/reel-08.webp","/media/reel-09.webp","/media/reel-10.webp"];
 const $=s=>document.querySelector(s);
 const canvas=$("#render"),track=$("#reel-track"),copy=$("#copy"),experience=$("#experience");
 const mobile=matchMedia("(max-width:700px), (pointer:coarse)").matches;
@@ -380,7 +380,7 @@ function updateScroll(){
  const travelled=clamp(-rect.top,0,total);
  const progress=travelled/total;
  const formationProgress=clamp(progress/.22,0,1);
- targetFormation=formationProgress;
+ targetFormation=reducedMotion?1:formationProgress;
  const sceneProgress=clamp((progress-.22)/.78,0,1);
  targetTurn=sceneProgress*(Math.PI*2);
  $("#progress-fill").style.transform="scaleY("+sceneProgress+")";
