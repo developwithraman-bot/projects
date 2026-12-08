@@ -1,7 +1,7 @@
 const ROUTES={"/":"/index.html","/collections":"/collections/index.html","/collections/":"/collections/index.html","/bespoke":"/bespoke/index.html","/bespoke/":"/bespoke/index.html","/story":"/story/index.html","/story/":"/story/index.html","/visit":"/visit/index.html","/visit/":"/visit/index.html","/size-guide":"/size-guide/index.html","/size-guide/":"/size-guide/index.html","/faq":"/faq/index.html","/faq/":"/faq/index.html","/studio-desk":"/studio-desk/index.html","/studio-desk/":"/studio-desk/index.html"};
 const ALLOWED=/^\/(index\.html|site\.css|site\.js|favicon\.svg|robots\.txt|sitemap\.xml|(collections|bespoke|story|visit|size-guide|faq|studio-desk)\/index\.html|assets\/[a-zA-Z0-9._/-]+)$/;
 const STATUSES=new Set(["new","reviewing","awaiting_customer","quoted","confirmed","completed","cancelled"]);
-const MIME=new Set(["image/jpeg","image/png","image/webp"]),MAX_FILE=600*1024,MAX_BODY=2300000,enc=new TextEncoder();
+const MIME=new Set(["image/jpeg","image/png","image/webp"]),MAX_FILES=3,MAX_FILE=600*1024,MAX_BODY=2300000,enc=new TextEncoder();
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 const clean=(v,n=500)=>typeof v==="string"?v.trim().slice(0,n):"";
 const originOK=req=>{const o=req.headers.get("Origin");if(!o)return true;try{return new URL(o).origin===new URL(req.url).origin}catch{return false}};
