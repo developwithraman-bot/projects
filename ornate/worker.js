@@ -128,10 +128,27 @@ async function adminApi(req,env,url){
  const file=url.pathname.match(/^\/api\/admin\/attachments\/([0-9a-f-]{36})$/i);if(file&&req.method==="GET"){const row=await env.DB.prepare("SELECT file_name,content_type,byte_size,file_data FROM enquiry_attachments WHERE id=?").bind(file[1]).first();if(!row)return json({error:"Attachment not found."},404);const blob=row.file_data instanceof ArrayBuffer?row.file_data:new Uint8Array(row.file_data).buffer;return new Response(blob,{headers:{"Content-Type":row.content_type,"Content-Length":String(row.byte_size),"Content-Disposition":'inline; filename="'+safeName(row.file_name)+'"',"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer"}})}
  return json({error:"Not found."},404)
 }
+async function boundedRequest(req,limit){
+ const declared=Number(req.headers.get("Content-Length")||0);
+ if(declared>limit)return null;
+ if(!req.body)return req;
+ const reader=req.body.getReader(),chunks=[];let total=0;
+ try{
+  while(true){
+   const part=await reader.read();if(part.done)break;
+   total+=part.value.byteLength;
+   if(total>limit){await reader.cancel();return null}
+   chunks.push(part.value);
+  }
+ }catch{try{await reader.cancel()}catch{};throw new Error("Request body could not be read")}
+ const body=new Uint8Array(total);let offset=0;
+ for(const chunk of chunks){body.set(chunk,offset);offset+=chunk.byteLength}
+ return new Request(req.url,{method:req.method,headers:req.headers,body});
+}
 async function createEnquiry(req,env){
  if(!originOK(req))return json({error:"Origin not allowed."},403);
- if(Number(req.headers.get("Content-Length")||0)>MAX_BODY)return json({error:"The enquiry is too large. Reduce the reference photos and try again."},413);
- let payload={},files=[];try{if((req.headers.get("Content-Type")||"").includes("multipart/form-data")){const fd=await req.formData(),raw=fd.get("payload");if(typeof raw!=="string")return json({error:"Enquiry details are missing."},400);payload=JSON.parse(raw);files=fd.getAll("references").filter(f=>f&&typeof f.arrayBuffer==="function"&&f.size>0)}else payload=await req.json()}catch{return json({error:"We could not read this enquiry. Check the form and try again."},400)}
+ const bounded=await boundedRequest(req,MAX_BODY);if(!bounded)return json({error:"The enquiry is too large. Reduce the reference photos and try again."},413);
+ let payload={},files=[];try{if((bounded.headers.get("Content-Type")||"").includes("multipart/form-data")){const fd=await bounded.formData(),raw=fd.get("payload");if(typeof raw!=="string")return json({error:"Enquiry details are missing."},400);payload=JSON.parse(raw);files=fd.getAll("references").filter(f=>f&&typeof f.arrayBuffer==="function"&&f.size>0)}else payload=await bounded.json()}catch{return json({error:"We could not read this enquiry. Check the form and try again."},400)}
  if(!payload||typeof payload!=="object"||!payload.fields||typeof payload.fields!=="object")return json({error:"Enquiry details are incomplete."},400);
  if(clean(payload.fields.company_website,200))return json({error:"Invalid enquiry."},400);
  const fields=safeFields(payload.fields),started=Number(payload.started_at||0);if(started&&Date.now()-started<900)return json({error:"Please take a moment to review your request and try again."},400);
@@ -147,7 +164,10 @@ async function createEnquiry(req,env){
  const occasion=clean(fields.occasion||fields["consultation type"],120),required=clean(fields["required by"]||fields["preferred date"],40),delivery=clean(fields["delivery preference"]||fields["preferred time (IST)"],140),location=clean(fields["city or delivery location"]||fields["time zone"]||fields["time zone (for video calls)"],180),data=JSON.stringify({kind,fields,saved_looks:Array.isArray(payload.saved_looks)?payload.saved_looks.slice(0,12):[],submitted_at:new Date().toISOString()});
  const statements=[env.DB.prepare("INSERT INTO enquiries(id,reference_code,customer_name,customer_phone,customer_email,garment,occasion,required_by,delivery_method,location,payload_json,idempotency_key) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)").bind(id,reference,name,phone,email,garment,occasion,required,delivery,location,data,idem||null)];
  for(const f of files){const fileId=crypto.randomUUID(),buffer=await f.arrayBuffer();statements.push(env.DB.prepare("INSERT INTO enquiry_attachments(id,enquiry_id,file_name,content_type,byte_size,file_data) VALUES(?,?,?,?,?,?)").bind(fileId,id,safeName(f.name),f.type,f.size,buffer))}
- try{await env.DB.batch(statements)}catch(e){console.error("Enquiry persistence failed",e?.message||e);return json({error:"The studio could not save your enquiry just now. Please try again or contact us directly."},503)}
+ try{await env.DB.batch(statements)}catch(e){
+  if(idem){const existing=await env.DB.prepare("SELECT id,reference_code FROM enquiries WHERE idempotency_key=?").bind(idem).first();if(existing){const count=await env.DB.prepare("SELECT COUNT(*) AS count FROM enquiry_attachments WHERE enquiry_id=?").bind(existing.id).first();return json({ok:true,id:existing.id,reference:existing.reference_code,attachments:Number(count?.count||0),duplicate:true})}}
+  console.error("Enquiry persistence failed",e?.message||e);return json({error:"The studio could not save your enquiry just now. Please try again or contact us directly."},503)
+ }
  return json({ok:true,id,reference,attachments:files.length},201)
 }
 async function api(req,env,url){if(url.pathname==="/api/health"&&req.method==="GET"){try{await env.DB.prepare("SELECT 1 AS ok").first();return json({ok:true,service:"ornate-enquiries",database:"connected"})}catch{return json({ok:false,service:"ornate-enquiries",database:"unavailable"},503)}}if(url.pathname.startsWith("/api/admin/"))return adminApi(req,env,url);if(url.pathname==="/api/enquiries"&&req.method==="POST")return createEnquiry(req,env);return json({error:"Not found."},404)}
