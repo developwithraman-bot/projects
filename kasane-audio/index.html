@@ -190,8 +190,8 @@
       pointer-events:none; will-change:opacity,transform,filter;
     }
     #photo-incoming { opacity:0; }
-    body[data-render-mode="solid"] #photo-state { opacity:1 !important; }
-    body[data-render-mode="solid"] #particles { display:none !important; opacity:0 !important; visibility:hidden !important; }
+    /* Keep the WebGL canvas mounted in SOLID mode: its opacity is driven by the
+       chapter handoff so the solid photograph can disintegrate into particles. */
     body[data-render-mode="particles"] #particles { display:block; visibility:visible; }
     /* A recessed image carrier and a soft optical halo create actual layered depth
        behind the solid artwork while the parent plane continues to track scroll
@@ -1363,9 +1363,9 @@
       <button class="archive-toggle" id="archive-toggle" type="button" aria-expanded="false" aria-controls="archive-panel">FIELD NOTES +</button>
       <div class="top-control-group" role="group" aria-label="Display controls">
         <div class="mode-toggle" id="mode-toggle" role="group" aria-label="Artwork rendering mode">
-          <button class="mode-option" id="mode-solid" type="button" aria-pressed="false">SOLID</button>
+          <button class="mode-option" id="mode-solid" type="button" aria-pressed="true">SOLID</button>
           <span class="mode-divider" aria-hidden="true"></span>
-          <button class="mode-option" id="mode-particles" type="button" aria-pressed="true">PARTICLES</button>
+          <button class="mode-option" id="mode-particles" type="button" aria-pressed="false">PARTICLES</button>
         </div>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">☼</button>
       </div>
@@ -2098,10 +2098,10 @@
         }
         const clock = new THREE.Clock();
         const touchPointers = new Map();
-        const renderModeState = { blend: 0 };
-        let renderModeTarget = 0;
-        let renderMode = "particles";
-        document.body.dataset.renderMode = "particles";
+        const renderModeState = { blend: 1 };
+        let renderModeTarget = 1;
+        let renderMode = "solid";
+        document.body.dataset.renderMode = "solid";
         canvas.style.removeProperty("display");
         canvas.style.opacity = "0";
         const solidModeButton = document.querySelector("#mode-solid");
@@ -2510,6 +2510,9 @@
           rafId = requestAnimationFrame(render);
         }
         document.addEventListener("visibilitychange", handleVisibilityChange);
+        // Prime the first photograph as a true solid image. Inline opacity values
+        // then remain free to animate during each scroll-driven particle handoff.
+        syncArtworkPhotos(0);
         render();
 
         if (window.gsap && window.ScrollTrigger) {
