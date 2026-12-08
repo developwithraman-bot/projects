@@ -450,11 +450,6 @@
         "Design changes: " + (value("#orderChanges") || "To discuss"),
         "Requested alterations: " + (new FormData(customForm).getAll("modification").join(", ") || "To discuss"),
         "",
-        "SAVED LOOKBOOK SHORTLIST",
-        ...((window.__ornateReadBag?.() || []).length
-          ? window.__ornateReadBag().map((item, index) => (index + 1) + ". " + item.name + " — " + item.garment)
-          : ["No saved looks"]),
-        "",
         "SIZE & MEASUREMENTS",
         "Sizing method: " + selected("#sizeMode"),
         "Standard size: " + (value("#orderStandardSize") || "Not supplied"),
@@ -484,10 +479,7 @@
         "Colour: " + (value("#orderColour") || "Open to discussion"),
         "Border / pallu / trims: " + selected("#orderBorder"),
         "Lining / inner finish: " + selected("#orderLining"),
-        "Border / pallu / trims: " + selected("#orderBorder"),
-        "Lining / inner finish: " + selected("#orderLining"),
         "Alterations selected: " + (new FormData(customForm).getAll("modification").join(", ") || "To discuss"),
-        "Reference photos selected: " + (Array.from(referencePhotos?.files || []).map(file => file.name).join(", ") || "None — may be sent in WhatsApp"),
         "Embroidery / embellishment: " + selected("#orderWork"),
         "Neckline: " + selected("#orderNeck"),
         "Sleeves: " + selected("#orderSleeve"),
