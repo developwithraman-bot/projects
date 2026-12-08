@@ -171,6 +171,7 @@
  .to('.brand sup',{opacity:1,duration:.3},.72)
  .fromTo('.nav-links',{y:-10,opacity:0},{y:0,opacity:1,duration:.55},.45)
  .fromTo('.nav-cta',{y:-10,opacity:0},{y:0,opacity:1,duration:.55},.55);
+ if(reduce)logo.progress(1);
  if(reduce){gsap.set('.hero-copy h1 .line span',{y:0});gsap.set(['.hero-sub','.hero-actions'],{opacity:1,y:0});gsap.set('.about-reel-card',{autoAlpha:1,z:0,rotationY:0});gsap.set('.world-gallery-card',{autoAlpha:1});gsap.set('.cap-card,.section-head > div,.section-head > p,.cta h2,.cta-bottom',{autoAlpha:1,y:0});return}
  const intro=gsap.timeline({defaults:{ease:'power4.out'}});
  intro.to('.hero-copy h1 .line span',{y:0,duration:1,stagger:.1},.1).to('.hero-sub',{opacity:1,y:0,duration:.7},.55).to('.hero-actions',{opacity:1,y:0,duration:.65},.7);
@@ -191,7 +192,7 @@
   const ix=document.getElementById('worldGalleryIndex'),nm=document.getElementById('worldGalleryName');
   if(ix)ix.textContent=String(n+1).padStart(2,'0')+' / 05';if(nm)nm.textContent=labels[n];
  }}});
- worldTl.to(world,{rotationY:-360,ease:'none',duration:5},0).to('.world-gallery-progress i',{scaleX:1,ease:'none',duration:5},0);
+ worldTl.to(world,{rotationY:-360,ease:'none',duration:5.26},0).to('.world-gallery-progress i',{scaleX:1,ease:'none',duration:5.26},0);
  galleryCards.forEach((card,i)=>{const inner=card.querySelector('.world-gallery-card-inner');gsap.set(inner,{scale:.84,opacity:.5});worldTl.to(inner,{scale:1,opacity:1,duration:.48,ease:'power2.out'},i+.25).to(inner,{scale:.84,opacity:.48,duration:.48,ease:'power2.in'},i+.78)});
  gsap.fromTo('.cta h2',{y:54,autoAlpha:0},{y:0,autoAlpha:1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.cta',start:'top 72%',once:true}});
  gsap.fromTo('.cta-bottom',{y:26,autoAlpha:0},{y:0,autoAlpha:1,duration:.7,delay:.12,ease:'power3.out',scrollTrigger:{trigger:'.cta',start:'top 72%',once:true}});
