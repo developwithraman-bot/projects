@@ -23,7 +23,7 @@ The supplied images that were in the project root have been organised into these
 | `assets/hero/yellow-occasion-look.webp` | Yellow occasion outfit in a garden; homepage hero |
 | `assets/lookbook/lilac-embroidered-drape.webp` | Lilac embellished draped outfit |
 | `assets/lookbook/pastel-lehenga-yellow-drape.webp` | Pastel skirt with yellow drape |
-| `assets/lookbook/navy-embroidered-occasion.webp` | Navy embellished full-length outfit |
+| `assets/lookbook/navy-embroidered-occasion.webp` | Supplied navy outfit image retained in assets but excluded from the live lookbook because the photograph contains baked-in text and a visible crop seam |
 | `assets/lookbook/midnight-evening-look.webp` | Black layered evening outfit |
 | `assets/studio/fabric-selection.webp` | Basket with folded sarees and colourful textiles |
 | `assets/studio/fabric-rail.webp` | Fabric and lace options on a studio rail |
