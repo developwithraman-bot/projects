@@ -1,5 +1,12 @@
 (() => {
   "use strict";
+  document.documentElement.setAttribute("data-ornate-js-loaded", "1");
+  window.addEventListener("error", event => {
+    document.documentElement.setAttribute("data-ornate-client-error", String(event.message || "script error") + " @ " + String(event.lineno || ""));
+  });
+  window.addEventListener("unhandledrejection", event => {
+    document.documentElement.setAttribute("data-ornate-client-rejection", String(event.reason || "unhandled rejection"));
+  });
   const WA = "919903209022";
   const $ = (selector, root=document) => root.querySelector(selector);
   const $$ = (selector, root=document) => Array.from(root.querySelectorAll(selector));
@@ -320,6 +327,7 @@
   // Prefill the custom garment brief when a customer arrives from a selected look.
   const customForm = $("#customOrderForm");
   if (customForm) {
+    document.documentElement.setAttribute("data-ornate-customiser", "entered");
     const params = new URLSearchParams(window.location.search);
     const lookInput = $("#orderLook", customForm);
     const garmentInput = $("#orderGarment", customForm);
@@ -406,6 +414,7 @@
     });
     updateSizeMode();
     updateSummary();
+    document.documentElement.setAttribute("data-ornate-customiser", "ready");
     customForm.addEventListener("submit", event => {
       event.preventDefault();
       if (!customForm.reportValidity()) return;
