@@ -1248,11 +1248,11 @@ document.addEventListener("visibilitychange",()=>{
  }
  function render(){
   if(!renderer||!material||disposed||!lastWidth||!lastHeight)return;
-  const t=clock.getElapsedTime(),dt=Math.min(.05,Math.max(.001,clock.getDelta()));
+  const dt=Math.min(.05,Math.max(.001,clock.getDelta())),t=clock.elapsedTime;
   const easeFrame=1-Math.exp(-dt*5.8);
   smoothPointerX+=(pointerX-smoothPointerX)*easeFrame;
   smoothPointerY+=(pointerY-smoothPointerY)*easeFrame;
-  pointerPresence+=(pointerActive?1:0-pointerPresence)*easeFrame;
+  pointerPresence+=((pointerActive?1:0)-pointerPresence)*easeFrame;
   targetZoom=1+pointerPresence*.105;
   currentZoom+=(targetZoom-currentZoom)*(1-Math.exp(-dt*4.2));
   material.uniforms.uTime.value=t;
