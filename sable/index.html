@@ -495,7 +495,7 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
  <main id="experience" aria-label="An interactive photographic study of light, form and perception">
   <canvas id="render"></canvas>
   <img id="fallback-image" src="/media/01.webp" alt="Color-lit editorial fashion portrait">
-  <div class="brand"><span class="brand-symbol"><svg class="sable-symbol" viewBox="0 0 64 64" role="img" aria-label="SABLE symbol"><path d="M13 27V13h14 M37 13h14v14 M51 37v14H37 M27 51H13V37" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/><circle cx="32" cy="32" r="3" fill="currentColor"/></svg></span><span class="brand-word">SABLE</span></div>
+  <div class="brand"><span class="brand-symbol"><svg class="sable-symbol" viewBox="0 0 64 64" role="img" aria-label="SABLE symbol"><path d="M13 27V13h14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/><path d="M37 13h14v14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/><path d="M51 37v14H37" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/><path d="M27 51H13V37" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/><circle cx="32" cy="32" r="3" fill="currentColor"/></svg></span><span class="brand-word">SABLE</span></div>
   
   
   <div class="copy" id="copy" data-depth="foreground">
@@ -680,7 +680,7 @@ function closeHeroFocus(){
  const rect=track.getBoundingClientRect();
  const total=Math.max(1,track.offsetHeight-innerHeight);
  const progress=clamp(clamp(-rect.top,0,total)/total,0,1);
- const sceneProgress=clamp((progress-.30)/.70,0,1);
+ const sceneProgress=progress;
  targetTurn=sceneProgress*(Math.PI*1.5);
  const finish=()=>{
   heroFocusMix=0;heroFocusState.mix=0;heroFocusVelocity=0;heroFocusReturnFinish=null;heroFocusedIndex=-1;
@@ -725,7 +725,7 @@ function updateScroll(){
  const total=Math.max(1,track.offsetHeight-innerHeight);
  const travelled=clamp(-rect.top,0,total);
  const progress=travelled/total;
- const sceneProgress=clamp((progress-.30)/.70,0,1);
+ const sceneProgress=progress;
  if(!heroFocused)targetTurn=sceneProgress*(Math.PI*1.5);
  $("#progress-fill").style.transform="scaleY("+sceneProgress+")";
  syncReelLoop();
@@ -846,7 +846,7 @@ function setupHeroIdentityScroll(){
  const brand=experience.querySelector(".brand");
  const symbol=brand?.querySelector(".brand-symbol");
  const word=brand?.querySelector(".brand-word");
- const path=brand?.querySelector(".sable-symbol path");
+ const paths=brand?Array.from(brand.querySelectorAll(".sable-symbol path")):[];
  const kicker=$("#kicker"),title=$("#chapter-title"),description=$("#chapter-description");
  const titleLines=formatHeroHeading(chapters[0].t);
  const number=experience.querySelector(".chapter-index strong");
@@ -864,7 +864,7 @@ function setupHeroIdentityScroll(){
   gsap.set(titleLines,{clearProps:"all",autoAlpha:1});
   gsap.set(cueReveal,{autoAlpha:0});gsap.set(cueExplore,{autoAlpha:1});
   gsap.set(imagery,{autoAlpha:1,clipPath:"none",scale:1});
-  if(path){path.style.strokeDasharray="none";path.style.strokeDashoffset="0";}
+  if(paths.length)paths.forEach(path=>{path.style.strokeDasharray="none";path.style.strokeDashoffset="0";});
   return;
  }
  const openingScale=mobile?2.85:3.25;
@@ -882,14 +882,16 @@ function setupHeroIdentityScroll(){
  gsap.set(description,{y:9,autoAlpha:0});
  gsap.set([number,indexLine,total,renderState,cueReveal,cueExplore],{y:7});
  gsap.set(imagery,{transformOrigin:"50% 50%",clipPath:"inset(47% 47% 47% 47% round 1px)",scale:.985,autoAlpha:0,force3D:true});
- if(path){
-  const length=path.getTotalLength();
-  path.style.strokeDasharray=String(length);
-  path.style.strokeDashoffset=String(length);
+ if(paths.length){
+  paths.forEach(path=>{
+   const length=path.getTotalLength();
+   path.style.strokeDasharray=String(length);
+   path.style.strokeDashoffset=String(length);
+  });
  }
  const intro=gsap.timeline({delay:.2,defaults:{overwrite:"auto"}});
  intro.to(symbol,{scale:1.045,autoAlpha:1,duration:.72,ease:"back.out(1.35)"},0).to(symbol,{scale:1,duration:.32,ease:smoothEase},">-.08");
- if(path)intro.to(path,{strokeDashoffset:0,duration:1.24,ease:"power2.inOut"},.06);
+ if(paths.length)intro.to(paths,{strokeDashoffset:0,duration:1.24,ease:"power2.inOut",stagger:.045},.06);
  intro.to(word,{x:0,clipPath:"inset(0 0% 0 0)",autoAlpha:1,duration:1.02,ease:smoothEase,clearProps:"clipPath"},.58);
  /* The lockup travels as one layer: no per-frame font-size, width, gap or layout animation. */
  intro.to(brand,{x:0,y:0,scale:1,duration:2.0,ease:smoothEase,force3D:true},1.92);
