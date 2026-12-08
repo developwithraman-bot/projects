@@ -818,7 +818,7 @@ function setChapter(index){
  },120);
  $("#chapter-number").textContent=String(index+1).padStart(2,"0");
 }
-/* SABLE logo handoff: one lightweight first-visit timeline, no scroll-trigger dependency. */
+/* SABLE logo handoff: compositor-only motion; pause the hidden reel until imagery is revealed. */
 (()=>{
  const hero=$("#experience"),brand=hero?.querySelector(".brand");
  if(!hero||!brand)return;
@@ -836,29 +836,32 @@ function setChapter(index){
   hero.classList.remove("hero-intro-pending");
   return;
  }
- const wordWidth=word.getBoundingClientRect().width;
  const heroRect=hero.getBoundingClientRect();
  const brandRect=brand.getBoundingClientRect();
  const symbolRect=symbol.getBoundingClientRect();
  const scale=3.65;
- const x=heroRect.left+heroRect.width*.5-(brandRect.left+symbolRect.width*scale*.5);
- const y=heroRect.top+heroRect.height*.5-(symbolRect.top+symbolRect.height*.5);
- gsap.set(brand,{gap:0,transformOrigin:"left center",x,y,scale,autoAlpha:0,force3D:true});
- gsap.set(word,{width:0,autoAlpha:0,overflow:"hidden",whiteSpace:"nowrap",clipPath:"inset(0 100% 0 0)"});
+ const symbolOffsetX=symbolRect.left-brandRect.left;
+ const symbolOffsetY=symbolRect.top-brandRect.top;
+ const x=heroRect.left+heroRect.width*.5-(brandRect.left+symbolOffsetX*scale+symbolRect.width*scale*.5);
+ const y=heroRect.top+heroRect.height*.5-(brandRect.top+symbolOffsetY*scale+symbolRect.height*scale*.5);
+ gsap.set(brand,{transformOrigin:"0 0",x,y,scale,autoAlpha:0,force3D:true,willChange:"transform,opacity"});
+ gsap.set(word,{transformOrigin:"left center",scaleX:0,autoAlpha:0,force3D:true,willChange:"transform,opacity"});
  const intro=gsap.timeline({
   defaults:{overwrite:"auto"},
   onComplete:()=>{
-   gsap.set(brand,{clearProps:"transform,opacity,visibility,gap"});
-   gsap.set(word,{clearProps:"width,opacity,visibility,overflow,clipPath"});
+   gsap.set(brand,{x:0,y:0,scale:1,autoAlpha:1,clearProps:"transform,opacity,visibility,willChange"});
+   gsap.set(word,{scaleX:1,autoAlpha:1,clearProps:"transform,opacity,visibility,willChange"});
   }
  });
  try{sessionStorage.setItem("sable-logo-intro-played","1");}catch(_){}
- intro.to(brand,{autoAlpha:1,duration:.55,ease:"power1.out"});
- intro.to(word,{width:wordWidth,autoAlpha:1,clipPath:"inset(0 0% 0 0)",duration:1.05,ease:"power2.out"},">-.04");
- intro.to(brand,{gap:9,duration:.5,ease:"power2.out"},"<");
- intro.to(brand,{x:0,y:0,scale:1,duration:3.1,ease:"power2.inOut",force3D:true},"+=.12");
- intro.to(imagery,{autoAlpha:1,duration:1.85,ease:"power2.out",stagger:.12,onStart:()=>hero.classList.remove("hero-intro-pending")});
- intro.to(reveal,{autoAlpha:1,y:0,duration:1.35,ease:"power2.out",stagger:.16});
+ intro.to(brand,{autoAlpha:1,duration:.5,ease:"power1.out"});
+ intro.to(word,{scaleX:1,autoAlpha:1,duration:1.2,ease:"power3.out",force3D:true},">-.03");
+ intro.to(brand,{x:0,y:0,scale:1,duration:3.6,ease:"power2.inOut",force3D:true},"+=.14");
+ intro.to(imagery,{autoAlpha:1,duration:1.95,ease:"power2.out",stagger:.14,onStart:()=>{
+  hero.classList.remove("hero-intro-pending");
+  syncReelLoop();
+ }});
+ intro.to(reveal,{autoAlpha:1,y:0,duration:1.5,ease:"power2.out",stagger:.18});
 })();
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function updateScroll(){
@@ -966,7 +969,8 @@ function renderReelFrame(){
 }
 function syncReelLoop(){
  if(!renderer||!frames.length)return;
- renderer.setAnimationLoop(reelVisible&&!document.hidden?renderReelFrame:null);
+ const introPending=experience.classList.contains("hero-intro-pending");
+ renderer.setAnimationLoop(reelVisible&&!document.hidden&&!introPending?renderReelFrame:null);
 }
 window.addEventListener("scroll",scheduleScrollUpdate,{passive:true});
 window.addEventListener("resize",()=>{resize();scheduleScrollUpdate()},{passive:true});
