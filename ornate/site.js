@@ -173,7 +173,7 @@
   });
 
   // The studio ticker pauses when hovered, focused or touched.
-  $("[data-marquee]").forEach(marquee => {
+  $$("[data-marquee]").forEach(marquee => {
     let resumeTimer = 0;
     const pause = () => { marquee.classList.add("is-paused"); window.clearTimeout(resumeTimer); };
     const resume = delay => {
@@ -360,7 +360,7 @@
       garmentGroups.forEach(group => {
         const show = visible.includes(group.getAttribute("data-measurement-group")) && sizeMode?.value === "custom";
         group.hidden = !show;
-        $("input", group).forEach(input => { input.disabled = !show; });
+        $$("input", group).forEach(input => { input.disabled = !show; });
       });
     };
     const updateSizeMode = () => {
@@ -390,9 +390,9 @@
     };
     garmentInput?.addEventListener("change", () => { updateMeasurementGroups(); updateSummary(); });
     sizeMode?.addEventListener("change", updateSizeMode);
-    $("input,select,textarea", customForm).forEach(input => input.addEventListener("input", updateSummary));
-    $("select", customForm).forEach(input => input.addEventListener("change", updateSummary));
-    $("[data-order-unit]", customForm).forEach(button => {
+    $$("input,select,textarea", customForm).forEach(input => input.addEventListener("input", updateSummary));
+    $$("select", customForm).forEach(input => input.addEventListener("change", updateSummary));
+    $$("[data-order-unit]", customForm).forEach(button => {
       button.addEventListener("click", () => {
         const unit = button.getAttribute("data-order-unit");
         if (unitInput) unitInput.value = unit;
@@ -401,7 +401,7 @@
           item.classList.toggle("active", active);
           item.setAttribute("aria-pressed", String(active));
         });
-        $("[data-order-unit-label]", customForm).forEach(label => label.textContent = unit);
+        $$("[data-order-unit-label]", customForm).forEach(label => label.textContent = unit);
       });
     });
     updateSizeMode();
