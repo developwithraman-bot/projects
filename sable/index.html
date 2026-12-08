@@ -955,7 +955,6 @@ document.addEventListener("visibilitychange",syncReelLoop);
  let sx=0,sy=0,easedPointerX=0,easedPointerY=0,downX=0,downY=0,pointerDown=false,artworks=[];
  let focusActive=false,focusRig=null,focusTween=null,focusedWorkIndex=-1;
 
- let runwayMaterials=null,runwaySpotlights=[],galleryFrameMaterials=[];
  let lookTarget=new THREE.Vector3(0,0,-7),targetPosition=new THREE.Vector3();
  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
  const galleryStageTop=stage.querySelector(".gallery-top"),galleryStageBottom=stage.querySelector(".gallery-bottom"),vignette=stage.querySelector(".gallery-vignette");
@@ -970,11 +969,11 @@ document.addEventListener("visibilitychange",syncReelLoop);
  function addSpot(side,z,power=1180){
 
   const spot=new THREE.SpotLight(0xfff6ec,1,0,.72,.99,2);
-  spot.power=power;spot.userData.basePower=power;spot.distance=0;spot.decay=2;
+  spot.power=power;spot.userData.basePower=power;spot.distance=13.5;spot.decay=2;
   spot.penumbra=.99;
   spot.position.set(side*(pictureX-1.55),4.25,z+2.55);
   const target=new THREE.Object3D();target.position.set(side*pictureX,.08,z);
-  scene.add(target);spot.target=target;scene.add(spot);runwaySpotlights.push(spot);
+  scene.add(target);spot.target=target;scene.add(spot);
  }
 
  function addWallArtwork(source,index){
@@ -987,7 +986,6 @@ document.addEventListener("visibilitychange",syncReelLoop);
    emissiveIntensity:.055,side:THREE.DoubleSide
   });
   const frameMaterial=new THREE.MeshStandardMaterial({color:0x101010,roughness:.62,metalness:.12});
-  galleryFrameMaterials.push(frameMaterial);
   const frame=new THREE.Mesh(new THREE.BoxGeometry(width+.28,height+.3,.12),frameMaterial);
   frame.position.set(side*frameX,y,z);frame.rotation.set(0,rotation+layout.yaw,layout.tilt);scene.add(frame);
   const picture=new THREE.Mesh(new THREE.PlaneGeometry(width,height),material);
@@ -1002,7 +1000,6 @@ document.addEventListener("visibilitychange",syncReelLoop);
  function addFinalArtwork(source){
   const width=(coarse?5.2:5.8)*.975,height=coarse?6.0:6.6,z=finalArtworkZ;
   const frameMaterial=new THREE.MeshStandardMaterial({color:0x101010,roughness:.62,metalness:.12});
-  galleryFrameMaterials.push(frameMaterial);
   const frame=new THREE.Mesh(new THREE.BoxGeometry(width+.28,height+.3,.12),frameMaterial);
   frame.position.set(0,0,z-.06);frame.userData.basePosition=frame.position.clone();frame.userData.baseRotation=frame.quaternion.clone();scene.add(frame);
   const material=new THREE.MeshStandardMaterial({
@@ -1017,9 +1014,9 @@ document.addEventListener("visibilitychange",syncReelLoop);
   scene.add(picture);artworks.push(picture);
   const spot=new THREE.SpotLight(0xfff6eb,1,0,.68,.99,2);
   spot.power=1900;spot.userData.basePower=1900;
-  spot.distance=0;spot.decay=2;spot.penumbra=.99;spot.position.set(0,4.9,z+5.5);
+  spot.distance=16;spot.decay=2;spot.penumbra=.99;spot.position.set(0,4.9,z+5.5);
   const target=new THREE.Object3D();target.position.set(0,0,z+.04);
-  scene.add(target);spot.target=target;scene.add(spot);runwaySpotlights.push(spot);
+  scene.add(target);spot.target=target;scene.add(spot);
  }
 
  function buildRunway(){
@@ -1027,7 +1024,6 @@ document.addEventListener("visibilitychange",syncReelLoop);
   const wallMaterial=new THREE.MeshStandardMaterial({color:0x010101,roughness:.96,metalness:0});
   const floorMaterial=new THREE.MeshBasicMaterial({color:0x030303});
   const ceilingMaterial=new THREE.MeshStandardMaterial({color:0x010101,roughness:.98,metalness:0});
-  runwayMaterials={wall:wallMaterial,floor:floorMaterial,ceiling:ceilingMaterial};
   /* Soft gallery fill keeps photographs readable between focused wall washes. */
   const ambientFill=new THREE.HemisphereLight(0xf2e7d5,0x252b36,.18);scene.add(ambientFill);
   const warmFill=new THREE.DirectionalLight(0xffe9d8,.14);warmFill.position.set(-3.5,5,4);scene.add(warmFill);
@@ -1095,8 +1091,8 @@ document.addEventListener("visibilitychange",syncReelLoop);
    if(!material)continue;
    const distance=camera.position.z-picture.position.z;
    const fadeT=clamp((26-distance)/(26-13),0,1);
-   const fade=fadeT*fadeT*(3-2*fadeT);
-   if(Math.abs(fade-(picture.userData.fadeAmount??-1))>.012){
+   const fade=.055+.945*fadeT*fadeT*(3-2*fadeT);
+   if(Math.abs(fade-(picture.userData.fadeAmount??-1))>.003){
     picture.userData.fadeAmount=fade;
     material.color.setScalar(fade);
     material.emissiveIntensity=.055*fade;
