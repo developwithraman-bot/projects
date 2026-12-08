@@ -48,7 +48,7 @@ Portrait image focal points are set per supplied photo so desktop hero and edito
 - Portrait hero uses a right-side image panel on desktop, with a separate left-side headline column; tablet/mobile return to a full-bleed hero.
 - The five-step custom order enquiry is prefilled from lookbook links and captures garment, fit, sizing, fabric source/condition/length, colour, craft, occasion, deadline, delivery and customer contact.
 - Custom measurements show garment-specific fields in centimetres or inches; missing measurements can be left blank for the tailor to guide later.
-- The enquiry generator formats the customer's selections into a WhatsApp brief. Customers then send any reference photos in the same WhatsApp conversation. The form does not calculate a quote or confirm order acceptance.
+- The enquiry form submits the customer's selections and any selected reference photos to the private D1-backed Studio Desk. The form does not calculate a quote or confirm order acceptance.
 - No shopping bag/checkout is enabled: Ornate has not provided a catalogue of purchasable SKUs, live stock, variant prices or payment/fulfilment rules. The enquiry-first flow avoids pretending those exist.
 
 
@@ -62,7 +62,7 @@ Portrait image focal points are set per supplied photo so desktop hero and edito
 - The featured horizontal rail and service ticker pause during hover, touch, wheel and keyboard interaction, then resume where appropriate. The motion respects `prefers-reduced-motion`.
 - All primary WhatsApp labels use **Chat with us**.
 
-## Customer journey: saved looks → custom brief → WhatsApp
+## Customer journey: saved looks → custom brief → private studio inbox
 
 1. Visitors browse the homepage reel or full lookbook. Both rails move automatically, pause while hovered/focused/dragged/touched, and resume after interaction.
 2. **Add to bag** saves or removes a design from a local shortlist. The bag count is the number of saved designs, not garment quantity; it is not a checkout, stock reservation or payment cart.
