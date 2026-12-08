@@ -215,3 +215,5 @@
 .gallery-copy{flex-wrap:wrap}
 .gallery-copy>.bag-add{flex-basis:100%;justify-content:flex-end;margin-top:0}
 .look-meta .bag-add{display:inline-flex}
+
+.rail-viewport[data-auto-rail]{scroll-snap-type:none;scroll-behavior:auto;}
