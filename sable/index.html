@@ -111,7 +111,7 @@ html,body,#reel-track,#experience,.after-reel,.field-lab,#warp-text,.portal,.por
 .hero-title-line>span{display:block;will-change:transform}
 #kicker,#chapter-description,.chapter-index strong,.chapter-total,#render-state,.hero-scroll-cue{will-change:transform,opacity}
 @media(prefers-reduced-motion:reduce){
- .brand,.brand-symbol,.brand-word,.hero-title-line>span,#kicker,#chapter-description,.chapter-index strong,.chapter-total,#render-state,.hero-scroll-cue{will-change:auto;transform:none!important}
+ .brand,.brand-symbol,.brand-word,.hero-title-line>span,#kicker,#chapter-description,.chapter-index strong,.chapter-total,#render-state,.hero-scroll-cue{will-change:auto}
 }
 </style>
 <style>
@@ -446,8 +446,8 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
 /* SABLE logo finish: strictly planar, no glow, bloom, blur, or 3D transforms. */
 #experience .brand:before{display:none!important;content:none!important}
 #experience .brand-symbol,
-#experience .brand-word{transform:none!important;filter:none!important;text-shadow:none!important}
-#experience .brand-symbol .sable-symbol{filter:none!important;transform:none!important}
+#experience .brand-word{filter:none!important;text-shadow:none!important}
+#experience .brand-symbol .sable-symbol{filter:none!important}
 #experience .brand-word{
  color:transparent!important;
  background:linear-gradient(105deg,#737b85 0%,#d9dde2 18%,#858d97 36%,#f4f5f6 52%,#929aa4 70%,#e0e3e7 86%,#737b85 100%);
@@ -640,17 +640,17 @@ function revealHeroCopy(index){
  const lines=Array.from(title.querySelectorAll(".hero-title-line > span"));
  gsap.killTweensOf([kicker,title,description,...lines]);
  gsap.set(kicker,{autoAlpha:0});
- gsap.set(description,{autoAlpha:0,x:-72,y:0,filter:"blur(8px)"});
+ gsap.set(description,{autoAlpha:0,x:-48,y:0});
  gsap.set(title,{autoAlpha:1});
- gsap.set(lines,{xPercent:-112,yPercent:0,rotateX:0,autoAlpha:0,filter:"blur(10px)"});
+ gsap.set(lines,{xPercent:-108,yPercent:0,rotateX:0,autoAlpha:0});
  if(reducedMotion){
-  gsap.set(lines,{xPercent:0,yPercent:0,rotateX:0,autoAlpha:1,filter:"blur(0px)"});
-  gsap.set(description,{autoAlpha:1,y:0,filter:"blur(0px)"});
+  gsap.set(lines,{xPercent:0,yPercent:0,rotateX:0,autoAlpha:1});
+  gsap.set(description,{autoAlpha:1,y:0});
   return;
  }
  heroCopyTween=gsap.timeline({delay:.36,onComplete:()=>{heroCopyTween=null;},defaults:{overwrite:"auto"}});
- heroCopyTween.to(lines,{xPercent:0,yPercent:0,rotateX:0,autoAlpha:1,filter:"blur(0px)",duration:.92,stagger:.095,ease:"power4.out",clearProps:"transform,filter"});
- heroCopyTween.to(description,{autoAlpha:1,x:0,y:0,filter:"blur(0px)",duration:.78,ease:"power3.out",clearProps:"transform,filter"},"-=.38");
+ heroCopyTween.to(lines,{xPercent:0,yPercent:0,rotateX:0,autoAlpha:1,duration:.82,stagger:.085,ease:"power3.out",clearProps:"transform"});
+ heroCopyTween.to(description,{autoAlpha:1,x:0,y:0,duration:.68,ease:"power3.out",clearProps:"transform"},"-=.34");
 }
 function hideHeroCopy(){
  if(heroCopyTween)heroCopyTween.kill();
@@ -666,23 +666,30 @@ function hideHeroCopy(){
   gsap.set([title,description],{clearProps:"transform,filter"});
   heroCopyTween=null;
  }});
- heroCopyTween.to(lines,{xPercent:34,yPercent:0,rotateX:0,autoAlpha:0,filter:"blur(2px)",duration:1.12,stagger:.035,ease:"power2.inOut"});
- heroCopyTween.to(description,{autoAlpha:0,x:18,y:0,filter:"blur(2px)",duration:1.02,ease:"power2.inOut"},0);
+ heroCopyTween.to(lines,{xPercent:28,yPercent:0,rotateX:0,autoAlpha:0,duration:.96,stagger:.035,ease:"power3.inOut"});
+ heroCopyTween.to(description,{autoAlpha:0,x:14,y:0,duration:.88,ease:"power3.inOut"},0);
  heroCopyTween.to(title,{autoAlpha:0,duration:.9,ease:"power2.inOut"},.08);
 }
 function closeHeroFocus(){
  if(!heroFocused)return;
  if(heroFocusTween)heroFocusTween.kill();
- heroFocused=false;heroFocusedIndex=-1;
+ heroFocused=false;
  hideHeroCopy();
+ /* Return the camera to the live scroll position during the same transition.
+    Keep the selected frame's identity until its lift/scale has fully settled. */
+ const rect=track.getBoundingClientRect();
+ const total=Math.max(1,track.offsetHeight-innerHeight);
+ const progress=clamp(clamp(-rect.top,0,total)/total,0,1);
+ const sceneProgress=clamp((progress-.30)/.70,0,1);
+ targetTurn=sceneProgress*(Math.PI*1.5);
  const finish=()=>{
-  heroFocusMix=0;heroFocusState.mix=0;heroFocusTween=null;
+  heroFocusMix=0;heroFocusState.mix=0;heroFocusTween=null;heroFocusedIndex=-1;
   experience.classList.remove("is-image-focused");
-  gsap.set([$("#chapter-title"),$("#chapter-description")],{clearProps:"all"});
+  gsap.set([$("#chapter-title"),$("#chapter-description")],{clearProps:"transform,filter,opacity,visibility"});
   window.sableLenis?.start();scheduleScrollUpdate();syncReelLoop();
  };
  if(reducedMotion){finish();return;}
- heroFocusTween=gsap.to(heroFocusState,{mix:0,duration:1.72,ease:"power3.inOut",onUpdate:()=>{heroFocusMix=heroFocusState.mix;syncReelLoop();},onComplete:finish});
+ heroFocusTween=gsap.to(heroFocusState,{mix:0,duration:1.86,ease:"power3.inOut",onUpdate:()=>{heroFocusMix=heroFocusState.mix;syncReelLoop();},onComplete:finish});
  syncReelLoop();
 }
 function focusHeroFrame(index){
@@ -838,61 +845,47 @@ function setupHeroIdentityScroll(){
  const cueExplore=experience.querySelector(".cue-explore");
  const imagery=[canvas,$("#fallback-image")].filter(Boolean);
  if(!brand||!symbol||!word)return;
+ cueExplore.innerHTML='<span class="cue-index">01 / INTERACT</span><span class="cue-main">SCROLL <em>TO TRANSFORM</em></span><span class="cue-sub">CLICK A FRAME TO INSPECT</span>';
  if(siteReducedMotion){
   gsap.set(brand,{clearProps:"all"});
   gsap.set([symbol,word,kicker,title,description,number,indexLine,total,renderState,cueReveal,cueExplore],{clearProps:"all",autoAlpha:1});
   gsap.set(titleLines,{clearProps:"all",autoAlpha:1});
   gsap.set(cueReveal,{autoAlpha:0});gsap.set(cueExplore,{autoAlpha:1});
-  gsap.set(imagery,{autoAlpha:1,clipPath:"none",rotationX:0,scale:1});
+  gsap.set(imagery,{autoAlpha:1,clipPath:"none",scale:1});
   if(path){path.style.strokeDasharray="none";path.style.strokeDashoffset="0";}
-  cueExplore.innerHTML='<span class="cue-index">01 / INTERACT</span><span class="cue-main">SCROLL <em>TO TRANSFORM</em></span><span class="cue-sub">CLICK A FRAME TO INSPECT</span>';
   return;
  }
- const markSize=mobile?82:112;
- const wordSize=mobile?29:42;
- const brandGap=mobile?12:17;
- const wordBaseSize=parseFloat(getComputedStyle(word).fontSize)||11;
- const wordLargeWidth=word.offsetWidth*(wordSize/wordBaseSize);
+ const openingScale=mobile?2.85:3.25;
  const logoOrigin=()=>({
-  x:Math.round((experience.clientWidth-(markSize+brandGap+wordLargeWidth))*.5-brand.offsetLeft),
-  y:Math.round(experience.clientHeight*.5-brand.offsetTop-markSize*.5)
+  x:Math.round((experience.clientWidth-brand.offsetWidth*openingScale)*.5-brand.offsetLeft),
+  y:Math.round((experience.clientHeight-brand.offsetHeight*openingScale)*.5-brand.offsetTop)
  });
- cueExplore.innerHTML='<span class="cue-index">01 / INTERACT</span><span class="cue-main">SCROLL <em>TO TRANSFORM</em></span><span class="cue-sub">CLICK A FRAME TO INSPECT</span>';
- gsap.set(symbol,{width:markSize,height:markSize,flex:"0 0 auto",filter:"none",transformOrigin:"50% 50%"});
- gsap.set(brand,{gap:brandGap});
- gsap.set(word,{fontSize:wordSize,letterSpacing:".34em",clipPath:"inset(0 100% 0 0)",textShadow:"none",filter:"none"});
- gsap.set(brand,{x:()=>logoOrigin().x,y:()=>logoOrigin().y,rotation:0,rotationX:0,rotationY:0,rotationZ:0,skewX:0,skewY:0,transformPerspective:0,force3D:false,transformOrigin:"50% 50%",autoAlpha:1});
- gsap.set(symbol,{scale:.72,autoAlpha:0});
+ /* Keep the lockup at its final dimensions; animate only compositor-friendly transforms. */
+ gsap.set(brand,{gap:9,transformOrigin:"0% 0%",x:logoOrigin().x,y:logoOrigin().y,scale:openingScale,rotation:0,force3D:true,autoAlpha:1});
+ gsap.set(symbol,{width:25,height:25,flex:"0 0 25px",scale:.84,autoAlpha:0,transformOrigin:"50% 50%",filter:"none"});
+ gsap.set(word,{fontSize:parseFloat(getComputedStyle(word).fontSize)||11,letterSpacing:".24em",scaleX:0,autoAlpha:0,transformOrigin:"0% 50%",filter:"none",textShadow:"none"});
  gsap.set([kicker,title,description,number,indexLine,total,renderState,cueReveal,cueExplore],{autoAlpha:0});
- gsap.set(kicker,{y:14});
- gsap.set(titleLines,{yPercent:112,autoAlpha:0,force3D:false});
- gsap.set(description,{y:12,clipPath:"inset(0 0 100% 0)"});
- gsap.set([number,indexLine,total,renderState,cueReveal,cueExplore],{y:8});
- gsap.set(imagery,{transformPerspective:1200,transformOrigin:"50% 50%",clipPath:"inset(48% 48% 48% 48% round 1px)",rotationX:-9,scale:.975,autoAlpha:0,force3D:true});
+ gsap.set(kicker,{y:10});
+ gsap.set(titleLines,{yPercent:108,autoAlpha:0,force3D:true});
+ gsap.set(description,{y:9,autoAlpha:0});
+ gsap.set([number,indexLine,total,renderState,cueReveal,cueExplore],{y:7});
+ gsap.set(imagery,{transformOrigin:"50% 50%",clipPath:"inset(47% 47% 47% 47% round 1px)",scale:.985,autoAlpha:0,force3D:true});
  if(path){
   const length=path.getTotalLength();
   path.style.strokeDasharray=String(length);
   path.style.strokeDashoffset=String(length);
  }
- const intro=gsap.timeline({delay:.28,defaults:{overwrite:"auto"}});
- /* Light energises the vector mark; the wordmark then emerges from its centre. */
- intro.to(path||{}, {strokeDashoffset:0,duration:1.35,ease:"power2.out"},0);
- intro.to(symbol,{scale:1,autoAlpha:1,duration:1.12,ease:"back.out(1.35)",clearProps:"transform"},0);
- intro.to(word,{clipPath:"inset(0 0% 0 0)",letterSpacing:".28em",duration:1.12,ease:"power3.out"},.72);
- /* The complete lockup is lifted into its header position with a soft inertial overshoot. */
- intro.to(brand,{x:0,y:0,rotation:0,rotationX:0,rotationY:0,rotationZ:0,skewX:0,skewY:0,transformPerspective:0,force3D:false,gap:9,duration:1.85,ease:"power3.inOut",transformOrigin:"50% 50%"},1.48);
- intro.to(symbol,{width:25,height:25,scale:1,duration:1.85,ease:"power3.inOut",filter:"none"},1.48);
- intro.to(word,{fontSize:wordBaseSize,letterSpacing:".24em",duration:1.85,ease:"power3.inOut",textShadow:"none",filter:"none"},1.48);
- intro.fromTo([number,indexLine,total],{y:10,autoAlpha:0,scaleY:.88},{y:0,autoAlpha:1,scaleY:1,duration:.72,stagger:.08,ease:"power3.out"},3.22);
- intro.fromTo(renderState,{y:8,autoAlpha:0,letterSpacing:".28em"},{y:0,autoAlpha:1,letterSpacing:".14em",duration:.65,ease:"power3.out"},3.42);
- intro.fromTo(imagery,
-  {clipPath:"inset(48% 48% 48% 48% round 1px)",rotationX:-9,scale:.975,autoAlpha:0},
-  {clipPath:"inset(0% 0% 0% 0% round 0px)",rotationX:0,scale:1,autoAlpha:1,duration:1.65,ease:"power4.out"},
-  3.28
- );
- /* A slow editorial cue arrives only after the SABLE lockup has landed. */
- intro.fromTo(cueExplore,{y:12,autoAlpha:0,filter:"blur(7px)"},{y:0,autoAlpha:1,filter:"blur(0px)",duration:1.45,ease:"power3.out",clearProps:"filter"},4.55);
- intro.to(cueExplore,{letterSpacing:".2em",duration:1.1,ease:"sine.out"},4.65);
+ const intro=gsap.timeline({delay:.2,defaults:{overwrite:"auto"}});
+ intro.to(symbol,{scale:1,autoAlpha:1,duration:.52,ease:"power2.out"},0);
+ if(path)intro.to(path,{strokeDashoffset:0,duration:.92,ease:"power2.out"},.08);
+ intro.to(word,{scaleX:1,autoAlpha:1,duration:.72,ease:"power3.out"},.42);
+ /* The lockup travels as one layer: no per-frame font-size, width, gap or layout animation. */
+ intro.to(brand,{x:0,y:0,scale:1,duration:1.82,ease:"power3.inOut",force3D:true},1.22);
+ intro.to([number,indexLine,total],{y:0,autoAlpha:1,duration:.62,stagger:.07,ease:"power3.out"},2.88);
+ intro.to(renderState,{y:0,autoAlpha:1,duration:.55,ease:"power3.out"},3.02);
+ intro.to(imagery,{clipPath:"inset(0% 0% 0% 0% round 0px)",scale:1,autoAlpha:1,duration:1.38,ease:"power3.out"},3.12);
+ intro.to(cueExplore,{y:0,autoAlpha:1,duration:.95,ease:"power3.out"},4.12);
+ intro.to(cueExplore,{letterSpacing:".2em",duration:.8,ease:"sine.out"},4.22);
  window.sableHeroTimeline=intro;
  if(document.fonts?.ready)document.fonts.ready.then(()=>{if(window.sableHeroTimeline===intro)intro.invalidate();});
 }
