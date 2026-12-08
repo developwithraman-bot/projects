@@ -605,10 +605,10 @@ if(siteCoarsePointer) ScrollTrigger.config({ignoreMobileResize:true});
 let siteLenis = null;
 if (!siteReducedMotion) {
  siteLenis = new Lenis({
-  lerp: siteCoarsePointer ? .14 : .18,
+  lerp: siteCoarsePointer ? .22 : .24,
   smoothWheel: true,
   syncTouch: siteCoarsePointer,
-  syncTouchLerp: .075,
+  syncTouchLerp: .12,
   touchInertiaExponent: 1.7,
   touchMultiplier: siteCoarsePointer ? .72 : 1,
   anchors: true,
@@ -630,7 +630,7 @@ function initSableKineticTypography(){
   element.dataset.sableKinetic="true";
   SplitText.create(element,{type,autoSplit:true,onSplit:self=>build(element,self)});
  };
- const scrub=(element,start="top 94%",end="top 42%",amount=.62)=>({trigger:element,start,end,scrub:amount,invalidateOnRefresh:true});
+ const scrub=(element,start="top 94%",end="top 42%",amount=.62)=>({trigger:element,start,end,scrub:true,invalidateOnRefresh:true});
  /* WARP: the two opposing headlines travel in from their respective edges. */
  document.querySelectorAll("#warp-text .material-side h2").forEach(element=>{
   const direction=element.closest(".material-side-left")?-1:1;
@@ -1410,8 +1410,9 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
   raycaster.setFromCamera(pointer,camera);
   const hit=raycaster.intersectObjects(artworks,false)[0];
   const finalPlate=artworks.find(mesh=>mesh.userData.workIndex===sideWorkCount);
-  const finalFallback=!hit&&progress>=.92&&Math.abs(pointer.x)<.78&&Math.abs(pointer.y)<.9?finalPlate:null;
-  const selected=hit?.object||finalFallback;
+  const finalHit=finalPlate&&progress>=.88?raycaster.intersectObject(finalPlate,false)[0]:null;
+  const finalFallback=!finalHit&&progress>=.92&&Math.abs(pointer.x)<.68&&Math.abs(pointer.y)<.84?finalPlate:null;
+  const selected=finalHit?.object||(progress>=.92?(finalFallback||hit?.object):hit?.object);
   if(!selected)return;
   const index=selected.userData.workIndex;
   if(focusActive){
