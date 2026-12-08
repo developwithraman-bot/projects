@@ -41,7 +41,7 @@
   }
 
   // Interaction-aware infinite look rail: stops on engagement and sleeps its frame loop while paused.
-  $("[data-rail]").forEach(rail => {
+  $$("[data-rail]").forEach(rail => {
     const progress = $("[data-rail-progress]", rail.parentElement);
     const toggle = $("[data-rail-toggle]", rail.parentElement);
     const auto = rail.hasAttribute("data-auto-rail") && !reducedMotion;
