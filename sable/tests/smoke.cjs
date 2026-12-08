@@ -73,5 +73,11 @@ assert.match(scriptTags[0][2], /const visibilityObserver=new IntersectionObserve
 assert.match(scriptTags[0][2], /visibilityObserver\.observe\(stage\)/, "Runway rendering must use strict viewport visibility");
 assert.match(scriptTags[0][2], /visibilityObserver\.observe\(host\)/, "Material rendering must use strict viewport visibility");
 assert.match(worker, /s-maxage=604800/, "Media responses should retain edge caching");
+assert.match(html, /id="gallery-intro-title"/, "Gallery introduction title must have a stable target");
+assert.match(html, /id="gallery-intro-particles"/, "Gallery introduction needs its own particle canvas");
+assert.match(scriptTags[0][2], /function initGalleryIntroParticles\(\)/, "Gallery title particles must initialize independently");
+assert.match(scriptTags[0][2], /introParticleField\?\.draw\(progress\)/, "Gallery intro particles must be scroll-mapped");
+assert.match(scriptTags[0][2], /const label="THE PHOTOGRAPHIC RUNWAY"/, "Particle text must retain its exact gallery introduction");
+assert.match(scriptTags[0][2], /window\.sableEndingSetProgress\?\.\(value\)/, "Closing NOTHING scene scroll mapping must remain intact");
 
 console.log("SABLE checks passed: source parity, JavaScript syntax, unique IDs, and media assets.");
