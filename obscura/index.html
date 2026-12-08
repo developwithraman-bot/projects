@@ -559,6 +559,106 @@ body{--black:#000;--panel:#000;color:#ededed}
 .gallery-ending-side h2{font-weight:800;font-size:clamp(40px,4.7vw,70px);line-height:.82;letter-spacing:-.095em;transform:translate3d(0,0,78px) rotateY(2deg);text-shadow:0 1px 0 rgba(255,255,255,.2),0 10px 26px rgba(0,0,0,.9),0 24px 54px rgba(0,0,0,.62)}
 .gallery-ending-right h2{transform:translate3d(0,0,94px) rotateY(-2deg)}
 @media(max-width:700px){.gallery-ending-side>span{transform:translate3d(0,0,24px)}.gallery-ending-side h2{font-size:clamp(19px,5.2vw,27px);transform:translate3d(0,0,48px) rotateY(1deg)}.gallery-ending-right h2{transform:translate3d(0,0,56px) rotateY(-1deg)}}
+
+/* MATERIAL STUDY — use the full frame deliberately */
+#warp-text{
+  padding:clamp(52px,7vh,84px) clamp(22px,4.2vw,72px) clamp(58px,7vh,88px);
+  min-height:0;
+  display:flex;
+  align-items:center;
+}
+#warp-text .material-layout{
+  width:100%;
+  max-width:1680px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:minmax(190px,1fr) minmax(360px,min(44vw,600px)) minmax(190px,1fr);
+  gap:clamp(24px,3.2vw,58px);
+  align-items:center;
+}
+#warp-text .material-study{
+  grid-column:2;
+  grid-row:1;
+  width:100%;
+  max-width:600px;
+  aspect-ratio:480/821;
+  height:auto!important;
+  min-height:0;
+  margin:0 auto;
+  overflow:hidden;
+}
+#warp-text .material-side{
+  align-self:center;
+  min-width:0;
+  max-width:390px;
+}
+#warp-text .material-side-left{grid-column:1;grid-row:1;text-align:right;justify-self:end}
+#warp-text .material-side-right{grid-column:3;grid-row:1;text-align:left;justify-self:start}
+#warp-text .material-side h2{
+  margin:clamp(22px,3vw,42px) 0 0;
+  font-size:clamp(42px,5.1vw,76px);
+  line-height:.86;
+  letter-spacing:-.09em;
+}
+#warp-text .material-side p{
+  max-width:27ch;
+  margin-top:22px;
+  font-size:clamp(11px,.9vw,13px);
+  line-height:1.85;
+}
+#warp-text .material-side-left p{margin-left:auto}
+#warp-text .material-index,#warp-text .material-hint{
+  font-size:8px;
+  letter-spacing:.16em;
+  line-height:1.7;
+}
+#warp-text .material-hint{margin-top:clamp(30px,4vw,58px)}
+/* Keep the title, but make it a clean, legible image label—not oversized text crossing the portrait. */
+#warp-text .material-title{
+  top:clamp(22px,3vw,38px);
+  left:50%;
+  width:auto;
+  transform:translateX(-50%);
+  color:rgba(248,248,248,.88);
+  -webkit-text-stroke:0;
+  text-shadow:0 1px 12px rgba(0,0,0,.38);
+  font-size:clamp(11px,.9vw,14px);
+  font-weight:500;
+  line-height:1;
+  letter-spacing:.28em;
+  opacity:1;
+  mix-blend-mode:normal;
+}
+@media(max-width:900px){
+ #warp-text{padding:58px 24px 72px}
+ #warp-text .material-layout{
+   grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+   gap:28px 22px;
+ }
+ #warp-text .material-study{
+   grid-column:1/-1;grid-row:1;
+   width:min(100%,520px);
+   max-width:520px;
+ }
+ #warp-text .material-side-left{grid-column:1;grid-row:2;text-align:left;justify-self:start}
+ #warp-text .material-side-right{grid-column:2;grid-row:2;text-align:right;justify-self:end}
+ #warp-text .material-side{max-width:340px;align-self:start}
+ #warp-text .material-side h2{font-size:clamp(34px,6vw,54px);margin-top:16px}
+ #warp-text .material-side p{font-size:11px;margin-top:14px}
+ #warp-text .material-side-left p{margin-left:0}
+ #warp-text .material-hint{margin-top:18px}
+ #warp-text .material-title{top:20px;font-size:11px}
+}
+@media(max-width:520px){
+ #warp-text{padding:42px 18px 58px}
+ #warp-text .material-layout{gap:22px 14px}
+ #warp-text .material-study{width:100%}
+ #warp-text .material-side h2{font-size:clamp(28px,7.5vw,40px)}
+ #warp-text .material-side p{font-size:10px;line-height:1.65}
+ #warp-text .material-index,#warp-text .material-hint{font-size:6px;letter-spacing:.1em}
+ #warp-text .material-title{top:16px;font-size:9px;letter-spacing:.24em}
+}
+
 </style>
 </head>
 <body>
