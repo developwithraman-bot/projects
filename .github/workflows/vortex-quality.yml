@@ -34,7 +34,9 @@ jobs:
               node -e 'const fs=require("fs");const data=JSON.parse(fs.readFileSync("/tmp/vortex-health.json","utf8"));if(!data.ok||data.service!=="vortex")process.exit(1);console.log("VORTEX health endpoint passed:",data)'
               curl -fsS https://vortex.ramans.workers.dev/ -o /tmp/vortex-page.html
               grep -q "VORTEX — A Chromatic Field Guide" /tmp/vortex-page.html
-              grep -q 'id="vortex-theme-toggle"' /tmp/vortex-page.html
+              grep -q -- '--v-bg:#000000' /tmp/vortex-page.html || grep -q -- 'background:#000!important' /tmp/vortex-page.html
+              grep -q -- '--v-accent:#c7f36b' /tmp/vortex-page.html
+              ! grep -q 'vortex-theme-toggle' /tmp/vortex-page.html
               curl -fsS https://vortex.ramans.workers.dev/media/never-still-portrait.png -o /dev/null
               echo "VORTEX homepage and portrait media passed."
               exit 0
