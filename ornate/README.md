@@ -41,3 +41,12 @@ Cloudflare serves the attached asset manifest directly, without a per-request Gi
 
 ## Visual framing and motion
 Portrait image focal points are set per supplied photo so desktop hero and editorial crops prioritise faces and upper-body styling. The home look rail glides continuously, pauses on hover/touch/focus/manual pause, and resumes after interaction. The studio ticker has the same interaction-aware pause behaviour. Reduced-motion preferences disable autoplay.
+
+
+## Current live interaction details
+- Header wordmark has a heavier stroke so the final "T" stays legible.
+- Portrait hero uses a right-side image panel on desktop, with a separate left-side headline column; tablet/mobile return to a full-bleed hero.
+- The five-step custom order enquiry is prefilled from lookbook links and captures garment, fit, sizing, fabric source/condition/length, colour, craft, occasion, deadline, delivery and customer contact.
+- Custom measurements show garment-specific fields in centimetres or inches; missing measurements can be left blank for the tailor to guide later.
+- The enquiry generator formats the customer's selections into a WhatsApp brief. Customers then send any reference photos in the same WhatsApp conversation. The form does not calculate a quote or confirm order acceptance.
+- No shopping bag/checkout is enabled: Ornate has not provided a catalogue of purchasable SKUs, live stock, variant prices or payment/fulfilment rules. The enquiry-first flow avoids pretending those exist.
