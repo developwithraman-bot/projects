@@ -32,6 +32,11 @@ jobs:
             status=$(curl -sS -o /tmp/vortex-health.json -w "%{http_code}" https://vortex.ramans.workers.dev/healthz || true)
             if [ "$status" = "200" ]; then
               node -e 'const fs=require("fs");const data=JSON.parse(fs.readFileSync("/tmp/vortex-health.json","utf8"));if(!data.ok||data.service!=="vortex")process.exit(1);console.log("VORTEX health endpoint passed:",data)'
+              curl -fsS https://vortex.ramans.workers.dev/ -o /tmp/vortex-page.html
+              grep -q "VORTEX — A Chromatic Field Guide" /tmp/vortex-page.html
+              grep -q 'id="vortex-theme-toggle"' /tmp/vortex-page.html
+              curl -fsS https://vortex.ramans.workers.dev/media/never-still-portrait.png -o /dev/null
+              echo "VORTEX homepage and portrait media passed."
               exit 0
             fi
             sleep 3
