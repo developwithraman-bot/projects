@@ -61,3 +61,13 @@ Portrait image focal points are set per supplied photo so desktop hero and edito
 - The custom brief is assembled into a structured WhatsApp message for the studio to review. It is an enquiry, not an automatically accepted order or price quote.
 - The featured horizontal rail and service ticker pause during hover, touch, wheel and keyboard interaction, then resume where appropriate. The motion respects `prefers-reduced-motion`.
 - All primary WhatsApp labels use **Chat with us**.
+
+## Customer journey: saved looks → custom brief → WhatsApp
+
+1. Visitors browse the homepage reel or full lookbook. Both rails move automatically, pause while hovered/focused/dragged/touched, and resume after interaction.
+2. **Add to bag** saves or removes a design from a local shortlist. The bag count is the number of saved designs, not garment quantity; it is not a checkout, stock reservation or payment cart.
+3. **Continue to garment brief** opens the five-step enquiry: garment and design changes, size and measurements, cloth and finishing, occasion and delivery, then customer contact.
+4. The brief includes saved lookbook designs, quantity, standard/custom sizing, measurement units, fabric source/type/condition, cloth length and width, border/pallu, lining, alterations, occasion, deadline, delivery destination and contact preferences.
+5. The customer reviews the generated WhatsApp message and presses Send. Reference-photo selections are not uploaded by the form; the customer attaches the photos in the opened WhatsApp chat. Ornate confirms feasibility, price, fitting and timeline directly.
+
+The shortlist is stored in the visitor's browser using local storage. It is not synced across devices.
