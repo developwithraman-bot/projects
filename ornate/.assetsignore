@@ -13,3 +13,6 @@ Thumbs.db
 # Folder guide files are not website content
 assets/**/README.md
 assets/README.md
+
+# Database schema source is not a public website asset
+migrations/
