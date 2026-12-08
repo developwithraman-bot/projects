@@ -1501,6 +1501,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
   if(studyMaterial)studyMaterial.uniforms.uAspect.value=r.width/Math.max(1,r.height);
   if(studyMesh)studyMesh.scale.set(r.width,r.height,1);
   if(texture){texture.repeat.set(1,1);texture.offset.set(0,0);texture.needsUpdate=true;}
+  if(studyMaterial)render(performance.now()*.001);
  }
  function setPointer(e){
   const r=materialCanvas.getBoundingClientRect();
@@ -1524,7 +1525,11 @@ document.addEventListener("visibilitychange",syncReelLoop);
   velocity.multiplyScalar(reduced?0:.91);
   studyRenderer.render(studyScene,studyCamera);
  }
- function loop(t){raf=0;if(!visible)return;render(t*.001);raf=requestAnimationFrame(loop)}
+ function loop(t){
+  raf=0;if(!visible)return;
+  render(t*.001);
+  if(visible&&!reduced&&impulse>.012)raf=requestAnimationFrame(loop);
+ }
  function start(){if(!visible||raf||reduced)return;raf=requestAnimationFrame(loop)}
  function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
  function initStudy(){
@@ -1554,7 +1559,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
 
  window.addEventListener("resize",resize,{passive:true});
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(visible&&!reduced)start();});
- window.sableMaterialTheme=()=>{if(studyRenderer){studyRenderer.setClearColor(document.body.dataset.theme==="light"?0xd6d6d6:0x171717,1);if(reduced)render(0);}};
+ window.sableMaterialTheme=()=>{if(studyRenderer){studyRenderer.setClearColor(document.body.dataset.theme==="light"?0xd6d6d6:0x171717,1);render(performance.now()*.001);}};
  initStudy();
 })();
 const observations={light:{k:"FOLLOW THE HIGHLIGHT",c:"Find the brightest area first. Let your eye travel outward from it and notice how light directs attention before you consciously choose where to look."},edge:{k:"TRACE THE BOUNDARY",c:"Follow the edge where one surface meets another. Hard edges create structure; soft edges create ambiguity. Notice how that changes the weight of the subject."},space:{k:"READ WHAT IS MISSING",c:"Look at the empty area around the object. Negative space is not leftover room: it balances the frame and determines how large, quiet or isolated a subject feels."}};
