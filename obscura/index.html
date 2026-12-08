@@ -123,7 +123,7 @@ body[data-theme="light"] .footer{color:#707070}
 /* Optical material study */
 .material-study{position:relative;height:clamp(360px,58vw,660px);min-height:360px;overflow:hidden;border:1px solid var(--line);background:#171717;isolation:isolate;cursor:default;touch-action:pan-y}
 #material-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
-.material-fallback{position:absolute;inset:0;background:center/cover no-repeat url('/media/prismatic-portrait.png');filter:grayscale(1) brightness(.72);z-index:0}
+.material-fallback{position:absolute;inset:0;background:center/cover no-repeat url('/media/never-still-portrait.png');filter:grayscale(1) brightness(.72);z-index:0}
 .material-readout,.material-caption{position:absolute;z-index:3;left:22px;right:22px;display:flex;justify-content:space-between;gap:16px;color:rgba(235,235,235,.62);font:8px var(--mono);letter-spacing:.15em;pointer-events:none}
 .material-readout{top:20px}.material-caption{bottom:18px}
 .material-crosshair{display:block!important;position:absolute;width:clamp(78px,10vw,132px);height:clamp(78px,10vw,132px);border:1px solid rgba(230,240,255,.58);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);opacity:0;transition:opacity .22s ease,box-shadow .22s ease;mix-blend-mode:screen;box-shadow:0 0 0 8px rgba(210,225,255,.055),0 0 34px rgba(170,205,255,.18),inset 0 0 28px rgba(210,225,255,.10)}.material-study.lens-active .material-crosshair{opacity:1}.material-crosshair:before,.material-crosshair:after{background:rgba(235,245,255,.7)}
@@ -493,6 +493,13 @@ body{--black:#000;--panel:#000;color:#ededed}
 .gallery-ending-stage.ending-webgl-lost #ending-particle-canvas{opacity:0}
 @media(max-width:700px){.gallery-ending-side{top:50%;width:27vw}.gallery-ending-left{left:14px}.gallery-ending-right{right:14px}.gallery-ending-side>span{font-size:5px;letter-spacing:.1em;margin-bottom:8px}.gallery-ending-side h2{font-size:clamp(18px,5vw,25px);line-height:.9;letter-spacing:-.075em}.gallery-ending-meta{font-size:5px;gap:8px}.gallery-ending-meta span{max-width:47%}}
 @media(prefers-reduced-motion:reduce){.gallery-ending-side{will-change:auto}}
+/* NEVER STILL image treatment */
+.material-study{background:#000}
+.material-fallback{background-image:url('/media/never-still-portrait.png');filter:none;background-color:#000}
+.material-title{position:absolute;z-index:2;left:50%;top:50%;width:100%;transform:translate(-50%,-50%);white-space:nowrap;text-align:center;pointer-events:none;user-select:none;font-family:var(--display,var(--sans));font-size:clamp(54px,12.8vw,190px);font-weight:700;line-height:.78;letter-spacing:-.105em;color:transparent;-webkit-text-stroke:1px rgba(242,245,248,.42);text-shadow:0 0 34px rgba(210,225,255,.12);mix-blend-mode:screen;opacity:.58}
+.material-readout,.material-caption{z-index:4}
+.material-crosshair{z-index:5}
+@media(max-width:700px){.material-title{font-size:clamp(42px,13vw,82px);-webkit-text-stroke:.7px rgba(242,245,248,.46)}.material-readout,.material-caption{left:12px;right:12px;font-size:6px;letter-spacing:.1em}}
 </style>
 </head>
 <body>
@@ -524,9 +531,10 @@ body{--black:#000;--panel:#000;color:#ededed}
   <div class="material-study" id="material-study">
    <canvas id="material-canvas" aria-label="Interactive liquid ripple study. Move across the portrait to send waves through its surface."></canvas>
    <div class="material-fallback" aria-hidden="true"></div>
-   <div class="material-readout"><span>SPECIMEN 03 / PRISMATIC PORTRAIT</span><span id="lens-readout">SURFACE RESPONSE · LIVE</span></div>
+   <div class="material-title" aria-hidden="true">NEVER STILL</div>
+   <div class="material-readout"><span>SPECIMEN 03 / NEVER STILL</span><span id="lens-readout">WARP INTENSITY · 75%</span></div>
    <div class="material-crosshair" id="material-crosshair"></div>
-   <div class="material-caption"><span>MOVE / SEND A WAVE</span><span>RIPPLE FIELD · DAMPED WAVE RESPONSE</span></div>
+   <div class="material-caption"><span>MOVE / SEND A WAVE</span><span>LIQUID REFRACTION · 75% STRENGTH</span></div>
   </div>
  </section>
 <section class="portal" id="portal" aria-label="OBSCURA dark photographic runway">
@@ -1261,7 +1269,7 @@ document.addEventListener("visibilitychange",()=>{
  const pointer=new THREE.Vector2(.5,.5),target=new THREE.Vector2(.5,.5),velocity=new THREE.Vector2(),lastTarget=new THREE.Vector2(.5,.5);
  let impulse=0;
  const vertex="varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}";
- const fragment=`uniform sampler2D uMap;uniform vec2 uPointer;uniform vec2 uVelocity;uniform float uAspect;uniform float uImpulse;uniform float uActive;uniform float uTime;varying vec2 vUv;
+ const fragment=`uniform sampler2D uMap;uniform vec2 uPointer;uniform vec2 uVelocity;uniform float uAspect;uniform float uImpulse;uniform float uActive;uniform float uWarpStrength;uniform float uTime;varying vec2 vUv;
  void main(){
   vec2 delta=(vUv-uPointer)*vec2(uAspect,1.0);
   float dist=max(length(delta),0.0001);
@@ -1276,10 +1284,10 @@ document.addEventListener("visibilitychange",()=>{
   float energy=uImpulse*uActive;
   float radialDisplacement=primary*0.012*directional+secondary*0.0045+crossWave*0.0022;
   float lateralDisplacement=cos(phase)*damping*dot(radial,flow)*0.0035+secondary*0.002;
-  vec2 offset=(radial*radialDisplacement+vec2(-radial.y,radial.x)*lateralDisplacement)*energy;
+  vec2 offset=(radial*radialDisplacement+vec2(-radial.y,radial.x)*lateralDisplacement)*energy*uWarpStrength;
   vec2 warped=clamp(vUv+offset/vec2(uAspect,1.0),vec2(.002),vec2(.998));
   vec3 color=texture2D(uMap,warped).rgb;
-  float waveHighlight=clamp(abs(cos(phase))*damping*energy*.18+abs(crossWave)*energy*.025,0.0,.16);
+  float waveHighlight=clamp(abs(cos(phase))*damping*energy*.18+abs(crossWave)*energy*uWarpStrength*.025,0.0,.16);
   color+=vec3(.52,.56,.62)*waveHighlight;
   float luminance=dot(color,vec3(.2126,.7152,.0722));
   color=mix(color,vec3(luminance),.72);
@@ -1334,10 +1342,10 @@ document.addEventListener("visibilitychange",()=>{
    studyRenderer.setClearColor(0x171918,1);
    studyScene=new THREE.Scene();
    studyCamera=new THREE.OrthographicCamera(-1,1,1,-1,.1,10);studyCamera.position.z=2;
-   studyMaterial=new THREE.ShaderMaterial({uniforms:{uMap:{value:null},uPointer:{value:pointer},uAspect:{value:1.62},uVelocity:{value:velocity},uImpulse:{value:0},uActive:{value:0},uTime:{value:0}},vertexShader:vertex,fragmentShader:fragment});
+   studyMaterial=new THREE.ShaderMaterial({uniforms:{uMap:{value:null},uPointer:{value:pointer},uAspect:{value:1.62},uVelocity:{value:velocity},uImpulse:{value:0},uActive:{value:0},uWarpStrength:{value:.75},uTime:{value:0}},vertexShader:vertex,fragmentShader:fragment});
    studyMesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),studyMaterial);studyScene.add(studyMesh);
    const loader=new THREE.TextureLoader();
-   loader.load("/media/prismatic-portrait.png",tex=>{
+   loader.load("/media/never-still-portrait.png",tex=>{
     texture=tex;texture.colorSpace=THREE.SRGBColorSpace;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.magFilter=THREE.LinearFilter;texture.generateMipmaps=true;
     studyMaterial.uniforms.uMap.value=texture;
     resize();render(0);
