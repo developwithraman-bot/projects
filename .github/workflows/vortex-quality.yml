@@ -35,7 +35,10 @@ jobs:
               curl -fsS https://vortex.ramans.workers.dev/ -o /tmp/vortex-page.html
               grep -q "VORTEX — A Chromatic Field Guide" /tmp/vortex-page.html
               grep -q -- '--v-bg:#000000' /tmp/vortex-page.html || grep -q -- 'background:#000!important' /tmp/vortex-page.html
-              grep -q -- '--v-accent:#c7f36b' /tmp/vortex-page.html
+              grep -q -- '--v-accent:#aeb8a0' /tmp/vortex-page.html
+              grep -q -- '--v-accent-2:#8a8fa0' /tmp/vortex-page.html
+              grep -q -- '--v-accent-3:#a8877a' /tmp/vortex-page.html
+              grep -q -- '--v-accent-4:#a18b95' /tmp/vortex-page.html
               ! grep -q 'vortex-theme-toggle' /tmp/vortex-page.html
               curl -fsS https://vortex.ramans.workers.dev/media/never-still-portrait.png -o /dev/null
               echo "VORTEX homepage and portrait media passed."
