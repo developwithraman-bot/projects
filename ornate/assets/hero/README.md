@@ -1,0 +1,1 @@
+Upload hero-main.webp here — the homepage hero image.

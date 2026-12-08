@@ -1,0 +1,1 @@
+User-agent: *\nAllow: /\nSitemap: https://ornate.ramans.workers.dev/sitemap.xml\n

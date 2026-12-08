@@ -1,0 +1,1 @@
+Optional: upload embroidery-detail.webp and other close-up craft images here.
