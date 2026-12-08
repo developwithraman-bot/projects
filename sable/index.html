@@ -32,7 +32,7 @@ body{overflow-x:hidden;overscroll-behavior-x:none;font-family:Manrope,sans-serif
 .kicker:before{content:"";width:22px;height:1px;background:currentColor}
 h1{margin:0;max-width:9ch;font:400 clamp(40px,5.3vw,76px)/.96 var(--display);letter-spacing:-.075em;text-wrap:balance;text-shadow:0 12px 32px rgba(0,0,0,.5);transform:translateZ(22px);transform-style:preserve-3d;transition:opacity .25s,transform .3s,filter .25s}
 .description{margin:16px 0 0;max-width:33ch;color:rgba(237,237,237,.55);font:300 11px/1.85 Manrope,sans-serif;transform:translateZ(9px);transition:opacity .25s,transform .3s}
-.copy.changing h1,.copy.changing .description{opacity:1;filter:none}
+.copy.changing h1,.copy.changing .description{opacity:0;transform:translateY(7px);filter:blur(2px)}
 .chapter-index{position:absolute;z-index:6;right:var(--pad);left:auto;top:50%;display:flex;align-items:center;gap:10px;transform:translateY(-50%);color:var(--muted);font:8px var(--mono);letter-spacing:.13em;pointer-events:none}
 .chapter-index strong{font:400 16px var(--display);color:var(--white)}
 .index-line{width:1px;height:104px;background:var(--line);position:relative;margin:0 2px}
@@ -547,12 +547,6 @@ body{--black:#000;--panel:#000;color:#ededed}
  .material-hint{margin-top:18px}
 }
 
-/* SABLE hero typography: editorial sports-poster scale, revealed as moving type rather than a fade. */
-#chapter-title{font-weight:600;font-size:clamp(52px,6.7vw,98px);line-height:.91;letter-spacing:-.082em;max-width:8.5ch}
-.hero-title-line{display:block;overflow:hidden;padding-bottom:.045em;margin-bottom:-.045em}
-.hero-title-line>span{display:block;transform:translateY(0);will-change:transform}
-@media(max-width:700px){#chapter-title{font-size:clamp(44px,11.5vw,62px);max-width:8.3ch}}
-@media(prefers-reduced-motion:reduce){.hero-title-line{overflow:visible}.hero-title-line>span{transform:none!important;will-change:auto}}
 
 </style>
 <style>
@@ -670,19 +664,6 @@ body{--black:#000;--panel:#000;color:#ededed}
 
 
 
-/* Cinematic prologue title card */
-.prologue{position:relative;height:100vh;height:100svh;min-height:540px;background:#000;color:#F5F5F0;isolation:isolate;overflow:hidden;display:grid;place-items:center}
-.prologue::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.025;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0,rgba(255,255,255,.035) 1px,transparent 1px,transparent 3px);mix-blend-mode:screen}
-.prologue-copy{position:relative;z-index:1;width:min(60ch,calc(100% - 48px));margin:0;text-align:center;font:400 clamp(25px,4.1vw,56px)/1.34 var(--display);letter-spacing:.012em;text-wrap:balance}
-.prologue-line{display:block;will-change:transform,opacity}
-.prologue-index{position:absolute;z-index:1;left:var(--pad);bottom:calc(26px + env(safe-area-inset-bottom));color:rgba(245,245,240,.4);font:7px var(--mono);letter-spacing:.2em}
-.prologue-rule{position:absolute;z-index:1;right:var(--pad);bottom:calc(29px + env(safe-area-inset-bottom));width:clamp(38px,7vw,86px);height:1px;background:rgba(245,245,240,.25)}
-.made-credit{position:relative;min-height:72vh;min-height:72svh;display:grid;place-items:center;padding:80px 24px;background:#000;color:#F5F5F0;overflow:hidden}
-.made-credit-label{margin:0;font:400 clamp(16px,2.3vw,26px)/1.3 var(--display);letter-spacing:.16em;text-transform:uppercase;text-align:center}
-.made-credit-label .credit-char{display:inline-block;opacity:0;transform:translate3d(0,12px,0);will-change:transform,opacity}
-.made-credit-label .credit-space{display:inline-block;width:.34em}
-@media(max-width:700px){.prologue{min-height:480px}.prologue-copy{width:min(60ch,calc(100% - 44px));font-size:clamp(24px,7vw,36px);line-height:1.42;letter-spacing:0}.prologue-index{left:20px;bottom:calc(20px + env(safe-area-inset-bottom))}.prologue-rule{right:20px;bottom:calc(23px + env(safe-area-inset-bottom))}.made-credit{min-height:62svh}}
-@media(prefers-reduced-motion:reduce){.prologue-line,.made-credit-label .credit-char{opacity:1!important;transform:none!important;will-change:auto}}
 
 /* PARALLAX crosshair — direct pointer response, with the original interaction states. */
 @media (pointer:fine) and (hover:hover){
@@ -714,14 +695,6 @@ body{--black:#000;--panel:#000;color:#ededed}
 </style>
 </head>
 <body>
-<section class="prologue" id="prologue" aria-label="Prologue">
- <p class="prologue-copy" id="prologue-copy">
-  <span class="prologue-line">Before the image,</span>
-  <span class="prologue-line">there is darkness.</span>
-  <span class="prologue-line">Then, light.</span>
- </p>
- <span class="prologue-index">SABLE / PROLOGUE</span><span class="prologue-rule" aria-hidden="true"></span>
-</section>
 <section id="reel-track" aria-label="SABLE interactive visual field guide">
  <main id="experience" aria-label="An interactive photographic study of light, form and perception">
   <canvas id="render"></canvas>
@@ -788,9 +761,6 @@ body{--black:#000;--panel:#000;color:#ededed}
   </div>
  </section>
 </section>
-<section class="made-credit" id="made-credit" aria-label="Site credit">
- <p class="made-credit-label" id="made-credit-label" aria-label="Made by Raman Singh"></p>
-</section>
 <script type="module">
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
 import { gsap } from "https://cdn.jsdelivr.net/npm/gsap@3.14.2/+esm";
@@ -807,40 +777,6 @@ if (!siteReducedMotion) {
  gsap.ticker.lagSmoothing(0);
  window.sableLenis = siteLenis;
 }
-
-/* Pinned prologue: reveal, hold, then clear the frame for the visual reel. */
-(()=>{
- const section=document.querySelector("#prologue");
- const lines=gsap.utils.toArray("#prologue-copy .prologue-line");
- if(!section||!lines.length)return;
- if(siteReducedMotion){gsap.set(lines,{autoAlpha:1,y:0,clearProps:"all"});return;}
- gsap.set(lines,{autoAlpha:0,y:12,force3D:true});
- const tl=gsap.timeline({
-  defaults:{overwrite:"auto"},
-  scrollTrigger:{
-   trigger:section,start:"top top",end:"+=145%",pin:true,pinSpacing:true,
-   scrub:1.15,anticipatePin:1,invalidateOnRefresh:true
-  }
- });
- tl.to(lines,{autoAlpha:1,y:0,duration:.55,stagger:.11,ease:"none"})
-   .to({}, {duration:.95})
-   .to("#prologue-copy",{autoAlpha:0,y:-8,duration:.28,ease:"none"});
-})();
-
-/* Type-on closing credit, triggered as the final section enters view. */
-(()=>{
- const label=document.querySelector("#made-credit-label");
- if(!label)return;
- const phrase="MADE BY RAMAN SINGH";
- if(siteReducedMotion){label.textContent=phrase;return;}
- label.innerHTML=[...phrase].map(ch=>ch===" "?
-  '<span class="credit-space" aria-hidden="true"> </span>':
-  '<span class="credit-char" aria-hidden="true">'+ch+'</span>').join("");
- const chars=gsap.utils.toArray("#made-credit-label .credit-char");
- gsap.to(chars,{autoAlpha:1,y:0,duration:.1,stagger:.045,ease:"none",
-  scrollTrigger:{trigger:"#made-credit",start:"top 82%",end:"top 32%",scrub:.9,invalidateOnRefresh:true}
- });
-})();
 
 const chapters=[
  {k:"01 / THE HUMAN FORM",t:"A face<br>in shadow.",d:"Look at the edge where light gives way to shadow. Notice how little of a face is needed to suggest a whole person."},
@@ -864,37 +800,25 @@ function applyReelTheme(theme){
  if(renderer&&scene&&camera)renderer.render(scene,camera);
 }
 window.sableReelTheme=applyReelTheme;
-function mountHeroTitle(markup,animate=true){
- const title=$("#chapter-title");
- title.innerHTML=markup.split("<br>").map(line=>'<span class="hero-title-line"><span>'+line+'</span></span>').join("");
- const inner=gsap.utils.toArray("#chapter-title .hero-title-line > span");
- if(!animate||reducedMotion){gsap.set(inner,{yPercent:0});return;}
- gsap.killTweensOf(inner);
- gsap.fromTo(inner,{yPercent:112},{yPercent:0,duration:1.28,stagger:.14,ease:"power3.out",overwrite:true});
-}
-mountHeroTitle(chapters[0].t,false);
 function setChapter(index){
  index=((index%4)+4)%4;
  if(index===active)return;
  active=index;
  const c=chapters[index];
- $("#kicker").textContent=c.k;
- $("#chapter-description").textContent=c.d;
- mountHeroTitle(c.t,true);
- if(!reducedMotion){
-  gsap.fromTo("#kicker",{y:9},{y:0,duration:.72,ease:"power2.out",overwrite:true});
-  gsap.fromTo("#chapter-description",{y:13},{y:0,duration:.82,delay:.08,ease:"power2.out",overwrite:true});
- }
+ copy.classList.add("changing");
+ window.setTimeout(()=>{
+  $("#kicker").textContent=c.k;
+  $("#chapter-title").innerHTML=c.t;
+  $("#chapter-description").textContent=c.d;
+  copy.classList.remove("changing");
+ },120);
  $("#chapter-number").textContent=String(index+1).padStart(2,"0");
 }
-/* Hero-only identity handoff: the SABLE mark contracts into its corner position,
-   then the headline takes over. The mark is not animated outside #experience. */
+/* Hero-only SABLE logo handoff. The logo alone contracts into its corner;
+   hero copy remains in its original, static presentation. */
 (()=>{
  const hero=$("#experience"),brand=hero?.querySelector(".brand");
- if(!hero||!brand)return;
- if(reducedMotion)return;
- const titleLines=gsap.utils.toArray("#chapter-title .hero-title-line > span");
- const kicker=$("#kicker"),description=$("#chapter-description");
+ if(!hero||!brand||reducedMotion)return;
  let handoffStarted=false;
  const placeLogo=()=>{
   const heroRect=hero.getBoundingClientRect();
@@ -904,17 +828,11 @@ function setChapter(index){
   gsap.set(brand,{x,y,scale:3.65,transformOrigin:"center center",force3D:true});
  };
  placeLogo();
- gsap.set(titleLines,{yPercent:112});
- gsap.set([kicker,description],{y:14});
  ScrollTrigger.create({
   trigger:hero,start:"top 86%",once:true,invalidateOnRefresh:true,
   onEnter:()=>{
    handoffStarted=true;
-   const tl=gsap.timeline({defaults:{overwrite:"auto"}});
-   tl.to(brand,{x:0,y:0,scale:1,duration:1.65,ease:"power3.inOut",force3D:true})
-     .to(titleLines,{yPercent:0,duration:1.35,stagger:.15,ease:"power3.out"},">+.12")
-     .to(kicker,{y:0,duration:.78,ease:"power2.out"},">-.72")
-     .to(description,{y:0,duration:.9,ease:"power2.out"},"<+.12");
+   gsap.to(brand,{x:0,y:0,scale:1,duration:1.65,ease:"power3.inOut",force3D:true,overwrite:true});
   }
  });
  window.addEventListener("resize",()=>{
@@ -923,7 +841,6 @@ function setChapter(index){
   if(!handoffStarted)placeLogo();
  });
 })();
-
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function updateScroll(){
  const rect=track.getBoundingClientRect();
