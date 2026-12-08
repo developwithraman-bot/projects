@@ -71,3 +71,31 @@ Portrait image focal points are set per supplied photo so desktop hero and edito
 5. The customer submits the brief and optional reference photos directly to the site. The team reviews the record in Studio Desk and contacts the customer to confirm feasibility, price, fitting and timeline. WhatsApp remains available through the separate **Chat with us** control.
 
 The shortlist is stored in the visitor's browser using local storage. It is not synced across devices.
+
+## Production backend configuration
+
+The live Worker uses these Cloudflare bindings:
+
+- `ASSETS` — the static asset manifest for the website.
+- `DB` — the `ornate-enquiries` D1 database.
+
+The following values must be configured as **Worker Secrets** in Cloudflare. They must never be committed to this repository:
+
+- `ADMIN_PASSWORD` — the Studio Desk sign-in password.
+- `ADMIN_SESSION_SECRET` — a cryptographically random session-signing secret of at least 32 characters.
+
+The live Worker currently has both secrets configured. When creating another environment or recreating the Worker, provision both secrets before enabling Studio Desk sign-in.
+
+### API surface
+
+- `GET /api/health` — service and D1 connectivity check.
+- `POST /api/enquiries` — persist a custom-order or appointment enquiry, including optional reference images for custom orders.
+- `POST /api/admin/session` — exchange the Studio Desk password for a short-lived bearer session.
+- `GET /api/admin/enquiries` — list and filter enquiries; requires an authenticated session.
+- `PATCH /api/admin/enquiries/:id` — update follow-up status and internal note; requires an authenticated session.
+- `GET /api/admin/enquiries/:id/attachments` and `GET /api/admin/attachments/:id` — list and retrieve private reference images; require an authenticated session.
+
+The Worker validates enquiry fields and image signatures, enforces per-IP request limits, applies idempotency keys, and stores reference images as private D1 blobs. Reference uploads are limited to three JPG, PNG or WebP images, up to 600 KB each. The Studio Desk is private at the API layer; hiding or indexing controls on its HTML page are not treated as authentication.
+
+This is an enquiry-led backend, not a payment or inventory system. A submitted request is not a confirmed order, quotation, paid checkout or reserved appointment.
+
