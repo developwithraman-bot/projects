@@ -79,6 +79,15 @@ assert.match(scriptTags[0][2], /renderer\.initTexture\?\.\(texture\)/, "Runway t
 assert.match(scriptTags[0][2], /Lock the complete lighting topology before artwork materials are compiled/, "Gallery lighting topology must be stable before shader compilation");
 assert.match(scriptTags[0][2], /else\{active=false;impulse=0;velocity\.set\(0,0\);host\.classList\.remove\("lens-active"\);stop\(\);\}/, "Optical warp must stop residual interaction rendering after leaving view");
 assert.match(scriptTags[0][2], /visibilityObserver\.observe\(host\)/, "Material rendering must use strict viewport visibility");
+assert.match(scriptTags[0][2], /experience\.clientWidth\),h=Math\.max\(1,experience\.clientHeight\)/, "Hero camera must size to the actual mobile visual stage");
+assert.match(scriptTags[0][2], /new ResizeObserver\(refresh\)/, "Responsive containers must trigger coalesced renderer resizes");
+assert.match(scriptTags[0][2], /window\.visualViewport\?\.addEventListener\("resize",refresh/, "Mobile browser chrome changes must refresh viewport-dependent scenes");
+assert.match(scriptTags[0][2], /window\.addEventListener\("orientationchange",refresh/, "Device rotation must refresh all scene cameras and scroll triggers");
+assert.match(scriptTags[0][2], /canvas\.addEventListener\("webglcontextlost"/, "Hero and gallery canvases must stop safely on WebGL context loss");
+assert.match(scriptTags[0][2], /materialCanvas\.addEventListener\("webglcontextlost"/, "Optical study must recover from mobile GPU context loss");
+assert.match(scriptTags[0][2], /stage\.addEventListener\("pointercancel"/, "Touch cancellation must clear ending particle interaction state");
+assert.match(html, /sable-mobile-landscape/, "Short landscape phones must use viewport-sized gallery sections");
+assert.match(html, /min-height:100dvh/, "Landscape gallery must not overflow short mobile viewports");
 assert.match(worker, /s-maxage=604800/, "Media responses should retain edge caching");
 assert.match(html, /id="gallery-intro-title"/, "Gallery introduction title must have a stable target");
 assert.match(html, /id="gallery-intro-particles"/, "Gallery introduction needs its own particle canvas");
