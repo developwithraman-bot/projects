@@ -1,43 +1,49 @@
-const ROUTES={
- "/":"/index.html",
- "/collections":"/collections/index.html",
- "/collections/":"/collections/index.html",
- "/bespoke":"/bespoke/index.html",
- "/bespoke/":"/bespoke/index.html",
- "/story":"/story/index.html",
- "/story/":"/story/index.html",
- "/visit":"/visit/index.html",
- "/visit/":"/visit/index.html",
- "/size-guide":"/size-guide/index.html",
- "/size-guide/":"/size-guide/index.html",
- "/faq":"/faq/index.html",
- "/faq/":"/faq/index.html"
-};
-const ALLOWED=/^\/(index\.html|site\.css|site\.js|favicon\.svg|robots\.txt|sitemap\.xml|(collections|bespoke|story|visit|size-guide|faq)\/index\.html|assets\/[a-zA-Z0-9._/-]+)$/;
-export default {
- async fetch(request,env){
-  const incoming=new URL(request.url);
-  if(request.method!=="GET"&&request.method!=="HEAD"){
-   return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});
-  }
-  let path;
-  try{path=decodeURIComponent(incoming.pathname)}catch{return new Response("Bad request",{status:400})}
-  path=ROUTES[path]||path;
-  if(path.includes("..")||path.includes("\\")||path.startsWith("//")||!ALLOWED.test(path)){
-   return new Response("Not found",{status:404,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});
-  }
-  const assetURL=new URL(incoming);
-  assetURL.pathname=path;
-  const assetRequest=new Request(assetURL,request);
-  const response=await env.ASSETS.fetch(assetRequest);
-  const headers=new Headers(response.headers);
-  headers.set("X-Content-Type-Options","nosniff");
-  headers.set("Referrer-Policy","strict-origin-when-cross-origin");
-  headers.set("X-Frame-Options","SAMEORIGIN");
-  headers.set("Permissions-Policy","camera=(), microphone=(), geolocation=()");
-  if(path.endsWith(".html"))headers.set("Cache-Control","public, max-age=60, s-maxage=300");
-  else if(path.endsWith(".css")||path.endsWith(".js"))headers.set("Cache-Control","public, max-age=600, s-maxage=3600");
-  else headers.set("Cache-Control","public, max-age=3600, s-maxage=86400");
-  return new Response(request.method==="HEAD"?null:response.body,{status:response.status,statusText:response.statusText,headers});
- }
-};
+const ROUTES={"/":"/index.html","/collections":"/collections/index.html","/collections/":"/collections/index.html","/bespoke":"/bespoke/index.html","/bespoke/":"/bespoke/index.html","/story":"/story/index.html","/story/":"/story/index.html","/visit":"/visit/index.html","/visit/":"/visit/index.html","/size-guide":"/size-guide/index.html","/size-guide/":"/size-guide/index.html","/faq":"/faq/index.html","/faq/":"/faq/index.html","/studio-desk":"/studio-desk/index.html","/studio-desk/":"/studio-desk/index.html"};
+const ALLOWED=/^\/(index\.html|site\.css|site\.js|favicon\.svg|robots\.txt|sitemap\.xml|(collections|bespoke|story|visit|size-guide|faq|studio-desk)\/index\.html|assets\/[a-zA-Z0-9._/-]+)$/;
+const STATUSES=new Set(["new","reviewing","awaiting_customer","quoted","confirmed","completed","cancelled"]);
+const MIME=new Set(["image/jpeg","image/png","image/webp"]),MAX_FILE=600*1024,MAX_BODY=2300000,enc=new TextEncoder();
+const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
+const clean=(v,n=500)=>typeof v==="string"?v.trim().slice(0,n):"";
+const originOK=req=>{const o=req.headers.get("Origin");if(!o)return true;try{return new URL(o).origin===new URL(req.url).origin}catch{return false}};
+const safeName=n=>(clean(n,120).split(/[\\/]/).pop()||"reference").replace(/[^a-zA-Z0-9._-]/g,"_").slice(0,100);
+function b64u(bytes){let s="";for(const b of bytes)s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,"")}
+function fromB64u(s){const b=atob(s.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-s.length%4)%4));return Uint8Array.from(b,c=>c.charCodeAt(0))}
+const hmac=(secret,usage)=>crypto.subtle.importKey("raw",enc.encode(secret),{name:"HMAC",hash:"SHA-256"},false,usage);
+async function sessionToken(secret){const now=Math.floor(Date.now()/1000),body=b64u(enc.encode(JSON.stringify({sub:"ornate-studio",exp:now+43200}))),base="v1."+body,sig=new Uint8Array(await crypto.subtle.sign("HMAC",await hmac(secret,["sign"]),enc.encode(base)));return base+"."+b64u(sig)}
+async function sessionValid(req,secret){const h=req.headers.get("Authorization")||"";if(!h.startsWith("Bearer "))return false;const p=h.slice(7).split(".");if(p.length!==3||p[0]!=="v1")return false;try{const base=p[0]+"."+p[1],ok=await crypto.subtle.verify("HMAC",await hmac(secret,["verify"]),fromB64u(p[2]),enc.encode(base));if(!ok)return false;const data=JSON.parse(new TextDecoder().decode(fromB64u(p[1])));return data.sub==="ornate-studio"&&data.exp>Math.floor(Date.now()/1000)}catch{return false}}
+async function secretEqual(a,b){const [x,y]=await Promise.all([crypto.subtle.digest("SHA-256",enc.encode(a)),crypto.subtle.digest("SHA-256",enc.encode(b))]);const A=new Uint8Array(x),B=new Uint8Array(y);let d=0;for(let i=0;i<A.length;i++)d|=A[i]^B[i];return d===0}
+async function imageValid(file){const b=new Uint8Array(await file.slice(0,16).arrayBuffer());if(file.type==="image/jpeg")return b[0]===255&&b[1]===216&&b[2]===255;if(file.type==="image/png")return b.slice(0,8).join(",")==="137,80,78,71,13,10,26,10";if(file.type==="image/webp")return String.fromCharCode(...b.slice(0,4))==="RIFF"&&String.fromCharCode(...b.slice(8,12))==="WEBP";return false}
+function safeFields(v){if(!v||typeof v!=="object"||Array.isArray(v))return{};const out={};for(const [k,x] of Object.entries(v).slice(0,100)){const key=clean(k,80);if(!key||key==="company_website")continue;if(Array.isArray(x))out[key]=x.slice(0,20).map(a=>clean(String(a),300)).filter(Boolean);else if(["string","number","boolean"].includes(typeof x))out[key]=clean(String(x),1200)}return out}
+async function adminApi(req,env,url){
+ if(url.pathname==="/api/admin/session"&&req.method==="POST"){if(!originOK(req))return json({error:"Origin not allowed."},403);let body;try{body=await req.json()}catch{return json({error:"Invalid request."},400)}const pass=clean(body.password,200);if(!pass||!env.ADMIN_PASSWORD||!env.ADMIN_SESSION_SECRET||!await secretEqual(pass,env.ADMIN_PASSWORD))return json({error:"The studio password is not correct."},401);return json({ok:true,token:await sessionToken(env.ADMIN_SESSION_SECRET),expires_in:43200})}
+ if(!await sessionValid(req,env.ADMIN_SESSION_SECRET||""))return json({error:"Studio sign-in required."},401);
+ if(url.pathname==="/api/admin/enquiries"&&req.method==="GET"){const status=clean(url.searchParams.get("status"),32),limit=Math.max(1,Math.min(150,Number(url.searchParams.get("limit"))||100));let result;if(status&&STATUSES.has(status))result=await env.DB.prepare("SELECT e.*, (SELECT COUNT(*) FROM enquiry_attachments a WHERE a.enquiry_id=e.id) AS attachment_count FROM enquiries e WHERE e.status=? ORDER BY e.created_at DESC LIMIT ?").bind(status,limit).all();else result=await env.DB.prepare("SELECT e.*, (SELECT COUNT(*) FROM enquiry_attachments a WHERE a.enquiry_id=e.id) AS attachment_count FROM enquiries e ORDER BY e.created_at DESC LIMIT ?").bind(limit).all();return json({ok:true,enquiries:(result.results||[]).map(r=>{let payload={};try{payload=JSON.parse(r.payload_json||"{}")}catch{}return{...r,payload}})})}
+ const list=url.pathname.match(/^\/api\/admin\/enquiries\/([0-9a-f-]{36})\/attachments$/i);if(list&&req.method==="GET"){const rows=await env.DB.prepare("SELECT id,file_name,content_type,byte_size FROM enquiry_attachments WHERE enquiry_id=? ORDER BY created_at").bind(list[1]).all();return json({ok:true,attachments:rows.results||[]})}
+ const update=url.pathname.match(/^\/api\/admin\/enquiries\/([0-9a-f-]{36})$/i);if(update&&req.method==="PATCH"){if(!originOK(req))return json({error:"Origin not allowed."},403);let body;try{body=await req.json()}catch{return json({error:"Invalid request."},400)}const status=clean(body.status,32),note=clean(body.internal_note,2000);if(!STATUSES.has(status))return json({error:"Choose a valid enquiry status."},400);const row=await env.DB.prepare("UPDATE enquiries SET status=?,internal_note=?,updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=? RETURNING id,reference_code,status,updated_at").bind(status,note,update[1]).first();if(!row)return json({error:"Enquiry not found."},404);return json({ok:true,enquiry:row})}
+ const file=url.pathname.match(/^\/api\/admin\/attachments\/([0-9a-f-]{36})$/i);if(file&&req.method==="GET"){const row=await env.DB.prepare("SELECT file_name,content_type,byte_size,file_data FROM enquiry_attachments WHERE id=?").bind(file[1]).first();if(!row)return json({error:"Attachment not found."},404);const blob=row.file_data instanceof ArrayBuffer?row.file_data:new Uint8Array(row.file_data).buffer;return new Response(blob,{headers:{"Content-Type":row.content_type,"Content-Length":String(row.byte_size),"Content-Disposition":'inline; filename="'+safeName(row.file_name)+'"',"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer"}})}
+ return json({error:"Not found."},404)
+}
+async function createEnquiry(req,env){
+ if(!originOK(req))return json({error:"Origin not allowed."},403);
+ if(Number(req.headers.get("Content-Length")||0)>MAX_BODY)return json({error:"The enquiry is too large. Reduce the reference photos and try again."},413);
+ let payload={},files=[];try{if((req.headers.get("Content-Type")||"").includes("multipart/form-data")){const fd=await req.formData(),raw=fd.get("payload");if(typeof raw!=="string")return json({error:"Enquiry details are missing."},400);payload=JSON.parse(raw);files=fd.getAll("references").filter(f=>f&&typeof f.arrayBuffer==="function"&&f.size>0)}else payload=await req.json()}catch{return json({error:"We could not read this enquiry. Check the form and try again."},400)}
+ if(!payload||typeof payload!=="object"||!payload.fields||typeof payload.fields!=="object")return json({error:"Enquiry details are incomplete."},400);
+ if(clean(payload.fields.company_website,200))return json({error:"Invalid enquiry."},400);
+ const fields=safeFields(payload.fields),started=Number(payload.started_at||0);if(started&&Date.now()-started<900)return json({error:"Please take a moment to review your request and try again."},400);
+ const name=clean(fields["customer name"]||fields.name,120),phone=clean(fields["WhatsApp number"]||fields["whatsapp number"]||fields.phone,40),email=clean(fields.email,180);
+ if(name.length<2||phone.replace(/\D/g,"").length<7)return json({error:"Please add your name and a valid WhatsApp number."},400);
+ const kind=payload.kind==="appointment"?"appointment":"custom_order",garment=kind==="appointment"?"Appointment / consultation":clean(fields.garment,120);if(!garment)return json({error:"Please choose the garment or service."},400);
+ if(files.length>MAX_FILES)return json({error:"Attach no more than three reference photos."},400);
+ let total=0;for(const f of files){total+=f.size;if(f.size>MAX_FILE||!MIME.has(f.type)||!await imageValid(f))return json({error:"Reference photos must be JPG, PNG or WebP, no larger than 600 KB each."},400)}if(total>1650000)return json({error:"Keep all reference photos under 1.65 MB in total."},413);
+ const ip=req.headers.get("CF-Connecting-IP")||"unknown",ipDigest=await crypto.subtle.digest("SHA-256",enc.encode(ip+"|"+(env.ADMIN_SESSION_SECRET||"ornate-api"))),ipHash=Array.from(new Uint8Array(ipDigest),b=>b.toString(16).padStart(2,"0")).join(""),windowStart=Math.floor(Date.now()/3600000);
+ const limit=await env.DB.prepare("INSERT INTO api_rate_limits(key_hash,window_start,hit_count) VALUES(?,?,1) ON CONFLICT(key_hash) DO UPDATE SET window_start=CASE WHEN excluded.window_start>api_rate_limits.window_start THEN excluded.window_start ELSE api_rate_limits.window_start END,hit_count=CASE WHEN excluded.window_start>api_rate_limits.window_start THEN 1 ELSE api_rate_limits.hit_count+1 END RETURNING hit_count").bind(ipHash,windowStart).first();if(limit&&Number(limit.hit_count)>5)return json({error:"Too many requests from this connection. Please contact the studio directly on WhatsApp."},429);
+ const idem=clean(payload.idempotency_key,80);if(idem){const found=await env.DB.prepare("SELECT id,reference_code FROM enquiries WHERE idempotency_key=?").bind(idem).first();if(found){const n=await env.DB.prepare("SELECT COUNT(*) AS count FROM enquiry_attachments WHERE enquiry_id=?").bind(found.id).first();return json({ok:true,id:found.id,reference:found.reference_code,attachments:Number(n?.count||0),duplicate:true})}}
+ const id=crypto.randomUUID(),reference="ORN-"+new Date().getFullYear()+"-"+id.slice(0,6).toUpperCase();
+ const occasion=clean(fields.occasion||fields["consultation type"],120),required=clean(fields["required by"]||fields["preferred date"],40),delivery=clean(fields["delivery preference"]||fields["preferred time (IST)"],140),location=clean(fields["city or delivery location"]||fields["time zone"]||fields["time zone (for video calls)"],180),data=JSON.stringify({kind,fields,saved_looks:Array.isArray(payload.saved_looks)?payload.saved_looks.slice(0,12):[],submitted_at:new Date().toISOString()});
+ const statements=[env.DB.prepare("INSERT INTO enquiries(id,reference_code,customer_name,customer_phone,customer_email,garment,occasion,required_by,delivery_method,location,payload_json,idempotency_key) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)").bind(id,reference,name,phone,email,garment,occasion,required,delivery,location,data,idem||null)];
+ for(const f of files){const fileId=crypto.randomUUID(),buffer=await f.arrayBuffer();statements.push(env.DB.prepare("INSERT INTO enquiry_attachments(id,enquiry_id,file_name,content_type,byte_size,file_data) VALUES(?,?,?,?,?,?)").bind(fileId,id,safeName(f.name),f.type,f.size,buffer))}
+ try{await env.DB.batch(statements)}catch(e){console.error("Enquiry persistence failed",e?.message||e);return json({error:"The studio could not save your enquiry just now. Please try again or contact us directly."},503)}
+ return json({ok:true,id,reference,attachments:files.length},201)
+}
+async function api(req,env,url){if(url.pathname==="/api/health"&&req.method==="GET"){try{await env.DB.prepare("SELECT 1 AS ok").first();return json({ok:true,service:"ornate-enquiries",database:"connected"})}catch{return json({ok:false,service:"ornate-enquiries",database:"unavailable"},503)}}if(url.pathname.startsWith("/api/admin/"))return adminApi(req,env,url);if(url.pathname==="/api/enquiries"&&req.method==="POST")return createEnquiry(req,env);return json({error:"Not found."},404)}
+export default{async fetch(req,env){const url=new URL(req.url);if(url.pathname.startsWith("/api/")){try{return await api(req,env,url)}catch(e){console.error("Ornate API error",e?.message||e);return json({error:"The service is temporarily unavailable. Please try again."},503)}}if(req.method!=="GET"&&req.method!=="HEAD")return new Response("Method not allowed",{status:405,headers:{"Allow":"GET, HEAD"}});let path;try{path=decodeURIComponent(url.pathname)}catch{return new Response("Bad request",{status:400})}path=ROUTES[path]||path;if(path.includes("..")||path.includes("\\")||path.startsWith("//")||!ALLOWED.test(path))return new Response("Not found",{status:404,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});const assetURL=new URL(url);assetURL.pathname=path;const response=await env.ASSETS.fetch(new Request(assetURL,req));const headers=new Headers(response.headers);headers.set("X-Content-Type-Options","nosniff");headers.set("Referrer-Policy","strict-origin-when-cross-origin");headers.set("X-Frame-Options","SAMEORIGIN");headers.set("Permissions-Policy","camera=(), microphone=(), geolocation=()");if(path.endsWith(".html"))headers.set("Cache-Control","public, max-age=60, s-maxage=300");else if(path.endsWith(".css")||path.endsWith(".js"))headers.set("Cache-Control","public, max-age=600, s-maxage=3600");else headers.set("Cache-Control","public, max-age=3600, s-maxage=86400");return new Response(req.method==="HEAD"?null:response.body,{status:response.status,statusText:response.statusText,headers})}};
