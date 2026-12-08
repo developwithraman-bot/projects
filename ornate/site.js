@@ -370,9 +370,9 @@
         const data=await response.json();
         if(!response.ok||!data.ok)throw new Error(data.error||"The studio could not save your request.");
         showFormStatus(form,"Your appointment request is saved. Reference "+data.reference+". The studio can review it in the private inbox.","success");
-        if(submit)submit.textContent="Request saved ✓";
+        if(submit){submit.disabled=true;submit.textContent="Request saved ✓"}
       }catch(error){
-        showFormStatus(form,error.message||"Could not save your request. Please try again or contact us on WhatsApp.","error");
+        showFormStatus(form,error.message||"Could not save your request. Please try again or use Chat with us.","error");
         if(submit){submit.disabled=false;submit.textContent=original}
       }
     });
