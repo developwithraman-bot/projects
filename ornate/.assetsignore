@@ -1,0 +1,15 @@
+# Worker source and project documentation are not public website assets
+worker.js
+wrangler.toml
+README.md
+.assetsignore
+
+# Git and editor metadata
+.git
+.gitignore
+.DS_Store
+Thumbs.db
+
+# Folder guide files are not website content
+assets/**/README.md
+assets/README.md

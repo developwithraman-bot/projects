@@ -2,3 +2,13 @@ name = "ornate"
 main = "worker.js"
 compatibility_date = "2026-12-08"
 workers_dev = true
+
+[assets]
+directory = "."
+binding = "ASSETS"
+html_handling = "none"
+not_found_handling = "404"
+run_worker_first = true
+
+[observability]
+enabled = true
