@@ -389,7 +389,7 @@ function setChapter(index){
  $("#chapter-number").textContent=String(index+1).padStart(2,"0");
  const previous=Array.from(title.querySelectorAll(".hero-title-line > span"));
  chapterTween=gsap.timeline({onComplete:()=>{chapterTween=null;}});
- chapterTween.to([kicker,previous,description],{autoAlpha:0,y:-12,duration:.16,stagger:.018,ease:"power2.in",overwrite:true})
+ chapterTween.to([kicker,...previous,description],{autoAlpha:0,y:-12,duration:.16,stagger:.018,ease:"power2.in",overwrite:true})
   .add(()=>{kicker.textContent=c.k;formatHeroHeading(c.t);description.textContent=c.d;})
   .fromTo(kicker,{y:14,autoAlpha:0},{y:0,autoAlpha:1,duration:.34,ease:"power3.out",clearProps:"transform"})
   .fromTo(title.querySelectorAll(".hero-title-line > span"),{yPercent:112,autoAlpha:0},{yPercent:0,autoAlpha:1,duration:.52,stagger:.075,ease:"power4.out",clearProps:"transform"}, "<.035")
@@ -541,10 +541,10 @@ function setupHeroIdentityScroll(){
   x:Math.round((experience.clientWidth-(markSize+brandGap+wordLargeWidth))*.5-brand.offsetLeft),
   y:Math.round(experience.clientHeight*.5-brand.offsetTop-markSize*.5)
  });
- gsap.set(brand,{x:()=>logoOrigin().x,y:()=>logoOrigin().y,force3D:false,transformOrigin:"0 0",autoAlpha:1});
  gsap.set(symbol,{width:markSize,height:markSize,flex:"0 0 auto"});
  gsap.set(brand,{gap:brandGap});
  gsap.set(word,{fontSize:wordSize,letterSpacing:".28em",textShadow:"0 0 0 transparent"});
+ gsap.set(brand,{x:()=>logoOrigin().x,y:()=>logoOrigin().y,force3D:false,transformOrigin:"0 0",autoAlpha:1});
  gsap.set([kicker,description,number,indexLine,total,renderState,cueReveal,cueExplore],{autoAlpha:0});
  gsap.set(titleLines,{yPercent:112,autoAlpha:0,force3D:false});
  gsap.set(imagery,{transformPerspective:1200,transformOrigin:"50% 50%",clipPath:"inset(48% 48% 48% 48% round 1px)",rotationX:-7,scale:.985,autoAlpha:0,force3D:false});
