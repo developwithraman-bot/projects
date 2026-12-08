@@ -14,4 +14,13 @@ form.append("worker.js", new Blob([script], { type: "application/javascript+modu
 const response = await fetch("https://api.cloudflare.com/client/v4/accounts/" + accountId + "/workers/scripts/foxglobal", { method: "PUT", headers: { Authorization: "Bearer " + token }, body: form });
 const result = await response.json();
 if (!response.ok || !result.success) throw new Error("Cloudflare deploy failed: " + JSON.stringify(result.errors || result));
-console.log("Deployed https://foxglobal.ramans.workers.dev");
+const routeResponse = await fetch("https://api.cloudflare.com/client/v4/accounts/" + accountId + "/workers/scripts/foxglobal/subdomain", {
+  method: "POST",
+  headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+  body: JSON.stringify({ enabled: true, previews_enabled: true })
+});
+const routeResult = await routeResponse.json();
+if (!routeResponse.ok || !routeResult.success || !routeResult.result?.enabled) {
+  throw new Error("Cloudflare workers.dev route could not be enabled: " + JSON.stringify(routeResult.errors || routeResult));
+}
+console.log("Deployed https://foxglobal.ramans.workers.dev (public workers.dev route enabled)");
