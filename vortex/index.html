@@ -521,7 +521,7 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
 </style>
 
 <style id="vortex-colour-system">
-:root{color-scheme:dark;--v-bg:#000000;--v-surface:#080808;--v-surface-2:#101010;--v-ink:#f2f0eb;--v-muted:rgba(242,240,235,.58);--v-line:rgba(242,240,235,.16);--v-accent:#c7f36b;--v-accent-2:#7891ff;--v-accent-3:#ff705f;--v-accent-4:#b99cff;--v-accent-soft:rgba(199,243,107,.12);--v-shadow:rgba(0,0,0,.72);--v-gallery:#000000}
+:root{color-scheme:dark;--v-bg:#000000;--v-surface:#080808;--v-surface-2:#101010;--v-ink:#e8e5df;--v-muted:rgba(220,216,207,.62);--v-line:rgba(220,216,207,.14);--v-accent:#aeb8a0;--v-accent-2:#8a8fa0;--v-accent-3:#a8877a;--v-accent-4:#a18b95;--v-accent-soft:rgba(174,184,160,.12);--v-shadow:rgba(0,0,0,.72);--v-gallery:#000000}
 html,body{background:#000!important;color:var(--v-ink)!important}
 body{transition:color .35s}
 #reel-track,#experience,.after-reel,.field-lab,#warp-text,.portal,.portal-stage,.gallery-ending,.gallery-ending-stage{background-color:#000!important;color:var(--v-ink)!important}
@@ -563,8 +563,8 @@ body{transition:color .35s}
 #portal .gallery-detail::before{background:radial-gradient(ellipse,rgba(8,8,8,.84),transparent 82%)!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important}
 #portal .gallery-detail-close{color:var(--v-accent)!important;border-color:var(--v-line)!important}
 .gallery-ending{background:#000!important;color:var(--v-ink)!important}
-.gallery-ending-stage{background:radial-gradient(ellipse at 50% 50%,rgba(120,145,255,.09),#000 62%)!important}
-.gallery-ending-stage:before{background:radial-gradient(ellipse at 50% 48%,rgba(199,243,107,.1),transparent 38%),radial-gradient(ellipse at 50% 55%,rgba(255,112,95,.08),transparent 66%)!important}
+.gallery-ending-stage{background:radial-gradient(ellipse at 50% 50%,rgba(138,143,160,.07),#000 62%)!important}
+.gallery-ending-stage:before{background:radial-gradient(ellipse at 50% 48%,rgba(174,184,160,.08),transparent 38%),radial-gradient(ellipse at 50% 55%,rgba(168,135,122,.06),transparent 66%)!important}
 .gallery-ending-side,.gallery-ending-side h2{color:var(--v-ink)!important}
 .gallery-ending-side>span,.gallery-ending-meta{color:var(--v-muted)!important}
 .gallery-ending-side h2{text-shadow:0 8px 28px var(--v-shadow)!important}
@@ -787,7 +787,7 @@ function setChapter(index){
  index=((index%4)+4)%4;
  if(index===active)return;
  active=index;
- const vortexAccents=["#c7f36b","#7891ff","#ff705f","#b99cff"];
+ const vortexAccents=["#aeb8a0","#8a8fa0","#a8877a","#a18b95"];
  document.documentElement.style.setProperty("--v-accent",vortexAccents[index]);
  const c=chapters[index],kicker=$("#kicker"),title=$("#chapter-title"),description=$("#chapter-description");
  if(chapterTween)chapterTween.kill();
@@ -943,11 +943,11 @@ function showFallback(error){
 function init(){
  try{
   renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile,alpha:false,powerPreference:"low-power"});
-  renderer.setClearColor(0x11111d,1);
+  renderer.setClearColor(0x000000,1);
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?.9:1.25));
-  scene=new THREE.Scene();scene.background=new THREE.Color(0x11111d);
+  scene=new THREE.Scene();scene.background=new THREE.Color(0x000000);
   camera=new THREE.PerspectiveCamera(mobile?42:38,innerWidth/innerHeight,.1,40);
   camera.position.set(0,0,mobile?8.0:7.35);camera.lookAt(0,0,0);
   const loader=new THREE.TextureLoader();
@@ -973,7 +973,7 @@ function init(){
 }
 window.addEventListener("pointermove",event=>{if(reducedMotion||mobile)return;pointerX=(event.clientX/innerWidth-.5)*2;pointerY=(event.clientY/innerHeight-.5)*2;syncReelLoop();},{passive:true});
 window.addEventListener("pointerleave",()=>{pointerX=0;pointerY=0;syncReelLoop();},{passive:true});
-window.addEventListener("vortex-theme-change",()=>{const color=0x11111d,palette=["#c7f36b","#7891ff","#ff705f","#b99cff"];document.documentElement.style.setProperty("--v-accent",palette[active]||palette[0]);if(scene&&renderer){scene.background.set(color);renderer.setClearColor(color,1);if(reelVisible)syncReelLoop();}});
+window.addEventListener("vortex-theme-change",()=>{const color=0x000000,palette=["#aeb8a0","#8a8fa0","#a8877a","#a18b95"];document.documentElement.style.setProperty("--v-accent",palette[active]||palette[0]);if(scene&&renderer){scene.background.set(color);renderer.setClearColor(color,1);if(reelVisible)syncReelLoop();}});
 function scheduleScrollUpdate(){
  if(scrollUpdateRaf)return;
  scrollUpdateRaf=requestAnimationFrame(()=>{scrollUpdateRaf=0;updateScroll()});
@@ -1494,8 +1494,8 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
    renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;
    renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.72:1.0));
    renderer.setSize(Math.max(1,stage.clientWidth),Math.max(1,stage.clientHeight),false);
-   renderer.setClearColor(0x11111d,1);
-   scene=new THREE.Scene();scene.background=new THREE.Color(0x11111d);
+   renderer.setClearColor(0x000000,1);
+   scene=new THREE.Scene();scene.background=new THREE.Color(0x000000);
    camera=new THREE.PerspectiveCamera(coarse?86:46,stage.clientWidth/stage.clientHeight,.1,140);
    camera.position.set(0,0,-.2);camera.lookAt(0,0,-10);
    lookTarget.set(0,0,-10);
