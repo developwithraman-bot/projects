@@ -857,7 +857,7 @@ function setupHeroIdentityScroll(){
   x:Math.round((experience.clientWidth-(markSize+brandGap+wordLargeWidth))*.5-brand.offsetLeft),
   y:Math.round(experience.clientHeight*.5-brand.offsetTop-markSize*.5)
  });
- cueExplore.textContent="SCROLL TO TRANSFORM";
+ cueExplore.innerHTML='<span class="cue-index">01 / INTERACT</span><span class="cue-main">SCROLL <em>TO TRANSFORM</em></span><span class="cue-sub">CLICK A FRAME TO INSPECT</span>';
  gsap.set(symbol,{width:markSize,height:markSize,flex:"0 0 auto",filter:"none",transformOrigin:"50% 50%"});
  gsap.set(brand,{gap:brandGap});
  gsap.set(word,{fontSize:wordSize,letterSpacing:".34em",clipPath:"inset(0 100% 0 0)",textShadow:"none",filter:"none"});
