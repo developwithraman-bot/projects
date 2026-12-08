@@ -772,6 +772,7 @@ function coverTexture(texture){
  texture.generateMipmaps=true;
  texture.anisotropy=1;
  texture.needsUpdate=true;
+ return texture;
 }
 function resize(){
  if(!renderer)return;
@@ -803,7 +804,7 @@ function init(){
   camera.position.set(0,0,mobile?8.0:7.35);camera.lookAt(0,0,0);
   const loader=new THREE.TextureLoader();
   const load=paths.map(path=>new Promise((resolve,reject)=>loader.load(path,texture=>{
-   coverTexture(texture);
+   texture=coverTexture(texture);
    const material=new THREE.ShaderMaterial({
     uniforms:{uMap:{value:texture},uFocus:{value:0},uTime:{value:0}},
     vertexShader,fragmentShader,transparent:false,depthWrite:true,depthTest:true,side:THREE.DoubleSide
@@ -991,8 +992,8 @@ document.addEventListener("visibilitychange",syncReelLoop);
 
  function addSpot(side,z,power=1180){
 
-  const spot=new THREE.SpotLight(0xfff6ec,1,0,.72,.99,2);
-  spot.power=power;spot.userData.basePower=power;spot.distance=0;spot.decay=2;
+  const spot=new THREE.SpotLight(0xfff6ec,1,0,.88,.999,2);
+  spot.power=power*.72;spot.userData.basePower=power*.72;spot.distance=0;spot.decay=2;
   spot.penumbra=.99;
   spot.position.set(side*(pictureX-1.55),4.25,z+2.55);
   const target=new THREE.Object3D();target.position.set(side*pictureX,.08,z);
