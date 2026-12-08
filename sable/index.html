@@ -866,15 +866,14 @@ function setupHeroIdentityScroll(){
   if(path){path.style.strokeDasharray="none";path.style.strokeDashoffset="0";}
   return;
  }
- const openingScale=mobile?2.85:3.25;
  const logoOrigin=()=>({
-  x:Math.round((experience.clientWidth-brand.offsetWidth*openingScale)*.5-brand.offsetLeft),
-  y:Math.round((experience.clientHeight-brand.offsetHeight*openingScale)*.5-brand.offsetTop)
+  x:Math.round((experience.clientWidth-brand.offsetWidth)*.5-brand.offsetLeft),
+  y:Math.round((experience.clientHeight-brand.offsetHeight)*.5-brand.offsetTop)
  });
- /* Keep the lockup at its final dimensions; animate only compositor-friendly transforms. */
- gsap.set(brand,{gap:9,transformOrigin:"0% 0%",x:logoOrigin().x,y:logoOrigin().y,scale:openingScale,rotation:0,force3D:true,autoAlpha:1});
- gsap.set(symbol,{width:25,height:25,flex:"0 0 25px",scale:.84,autoAlpha:0,transformOrigin:"50% 50%",filter:"none"});
- gsap.set(word,{fontSize:parseFloat(getComputedStyle(word).fontSize)||11,letterSpacing:".24em",x:-14,scaleX:1,clipPath:"inset(0 100% 0 0)",autoAlpha:0,transformOrigin:"0% 50%",filter:"none",textShadow:"none"});
+ /* Reveal the complete SABLE lockup at its true size in the visual centre first. */
+ gsap.set(brand,{gap:9,transformOrigin:"0% 0%",x:logoOrigin().x,y:logoOrigin().y,scale:1,rotation:0,force3D:true,autoAlpha:1});
+ gsap.set(symbol,{width:25,height:25,flex:"0 0 25px",scale:.82,autoAlpha:0,transformOrigin:"50% 50%",filter:"none"});
+ gsap.set(word,{fontSize:parseFloat(getComputedStyle(word).fontSize)||11,letterSpacing:".24em",x:-18,scaleX:1,clipPath:"inset(0 100% 0 0)",autoAlpha:0,transformOrigin:"0% 50%",filter:"none",textShadow:"none"});
  gsap.set([kicker,title,description,number,indexLine,total,renderState,cueReveal,cueExplore],{autoAlpha:0});
  gsap.set(kicker,{y:10});
  gsap.set(titleLines,{yPercent:108,autoAlpha:0,force3D:true});
@@ -887,18 +886,16 @@ function setupHeroIdentityScroll(){
   path.style.strokeDashoffset=String(length);
  }
  const intro=gsap.timeline({delay:.2,defaults:{overwrite:"auto"}});
- intro.to(symbol,{scale:1.045,autoAlpha:1,duration:.72,ease:"back.out(1.35)"},0).to(symbol,{scale:1,duration:.32,ease:smoothEase},">-.08");
- if(path)intro.to(path,{strokeDashoffset:0,duration:1.24,ease:"power2.inOut"},.06);
- intro.to(word,{x:0,clipPath:"inset(0 0% 0 0)",autoAlpha:1,duration:1.02,ease:smoothEase,clearProps:"clipPath"},.58);
- /* The lockup travels as one layer: no per-frame font-size, width, gap or layout animation. */
- intro.to(brand,{x:0,y:0,scale:1,duration:1.55,ease:smoothEase,force3D:true},.65);
- intro.to(brand,{scale:1.012,duration:.12,ease:"power2.out"},2.20);
- intro.to(brand,{scale:1,duration:.24,ease:smoothEase},2.32);
- intro.to([number,indexLine,total],{y:0,autoAlpha:1,duration:.54,stagger:.06,ease:"power3.out"},2.58);
- intro.to(renderState,{y:0,autoAlpha:1,duration:.48,ease:"power3.out"},2.70);
- intro.to(imagery,{clipPath:"inset(0% 0% 0% 0% round 0px)",scale:1,autoAlpha:1,duration:.62,ease:"power3.out"},.95);
- intro.to(cueExplore,{y:0,autoAlpha:1,duration:.68,ease:"power3.out"},3.12);
- intro.to(cueExplore,{letterSpacing:".2em",duration:.68,ease:"sine.out"},3.42);
+ intro.to(symbol,{scale:1,autoAlpha:1,duration:.58,ease:"back.out(1.25)"},0);
+ if(path)intro.to(path,{strokeDashoffset:0,duration:1.08,ease:"power2.inOut"},.08);
+ intro.to(word,{x:0,clipPath:"inset(0 0% 0 0)",autoAlpha:1,duration:.88,ease:smoothEase,clearProps:"clipPath"},.48);
+ /* Only after the wordmark is fully revealed, a damped spring carries the intact lockup into the header. */
+ intro.to(brand,{x:0,y:0,scale:1,duration:1.28,ease:"elastic.out(1,0.78)",force3D:true},1.48);
+ intro.to([number,indexLine,total],{y:0,autoAlpha:1,duration:.54,stagger:.06,ease:"power3.out"},2.62);
+ intro.to(renderState,{y:0,autoAlpha:1,duration:.48,ease:"power3.out"},2.74);
+ intro.to(imagery,{clipPath:"inset(0% 0% 0% 0% round 0px)",scale:1,autoAlpha:1,duration:.62,ease:"power3.out"},2.86);
+ intro.to(cueExplore,{y:0,autoAlpha:1,duration:.68,ease:"power3.out"},3.28);
+ intro.to(cueExplore,{letterSpacing:".2em",duration:.68,ease:"sine.out"},3.58);
  window.sableHeroTimeline=intro;
  if(document.fonts?.ready)document.fonts.ready.then(()=>{if(window.sableHeroTimeline===intro)intro.invalidate();});
 }
