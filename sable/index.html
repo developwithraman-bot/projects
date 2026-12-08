@@ -305,12 +305,12 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
  margin:clamp(16px,2.2vh,28px) auto 0;
  padding:0;
  color:rgba(242,239,233,.88);
- font-family:"Instrument Serif",serif!important;
- font-size:clamp(27px,3vw,40px);
- font-style:italic;
+ font-family:var(--display)!important;
+ font-size:clamp(20px,2.15vw,29px);
+ font-style:normal;
  font-weight:400;
- line-height:1.02;
- letter-spacing:-.025em;
+ line-height:1.25;
+ letter-spacing:-.045em;
  text-align:center;
  text-wrap:balance;
  transition:none;
@@ -328,12 +328,12 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
  max-width:10ch!important;
  margin:0 auto!important;
  color:#f2efe9!important;
- font-family:"Instrument Serif",serif!important;
+ font-family:var(--display)!important;
  font-size:clamp(76px,8.8vw,142px)!important;
- font-style:italic!important;
- font-weight:400!important;
- line-height:.72!important;
- letter-spacing:-.055em!important;
+ font-style:normal!important;
+ font-weight:500!important;
+ line-height:.82!important;
+ letter-spacing:-.085em!important;
  text-align:center!important;
  text-wrap:balance;
  text-shadow:0 12px 38px rgba(0,0,0,.5);
@@ -368,8 +368,9 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
  #copy .description{
   width:min(90vw,560px);
   margin-top:17px;
-  font-size:clamp(23px,6.1vw,30px);
-  line-height:1.04;
+  font-size:clamp(17px,4.5vw,22px);
+  line-height:1.28;
+  letter-spacing:-.045em;
  }
  #copy .description:before{margin-bottom:13px}
  #copy h1 .hero-title-line{padding-bottom:.07em;margin-bottom:-.07em}
@@ -530,17 +531,17 @@ function revealHeroCopy(index){
  const lines=Array.from(title.querySelectorAll(".hero-title-line > span"));
  gsap.killTweensOf([kicker,title,description,...lines]);
  gsap.set(kicker,{autoAlpha:0});
- gsap.set(description,{autoAlpha:0,y:22,filter:"blur(8px)"});
+ gsap.set(description,{autoAlpha:0,x:-72,y:0,filter:"blur(8px)"});
  gsap.set(title,{autoAlpha:1});
- gsap.set(lines,{yPercent:132,rotateX:-18,autoAlpha:0,filter:"blur(12px)"});
+ gsap.set(lines,{xPercent:-112,yPercent:0,rotateX:0,autoAlpha:0,filter:"blur(10px)"});
  if(reducedMotion){
-  gsap.set(lines,{yPercent:0,rotateX:0,autoAlpha:1,filter:"blur(0px)"});
+  gsap.set(lines,{xPercent:0,yPercent:0,rotateX:0,autoAlpha:1,filter:"blur(0px)"});
   gsap.set(description,{autoAlpha:1,y:0,filter:"blur(0px)"});
   return;
  }
  heroCopyTween=gsap.timeline({delay:.36,onComplete:()=>{heroCopyTween=null;},defaults:{overwrite:"auto"}});
- heroCopyTween.to(lines,{yPercent:0,rotateX:0,autoAlpha:1,filter:"blur(0px)",duration:1.02,stagger:.085,ease:"power4.out",clearProps:"transform,filter"});
- heroCopyTween.to(description,{autoAlpha:1,y:0,filter:"blur(0px)",duration:.72,ease:"power3.out",clearProps:"transform,filter"},"-=.34");
+ heroCopyTween.to(lines,{xPercent:0,yPercent:0,rotateX:0,autoAlpha:1,filter:"blur(0px)",duration:.92,stagger:.095,ease:"power4.out",clearProps:"transform,filter"});
+ heroCopyTween.to(description,{autoAlpha:1,x:0,y:0,filter:"blur(0px)",duration:.78,ease:"power3.out",clearProps:"transform,filter"},"-=.38");
 }
 function hideHeroCopy(){
  if(heroCopyTween)heroCopyTween.kill();
@@ -557,8 +558,8 @@ function hideHeroCopy(){
   gsap.set([title,description],{clearProps:"opacity,visibility"});
   heroCopyTween=null;
  }});
- heroCopyTween.to(lines,{yPercent:125,rotateX:16,autoAlpha:0,filter:"blur(9px)",duration:.43,stagger:.035,ease:"power3.in"});
- heroCopyTween.to(description,{autoAlpha:0,y:16,filter:"blur(7px)",duration:.32,ease:"power2.in"},0);
+ heroCopyTween.to(lines,{xPercent:108,yPercent:0,rotateX:0,autoAlpha:0,filter:"blur(8px)",duration:.38,stagger:.03,ease:"power3.in"});
+ heroCopyTween.to(description,{autoAlpha:0,x:64,y:0,filter:"blur(7px)",duration:.34,ease:"power2.in"},0);
  heroCopyTween.to(title,{autoAlpha:0,duration:.22,ease:"power2.in"},.16);
 }
 function closeHeroFocus(){
