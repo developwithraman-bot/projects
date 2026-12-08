@@ -114,3 +114,84 @@ assert.match(scriptTags[0][2], /scrub:true,invalidateOnRefresh:true/, "Scroll-li
 assert.match(scriptTags[0][2], /lerp: siteCoarsePointer \? \.22 : \.24/, "Lenis must respond without excessive smoothing lag");
 assert.match(scriptTags[0][2], /const finalHit=finalPlate&&progress>=\.88\?raycaster\.intersectObject\(finalPlate,false\)\[0\]:null/, "The final artwork must be raycast directly before competing gallery surfaces");
 assert.match(scriptTags[0][2], /const selected=finalHit\?\.object\|\|\(progress>=\.92\?\(finalFallback\|\|hit\?\.object\):hit\?\.object\)/, "Final plate inspection must prioritize the final artwork hit");
+
+
+/* Exercise the actual Worker fetch handler with deterministic upstream media responses. */
+async function runWorkerRuntimeChecks() {
+  const { pathToFileURL } = require("node:url");
+  const runtimeFile = path.join(projectRoot, ".sable-worker-runtime-check.mjs");
+  fs.copyFileSync(workerPath, runtimeFile);
+
+  try {
+    const { default: sableWorker } = await import(pathToFileURL(runtimeFile).href);
+    const originalFetch = global.fetch;
+    let upstreamCalls = 0;
+    global.fetch = async (input, init = {}) => {
+      upstreamCalls += 1;
+      assert.match(String(input), /^https:\/\//, "Media upstream must use HTTPS");
+      assert.ok(["GET", "HEAD"].includes(init.method), "Only GET and HEAD may reach media upstream");
+      return new Response(init.method === "HEAD" ? null : "mock-image", {
+        status: 200,
+        headers: { "content-type": "image/webp" },
+      });
+    };
+
+    try {
+      const base = "https://sable.ramans.workers.dev";
+      let response = await sableWorker.fetch(new Request(base + "/healthz"), {});
+      assert.equal(response.status, 200, "Health endpoint must return 200");
+      assert.deepEqual(await response.json(), { ok: true, service: "sable", version: "6.1.0" });
+
+      response = await sableWorker.fetch(new Request(base + "/"), {});
+      assert.equal(response.status, 200, "Homepage must return 200");
+      assert.equal(await response.text(), html, "Homepage must serve canonical HTML");
+      assert.match(response.headers.get("content-type") || "", /^text\/html/i);
+      assert.match(response.headers.get("content-security-policy") || "", /frame-ancestors 'none'/);
+      assert.equal(response.headers.get("x-frame-options"), "DENY");
+      assert.equal(response.headers.get("x-content-type-options"), "nosniff");
+      assert.equal(response.headers.get("referrer-policy"), "strict-origin-when-cross-origin");
+      assert.match(response.headers.get("permissions-policy") || "", /camera=\(\)/);
+      assert.match(response.headers.get("cache-control") || "", /no-store/);
+
+      response = await sableWorker.fetch(new Request(base + "/index.html", { method: "HEAD" }), {});
+      assert.equal(response.status, 200, "HEAD homepage must return 200");
+      assert.equal(await response.text(), "", "HEAD homepage must not return a body");
+
+      response = await sableWorker.fetch(new Request(base + "/not-found"), {});
+      assert.equal(response.status, 404, "Unknown paths must return 404");
+
+      response = await sableWorker.fetch(new Request(base + "/", { method: "POST" }), {});
+      assert.equal(response.status, 405, "Unsupported methods must return 405");
+      assert.equal(response.headers.get("allow"), "GET, HEAD");
+
+      const beforeMedia = upstreamCalls;
+      response = await sableWorker.fetch(new Request(base + "/media/not-allowlisted.webp"), {});
+      assert.equal(response.status, 404, "Unlisted media must be rejected");
+      assert.equal(upstreamCalls, beforeMedia, "Unlisted media must never reach upstream");
+
+      response = await sableWorker.fetch(new Request(base + "/media/01.webp"), {});
+      assert.equal(response.status, 200, "Allowlisted media must return 200");
+      assert.equal(await response.text(), "mock-image");
+      assert.equal(response.headers.get("content-type"), "image/webp");
+      assert.match(response.headers.get("cache-control") || "", /s-maxage=604800/);
+      assert.equal(response.headers.get("x-content-type-options"), "nosniff");
+
+      response = await sableWorker.fetch(new Request(base + "/media/01.webp", { method: "HEAD" }), {});
+      assert.equal(response.status, 200, "HEAD media must return 200");
+      assert.equal(await response.text(), "", "HEAD media must not return a body");
+
+      global.fetch = async () => { throw new Error("simulated upstream outage"); };
+      response = await sableWorker.fetch(new Request(base + "/media/01.webp"), {});
+      assert.equal(response.status, 502, "Upstream media failure must return 502");
+    } finally {
+      global.fetch = originalFetch;
+    }
+  } finally {
+    fs.rmSync(runtimeFile, { force: true });
+  }
+}
+
+runWorkerRuntimeChecks().catch((error) => {
+  console.error("SABLE Worker runtime checks failed:", error);
+  process.exitCode = 1;
+});
