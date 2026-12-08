@@ -396,7 +396,7 @@
       button.addEventListener("click", () => {
         const unit = button.getAttribute("data-order-unit");
         if (unitInput) unitInput.value = unit;
-        $("[data-order-unit]", customForm).forEach(item => {
+        $$("[data-order-unit]", customForm).forEach(item => {
           const active = item === button;
           item.classList.toggle("active", active);
           item.setAttribute("aria-pressed", String(active));
