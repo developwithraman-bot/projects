@@ -30,6 +30,36 @@ function patchHtml(path,html){
   html=html.replace('Continue on WhatsApp ↗','Submit appointment request ↗');
   html=html.replace('Your form prepares a message addressed to Ornate. Review and send it in WhatsApp; the boutique will confirm the time with you.','Your appointment request is saved to the private studio inbox. The boutique will review availability and confirm the time with you.');
  }
+ if(path==="/bespoke/index.html"){
+  const enquiryScript = `<script>
+  (() => {
+    const params = new URLSearchParams(location.search);
+    const look = params.get("look");
+    const garment = params.get("garment");
+    const form = document.getElementById("customOrderForm");
+    const lookField = document.getElementById("orderLook");
+    const garmentField = document.getElementById("orderGarment");
+    if (lookField && look) {
+      lookField.value = look.slice(0, 180);
+      lookField.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    if (garmentField && garment && Array.from(garmentField.options).some(option => option.value === garment)) {
+      garmentField.value = garment;
+      garmentField.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    if (location.hash === "#custom-enquiry") {
+      const target = document.getElementById("custom-enquiry");
+      if (target) requestAnimationFrame(() => target.scrollIntoView({
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start"
+      }));
+    }
+    if (form && look) form.dataset.selectedLook = look;
+  })();
+  </script>`;
+  html=html.replace("</body>",enquiryScript+"</body>");
+ }
+
  return html;
 }
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
