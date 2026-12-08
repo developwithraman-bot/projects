@@ -50,3 +50,14 @@ Portrait image focal points are set per supplied photo so desktop hero and edito
 - Custom measurements show garment-specific fields in centimetres or inches; missing measurements can be left blank for the tailor to guide later.
 - The enquiry generator formats the customer's selections into a WhatsApp brief. Customers then send any reference photos in the same WhatsApp conversation. The form does not calculate a quote or confirm order acceptance.
 - No shopping bag/checkout is enabled: Ornate has not provided a catalogue of purchasable SKUs, live stock, variant prices or payment/fulfilment rules. The enquiry-first flow avoids pretending those exist.
+
+
+## Recent interaction and enquiry upgrades
+
+- Desktop image crops use per-image focal points so portrait photos keep the subject's face and upper silhouette in view.
+- Featured looks can be added to a persistent, device-local **My bag** enquiry shortlist. The shortlist is not a checkout, does not reserve stock and does not take payment.
+- The bespoke builder captures garment type, lookbook reference, silhouette, fit, quantity, selected alterations, standard size or body measurements, measurement unit, fabric source/type/condition, available fabric length and width, colour, border/pallu/trims, lining, embroidery, neckline, sleeve, occasion, due date, budget, delivery destination and customer contact details.
+- Reference-photo selection shows the selected filenames in the brief. The website does not upload those images; customers are prompted to attach the fabric, existing garment and inspiration photos in the WhatsApp conversation after it opens.
+- The custom brief is assembled into a structured WhatsApp message for the studio to review. It is an enquiry, not an automatically accepted order or price quote.
+- The featured horizontal rail and service ticker pause during hover, touch, wheel and keyboard interaction, then resume where appropriate. The motion respects `prefers-reduced-motion`.
+- All primary WhatsApp labels use **Chat with us**.
