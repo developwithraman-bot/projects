@@ -442,6 +442,23 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
 }
 @media(prefers-reduced-motion:reduce){.brand-word{animation:none;background-position:50% 50%}}
 </style>
+<style>
+/* SABLE logo finish: strictly planar, no glow, bloom, blur, or 3D transforms. */
+#experience .brand:before{display:none!important;content:none!important}
+#experience .brand-symbol,
+#experience .brand-word{transform:none!important;filter:none!important;text-shadow:none!important}
+#experience .brand-symbol .sable-symbol{filter:none!important;transform:none!important}
+#experience .brand-word{
+ color:transparent!important;
+ background:linear-gradient(105deg,#737b85 0%,#d9dde2 18%,#858d97 36%,#f4f5f6 52%,#929aa4 70%,#e0e3e7 86%,#737b85 100%);
+ background-size:100% 100%!important;
+ background-position:50% 50%!important;
+ -webkit-background-clip:text!important;
+ background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;
+ animation:none!important;
+}
+</style>
 </head>
 <body>
 <section id="reel-track" aria-label="SABLE interactive visual field guide">
@@ -813,7 +830,7 @@ function setupHeroIdentityScroll(){
  gsap.set(symbol,{width:markSize,height:markSize,flex:"0 0 auto",filter:"drop-shadow(0 0 12px rgba(210,225,255,.45))"});
  gsap.set(brand,{gap:brandGap});
  gsap.set(word,{fontSize:wordSize,letterSpacing:".28em",clipPath:"inset(0 100% 0 0)",textShadow:"0 0 5px rgba(235,244,255,.85),0 0 18px rgba(166,198,255,.62),0 0 38px rgba(125,168,255,.28)"});
- gsap.set(brand,{x:()=>logoOrigin().x,y:()=>logoOrigin().y,rotationZ:-1.5,rotationX:7,transformPerspective:900,force3D:true,transformOrigin:"50% 50%",autoAlpha:1});
+ gsap.set(brand,{x:()=>logoOrigin().x,y:()=>logoOrigin().y,rotation:0,rotationX:0,rotationY:0,rotationZ:0,skewX:0,skewY:0,transformPerspective:0,force3D:false,transformOrigin:"50% 50%",autoAlpha:1});
  gsap.set([kicker,title,description,number,indexLine,total,renderState,cueReveal,cueExplore],{autoAlpha:0});
  gsap.set(kicker,{y:14});
  gsap.set(titleLines,{yPercent:112,autoAlpha:0,force3D:false});
@@ -830,7 +847,7 @@ function setupHeroIdentityScroll(){
  intro.to(path||{}, {strokeDashoffset:0,duration:1.35,ease:"power2.out"},0);
  intro.to(word,{clipPath:"inset(0 0% 0 0)",duration:1.05,ease:"power3.out"},.72);
  /* The complete lockup is lifted into its header position with a soft inertial overshoot. */
- intro.to(brand,{x:0,y:0,rotationZ:0,rotationX:0,gap:9,duration:1.85,ease:"back.out(1.16)",transformOrigin:"50% 50%"},1.48);
+ intro.to(brand,{x:0,y:0,rotation:0,rotationX:0,rotationY:0,rotationZ:0,skewX:0,skewY:0,transformPerspective:0,force3D:false,gap:9,duration:1.85,ease:"power3.inOut",transformOrigin:"50% 50%"},1.48);
  intro.to(symbol,{width:25,height:25,duration:1.85,ease:"back.out(1.16)"},1.48);
  intro.to(word,{fontSize:wordBaseSize,letterSpacing:".24em",duration:1.85,ease:"back.out(1.16)",textShadow:"0 0 3px rgba(245,248,255,.65),0 0 12px rgba(180,205,255,.34),0 0 24px rgba(160,190,255,.16)"},1.48);
  intro.fromTo([number,indexLine,total],{y:10,autoAlpha:0,scaleY:.88},{y:0,autoAlpha:1,scaleY:1,duration:.72,stagger:.08,ease:"power3.out"},3.22);
