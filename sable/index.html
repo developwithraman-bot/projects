@@ -1032,7 +1032,7 @@ const reelObserver=new IntersectionObserver(entries=>{reelVisible=entries[0].isI
 reelObserver.observe(experience);
 document.addEventListener("visibilitychange",syncReelLoop);
 canvas.addEventListener("webglcontextlost",event=>{event.preventDefault();if(reelRaf){cancelAnimationFrame(reelRaf);reelRaf=0;}$("#render-state").textContent="RENDERER RECOVERING";},{passive:false});
-canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.display="none";$("#load-error").classList.remove("show");resize();updateScroll();syncReelLoop();},{passive:true});
+canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.display="none";$("#load-error").classList.remove("show");$("#render-state").textContent="FOUR-FRAME REEL / REALTIME 3D";resize();updateScroll();syncReelLoop();},{passive:true});
  init();
  /* SABLE — the black runway, continuous camera path and staged afterword. */
 (()=>{
@@ -1823,6 +1823,7 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
  materialCanvas.addEventListener("pointermove",setPointer,{passive:true});
  materialCanvas.addEventListener("pointerdown",setPointer,{passive:true});
  materialCanvas.addEventListener("pointerleave",()=>{active=false;host.classList.remove("lens-active");velocity.set(0,0);impulse*=.35;target.set(.5,.5);if(reduced)render(0);else start();},{passive:true});
+ materialCanvas.addEventListener("pointercancel",()=>{active=false;host.classList.remove("lens-active");velocity.set(0,0);impulse*=.35;if(reduced)render(0);else start();},{passive:true});
 
  window.addEventListener("resize",resize,{passive:true});
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(visible&&!reduced)start();});
