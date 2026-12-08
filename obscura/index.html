@@ -517,6 +517,34 @@ body{--black:#000;--panel:#000;color:#ededed}
 .material-title{font-size:clamp(48px,10.5vw,132px);letter-spacing:-.105em;opacity:.42;-webkit-text-stroke:1px rgba(242,245,248,.28);text-shadow:none}
 .material-readout,.material-caption{left:14px;right:14px;font-size:7px;letter-spacing:.12em}
 @media(max-width:700px){#warp-text .material-study{width:min(100%,390px);margin-top:26px}.material-title{font-size:clamp(42px,11vw,82px)}.material-readout,.material-caption{left:10px;right:10px;font-size:5px;letter-spacing:.08em}}
+/* Editorial portrait composition: copy flanks the artwork, no utility bars. */
+#warp-text{padding:clamp(72px,10vh,116px) var(--pad) clamp(76px,10vh,116px)}
+#warp-text>.lab-topline{display:none}
+.material-layout{display:grid;grid-template-columns:minmax(130px,1fr) minmax(260px,480px) minmax(130px,1fr);align-items:center;gap:clamp(18px,3.2vw,56px);max-width:1440px;margin:0 auto}
+#warp-text .material-study{grid-column:2;grid-row:1;width:100%;max-width:480px;height:auto!important;min-height:0;aspect-ratio:480/821;margin:0 auto;border:0;background:#000;overflow:hidden}
+.material-side{align-self:center;color:#eee;min-width:0}
+.material-side-left{text-align:right;grid-column:1;grid-row:1}
+.material-side-right{text-align:left;grid-column:3;grid-row:1}
+.material-side h2{margin:clamp(18px,3vw,42px) 0 0;font:400 clamp(34px,4.5vw,68px)/.88 var(--display);letter-spacing:-.085em}
+.material-side p{max-width:24ch;margin:18px 0 0;color:rgba(237,237,237,.52);font:300 11px/1.9 Manrope,sans-serif}
+.material-side-left p{margin-left:auto}
+.material-index,.material-hint{font:7px var(--mono);letter-spacing:.14em;color:rgba(237,237,237,.42)}
+.material-hint{display:block;margin-top:clamp(34px,5vw,72px);color:rgba(237,237,237,.62)}
+.material-title{display:none}
+.material-crosshair,.material-readout,.material-caption{display:none!important}
+.material-fallback{background-position:center;background-size:100% 100%;background-repeat:no-repeat;filter:none}
+@media(max-width:760px){
+ #warp-text{padding:58px 20px 76px}
+ .material-layout{grid-template-columns:1fr 1fr;gap:22px 14px;align-items:end}
+ #warp-text .material-study{grid-column:1 / -1;grid-row:1;width:min(100%,390px);margin:0 auto}
+ .material-side-left{grid-column:1;grid-row:2;text-align:left}
+ .material-side-right{grid-column:2;grid-row:2;text-align:right}
+ .material-side h2{font-size:clamp(28px,7vw,44px);margin-top:14px}
+ .material-side p{font-size:10px;margin-top:12px}
+ .material-side-left p{margin-left:0}
+ .material-index,.material-hint{font-size:6px;letter-spacing:.08em}
+ .material-hint{margin-top:18px}
+}
 </style>
 </head>
 <body>
@@ -544,14 +572,15 @@ body{--black:#000;--panel:#000;color:#ededed}
   <div class="transition-note-copy"><h2>Look closer.<br>Nothing stays still.</h2><p>Light travels, surfaces respond, and a single movement can change the entire image.</p></div>
  </section>
  <section class="field-lab" id="warp-text" aria-label="Interactive liquid-wave study">
-  <div class="lab-topline"><span>INTERACTIVE STUDY / 05</span><span>LIQUID · MOTION · PERCEPTION</span></div>
+  <div class="material-layout">
+  <div class="material-side material-side-left"><span class="material-index">05 / MATERIAL STUDY</span><h2>Look<br>closer.</h2><p>Light travels. Surfaces respond.</p></div>
   <div class="material-study" id="material-study">
    <canvas id="material-canvas" aria-label="Interactive liquid ripple study. Move across the portrait to send waves through its surface."></canvas>
    <div class="material-fallback" aria-hidden="true"></div>
    <div class="material-title" aria-hidden="true">NEVER STILL</div>
-   <div class="material-readout"><span>SPECIMEN 03 / NEVER STILL</span><span id="lens-readout">WARP INTENSITY · 75%</span></div>
-   <div class="material-caption"><span>MOVE / SEND A WAVE</span><span>LIQUID REFRACTION · 75% STRENGTH</span></div>
   </div>
+  <div class="material-side material-side-right"><span class="material-index">LIQUID · MOTION · PERCEPTION</span><h2>Nothing<br>stays still.</h2><p>A single movement can change the entire image.</p><span class="material-hint">MOVE TO DISTURB THE SURFACE</span></div>
+ </div>
  </section>
 <section class="portal" id="portal" aria-label="OBSCURA dark photographic runway">
  <div class="portal-track" id="portal-track"><div class="portal-stage" id="portal-stage">
@@ -1319,13 +1348,13 @@ document.addEventListener("visibilitychange",()=>{
   float secondary=sin(dist*51.0-uTime*3.35+dot(delta,flow)*13.0)*exp(-dist*5.4);
   float crossWave=sin((delta.x+delta.y*0.58)*36.0-uTime*2.8)*exp(-dist*4.2);
   float energy=uImpulse*uActive;
-  float radialDisplacement=primary*0.052*directional+secondary*0.022+crossWave*0.011;
-  float lateralDisplacement=cos(phase)*damping*dot(radial,flow)*0.014+secondary*0.007;
+  float radialDisplacement=primary*0.044*directional+secondary*0.0185+crossWave*0.009;
+  float lateralDisplacement=cos(phase)*damping*dot(radial,flow)*0.0115+secondary*0.006;
   vec2 offset=(radial*radialDisplacement+vec2(-radial.y,radial.x)*lateralDisplacement)*energy*uWarpStrength;
   vec2 warped=clamp(vUv+offset/vec2(uAspect,1.0),vec2(.002),vec2(.998));
   vec3 color=texture2D(uMap,warped).rgb;
-  float waveHighlight=clamp(abs(cos(phase))*damping*energy*.11+abs(crossWave)*energy*uWarpStrength*.018,0.0,.09);
-  color+=vec3(.52,.56,.62)*waveHighlight;
+  float waveHighlight=clamp(abs(cos(phase))*damping*energy*.085+abs(crossWave)*energy*uWarpStrength*.015,0.0,.09);
+  color+=vec3(.42,.46,.52)*waveHighlight;
   float luminance=dot(color,vec3(.2126,.7152,.0722));
   color=mix(color,vec3(luminance),.18);
   gl_FragColor=vec4(color,1.0);
@@ -1344,21 +1373,21 @@ document.addEventListener("visibilitychange",()=>{
   const r=materialCanvas.getBoundingClientRect();
   target.set(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),1-Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)));
   velocity.set(target.x-lastTarget.x,target.y-lastTarget.y);
-  impulse=Math.min(1,impulse+velocity.length()*22);
+  impulse=Math.min(.72,impulse+velocity.length()*15);
   lastTarget.copy(target);
   active=true;host.classList.add("lens-active");
   if(reduced)render(performance.now()*.001);else start();
  }
  function render(t){
   if(!studyRenderer||!studyMaterial)return;
-  const smooth=reduced?1:.19;
+  const smooth=reduced?1:.14;
   pointer.lerp(target,smooth);
   studyMaterial.uniforms.uPointer.value.copy(pointer);
   studyMaterial.uniforms.uVelocity.value.copy(velocity);
   studyMaterial.uniforms.uImpulse.value=impulse;
   studyMaterial.uniforms.uActive.value=(active||impulse>.012)?1:0;
   studyMaterial.uniforms.uTime.value=t;
-  impulse*=reduced?1:.988;
+  impulse*=reduced?1:.978;
   velocity.multiplyScalar(reduced?0:.91);
   studyRenderer.render(studyScene,studyCamera);
  }
@@ -1386,12 +1415,9 @@ document.addEventListener("visibilitychange",()=>{
  }
  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible){if(reduced)render(0);else start()}else stop();},{threshold:.02});
  observer.observe(host);
- materialCanvas.addEventListener("pointerenter",setPointer,{passive:true});
+ materialCanvas.addEventListener("pointerenter",e=>{const r=materialCanvas.getBoundingClientRect();target.set(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),1-Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)));lastTarget.copy(target);velocity.set(0,0);active=true;host.classList.add("lens-active");if(reduced)render(0);else start();},{passive:true});
  materialCanvas.addEventListener("pointermove",setPointer,{passive:true});
- materialCanvas.addEventListener("pointerleave",()=>{active=false;host.classList.remove("lens-active");target.set(.5,.5);if(reduced)render(0);else start();},{passive:true});
- materialCanvas.addEventListener("touchstart",e=>{const p=e.touches[0];if(p)setPointer(p)},{passive:true});
- materialCanvas.addEventListener("touchmove",e=>{const p=e.touches[0];if(p)setPointer(p)},{passive:true});
- materialCanvas.addEventListener("touchend",()=>{active=false;host.classList.remove("lens-active");},{passive:true});
+ materialCanvas.addEventListener("pointerleave",()=>{active=false;host.classList.remove("lens-active");velocity.set(0,0);impulse*=.35;target.set(.5,.5);if(reduced)render(0);else start();},{passive:true});
 
  window.addEventListener("resize",resize,{passive:true});
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(visible&&!reduced)start();});
