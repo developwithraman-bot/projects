@@ -921,12 +921,12 @@
        shallow 3D plane with a restrained physical extrusion, never a flat overlay. */
     #image-world {
       width:min(91vw, 82vh * 1.67);
-      filter:drop-shadow(0 28px 48px rgba(0,0,0,.24));
+      filter:none;
     }
     #image-world::before {
       inset:2% -3%;
       background:radial-gradient(ellipse at 50% 54%, color-mix(in srgb,var(--accent) 24%,transparent) 0%, rgba(255,255,255,.07) 34%, transparent 72%);
-      filter:blur(46px);
+      filter:blur(24px);
     }
     .chapter-copy {
       perspective:1100px;
@@ -1204,10 +1204,16 @@
         font-size:7px;
       }
       .top-control-group .theme-toggle {
-        min-width:40px;
-        height:28px;
-        padding:9px 0;
-        font-size:8px;
+        min-width:0;
+        height:auto;
+        min-height:30px;
+        padding:3px;
+      }
+      .top-control-group .theme-toggle button {
+        min-width:41px;
+        height:22px;
+        padding:0 6px;
+        font-size:6.5px;
       }
       .edition {
         top:auto;
