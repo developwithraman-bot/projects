@@ -30,7 +30,7 @@ The navy outfit photo is kept in the repository but not displayed because it inc
 Upload files to the matching path under `assets/`, preserving the filename and extension. The live Worker now uses Cloudflare native static assets, so after changing photographs or page files, run a new Worker asset deployment to attach the updated manifest. The files remain in this GitHub repository as the editable source.
 
 ## Enquiry behaviour
-Custom order and appointment forms prepare a WhatsApp message to +91 99032 09022. The customer reviews and sends the message. The forms do not create a paid order or a confirmed appointment. Price, availability, fitting and delivery are confirmed by the Ornate team.
+Custom order and appointment forms submit directly to the Cloudflare Worker API and persist records in D1. The private Studio Desk at `/studio-desk/` provides authenticated enquiry review, reference-photo access, status updates and internal notes. Submissions are enquiries, not paid orders or confirmed appointments. Price, availability, fitting and delivery are confirmed by the Ornate team. Visitors can use the persistent **Chat with us** control separately when they want a direct WhatsApp conversation.
 
 ## Deployment
 Worker name: `ornate`
@@ -57,8 +57,8 @@ Portrait image focal points are set per supplied photo so desktop hero and edito
 - Desktop image crops use per-image focal points so portrait photos keep the subject's face and upper silhouette in view.
 - Featured looks can be added to a persistent, device-local **My bag** enquiry shortlist. The shortlist is not a checkout, does not reserve stock and does not take payment.
 - The bespoke builder captures garment type, lookbook reference, silhouette, fit, quantity, selected alterations, standard size or body measurements, measurement unit, fabric source/type/condition, available fabric length and width, colour, border/pallu/trims, lining, embroidery, neckline, sleeve, occasion, due date, budget, delivery destination and customer contact details.
-- Reference-photo selection shows the selected filenames in the brief. The website does not upload those images; customers are prompted to attach the fabric, existing garment and inspiration photos in the WhatsApp conversation after it opens.
-- The custom brief is assembled into a structured WhatsApp message for the studio to review. It is an enquiry, not an automatically accepted order or price quote.
+- Reference photos are compressed in the browser, validated by the Worker and stored as private D1 attachments alongside the enquiry.
+- The custom brief is submitted to the private D1-backed studio inbox. It is an enquiry, not an automatically accepted order or price quote.
 - The featured horizontal rail and service ticker pause during hover, touch, wheel and keyboard interaction, then resume where appropriate. The motion respects `prefers-reduced-motion`.
 - All primary WhatsApp labels use **Chat with us**.
 
@@ -68,6 +68,6 @@ Portrait image focal points are set per supplied photo so desktop hero and edito
 2. **Add to bag** saves or removes a design from a local shortlist. The bag count is the number of saved designs, not garment quantity; it is not a checkout, stock reservation or payment cart.
 3. **Continue to garment brief** opens the five-step enquiry: garment and design changes, size and measurements, cloth and finishing, occasion and delivery, then customer contact.
 4. The brief includes saved lookbook designs, quantity, standard/custom sizing, measurement units, fabric source/type/condition, cloth length and width, border/pallu, lining, alterations, occasion, deadline, delivery destination and contact preferences.
-5. The customer reviews the generated WhatsApp message and presses Send. Reference-photo selections are not uploaded by the form; the customer attaches the photos in the opened WhatsApp chat. Ornate confirms feasibility, price, fitting and timeline directly.
+5. The customer submits the brief and optional reference photos directly to the site. The team reviews the record in Studio Desk and contacts the customer to confirm feasibility, price, fitting and timeline. WhatsApp remains available through the separate **Chat with us** control.
 
 The shortlist is stored in the visitor's browser using local storage. It is not synced across devices.
