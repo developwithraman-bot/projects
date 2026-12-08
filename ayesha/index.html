@@ -199,7 +199,7 @@
  function updateCursor(e){lastPointer={x:e.clientX,y:e.clientY};if(pointerFrame)return;pointerFrame=requestAnimationFrame(()=>{pointerFrame=0;nodes.forEach(node=>{const r=node.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth)return;const nx=Math.max(-1,Math.min(1,(lastPointer.x-(r.left+r.width*.5))/Math.max(1,r.width*.5)));const ny=Math.max(-1,Math.min(1,(lastPointer.y-(r.top+r.height*.5))/Math.max(1,r.height*.5)));const d=Number(node.dataset.cursorDepth)||.25;node.style.setProperty('--cursor-tx',(-nx*d*34).toFixed(2)+'px');node.style.setProperty('--cursor-ty',(-ny*d*26).toFixed(2)+'px')})})}
  function resetCursor(){nodes.forEach(n=>{n.style.setProperty('--cursor-tx','0px');n.style.setProperty('--cursor-ty','0px')})}
  if(!coarse){window.addEventListener('pointermove',updateCursor,{passive:true});window.addEventListener('pointerleave',resetCursor,{passive:true})}
- else gsap.utils.toArray('.about-reel-image,.world-gallery-card-inner,.hero-image-wrap').forEach(node=>gsap.to(node,{yPercent:-3,ease:'none',scrollTrigger:{trigger:node,start:'top bottom',end:'bottom top',scrub:.7}}));
+ else nodes.forEach(node=>{const depth=Number(node.dataset.cursorDepth)||.25;ScrollTrigger.create({trigger:node,start:'top bottom',end:'bottom top',onUpdate:self=>node.style.setProperty('--cursor-ty',((self.progress-.5)*-30*depth).toFixed(2)+'px')})});
  window.addEventListener('load',()=>ScrollTrigger.refresh(),{once:true});
 })();
 </script>
