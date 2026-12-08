@@ -144,6 +144,45 @@
       setPaused(true);
       if (!over && !focused) queueResume(1900);
     }, { passive: true });
+    // Mouse dragging is supported without turning a normal click into a drag.
+    let dragPointer = null;
+    let suppressRailClick = false;
+    let suppressClickTimer = 0;
+    rail.addEventListener("pointerdown", event => {
+      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      dragPointer = { id: event.pointerId, startX: event.clientX, startScroll: rail.scrollLeft, moved: false };
+      try { rail.setPointerCapture(event.pointerId); } catch {}
+    });
+    rail.addEventListener("pointermove", event => {
+      if (!dragPointer || event.pointerId !== dragPointer.id) return;
+      const delta = event.clientX - dragPointer.startX;
+      if (Math.abs(delta) > 6) dragPointer.moved = true;
+      if (dragPointer.moved) {
+        event.preventDefault();
+        rail.classList.add("is-dragging");
+        rail.scrollLeft = dragPointer.startScroll - delta;
+        updateProgress();
+      }
+    });
+    const finishRailDrag = event => {
+      if (!dragPointer || (event.pointerId !== undefined && event.pointerId !== dragPointer.id)) return;
+      const moved = dragPointer.moved;
+      dragPointer = null;
+      rail.classList.remove("is-dragging");
+      if (moved) {
+        suppressRailClick = true;
+        window.clearTimeout(suppressClickTimer);
+        suppressClickTimer = window.setTimeout(() => { suppressRailClick = false; }, 250);
+      }
+    };
+    rail.addEventListener("pointerup", finishRailDrag);
+    rail.addEventListener("pointercancel", finishRailDrag);
+    rail.addEventListener("click", event => {
+      if (!suppressRailClick) return;
+      event.preventDefault();
+      event.stopPropagation();
+      suppressRailClick = false;
+    }, true);
     rail.addEventListener("focusin", () => {
       focused = true;
       setPaused(true);
