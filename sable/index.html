@@ -106,7 +106,7 @@ html,body,#reel-track,#experience,.after-reel,.field-lab,#warp-text,.portal,.por
 .brand{transform-style:flat;backface-visibility:visible;will-change:auto}
 .brand-symbol{width:25px;height:25px;overflow:visible}
 .brand-symbol .sable-symbol{shape-rendering:geometricPrecision;vector-effect:non-scaling-stroke}
-.brand-word{text-shadow:0 0 2px rgba(245,248,255,.28)}
+.brand-word{text-shadow:none}
 .hero-title-line{display:block;overflow:hidden;padding:0 0 .055em;margin:0 0 -.055em}
 .hero-title-line>span{display:block;will-change:transform;transform:translate3d(0,112%,0)}
 #kicker,#chapter-description,.chapter-index strong,.chapter-total,#render-state,.hero-scroll-cue{will-change:transform,opacity}
@@ -543,7 +543,7 @@ function setupHeroIdentityScroll(){
  });
  gsap.set(symbol,{width:markSize,height:markSize,flex:"0 0 auto"});
  gsap.set(brand,{gap:brandGap});
- gsap.set(word,{fontSize:wordSize,letterSpacing:".28em",textShadow:"0 0 0 transparent"});
+ gsap.set(word,{fontSize:wordSize,letterSpacing:".28em",textShadow:"none"});
  gsap.set(brand,{x:()=>logoOrigin().x,y:()=>logoOrigin().y,force3D:false,transformOrigin:"0 0",autoAlpha:1});
  gsap.set([kicker,description,number,indexLine,total,renderState,cueReveal,cueExplore],{autoAlpha:0});
  gsap.set(titleLines,{yPercent:112,autoAlpha:0,force3D:false});
@@ -566,7 +566,7 @@ function setupHeroIdentityScroll(){
  /* Vector mark is resized, never magnified as a pre-rasterised compositor layer. */
  intro.to(path||{}, {strokeDashoffset:0,ease:"none",duration:.2},0);
  intro.to(symbol,{width:25,height:25,ease:"none",duration:.42},.06);
- intro.to(word,{fontSize:wordBaseSize,letterSpacing:".24em",textShadow:"0 0 2px rgba(245,248,255,.28)",ease:"none",duration:.42},.06);
+ intro.to(word,{fontSize:wordBaseSize,letterSpacing:".24em",textShadow:"none",ease:"none",duration:.42},.06);
  intro.to(brand,{gap:9,x:0,y:0,ease:"none",duration:.42},.06);
  intro.fromTo(kicker,{y:16,autoAlpha:0,clipPath:"inset(0 0 100% 0)"},{y:0,autoAlpha:1,clipPath:"inset(0 0 0% 0)",ease:"none",duration:.18},.16);
  intro.fromTo(titleLines,{yPercent:112,autoAlpha:0},{yPercent:0,autoAlpha:1,ease:"none",duration:.3,stagger:.07},.22);
