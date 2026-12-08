@@ -215,10 +215,10 @@ const pageContent=document.getElementById("page-content");
 const nav=document.getElementById("main-nav");
 const menu=document.getElementById("menu-toggle");
 const serviceData=[
-{n:"01",id:"web-development",title:"Web & app development",desc:"Digital products and websites designed around real business needs, from first interaction to the details that make a service work.",tags:["Web design","E-commerce","WordPress","Shopify","Web apps","CRM","Mobile apps","UI / UX"]},
+{n:"01",id:"web-development",title:"Web & app development",desc:"Digital products and websites designed around real business needs, from first interaction to the details that make a service work.",tags:["Web design","E-commerce","WordPress","Shopify","Web apps","CRM","React","Laravel","Flutter","Android / iOS","UI / UX"]},
 {n:"02",id:"growth-marketing",title:"Digital growth & marketing",desc:"Clearer positioning, stronger discovery and more useful customer journeys across search, social and paid channels.",tags:["SEO","Paid search","Social media","Email","Content","Analytics","Conversion"]},
-{n:"03",id:"ai-data",title:"AI data operations",desc:"Structured data support for teams building and evaluating machine-learning systems, with quality checks built into the workflow.",tags:["Image annotation","Video labelling","Text & NLP","Data curation","GenAI evaluation","Quality assurance"]},
-{n:"04",id:"business-operations",title:"Business process operations",desc:"Customer-facing and back-office support that helps teams handle conversations, enquiries and repeatable workflows.",tags:["Customer support","Live chat","Lead qualification","Inbound operations","Outbound operations","Process support"]},
+{n:"03",id:"ai-data",title:"AI data operations",desc:"Structured data support for teams building and evaluating machine-learning systems, with quality checks built into the workflow.",tags:["Image annotation","Computer vision","Video labelling","Text & NLP","Data curation","GenAI evaluation","Quality assurance","Healthcare","Finance","Retail"]},
+{n:"04",id:"business-operations",title:"Business process operations",desc:"Customer-facing and back-office support across enquiry handling, customer care and specialist lead workflows. Regulated categories are scoped to the client’s permissions and approved processes.",tags:["Customer support","Live chat","Inbound / outbound","Insurance enquiries","ACA / MVA / auto / life","Final expense / SSDI","Debt / funding intake","MCA / business loans","Mortgage / home loans","Solar / energy support"]},
 {n:"05",id:"academic-support",title:"Academic & technical content",desc:"Research-led subject and technical content support, with clear scope, transparent authorship and attention to academic integrity.",tags:["Technical content","Research support","Editing","Documentation"]}
 ];
 function kicker(text){return '<div class="section-kicker">'+text+'</div>'}
@@ -232,8 +232,8 @@ function capabilityCards(){return '<div class="service-grid">'+[
 function workCards(){return '<div class="work-grid">'+[
 ["01","DIGITAL COMMERCE","Commerce experiences","E-commerce and boutique storefronts with clear product storytelling and a considered path to enquiry or purchase."],
 ["02","BRAND & RETAIL","Retail identities","Website and design work for clothing, boutique and service-led businesses."],
-["03","DIGITAL PLATFORMS","Purpose-built platforms","Web experiences for education, property and specialist service categories."],
-["04","GROWTH & OPERATIONS","Connected customer journeys","Marketing and support workflows that help businesses manage interest beyond the first click."]
+["03","DIGITAL PLATFORMS","Purpose-built platforms","Web experiences for education, real estate, matrimonial and astrology-related service categories."],
+["04","GROWTH & OPERATIONS","Connected customer journeys","Industrial and specialist business websites, graphic design and logo work."]
 ].map((x,i)=>'<article class="work-card reveal"><div class="work-visual"><div class="work-window"><div class="window-top"><i></i><i></i><i></i></div><div class="window-layout"><div class="window-copy"><b>'+x[2]+'</b><span></span><span></span><span></span></div><div class="window-visual"></div></div></div></div><div class="work-meta"><span>'+x[0]+' / '+x[1]+'</span><b>↗</b></div><p class="work-summary">'+x[3]+'</p></article>').join("")+'</div>'}
 function processList(){return '<div class="process-list">'+[
 ["01","Understand the brief","We begin with context: your audience, offer, current workflow and what success should look like."],
