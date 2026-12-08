@@ -199,7 +199,7 @@
     #image-world::before {
       content:""; position:absolute; z-index:-2; inset:7% 5%;
       background:radial-gradient(ellipse at 50% 52%, rgba(255,255,255,.075) 0%, var(--accent-soft) 34%, transparent 76%);
-      filter:blur(34px); opacity:0; pointer-events:none;
+      filter:blur(24px); opacity:0; pointer-events:none;
       transform:translate3d(0,0,-34px) scale(.96);
       transition:opacity 900ms cubic-bezier(.22,1,.36,1);
     }
@@ -217,9 +217,8 @@
     body[data-render-mode="solid"] #image-world::after { opacity:.9; }
     body[data-chapter="3"] #image-world::before { opacity:0 !important; }
     body[data-chapter="3"] #image-world::after { opacity:.45 !important; }
-    #photo-state,#photo-incoming {
-      filter:drop-shadow(0 30px 42px rgba(0,0,0,.36)) drop-shadow(0 8px 16px rgba(0,0,0,.18));
-    }
+    /* Keep image layers filter-free; the image carrier supplies the depth shadow. */
+    #photo-state,#photo-incoming { filter:none; }
     .chapter-copy {
       position:absolute; left:4.5%; bottom:7%; width:min(42%,430px); min-width:0;
       opacity:0; transform:none; transform-style:flat;
@@ -557,9 +556,9 @@
     }
 
     .editorial-grain {
-      position:absolute; inset:0; z-index:2; pointer-events:none; opacity:.11;
-      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");
-      mix-blend-mode:soft-light;
+      position:absolute; inset:0; z-index:2; pointer-events:none; opacity:.055;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+      background-repeat:repeat; mix-blend-mode:normal;
     }
     @keyframes kasane-number-arrive {
       0% { opacity:.35; transform:translate3d(0,7px,0) scale(.94); filter:blur(3px); }
@@ -1559,8 +1558,11 @@
           powerPreference: "low-power"
         });
         const isMobile = matchMedia("(max-width: 700px), (pointer: coarse)").matches;
-        const pixelRatioCap = isMobile ? 0.78 : 1.1;
-        const mobileTextureMaxEdge = 1024;
+        const lowPowerDevice = (navigator.deviceMemory && navigator.deviceMemory <= 4)
+          || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+        // Lower internal resolution before reducing visual fidelity in the artwork.
+        const pixelRatioCap = isMobile ? (lowPowerDevice ? 0.62 : 0.72) : (lowPowerDevice ? 0.78 : 0.95);
+        const textureMaxEdge = isMobile ? 1024 : 1536;
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelRatioCap));
         renderer.setClearColor(activeTheme === "light" ? 0xf2efe8 : 0x000000, 1);
         renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -1812,10 +1814,10 @@
           blending: THREE.NormalBlending
         });
 
-        // Increase point sampling by roughly one third without an excessive mobile GPU load.
-        // A small mobile density lift (~13% more vertices) keeps the field richer
-        // without sacrificing the existing low pixel ratio and lightweight textures.
-        const grid = isMobile ? { x: 108, y: 64 } : { x: 280, y: 168 };
+        // Preserve a dense field while reducing vertex work on both desktop and touch GPUs.
+        const grid = isMobile
+          ? (lowPowerDevice ? { x: 84, y: 50 } : { x: 96, y: 56 })
+          : (lowPowerDevice ? { x: 200, y: 120 } : { x: 240, y: 144 });
         const geometry = new THREE.PlaneGeometry(3.05, 1.83, grid.x, grid.y);
         const particleCount = geometry.attributes.position.count;
         if (particleStat && particleCountDisplay && particleCount > 0) {
@@ -1834,24 +1836,22 @@
             texture.minFilter = isMobile ? THREE.LinearFilter : THREE.LinearMipmapLinearFilter;
             texture.magFilter = THREE.LinearFilter;
             texture.generateMipmaps = !isMobile;
-            texture.anisotropy = isMobile ? 1 : Math.min(4, renderer.capabilities.getMaxAnisotropy());
-            if (isMobile) {
-              const sourceImage = texture.image;
-              const sourceWidth = sourceImage.naturalWidth || sourceImage.width;
-              const sourceHeight = sourceImage.naturalHeight || sourceImage.height;
-              const resizeScale = Math.min(1, mobileTextureMaxEdge / Math.max(sourceWidth, sourceHeight));
-              if (resizeScale < 1) {
-                const resizedImage = document.createElement("canvas");
-                resizedImage.width = Math.max(1, Math.round(sourceWidth * resizeScale));
-                resizedImage.height = Math.max(1, Math.round(sourceHeight * resizeScale));
-                const resizeContext = resizedImage.getContext("2d", { alpha: false });
-                if (resizeContext) {
-                  resizeContext.imageSmoothingEnabled = true;
-                  resizeContext.imageSmoothingQuality = "high";
-                  resizeContext.drawImage(sourceImage, 0, 0, resizedImage.width, resizedImage.height);
-                  texture.image = resizedImage;
-                  texture.needsUpdate = true;
-                }
+            texture.anisotropy = isMobile ? 1 : Math.min(2, renderer.capabilities.getMaxAnisotropy());
+            const sourceImage = texture.image;
+            const sourceWidth = sourceImage.naturalWidth || sourceImage.width;
+            const sourceHeight = sourceImage.naturalHeight || sourceImage.height;
+            const resizeScale = Math.min(1, textureMaxEdge / Math.max(sourceWidth, sourceHeight));
+            if (resizeScale < 1) {
+              const resizedImage = document.createElement("canvas");
+              resizedImage.width = Math.max(1, Math.round(sourceWidth * resizeScale));
+              resizedImage.height = Math.max(1, Math.round(sourceHeight * resizeScale));
+              const resizeContext = resizedImage.getContext("2d", { alpha: false });
+              if (resizeContext) {
+                resizeContext.imageSmoothingEnabled = true;
+                resizeContext.imageSmoothingQuality = "high";
+                resizeContext.drawImage(sourceImage, 0, 0, resizedImage.width, resizedImage.height);
+                texture.image = resizedImage;
+                texture.needsUpdate = true;
               }
             }
             resolve(texture);
@@ -2330,16 +2330,10 @@
         let rafId = 0;
         let scrollMotionUntil = 0;
         let lastRenderedAt = 0;
-        const mobileFrameInterval = 1000 / 45;
         let lastImageTransformOrigin = "";
         function render(timestamp = performance.now()) {
-          // Mobile particle mode is capped at a stable 45fps to reduce GPU heat
-          // and CPU shader submissions without dropping to visibly choppy 30fps.
-          if (isMobile && renderMode === "particles" && !document.hidden
-            && timestamp - lastRenderedAt < mobileFrameInterval) {
-            rafId = requestAnimationFrame(render);
-            return;
-          }
+          // Render on the display refresh cadence. Reduced shader workload avoids
+          // the uneven 45fps cadence that made touch scrolling feel less fluid.
           lastRenderedAt = timestamp;
           const frameDelta = Math.min(clock.getDelta(), 0.05);
           renderModeState.blend = damp(renderModeState.blend, renderModeTarget, 3.2, frameDelta);
