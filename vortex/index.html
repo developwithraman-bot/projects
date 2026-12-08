@@ -982,6 +982,7 @@ function init(){
 }
 window.addEventListener("pointermove",event=>{if(reducedMotion||mobile)return;pointerX=(event.clientX/innerWidth-.5)*2;pointerY=(event.clientY/innerHeight-.5)*2;syncReelLoop();},{passive:true});
 window.addEventListener("pointerleave",()=>{pointerX=0;pointerY=0;syncReelLoop();},{passive:true});
+window.addEventListener("vortex-theme-change",()=>{const color=window.vortexThemeMode==="light"?0xf4f1f8:0x11111d;if(scene&&renderer){scene.background.set(color);renderer.setClearColor(color,1);if(reelVisible)syncReelLoop();}});
 function scheduleScrollUpdate(){
  if(scrollUpdateRaf)return;
  scrollUpdateRaf=requestAnimationFrame(()=>{scrollUpdateRaf=0;updateScroll()});
@@ -1756,8 +1757,7 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
    stage.addEventListener("pointermove",addBrush,{passive:true});stage.addEventListener("pointerdown",addBrush,{passive:true});stage.addEventListener("pointerleave",()=>{lastPointer=null;pointerX=pointerY=0;pointerActive=false;start()},{passive:true});
    stage.addEventListener("pointercancel",()=>{lastPointer=null;pointerActive=false;},{passive:true});
    canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();stop();stage.classList.add("ending-webgl-lost")},{passive:false});canvas.addEventListener("webglcontextrestored",()=>{stage.classList.remove("ending-webgl-lost");resize();if(visible)start()});
-   window.addEventListener("vortex-theme-change",()=>{const color=window.vortexThemeMode==="light"?0xf4f1f8:0x11111d;if(scene&&renderer){scene.background.set(color);renderer.setClearColor(color,1);if(reelVisible)syncReelLoop();}});
-  window.addEventListener("resize",resize,{passive:true});const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible){if(reduced)render();else start()}else stop()},{threshold:.01});observer.observe(stage);
+   window.addEventListener("resize",resize,{passive:true});const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible){if(reduced)render();else start()}else stop()},{threshold:.01});observer.observe(stage);
    document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(visible){if(reduced)render();else start()}});
    window.vortexEndingSetProgress=setProgress;window.vortexEndingParticleDebug=()=>({renderer:!!renderer,points:geometry?.getAttribute("aTarget")?.count||0,visible,progress,brushes:brushes.length,webglLost:stage.classList.contains("ending-webgl-lost")});setProgress(progress);resize()
   }catch(error){console.error("vortex ending particle system failed to initialise",error);stage.classList.add("ending-webgl-lost")}
