@@ -864,7 +864,7 @@ function setChapter(index){
  intro.to(brand,{x:0,y:0,scale:1,duration:2.55,ease:"power2.inOut",force3D:true},"+=.04");
  // The logo must finish settling into the corner before either layer is allowed to appear.
  intro.addLabel("logo-cornered");
- intro.to(imagery,{autoAlpha:1,rotationY:0,x:0,scale:1,filter:"blur(0px)",duration:1.85,ease:"power3.out",stagger:.08,force3D:true,onStart:()=>{
+ intro.to(imagery,{autoAlpha:1,rotationX:0,y:0,scale:1,filter:"blur(0px)",duration:1.85,ease:"power3.out",stagger:.08,force3D:true,onStart:()=>{
   hero.classList.remove("hero-intro-pending");
   syncReelLoop();
  }},"logo-cornered+=.16");
