@@ -39,16 +39,16 @@ assert.equal(
   "worker.js must embed the exact canonical index.html source"
 );
 
-const scriptTags = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)];
+const scriptTags = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
 assert.equal(scriptTags.length, 1, "SABLE should have one page script");
-assert.match(scriptTags[0][1], /\\btype=["']module["']/i);
+assert.match(scriptTags[0][1], /\btype=["']module["']/i);
 checkSyntax(scriptTags[0][2], "page");
 checkSyntax(worker, "worker");
 
-const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map((match) => match[1]);
+const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 assert.equal(new Set(ids).size, ids.length, "HTML element IDs must be unique");
 
-const mediaMatch = worker.match(/^const MEDIA = (\\{[^\\n]+\\});/m);
+const mediaMatch = worker.match(/^const MEDIA = (\{[^\n]+\});/m);
 assert.ok(mediaMatch, "Worker media allowlist must exist");
 const media = JSON.parse(mediaMatch[1]);
 for (const key of Object.keys(media)) {
@@ -59,7 +59,7 @@ assert.ok(
   "The local portrait asset must exist"
 );
 
-assert.doesNotMatch(scriptTags[0][2], /\\bdebugger\\b/, "Remove debugger statements");
-assert.doesNotMatch(scriptTags[0][2], /console\\.log\\s*\\(/, "Remove debug logging");
+assert.doesNotMatch(scriptTags[0][2], /\bdebugger\b/, "Remove debugger statements");
+assert.doesNotMatch(scriptTags[0][2], /console\.log\s*\(/, "Remove debug logging");
 
 console.log("SABLE checks passed: source parity, JavaScript syntax, unique IDs, and media assets.");
