@@ -371,6 +371,9 @@
     const wizardHeader = document.createElement("div");
     wizardHeader.className = "customiser-wizard";
     wizardHeader.setAttribute("aria-label", "Custom order progress");
+    wizardHeader.setAttribute("role", "progressbar");
+    wizardHeader.setAttribute("aria-valuemin", "1");
+    wizardHeader.setAttribute("aria-valuemax", String(wizardSteps.length));
     wizardHeader.innerHTML = '<div class="wizard-heading"><span data-wizard-counter>01 / 05</span><strong data-wizard-name>The piece</strong></div><div class="wizard-track" aria-hidden="true"><span data-wizard-progress></span></div><div class="wizard-caption">You can go back and change any answer.</div>';
     customForm.insertBefore(wizardHeader, customForm.firstChild);
     const wizardCounter = $("[data-wizard-counter]", wizardHeader);
