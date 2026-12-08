@@ -143,7 +143,8 @@ async function boundedRequest(req,limit){
  }catch{try{await reader.cancel()}catch{};throw new Error("Request body could not be read")}
  const body=new Uint8Array(total);let offset=0;
  for(const chunk of chunks){body.set(chunk,offset);offset+=chunk.byteLength}
- return new Request(req.url,{method:req.method,headers:req.headers,body});
+ const headers=new Headers(req.headers);headers.delete("Content-Length");
+ return new Request(req.url,{method:req.method,headers,body});
 }
 async function createEnquiry(req,env){
  if(!originOK(req))return json({error:"Origin not allowed."},403);
