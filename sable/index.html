@@ -593,7 +593,7 @@ const chapters=[
  {k:"03 / MATERIAL & FORM",t:"Form<br>holds light.",d:"Light catches the surface, exposing the grain, tension and depth held within its texture."},
  {k:"04 / COMPOSITION",t:"Every detail<br>has a place.",d:"Each element earns its place. The frame settles when nothing competes for attention."}
 ];
-const paths=["/media/gallery-color-01.webp","/media/gallery-color-02.webp","/media/gallery-color-03.webp","/media/gallery-color-04.webp"];
+const paths=["/media/01.webp","/media/02.webp","/media/03.webp","/media/04.webp"];
 const $=s=>document.querySelector(s);
 const canvas=$("#render"),track=$("#reel-track"),copy=$("#copy"),experience=$("#experience");
 const mobile=matchMedia("(max-width:700px), (pointer:coarse)").matches;
@@ -931,7 +931,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
  const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches,coarse=matchMedia("(pointer:coarse)").matches;
  const roomHalfWidth=coarse?3.4:5.4,pictureX=roomHalfWidth-.38,frameX=roomHalfWidth-.31;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
- const urls=[null,"/media/gallery-color-01.webp","/media/gallery-color-02.webp","/media/gallery-color-03.webp","/media/gallery-color-04.webp","/media/gallery-color-05.webp","/media/gallery-color-06.webp"];
+ const urls=[null,"/media/gallery-01.webp","/media/gallery-03.webp","/media/gallery-04.webp","/media/gallery-05.webp","/media/gallery-06.webp","/media/26.webp"];
  const works=[
   null,
   {title:"THE HUMAN TRACE",category:"01 / SUNLIT PORTRAIT",note:"A quiet portrait held in warm stone light. Soft shadow and natural color give the figure room to breathe.",credit:"M-KAE / EDITORIAL"},
@@ -1030,7 +1030,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
   const coolRim=new THREE.DirectionalLight(0xdce8ff,.28);coolRim.position.set(4,2,-8);scene.add(coolRim);
   const roomWidth=roomHalfWidth*2,roomLength=Math.abs(finalArtworkZ)+15,centerZ=finalArtworkZ/2;
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(roomWidth,roomLength),floorMaterial);
-  floor.rotation.x=-Math.PI/2;floor.position.set(0,-5.35,centerZ);scene.add(floor);
+  floor.rotation.x=-Math.PI/2;floor.position.set(0,-5.18,centerZ);scene.add(floor);
   const ceiling=new THREE.Mesh(new THREE.PlaneGeometry(roomWidth,roomLength),ceilingMaterial);
   ceiling.rotation.x=Math.PI/2;ceiling.position.set(0,5.35,centerZ);scene.add(ceiling);
   const left=new THREE.Mesh(new THREE.PlaneGeometry(roomLength,10.7),wallMaterial);
