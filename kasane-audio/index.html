@@ -441,19 +441,19 @@
       background:var(--accent-soft);
     }
     .theme-toggle {
-      display:inline-flex; align-items:center; gap:2px; flex:none;
-      min-height:31px; padding:3px; border:1px solid var(--paper-18);
-      border-radius:999px; background:rgba(128,128,128,.055); pointer-events:auto;
+      display:flex; align-items:center; gap:9px; flex:none;
+      min-height:29px; padding:0; border:0; border-radius:0;
+      background:transparent; pointer-events:auto;
     }
     .theme-toggle button {
-      min-width:47px; height:23px; padding:0 9px; border:0; border-radius:999px;
-      color:var(--paper-48); background:transparent; cursor:pointer;
-      font:7px/1 var(--mono); letter-spacing:.12em; opacity:.78;
-      transition:color 220ms ease,background-color 220ms ease,opacity 220ms ease;
+      display:flex; align-items:center; justify-content:center;
+      min-width:24px; height:29px; padding:0 2px; border:0; border-radius:0;
+      color:var(--paper-42); background:transparent; cursor:pointer;
+      font:16px/1 var(--sans); opacity:.72;
+      transition:color 320ms ease,opacity 320ms ease;
     }
     .theme-toggle button[aria-pressed="true"] {
-      color:var(--paper); background:var(--accent-soft); opacity:1;
-      box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent);
+      color:var(--accent); background:transparent; opacity:1; box-shadow:none;
     }
     .theme-toggle button:focus-visible { outline:1px solid var(--accent); outline-offset:2px; }
     .theme-toggle button:hover { color:var(--paper); }
@@ -1357,7 +1357,7 @@
           <span class="mode-divider" aria-hidden="true"></span>
           <button class="mode-option" id="mode-particles" type="button" aria-pressed="false">PARTICLES</button>
         </div>
-        <div class="theme-toggle" id="theme-toggle" role="group" aria-label="Colour theme"><button type="button" data-theme-choice="light" aria-pressed="false">LIGHT</button><button type="button" data-theme-choice="dark" aria-pressed="true">DARK</button></div>
+        <div class="theme-toggle" id="theme-toggle" role="group" aria-label="Colour theme"><button type="button" data-theme-choice="light" aria-label="Light theme" title="Light theme" aria-pressed="false">☼</button><button type="button" data-theme-choice="dark" aria-label="Dark theme" title="Dark theme" aria-pressed="true">☾</button></div>
       </div>
       <div class="explore-controls" aria-label="Artwork and appearance controls">
         <button class="zoom-symbol" id="zoom-out" type="button" aria-label="Zoom out">−</button>
