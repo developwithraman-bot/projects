@@ -501,6 +501,14 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
 @media(max-width:700px){.exhibition-jump{top:calc(19px + env(safe-area-inset-top));right:20px;font-size:6px;letter-spacing:.1em}.gallery-detail-close{padding:8px 9px}.gallery-detail-head{align-items:center}.gallery-ending-meta{flex-wrap:wrap;align-items:flex-end}}
 @media(prefers-reduced-motion:reduce){.skip-link,.exhibition-jump,.gallery-detail-close,.ending-return{transition:none}}
 </style>
+<style>
+/* Gallery introduction: scroll-driven particle assembly, independent of the closing NOTHING scene. */
+#gallery-intro-title{position:relative;display:inline-block;white-space:nowrap;overflow:visible}
+#gallery-intro-title.is-particle-ready{color:transparent!important;-webkit-text-fill-color:transparent}
+#gallery-intro-particles{position:absolute;z-index:2;left:-20%;top:-90%;width:140%;height:280%;display:block;overflow:visible;pointer-events:none}
+@media(max-width:700px){#gallery-intro-particles{left:-18%;top:-82%;width:136%;height:264%}}
+@media(prefers-reduced-motion:reduce){#gallery-intro-title.is-particle-ready{color:inherit!important;-webkit-text-fill-color:currentColor}#gallery-intro-particles{display:none}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#portal">Skip to the photographic exhibition</a>
@@ -539,7 +547,7 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
  <div class="portal-track" id="portal-track"><div class="portal-stage" id="portal-stage">
   <canvas id="portal-canvas" tabindex="0" role="group" aria-label="Three-dimensional photographic runway. Scroll to move between six artworks. Focus this canvas and press Enter or Space to inspect the nearest artwork. Press Escape to close its details."></canvas>
   <div class="gallery-vignette" aria-hidden="true"></div>
-  <header class="gallery-top"><span>SABLE</span><span>THE PHOTOGRAPHIC RUNWAY</span></header>
+  <header class="gallery-top"><span>SABLE</span><span id="gallery-intro-title" aria-label="THE PHOTOGRAPHIC RUNWAY">THE PHOTOGRAPHIC RUNWAY<canvas id="gallery-intro-particles" aria-hidden="true"></canvas></span></header>
   <div class="gallery-bottom"><span>06 PLATES / ONE CONTINUOUS STUDY</span><span>SCROLL TO WALK · CLICK TO STUDY · CLICK IMAGE AGAIN TO RETURN</span></div>
   <div class="gallery-caption" id="gallery-caption"><span>01 / 06</span><strong>THE HUMAN TRACE</strong><i>SHADOW STUDY</i></div>
   <div class="last-plate-copy" id="last-plate-copy" aria-live="polite">
@@ -673,7 +681,7 @@ function initSableKineticTypography(){
   ));
  });
  /* Small metadata gets a quick directional wipe; dynamic captions remain untouched. */
- document.querySelectorAll(".transition-note-index,.after-label,.after-meta,.field-note-index,.study-card>span,.gallery-top span,.gallery-bottom span,.gallery-ending-side>span,.gallery-ending-meta span,.last-plate-copy>span").forEach((element,index)=>{
+ document.querySelectorAll(".transition-note-index,.after-label,.after-meta,.field-note-index,.study-card>span,.gallery-top span:not(#gallery-intro-title),.gallery-bottom span,.gallery-ending-side>span,.gallery-ending-meta span,.last-plate-copy>span").forEach((element,index)=>{
   const direction=index%2===0?-1:1;
   split(element,"words",(node,self)=>gsap.fromTo(self.words,
    {xPercent:direction*52,autoAlpha:0},
@@ -1030,6 +1038,60 @@ document.addEventListener("visibilitychange",syncReelLoop);
  const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches,coarse=matchMedia("(pointer:coarse)").matches;
  const roomHalfWidth=coarse?3.4:5.4,pictureX=roomHalfWidth-.38,frameX=roomHalfWidth-.31;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+ /* Scroll-driven gallery title: particles assemble into the existing introduction label.
+    This canvas is isolated from the closing NOTHING particle scene and never changes it. */
+ const introTitle=document.getElementById("gallery-intro-title"),introCanvas=document.getElementById("gallery-intro-particles");
+ let introParticleField=null,introScrollProgress=0;
+ function initGalleryIntroParticles(){
+  if(reduced||!introTitle||!introCanvas)return;
+  const ctx=introCanvas.getContext("2d",{alpha:true});if(!ctx)return;
+  const label="THE PHOTOGRAPHIC RUNWAY",count=coarse?620:980;
+  const random=seed=>{const v=Math.sin(seed*127.1+311.7)*43758.5453;return v-Math.floor(v);};
+  let particles=[],fieldWidth=0,fieldHeight=0,pixelRatio=1;
+  function resizeField(){
+   const rect=introTitle.getBoundingClientRect();if(!rect.width||!rect.height)return;
+   pixelRatio=Math.min(window.devicePixelRatio||1,2);
+   fieldWidth=Math.max(1,rect.width*1.4);fieldHeight=Math.max(24,rect.height*2.8);
+   introCanvas.width=Math.round(fieldWidth*pixelRatio);introCanvas.height=Math.round(fieldHeight*pixelRatio);
+   ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
+   const sample=document.createElement("canvas"),sampleScale=3;
+   sample.width=Math.ceil(fieldWidth*sampleScale);sample.height=Math.ceil(fieldHeight*sampleScale);
+   const sampleCtx=sample.getContext("2d",{willReadFrequently:true});if(!sampleCtx)return;
+   sampleCtx.scale(sampleScale,sampleScale);
+   const style=getComputedStyle(introTitle);
+   sampleCtx.font=style.font;sampleCtx.textAlign="center";sampleCtx.textBaseline="middle";
+   if("letterSpacing" in sampleCtx)sampleCtx.letterSpacing=style.letterSpacing;
+   sampleCtx.fillStyle="#fff";sampleCtx.fillText(label,fieldWidth*.5,fieldHeight*.5);
+   const pixels=sampleCtx.getImageData(0,0,sample.width,sample.height).data,targets=[];
+   for(let y=0;y<sample.height;y+=2)for(let x=0;x<sample.width;x+=2){
+    if(pixels[(y*sample.width+x)*4+3]>110)targets.push([x/sampleScale,y/sampleScale]);
+   }
+   if(!targets.length)return;
+   particles=Array.from({length:count},(_,i)=>{
+    const target=targets[Math.floor(random(i+13)*targets.length)];
+    return {x:random(i+31)*fieldWidth,y:random(i+47)*fieldHeight,tx:target[0],ty:target[1],seed:random(i+71),size:.42+random(i+97)*.38,alpha:.48+random(i+131)*.5};
+   });
+   introTitle.classList.add("is-particle-ready");
+   drawIntroParticles(introScrollProgress);
+  }
+  function drawIntroParticles(progress){
+   if(!particles.length||!fieldWidth||!fieldHeight)return;
+   const t=clamp(progress/.052,0,1),formed=t*t*(3-2*t);
+   ctx.clearRect(0,0,fieldWidth,fieldHeight);
+   for(let i=0;i<particles.length;i++){
+    const p=particles[i],drift=1-formed;
+    const x=lerp(p.x,p.tx,formed)+Math.sin(p.seed*17+progress*18)*drift*2.1;
+    const y=lerp(p.y,p.ty,formed)+Math.cos(p.seed*23+progress*16)*drift*1.35;
+    ctx.fillStyle="rgba(244,242,238,"+(p.alpha*(.24+.76*formed)).toFixed(3)+")";
+    ctx.fillRect(x-p.size*.5,y-p.size*.5,p.size,p.size);
+   }
+  }
+  introParticleField={draw:drawIntroParticles};
+  const build=()=>resizeField();
+  if(document.fonts?.ready)document.fonts.ready.then(build).catch(build);else build();
+  window.addEventListener("resize",build,{passive:true});
+ }
+ initGalleryIntroParticles();
  const urls=[null,"/media/gallery-01.webp","/media/gallery-03.webp","/media/gallery-04.webp","/media/gallery-05.webp","/media/gallery-06.webp","/media/26.webp"];
  const works=[
   null,
@@ -1335,6 +1397,8 @@ document.addEventListener("visibilitychange",syncReelLoop);
  function setProgress(next){
   if(focusActive)return;
   progress=clamp(next,0,1);
+  introScrollProgress=progress;
+  introParticleField?.draw(progress);
   if(reduced&&renderer&&camera){update(1);renderer.render(scene,camera);}else start();
  }
 
