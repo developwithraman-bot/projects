@@ -103,7 +103,7 @@ assert.match(scriptTags[0][2], /points\.scale\.setScalar\(currentZoom\)/, "Closi
 assert.doesNotMatch(scriptTags[0][2], /const cinematicScale=/, "Do not scale the closing NOTHING particles beyond their compact state");
 assert.match(scriptTags[0][2], /const expansion=1\+Math\.pow\(clamp\(\(t-\.18\)\/\.64,0,1\),1\.28\)\*5\.8/, "Gallery intro particles must expand dramatically after resolving");
 assert.match(scriptTags[0][2], /const fade=1-smoothstep\(\.76,1,t\)/, "Gallery intro particles must fade after expansion");
-assert.match(scriptTags[0][2], /const finalFallback=!hit&&progress>=\.92/, "Final gallery plate must remain inspectable at the end of the runway");
+assert.match(scriptTags[0][2], /const finalFallback=!finalHit&&progress>=\.92/, "Final gallery plate must remain inspectable at the end of the runway");
 assert.match(scriptTags[0][2], /points\.scale\.setScalar\(currentZoom\)/, "Closing NOTHING particles must retain their compact scale");
 assert.doesNotMatch(scriptTags[0][2], /const cinematicScale=/, "Do not scale the closing NOTHING particles beyond their compact state");
 assert.match(scriptTags[0][2], /window\.sableEndingSetProgress\?\.\(value\)/, "Closing NOTHING scene scroll mapping must remain intact");
