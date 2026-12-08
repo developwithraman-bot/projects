@@ -993,6 +993,8 @@ document.addEventListener("visibilitychange",syncReelLoop);
   const picture=new THREE.Mesh(new THREE.PlaneGeometry(width,height),material);
   picture.position.set(side*pictureX,y,z+.075);picture.rotation.set(0,rotation+layout.yaw,layout.tilt);
   picture.userData.workIndex=index;picture.userData.artWidth=width;picture.userData.artHeight=height;picture.userData.gallerySide=side;
+  picture.userData.runwayMaterial=material;picture.userData.runwayFrameMaterial=frameMaterial;
+  picture.userData.baseFrameColor=frameMaterial.color.clone();picture.userData.fadeAmount=-1;
   scene.add(picture);artworks.push(picture);
   addSpot(side,z,layout.width>5?1650:1450);
  }
@@ -1086,6 +1088,21 @@ document.addEventListener("visibilitychange",syncReelLoop);
    lookTarget.y+=(targetLookY-lookTarget.y)*damping;
    lookTarget.z=camera.position.z-10;
    camera.lookAt(lookTarget);
+  }
+  /* Distant wall photographs emerge through a restrained light fade instead of popping in. */
+  for(const picture of artworks){
+   const material=picture.userData.runwayMaterial;
+   if(!material)continue;
+   const distance=camera.position.z-picture.position.z;
+   const fadeT=clamp((26-distance)/(26-13),0,1);
+   const fade=fadeT*fadeT*(3-2*fadeT);
+   if(Math.abs(fade-(picture.userData.fadeAmount??-1))>.012){
+    picture.userData.fadeAmount=fade;
+    material.color.setScalar(fade);
+    material.emissiveIntensity=.055*fade;
+    const frameMaterial=picture.userData.runwayFrameMaterial;
+    if(frameMaterial)frameMaterial.color.copy(picture.userData.baseFrameColor).multiplyScalar(fade);
+   }
   }
   progressFill.style.transform="scaleX("+progress.toFixed(4)+")";
   progressFill.parentElement.style.opacity=String(1-finalProgress*.9);
@@ -1229,9 +1246,9 @@ document.addEventListener("visibilitychange",syncReelLoop);
 
  async function init(){
   try{
-   renderer=new THREE.WebGLRenderer({canvas,alpha:false,antialias:!coarse,powerPreference:"high-performance"});
+   renderer=new THREE.WebGLRenderer({canvas,alpha:false,antialias:false,powerPreference:"low-power"});
    renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;
-   renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.72:1.1));
+   renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.72:1.0));
    renderer.setSize(Math.max(1,stage.clientWidth),Math.max(1,stage.clientHeight),false);
    renderer.setClearColor(0x000000,1);
    scene=new THREE.Scene();scene.background=new THREE.Color(0x000000);
