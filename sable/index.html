@@ -278,105 +278,131 @@ html,body,#reel-track,#experience,.after-reel,.field-lab,#warp-text,.portal,.por
 /* Native system cursor everywhere; no SABLE cursor replacement or gallery crosshair. */
 html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
 
-/* Focus composition: lift the selected plate, then reveal the title beneath it. */
+/* Focus composition: a bespoke editorial panel beside the selected photograph. */
 #copy{
- left:50%!important;
+ left:clamp(26px,6vw,92px)!important;
  right:auto!important;
- bottom:clamp(46px,6.5vh,72px)!important;
- width:min(920px,92vw)!important;
- text-align:center!important;
+ top:50%!important;
+ bottom:auto!important;
+ width:min(410px,30vw)!important;
+ text-align:left!important;
  opacity:0;
  visibility:hidden;
- transform:translate3d(-50%,28px,38px)!important;
- transition:opacity .42s ease,transform .9s cubic-bezier(.22,1,.36,1),visibility 0s linear .9s;
+ transform:translate3d(-24px,calc(-50% + 12px),38px)!important;
+ transition:opacity .58s ease,transform 1.12s cubic-bezier(.22,1,.36,1),visibility 0s linear 1.12s;
  pointer-events:none;
 }
 #experience.is-image-focused #copy{
  opacity:1;
  visibility:visible;
- transform:translate3d(-50%,0,38px)!important;
+ transform:translate3d(0,-50%,38px)!important;
  transition-delay:0s;
 }
-#experience.is-image-focused #copy .kicker{display:none!important}
+#experience.is-image-focused #copy .kicker{
+ display:flex!important;
+ justify-content:flex-start;
+ margin:0 0 25px;
+ color:rgba(242,239,233,.58);
+ font-size:9px;
+ letter-spacing:.19em;
+}
+#copy h1{
+ max-width:8ch!important;
+ margin:0!important;
+ color:#f2efe9!important;
+ font-family:var(--display)!important;
+ font-size:clamp(48px,5.2vw,86px)!important;
+ font-style:normal!important;
+ font-weight:500!important;
+ line-height:.88!important;
+ letter-spacing:-.085em!important;
+ text-align:left!important;
+ text-wrap:balance;
+ text-shadow:0 12px 38px rgba(0,0,0,.5);
+}
 #copy .description{
  display:block!important;
- width:min(760px,84vw);
- max-width:760px;
- margin:clamp(16px,2.2vh,28px) auto 0;
+ width:100%;
+ max-width:36ch;
+ margin:25px 0 0;
  padding:0;
- color:rgba(242,239,233,.88);
+ color:rgba(242,239,233,.84);
  font-family:var(--display)!important;
- font-size:clamp(20px,2.15vw,29px);
+ font-size:clamp(16px,1.35vw,20px);
  font-style:normal;
  font-weight:400;
- line-height:1.25;
- letter-spacing:-.045em;
- text-align:center;
- text-wrap:balance;
+ line-height:1.48;
+ letter-spacing:-.035em;
+ text-align:left;
+ text-wrap:pretty;
  transition:none;
 }
 #copy .description:before{
  content:"";
  display:block;
- width:clamp(54px,6vw,82px);
+ width:58px;
  height:1px;
- margin:0 auto clamp(13px,1.6vh,20px);
- background:rgba(242,239,233,.55);
+ margin:0 0 19px;
+ background:rgba(242,239,233,.58);
 }
 #copy .description{will-change:transform,opacity,filter}
-#copy h1{
- max-width:10ch!important;
- margin:0 auto!important;
- color:#f2efe9!important;
- font-family:var(--display)!important;
- font-size:clamp(76px,8.8vw,142px)!important;
- font-style:normal!important;
- font-weight:500!important;
- line-height:.82!important;
- letter-spacing:-.085em!important;
- text-align:center!important;
- text-wrap:balance;
- text-shadow:0 12px 38px rgba(0,0,0,.5);
-}
 #copy h1 .hero-title-line{
  display:block;
  overflow:hidden;
- padding:0 .06em .075em;
+ padding:0 .06em .075em 0;
  margin:0 0 -.075em;
  perspective:900px;
  transform-style:preserve-3d;
 }
 #copy h1 .hero-title-line>span{
  display:block;
- transform-origin:50% 100%;
+ transform-origin:0 50%;
  backface-visibility:hidden;
  will-change:transform,opacity,filter;
 }
 #experience.is-image-focused:before{
- background:linear-gradient(0deg,rgba(0,0,0,.42),transparent 52%,rgba(0,0,0,.10));
+ background:linear-gradient(90deg,rgba(0,0,0,.58),rgba(0,0,0,.20) 38%,transparent 72%),linear-gradient(0deg,rgba(0,0,0,.20),transparent 52%,rgba(0,0,0,.08));
+}
+@media(max-width:900px) and (min-width:701px){
+ #copy{left:24px!important;width:30vw!important}
+ #copy h1{font-size:clamp(43px,5.5vw,64px)!important}
+ #copy .description{font-size:clamp(15px,1.8vw,17px)}
 }
 @media(max-width:700px){
  #copy{
-  bottom:calc(28px + env(safe-area-inset-bottom))!important;
+  left:50%!important;
+  right:auto!important;
+  top:auto!important;
+  bottom:calc(24px + env(safe-area-inset-bottom))!important;
   width:min(92vw,560px)!important;
+  text-align:center!important;
+  transform:translate3d(-50%,18px,38px)!important;
  }
+ #experience.is-image-focused #copy{transform:translate3d(-50%,0,38px)!important}
+ #experience.is-image-focused #copy .kicker{justify-content:center;margin:0 0 11px;font-size:7px}
  #copy h1{
-  font-size:clamp(54px,14vw,88px)!important;
-  line-height:.76!important;
-  letter-spacing:-.045em!important;
+  max-width:10ch!important;
+  margin:0 auto!important;
+  font-size:clamp(46px,12vw,76px)!important;
+  line-height:.84!important;
+  letter-spacing:-.07em!important;
+  text-align:center!important;
  }
  #copy .description{
   width:min(90vw,560px);
-  margin-top:17px;
-  font-size:clamp(17px,4.5vw,22px);
-  line-height:1.28;
-  letter-spacing:-.045em;
+  max-width:35ch;
+  margin:16px auto 0;
+  font-size:clamp(15px,4vw,19px);
+  line-height:1.34;
+  letter-spacing:-.035em;
+  text-align:center;
  }
- #copy .description:before{margin-bottom:13px}
+ #copy .description:before{margin:0 auto 12px}
  #copy h1 .hero-title-line{padding-bottom:.07em;margin-bottom:-.07em}
+ #experience.is-image-focused:before{background:linear-gradient(0deg,rgba(0,0,0,.70),transparent 67%,rgba(0,0,0,.12))}
 }
 @media(prefers-reduced-motion:reduce){
- #copy,#experience.is-image-focused #copy{transition:none!important;transform:translate3d(-50%,0,38px)!important}
+ #copy,#experience.is-image-focused #copy{transition:none!important;transform:translate3d(0,-50%,38px)!important}
  #copy h1 .hero-title-line>span,#copy .description{will-change:auto}
 }
 </style>
@@ -479,10 +505,10 @@ if (!siteReducedMotion) {
 }
 
 const chapters=[
- {k:"01 / THE HUMAN FORM",t:"A face<br>in shadow.",d:"A shift in light changes the face, revealing a different balance of presence and shadow."},
- {k:"02 / GEOMETRY & SPACE",t:"Space<br>has a shape.",d:"A single movement can change the geometry of a space, shifting its lines, weight and distance."},
- {k:"03 / MATERIAL & FORM",t:"Form<br>holds light.",d:"A small change in light reveals the texture, reflection and quiet character held within a surface."},
- {k:"04 / COMPOSITION",t:"Every detail<br>has a place.",d:"Every detail changes the balance between the subject and the space around it."}
+ {k:"01 / THE HUMAN FORM",t:"A face<br>in shadow.",d:"A face emerges where the light ends. The shadow keeps the rest just out of reach."},
+ {k:"02 / GEOMETRY & SPACE",t:"Space<br>has a shape.",d:"Lines divide the frame. Distance turns architecture into a study of balance and proportion."},
+ {k:"03 / MATERIAL & FORM",t:"Form<br>holds light.",d:"Light catches the surface, exposing the grain, tension and depth held within its texture."},
+ {k:"04 / COMPOSITION",t:"Every detail<br>has a place.",d:"Each element earns its place. The frame settles when nothing competes for attention."}
 ];
 const paths=["/media/01.webp","/media/02.webp","/media/03.webp","/media/04.webp"];
 const $=s=>document.querySelector(s);
@@ -697,7 +723,7 @@ function renderReelFrame(){
   const angle=i*(Math.PI/2)-currentTurn,focus=Math.pow(Math.max(0,Math.cos(angle)),2.2);
   const selected=i===heroFocusedIndex;
   const imageLift=selected?heroFocusMix*(mobile?.36:.56):0;
-  mesh.position.set(smoothX*.10*focus,baseRadius*Math.sin(angle)+smoothY*.08*focus+imageLift,baseRadius*Math.cos(angle));
+  mesh.position.set(smoothX*.10*focus+(selected&&!mobile?heroFocusMix*1.55:0),baseRadius*Math.sin(angle)+smoothY*.08*focus+imageLift,baseRadius*Math.cos(angle));
   mesh.rotation.set(-angle+smoothY*.018*focus,smoothX*.022*focus,0);
   mesh.userData.material.uniforms.uFocus.value=focus;mesh.userData.material.uniforms.uTime.value=elapsed;
   const focusScale=selected?heroFocusMix*.135: -heroFocusMix*.16;
@@ -767,27 +793,27 @@ function setupHeroIdentityScroll(){
   scrollTrigger:{
    trigger:track,
    start:"top top",
-   end:()=>"+="+Math.max(1,Math.round((track.offsetHeight-innerHeight)*.30)),
+   end:()=>"+="+Math.max(1,Math.round((track.offsetHeight-innerHeight)*.38)),
    scrub:.62,
    invalidateOnRefresh:true
   }
  });
  /* Vector mark is resized, never magnified as a pre-rasterised compositor layer. */
- intro.to(path||{}, {strokeDashoffset:0,ease:"none",duration:.2},0);
- intro.to(symbol,{width:25,height:25,ease:"none",duration:.42},.06);
- intro.to(word,{fontSize:wordBaseSize,letterSpacing:".24em",textShadow:"none",ease:"none",duration:.42},.06);
- intro.to(brand,{gap:9,x:0,y:0,ease:"none",duration:.42},.06);
+ intro.to(path||{}, {strokeDashoffset:0,ease:"none",duration:.28},0);
+ intro.to(symbol,{width:25,height:25,ease:"none",duration:.58},.08);
+ intro.to(word,{fontSize:wordBaseSize,letterSpacing:".24em",textShadow:"none",ease:"none",duration:.58},.08);
+ intro.to(brand,{gap:9,x:0,y:0,ease:"none",duration:.58},.08);
  /* Logo lockup completes its move first. Only then does the editorial hero copy enter. */
- intro.fromTo([number,indexLine,total],{y:8,autoAlpha:0,scaleY:.86},{y:0,autoAlpha:1,scaleY:1,ease:"none",duration:.18,stagger:.035},.58);
- intro.fromTo(renderState,{y:8,autoAlpha:0,letterSpacing:".28em"},{y:0,autoAlpha:1,letterSpacing:".14em",ease:"none",duration:.16},.70);
+ intro.fromTo([number,indexLine,total],{y:8,autoAlpha:0,scaleY:.86},{y:0,autoAlpha:1,scaleY:1,ease:"none",duration:.22,stagger:.035},.74);
+ intro.fromTo(renderState,{y:8,autoAlpha:0,letterSpacing:".28em"},{y:0,autoAlpha:1,letterSpacing:".14em",ease:"none",duration:.18},.88);
  intro.fromTo(imagery,
   {clipPath:"inset(48% 48% 48% 48% round 1px)",rotationX:-7,scale:.985,autoAlpha:0},
-  {clipPath:"inset(0% 0% 0% 0% round 0px)",rotationX:0,scale:1,autoAlpha:1,ease:"none",duration:.58},
-  .50
+  {clipPath:"inset(0% 0% 0% 0% round 0px)",rotationX:0,scale:1,autoAlpha:1,ease:"none",duration:.68},
+  .76
  );
- intro.fromTo(cueReveal,{y:8,autoAlpha:0},{y:0,autoAlpha:1,ease:"none",duration:.12},.78);
- intro.to(cueReveal,{y:-8,autoAlpha:0,ease:"none",duration:.1},.91);
- intro.fromTo(cueExplore,{y:8,autoAlpha:0},{y:0,autoAlpha:1,ease:"none",duration:.12},.92);
+ intro.fromTo(cueReveal,{y:8,autoAlpha:0},{y:0,autoAlpha:1,ease:"none",duration:.15},1.02);
+ intro.to(cueReveal,{y:-8,autoAlpha:0,ease:"none",duration:.12},1.18);
+ intro.fromTo(cueExplore,{y:8,autoAlpha:0},{y:0,autoAlpha:1,ease:"none",duration:.15},1.20);
  window.sableHeroTimeline=intro;
  if(document.fonts?.ready)document.fonts.ready.then(()=>ScrollTrigger.refresh());
 }
