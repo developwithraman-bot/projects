@@ -198,21 +198,21 @@
       copy: "From the fluid fall of a lilac drape to the sweep of a festive skirt, we look at how a garment moves before we call it finished. Tell us the shape you have in mind; we'll help explore what can be made.",
       note: "Custom fit begins with listening.",
       image: "/assets/lookbook/lilac-embroidered-drape.webp",
-      alt: "Lilac embellished draped outfit with a contemporary silhouette"
+      alt: "Lilac embellished draped outfit with a contemporary silhouette", className: "face-focus-lilac"
     },
     textile: {
       number: "02", title: "It often starts with a fabric you love.",
       copy: "A rail of considered fabrics, a folded saree, a colour that catches your eye. Bring us the textile you already own or ask us to help you explore options for a new outfit.",
       note: "Same fabric. New silhouette. A whole new story.",
       image: "/assets/studio/fabric-selection.webp",
-      alt: "A curated selection of colourful folded fabrics and sarees"
+      alt: "A curated selection of colourful folded fabrics and sarees", className: "fabric-focus"
     },
     craft: {
       number: "03", title: "The little details change everything.",
       copy: "An embroidered edge, a carefully placed motif, a thoughtful finish. Our photographs show the richness of the details we love; your design conversation is where we work out which details belong in your piece.",
       note: "The finish should feel considered, never crowded.",
       image: "/assets/details/red-embroidery.webp",
-      alt: "Close-up of red fabric with decorative embroidery and beadwork"
+      alt: "Close-up of red fabric with decorative embroidery and beadwork", className: "fabric-focus"
     }
   };
   const story = $("[data-story-experience]");
@@ -240,6 +240,7 @@
         nextImage.onload = () => {
           img.src = chapter.image;
           img.alt = chapter.alt;
+          img.className = chapter.className || "fabric-focus";
           img.style.opacity = "1";
         };
         nextImage.onerror = () => { img.style.opacity = "1"; };
@@ -328,12 +329,12 @@
     if (lookInput && lookParam) lookInput.value = lookParam;
     if (garmentInput && garmentParam && Array.from(garmentInput.options).some(option => option.value === garmentParam)) garmentInput.value = garmentParam;
     const imageByLook = [
-      [/lilac/i, "/assets/lookbook/lilac-embroidered-drape.webp"],
-      [/festive layer|pastel|marigold/i, "/assets/lookbook/pastel-lehenga-yellow-drape.webp"],
-      [/after dark/i, "/assets/lookbook/midnight-evening-look.webp"],
-      [/threads|embroidery/i, "/assets/details/red-embroidery.webp"],
-      [/fabric edit|inside the studio/i, "/assets/studio/fabric-selection.webp"],
-      [/sunlit yellow|yellow/i, "/assets/hero/yellow-occasion-look.webp"]
+      [/lilac/i, "/assets/lookbook/lilac-embroidered-drape.webp", "face-focus-lilac"],
+      [/festive layer|pastel|marigold/i, "/assets/lookbook/pastel-lehenga-yellow-drape.webp", "face-focus-pastel"],
+      [/after dark/i, "/assets/lookbook/midnight-evening-look.webp", "face-focus-midnight"],
+      [/threads|embroidery/i, "/assets/details/red-embroidery.webp", "fabric-focus"],
+      [/fabric edit|inside the studio/i, "/assets/studio/fabric-selection.webp", "fabric-focus"],
+      [/sunlit yellow|yellow/i, "/assets/hero/yellow-occasion-look.webp", "face-focus-yellow"]
     ];
     const summaryRoot = customForm.parentElement;
     const previewImage = $("[data-order-preview-image]", summaryRoot);
@@ -390,6 +391,7 @@
       if (previewImage) {
         const match = imageByLook.find(([pattern]) => pattern.test(look));
         const nextImage = match ? match[1] : "/assets/hero/yellow-occasion-look.webp";
+        previewImage.className = match?.[2] || "face-focus-yellow";
         if (previewImage.getAttribute("src") !== nextImage) previewImage.src = nextImage;
       }
     };
@@ -659,6 +661,11 @@
   };
   const openBag = trigger => {
     lastBagTrigger = trigger || document.activeElement;
+    if (lastBagTrigger.closest?.("#mobilePanel")) {
+      mobilePanel?.classList.remove("open");
+      menuButton?.setAttribute("aria-expanded", "false");
+      lastBagTrigger = menuButton || lastBagTrigger;
+    }
     previousBodyOverflow = document.body.style.overflow;
     bagOverlay.hidden = false;
     document.body.style.overflow = "hidden";
