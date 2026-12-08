@@ -876,16 +876,16 @@ function setupHeroIdentityScroll(){
   path.style.strokeDashoffset=String(length);
  }
  const intro=gsap.timeline({delay:.2,defaults:{overwrite:"auto"}});
- intro.to(symbol,{scale:1,autoAlpha:1,duration:.52,ease:"power2.out"},0);
- if(path)intro.to(path,{strokeDashoffset:0,duration:.92,ease:"power2.out"},.08);
- intro.to(word,{scaleX:1,autoAlpha:1,duration:.72,ease:"power3.out"},.42);
+ intro.to(symbol,{scale:1,autoAlpha:1,duration:.95,ease:"power2.out"},0);
+ if(path)intro.to(path,{strokeDashoffset:0,duration:1.55,ease:"power2.inOut"},.08);
+ intro.to(word,{scaleX:1,autoAlpha:1,duration:1.25,ease:"power3.inOut"},.72);
  /* The lockup travels as one layer: no per-frame font-size, width, gap or layout animation. */
- intro.to(brand,{x:0,y:0,scale:1,duration:1.82,ease:"power3.inOut",force3D:true},1.22);
- intro.to([number,indexLine,total],{y:0,autoAlpha:1,duration:.62,stagger:.07,ease:"power3.out"},2.88);
- intro.to(renderState,{y:0,autoAlpha:1,duration:.55,ease:"power3.out"},3.02);
- intro.to(imagery,{clipPath:"inset(0% 0% 0% 0% round 0px)",scale:1,autoAlpha:1,duration:1.38,ease:"power3.out"},3.12);
- intro.to(cueExplore,{y:0,autoAlpha:1,duration:.95,ease:"power3.out"},4.12);
- intro.to(cueExplore,{letterSpacing:".2em",duration:.8,ease:"sine.out"},4.22);
+ intro.to(brand,{x:0,y:0,scale:1,duration:2.85,ease:"power3.inOut",force3D:true},2.18);
+ intro.to([number,indexLine,total],{y:0,autoAlpha:1,duration:.62,stagger:.07,ease:"power3.out"},5.12);
+ intro.to(renderState,{y:0,autoAlpha:1,duration:.55,ease:"power3.out"},5.28);
+ intro.to(imagery,{clipPath:"inset(0% 0% 0% 0% round 0px)",scale:1,autoAlpha:1,duration:1.38,ease:"power3.out"},5.48);
+ intro.to(cueExplore,{y:0,autoAlpha:1,duration:.95,ease:"power3.out"},6.42);
+ intro.to(cueExplore,{letterSpacing:".2em",duration:.8,ease:"sine.out"},6.52);
  window.sableHeroTimeline=intro;
  if(document.fonts?.ready)document.fonts.ready.then(()=>{if(window.sableHeroTimeline===intro)intro.invalidate();});
 }
