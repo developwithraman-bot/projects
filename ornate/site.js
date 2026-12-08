@@ -363,9 +363,9 @@
   // Prefill the custom garment brief when a customer arrives from a selected look.
   const customForm = $("#customOrderForm");
   if (customForm) {
-    const wizardSteps = $("[data-wizard-step]", customForm).length
-      ? $("[data-wizard-step]", customForm)
-      : $(".customiser-step", customForm);
+    const wizardSteps = $$("[data-wizard-step]", customForm).length
+      ? $$("[data-wizard-step]", customForm)
+      : $$(".customiser-step", customForm);
     const wizardNames = ["The piece", "Size & fit", "Fabric & finish", "Date & delivery", "Your details"];
     let activeWizardStep = 0;
     const wizardHeader = document.createElement("div");
