@@ -595,8 +595,8 @@ document.addEventListener("visibilitychange",syncReelLoop);
 
  function addSpot(side,z,power=1180){
 
-  const spot=new THREE.SpotLight(light?0xffffff:0xfff8f0,1,0,.46,.88,2);
-  spot.power=power*(light?.72:1);spot.userData.basePower=power;spot.distance=0;spot.decay=2;
+  const spot=new THREE.SpotLight(0xfff8f0,1,0,.46,.88,2);
+  spot.power=power;spot.userData.basePower=power;spot.distance=0;spot.decay=2;
   spot.position.set(side*(pictureX-1.35),3.85,z+1.9);
   const target=new THREE.Object3D();target.position.set(side*pictureX,.05,z);
   scene.add(target);spot.target=target;scene.add(spot);runwaySpotlights.push(spot);
