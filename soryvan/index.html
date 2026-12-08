@@ -1560,7 +1560,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
  function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
  function initStudy(){
   try{
-   studyRenderer=new THREE.WebGLRenderer({canvas:materialCanvas,alpha:false,antialias:!isCoarse,powerPreference:"low-power"});
+   studyRenderer=new THREE.WebGLRenderer({canvas:materialCanvas,alpha:false,antialias:false,powerPreference:"low-power"});
    studyRenderer.outputColorSpace=THREE.SRGBColorSpace;
    studyRenderer.setClearColor(0x171918,1);
    studyScene=new THREE.Scene();
