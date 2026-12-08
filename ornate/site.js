@@ -338,24 +338,50 @@
     });
   });
 
-  // Forms are deliberately WhatsApp-led: the customer reviews and sends the message.
-  $$("form[data-whatsapp-form]").forEach(form => {
-    form.addEventListener("submit", event => {
+  // Enquiry records are persisted before the customer is handed to WhatsApp.
+  function showFormStatus(form,message,state,href){
+    let node=$("[data-appointment-status], [data-enquiry-status]",form);
+    if(!node){node=document.createElement("div");node.className="enquiry-status";node.setAttribute("role","status");node.setAttribute("aria-live","polite");form.appendChild(node)}
+    node.dataset.state=state||"";
+    node.replaceChildren(document.createTextNode(message));
+    if(href){const link=document.createElement("a");link.href=href;link.target="_blank";link.rel="noopener";link.textContent="Open WhatsApp message ↗";node.append(document.createElement("br"),link)}
+    return node;
+  }
+  function collectFields(form){
+    const result={};
+    for(const [key,raw] of new FormData(form).entries()){
+      if(key==="started_at"||raw instanceof File)continue;
+      if(Object.prototype.hasOwnProperty.call(result,key)){if(!Array.isArray(result[key]))result[key]=[result[key]];result[key].push(String(raw))}
+      else result[key]=String(raw);
+    }
+    return result;
+  }
+  $$("form[data-whatsapp-form]").forEach(form=>{
+    const started=$('input[name="started_at"]',form);
+    if(started&&!started.value)started.value=String(Date.now());
+    form.addEventListener("submit",async event=>{
       event.preventDefault();
-      if (!form.reportValidity()) return;
-      const title = form.getAttribute("data-form-title") || "Website enquiry";
-      const lines = ["Hello Ornate, I'd like to make an enquiry.", "", title, ""];
-      const data = new FormData(form);
-      data.forEach((value, key) => {
-        if (String(value).trim()) lines.push(key.replace(/[-_]/g, " ").replace(/\b\w/g, char => char.toUpperCase()) + ": " + value);
-      });
-      lines.push("", "Please let me know the next steps. Thank you.");
-      window.open(waUrl(lines.join("\n")), "_blank", "noopener");
-      const submit = $("button[type=submit]", form);
-      if (submit) {
-        const old = submit.textContent;
-        submit.textContent = "WhatsApp message prepared ↗";
-        window.setTimeout(() => { submit.textContent = old; }, 2200);
+      if(!form.reportValidity())return;
+      const submit=$('button[type="submit"]',form),original=submit?.textContent||"";
+      if(submit){submit.disabled=true;submit.textContent="Saving your request…"}
+      const fields=collectFields(form);
+      const lines=["Hello Ornate, I'd like to make an appointment enquiry.","",form.getAttribute("data-form-title")||"Appointment request",""];
+      Object.entries(fields).forEach(([key,value])=>{if(key!=="company_website"&&String(value).trim())lines.push(key.replace(/[-_]/g," ").replace(/\\b\\w/g,ch=>ch.toUpperCase())+": "+(Array.isArray(value)?value.join(", "):value))});
+      let waWindow=null;
+      try{waWindow=window.open("about:blank","_blank");if(waWindow)waWindow.opener=null}catch{}
+      try{
+        const response=await fetch("/api/enquiries",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind:"appointment",fields,saved_looks:[],idempotency_key:window.crypto?.randomUUID?.()||("ornate-"+Date.now()+"-"+Math.random().toString(36).slice(2)),started_at:Number(started?.value||Date.now())})});
+        const data=await response.json();
+        if(!response.ok||!data.ok)throw new Error(data.error||"The studio could not save your request.");
+        lines.push("","Enquiry reference: "+data.reference,"Please confirm the appointment time with me. Thank you.");
+        const link=waUrl(lines.join("\\n"));
+        if(waWindow)waWindow.location.replace(link);
+        showFormStatus(form,"Your appointment request is saved. Reference "+data.reference+". The studio will confirm availability.","success",waWindow?null:link);
+        if(submit)submit.textContent="Request saved ✓";
+      }catch(error){
+        if(waWindow&&!waWindow.closed)waWindow.close();
+        showFormStatus(form,error.message||"Could not save your request. Please try again or contact us on WhatsApp.","error");
+        if(submit){submit.disabled=false;submit.textContent=original}
       }
     });
   });
@@ -532,100 +558,68 @@
         $$("[data-order-unit-label]", customForm).forEach(label => label.textContent = nextUnit);
       });
     });
-    const referencePhotos = $("#orderReferencePhotos", customForm);
-    const referencePhotoNames = $("[data-reference-files]", customForm);
-    referencePhotos?.addEventListener("change", () => {
-      const names = Array.from(referencePhotos.files || []).map(file => file.name);
-      if (referencePhotoNames) referencePhotoNames.textContent = names.length
-        ? names.length + " reference photo" + (names.length === 1 ? "" : "s") + " selected: " + names.join(", ")
-        : "No reference photos selected.";
-    });
     updateSizeMode();
     updateSummary();
-    customForm.addEventListener("submit", event => {
+    const startedAtInput=$('input[name="started_at"]',customForm);
+    if(startedAtInput&&!startedAtInput.value)startedAtInput.value=String(Date.now());
+    const referencePhotos=$("#orderReferencePhotos",customForm);
+    const referencePhotoNames=$("[data-reference-files]",customForm);
+    const enquiryStatus=$("[data-enquiry-status]",customForm);
+    let customSubmissionKey=window.crypto?.randomUUID?.()||("ornate-"+Date.now()+"-"+Math.random().toString(36).slice(2));
+    referencePhotos?.addEventListener("change",()=>{
+      const count=Array.from(referencePhotos.files||[]).length;
+      if(referencePhotoNames)referencePhotoNames.textContent=count?count+" photo(s) selected. They will be stored securely with this enquiry.":"No reference photos selected.";
+    });
+    async function prepareReference(file){
+      if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("Please use JPG, PNG or WebP reference photos.");
+      if(file.size<=600*1024)return file;
+      if(!("createImageBitmap" in window))throw new Error("Please choose photos smaller than 600 KB.");
+      let bitmap;
+      try{bitmap=await createImageBitmap(file)}catch{throw new Error("A photo could not be read. Please use JPG, PNG or WebP.")};
+      const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement("canvas");
+      canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+      const context=canvas.getContext("2d",{alpha:false});context.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close?.();
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.76));canvas.width=0;canvas.height=0;
+      if(!blob||blob.size>600*1024)throw new Error("A photo is still too large after compression. Please choose a smaller image.");
+      return new File([blob],file.name.replace(/\\.[^.]+$/,"")+".jpg",{type:"image/jpeg",lastModified:Date.now()});
+    }
+    customForm.addEventListener("submit",async event=>{
       event.preventDefault();
-      if (!customForm.reportValidity()) return;
-      const value = id => $(id, customForm)?.value.trim() || "";
-      const selected = id => $(id, customForm)?.selectedOptions?.[0]?.textContent.trim() || "";
-      const lines = [
-        "ORNATE — CUSTOM GARMENT ENQUIRY",
-        "Hello Ornate, I'd like to discuss making or customising an outfit.",
-        "",
-        "SAVED LOOKBOOK SHORTLIST",
-        ...((window.__ornateReadBag?.() || []).length ? window.__ornateReadBag().map((item,index) => (index + 1) + ". " + item.name + " — " + item.garment) : ["No saved looks"]),
-        "",
-        "THE PIECE",
-        "Garment: " + selected("#orderGarment"),
-        "Quantity: " + (value("#orderQuantity") || "1"),
-        "Lookbook reference: " + (value("#orderLook") || "No specific look"),
-        "Silhouette: " + (selected("#orderSilhouette") || "Not decided"),
-        "Fit preference: " + selected("#orderFit"),
-        "Design changes: " + (value("#orderChanges") || "To discuss"),
-        "Requested alterations: " + (new FormData(customForm).getAll("modification").join(", ") || "To discuss"),
-        "",
-        "SIZE & MEASUREMENTS",
-        "Sizing method: " + selected("#sizeMode"),
-        "Standard size: " + (value("#orderStandardSize") || "Not supplied"),
-        "Measurement unit: " + (unitInput?.value || "cm")
-      ];
-      const labels = {
-        bust:"Bust",waist:"Waist",hip:"Hip",shoulder:"Shoulder",underbust:"Underbust",armhole:"Armhole",
-        "sleeve length":"Sleeve length","blouse length":"Blouse length","front neck depth":"Front neck depth",
-        "back neck depth":"Back neck depth","skirt or bottom length":"Skirt / bottom length","desired flare":"Desired flare",
-        "full garment length":"Full garment length","top length":"Top length","bottom length":"Bottom length",
-        "current garment length":"Current garment length","desired finished length":"Desired finished length"
-      };
-      if (sizeMode?.value === "custom") {
-        const measurements = [];
-        new FormData(customForm).forEach((v,k) => { if (labels[k] && String(v).trim()) measurements.push(labels[k]+": "+v+" "+(unitInput?.value||"cm")); });
-        lines.push("Measurements supplied: "+(measurements.length?measurements.join(" · "):"Not entered yet — please guide me."));
-      } else {
-        lines.push("Measurements: Please confirm which points are needed for this garment.");
-      }
-      lines.push(
-        "",
-        "FABRIC & FINISH",
-        "Fabric source: " + selected("#fabricSource"),
-        "Fabric type: " + selected("#fabricType"),
-        "Existing fabric condition: " + selected("#fabricCondition"),
-        "Available fabric length: " + (value("#fabricLength") ? value("#fabricLength")+" metres" : "Not supplied"),
-        "Fabric width: " + (value("#fabricWidth") ? value("#fabricWidth")+" inches" : "Not supplied"),
-        "Fabric condition notes: " + (value("#orderFabricIssues") || "No issues noted"),
-        "Colour: " + (value("#orderColour") || "Open to discussion"),
-        "Border / pallu / trims: " + selected("#orderBorder"),
-        "Lining / inner finish: " + selected("#orderLining"),
-        "Alterations selected: " + (new FormData(customForm).getAll("modification").join(", ") || "To discuss"),
-        "Embroidery / embellishment: " + selected("#orderWork"),
-        "Neckline: " + selected("#orderNeck"),
-        "Sleeves: " + selected("#orderSleeve"),
-        "Other finish notes: " + (value("#orderFinish") || "None supplied"),
-        "Reference photos selected: " + (Array.from(referencePhotos?.files || []).map(file => file.name).join(", ") || "None — may be sent in WhatsApp"),
-        "",
-        "OCCASION & DELIVERY",
-        "Occasion: " + selected("#orderOccasion"),
-        "Required by: " + (value("#orderNeedBy") || "To be discussed"),
-        "Delivery: " + selected("#deliveryType"),
-        "Location: " + (value("#orderLocation") || "To be confirmed"),
-        "Indicative budget: " + selected("#orderBudget"),
-        "Preferred consultation: " + selected("#orderConsultation"),
-        "",
-        "CUSTOMER",
-        "Name: " + value("#orderCustomer"),
-        "WhatsApp: " + value("#orderPhone"),
-        "Email: " + (value("#orderEmail") || "Not supplied"),
-        "Time zone: " + (value("#orderTimezone") || "IST / to be confirmed"),
-        "",
-        "Please review the design, measurements and fabric details with me. Kindly share feasibility, estimate, production timeline and the next fitting or video-call step.",
-        "I will send reference photos in this WhatsApp chat."
-      );
-      window.open(waUrl(lines.join("\n")), "_blank", "noopener");
-      const submit = $('button[type="submit"]', customForm);
-      if (submit) {
-        const original = submit.textContent;
-        submit.textContent = "Enquiry prepared — send in WhatsApp ↗";
-        window.setTimeout(() => { submit.textContent = original; }, 2600);
+      if(!customForm.reportValidity())return;
+      const value=id=>$(id,customForm)?.value.trim()||"",selected=id=>$(id,customForm)?.selectedOptions?.[0]?.textContent.trim()||"";
+      const fields=collectFields(customForm),savedLooks=window.__ornateReadBag?.()||[],files=Array.from(referencePhotos?.files||[]);
+      if(fields.company_website){showFormStatus(customForm,"Please try submitting the form again.","error");return}
+      if(files.length>3){showFormStatus(customForm,"Please attach no more than three reference photos.","error");return}
+      const submit=$('button[type="submit"]',customForm),original=submit?.textContent||"";
+      if(submit){submit.disabled=true;submit.textContent="Preparing your garment enquiry…"}
+      let waWindow=null;
+      try{waWindow=window.open("about:blank","_blank");if(waWindow)waWindow.opener=null}catch{}
+      try{
+        const prepared=[];for(const file of files)prepared.push(await prepareReference(file));
+        const body=new FormData();
+        body.set("payload",JSON.stringify({kind:"custom_order",fields,saved_looks:savedLooks,idempotency_key:customSubmissionKey,started_at:Number(startedAtInput?.value||Date.now())}));
+        prepared.forEach(file=>body.append("references",file,file.name));
+        if(submit)submit.textContent="Saving your enquiry…";
+        const response=await fetch("/api/enquiries",{method:"POST",body});
+        const data=await response.json();
+        if(!response.ok||!data.ok)throw new Error(data.error||"The studio could not save your enquiry.");
+        const lines=["ORNATE — CUSTOM GARMENT ENQUIRY","Hello Ornate, I'd like to discuss making or customising an outfit.","","ENQUIRY REFERENCE",data.reference,"","SAVED LOOKBOOK DESIGNS",...(savedLooks.length?savedLooks.map((item,index)=>(index+1)+". "+item.name+" — "+item.garment):["No saved designs"]),"","THE PIECE","Garment / service: "+(selected("#orderGarment")||"To discuss"),"Quantity: "+(value("#orderQuantity")||"1"),"Lookbook reference: "+(value("#orderLook")||"No specific look"),"Shape: "+(selected("#orderSilhouette")||"Not decided"),"Fit: "+(selected("#orderFit")||"To discuss"),"Changes requested: "+(value("#orderChanges")||"To discuss"),"Alterations: "+(Array.isArray(fields.modification)?fields.modification.join(", "):fields.modification||"To discuss"),"","SIZE & FIT","Sizing method: "+selected("#sizeMode"),"Standard size: "+(value("#orderStandardSize")||"Not supplied"),"Measurement unit: "+(unitInput?.value||"cm")];
+        const labels={bust:"Bust",waist:"Waist",hip:"Hip",shoulder:"Shoulder",underbust:"Underbust",armhole:"Armhole","sleeve length":"Sleeve length","blouse length":"Blouse length","front neck depth":"Front neck depth","back neck depth":"Back neck depth","skirt or bottom length":"Skirt / bottom length","desired flare":"Desired flare","full garment length":"Full garment length","top length":"Top length","bottom length":"Bottom length","current garment length":"Current garment length","desired finished length":"Desired finished length"};
+        const measurements=Object.entries(fields).filter(([key,val])=>labels[key]&&String(val).trim()).map(([key,val])=>labels[key]+": "+val+" "+(unitInput?.value||"cm"));
+        lines.push("Measurements: "+(measurements.length?measurements.join(" · "):"Please guide me on the required measurements."));
+        lines.push("","FABRIC & FINISH","Fabric source: "+selected("#fabricSource"),"Fabric type: "+selected("#fabricType"),"Fabric condition: "+selected("#fabricCondition"),"Available length: "+(value("#fabricLength")?value("#fabricLength")+" metres":"Not supplied"),"Fabric width: "+(value("#fabricWidth")?value("#fabricWidth")+" inches":"Not supplied"),"Fabric issues: "+(value("#orderFabricIssues")||"None noted"),"Colour: "+(value("#orderColour")||"Open to discussion"),"Border / pallu / trims: "+selected("#orderBorder"),"Lining / inner finish: "+selected("#orderLining"),"Embroidery: "+selected("#orderWork"),"Neckline: "+selected("#orderNeck"),"Sleeves: "+selected("#orderSleeve"),"Other finishing: "+(value("#orderFinish")||"None supplied"),"Reference photos stored with enquiry: "+data.attachments,"","OCCASION & DELIVERY","Occasion: "+selected("#orderOccasion"),"Required by: "+(value("#orderNeedBy")||"To be discussed"),"Delivery: "+selected("#deliveryType"),"Location: "+(value("#orderLocation")||"To be confirmed"),"Budget: "+selected("#orderBudget"),"Consultation: "+selected("#orderConsultation"),"","CUSTOMER","Name: "+value("#orderCustomer"),"WhatsApp: "+value("#orderPhone"),"Email: "+(value("#orderEmail")||"Not supplied"),"Time zone: "+(value("#orderTimezone")||"To be confirmed"),"","Please review the design, fabric and fitting requirements. Kindly share feasibility, estimate, production timeline and the next step.","Reference photos are stored with enquiry "+data.reference+".");
+        const link=waUrl(lines.join("\\n"));
+        if(waWindow)waWindow.location.replace(link);
+        showFormStatus(customForm,"Your enquiry is saved. Reference "+data.reference+". "+data.attachments+" reference photo(s) securely stored.","success",waWindow?null:link);
+        customSubmissionKey=window.crypto?.randomUUID?.()||("ornate-"+Date.now()+"-"+Math.random().toString(36).slice(2));
+        if(submit){submit.disabled=true;submit.textContent="Enquiry saved ✓"}
+      }catch(error){
+        if(waWindow&&!waWindow.closed)waWindow.close();
+        showFormStatus(customForm,error.message||"We could not save this enquiry. Please try again or contact Ornate directly.","error");
+        if(submit){submit.disabled=false;submit.textContent=original}
       }
     });
+
   }
 
   // Centimetre / inch toggle on the measurement guide.
