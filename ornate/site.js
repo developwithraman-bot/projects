@@ -298,8 +298,8 @@
   }
 
   // Lookbook filters and search.
-  const filterButtons = $("[data-filter]");
-  const allCards = $("[data-look-card]");
+  const filterButtons = $$("[data-filter]");
+  const allCards = $$("[data-look-card]");
   const cards = allCards.filter(card => !card.closest('[aria-hidden="true"]'));
   const search = $("[data-look-search]");
   if (filterButtons.length && cards.length) {
