@@ -853,7 +853,7 @@ const $=s=>document.querySelector(s);
 const canvas=$("#render"),track=$("#reel-track"),copy=$("#copy"),experience=$("#experience");
 const mobile=matchMedia("(max-width:700px), (pointer:coarse)").matches;
 const reducedMotion=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let renderer,scene,camera,frames=[],baseRadius=1.62,targetTurn=0,currentTurn=0,active=-1,pointerX=0,pointerY=0,smoothX=0,smoothY=0,reelVisible=false,scrollUpdateRaf=0;
+let renderer,scene,camera,frames=[],baseRadius=1.62,targetTurn=0,currentTurn=0,active=0,pointerX=0,pointerY=0,smoothX=0,smoothY=0,reelVisible=false,scrollUpdateRaf=0;
 const clock=new THREE.Clock();
 const vertexShader="varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}";
 const fragmentShader="uniform sampler2D uMap;uniform float uFocus;uniform float uTime;varying vec2 vUv;void main(){vec2 baseUv=gl_FrontFacing?vUv:vec2(1.0-vUv.x,vUv.y);vec2 p=baseUv-.5;float lens=exp(-dot(p,p)*13.0);float flow=sin(baseUv.y*7.0+uTime*.12)*.0012*uFocus*lens;vec2 uv=clamp(baseUv+vec2(flow,-flow*.55),.001,.999);vec3 src=texture2D(uMap,uv).rgb;float lum=dot(src,vec3(.2126,.7152,.0722));lum=clamp((lum-.46)*1.16+.46,0.0,1.0);vec3 mono=vec3(lum);gl_FragColor=vec4(mono,1.0);}";
