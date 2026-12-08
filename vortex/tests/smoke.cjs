@@ -9,10 +9,10 @@ const match=worker.match(/^const HTML = ("(?:\\.|[^"\\])*");/);
 assert.ok(match,"Worker must embed its page");
 assert.equal(JSON.parse(match[1]),html,"Worker HTML must exactly match canonical index.html");
 const scripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
-const module=scripts.find(x=>/\btype=["']module["']/i.test(x[1]));
-assert.ok(module,"Three.js module must exist");
+const moduleScript=scripts.find(x=>/\btype=["']module["']/i.test(x[1]));
+assert.ok(moduleScript,"Three.js module must exist");
 const temp=path.join(require("node:os").tmpdir(),"vortex-check-"+process.pid+".mjs");
-try{fs.writeFileSync(temp,module[2]);const {spawnSync}=require("node:child_process");const result=spawnSync(process.execPath,["--check",temp],{encoding:"utf8"});assert.equal(result.status,0,result.stderr+result.stdout)}finally{try{fs.unlinkSync(temp)}catch{}}
+try{fs.writeFileSync(temp,moduleScript[2]);const {spawnSync}=require("node:child_process");const result=spawnSync(process.execPath,["--check",temp],{encoding:"utf8"});assert.equal(result.status,0,result.stderr+result.stdout)}finally{try{fs.unlinkSync(temp)}catch{}}
 assert.match(html,/<title>VORTEX — A Chromatic Field Guide<\/title>/);
 assert.match(html,/id="vortex-theme-toggle"/);
 assert.match(html,/data-theme="light"/);
