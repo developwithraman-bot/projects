@@ -581,7 +581,7 @@ html[data-theme="light"] .gallery-ending-stage:after{opacity:.035}
 @media(max-width:700px){.vortex-theme-toggle{top:calc(15px + env(safe-area-inset-top));right:18px;min-height:38px;padding:0 12px;font-size:7px}.brand{max-width:calc(100% - 130px)}.brand-word{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.vortex-theme-toggle,body{transition:none}}
 </style>
-<script>(function(){var theme="dark";try{var saved=localStorage.getItem("vortex-theme");if(saved==="light"||saved==="dark")theme=saved;}catch(e){}document.documentElement.dataset.theme=theme;window.vortexThemeMode=theme;})();</script>
+<script>(function(){var theme="dark";try{var saved=localStorage.getItem("vortex-theme");if(saved==="light"||saved==="dark")theme=saved;}catch(e){}document.documentElement.dataset.theme=theme;window.vortexThemeMode=theme;var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==="dark"?"#11111d":"#f4f1f8";})();</script>
 </head>
 <body>
 <a class="skip-link" href="#portal">Skip to the photographic exhibition</a>
@@ -796,7 +796,7 @@ function setChapter(index){
  index=((index%4)+4)%4;
  if(index===active)return;
  active=index;
- const vortexAccents=["#79d9ef","#b18cff","#ff987e","#f4c96b"];
+ const vortexAccents=window.vortexThemeMode==="light"?["#3159be","#7750b8","#c34e57","#a56a12"]:["#79d9ef","#b18cff","#ff987e","#f4c96b"];
  document.documentElement.style.setProperty("--v-accent",vortexAccents[index]);
  const c=chapters[index],kicker=$("#kicker"),title=$("#chapter-title"),description=$("#chapter-description");
  if(chapterTween)chapterTween.kill();
@@ -982,7 +982,7 @@ function init(){
 }
 window.addEventListener("pointermove",event=>{if(reducedMotion||mobile)return;pointerX=(event.clientX/innerWidth-.5)*2;pointerY=(event.clientY/innerHeight-.5)*2;syncReelLoop();},{passive:true});
 window.addEventListener("pointerleave",()=>{pointerX=0;pointerY=0;syncReelLoop();},{passive:true});
-window.addEventListener("vortex-theme-change",()=>{const color=window.vortexThemeMode==="light"?0xf4f1f8:0x11111d;if(scene&&renderer){scene.background.set(color);renderer.setClearColor(color,1);if(reelVisible)syncReelLoop();}});
+window.addEventListener("vortex-theme-change",()=>{const color=window.vortexThemeMode==="light"?0xf4f1f8:0x11111d,palette=window.vortexThemeMode==="light"?["#3159be","#7750b8","#c34e57","#a56a12"]:["#79d9ef","#b18cff","#ff987e","#f4c96b"];document.documentElement.style.setProperty("--v-accent",palette[active]||palette[0]);if(scene&&renderer){scene.background.set(color);renderer.setClearColor(color,1);if(reelVisible)syncReelLoop();}});
 function scheduleScrollUpdate(){
  if(scrollUpdateRaf)return;
  scrollUpdateRaf=requestAnimationFrame(()=>{scrollUpdateRaf=0;updateScroll()});
