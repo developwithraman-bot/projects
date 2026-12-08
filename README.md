@@ -12,7 +12,6 @@ A collection of independent, browser-first web experiences and interactive produ
 | **MYTHOS** | An immersive visual museum exploring classical mythology and Renaissance art. | [mythos.ramans.workers.dev](https://mythos.ramans.workers.dev) |
 | **AURELLE** | A premium editorial fashion storefront and commerce experience. | [aurelle.ramans.workers.dev](https://aurelle.ramans.workers.dev) |
 | **PARALLAX** | An interactive image-to-depth experience with real-time 3D parallax. | [parallax.ramans.workers.dev](https://parallax.ramans.workers.dev) |
-| **FOX GLOBAL TECHNOLOGIES** | A premium corporate site for digital experiences, growth, AI data operations and business support. | [foxglobal.ramans.workers.dev](https://foxglobal.ramans.workers.dev) |
 | **FORMA** | A soft pink, interactive love-note website with gentle scroll animations and tiny surprises. | Connected Cloudflare Worker |
 | **ATELIER KRONA** | A provenance-led specialty shop with a curated specimen catalog and reservation demo. | [atelier-krona.ramans.workers.dev](https://atelier-krona.ramans.workers.dev) |
 
@@ -26,7 +25,6 @@ Each project has its own source, documentation, configuration and quality workfl
 - `mythos/` — MYTHOS
 - `aurelle/` — AURELLE
 - `parallax/` — PARALLAX
-- `foxglobal/` — FOX GLOBAL TECHNOLOGIES
 - `forma/` — FORMA
 - `atelier-krona/` — ATELIER KRONA
 - `.github/workflows/` — project-specific quality and deployment workflows
