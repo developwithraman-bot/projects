@@ -823,7 +823,7 @@ function setChapter(index){
  const hero=$("#experience"),brand=hero?.querySelector(".brand");
  if(!hero||!brand)return;
  let alreadyPlayed=false;
- try{alreadyPlayed=sessionStorage.getItem("sable-logo-intro-played")==="1";}catch(_){}
+ try{alreadyPlayed=sessionStorage.getItem("sable-logo-intro-v2-played")==="1";}catch(_){}
  if(reducedMotion||alreadyPlayed){
   hero.classList.remove("hero-intro-pending");
   return;
@@ -853,7 +853,7 @@ function setChapter(index){
    gsap.set(word,{scaleX:1,autoAlpha:1,clearProps:"transform,opacity,visibility,willChange"});
   }
  });
- try{sessionStorage.setItem("sable-logo-intro-played","1");}catch(_){}
+ try{sessionStorage.setItem("sable-logo-intro-v2-played","1");}catch(_){}
  intro.to(brand,{autoAlpha:1,duration:.5,ease:"power1.out"});
  intro.to(word,{scaleX:1,autoAlpha:1,duration:1.2,ease:"power3.out",force3D:true},">-.03");
  intro.to(brand,{x:0,y:0,scale:1,duration:3.6,ease:"power2.inOut",force3D:true},"+=.14");
