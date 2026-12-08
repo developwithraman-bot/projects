@@ -1,5 +1,5 @@
 const SOURCE = "https://raw.githubusercontent.com/developwithraman-bot/projects/main/ayesha/index.html";
-const VERSION = "0.2.4";
+const VERSION = "0.2.5";
 export default {
  async fetch(request, env, ctx) {
   const url = new URL(request.url);
