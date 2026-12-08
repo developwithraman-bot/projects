@@ -115,8 +115,10 @@ html,body,#reel-track,#experience,.after-reel,.field-lab,#warp-text,.portal,.por
 }
 
 /* Monochrome image direction: retain the original photographs, remove color consistently. */
-img,canvas{filter:grayscale(1)!important}
-.material-fallback{filter:grayscale(1) contrast(1.04) brightness(.88)!important}
+img,canvas:not(#material-canvas){filter:grayscale(1)!important}
+/* Keep the interactive warp portrait in its original full colour. */
+#material-canvas{filter:none!important}
+.material-fallback{filter:saturate(1.12) contrast(1.04) brightness(.88)!important}
 </style>
 <style>
 /* Final portrait refinements and visible, depth-layered ending typography. */
@@ -1512,8 +1514,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
   vec2 offset=(delta/dist)*(wave*0.026*energy*uWarpStrength);
   vec2 uv=clamp(vUv+offset/vec2(uAspect,1.0),vec2(.002),vec2(.998));
   vec3 color=texture2D(uMap,uv).rgb;
-  float mono=dot(color,vec3(.2126,.7152,.0722));
-  gl_FragColor=vec4(vec3(mono),1.0);
+  gl_FragColor=vec4(color,1.0);
  }`;
  function resize(){
   if(!studyRenderer)return;
