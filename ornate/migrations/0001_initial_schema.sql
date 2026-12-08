@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS enquiries(id TEXT PRIMARY KEY,reference_code TEXT NOT NULL UNIQUE,customer_name TEXT NOT NULL,customer_phone TEXT NOT NULL,customer_email TEXT,garment TEXT NOT NULL,occasion TEXT,required_by TEXT,delivery_method TEXT,location TEXT,payload_json TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'new' CHECK(status IN ('new','reviewing','awaiting_customer','quoted','confirmed','completed','cancelled')),internal_note TEXT NOT NULL DEFAULT '',idempotency_key TEXT,created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')),updated_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')));
+CREATE TABLE IF NOT EXISTS enquiry_attachments(id TEXT PRIMARY KEY,enquiry_id TEXT NOT NULL REFERENCES enquiries(id) ON DELETE CASCADE,file_name TEXT NOT NULL,content_type TEXT NOT NULL,byte_size INTEGER NOT NULL,file_data BLOB NOT NULL,created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')));
+CREATE TABLE IF NOT EXISTS api_rate_limits(key_hash TEXT PRIMARY KEY,window_start INTEGER NOT NULL,hit_count INTEGER NOT NULL DEFAULT 1);
+CREATE INDEX IF NOT EXISTS idx_enquiries_created_at ON enquiries(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_enquiries_status_created_at ON enquiries(status,created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_attachments_enquiry_id ON enquiry_attachments(enquiry_id);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_enquiries_idempotency_key ON enquiries(idempotency_key) WHERE idempotency_key IS NOT NULL;
