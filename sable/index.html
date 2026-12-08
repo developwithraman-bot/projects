@@ -893,8 +893,8 @@ function setupHeroIdentityScroll(){
  /* The lockup travels as one layer: no per-frame font-size, width, gap or layout animation. */
  /* The lockup reaches its header position decisively; a short, low-amplitude settle finishes before the image reveal. */
  intro.to(brand,{x:0,y:0,scale:1,duration:2.0,ease:"power3.out",force3D:true},1.92);
- intro.to(brand,{scale:1.006,duration:.12,ease:"power2.out"},3.92);
- intro.to(brand,{scale:1,duration:.16,ease:"power3.out"},4.04);
+ intro.to(brand,{scale:1.006,duration:.12,ease:"power2.inOut"},3.92);
+ intro.to(brand,{scale:1,duration:.16,ease:"power2.inOut"},4.04);
  intro.to([number,indexLine,total],{y:0,autoAlpha:1,duration:.54,stagger:.06,ease:"power3.out"},4.78);
  intro.to(renderState,{y:0,autoAlpha:1,duration:.48,ease:"power3.out"},4.92);
  intro.to(imagery,{clipPath:"inset(0% 0% 0% 0% round 0px)",scale:1,autoAlpha:1,duration:.62,ease:smoothEase},4.28);
