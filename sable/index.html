@@ -598,7 +598,7 @@ const $=s=>document.querySelector(s);
 const canvas=$("#render"),track=$("#reel-track"),copy=$("#copy"),experience=$("#experience");
 const mobile=matchMedia("(max-width:700px), (pointer:coarse)").matches;
 const reducedMotion=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let renderer,scene,camera,frames=[],baseRadius=1.62,targetTurn=0,currentTurn=0,active=0,pointerX=0,pointerY=0,smoothX=0,smoothY=0,reelVisible=false,reelRaf=0,scrollUpdateRaf=0,heroFocusMix=0,heroFocused=false,heroFocusedIndex=-1;
+let renderer,scene,camera,frames=[],baseRadius=1.62,targetTurn=0,currentTurn=0,turnVelocity=0,active=0,pointerX=0,pointerY=0,smoothX=0,smoothY=0,pointerVelocityX=0,pointerVelocityY=0,reelVisible=false,reelRaf=0,scrollUpdateRaf=0,heroFocusMix=0,heroFocused=false,heroFocusedIndex=-1;
 const heroFocusState={mix:0},heroRaycaster=new THREE.Raycaster(),heroPointer=new THREE.Vector2();
 let heroFocusVelocity=0,heroFocusReturnFinish=null;
 const clock=new THREE.Clock();
@@ -809,15 +809,18 @@ function scheduleScrollUpdate(){
 function renderReelFrame(){
  reelRaf=0;
  if(!renderer||!frames.length||!reelVisible||document.hidden)return;
- const delta=Math.min(.05,Math.max(.001,clock.getDelta())),elapsed=clock.elapsedTime,pointerEase=1-Math.exp(-delta*3.2);
+ const delta=Math.min(.05,Math.max(.001,clock.getDelta())),elapsed=clock.elapsedTime;
  const focusOmega=7.2,focusError=heroFocusState.mix-heroFocusMix;
  heroFocusVelocity+=(focusOmega*focusOmega*focusError-2*focusOmega*heroFocusVelocity)*delta;
  heroFocusMix+=heroFocusVelocity*delta;
  if(Math.abs(focusError)<.0005&&Math.abs(heroFocusVelocity)<.004){heroFocusMix=heroFocusState.mix;heroFocusVelocity=0;if(heroFocusReturnFinish){const finish=heroFocusReturnFinish;heroFocusReturnFinish=null;finish();}}
- smoothX+=(pointerX-smoothX)*pointerEase;smoothY+=(pointerY-smoothY)*pointerEase;
+ /* Cursor and reel now share critically damped springs: pointer velocity carries through direction changes instead of easing from rest each frame. */
+ const pointerOmega=8.4,pointerAX=pointerOmega*pointerOmega*(pointerX-smoothX)-2*pointerOmega*pointerVelocityX,pointerAY=pointerOmega*pointerOmega*(pointerY-smoothY)-2*pointerOmega*pointerVelocityY;
+ pointerVelocityX+=pointerAX*delta;pointerVelocityY+=pointerAY*delta;smoothX+=pointerVelocityX*delta;smoothY+=pointerVelocityY*delta;
+ const turnOmega=7.6,turnAcceleration=turnOmega*turnOmega*(targetTurn-currentTurn)-2*turnOmega*turnVelocity;turnVelocity+=turnAcceleration*delta;currentTurn+=turnVelocity*delta;
  camera.position.x=smoothX*(mobile?.025:.075);camera.position.y=-smoothY*(mobile?.02:.055);camera.position.z=(mobile?8.0:7.35)-heroFocusMix*(mobile?.56:.76);camera.lookAt(0,0,0);
  if(!mobile){copy.style.setProperty('--depth-x',(smoothX*-10)+'px');copy.style.setProperty('--depth-y',(smoothY*-7)+'px');}
- currentTurn+=(targetTurn-currentTurn)*(reducedMotion?1:1-Math.exp(-delta*6.8));
+
  frames.forEach((mesh,i)=>{
   const angle=i*(Math.PI/2)-currentTurn,focus=Math.pow(Math.max(0,Math.cos(angle)),2.2);
   const selected=i===heroFocusedIndex;
@@ -829,7 +832,7 @@ function renderReelFrame(){
   const scale=1+focus*.045+focusScale;mesh.position.z+=selected?heroFocusMix*.16:0;mesh.scale.set(scale,scale,1);
  });
  renderer.render(scene,camera);
- const moving=Math.abs(targetTurn-currentTurn)>.0008||Math.abs(pointerX-smoothX)>.001||Math.abs(pointerY-smoothY)>.001||Math.abs(heroFocusMix-heroFocusState.mix)>.0001||Math.abs(heroFocusVelocity)>.0005;
+ const moving=Math.abs(targetTurn-currentTurn)>.0008||Math.abs(turnVelocity)>.001||Math.abs(pointerX-smoothX)>.001||Math.abs(pointerY-smoothY)>.001||Math.abs(pointerVelocityX)>.001||Math.abs(pointerVelocityY)>.001||Math.abs(heroFocusMix-heroFocusState.mix)>.0001||Math.abs(heroFocusVelocity)>.0005;
  if(moving&&reelVisible&&!document.hidden)reelRaf=requestAnimationFrame(renderReelFrame);
 }
 function syncReelLoop(){
@@ -893,7 +896,7 @@ function setupHeroIdentityScroll(){
  intro.to(brand,{scale:1,duration:.42,ease:smoothEase},4.50);
  intro.to([number,indexLine,total],{y:0,autoAlpha:1,duration:.54,stagger:.06,ease:"power3.out"},4.78);
  intro.to(renderState,{y:0,autoAlpha:1,duration:.48,ease:"power3.out"},4.92);
- intro.to(imagery,{clipPath:"inset(0% 0% 0% 0% round 0px)",scale:1,autoAlpha:1,duration:1.12,ease:smoothEase},4.98);
+ intro.to(imagery,{clipPath:"inset(0% 0% 0% 0% round 0px)",scale:1,autoAlpha:1,duration:.66,ease:smoothEase},4.56);
  intro.to(cueExplore,{y:0,autoAlpha:1,duration:.68,ease:"power3.out"},5.62);
  intro.to(cueExplore,{letterSpacing:".2em",duration:.68,ease:"sine.out"},5.92);
  window.sableHeroTimeline=intro;
