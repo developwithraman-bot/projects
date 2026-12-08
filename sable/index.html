@@ -458,13 +458,14 @@ body[data-theme="light"] .gallery-detail::before{
 .gallery-ending-side>span{display:block;margin-bottom:18px;color:rgba(255,255,255,.54);font:8px var(--mono);letter-spacing:.2em}
 .gallery-ending-side h2{margin:0;font:400 clamp(42px,6.2vw,86px)/.84 var(--display);letter-spacing:-.085em;text-shadow:0 4px 28px rgba(0,0,0,.36)}
 .gallery-ending-meta{position:absolute;z-index:3;left:clamp(20px,4vw,62px);right:clamp(20px,4vw,62px);bottom:calc(24px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:18px;color:rgba(255,255,255,.42);font:7px var(--mono);letter-spacing:.14em}
+.gallery-ending-credit{position:absolute;z-index:5;left:50%;top:78%;width:max-content;max-width:calc(100% - 36px);color:rgba(238,240,242,.66);font:7px var(--mono);letter-spacing:.34em;text-align:center;white-space:nowrap;pointer-events:none;opacity:0;transform:translate3d(-50%,22px,72px);filter:blur(7px);text-shadow:0 0 24px rgba(220,230,240,.12);will-change:transform,opacity,filter}.gallery-ending-credit span{display:inline-block;margin-left:.55em;color:rgba(248,248,248,.94);font:500 clamp(10px,1.15vw,14px) var(--display);letter-spacing:.24em}
 @media(max-width:700px){
  .gallery-ending{height:175svh;height:175vh}
  .gallery-ending-side{top:23%;width:39vw}
  .gallery-ending-left{left:18px}.gallery-ending-right{right:18px}
  .gallery-ending-side>span{font-size:6px;margin-bottom:12px;letter-spacing:.16em}
  .gallery-ending-side h2{font-size:clamp(25px,7vw,38px);line-height:.88}
- .gallery-ending-meta{left:18px;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));font-size:5px;letter-spacing:.08em;line-height:1.6}
+ .gallery-ending-meta{left:18px;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));font-size:5px;letter-spacing:.08em;line-height:1.6}.gallery-ending-credit{top:76%;font-size:6px;letter-spacing:.2em}.gallery-ending-credit span{font-size:10px;letter-spacing:.16em}
 }
 @media(prefers-reduced-motion:reduce){.gallery-ending-side{transition:none}}
 
@@ -758,6 +759,7 @@ body{--black:#000;--panel:#000;color:#ededed}
     <span>WHAT IS LEFT</span><h2>REMAINS.</h2>
    </div>
    <canvas id="ending-particle-canvas" aria-label="NOTHING, formed from interactive GPU-rendered particles in a three-dimensional field"></canvas>
+   <div class="gallery-ending-credit" id="gallery-ending-credit" aria-label="Made by Raman Singh">MADE BY <span>RAMAN SINGH</span></div>
    <div class="gallery-ending-meta">
     <span>SABLE / A STUDY IN LIGHT, FORM &amp; PERCEPTION</span>
     <span>END OF EXHIBITION / 06 PLATES</span>
@@ -1346,6 +1348,8 @@ document.addEventListener("visibilitychange",syncReelLoop);
   window.sableEndingSetProgress?.(value);
   const leftIn=easeOut(clamp01(value/.42));
   const rightIn=easeOut(clamp01((value-.08)/.42));
+  const credit=document.getElementById("gallery-ending-credit");
+  if(credit){const creditIn=smoothstep(.76,.94,value);credit.style.opacity=String(creditIn);credit.style.transform="translate3d(-50%,"+((1-creditIn)*22).toFixed(2)+"px,72px)";credit.style.filter="blur("+((1-creditIn)*7).toFixed(2)+"px)";}
   const px=window.sableEndingPointer?.x||0,py=window.sableEndingPointer?.y||0;
   const pop=easeOut(clamp01(value/.48));
   // Scroll-mapped, analytic pendulum motion: a small suspended sway,
