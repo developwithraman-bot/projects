@@ -72,7 +72,7 @@
 (()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,coarse=matchMedia('(pointer: coarse)').matches,gs=window.gsap,ST=window.ScrollTrigger;
 if(!gs||!ST){document.documentElement.classList.add('motion-fallback');return;}gs.registerPlugin(ST);ST.config({ignoreMobileResize:true});
 let lenis=null;if(!reduce&&window.Lenis){lenis=new Lenis({duration:1.05,smoothWheel:true,lerp:.09});lenis.on('scroll',ST.update);gs.ticker.add(t=>lenis.raf(t*1000));gs.ticker.lagSmoothing(0);}
-const $=(s,r=document)=>r.querySelector(s),$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 try{
 gs.set('.hero-copy h1 .line span',{yPercent:reduce?0:115});gs.set(['.hero-sub','.hero-actions'],{autoAlpha:reduce?1:0,y:reduce?0:18});
 if(!reduce){
