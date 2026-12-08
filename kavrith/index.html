@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090a0a">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23090909'/%3E%3Cpath d='M15 12V52M15 32L49 12M15 32L49 52' fill='none' stroke='%23ededed' stroke-width='4' stroke-linecap='square'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23ededed'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23090909'/%3E%3Cpath d='M15 12V52M15 32L49 12M15 32L49 52' fill='none' stroke='%23ededed' stroke-width='4' stroke-linecap='square'/%3E%3C/svg%3E">
 <title>KAVRITH — A Visual Field Guide</title>
 <meta name="description" content="An interactive material and light laboratory: explore how light, geometry, texture and composition shape perception.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -571,31 +571,41 @@ if(siteCoarsePointer) ScrollTrigger.config({ignoreMobileResize:true});
 let siteLenis = null;
 if (!siteReducedMotion) {
  siteLenis = new Lenis({
-  lerp: siteCoarsePointer ? .14 : .18,
+  lerp: siteCoarsePointer ? .12 : .16,
   smoothWheel: true,
-  syncTouch: siteCoarsePointer,
-  syncTouchLerp: .075,
-  touchInertiaExponent: 1.7,
-  touchMultiplier: siteCoarsePointer ? .72 : 1,
+  syncTouch: false,
+  touchMultiplier: 1,
   anchors: true,
   autoRaf: false,
   stopInertiaOnNavigate: true,
   wheelMultiplier: .96
  });
- let lenisRaf=0;
- function driveLenis(time){
-  lenisRaf=0;
-  if(!siteLenis||document.hidden)return;
-  siteLenis.raf(time);
-  if(siteLenis.isScrolling)lenisRaf=requestAnimationFrame(driveLenis);
- }
- const wakeLenis=()=>{if(siteLenis&&!lenisRaf)lenisRaf=requestAnimationFrame(driveLenis);};
- siteLenis.on("scroll",()=>{ScrollTrigger.update();wakeLenis();});
- window.addEventListener("wheel",wakeLenis,{passive:true});
- window.addEventListener("touchstart",wakeLenis,{passive:true});
- window.addEventListener("keydown",wakeLenis,{passive:true});
- document.addEventListener("visibilitychange",()=>{if(document.hidden&&lenisRaf){cancelAnimationFrame(lenisRaf);lenisRaf=0;}else wakeLenis();});
+ siteLenis.on("scroll", ScrollTrigger.update);
+ gsap.ticker.add(time => siteLenis.raf(time * 1000));
+ gsap.ticker.lagSmoothing(0);
  window.kavrithLenis = siteLenis;
+}
+
+
+/* Shared performance utilities: coalesce layout refreshes and cap GPU texture memory. */
+window.scheduleKavrithRefresh=(()=>{
+ let frame=0;
+ return ()=>{if(frame)return;frame=requestAnimationFrame(()=>{frame=0;ScrollTrigger.refresh();});};
+})();
+function optimizeKavrithTexture(texture,maxEdge){
+ const image=texture.image,w=image.naturalWidth||image.width,h=image.naturalHeight||image.height;
+ if(!w||!h||Math.max(w,h)<=maxEdge)return texture;
+ const scale=maxEdge/Math.max(w,h),canvas=document.createElement("canvas");
+ canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));
+ const context=canvas.getContext("2d",{alpha:false,desynchronized:true});
+ if(!context)return texture;
+ context.drawImage(image,0,0,canvas.width,canvas.height);
+ const optimized=new THREE.CanvasTexture(canvas);
+ optimized.colorSpace=THREE.SRGBColorSpace;
+ optimized.minFilter=THREE.LinearMipmapLinearFilter;optimized.magFilter=THREE.LinearFilter;
+ optimized.generateMipmaps=true;optimized.anisotropy=1;
+ texture.dispose();
+ return optimized;
 }
 
 const chapters=[
@@ -743,6 +753,7 @@ function updateScroll(){
  if(!heroFocused&&!heroFocusReturnFinish)setChapter(frame);
 }
 function coverTexture(texture){
+ texture=optimizeKavrithTexture(texture,mobile?900:1440);
  const image=texture.image;
  const iw=image.naturalWidth||image.width,ih=image.naturalHeight||image.height;
  const imageAspect=iw/ih,frameAspect=3.38/2.18;
@@ -759,7 +770,7 @@ function coverTexture(texture){
  texture.minFilter=THREE.LinearMipmapLinearFilter;
  texture.magFilter=THREE.LinearFilter;
  texture.generateMipmaps=true;
- texture.anisotropy=mobile?1:Math.min(4,renderer.capabilities.getMaxAnisotropy());
+ texture.anisotropy=1;
  texture.needsUpdate=true;
 }
 function resize(){
@@ -770,7 +781,7 @@ function resize(){
  camera.fov=mobile?43:39;
  camera.updateProjectionMatrix();
  renderer.setSize(w,h,false);
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?.68:.92));
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?.58:.82));
  baseRadius=mobile?1.43:1.62;
 }
 function showFallback(error){
@@ -782,11 +793,11 @@ function showFallback(error){
 }
 function init(){
  try{
-  renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile,alpha:false,powerPreference:"low-power"});
+  renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:"low-power"});
   renderer.setClearColor(0x090a0a,1);
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?.72:1.0));
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?.9:1.25));
   scene=new THREE.Scene();scene.background=new THREE.Color(0x090a0a);
   camera=new THREE.PerspectiveCamera(mobile?42:38,innerWidth/innerHeight,.1,40);
   camera.position.set(0,0,mobile?8.0:7.35);camera.lookAt(0,0,0);
@@ -965,24 +976,38 @@ document.addEventListener("visibilitychange",syncReelLoop);
  let sx=0,sy=0,easedPointerX=0,easedPointerY=0,downX=0,downY=0,pointerDown=false,artworks=[];
  let focusActive=false,focusRig=null,focusTween=null,focusedWorkIndex=-1;
 
- let runwayMaterials=null,galleryFrameMaterials=[];
+ let runwayMaterials=null,runwaySpotlights=[],galleryFrameMaterials=[];
  let lookTarget=new THREE.Vector3(0,0,-7),targetPosition=new THREE.Vector3();
  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
  const galleryStageTop=stage.querySelector(".gallery-top"),galleryStageBottom=stage.querySelector(".gallery-bottom"),vignette=stage.querySelector(".gallery-vignette");
 
  function monoTexture(source){
-  /* Preserve the photograph's original color; keep the existing texture and GPU budget. */
+  /* Preserve the original photographs while bounding decoded GPU texture size. */
+  source=optimizeKavrithTexture(source,coarse?900:1440);
   source.colorSpace=THREE.SRGBColorSpace;
   source.needsUpdate=true;
   return source;
+ }
+
+ function addSpot(side,z,power=1180){
+
+  const spot=new THREE.SpotLight(0xfff6ec,1,0,.72,.99,2);
+  spot.power=power;spot.userData.basePower=power;spot.distance=0;spot.decay=2;
+  spot.penumbra=.99;
+  spot.position.set(side*(pictureX-1.55),4.25,z+2.55);
+  const target=new THREE.Object3D();target.position.set(side*pictureX,.08,z);
+  scene.add(target);spot.target=target;scene.add(spot);runwaySpotlights.push(spot);
  }
 
  function addWallArtwork(source,index){
   const z=firstArtworkZ-index*artSpacing,layout=artworkLayouts[index%artworkLayouts.length];
   const side=index%2===0?-1:1,rotation=side<0?Math.PI/2:-Math.PI/2;
   const width=layout.width*.975,height=layout.height,y=layout.y;
-  /* Uniform, unlit photographic plates remove spotlight falloff and hard cone boundaries. */
-  const material=new THREE.MeshBasicMaterial({map:source,color:0xffffff,side:THREE.DoubleSide,toneMapped:false});
+  const material=new THREE.MeshStandardMaterial({
+   map:source,color:0xffffff,roughness:.92,metalness:0,
+   emissive:0x090705,emissiveMap:source,
+   emissiveIntensity:.055,side:THREE.DoubleSide
+  });
   const frameMaterial=new THREE.MeshStandardMaterial({color:0x101010,roughness:.62,metalness:.12});
   galleryFrameMaterials.push(frameMaterial);
   const frame=new THREE.Mesh(new THREE.BoxGeometry(width+.28,height+.3,.12),frameMaterial);
@@ -991,7 +1016,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
   picture.position.set(side*pictureX,y,z+.075);picture.rotation.set(0,rotation+layout.yaw,layout.tilt);
   picture.userData.workIndex=index;picture.userData.artWidth=width;picture.userData.artHeight=height;picture.userData.gallerySide=side;
   scene.add(picture);artworks.push(picture);
-
+  addSpot(side,z,layout.width>5?1650:1450);
  }
 
  function addFinalArtwork(source){
@@ -1000,13 +1025,21 @@ document.addEventListener("visibilitychange",syncReelLoop);
   galleryFrameMaterials.push(frameMaterial);
   const frame=new THREE.Mesh(new THREE.BoxGeometry(width+.28,height+.3,.12),frameMaterial);
   frame.position.set(0,0,z-.06);frame.userData.basePosition=frame.position.clone();frame.userData.baseRotation=frame.quaternion.clone();scene.add(frame);
-  const material=new THREE.MeshBasicMaterial({map:source,color:0xffffff,side:THREE.DoubleSide,toneMapped:false});
+  const material=new THREE.MeshStandardMaterial({
+   map:source,color:0xffffff,roughness:.92,metalness:0,
+   emissive:0x0b0805,emissiveMap:source,
+   emissiveIntensity:.065,side:THREE.DoubleSide
+  });
   const picture=new THREE.Mesh(new THREE.PlaneGeometry(width,height),material);
   picture.position.set(0,0,z+.04);
   picture.userData.workIndex=works.length-1;picture.userData.artWidth=width;picture.userData.artHeight=height;picture.userData.gallerySide=0;
   picture.userData.frame=frame;picture.userData.basePosition=picture.position.clone();picture.userData.baseRotation=picture.quaternion.clone();
   scene.add(picture);artworks.push(picture);
-
+  const spot=new THREE.SpotLight(0xfff6eb,1,0,.68,.99,2);
+  spot.power=1900;spot.userData.basePower=1900;
+  spot.distance=0;spot.decay=2;spot.penumbra=.99;spot.position.set(0,4.9,z+5.5);
+  const target=new THREE.Object3D();target.position.set(0,0,z+.04);
+  scene.add(target);spot.target=target;scene.add(spot);runwaySpotlights.push(spot);
  }
 
  function buildRunway(){
@@ -1060,11 +1093,11 @@ document.addEventListener("visibilitychange",syncReelLoop);
   const damping=reduced?1:1-Math.exp(-frameDelta*7.4);
   if(focusActive&&focusRig){
    camera.position.set(focusRig.x,focusRig.y,focusRig.z);
-   if(camera.fov!==focusRig.fov){camera.fov=focusRig.fov;camera.updateProjectionMatrix();}
+   camera.fov=focusRig.fov;camera.updateProjectionMatrix();
    lookTarget.set(focusRig.tx,focusRig.ty,focusRig.tz);
    camera.lookAt(lookTarget);
   }else{
-   const baseFov=coarse?86:46;if(camera.fov!==baseFov){camera.fov=baseFov;camera.updateProjectionMatrix();}
+   camera.fov=coarse?86:46;camera.updateProjectionMatrix();
    const wallPhase=travel*(sideWorkCount-1),wallGaze=Math.cos(wallPhase*Math.PI)*(1-finalProgress);
    const targetCameraX=parallaxX*(coarse?.045:.24)+wallGaze*(coarse?.055:.18),targetCameraY=-parallaxY*(coarse?.025:.12);
    const targetLookX=parallaxX*(coarse?.06:.32)+wallGaze*(coarse?.12:.46),targetLookY=-parallaxY*(coarse?.035:.15);
@@ -1104,8 +1137,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
   const dt=Math.min(.05,Math.max(.001,(now-lastFrameTime)/1000||1/60));lastFrameTime=now;
   update(dt);renderer.render(scene,camera);
   const tr=clamp(progress/.88,0,1),fr=clamp((progress-.88)/.12,0,1),fp=fr*fr*(3-2*fr),iz=firstArtworkZ-tr*(sideWorkCount-1)*artSpacing,dz=lerp(iz+6.8,finalArtworkZ+8.9,fp);
-  const wallPhase=tr*(sideWorkCount-1),wallGaze=Math.cos(wallPhase*Math.PI)*(1-fp);
-  const tx=focusActive&&focusRig?focusRig.x:easedPointerX*(coarse?.045:.24)+wallGaze*(coarse?.055:.18),ty=focusActive&&focusRig?focusRig.y:-easedPointerY*(coarse?.025:.12),tz=focusActive&&focusRig?focusRig.z:dz;
+  const tx=focusActive&&focusRig?focusRig.x:easedPointerX*(coarse?.045:.24),ty=focusActive&&focusRig?focusRig.y:-easedPointerY*(coarse?.025:.12),tz=focusActive&&focusRig?focusRig.z:dz;
   const moving=!!focusTween||(!focusActive&&(Math.abs(camera.position.x-tx)>.001||Math.abs(camera.position.y-ty)>.001||Math.abs(camera.position.z-tz)>.003||Math.abs(easedPointerX-sx)>.001||Math.abs(easedPointerY-sy)>.001));
   if(moving)raf=requestAnimationFrame(draw);
  }
@@ -1114,7 +1146,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
  function resize(){
   if(!renderer||!camera)return;
   const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);
-  renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.60:.86));
+  renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.72:1.0));
   camera.aspect=w/h;camera.updateProjectionMatrix();
   if(reduced){update(1);renderer.render(scene,camera);}
  }
@@ -1221,7 +1253,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
   try{
    renderer=new THREE.WebGLRenderer({canvas,alpha:false,antialias:false,powerPreference:"low-power"});
    renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;
-   renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.60:.86));
+   renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.55:.78));
    renderer.setSize(Math.max(1,stage.clientWidth),Math.max(1,stage.clientHeight),false);
    renderer.setClearColor(0x000000,1);
    scene=new THREE.Scene();scene.background=new THREE.Color(0x000000);
@@ -1236,7 +1268,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
    },undefined,error=>console.warn("Runway artwork unavailable:",url,error));});
    loader.load(urls[urls.length-1],texture=>{
     try{
-     texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+     texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=1;
      addFinalArtwork(monoTexture(texture));if(reduced)renderer.render(scene,camera);else start();
     }catch(error){console.warn("Final runway plate could not be mounted:",error);}
    },undefined,error=>console.warn("Final runway plate unavailable:",error));
@@ -1342,16 +1374,16 @@ document.addEventListener("visibilitychange",syncReelLoop);
   onUpdate:self=>setProgress(self.progress),
   onRefresh:self=>setProgress(self.progress)
  });
- window.addEventListener("resize",()=>{resize();ScrollTrigger.refresh();},{passive:true});
+ window.addEventListener("resize",()=>{resize();window.scheduleKavrithRefresh();},{passive:true});
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start();});
- setProgress(0);requestAnimationFrame(()=>ScrollTrigger.refresh());
+ setProgress(0);requestAnimationFrame(()=>window.scheduleKavrithRefresh());
 })();
 
 /* PARALLAX-derived ending typography: WebGL point sprites, volumetric depth and six-frame cursor wake. */
 (()=>{
  const stage=document.querySelector(".gallery-ending-stage"),canvas=document.getElementById("ending-particle-canvas");if(!stage||!canvas)return;
  const T=THREE,reduced=matchMedia("(prefers-reduced-motion:reduce)").matches,coarse=matchMedia("(pointer:coarse)").matches;
- const TOTAL=coarse?6500:16000,GLYPH_COUNT=Math.floor(TOTAL*.88),AMBIENT_COUNT=TOTAL-GLYPH_COUNT;
+ const TOTAL=coarse?5500:12000,GLYPH_COUNT=Math.floor(TOTAL*.88),AMBIENT_COUNT=TOTAL-GLYPH_COUNT;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t)};
  let renderer=null,scene=null,camera=null,points=null,geometry=null,material=null,raf=0,resizeFrame=0,visible=false,disposed=false,lastWidth=0,lastHeight=0;
  let progress=Number(window.kavrithEndingProgress)||0,visualProgress=progress,pointerX=0,pointerY=0,smoothPointerX=0,smoothPointerY=0,pointerActive=false,pointerPresence=0,currentZoom=1,targetZoom=1,lastPointer=null;const brushes=[],clock=new T.Clock();
@@ -1433,7 +1465,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
  function addBrush(e){if(reduced||!renderer)return;pointerActive=true;const r=stage.getBoundingClientRect(),x=((e.clientX-r.left)/Math.max(1,r.width))*2-1,y=1-((e.clientY-r.top)/Math.max(1,r.height))*2;pointerX=clamp(x,-1,1);pointerY=clamp(y,-1,1);const now=performance.now()*.001;if(lastPointer){const dt=now-lastPointer.t;if(dt>.003&&dt<.2){const dx=(x-lastPointer.x)/dt,dy=(y-lastPointer.y)/dt,speed=Math.hypot(dx*(r.width/Math.max(1,r.height)),dy);if(speed>.12){brushes.push({x,y,dx:dx/speed,dy:dy/speed,m:clamp(.03*speed,.015,.1),t:now});if(brushes.length>6)brushes.shift()}}}lastPointer={x,y,t:now};start()}
  function init(){
   try{
-   renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:false,powerPreference:"low-power"});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,coarse?.62:.9));renderer.setClearColor(0x000000,0);renderer.outputColorSpace=T.SRGBColorSpace;
+   renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:false,powerPreference:"low-power"});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,coarse?.52:.76));renderer.setClearColor(0x000000,0);renderer.outputColorSpace=T.SRGBColorSpace;
    scene=new T.Scene();camera=new T.PerspectiveCamera(42,1,.1,80);camera.position.set(0,0,9.2);
    material=new T.ShaderMaterial({uniforms:{uTime:{value:0},uReveal:{value:0},uPixelRatio:{value:renderer.getPixelRatio()},uAspect:{value:1},uBrush:{value:Array.from({length:6},()=>new T.Vector4())}},vertexShader,fragmentShader,transparent:true,depthWrite:false,depthTest:true,blending:T.AdditiveBlending});
    points=new T.Points(new T.BufferGeometry(),material);points.frustumCulled=false;scene.add(points);resize();
@@ -1450,7 +1482,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
   initialized=true;
   lazyInitObserver.disconnect();
   if(document.fonts?.ready)document.fonts.ready.then(init).catch(init);else init();
- },{rootMargin:"240px 0px"});
+ },{rootMargin:"0px"});
  lazyInitObserver.observe(stage);
 })();
 
@@ -1491,7 +1523,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
  function resize(){
   if(!studyRenderer)return;
   const r=host.getBoundingClientRect();
-  studyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,isCoarse?.62:.82));
+  studyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,isCoarse?.55:.78));
   studyRenderer.setSize(Math.max(1,r.width),Math.max(1,r.height),false);
   studyCamera.left=-r.width/2;studyCamera.right=r.width/2;studyCamera.top=r.height/2;studyCamera.bottom=-r.height/2;studyCamera.updateProjectionMatrix();
   if(studyMaterial)studyMaterial.uniforms.uAspect.value=r.width/Math.max(1,r.height);
@@ -1535,7 +1567,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
  function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
  function initStudy(){
   try{
-   studyRenderer=new THREE.WebGLRenderer({canvas:materialCanvas,alpha:false,antialias:!isCoarse,powerPreference:"low-power"});
+   studyRenderer=new THREE.WebGLRenderer({canvas:materialCanvas,alpha:false,antialias:false,powerPreference:"low-power"});
    studyRenderer.outputColorSpace=THREE.SRGBColorSpace;
    studyRenderer.setClearColor(0x171918,1);
    studyScene=new THREE.Scene();
@@ -1544,7 +1576,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
    studyMesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),studyMaterial);studyScene.add(studyMesh);
    const loader=new THREE.TextureLoader();
    loader.load("/media/never-still-portrait.png",tex=>{
-    const image=tex.image,fitCanvas=document.createElement("canvas");fitCanvas.width=768;fitCanvas.height=1314;
+    const image=tex.image,fitCanvas=document.createElement("canvas");fitCanvas.width=960;fitCanvas.height=1642;
     const fitContext=fitCanvas.getContext("2d");if(!fitContext)throw Error("Portrait fitting canvas unavailable");
     fitContext.fillStyle="#090909";fitContext.fillRect(0,0,fitCanvas.width,fitCanvas.height);
     const scale=Math.min(fitCanvas.width/image.width,fitCanvas.height/image.height),drawWidth=image.width*scale,drawHeight=image.height*scale;
