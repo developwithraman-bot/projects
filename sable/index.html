@@ -544,8 +544,9 @@ function setupHeroIdentityScroll(){
  gsap.set(brand,{gap:brandGap});
  gsap.set(word,{fontSize:wordSize,letterSpacing:".28em",textShadow:"none"});
  gsap.set(brand,{x:()=>logoOrigin().x,y:()=>logoOrigin().y,force3D:false,transformOrigin:"0 0",autoAlpha:1});
- gsap.set([kicker,description,number,indexLine,total,renderState,cueReveal,cueExplore],{autoAlpha:0});
- gsap.set(titleLines,{yPercent:112,autoAlpha:0,force3D:false});
+ gsap.set([kicker,description,number,indexLine,total,renderState,cueReveal],{autoAlpha:1,y:0});
+ gsap.set(cueExplore,{autoAlpha:0,y:8});
+ gsap.set(titleLines,{yPercent:0,autoAlpha:1,force3D:false});
  gsap.set(imagery,{transformPerspective:1200,transformOrigin:"50% 50%",clipPath:"inset(48% 48% 48% 48% round 1px)",rotationX:-7,scale:.985,autoAlpha:0,force3D:false});
  if(path){
   const length=path.getTotalLength();
@@ -567,17 +568,18 @@ function setupHeroIdentityScroll(){
  intro.to(symbol,{width:25,height:25,ease:"none",duration:.42},.06);
  intro.to(word,{fontSize:wordBaseSize,letterSpacing:".24em",textShadow:"none",ease:"none",duration:.42},.06);
  intro.to(brand,{gap:9,x:0,y:0,ease:"none",duration:.42},.06);
- intro.fromTo(kicker,{y:16,autoAlpha:0,clipPath:"inset(0 0 100% 0)"},{y:0,autoAlpha:1,clipPath:"inset(0 0 0% 0)",ease:"none",duration:.18},.16);
- intro.fromTo(titleLines,{yPercent:112,autoAlpha:0},{yPercent:0,autoAlpha:1,ease:"none",duration:.3,stagger:.07},.22);
- intro.fromTo(description,{y:12,autoAlpha:0,clipPath:"inset(0 100% 0 0)"},{y:0,autoAlpha:1,clipPath:"inset(0 0% 0 0)",ease:"none",duration:.25},.34);
- intro.fromTo([number,indexLine,total],{y:12,autoAlpha:0,scaleY:.86},{y:0,autoAlpha:1,scaleY:1,ease:"none",duration:.22,stagger:.055},.42);
- intro.fromTo(renderState,{y:8,autoAlpha:0,letterSpacing:".28em"},{y:0,autoAlpha:1,letterSpacing:".14em",ease:"none",duration:.2},.48);
+ /* Hero copy is present on the opening frame; scroll adds a restrained editorial drift instead of hiding the message. */
+ intro.to(kicker,{y:-4,letterSpacing:".22em",autoAlpha:1,ease:"none",duration:.24},.12);
+ intro.to(titleLines,{yPercent:-3,autoAlpha:1,ease:"none",duration:.28,stagger:.035},.16);
+ intro.to(description,{y:-3,autoAlpha:1,clipPath:"inset(0 0% 0 0)",ease:"none",duration:.24},.22);
+ intro.to([number,indexLine,total],{y:-3,autoAlpha:1,scaleY:1,ease:"none",duration:.22,stagger:.035},.28);
+ intro.to(renderState,{y:-2,autoAlpha:1,letterSpacing:".14em",ease:"none",duration:.2},.32);
  intro.fromTo(imagery,
   {clipPath:"inset(48% 48% 48% 48% round 1px)",rotationX:-7,scale:.985,autoAlpha:0},
   {clipPath:"inset(0% 0% 0% 0% round 0px)",rotationX:0,scale:1,autoAlpha:1,ease:"none",duration:.58},
   .30
  );
- intro.fromTo(cueReveal,{y:8,autoAlpha:0},{y:0,autoAlpha:1,ease:"none",duration:.12},.60);
+ intro.to(cueReveal,{y:-4,autoAlpha:1,ease:"none",duration:.12},.60);
  intro.to(cueReveal,{y:-8,autoAlpha:0,ease:"none",duration:.1},.83);
  intro.fromTo(cueExplore,{y:8,autoAlpha:0},{y:0,autoAlpha:1,ease:"none",duration:.12},.84);
  window.sableHeroTimeline=intro;
