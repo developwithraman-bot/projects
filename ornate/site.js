@@ -733,7 +733,8 @@
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   });
-  window.addEventListener("storage", event => { if (event.key === BAG_KEY) renderBag(); });
+  window.addEventListener("storage", event => { if (event.key === BAG_KEY) { renderBag(); window.dispatchEvent(new CustomEvent("ornate-bag-updated")); } });
   renderBag();
+  window.dispatchEvent(new CustomEvent("ornate-bag-updated"));
 
 })();
