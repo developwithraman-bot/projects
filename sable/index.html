@@ -598,9 +598,12 @@ const $=s=>document.querySelector(s);
 const canvas=$("#render"),track=$("#reel-track"),copy=$("#copy"),experience=$("#experience");
 const mobile=matchMedia("(max-width:700px), (pointer:coarse)").matches;
 const reducedMotion=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let renderer,scene,camera,frames=[],baseRadius=1.62,targetTurn=0,currentTurn=0,active=0,pointerX=0,pointerY=0,smoothX=0,smoothY=0,reelVisible=false,reelRaf=0,scrollUpdateRaf=0,heroFocusMix=0,heroFocused=false,heroFocusTween=null,heroFocusedIndex=-1;
+let renderer,scene,camera,frames=[],baseRadius=1.62,targetTurn=0,currentTurn=0,active=0,pointerX=0,pointerY=0,smoothX=0,smoothY=0,reelVisible=false,reelRaf=0,scrollUpdateRaf=0,heroFocusMix=0,heroFocused=false,heroFocusedIndex=-1;
 const heroFocusState={mix:0},heroRaycaster=new THREE.Raycaster(),heroPointer=new THREE.Vector2();
+let heroFocusVelocity=0,heroFocusReturnFinish=null;
 const clock=new THREE.Clock();
+/* SMOOTH: critically damped motion response; no elastic overshoot or abrupt stops. */
+const smoothEase=t=>{const w=8,end=1-(1+w)*Math.exp(-w);return (1-(1+w*t)*Math.exp(-w*t))/end;};
 const vertexShader="varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}";
 const fragmentShader="uniform sampler2D uMap;uniform float uFocus;uniform float uTime;varying vec2 vUv;void main(){vec2 baseUv=gl_FrontFacing?vUv:vec2(1.0-vUv.x,vUv.y);vec2 p=baseUv-.5;float lens=exp(-dot(p,p)*13.0);float flow=sin(baseUv.y*7.0+uTime*.12)*.0012*uFocus*lens;vec2 uv=clamp(baseUv+vec2(flow,-flow*.55),.001,.999);vec3 src=texture2D(uMap,uv).rgb;float lum=dot(src,vec3(.2126,.7152,.0722));lum=clamp((lum-.46)*1.16+.46,0.0,1.0);vec3 mono=vec3(lum);gl_FragColor=vec4(mono,1.0);}";
 let chapterTween=null,heroCopyTween=null;
@@ -654,55 +657,52 @@ function revealHeroCopy(index){
 }
 function hideHeroCopy(){
  if(heroCopyTween)heroCopyTween.kill();
- const title=$("#chapter-title"),description=$("#chapter-description");
+ if(chapterTween)chapterTween.kill();
+ const kicker=$("#kicker"),title=$("#chapter-title"),description=$("#chapter-description");
  const lines=Array.from(title.querySelectorAll(".hero-title-line > span"));
- if(reducedMotion){
-  gsap.set([title,description],{autoAlpha:0});
-  gsap.set([title,description],{clearProps:"transform,filter"});
+ const copyParts=[kicker,title,description];
+ const settle=()=>{
+  gsap.set(copyParts,{autoAlpha:0,clearProps:"transform,filter"});
+  gsap.set(lines,{autoAlpha:0,xPercent:-108,yPercent:0,rotateX:0,clearProps:"filter"});
   heroCopyTween=null;
-  return;
- }
- heroCopyTween=gsap.timeline({onComplete:()=>{
-  gsap.set([title,description],{clearProps:"transform,filter"});
-  heroCopyTween=null;
- }});
- heroCopyTween.to(lines,{xPercent:28,yPercent:0,rotateX:0,autoAlpha:0,duration:.96,stagger:.035,ease:"power3.inOut"});
- heroCopyTween.to(description,{autoAlpha:0,x:14,y:0,duration:.88,ease:"power3.inOut"},0);
- heroCopyTween.to(title,{autoAlpha:0,duration:.9,ease:"power2.inOut"},.08);
+ };
+ if(reducedMotion){settle();return;}
+ gsap.killTweensOf([...copyParts,...lines]);
+ heroCopyTween=gsap.timeline({onComplete:settle});
+ heroCopyTween.to(copyParts,{autoAlpha:0,x:-18,y:0,duration:.62,stagger:.035,ease:smoothEase,overwrite:true});
 }
 function closeHeroFocus(){
  if(!heroFocused)return;
- if(heroFocusTween)heroFocusTween.kill();
  heroFocused=false;
  hideHeroCopy();
- /* Return the camera to the live scroll position during the same transition.
-    Keep the selected frame's identity until its lift/scale has fully settled. */
+ /* The image, camera and return path share one critically damped spring. */
  const rect=track.getBoundingClientRect();
  const total=Math.max(1,track.offsetHeight-innerHeight);
  const progress=clamp(clamp(-rect.top,0,total)/total,0,1);
  const sceneProgress=clamp((progress-.30)/.70,0,1);
  targetTurn=sceneProgress*(Math.PI*1.5);
  const finish=()=>{
-  heroFocusMix=0;heroFocusState.mix=0;heroFocusTween=null;heroFocusedIndex=-1;
+  heroFocusMix=0;heroFocusState.mix=0;heroFocusVelocity=0;heroFocusReturnFinish=null;heroFocusedIndex=-1;
   experience.classList.remove("is-image-focused");
-  gsap.set([$("#chapter-title"),$("#chapter-description")],{clearProps:"transform,filter,opacity,visibility"});
+  gsap.set([$("#kicker"),$("#chapter-title"),$("#chapter-description")],{autoAlpha:0,clearProps:"transform,filter"});
   window.sableLenis?.start();scheduleScrollUpdate();syncReelLoop();
  };
  if(reducedMotion){finish();return;}
- heroFocusTween=gsap.to(heroFocusState,{mix:0,duration:1.86,ease:"power3.inOut",onUpdate:()=>{heroFocusMix=heroFocusState.mix;syncReelLoop();},onComplete:finish});
+ heroFocusReturnFinish=finish;
+ heroFocusState.mix=0;
  syncReelLoop();
 }
 function focusHeroFrame(index){
  if(index<0||index>=frames.length)return;
  if(heroFocused&&heroFocusedIndex===index){closeHeroFocus();return;}
- if(heroFocusTween)heroFocusTween.kill();
+ heroFocusReturnFinish=null;
  const angle=index*(Math.PI/2)-currentTurn;
  targetTurn=currentTurn+angle;
  heroFocused=true;heroFocusedIndex=index;
  window.sableLenis?.stop();
  revealHeroCopy(index);
- if(reducedMotion){heroFocusMix=heroFocusState.mix=1;syncReelLoop();return;}
- heroFocusTween=gsap.to(heroFocusState,{mix:1,duration:1.58,ease:"power3.inOut",onUpdate:()=>{heroFocusMix=heroFocusState.mix;syncReelLoop();},onComplete:()=>{heroFocusTween=null;}});
+ heroFocusState.mix=1;
+ if(reducedMotion){heroFocusMix=1;heroFocusVelocity=0;syncReelLoop();return;}
  syncReelLoop();
 }
 function pickHeroImage(event){
@@ -806,22 +806,26 @@ function renderReelFrame(){
  reelRaf=0;
  if(!renderer||!frames.length||!reelVisible||document.hidden)return;
  const delta=Math.min(.05,Math.max(.001,clock.getDelta())),elapsed=clock.elapsedTime,pointerEase=1-Math.exp(-delta*3.2);
+ const focusOmega=7.2,focusError=heroFocusState.mix-heroFocusMix;
+ heroFocusVelocity+=(focusOmega*focusOmega*focusError-2*focusOmega*heroFocusVelocity)*delta;
+ heroFocusMix+=heroFocusVelocity*delta;
+ if(Math.abs(focusError)<.0005&&Math.abs(heroFocusVelocity)<.004){heroFocusMix=heroFocusState.mix;heroFocusVelocity=0;if(heroFocusReturnFinish){const finish=heroFocusReturnFinish;heroFocusReturnFinish=null;finish();}}
  smoothX+=(pointerX-smoothX)*pointerEase;smoothY+=(pointerY-smoothY)*pointerEase;
- camera.position.x=smoothX*(mobile?.025:.075);camera.position.y=-smoothY*(mobile?.02:.055);camera.position.z=(mobile?8.0:7.35)-heroFocusMix*(mobile?1.15:1.4);camera.lookAt(0,0,0);
+ camera.position.x=smoothX*(mobile?.025:.075);camera.position.y=-smoothY*(mobile?.02:.055);camera.position.z=(mobile?8.0:7.35)-heroFocusMix*(mobile?.78:1.02);camera.lookAt(0,0,0);
  if(!mobile){copy.style.setProperty('--depth-x',(smoothX*-10)+'px');copy.style.setProperty('--depth-y',(smoothY*-7)+'px');}
  currentTurn+=(targetTurn-currentTurn)*(reducedMotion?1:1-Math.exp(-delta*6.8));
  frames.forEach((mesh,i)=>{
   const angle=i*(Math.PI/2)-currentTurn,focus=Math.pow(Math.max(0,Math.cos(angle)),2.2);
   const selected=i===heroFocusedIndex;
-  const imageLift=selected?heroFocusMix*(mobile?.36:.56):0;
-  mesh.position.set(smoothX*.10*focus+(selected&&!mobile?heroFocusMix*1.55:0),baseRadius*Math.sin(angle)+smoothY*.08*focus+imageLift,baseRadius*Math.cos(angle));
+  const imageLift=selected?heroFocusMix*(mobile?.28:.40):0;
+  mesh.position.set(smoothX*.10*focus+(selected&&!mobile?heroFocusMix*1.32:0),baseRadius*Math.sin(angle)+smoothY*.08*focus+imageLift,baseRadius*Math.cos(angle));
   mesh.rotation.set(-angle+smoothY*.018*focus,smoothX*.022*focus,0);
   mesh.userData.material.uniforms.uFocus.value=focus;mesh.userData.material.uniforms.uTime.value=elapsed;
-  const focusScale=selected?heroFocusMix*.135: -heroFocusMix*.16;
+  const focusScale=selected?heroFocusMix*.075: -heroFocusMix*.16;
   const scale=1+focus*.045+focusScale;mesh.position.z+=selected?heroFocusMix*.42:0;mesh.scale.set(scale,scale,1);
  });
  renderer.render(scene,camera);
- const moving=Math.abs(targetTurn-currentTurn)>.0008||Math.abs(pointerX-smoothX)>.001||Math.abs(pointerY-smoothY)>.001||Math.abs(heroFocusMix-heroFocusState.mix)>.0001;
+ const moving=Math.abs(targetTurn-currentTurn)>.0008||Math.abs(pointerX-smoothX)>.001||Math.abs(pointerY-smoothY)>.001||Math.abs(heroFocusMix-heroFocusState.mix)>.0001||Math.abs(heroFocusVelocity)>.0005;
  if(moving&&reelVisible&&!document.hidden)reelRaf=requestAnimationFrame(renderReelFrame);
 }
 function syncReelLoop(){
@@ -878,12 +882,12 @@ function setupHeroIdentityScroll(){
  const intro=gsap.timeline({delay:.2,defaults:{overwrite:"auto"}});
  intro.to(symbol,{scale:1,autoAlpha:1,duration:.95,ease:"power2.out"},0);
  if(path)intro.to(path,{strokeDashoffset:0,duration:1.55,ease:"power2.inOut"},.08);
- intro.to(word,{x:0,clipPath:"inset(0 0% 0 0)",autoAlpha:1,duration:1.25,ease:"power3.out",clearProps:"clipPath"},.72);
+ intro.to(word,{x:0,clipPath:"inset(0 0% 0 0)",autoAlpha:1,duration:1.25,ease:smoothEase,clearProps:"clipPath"},.72);
  /* The lockup travels as one layer: no per-frame font-size, width, gap or layout animation. */
- intro.to(brand,{x:0,y:0,scale:1,duration:2.85,ease:"power3.inOut",force3D:true},2.18);
+ intro.to(brand,{x:0,y:0,scale:1,duration:2.85,ease:smoothEase,force3D:true},2.18);
  intro.to([number,indexLine,total],{y:0,autoAlpha:1,duration:.62,stagger:.07,ease:"power3.out"},5.12);
  intro.to(renderState,{y:0,autoAlpha:1,duration:.55,ease:"power3.out"},5.28);
- intro.to(imagery,{clipPath:"inset(0% 0% 0% 0% round 0px)",scale:1,autoAlpha:1,duration:1.38,ease:"power3.out"},5.48);
+ intro.to(imagery,{clipPath:"inset(0% 0% 0% 0% round 0px)",scale:1,autoAlpha:1,duration:1.52,ease:smoothEase},5.48);
  intro.to(cueExplore,{y:0,autoAlpha:1,duration:.95,ease:"power3.out"},6.42);
  intro.to(cueExplore,{letterSpacing:".2em",duration:.8,ease:"sine.out"},6.52);
  window.sableHeroTimeline=intro;
