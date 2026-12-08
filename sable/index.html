@@ -25,7 +25,7 @@ body{overflow-x:hidden;overscroll-behavior-x:none;font-family:Manrope,sans-serif
 .brand{position:absolute;z-index:6;top:clamp(22px,4.2vh,48px);left:var(--pad);display:flex;align-items:center;gap:9px;font:500 11px var(--display);letter-spacing:.24em;pointer-events:none;color:#dedede}
 .brand-symbol{width:25px;height:25px;display:grid;place-items:center;flex:none;color:currentColor}
 .brand-symbol .sable-symbol{width:100%;height:100%;display:block}
-.brand-word{display:block;font-family:var(--display);font-size:11px;font-weight:500;letter-spacing:.24em;line-height:1}
+.brand-word{display:block;font-family:var(--display);font-size:11px;font-weight:500;letter-spacing:.24em;line-height:1}.brand-word{color:#f0f2f4;text-shadow:0 0 2px rgba(245,248,255,.48),0 0 8px rgba(205,220,255,.22),0 0 15px rgba(190,210,255,.10)}
 .sable-symbol{display:block;width:100%;height:100%;overflow:visible}
 .copy{position:absolute;z-index:6;left:var(--pad);bottom:clamp(68px,10vh,108px);width:min(390px,36vw);pointer-events:none;transform:translate3d(var(--depth-x,0px),var(--depth-y,0px),34px);transform-style:preserve-3d;will-change:transform}
 .kicker{display:flex;align-items:center;gap:10px;margin-bottom:17px;color:#aaa;font:8px var(--mono);letter-spacing:.18em}
@@ -823,7 +823,7 @@ function setChapter(index){
  const hero=$("#experience"),brand=hero?.querySelector(".brand");
  if(!hero||!brand)return;
  let alreadyPlayed=false;
- try{alreadyPlayed=sessionStorage.getItem("sable-logo-intro-v2-played")==="1";}catch(_){}
+ try{alreadyPlayed=sessionStorage.getItem("sable-logo-intro-v3-played")==="1";}catch(_){}
  if(reducedMotion||alreadyPlayed){
   hero.classList.remove("hero-intro-pending");
   return;
@@ -845,23 +845,24 @@ function setChapter(index){
  const x=heroRect.left+heroRect.width*.5-(brandRect.left+symbolOffsetX*scale+symbolRect.width*scale*.5);
  const y=heroRect.top+heroRect.height*.5-(brandRect.top+symbolOffsetY*scale+symbolRect.height*scale*.5);
  gsap.set(brand,{transformOrigin:"0 0",x,y,scale,autoAlpha:0,force3D:true,willChange:"transform,opacity"});
- gsap.set(word,{transformOrigin:"left center",scaleX:0,autoAlpha:0,force3D:true,willChange:"transform,opacity"});
+ gsap.set(word,{transformOrigin:"left center",scaleX:.72,y:2,filter:"blur(7px)",autoAlpha:0,force3D:true,willChange:"transform,opacity,filter",textShadow:"0 0 0 rgba(235,242,255,0)"});
  const intro=gsap.timeline({
   defaults:{overwrite:"auto"},
   onComplete:()=>{
    gsap.set(brand,{x:0,y:0,scale:1,autoAlpha:1,clearProps:"transform,opacity,visibility,willChange"});
-   gsap.set(word,{scaleX:1,autoAlpha:1,clearProps:"transform,opacity,visibility,willChange"});
+   gsap.set(word,{scaleX:1,y:0,filter:"none",autoAlpha:1,clearProps:"transform,opacity,visibility,willChange"});
   }
  });
- try{sessionStorage.setItem("sable-logo-intro-v2-played","1");}catch(_){}
- intro.to(brand,{autoAlpha:1,duration:.5,ease:"power1.out"});
- intro.to(word,{scaleX:1,autoAlpha:1,duration:1.2,ease:"power3.out",force3D:true},">-.03");
- intro.to(brand,{x:0,y:0,scale:1,duration:3.6,ease:"power2.inOut",force3D:true},"+=.14");
- intro.to(imagery,{autoAlpha:1,duration:1.95,ease:"power2.out",stagger:.14,onStart:()=>{
+ try{sessionStorage.setItem("sable-logo-intro-v3-played","1");}catch(_){}
+ intro.to(brand,{autoAlpha:1,duration:.34,ease:"power2.out"});
+ intro.to(word,{scaleX:1,y:0,filter:"blur(0px)",autoAlpha:1,duration:1.05,ease:"power3.out",force3D:true,textShadow:"0 0 4px rgba(245,248,255,.82), 0 0 10px rgba(205,220,255,.52), 0 0 22px rgba(190,210,255,.24)"} ,">-.12");
+ intro.to(word,{textShadow:"0 0 2px rgba(245,248,255,.48), 0 0 8px rgba(205,220,255,.22), 0 0 15px rgba(190,210,255,.10)",duration:.7,ease:"power2.out"},"<.62");
+ intro.to(brand,{x:0,y:0,scale:1,duration:2.55,ease:"power2.inOut",force3D:true},"+=.04");
+ intro.to(imagery,{autoAlpha:1,duration:2.25,ease:"power2.out",stagger:.12,onStart:()=>{
   hero.classList.remove("hero-intro-pending");
   syncReelLoop();
- }});
- intro.to(reveal,{autoAlpha:1,y:0,duration:1.5,ease:"power2.out",stagger:.18});
+ }},"<+.95");
+ intro.to(reveal,{autoAlpha:1,y:0,duration:1.45,ease:"power2.out",stagger:.14},"<+.28");
 })();
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function updateScroll(){
