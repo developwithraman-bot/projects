@@ -97,7 +97,7 @@ html,body,#reel-track,#experience,.after-reel,.field-lab,#warp-text,.portal,.por
 #warp-text .material-study{width:min(100%,480px);height:auto!important;min-height:0;aspect-ratio:480/821;margin:34px auto 0;background:#000;overflow:hidden}#warp-text .material-fallback{background-position:center;background-size:contain;background-repeat:no-repeat;background-color:#090909;filter:none}#material-canvas{width:100%;height:100%}.material-crosshair{display:none!important}.material-title{font-size:clamp(48px,10.5vw,132px);letter-spacing:-.105em;opacity:.42;-webkit-text-stroke:1px rgba(242,245,248,.28);text-shadow:none}.material-readout,.material-caption{left:14px;right:14px;font-size:7px;letter-spacing:.12em}
 @media(max-width:700px){#warp-text .material-study{width:min(100%,390px);margin-top:26px}.material-title{font-size:clamp(42px,11vw,82px)}.material-readout,.material-caption{left:10px;right:10px;font-size:5px;letter-spacing:.08em}}/* Editorial portrait composition: copy flanks the artwork,no utility bars. */
 #warp-text{padding:clamp(72px,10vh,116px) var(--pad) clamp(76px,10vh,116px)}#warp-text>.lab-topline{display:none}.material-layout{display:grid;grid-template-columns:minmax(130px,1fr) minmax(260px,480px) minmax(130px,1fr);align-items:center;gap:clamp(18px,3.2vw,56px);max-width:1440px;margin:0 auto}#warp-text .material-study{grid-column:2;grid-row:1;width:100%;max-width:480px;height:auto!important;min-height:0;aspect-ratio:480/821;margin:0 auto;border:0;background:#000;overflow:hidden}.material-side{align-self:center;color:#eee;min-width:0;overflow:visible;overflow-wrap:anywhere}.material-side-left{text-align:right;grid-column:1;grid-row:1}.material-side-right{text-align:left;grid-column:3;grid-row:1}.material-side h2{margin:clamp(18px,3vw,42px) 0 0;font:400 clamp(34px,4.5vw,68px)/.88 var(--display);letter-spacing:-.085em}.material-side p{max-width:24ch;margin:18px 0 0;color:rgba(237,237,237,.52);font:300 11px/1.9 Manrope,sans-serif;overflow-wrap:anywhere}.material-side-left p{margin-left:auto}.material-index,.material-hint{font:7px var(--mono);letter-spacing:.14em;color:rgba(237,237,237,.42)}.material-hint{display:block;margin-top:clamp(34px,5vw,72px);color:rgba(237,237,237,.62)}.material-title{display:block}.material-crosshair,.material-readout,.material-caption{display:none!important}.material-fallback{background-position:center;background-size:100% 100%;background-repeat:no-repeat;filter:none}
-@media(max-width:760px){#warp-text{padding:58px 20px 76px}.material-layout{grid-template-columns:1fr 1fr;gap:22px 14px;align-items:end}#warp-text .material-study{grid-column:1 / -1;grid-row:1;width:min(100%,390px);margin:0 auto}.material-side-left{grid-column:1;grid-row:2;text-align:left}.material-side-right{grid-column:2;grid-row:2;text-align:right}.material-side h2{font-size:clamp(28px,7vw,44px);margin-top:14px}.material-side p{font-size:10px;margin-top:12px}.material-side-left p{margin-left:0}.material-index,.material-hint{font-size:6px;letter-spacing:.08em}.material-hint{margin-top:18px}
+@media(max-width:900px){#warp-text{padding:58px 20px 76px}.material-layout{grid-template-columns:1fr 1fr;gap:22px 14px;align-items:end}#warp-text .material-study{grid-column:1 / -1;grid-row:1;width:min(100%,390px);margin:0 auto}.material-side-left{grid-column:1;grid-row:2;text-align:left}.material-side-right{grid-column:2;grid-row:2;text-align:right}.material-side h2{font-size:clamp(25px,6.7vw,40px);line-height:1.08;margin-top:12px;letter-spacing:-.075em}.material-side p{font-size:10px;line-height:1.75;margin-top:10px;max-width:100%}.material-side-left p{margin-left:0}.material-index,.material-hint{font-size:6px;line-height:1.7;letter-spacing:.06em;overflow-wrap:anywhere}.material-hint{margin-top:14px}
 }
 
 
@@ -594,7 +594,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
  }
 
  function addSpot(side,z,power=1180){
-  const light=false;
+
   const spot=new THREE.SpotLight(light?0xffffff:0xfff8f0,1,0,.46,.88,2);
   spot.power=power*(light?.72:1);spot.userData.basePower=power;spot.distance=0;spot.decay=2;
   spot.position.set(side*(pictureX-1.35),3.85,z+1.9);
@@ -646,7 +646,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
  }
 
  function buildRunway(){
-  const light=false;
+
   const wallMaterial=new THREE.MeshStandardMaterial({color:0x010101,roughness:.96,metalness:0});
   const floorMaterial=new THREE.MeshStandardMaterial({color:0x030303,roughness:.38,metalness:0});
   const ceilingMaterial=new THREE.MeshStandardMaterial({color:0x010101,roughness:.98,metalness:0});
