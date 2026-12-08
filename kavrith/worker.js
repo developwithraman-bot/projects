@@ -7,7 +7,7 @@ export default {
   const url=new URL(request.url);
   if(url.pathname==="/healthz"){
    const headers={"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"};
-   return new Response(method==="HEAD"?null:JSON.stringify({ok:true,service:"sable",version:"6.1.0"}),{headers});
+   return new Response(method==="HEAD"?null:JSON.stringify({ok:true,service:"kavrith",version:"6.2.0"}),{headers});
   }
   if(url.pathname.startsWith("/media/")){
    let key;
