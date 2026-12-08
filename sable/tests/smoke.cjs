@@ -85,6 +85,8 @@ assert.match(scriptTags[0][2], /window\.visualViewport\?\.addEventListener\("res
 assert.match(scriptTags[0][2], /window\.addEventListener\("orientationchange",refresh/, "Device rotation must refresh all scene cameras and scroll triggers");
 assert.match(scriptTags[0][2], /canvas\.addEventListener\("webglcontextlost"/, "Hero and gallery canvases must stop safely on WebGL context loss");
 assert.match(scriptTags[0][2], /materialCanvas\.addEventListener\("webglcontextlost"/, "Optical study must recover from mobile GPU context loss");
+assert.match(scriptTags[0][2], /materialCanvas\.addEventListener\("pointercancel"/, "Optical touch cancellation must clear lingering impulse state");
+assert.match(scriptTags[0][2], /FOUR-FRAME REEL \/ REALTIME 3D/, "Hero renderer status must recover after WebGL restoration");
 assert.match(scriptTags[0][2], /stage\.addEventListener\("pointercancel"/, "Touch cancellation must clear ending particle interaction state");
 assert.match(html, /sable-mobile-landscape/, "Short landscape phones must use viewport-sized gallery sections");
 assert.match(html, /min-height:100dvh/, "Landscape gallery must not overflow short mobile viewports");
