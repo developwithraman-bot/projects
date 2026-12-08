@@ -53,5 +53,5 @@ jobs:
           node -e 'const fs=require("fs");const s=fs.readFileSync("sable/worker.js","utf8");const m=s.match(/^const MEDIA = (\{[^\n]+\});/m);if(!m)throw Error("MEDIA allowlist missing");for(const k of Object.keys(JSON.parse(m[1])))console.log(k)' |
           while IFS= read -r asset; do
             echo "Checking /media/$asset"
-            curl --head --fail --silent --show-error --retry 3 --retry-delay 1 --retry-all-errors "$BASE/media/$asset" -o /dev/null
+            curl --fail --silent --show-error --retry 3 --retry-delay 1 --retry-all-errors "$BASE/media/$asset" -o /dev/null
           done
