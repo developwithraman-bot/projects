@@ -62,4 +62,16 @@ assert.ok(
 assert.doesNotMatch(scriptTags[0][2], /\bdebugger\b/, "Remove debugger statements");
 assert.doesNotMatch(scriptTags[0][2], /console\.log\s*\(/, "Remove debug logging");
 
+
+assert.match(html, /class="skip-link" href="#portal"/, "Provide a keyboard skip link to the exhibition");
+assert.match(html, /class="exhibition-jump" href="#portal"/, "Provide direct exhibition navigation");
+assert.match(html, /id="gallery-detail-close" type="button"/, "Artwork details need an explicit close control");
+assert.match(html, /<canvas id="portal-canvas" tabindex="0"/, "The runway canvas must be keyboard focusable");
+assert.match(html, /role="dialog" aria-modal="true"/, "Artwork detail must expose dialog semantics");
+assert.match(scriptTags[0][2], /const preloadObserver=new IntersectionObserver/, "GPU scenes should preload before entry");
+assert.match(scriptTags[0][2], /const visibilityObserver=new IntersectionObserver/, "GPU render loops need a separate viewport visibility gate");
+assert.match(scriptTags[0][2], /visibilityObserver\.observe\(stage\)/, "Runway rendering must use strict viewport visibility");
+assert.match(scriptTags[0][2], /visibilityObserver\.observe\(host\)/, "Material rendering must use strict viewport visibility");
+assert.match(worker, /s-maxage=604800/, "Media responses should retain edge caching");
+
 console.log("SABLE checks passed: source parity, JavaScript syntax, unique IDs, and media assets.");
