@@ -7,6 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23090909'/%3E%3Cpath d='M13 27V13h14M37 13h14v14M51 37v14H37M27 51H13V37' fill='none' stroke='%23ededed' stroke-width='4' stroke-linecap='square'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23ededed'/%3E%3C/svg%3E">
 <title>SABLE — A Visual Field Guide</title>
 <meta name="description" content="An interactive material and light laboratory: explore how light, geometry, texture and composition shape perception.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -486,10 +487,26 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
  .hero-scroll-cue .cue-index,.hero-scroll-cue .cue-sub{font-size:6px}
 }
 </style>
+<style>
+/* Production friction fixes: keyboard access, direct section navigation and a usable detail close action. */
+.skip-link{position:fixed;z-index:100;top:12px;left:12px;padding:11px 14px;background:#ededed;color:#090909;font:8px var(--mono);letter-spacing:.12em;text-decoration:none;transform:translateY(-160%);transition:transform .2s ease}
+.skip-link:focus{transform:translateY(0)}
+.exhibition-jump{position:absolute;z-index:7;top:clamp(22px,4.2vh,48px);right:var(--pad);color:rgba(237,237,237,.56);font:8px var(--mono);letter-spacing:.15em;text-decoration:none;transition:color .2s ease}
+.exhibition-jump:hover,.exhibition-jump:focus-visible,.ending-return:hover,.ending-return:focus-visible{color:#fff}
+.exhibition-jump:focus-visible,.ending-return:focus-visible,.gallery-detail-close:focus-visible,#portal-canvas:focus-visible{outline:1px solid rgba(255,255,255,.8);outline-offset:5px}
+.gallery-detail.is-visible{pointer-events:auto}
+.gallery-detail-close{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.28);border-radius:0;padding:9px 11px;background:rgba(0,0,0,.22);color:rgba(255,255,255,.86);font:7px var(--mono);letter-spacing:.15em;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.gallery-detail-close:hover{background:#ededed;border-color:#ededed;color:#090909}
+.ending-return{color:rgba(255,255,255,.55);font:7px var(--mono);letter-spacing:.14em;text-decoration:none;white-space:nowrap;transition:color .2s ease}
+@media(max-width:700px){.exhibition-jump{top:calc(19px + env(safe-area-inset-top));right:20px;font-size:6px;letter-spacing:.1em}.gallery-detail-close{padding:8px 9px}.gallery-detail-head{align-items:center}.gallery-ending-meta{flex-wrap:wrap;align-items:flex-end}}
+@media(prefers-reduced-motion:reduce){.skip-link,.exhibition-jump,.gallery-detail-close,.ending-return{transition:none}}
+</style>
 </head>
 <body>
+<a class="skip-link" href="#portal">Skip to the photographic exhibition</a>
 <section id="reel-track" aria-label="SABLE interactive visual field guide">
  <main id="experience" aria-label="An interactive photographic study of light, form and perception">
+  <a class="exhibition-jump" href="#portal">SKIP TO EXHIBITION <span aria-hidden="true">↘</span></a>
   <canvas id="render"></canvas>
   <img id="fallback-image" src="/media/01.webp" alt="Color-lit editorial fashion portrait">
   <div class="brand"><span class="brand-symbol"><svg class="sable-symbol" viewBox="0 0 64 64" role="img" aria-label="SABLE symbol"><path d="M13 27V13h14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/><path d="M37 13h14v14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/><path d="M51 37v14H37" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/><path d="M27 51H13V37" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/><circle cx="32" cy="32" r="3" fill="currentColor"/></svg></span><span class="brand-word">SABLE</span></div>
@@ -520,7 +537,7 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
  </section>
 <section class="portal" id="portal" aria-label="SABLE dark photographic runway">
  <div class="portal-track" id="portal-track"><div class="portal-stage" id="portal-stage">
-  <canvas id="portal-canvas" aria-label="A dark three-dimensional photographic runway. Scroll to travel between illuminated artworks; click an artwork to inspect it."></canvas>
+  <canvas id="portal-canvas" tabindex="0" role="group" aria-label="Three-dimensional photographic runway. Scroll to move between six artworks. Focus this canvas and press Enter or Space to inspect the nearest artwork. Press Escape to close its details."></canvas>
   <div class="gallery-vignette" aria-hidden="true"></div>
   <header class="gallery-top"><span>SABLE</span><span>THE PHOTOGRAPHIC RUNWAY</span></header>
   <div class="gallery-bottom"><span>06 PLATES / ONE CONTINUOUS STUDY</span><span>SCROLL TO WALK · CLICK TO STUDY · CLICK IMAGE AGAIN TO RETURN</span></div>
@@ -531,8 +548,8 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
    <p>The room falls away. The image remains.</p>
   </div>
   <div class="gallery-threshold" id="gallery-threshold" aria-hidden="true"><span>THE MATERIAL LAB / EXPERIMENT 01</span><i></i><strong>FROM MATERIAL<br>TO IMAGE</strong></div>
-  <aside class="gallery-detail" id="gallery-detail" aria-hidden="true">
-   <div class="gallery-detail-head"><span id="gallery-detail-index">PLATE 01 / 06</span></div>
+  <aside class="gallery-detail" id="gallery-detail" role="dialog" aria-modal="true" aria-labelledby="gallery-detail-title" aria-describedby="gallery-detail-description" aria-hidden="true">
+   <div class="gallery-detail-head"><span id="gallery-detail-index">PLATE 01 / 06</span><button class="gallery-detail-close" id="gallery-detail-close" type="button" aria-label="Close artwork details">CLOSE <span aria-hidden="true">×</span></button></div>
    <div class="gallery-detail-copy"><span id="gallery-detail-category">01 / SHADOW STUDY</span><h2 id="gallery-detail-title">THE HUMAN TRACE</h2><p id="gallery-detail-description">The body leaves a second image behind. Here, the shadow becomes a portrait of its own — presence reduced to outline and light.</p></div>
    <div class="gallery-detail-credit" id="gallery-detail-credit">ANDREW LVOV / UNSPLASH</div>
   </aside>
@@ -551,6 +568,7 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
    <div class="gallery-ending-meta">
     <span>SABLE / A STUDY IN LIGHT, FORM &amp; PERCEPTION</span>
     <span>END OF EXHIBITION / 06 PLATES</span>
+    <a class="ending-return" href="#reel-track">BACK TO START <span aria-hidden="true">↑</span></a>
    </div>
   </div>
  </section>
@@ -836,8 +854,8 @@ function resize(){
  camera.position.z=mobile?8.0:7.35;
  camera.fov=mobile?43:39;
  camera.updateProjectionMatrix();
- renderer.setSize(w,h,false);
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?.78:1.15));
+ renderer.setSize(w,h,false);
  baseRadius=mobile?1.43:1.62;
 }
 function showFallback(error){
@@ -1002,6 +1020,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
  const galleryTrack=document.getElementById("portal-track"),caption=document.getElementById("gallery-caption");
  const progressFill=document.getElementById("gallery-progress-fill"),lastPlateCopy=document.getElementById("last-plate-copy");
  const detail=document.getElementById("gallery-detail"),detailIndex=document.getElementById("gallery-detail-index");
+ const detailClose=document.getElementById("gallery-detail-close");
  const detailTitle=document.getElementById("gallery-detail-title"),detailCategory=document.getElementById("gallery-detail-category");
  const detailDescription=document.getElementById("gallery-detail-description"),detailCredit=document.getElementById("gallery-detail-credit");
  const galleryThreshold=document.getElementById("gallery-threshold");
@@ -1232,10 +1251,12 @@ document.addEventListener("visibilitychange",syncReelLoop);
   detail.classList.toggle("is-left",!isLeftArtwork);
   detail.classList.add("is-visible");
   detail.setAttribute("aria-hidden","false");
+  detailClose?.focus({preventScroll:true});
  }
  function hideArtworkDetail(){
   detail.classList.remove("is-visible","is-left","is-right");
   detail.setAttribute("aria-hidden","true");
+  canvas.focus({preventScroll:true});
  }
  function runwayCameraZ(){
   const travel=clamp(progress/.88,0,1);
@@ -1344,12 +1365,19 @@ document.addEventListener("visibilitychange",syncReelLoop);
  }
 
  let initialized=false;
- const observer=new IntersectionObserver(entries=>{
+ const ensureInitialized=()=>{if(initialized)return;initialized=true;init();};
+ /* Preload and compile the runway before entry, but never animate it outside the viewport. */
+ const preloadObserver=new IntersectionObserver(entries=>{
+  if(!entries[0].isIntersecting)return;
+  ensureInitialized();preloadObserver.disconnect();
+ },{rootMargin:"180px 0px"});
+ preloadObserver.observe(stage);
+ const visibilityObserver=new IntersectionObserver(entries=>{
   visible=entries[0].isIntersecting;
-  if(visible){if(!initialized){initialized=true;init();}else start();}
+  if(visible){ensureInitialized();if(reduced){update(1);renderer?.render(scene,camera);}else start();}
   else stop();
- },{threshold:.01,rootMargin:"180px 0px"});
- observer.observe(stage);
+ },{threshold:.01});
+ visibilityObserver.observe(stage);
  stage.addEventListener("pointermove",event=>{
   const r=stage.getBoundingClientRect();sx=clamp((event.clientX-r.left)/r.width*2-1,-1,1);sy=clamp((event.clientY-r.top)/r.height*2-1,-1,1);
   if(reduced){update(1);renderer?.render(scene,camera);}else start();
@@ -1358,6 +1386,18 @@ document.addEventListener("visibilitychange",syncReelLoop);
  canvas.addEventListener("pointerdown",event=>{pointerDown=true;downX=event.clientX;downY=event.clientY;},{passive:true});
  canvas.addEventListener("pointerup",event=>{if(!pointerDown)return;pointerDown=false;if(Math.hypot(event.clientX-downX,event.clientY-downY)>9)return;pickArtwork(event);},{passive:true});
  canvas.addEventListener("pointercancel",()=>{pointerDown=false;},{passive:true});
+ canvas.addEventListener("keydown",event=>{
+  if(event.key!=="Enter"&&event.key!==" ")return;
+  event.preventDefault();
+  if(focusActive)return;
+  const targetIndex=1+Math.round(clamp(progress/.88,0,1)*(sideWorkCount-1));
+  const targetArtwork=artworks.find(mesh=>mesh.userData.workIndex===targetIndex);
+  if(targetArtwork)focusOnArtwork(targetIndex,targetArtwork);
+ });
+ detailClose?.addEventListener("click",closeArtwork);
+ detail.addEventListener("keydown",event=>{
+  if(event.key==="Tab"){event.preventDefault();detailClose?.focus();}
+ });
  document.addEventListener("keydown",event=>{
   if(focusActive&&["ArrowDown","ArrowUp","PageDown","PageUp","Home","End"," "].includes(event.key)){
    event.preventDefault();return;
@@ -1661,14 +1701,19 @@ document.addEventListener("visibilitychange",syncReelLoop);
   }catch(error){console.error("SABLE material study failed",error);materialCanvas.style.display="none";}
  }
  let initialized=false;
- const observer=new IntersectionObserver(entries=>{
+ const ensureInitialized=()=>{if(initialized)return;initialized=true;initStudy();};
+ /* Warm the material shader and image early; keep its render loop strictly viewport-bound. */
+ const preloadObserver=new IntersectionObserver(entries=>{
+  if(!entries[0].isIntersecting)return;
+  ensureInitialized();preloadObserver.disconnect();
+ },{rootMargin:"180px 0px"});
+ preloadObserver.observe(host);
+ const visibilityObserver=new IntersectionObserver(entries=>{
   visible=entries[0].isIntersecting;
-  if(visible){
-   if(!initialized){initialized=true;initStudy();}
-   if(reduced)render(0);else start();
-  }else stop();
- },{threshold:.02,rootMargin:"180px 0px"});
- observer.observe(host);
+  if(visible){ensureInitialized();if(reduced)render(0);else start();}
+  else stop();
+ },{threshold:.02});
+ visibilityObserver.observe(host);
  materialCanvas.addEventListener("pointerenter",e=>{const r=materialCanvas.getBoundingClientRect();target.set(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),1-Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)));lastTarget.copy(target);velocity.set(0,0);active=true;host.classList.add("lens-active");if(reduced)render(0);else start();},{passive:true});
  materialCanvas.addEventListener("pointermove",setPointer,{passive:true});
  materialCanvas.addEventListener("pointerdown",setPointer,{passive:true});
