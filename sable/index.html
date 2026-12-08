@@ -146,7 +146,7 @@ body[data-theme="light"] .material-crosshair{border-color:rgba(255,255,255,.72);
 body[data-theme="light"] .compare-button[aria-pressed="true"]{background:#252525;color:#dedede;border-color:#252525}
 @media(max-width:700px){.material-study{height:430px}.material-crosshair{width:clamp(62px,18vw,86px)}.material-readout,.material-caption{left:12px;right:12px;font-size:6px;letter-spacing:.1em}.material-readout{top:13px}.material-caption{bottom:13px}.material-controls{align-items:flex-start;flex-direction:column;gap:18px}.strength-control{width:100%;grid-template-columns:auto 1fr 34px}.compare-button{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.material-crosshair,.compare-button{transition:none}}
-@media(prefers-reduced-motion:reduce){.revisit-link,.observation-image img,.observation-tab{transition:none}}
+
 
 
 /* Three-part experience */
@@ -1521,7 +1521,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
 /* Restored optical refraction lens: renderer, pointer state and lifecycle. */
 (()=>{
  const host=document.getElementById("material-study"),materialCanvas=document.getElementById("material-canvas");
- const readout=document.getElementById("lens-readout");
+ if(!host||!materialCanvas)return;
  const isCoarse=matchMedia("(pointer:coarse)").matches,reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
  let studyRenderer=null,studyScene=null,studyCamera=null,studyMaterial=null,studyMesh=null,texture=null;
  let active=false,visible=false,raf=0;
@@ -1622,11 +1622,6 @@ document.addEventListener("visibilitychange",syncReelLoop);
  window.sableMaterialTheme=()=>{if(studyRenderer){studyRenderer.setClearColor(document.body.dataset.theme==="light"?0xd6d6d6:0x171717,1);render(performance.now()*.001);}};
  initStudy();
 })();
-const observations={light:{k:"FOLLOW THE HIGHLIGHT",c:"Find the brightest area first. Let your eye travel outward from it and notice how light directs attention before you consciously choose where to look."},edge:{k:"TRACE THE BOUNDARY",c:"Follow the edge where one surface meets another. Hard edges create structure; soft edges create ambiguity. Notice how that changes the weight of the subject."},space:{k:"READ WHAT IS MISSING",c:"Look at the empty area around the object. Negative space is not leftover room: it balances the frame and determines how large, quiet or isolated a subject feels."}};
-document.querySelectorAll(".observation-tab").forEach(button=>button.addEventListener("click",()=>{const item=observations[button.dataset.observation];document.querySelectorAll(".observation-tab").forEach(tab=>{const selected=tab===button;tab.classList.toggle("is-active",selected);tab.setAttribute("aria-pressed",String(selected));});document.getElementById("observation-kicker").textContent=item.k;document.getElementById("observation-copy").textContent=item.c;}));
-
-
-
 /* Functional icon-only theme switch, shared by the page and WebGL scenes. */
 (()=>{
  const button=document.getElementById("theme-toggle");if(!button)return;
@@ -1634,6 +1629,7 @@ document.querySelectorAll(".observation-tab").forEach(button=>button.addEventLis
  const apply=theme=>{
   const light=theme==="light";document.body.dataset.theme=light?"light":"dark";
   button.setAttribute("aria-label",light?"Switch to dark mode":"Switch to light mode");
+  button.setAttribute("aria-pressed",String(light));
   button.title=light?"Switch to dark mode":"Switch to light mode";
   if(meta)meta.setAttribute("content",light?"#dedede":"#090a0a");
   window.sableReelTheme?.(theme);window.sableMaterialTheme?.();
@@ -1650,7 +1646,7 @@ document.querySelectorAll(".observation-tab").forEach(button=>button.addEventLis
  const fine=matchMedia("(pointer:fine) and (hover:hover)").matches;
  if(!cursor||!fine)return;
  document.documentElement.classList.add("sable-cursor-enabled");
- const interactive="a,button,[role=button],input,textarea,select,label,[tabindex]:not([tabindex='-1']),.material-study,#portal-canvas,.study-card,.observation-tab,.compare-button,.theme-toggle";
+ const interactive="a,button,[role=button],input,textarea,select,label,[tabindex]:not([tabindex='-1']),.material-study,#portal-canvas,.study-card,.compare-button,.theme-toggle";
  const move=e=>{
   if(e.pointerType==="touch")return;
   cursor.style.left=e.clientX+"px";
@@ -1681,6 +1677,10 @@ document.querySelectorAll(".observation-tab").forEach(button=>button.addEventLis
 
 
 </script>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">
+ <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+ <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 15.1A8.5 8.5 0 0 1 8.9 3.6 8.5 8.5 0 1 0 20.4 15.1Z"/></svg>
+</button>
 <div class="sable-cursor" id="sable-cursor" aria-hidden="true"><svg class="parallax-crosshair-art" viewBox="0 0 40 40" width="40" height="40"><circle class="parallax-crosshair-ring" cx="20" cy="20" r="10.8"/><path class="parallax-crosshair-slash" d="M10.8 10.8L13.9 13.9 M29.2 10.8L26.1 13.9 M10.8 29.2L13.9 26.1 M29.2 29.2L26.1 26.1"/><circle class="parallax-crosshair-hold-ring" cx="20" cy="20" r="9.35"/></svg></div>
 </body>
 </html>
