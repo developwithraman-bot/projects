@@ -530,7 +530,7 @@ body{--black:#000;--panel:#000;color:#ededed}
 .material-side-left p{margin-left:auto}
 .material-index,.material-hint{font:7px var(--mono);letter-spacing:.14em;color:rgba(237,237,237,.42)}
 .material-hint{display:block;margin-top:clamp(34px,5vw,72px);color:rgba(237,237,237,.62)}
-.material-title{display:none}
+.material-title{display:block}
 .material-crosshair,.material-readout,.material-caption{display:none!important}
 .material-fallback{background-position:center;background-size:100% 100%;background-repeat:no-repeat;filter:none}
 @media(max-width:760px){
@@ -581,11 +581,16 @@ body{--black:#000;--panel:#000;color:#ededed}
  </main>
 </section>
 
-<section class="field-lab" id="warp-text" aria-label="Interactive liquid portrait study">
+<section class="field-lab" id="warp-text" aria-label="Interactive liquid-wave study">
+  <div class="material-layout">
+  <div class="material-side material-side-left"><span class="material-index">05 / MATERIAL STUDY</span><h2>Look<br>closer.</h2><p>Light travels. Surfaces respond.</p></div>
   <div class="material-study" id="material-study">
-   <canvas id="material-canvas" aria-label="Interactive liquid portrait study. Move across the image to bend its surface and lettering."></canvas>
+   <canvas id="material-canvas" aria-label="Interactive liquid ripple study. Move across the portrait to send waves through its surface."></canvas>
    <div class="material-fallback" aria-hidden="true"></div>
+   <div class="material-title" aria-hidden="true">NEVER STILL</div>
   </div>
+  <div class="material-side material-side-right"><span class="material-index">LIQUID · MOTION · PERCEPTION</span><h2>Nothing<br>stays still.</h2><p>A single movement can change the entire image.</p><span class="material-hint">MOVE TO DISTURB THE SURFACE</span></div>
+ </div>
  </section>
 <section class="portal" id="portal" aria-label="OBSCURA dark photographic runway">
  <div class="portal-track" id="portal-track"><div class="portal-stage" id="portal-stage">
@@ -1340,15 +1345,14 @@ document.addEventListener("visibilitychange",()=>{
  const host=document.getElementById("material-study"),materialCanvas=document.getElementById("material-canvas");
  const readout=document.getElementById("lens-readout");
  const isCoarse=matchMedia("(pointer:coarse)").matches,reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
- let studyRenderer=null,studyScene=null,studyCamera=null,studyMaterial=null,studyMesh=null,texture=null,textTexture=null;
+ let studyRenderer=null,studyScene=null,studyCamera=null,studyMaterial=null,studyMesh=null,texture=null;
  let active=false,visible=false,raf=0;
- const pointer=new THREE.Vector2(.5,.5),target=new THREE.Vector2(.5,.5),velocity=new THREE.Vector2(),lastTarget=new THREE.Vector2(.5,.5),parallax=new THREE.Vector2(),targetParallax=new THREE.Vector2();
+ const pointer=new THREE.Vector2(.5,.5),target=new THREE.Vector2(.5,.5),velocity=new THREE.Vector2(),lastTarget=new THREE.Vector2(.5,.5);
  let impulse=0;
  const vertex="varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}";
- const fragment=`uniform sampler2D uMap;uniform sampler2D uTextMap;uniform vec2 uPointer;uniform vec2 uVelocity;uniform vec2 uParallax;uniform float uAspect;uniform float uImpulse;uniform float uActive;uniform float uWarpStrength;uniform float uTime;varying vec2 vUv;
+ const fragment=`uniform sampler2D uMap;uniform vec2 uPointer;uniform vec2 uVelocity;uniform float uAspect;uniform float uImpulse;uniform float uActive;uniform float uWarpStrength;uniform float uTime;varying vec2 vUv;
  void main(){
-  vec2 baseUv=clamp(vUv+uParallax*vec2(.035,.025),vec2(.002),vec2(.998));
-  vec2 delta=(baseUv-uPointer)*vec2(uAspect,1.0);
+  vec2 delta=(vUv-uPointer)*vec2(uAspect,1.0);
   float dist=max(length(delta),0.0001);
   vec2 radial=delta/dist;
   vec2 flow=length(uVelocity)>0.0001?normalize(uVelocity):vec2(1.0,0.0);
@@ -1362,10 +1366,8 @@ document.addEventListener("visibilitychange",()=>{
   float radialDisplacement=primary*0.044*directional+secondary*0.0185+crossWave*0.009;
   float lateralDisplacement=cos(phase)*damping*dot(radial,flow)*0.0115+secondary*0.006;
   vec2 offset=(radial*radialDisplacement+vec2(-radial.y,radial.x)*lateralDisplacement)*energy*uWarpStrength;
-  vec2 warped=clamp(baseUv+offset/vec2(uAspect,1.0),vec2(.002),vec2(.998));
+  vec2 warped=clamp(vUv+offset/vec2(uAspect,1.0),vec2(.002),vec2(.998));
   vec3 color=texture2D(uMap,warped).rgb;
-  vec4 lettering=texture2D(uTextMap,warped);
-  color=mix(color,vec3(.94,.94,.92),lettering.a*.88);
   float waveHighlight=clamp(abs(cos(phase))*damping*energy*.085+abs(crossWave)*energy*uWarpStrength*.015,0.0,.09);
   color+=vec3(.42,.46,.52)*waveHighlight;
   float luminance=dot(color,vec3(.2126,.7152,.0722));
@@ -1384,7 +1386,6 @@ document.addEventListener("visibilitychange",()=>{
  }
  function setPointer(e){
   const r=materialCanvas.getBoundingClientRect();
-  targetParallax.set(Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1)),Math.max(-1,Math.min(1,1-(e.clientY-r.top)/r.height*2)));
   target.set(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),1-Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)));
   velocity.set(target.x-lastTarget.x,target.y-lastTarget.y);
   impulse=Math.min(.72,impulse+velocity.length()*15);
@@ -1394,12 +1395,10 @@ document.addEventListener("visibilitychange",()=>{
  }
  function render(t){
   if(!studyRenderer||!studyMaterial)return;
-  pointer.lerp(target,reduced?1:.14);
-  parallax.lerp(targetParallax,reduced?1:.08);
+  const smooth=reduced?1:.14;
+  pointer.lerp(target,smooth);
   studyMaterial.uniforms.uPointer.value.copy(pointer);
   studyMaterial.uniforms.uVelocity.value.copy(velocity);
-  studyMaterial.uniforms.uParallax.value.copy(parallax);
-  if(studyMesh&&!reduced){studyMesh.rotation.x+=(-parallax.y*.075-studyMesh.rotation.x)*.09;studyMesh.rotation.y+=(parallax.x*.095-studyMesh.rotation.y)*.09;studyMesh.position.x+=(parallax.x*8-studyMesh.position.x)*.09;studyMesh.position.y+=(-parallax.y*6-studyMesh.position.y)*.09;}
   studyMaterial.uniforms.uImpulse.value=impulse;
   studyMaterial.uniforms.uActive.value=(active||impulse>.012)?1:0;
   studyMaterial.uniforms.uTime.value=t;
@@ -1417,12 +1416,8 @@ document.addEventListener("visibilitychange",()=>{
    studyRenderer.setClearColor(0x171918,1);
    studyScene=new THREE.Scene();
    studyCamera=new THREE.OrthographicCamera(-1,1,1,-1,.1,10);studyCamera.position.z=2;
-   studyMaterial=new THREE.ShaderMaterial({uniforms:{uMap:{value:null},uTextMap:{value:null},uPointer:{value:pointer},uParallax:{value:parallax},uAspect:{value:1.62},uVelocity:{value:velocity},uImpulse:{value:0},uActive:{value:0},uWarpStrength:{value:.75},uTime:{value:0}},vertexShader:vertex,fragmentShader:fragment});
+   studyMaterial=new THREE.ShaderMaterial({uniforms:{uMap:{value:null},uPointer:{value:pointer},uAspect:{value:1.62},uVelocity:{value:velocity},uImpulse:{value:0},uActive:{value:0},uWarpStrength:{value:.75},uTime:{value:0}},vertexShader:vertex,fragmentShader:fragment});
    studyMesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),studyMaterial);studyScene.add(studyMesh);
-   const titleCanvas=document.createElement("canvas");titleCanvas.width=1024;titleCanvas.height=1024;
-   const titleContext=titleCanvas.getContext("2d");titleContext.clearRect(0,0,1024,1024);titleContext.textAlign="center";titleContext.textBaseline="middle";titleContext.fillStyle="rgba(255,255,255,.9)";titleContext.font='800 104px "Space Grotesk",Arial,sans-serif';titleContext.fillText("NEVER STILL",512,790);
-   textTexture=new THREE.CanvasTexture(titleCanvas);textTexture.colorSpace=THREE.SRGBColorSpace;textTexture.minFilter=THREE.LinearFilter;textTexture.magFilter=THREE.LinearFilter;
-   studyMaterial.uniforms.uTextMap.value=textTexture;
    const loader=new THREE.TextureLoader();
    loader.load("/media/never-still-portrait.png",tex=>{
     texture=tex;texture.colorSpace=THREE.SRGBColorSpace;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.magFilter=THREE.LinearFilter;texture.generateMipmaps=true;
@@ -1435,14 +1430,14 @@ document.addEventListener("visibilitychange",()=>{
  }
  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible){if(reduced)render(0);else start()}else stop();},{threshold:.02});
  observer.observe(host);
- materialCanvas.addEventListener("pointerenter",e=>{const r=materialCanvas.getBoundingClientRect();target.set(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),1-Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)));targetParallax.set(Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1)),Math.max(-1,Math.min(1,1-(e.clientY-r.top)/r.height*2)));lastTarget.copy(target);velocity.set(0,0);active=true;host.classList.add("lens-active");if(reduced)render(0);else start();},{passive:true});
+ materialCanvas.addEventListener("pointerenter",e=>{const r=materialCanvas.getBoundingClientRect();target.set(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),1-Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)));lastTarget.copy(target);velocity.set(0,0);active=true;host.classList.add("lens-active");if(reduced)render(0);else start();},{passive:true});
  materialCanvas.addEventListener("pointermove",setPointer,{passive:true});
- materialCanvas.addEventListener("pointerleave",()=>{active=false;host.classList.remove("lens-active");velocity.set(0,0);impulse*=.35;target.set(.5,.5);targetParallax.set(0,0);if(reduced)render(0);else start();},{passive:true});
+ materialCanvas.addEventListener("pointerleave",()=>{active=false;host.classList.remove("lens-active");velocity.set(0,0);impulse*=.35;target.set(.5,.5);if(reduced)render(0);else start();},{passive:true});
 
  window.addEventListener("resize",resize,{passive:true});
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(visible&&!reduced)start();});
  window.obscuraMaterialTheme=()=>{if(studyRenderer){studyRenderer.setClearColor(document.body.dataset.theme==="light"?0xd6d6d6:0x171717,1);if(reduced)render(0);}};
- if(document.fonts?.ready)document.fonts.ready.then(initStudy).catch(initStudy);else initStudy();
+ initStudy();
 })();
 const observations={light:{k:"FOLLOW THE HIGHLIGHT",c:"Find the brightest area first. Let your eye travel outward from it and notice how light directs attention before you consciously choose where to look."},edge:{k:"TRACE THE BOUNDARY",c:"Follow the edge where one surface meets another. Hard edges create structure; soft edges create ambiguity. Notice how that changes the weight of the subject."},space:{k:"READ WHAT IS MISSING",c:"Look at the empty area around the object. Negative space is not leftover room: it balances the frame and determines how large, quiet or isolated a subject feels."}};
 document.querySelectorAll(".observation-tab").forEach(button=>button.addEventListener("click",()=>{const item=observations[button.dataset.observation];document.querySelectorAll(".observation-tab").forEach(tab=>{const selected=tab===button;tab.classList.toggle("is-active",selected);tab.setAttribute("aria-pressed",String(selected));});document.getElementById("observation-kicker").textContent=item.k;document.getElementById("observation-copy").textContent=item.c;}));
