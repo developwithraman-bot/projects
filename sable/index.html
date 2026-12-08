@@ -374,7 +374,7 @@ const vertexShader="varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionM
 const fragmentShader="uniform sampler2D uMap;uniform float uFocus;uniform float uTime;varying vec2 vUv;void main(){vec2 baseUv=gl_FrontFacing?vUv:vec2(1.0-vUv.x,vUv.y);vec2 p=baseUv-.5;float lens=exp(-dot(p,p)*13.0);float flow=sin(baseUv.y*7.0+uTime*.12)*.0012*uFocus*lens;vec2 uv=clamp(baseUv+vec2(flow,-flow*.55),.001,.999);vec3 src=texture2D(uMap,uv).rgb;float lum=dot(src,vec3(.2126,.7152,.0722));lum=clamp((lum-.46)*1.16+.46,0.0,1.0);vec3 mono=vec3(lum);gl_FragColor=vec4(mono,1.0);}";
 let chapterTween=null;
 function formatHeroHeading(markup){
- const lines=String(markup).split(/<br\\s*\\/?\\s*>/i);
+ const lines=String(markup).split(/<br[^>]*>/i);
  const title=$("#chapter-title");
  title.innerHTML=lines.map(line=>'<span class="hero-title-line"><span>'+line+'</span></span>').join("");
  title.setAttribute("aria-label",lines.join(" "));
@@ -526,6 +526,8 @@ function setupHeroIdentityScroll(){
  if(siteReducedMotion){
   gsap.set(brand,{clearProps:"all"});
   gsap.set([symbol,word,kicker,title,description,number,indexLine,total,renderState,cueReveal,cueExplore],{clearProps:"all",autoAlpha:1});
+  gsap.set(titleLines,{clearProps:"all",autoAlpha:1});
+  gsap.set(cueReveal,{autoAlpha:0});gsap.set(cueExplore,{autoAlpha:1});
   gsap.set(imagery,{autoAlpha:1,clipPath:"none",rotationX:0,scale:1});
   if(path){path.style.strokeDasharray="none";path.style.strokeDashoffset="0";}
   return;
@@ -543,7 +545,7 @@ function setupHeroIdentityScroll(){
  gsap.set(symbol,{width:markSize,height:markSize,flex:"0 0 auto"});
  gsap.set(brand,{gap:brandGap});
  gsap.set(word,{fontSize:wordSize,letterSpacing:".28em",textShadow:"0 0 0 transparent"});
- gsap.set([kicker,title,description,number,indexLine,total,renderState,cueReveal,cueExplore],{autoAlpha:0});
+ gsap.set([kicker,description,number,indexLine,total,renderState,cueReveal,cueExplore],{autoAlpha:0});
  gsap.set(titleLines,{yPercent:112,autoAlpha:0,force3D:false});
  gsap.set(imagery,{transformPerspective:1200,transformOrigin:"50% 50%",clipPath:"inset(48% 48% 48% 48% round 1px)",rotationX:-7,scale:.985,autoAlpha:0,force3D:false});
  if(path){
