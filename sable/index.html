@@ -27,22 +27,12 @@ body{overflow-x:hidden;overscroll-behavior-x:none;font-family:Manrope,sans-serif
 .brand-symbol .sable-symbol{width:100%;height:100%;display:block}
 .brand-word{display:block;font-family:var(--display);font-size:11px;font-weight:500;letter-spacing:.24em;line-height:1}
 .sable-symbol{display:block;width:100%;height:100%;overflow:visible}
-.sable-intro{position:fixed;inset:0;z-index:100000;pointer-events:auto;touch-action:none;overflow:hidden}
-.sable-intro-shade{position:absolute;inset:0;background:#090909;opacity:1;will-change:opacity}
-.sable-intro-lockup{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:9px;white-space:nowrap;transform:translate(-50%,-50%);transform-origin:50% 50%;color:#ededed;will-change:transform}
-.sable-intro-lockup .sable-symbol{width:25px;height:25px;flex:none}
-.sable-intro-lockup span{display:block;font:500 11px/1 var(--display);letter-spacing:.24em;margin-right:-.24em}
-.sable-intro-pending .brand{opacity:0}
-.sable-intro-pending .sable-intro{visibility:visible}
-.sable-intro.is-finished{visibility:hidden;pointer-events:none}
-@media(max-width:700px){.brand{gap:8px}.brand-symbol{width:22px;height:22px}.sable-intro-lockup{gap:8px}.sable-intro-lockup .sable-symbol{width:22px;height:22px}.sable-intro-lockup span{font-size:9px}}
-@media(prefers-reduced-motion:reduce){.sable-intro-lockup,.sable-intro-shade{will-change:auto}}
 .copy{position:absolute;z-index:6;left:var(--pad);bottom:clamp(68px,10vh,108px);width:min(390px,36vw);pointer-events:none;transform:translate3d(var(--depth-x,0px),var(--depth-y,0px),34px);transform-style:preserve-3d;will-change:transform}
 .kicker{display:flex;align-items:center;gap:10px;margin-bottom:17px;color:#aaa;font:8px var(--mono);letter-spacing:.18em}
 .kicker:before{content:"";width:22px;height:1px;background:currentColor}
 h1{margin:0;max-width:9ch;font:400 clamp(40px,5.3vw,76px)/.96 var(--display);letter-spacing:-.075em;text-wrap:balance;text-shadow:0 12px 32px rgba(0,0,0,.5);transform:translateZ(22px);transform-style:preserve-3d;transition:opacity .25s,transform .3s,filter .25s}
 .description{margin:16px 0 0;max-width:33ch;color:rgba(237,237,237,.55);font:300 11px/1.85 Manrope,sans-serif;transform:translateZ(9px);transition:opacity .25s,transform .3s}
-.copy.changing h1,.copy.changing .description{opacity:0;transform:translateY(7px);filter:blur(2px)}
+.copy.changing h1,.copy.changing .description{opacity:1;filter:none}
 .chapter-index{position:absolute;z-index:6;right:var(--pad);left:auto;top:50%;display:flex;align-items:center;gap:10px;transform:translateY(-50%);color:var(--muted);font:8px var(--mono);letter-spacing:.13em;pointer-events:none}
 .chapter-index strong{font:400 16px var(--display);color:var(--white)}
 .index-line{width:1px;height:104px;background:var(--line);position:relative;margin:0 2px}
@@ -556,6 +546,14 @@ body{--black:#000;--panel:#000;color:#ededed}
  .material-index,.material-hint{font-size:6px;letter-spacing:.08em}
  .material-hint{margin-top:18px}
 }
+
+/* SABLE hero typography: editorial sports-poster scale, revealed as moving type rather than a fade. */
+#chapter-title{font-weight:600;font-size:clamp(52px,6.7vw,98px);line-height:.91;letter-spacing:-.082em;max-width:8.5ch}
+.hero-title-line{display:block;overflow:hidden;padding-bottom:.045em;margin-bottom:-.045em}
+.hero-title-line>span{display:block;transform:translateY(0);will-change:transform}
+@media(max-width:700px){#chapter-title{font-size:clamp(44px,11.5vw,62px);max-width:8.3ch}}
+@media(prefers-reduced-motion:reduce){.hero-title-line{overflow:visible}.hero-title-line>span{transform:none!important;will-change:auto}}
+
 </style>
 <style>
 /* Final portrait refinements and visible, depth-layered ending typography. */
@@ -712,13 +710,10 @@ body{--black:#000;--panel:#000;color:#ededed}
 #warp-text .material-side{transform:translate3d(0,var(--sable-copy-parallax,0px),0);will-change:transform}
 @media(prefers-reduced-motion:reduce){#warp-text .material-study,#warp-text .material-side{transform:none!important;will-change:auto}}
 
-/* SABLE wordmark + restrained center-to-corner reveal */
-.sable-intro{position:fixed;inset:0;z-index:100000;background:#090909;pointer-events:auto;touch-action:none;overflow:hidden}
 
 </style>
 </head>
-<body class="sable-intro-pending">
-<div class="sable-intro" id="sable-intro" aria-hidden="true"><div class="sable-intro-shade"></div><div class="sable-intro-lockup"><svg class="sable-symbol" viewBox="0 0 64 64" role="img" aria-label="SABLE symbol"><path d="M13 27V13h14 M37 13h14v14 M51 37v14H37 M27 51H13V37" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/><circle cx="32" cy="32" r="3" fill="currentColor"/></svg><span>SABLE</span></div></div>
+<body>
 <section class="prologue" id="prologue" aria-label="Prologue">
  <p class="prologue-copy" id="prologue-copy">
   <span class="prologue-line">Before the image,</span>
@@ -869,20 +864,47 @@ function applyReelTheme(theme){
  if(renderer&&scene&&camera)renderer.render(scene,camera);
 }
 window.sableReelTheme=applyReelTheme;
+function mountHeroTitle(markup,animate=true){
+ const title=$("#chapter-title");
+ title.innerHTML=markup.split("<br>").map(line=>'<span class="hero-title-line"><span>'+line+'</span></span>').join("");
+ const inner=gsap.utils.toArray("#chapter-title .hero-title-line > span");
+ if(!animate||reducedMotion){gsap.set(inner,{yPercent:0});return;}
+ gsap.killTweensOf(inner);
+ gsap.fromTo(inner,{yPercent:112},{yPercent:0,duration:1.28,stagger:.14,ease:"power3.out",overwrite:true});
+}
+mountHeroTitle(chapters[0].t,false);
 function setChapter(index){
  index=((index%4)+4)%4;
  if(index===active)return;
  active=index;
  const c=chapters[index];
- copy.classList.add("changing");
- window.setTimeout(()=>{
-  $("#kicker").textContent=c.k;
-  $("#chapter-title").innerHTML=c.t;
-  $("#chapter-description").textContent=c.d;
-  copy.classList.remove("changing");
- },120);
+ $("#kicker").textContent=c.k;
+ $("#chapter-description").textContent=c.d;
+ mountHeroTitle(c.t,true);
+ if(!reducedMotion){
+  gsap.fromTo("#kicker",{y:9},{y:0,duration:.72,ease:"power2.out",overwrite:true});
+  gsap.fromTo("#chapter-description",{y:13},{y:0,duration:.82,delay:.08,ease:"power2.out",overwrite:true});
+ }
  $("#chapter-number").textContent=String(index+1).padStart(2,"0");
 }
+/* Slow, type-led hero entrance: the headline is the transition, not a fading overlay. */
+(()=>{
+ if(reducedMotion)return;
+ const titleLines=gsap.utils.toArray("#chapter-title .hero-title-line > span");
+ const kicker=$("#kicker"),description=$("#chapter-description");
+ gsap.set(titleLines,{yPercent:112});
+ gsap.set([kicker,description],{y:14});
+ ScrollTrigger.create({
+  trigger:"#experience",start:"top 86%",once:true,
+  onEnter:()=>{
+   const tl=gsap.timeline({defaults:{overwrite:"auto"}});
+   tl.to(titleLines,{yPercent:0,duration:1.42,stagger:.16,ease:"power3.out"})
+     .to(kicker,{y:0,duration:.78,ease:"power2.out"},.18)
+     .to(description,{y:0,duration:.9,ease:"power2.out"},.38);
+  }
+ });
+})();
+
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function updateScroll(){
  const rect=track.getBoundingClientRect();
@@ -1687,39 +1709,7 @@ document.querySelectorAll(".observation-tab").forEach(button=>button.addEventLis
  const request=()=>{if(!raf)raf=requestAnimationFrame(update)};window.addEventListener("scroll",request,{passive:true});window.addEventListener("resize",request,{passive:true});update();
 })();
 
-/* SABLE identity handoff: one uninterrupted 2D journey into the exact header lockup. */
-(()=>{
- const overlay=document.getElementById("sable-intro");
- const lockup=overlay?.querySelector(".sable-intro-lockup");
- const shade=overlay?.querySelector(".sable-intro-shade");
- const brand=document.querySelector(".brand");
- if(!overlay||!lockup||!shade||!brand)return;
- const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
- const prevent=e=>e.preventDefault();
- overlay.addEventListener("wheel",prevent,{passive:false});
- overlay.addEventListener("touchmove",prevent,{passive:false});
- window.sableLenis?.stop();
- const finish=()=>{
-  document.body.classList.remove("sable-intro-pending");
-  gsap.set(brand,{autoAlpha:1,clearProps:"opacity,visibility"});
-  overlay.remove();
-  window.sableLenis?.start();
- };
- gsap.set(brand,{autoAlpha:0});
- gsap.set(lockup,{x:0,y:0,scale:reduced?1:4.4,rotation:0,force3D:false,transformOrigin:"50% 50%"});
- if(reduced){finish();return;}
- const from=lockup.getBoundingClientRect(),to=brand.getBoundingClientRect();
- const dx=to.left+to.width/2-(from.left+from.width/2);
- const dy=to.top+to.height/2-(from.top+from.height/2);
- const tl=gsap.timeline({defaults:{overwrite:"auto",force3D:false}});
- tl.to(lockup,{x:dx,y:dy,scale:1,duration:2.15,ease:"power3.inOut"})
-   .to(shade,{autoAlpha:0,duration:1.85,ease:"power2.inOut"},"<+.12")
-   .fromTo(["#render",".copy",".chapter-index",".scroll-cue","#render-state"],
-    {autoAlpha:0,y:8},
-    {autoAlpha:1,y:0,duration:1.05,stagger:.09,ease:"power2.out",clearProps:"opacity,visibility,transform"},
-    "<+.28")
-   .add(finish);
-})();
+
 </script>
 <div class="sable-cursor" id="sable-cursor" aria-hidden="true"><svg class="parallax-crosshair-art" viewBox="0 0 40 40" width="40" height="40"><circle class="parallax-crosshair-ring" cx="20" cy="20" r="10.8"/><path class="parallax-crosshair-slash" d="M10.8 10.8L13.9 13.9 M29.2 10.8L26.1 13.9 M10.8 29.2L13.9 26.1 M29.2 29.2L26.1 26.1"/><circle class="parallax-crosshair-hold-ring" cx="20" cy="20" r="9.35"/></svg></div>
 </body>
