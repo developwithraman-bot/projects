@@ -884,13 +884,13 @@ function setupHeroIdentityScroll(){
   path.style.strokeDashoffset=String(length);
  }
  const intro=gsap.timeline({delay:.2,defaults:{overwrite:"auto"}});
- intro.to(symbol,{scale:1.045,autoAlpha:1,duration:.72,ease:"back.out(1.35)"},0).to(symbol,{scale:1,duration:.32,ease:smoothEase},"<.48");
+ intro.to(symbol,{scale:1.045,autoAlpha:1,duration:.72,ease:"back.out(1.35)"},0).to(symbol,{scale:1,duration:.32,ease:smoothEase},">-.08");
  if(path)intro.to(path,{strokeDashoffset:0,duration:1.24,ease:"power2.inOut"},.06);
  intro.to(word,{x:0,clipPath:"inset(0 0% 0 0)",autoAlpha:1,duration:1.02,ease:smoothEase,clearProps:"clipPath"},.58);
  /* The lockup travels as one layer: no per-frame font-size, width, gap or layout animation. */
  intro.to(brand,{x:0,y:0,scale:1,duration:2.42,ease:smoothEase,force3D:true},1.92);
- intro.to(brand,{scale:1.012,duration:.16,ease:"power2.out"},4.18);
- intro.to(brand,{scale:1,duration:.42,ease:smoothEase},4.34);
+ intro.to(brand,{scale:1.012,duration:.16,ease:"power2.out"},4.34);
+ intro.to(brand,{scale:1,duration:.42,ease:smoothEase},4.50);
  intro.to([number,indexLine,total],{y:0,autoAlpha:1,duration:.54,stagger:.06,ease:"power3.out"},4.78);
  intro.to(renderState,{y:0,autoAlpha:1,duration:.48,ease:"power3.out"},4.92);
  intro.to(imagery,{clipPath:"inset(0% 0% 0% 0% round 0px)",scale:1,autoAlpha:1,duration:1.28,ease:smoothEase},5.08);
