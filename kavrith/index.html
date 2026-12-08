@@ -113,6 +113,10 @@ html,body,#reel-track,#experience,.after-reel,.field-lab,#warp-text,.portal,.por
 @media(prefers-reduced-motion:reduce){
  .brand,.brand-symbol,.brand-word,.hero-title-line>span,#kicker,#chapter-description,.chapter-index strong,.chapter-total,#render-state,.hero-scroll-cue{will-change:auto}
 }
+
+/* Monochrome image direction: retain the original photographs, remove color consistently. */
+img,canvas{filter:grayscale(1)!important}
+.material-fallback{filter:grayscale(1) contrast(1.04) brightness(.88)!important}
 </style>
 <style>
 /* Final portrait refinements and visible, depth-layered ending typography. */
@@ -1495,33 +1499,21 @@ document.addEventListener("visibilitychange",syncReelLoop);
  if(!host||!materialCanvas)return;
  const isCoarse=matchMedia("(pointer:coarse)").matches,reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
  let studyRenderer=null,studyScene=null,studyCamera=null,studyMaterial=null,studyMesh=null,texture=null;
- let active=false,visible=false,raf=0;
+ let active=false,visible=false,raf=0,lastFrame=0;
  const pointer=new THREE.Vector2(.5,.5),target=new THREE.Vector2(.5,.5),velocity=new THREE.Vector2(),lastTarget=new THREE.Vector2(.5,.5);
  let impulse=0;
  const vertex="varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}";
- const fragment=`uniform sampler2D uMap;uniform vec2 uPointer;uniform vec2 uVelocity;uniform float uAspect;uniform float uImpulse;uniform float uActive;uniform float uWarpStrength;uniform float uTime;varying vec2 vUv;
+ const fragment=`uniform sampler2D uMap;uniform vec2 uPointer;uniform float uAspect;uniform float uImpulse;uniform float uActive;uniform float uWarpStrength;varying vec2 vUv;
  void main(){
   vec2 delta=(vUv-uPointer)*vec2(uAspect,1.0);
   float dist=max(length(delta),0.0001);
-  vec2 radial=delta/dist;
-  vec2 flow=length(uVelocity)>0.0001?normalize(uVelocity):vec2(1.0,0.0);
-  float directional=1.0+dot(radial,flow)*0.22;
-  float damping=exp(-dist*5.2);
-  float phase=dist*92.0-uTime*5.4;
-  float primary=sin(phase)*damping;
-  float secondary=sin(dist*51.0-uTime*3.35+dot(delta,flow)*13.0)*exp(-dist*5.4);
-  float crossWave=sin((delta.x+delta.y*0.58)*36.0-uTime*2.8)*exp(-dist*4.2);
+  float wave=sin(dist*68.0)*exp(-dist*7.0);
   float energy=uImpulse*uActive;
-  float radialDisplacement=primary*0.044*directional+secondary*0.0185+crossWave*0.009;
-  float lateralDisplacement=cos(phase)*damping*dot(radial,flow)*0.0115+secondary*0.006;
-  vec2 offset=(radial*radialDisplacement+vec2(-radial.y,radial.x)*lateralDisplacement)*energy*uWarpStrength;
-  vec2 warped=clamp(vUv+offset/vec2(uAspect,1.0),vec2(.002),vec2(.998));
-  vec3 color=texture2D(uMap,warped).rgb;
-  float waveHighlight=clamp(abs(cos(phase))*damping*energy*.085+abs(crossWave)*energy*uWarpStrength*.015,0.0,.09);
-  color+=vec3(.42,.46,.52)*waveHighlight;
-  float luminance=dot(color,vec3(.2126,.7152,.0722));
-  color=mix(color,vec3(luminance),.05);
-  gl_FragColor=vec4(color,1.0);
+  vec2 offset=(delta/dist)*(wave*0.026*energy*uWarpStrength);
+  vec2 uv=clamp(vUv+offset/vec2(uAspect,1.0),vec2(.002),vec2(.998));
+  vec3 color=texture2D(uMap,uv).rgb;
+  float mono=dot(color,vec3(.2126,.7152,.0722));
+  gl_FragColor=vec4(vec3(mono),1.0);
  }`;
  function resize(){
   if(!studyRenderer)return;
@@ -1548,25 +1540,23 @@ document.addEventListener("visibilitychange",syncReelLoop);
   active=true;host.classList.add("lens-active");
   if(reduced)render(performance.now()*.001);else start();
  }
- function render(t){
+ function render(t,dt=1/60){
   if(!studyRenderer||!studyMaterial)return;
-  const smooth=reduced?1:.14;
-  pointer.lerp(target,smooth);
+  pointer.lerp(target,reduced?1:1-Math.exp(-dt*13));
   studyMaterial.uniforms.uPointer.value.copy(pointer);
-  studyMaterial.uniforms.uVelocity.value.copy(velocity);
   studyMaterial.uniforms.uImpulse.value=impulse;
-  studyMaterial.uniforms.uActive.value=(active||impulse>.012)?1:0;
-  studyMaterial.uniforms.uTime.value=t;
-  impulse*=reduced?1:.978;
-  velocity.multiplyScalar(reduced?0:.91);
+  studyMaterial.uniforms.uActive.value=impulse>.006?1:0;
+  impulse*=reduced?0:Math.exp(-dt*7.2);
   studyRenderer.render(studyScene,studyCamera);
  }
  function loop(t){
-  raf=0;if(!visible)return;
-  render(t*.001);
-  if(visible&&!reduced&&impulse>.012)raf=requestAnimationFrame(loop);
+  raf=0;if(!visible||document.hidden)return;
+  const dt=lastFrame?Math.min(.05,(t-lastFrame)*.001):1/60;lastFrame=t;
+  render(t*.001,dt);
+  const unsettled=impulse>.006||pointer.distanceToSquared(target)>.000001;
+  if(visible&&!reduced&&unsettled)raf=requestAnimationFrame(loop);else lastFrame=0;
  }
- function start(){if(!visible||raf||reduced)return;raf=requestAnimationFrame(loop)}
+ function start(){if(!visible||raf||reduced||document.hidden)return;raf=requestAnimationFrame(loop)}
  function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
  function initStudy(){
   try{
@@ -1596,14 +1586,14 @@ document.addEventListener("visibilitychange",syncReelLoop);
   visible=entries[0].isIntersecting;
   if(visible){
    if(!initialized){initialized=true;initStudy();}
-   if(reduced)render(0);else start();
-  }else stop();
+   if(reduced)render(0);
+  }else{stop();lastFrame=0;}
  },{threshold:.02,rootMargin:"180px 0px"});
  observer.observe(host);
  materialCanvas.addEventListener("pointerenter",e=>{const r=materialCanvas.getBoundingClientRect();target.set(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),1-Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)));lastTarget.copy(target);velocity.set(0,0);active=true;host.classList.add("lens-active");if(reduced)render(0);else start();},{passive:true});
  materialCanvas.addEventListener("pointermove",setPointer,{passive:true});
  materialCanvas.addEventListener("pointerdown",setPointer,{passive:true});
- materialCanvas.addEventListener("pointerleave",()=>{active=false;host.classList.remove("lens-active");velocity.set(0,0);impulse*=.35;target.set(.5,.5);if(reduced)render(0);else start();},{passive:true});
+ materialCanvas.addEventListener("pointerleave",()=>{active=false;host.classList.remove("lens-active");velocity.set(0,0);impulse*=.35;target.set(.5,.5);if(reduced)render(0);else if(impulse>.006)start();},{passive:true});
 
  window.addEventListener("resize",resize,{passive:true});
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(visible&&!reduced)start();});
