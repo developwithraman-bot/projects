@@ -347,8 +347,8 @@
     const standardSizeField = $("#standardSizeField", customForm);
     const measurementFields = $("#measurementFields", customForm);
     const unitInput = $("#orderUnit", customForm);
-    const garmentGroups = $("[data-measurement-group]", customForm);
-    const measurementInputs = $("[data-measurement-group] input", customForm);
+    const garmentGroups = $$("[data-measurement-group]", customForm);
+    const measurementInputs = $$("[data-measurement-group] input", customForm);
     const garmentGroupMap = {
       blouse:["common","blouse"],saree:["common","blouse"],lehenga:["common","bottom"],
       suit:["common","set"],kurti:["common","set"],gown:["common","dress"],
