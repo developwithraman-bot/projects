@@ -346,6 +346,7 @@
     const previewShortlist = $("[data-preview-shortlist]", summaryRoot);
     const sizeMode = $("#sizeMode", customForm);
     const standardSizeField = $("#standardSizeField", customForm);
+    const standardSizeInput = $("#orderStandardSize", customForm);
     const measurementFields = $("#measurementFields", customForm);
     const unitInput = $("#orderUnit", customForm);
     const garmentGroups = $$("[data-measurement-group]", customForm);
@@ -368,6 +369,7 @@
     const updateSizeMode = () => {
       const mode = sizeMode?.value || "custom";
       if (standardSizeField) standardSizeField.hidden = mode !== "standard";
+      if (standardSizeInput) { standardSizeInput.required = mode === "standard"; standardSizeInput.disabled = mode !== "standard"; }
       if (measurementFields) measurementFields.hidden = mode !== "custom";
       if (mode !== "standard") { const standard = $("#orderStandardSize", customForm); if (standard) standard.value = ""; }
       if (mode !== "custom") measurementInputs.forEach(input => input.value = "");
