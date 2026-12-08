@@ -405,6 +405,9 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
  #copy,#experience.is-image-focused #copy{transition:none!important;transform:translate3d(0,-50%,38px)!important}
  #copy h1 .hero-title-line>span,#copy .description{will-change:auto}
 }
+@media(max-width:700px) and (prefers-reduced-motion:reduce){
+ #copy,#experience.is-image-focused #copy{transform:translate3d(-50%,0,38px)!important}
+}
 </style>
 </head>
 <body>
