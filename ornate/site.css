@@ -217,3 +217,97 @@
 .look-meta .bag-add{display:inline-flex}
 
 .rail-viewport[data-auto-rail]{scroll-snap-type:none;scroll-behavior:auto;}
+
+/* Editorial type scale: maintain the refined look, but make copy comfortably readable. */
+body{font-size:16px;line-height:1.72}
+p{font-size:15px;line-height:1.78}
+.eyebrow,.kicker{font-size:10px;letter-spacing:.2em}
+.nav-links a,.nav-actions a{font-size:11px}
+.hero-copy{font-size:15px;line-height:1.8;max-width:450px}
+.section-head p,.page-intro p{font-size:14px;line-height:1.8}
+.intro-copy p,.editorial-copy p,.remote-band p,.founder-copy p,.story-lead,.story-note{font-size:15px;line-height:1.85}
+.service-card p,.bespoke-card p,.process-step p{font-size:13px;line-height:1.8}
+.service-card a,.bespoke-card a{font-size:10px}
+.gallery-copy p,.look-meta p{font-size:10px;letter-spacing:.06em}
+.look-caption{font-size:9px}
+.customise-link,.bag-add{font-size:9px}
+.btn{font-size:10px;letter-spacing:.13em}
+.plain-link,.wa-nav{font-size:10px}
+.rail-topline,.rail-caption,.review-sub{font-size:9px}
+.page-intro{padding-top:92px}
+.customiser-heading>p{font-size:14px;line-height:1.8}
+.customiser-fields .field label{font-size:11px;letter-spacing:.04em}
+.customiser-fields .field input,.customiser-fields .field select,.customiser-fields .field textarea{font-size:14px;min-height:46px}
+.customiser-fields .field textarea{min-height:112px}
+.measurement-head p,.measurement-help,.customiser-submit p,.summary-footnote{font-size:11px;line-height:1.7}
+.measurement-head strong{font-size:23px}
+.measurement-input-grid .field label{font-size:10px}
+.summary-line{font-size:12px}
+.summary-content h3{font-size:32px}
+.customiser-step-head small{font-size:10px}
+.customiser-step-head h3{font-size:32px}
+.customiser-step-head>span{font-size:28px}
+
+/* One active brief step at a time; the process reads like a guided appointment. */
+.customiser-step[hidden]{display:none!important}
+.customiser-wizard{padding:18px 20px 16px;background:#e8e1d7;border:1px solid rgba(37,35,31,.12)}
+.wizard-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.wizard-heading span{color:var(--accent-dark);font-size:10px;font-weight:700;letter-spacing:.16em}
+.wizard-heading strong{font:400 24px/1.1 var(--serif)}
+.wizard-track{height:3px;margin-top:16px;background:rgba(37,35,31,.13);overflow:hidden}
+.wizard-track span{display:block;height:100%;width:100%;background:var(--accent-dark);transform:scaleX(.2);transform-origin:left;transition:transform .5s var(--ease)}
+.wizard-caption{margin-top:9px;color:var(--muted);font-size:11px}
+.wizard-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;padding-top:17px;border-top:1px solid rgba(37,35,31,.11)}
+.wizard-controls:has(.customiser-submit){display:block}
+.wizard-back{min-height:44px;padding:0 16px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.wizard-back:hover{background:#eee8df}
+.wizard-next{min-width:190px;margin-left:auto}
+.wizard-controls .customiser-submit{margin-top:0}
+.wizard-controls .customiser-submit .btn{min-height:50px}
+.wizard-controls .customiser-submit p{max-width:100%;margin-top:10px}
+.order-summary .summary-content .kicker{font-size:10px}
+.order-summary .summary-line strong{font-size:12px}
+.summary-bag p{font-size:12px;line-height:1.7}
+
+/* Full lookbook becomes a touch- and mouse-draggable auto rail. */
+.gallery-live-rail{margin-inline:-2px;padding-inline:2px;cursor:grab}
+.gallery-live-rail.is-dragging{cursor:grabbing;user-select:none}
+.gallery-live-rail .gallery-grid{display:flex;grid-template-columns:none;gap:20px;width:max-content}
+.gallery-live-rail .gallery-card{display:flex;flex-direction:column;flex:0 0 clamp(280px,26vw,365px);min-width:0}
+.gallery-live-rail .gallery-image{display:block;aspect-ratio:3/4}
+.gallery-live-rail .gallery-copy{display:grid;grid-template-columns:1fr;align-items:start;gap:8px;flex:1}
+.gallery-live-rail .gallery-copy h3{font-size:27px}
+.gallery-live-rail .gallery-copy p{font-size:10px}
+.gallery-live-rail .gallery-copy .customise-link{margin-top:2px}
+.gallery-live-rail .gallery-copy .bag-add{justify-self:start;margin-top:0}
+.gallery-rail-controls{margin:20px 0 0}
+.rail-viewport[data-auto-rail]{scroll-behavior:auto}
+.rail-viewport[data-auto-rail]>.rail-track[aria-hidden="true"]{pointer-events:none}
+.rail-viewport[data-auto-rail].is-dragging{cursor:grabbing}
+.bag-add.is-saved{color:var(--ink);border-color:var(--ink)}
+.bag-trigger{font-size:10px}
+.bag-count{font-size:10px}
+.bag-head h2{font-size:36px}
+.bag-row h3{font-size:24px}
+.bag-row p{font-size:11px}
+.bag-row .bag-row-customise{font-size:9px}
+.bag-footer p,.bag-empty p{font-size:11px;line-height:1.7}
+.bag-footer .btn{font-size:10px;letter-spacing:.12em;min-height:48px}
+.bag-clear{font-size:9px!important}
+@media(max-width:760px){
+ body{font-size:15px;line-height:1.68}
+ p{font-size:14px}
+ .hero-copy{font-size:14px;line-height:1.75}
+ .section-head p,.page-intro p{font-size:13px}
+ .intro-copy p,.editorial-copy p,.remote-band p,.founder-copy p,.story-lead,.story-note{font-size:14px;line-height:1.75}
+ .page-intro{padding-top:66px}
+ .customiser-step{padding:22px 18px}
+ .customiser-step-head h3{font-size:28px}
+ .wizard-heading strong{font-size:22px}
+ .wizard-next{min-width:0;flex:1}
+ .gallery-live-rail .gallery-card{flex-basis:min(78vw,330px)}
+ .gallery-live-rail .gallery-copy h3{font-size:25px}
+ .bag-row h3{font-size:22px}
+}
+
+/* A manually draggable rail only pauses while a visitor is actually using it. */
