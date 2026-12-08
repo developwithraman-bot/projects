@@ -292,7 +292,7 @@ body[data-theme="light"] .gallery-caption span,body[data-theme="light"] .gallery
 .portal{position:relative;margin-top:-1px;background:#000}
 .portal-track{height:1000vh!important}
 .portal-stage{background:#000}
-.gallery-threshold{position:absolute;z-index:5;left:50%;top:48%;display:flex;flex-direction:column;align-items:center;gap:12px;width:min(360px,80vw);transform:translate3d(-50%,0,0);text-align:center;color:rgba(255,255,255,.72);pointer-events:none;transition:opacity .12s linear}
+.gallery-threshold{position:absolute;z-index:5;left:50%;top:48%;display:flex;flex-direction:column;align-items:center;gap:12px;width:min(360px,80vw);transform:translate3d(-50%,0,0);text-align:center;color:rgba(255,255,255,.72);pointer-events:none;transition:none}
 .gallery-threshold span{font:7px var(--mono);letter-spacing:.22em}
 .gallery-threshold i{display:block;width:1px;height:36px;background:linear-gradient(180deg,rgba(255,255,255,.75),transparent)}
 .gallery-threshold strong{font:400 clamp(11px,1.5vw,15px)/1.2 var(--display);letter-spacing:.2em}
@@ -1163,10 +1163,11 @@ document.addEventListener("visibilitychange",syncReelLoop);
   vignette.style.opacity=String(1-finalProgress*.35);
   lastPlateCopy.style.opacity=String(finalProgress);
   lastPlateCopy.style.transform="translate3d(0,"+((1-finalProgress)*26)+"px,0)";
-  const thresholdExit=clamp(progress/.09,0,1);
+  const thresholdProgress=clamp(progress/.20,0,1);
+  const thresholdExit=thresholdProgress*thresholdProgress*(3-2*thresholdProgress);
   galleryThreshold.style.opacity=String(focusActive?0:1-thresholdExit);
-  galleryThreshold.style.setProperty("--threshold-scale",(1+thresholdExit*.82).toFixed(4));
-  galleryThreshold.style.setProperty("--threshold-rise",(-10*thresholdExit)+"px");
+  galleryThreshold.style.setProperty("--threshold-scale",(1+thresholdExit*.58).toFixed(4));
+  galleryThreshold.style.setProperty("--threshold-rise",(-12*thresholdExit)+"px");
   galleryThreshold.style.setProperty("--threshold-px",(parallaxX*18)+"px");
   galleryThreshold.style.setProperty("--threshold-py",(parallaxY*9)+"px");
   galleryThreshold.style.setProperty("--threshold-rx",(-parallaxY*3.2)+"deg");
