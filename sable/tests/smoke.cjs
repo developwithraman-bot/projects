@@ -71,6 +71,13 @@ assert.match(html, /role="dialog" aria-modal="true"/, "Artwork detail must expos
 assert.match(scriptTags[0][2], /const preloadObserver=new IntersectionObserver/, "GPU scenes should preload before entry");
 assert.match(scriptTags[0][2], /const visibilityObserver=new IntersectionObserver/, "GPU render loops need a separate viewport visibility gate");
 assert.match(scriptTags[0][2], /visibilityObserver\.observe\(stage\)/, "Runway rendering must use strict viewport visibility");
+assert.match(scriptTags[0][2], /assetsReady=false/, "Runway must gate rendering until all assets and shaders are ready");
+assert.match(scriptTags[0][2], /rootMargin:"1400px 0px"/, "Runway initialization must begin well before viewport entry");
+assert.match(scriptTags[0][2], /Promise\.all\(urls\.slice\(1\)\.map\(async\(url,index\)=>/, "Runway artwork must load as a batch instead of mounting one-by-one");
+assert.match(scriptTags[0][2], /renderer\.compileAsync\(scene,camera\)/, "Runway shaders must be compiled before the visible transition");
+assert.match(scriptTags[0][2], /renderer\.initTexture\?\.\(texture\)/, "Runway textures must be uploaded before entering the visible transition");
+assert.match(scriptTags[0][2], /Lock the complete lighting topology before artwork materials are compiled/, "Gallery lighting topology must be stable before shader compilation");
+assert.match(scriptTags[0][2], /else\{active=false;impulse=0;velocity\.set\(0,0\);host\.classList\.remove\("lens-active"\);stop\(\);\}/, "Optical warp must stop residual interaction rendering after leaving view");
 assert.match(scriptTags[0][2], /visibilityObserver\.observe\(host\)/, "Material rendering must use strict viewport visibility");
 assert.match(worker, /s-maxage=604800/, "Media responses should retain edge caching");
 assert.match(html, /id="gallery-intro-title"/, "Gallery introduction title must have a stable target");
