@@ -342,6 +342,7 @@
     const previewFit = $("[data-preview-fit]", summaryRoot);
     const previewFabric = $("[data-preview-fabric]", summaryRoot);
     const previewDelivery = $("[data-preview-delivery]", summaryRoot);
+    const previewShortlist = $("[data-preview-shortlist]", summaryRoot);
     const sizeMode = $("#sizeMode", customForm);
     const standardSizeField = $("#standardSizeField", customForm);
     const measurementFields = $("#measurementFields", customForm);
@@ -382,6 +383,10 @@
       if (previewFit) previewFit.textContent = fit;
       if (previewFabric) previewFabric.textContent = fabric;
       if (previewDelivery) previewDelivery.textContent = delivery.replace("Collect from the Kolkata studio", "Studio collection");
+      const savedLooks = window.__ornateReadBag?.() || [];
+      if (previewShortlist) previewShortlist.textContent = savedLooks.length
+        ? savedLooks.map(item => item.name).join(" · ")
+        : "No looks saved yet. Add a design from the lookbook to keep it here.";
       if (previewImage) {
         const match = imageByLook.find(([pattern]) => pattern.test(look));
         const nextImage = match ? match[1] : "/assets/hero/yellow-occasion-look.webp";
@@ -390,19 +395,38 @@
     };
     garmentInput?.addEventListener("change", () => { updateMeasurementGroups(); updateSummary(); });
     sizeMode?.addEventListener("change", updateSizeMode);
+    window.addEventListener("ornate-bag-updated", updateSummary);
     $$("input,select,textarea", customForm).forEach(input => input.addEventListener("input", updateSummary));
     $$("select", customForm).forEach(input => input.addEventListener("change", updateSummary));
     $$("[data-order-unit]", customForm).forEach(button => {
       button.addEventListener("click", () => {
-        const unit = button.getAttribute("data-order-unit");
-        if (unitInput) unitInput.value = unit;
+        const nextUnit = button.getAttribute("data-order-unit");
+        const oldUnit = unitInput?.value || "cm";
+        if (nextUnit !== oldUnit) {
+          measurementInputs.forEach(input => {
+            if (!input.value) return;
+            const numeric = Number(input.value);
+            if (!Number.isFinite(numeric)) return;
+            const converted = nextUnit === "in" ? numeric / 2.54 : numeric * 2.54;
+            input.value = String(Math.round(converted * 10) / 10);
+          });
+        }
+        if (unitInput) unitInput.value = nextUnit;
         $$("[data-order-unit]", customForm).forEach(item => {
           const active = item === button;
           item.classList.toggle("active", active);
           item.setAttribute("aria-pressed", String(active));
         });
-        $$("[data-order-unit-label]", customForm).forEach(label => label.textContent = unit);
+        $$("[data-order-unit-label]", customForm).forEach(label => label.textContent = nextUnit);
       });
+    });
+    const referencePhotos = $("#orderReferencePhotos", customForm);
+    const referencePhotoNames = $("[data-reference-files]", customForm);
+    referencePhotos?.addEventListener("change", () => {
+      const names = Array.from(referencePhotos.files || []).map(file => file.name);
+      if (referencePhotoNames) referencePhotoNames.textContent = names.length
+        ? names.length + " reference photo" + (names.length === 1 ? "" : "s") + " selected: " + names.join(", ")
+        : "No reference photos selected.";
     });
     updateSizeMode();
     updateSummary();
@@ -415,12 +439,21 @@
         "ORNATE — CUSTOM GARMENT ENQUIRY",
         "Hello Ornate, I'd like to discuss making or customising an outfit.",
         "",
+        "SAVED LOOKBOOK SHORTLIST",
+        ...((window.__ornateReadBag?.() || []).length ? window.__ornateReadBag().map((item,index) => (index + 1) + ". " + item.name + " — " + item.garment) : ["No saved looks"]),
+        "",
         "THE PIECE",
         "Garment: " + selected("#orderGarment"),
         "Lookbook reference: " + (value("#orderLook") || "No specific look"),
         "Silhouette: " + (selected("#orderSilhouette") || "Not decided"),
         "Fit preference: " + selected("#orderFit"),
         "Design changes: " + (value("#orderChanges") || "To discuss"),
+        "Requested alterations: " + (new FormData(customForm).getAll("modification").join(", ") || "To discuss"),
+        "",
+        "SAVED LOOKBOOK SHORTLIST",
+        ...((window.__ornateReadBag?.() || []).length
+          ? window.__ornateReadBag().map((item, index) => (index + 1) + ". " + item.name + " — " + item.garment)
+          : ["No saved looks"]),
         "",
         "SIZE & MEASUREMENTS",
         "Sizing method: " + selected("#sizeMode"),
@@ -449,10 +482,17 @@
         "Existing fabric condition: " + selected("#fabricCondition"),
         "Available fabric length: " + (value("#fabricLength") ? value("#fabricLength")+" metres" : "Not supplied"),
         "Colour: " + (value("#orderColour") || "Open to discussion"),
+        "Border / pallu / trims: " + selected("#orderBorder"),
+        "Lining / inner finish: " + selected("#orderLining"),
+        "Border / pallu / trims: " + selected("#orderBorder"),
+        "Lining / inner finish: " + selected("#orderLining"),
+        "Alterations selected: " + (new FormData(customForm).getAll("modification").join(", ") || "To discuss"),
+        "Reference photos selected: " + (Array.from(referencePhotos?.files || []).map(file => file.name).join(", ") || "None — may be sent in WhatsApp"),
         "Embroidery / embellishment: " + selected("#orderWork"),
         "Neckline: " + selected("#orderNeck"),
         "Sleeves: " + selected("#orderSleeve"),
         "Other finish notes: " + (value("#orderFinish") || "None supplied"),
+        "Reference photos selected: " + (Array.from(referencePhotos?.files || []).map(file => file.name).join(", ") || "None — may be sent in WhatsApp"),
         "",
         "OCCASION & DELIVERY",
         "Occasion: " + selected("#orderOccasion"),
@@ -517,4 +557,181 @@
 
   // Local year in footer.
   $$("[data-year]").forEach(node => node.textContent = String(new Date().getFullYear()));
+
+  // Persistent enquiry bag: a shortlist of designs, not a payment cart or stock reservation.
+  const BAG_KEY = "ornate-enquiry-bag-v1";
+  const safeBagImage = value => typeof value === "string" && value.startsWith("/assets/") && !value.includes("..") ? value : "/assets/hero/yellow-occasion-look.webp";
+  const readBag = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(BAG_KEY) || "[]");
+      return Array.isArray(saved) ? saved.filter(item => item && typeof item.id === "string" && typeof item.name === "string").slice(0, 12) : [];
+    } catch { return window.__ornateBagCache || []; }
+  };
+  const writeBag = items => {
+    window.__ornateBagCache = items;
+    try { localStorage.setItem(BAG_KEY, JSON.stringify(items)); } catch {}
+    renderBag();
+    window.dispatchEvent(new CustomEvent("ornate-bag-updated"));
+  };
+  window.__ornateReadBag = readBag;
+
+  const bagIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>';
+  const desktopActions = $(".nav-actions");
+  if (desktopActions && !$(".bag-trigger", desktopActions)) {
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "bag-trigger";
+    trigger.setAttribute("data-bag-open", "");
+    trigger.setAttribute("aria-label", "Open your enquiry bag");
+    trigger.innerHTML = bagIcon + '<span>My bag</span><span class="bag-count" data-bag-count>0</span>';
+    desktopActions.insertBefore(trigger, desktopActions.lastElementChild);
+  }
+  if (mobilePanel && !$(".mobile-bag-open", mobilePanel)) {
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "mobile-bag-open";
+    trigger.setAttribute("data-bag-open", "");
+    trigger.innerHTML = '<span>My enquiry bag</span><span class="bag-count" data-bag-count>0</span>';
+    const mobileCta = $(".mobile-wa", mobilePanel);
+    mobilePanel.insertBefore(trigger, mobileCta || null);
+  }
+
+  const bagOverlay = document.createElement("div");
+  bagOverlay.className = "bag-backdrop";
+  bagOverlay.hidden = true;
+  bagOverlay.innerHTML = '<aside class="bag-panel" role="dialog" aria-modal="true" aria-labelledby="bagTitle" tabindex="-1"><header class="bag-head"><div><small>ORNATE · YOUR SHORTLIST</small><h2 id="bagTitle">Your enquiry bag</h2></div><button type="button" class="bag-close" data-bag-close aria-label="Close enquiry bag">×</button></header><div class="bag-items" data-bag-items aria-live="polite"></div><footer class="bag-footer"><p>Your bag keeps the designs you want to discuss. It does not reserve stock or place an order. Add measurements and fabric instructions in the custom brief.</p><a class="btn" href="/bespoke/?fromBag=1#custom-enquiry">Build my garment brief ↗</a><button type="button" class="btn btn-light" data-bag-send>Send shortlist on WhatsApp ↗</button><button type="button" class="bag-clear" data-bag-clear>Clear shortlist</button></footer></aside>';
+  document.body.appendChild(bagOverlay);
+  const bagItemsNode = $("[data-bag-items]", bagOverlay);
+  const bagPanel = $(".bag-panel", bagOverlay);
+  const bagToast = document.createElement("div");
+  bagToast.className = "bag-toast";
+  bagToast.setAttribute("role", "status");
+  bagToast.setAttribute("aria-live", "polite");
+  document.body.appendChild(bagToast);
+  let bagToastTimer = 0;
+  let previousBodyOverflow = "";
+  let lastBagTrigger = null;
+
+  const toastBag = message => {
+    bagToast.textContent = message;
+    bagToast.classList.add("is-visible");
+    window.clearTimeout(bagToastTimer);
+    bagToastTimer = window.setTimeout(() => bagToast.classList.remove("is-visible"), 2100);
+  };
+  const renderBag = () => {
+    const items = readBag();
+    const count = items.reduce((sum, item) => sum + (Number(item.quantity) || 1), 0);
+    $$("[data-bag-count]").forEach(node => node.textContent = String(count));
+    if (!bagItemsNode) return;
+    bagItemsNode.replaceChildren();
+    if (!items.length) {
+      const empty = document.createElement("div");
+      empty.className = "bag-empty";
+      const title = document.createElement("strong");
+      title.textContent = "A little room for inspiration.";
+      const copy = document.createElement("p");
+      copy.textContent = "Add looks from the collection and keep them together while you build your design enquiry.";
+      empty.append(title, copy);
+      bagItemsNode.appendChild(empty);
+      return;
+    }
+    items.forEach(item => {
+      const row = document.createElement("article");
+      row.className = "bag-row";
+      const image = document.createElement("img");
+      image.src = safeBagImage(item.image);
+      image.alt = "";
+      image.loading = "lazy";
+      const details = document.createElement("div");
+      const heading = document.createElement("h3");
+      heading.textContent = item.name;
+      const note = document.createElement("p");
+      note.textContent = (item.category || "Lookbook selection") + (item.quantity > 1 ? " · Quantity " + item.quantity : " · Design reference");
+      const customise = document.createElement("a");
+      customise.className = "bag-row-customise";
+      customise.href = "/bespoke/?fromBag=1&look=" + encodeURIComponent(item.name) + "&garment=" + encodeURIComponent(item.garment || "occasionwear") + "#custom-enquiry";
+      customise.textContent = "Customise this look ↗";
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "bag-remove";
+      remove.setAttribute("aria-label", "Remove " + item.name + " from bag");
+      remove.setAttribute("data-bag-remove", item.id);
+      remove.textContent = "×";
+      details.append(heading, note, customise);
+      row.append(image, details, remove);
+      bagItemsNode.appendChild(row);
+    });
+  };
+  const openBag = trigger => {
+    lastBagTrigger = trigger || document.activeElement;
+    previousBodyOverflow = document.body.style.overflow;
+    bagOverlay.hidden = false;
+    document.body.style.overflow = "hidden";
+    requestAnimationFrame(() => {
+      bagOverlay.classList.add("is-open");
+      bagPanel?.focus();
+      renderBag();
+    });
+  };
+  const closeBag = () => {
+    bagOverlay.classList.remove("is-open");
+    document.body.style.overflow = previousBodyOverflow;
+    window.setTimeout(() => {
+      if (!bagOverlay.classList.contains("is-open")) bagOverlay.hidden = true;
+    }, 330);
+    if (lastBagTrigger && typeof lastBagTrigger.focus === "function") lastBagTrigger.focus({preventScroll:true});
+  };
+
+  document.addEventListener("click", event => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const addButton = target.closest("[data-add-to-bag]");
+    if (addButton) {
+      const name = addButton.getAttribute("data-design-name") || "Selected Ornate look";
+      const image = safeBagImage(addButton.getAttribute("data-design-image"));
+      const garment = addButton.getAttribute("data-design-garment") || "occasionwear";
+      const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "|" + image;
+      const items = readBag();
+      const existing = items.find(item => item.id === id);
+      if (existing) existing.quantity = Math.min(5, (Number(existing.quantity) || 1) + 1);
+      else items.push({id,name,image,garment,category:"Lookbook selection",quantity:1});
+      writeBag(items.slice(0,12));
+      const original = addButton.textContent;
+      addButton.textContent = existing ? "In your bag ✓" : "Added ✓";
+      addButton.setAttribute("aria-label", name + " added to your enquiry bag");
+      window.setTimeout(() => { addButton.textContent = original; }, 1500);
+      toastBag(existing ? "Design quantity updated in your enquiry bag" : "Added to your enquiry bag");
+      return;
+    }
+    const openButton = target.closest("[data-bag-open]");
+    if (openButton) { openBag(openButton); return; }
+    if (target.closest("[data-bag-close]") || target === bagOverlay) { closeBag(); return; }
+    const removeButton = target.closest("[data-bag-remove]");
+    if (removeButton) {
+      const id = removeButton.getAttribute("data-bag-remove");
+      writeBag(readBag().filter(item => item.id !== id));
+      return;
+    }
+    if (target.closest("[data-bag-clear]")) { writeBag([]); toastBag("Your enquiry bag is clear"); return; }
+    if (target.closest("[data-bag-send]")) {
+      const items = readBag();
+      if (!items.length) { toastBag("Add a look before sending your shortlist"); return; }
+      const lines = ["Hello Ornate, I'd like to enquire about these designs:", "", ...items.map((item,index) => (index + 1) + ". " + item.name + " — " + item.garment), "", "Please share availability and customisation options. I understand this is an enquiry, not a stock reservation."];
+      window.open(waUrl(lines.join("\n")), "_blank", "noopener");
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (bagOverlay.hidden) return;
+    if (event.key === "Escape") { closeBag(); return; }
+    if (event.key !== "Tab" || !bagPanel) return;
+    const focusable = $$('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])', bagPanel);
+    if (!focusable.length) return;
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  });
+  window.addEventListener("storage", event => { if (event.key === BAG_KEY) renderBag(); });
+  renderBag();
+
 })();
