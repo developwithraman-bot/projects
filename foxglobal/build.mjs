@@ -65,5 +65,5 @@ const lines = [
   " }",
   "};"
 ];
-await writeFile(join(root, "worker.js"), lines.join("\\n") + "\\n");
+await writeFile(join(root, "worker.js"), lines.join("\n") + "\n");
 console.log("Built worker.js from index.html");
