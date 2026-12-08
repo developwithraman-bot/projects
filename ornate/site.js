@@ -396,7 +396,7 @@
         next.className = "btn wizard-next";
         next.textContent = ["Continue to size", "Continue to fabric", "Continue to delivery", "Continue to contact"][index] || "Continue";
         next.addEventListener("click", () => {
-          const invalid = $("input,select,textarea", step).find(field =>
+          const invalid = $$("input,select,textarea", step).find(field =>
             field.required && !field.disabled && !field.checkValidity()
           );
           if (invalid) { invalid.reportValidity(); return; }
@@ -725,8 +725,8 @@
   const renderBag = () => {
     const items = readBag();
     const count = items.length;
-    $("[data-bag-count]").forEach(node => node.textContent = String(count));
-    $("[data-add-to-bag]").forEach(button => {
+    $$("[data-bag-count]").forEach(node => node.textContent = String(count));
+    $$("[data-add-to-bag]").forEach(button => {
       const id = (button.getAttribute("data-design-name") || "Selected Ornate look").toLowerCase().replace(/[^a-z0-9]+/g, "-") + "|" + safeBagImage(button.getAttribute("data-design-image"));
       const saved = items.some(item => item.id === id);
       button.textContent = saved ? "Saved ✓" : "+ Add to bag";
