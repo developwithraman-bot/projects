@@ -26,3 +26,16 @@ jobs:
           node-version: 22
       - name: Check VORTEX source and Worker
         run: node vortex/tests/smoke.cjs
+      - name: Verify deployed VORTEX Worker
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            status=$(curl -sS -o /tmp/vortex-health.json -w "%{http_code}" https://vortex.ramans.workers.dev/healthz || true)
+            if [ "$status" = "200" ]; then
+              node -e 'const fs=require("fs");const data=JSON.parse(fs.readFileSync("/tmp/vortex-health.json","utf8"));if(!data.ok||data.service!=="vortex")process.exit(1);console.log("VORTEX health endpoint passed:",data)'
+              exit 0
+            fi
+            sleep 3
+          done
+          cat /tmp/vortex-health.json 2>/dev/null || true
+          echo "VORTEX health endpoint did not return HTTP 200"
+          exit 1
