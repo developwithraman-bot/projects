@@ -25,3 +25,23 @@ Use semantic HTML, responsive CSS, GSAP + ScrollTrigger + Lenis from pinned CDN 
 
 ## Quality gate
 Test desktop and mobile widths, all image loads, anchor navigation, scroll progression, console errors, reduced motion, and Worker health. Fix all regressions before deployment. Preserve the desktop composition while optimizing mobile GPU/RAM use.
+
+## Reference research reviewed for this direction
+- SABLE art-gallery project in this same repository: use its pinned scroll chapters, spatial depth, restrained monochrome material language and image-led pacing as the experience reference.
+- 21st.dev: inspect scroll media expansion, Scroll Morph Hero, pinned scroll and shader/warp patterns; adapt only the motion structure, not the component's generic styling.
+- Scrolltide: inspect pinned storytelling, shader treatments and controlled tunnel/warp concepts.
+- MotionSites: inspect pinned scroll scenes, parallax and shader backdrops.
+- Spell UI: use refined, minimal text and interaction patterns only where they fit.
+- Origin UI / coss UI: reference accessible primitives and restrained interaction behavior; avoid importing a full generic component system into this vanilla build.
+- Kawaii / Kinetics: selectively inspect text motion; reject cute/pastel mascot styling for this brand. Use purposeful masked text reveals and restrained kinetic type instead.
+- Fontesk: use only as a font discovery source; verify each individual font's commercial and web-embedding license before use. Current prototype uses Space Grotesk, Manrope and DM Mono from Google Fonts.
+
+## Research links
+- https://21st.dev/
+- https://21st.dev/community/components/explore/scroll-animation-component
+- https://www.scrolltide.co/
+- https://motionsites.org/motion
+- https://spell.sh/docs/components
+- https://coss.com/ui/
+- https://fontesk.com/
+- https://swashmotion.com/templates
