@@ -22,7 +22,7 @@ assert.match(html,/vortexAccents=\["#79d9ef","#b18cff","#ff987e","#f4c96b"\]/);
 assert.match(html,/\[\.34,\.82,1\]/);
 assert.match(worker,/const MEDIA = \{/);
 assert.match(worker,/vortex\/media\/never-still-portrait\.png/);
-assert.match(worker,/"service":"vortex"/);
+assert.match(worker,/service:"vortex",version:"1\.0\.0"/);
 assert.doesNotMatch(html,/SABLE|sable/);
 assert.equal((html.match(/\bid="/g)||[]).length,new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1])).size,"HTML IDs must be unique");
 console.log("VORTEX source, theme system, worker parity and module syntax passed.");
