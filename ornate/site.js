@@ -2,7 +2,7 @@
   "use strict";
   const WA = "919903209022";
   const $ = (selector, root=document) => root.querySelector(selector);
-  const $$ = (selector, root=document) => Array.from(root.querySelectorAll(selector));
+  const queryAll = (selector, root=document) => Array.from(root.querySelectorAll(selector));
   const waUrl = message => "https://wa.me/" + WA + "?text=" + encodeURIComponent(message);
 
   // AURELLE-inspired sticky navigation and small-screen drawer.
@@ -19,13 +19,13 @@
       menuButton.setAttribute("aria-expanded", String(open));
       menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
     });
-    $$("a", mobilePanel).forEach(link => link.addEventListener("click", closeMenu));
+    queryAll("a", mobilePanel).forEach(link => link.addEventListener("click", closeMenu));
     document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
   }
 
   // Scroll reveals; no continuous animation when reduced motion is requested.
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const revealTargets = $$(".reveal");
+  const revealTargets = queryAll(".reveal");
   if (!reducedMotion && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -41,7 +41,7 @@
   }
 
   // Interaction-aware infinite look rail: stops on engagement and sleeps its frame loop while paused.
-  $$("[data-rail]").forEach(rail => {
+  queryAll("[data-rail]").forEach(rail => {
     const progress = $("[data-rail-progress]", rail.parentElement);
     const toggle = $("[data-rail-toggle]", rail.parentElement);
     const auto = rail.hasAttribute("data-auto-rail") && !reducedMotion;
@@ -213,7 +213,7 @@
   });
 
   // The studio ticker pauses when hovered, focused or touched.
-  $$("[data-marquee]").forEach(marquee => {
+  queryAll("[data-marquee]").forEach(marquee => {
     let resumeTimer = 0;
     const pause = () => { marquee.classList.add("is-paused"); window.clearTimeout(resumeTimer); };
     const resume = delay => {
@@ -264,12 +264,12 @@
     const title = $("[data-story-title]", story);
     const copy = $("[data-story-copy]", story);
     const note = $("[data-story-note]", story);
-    $$("[data-story-choice]", story).forEach(button => {
+    queryAll("[data-story-choice]", story).forEach(button => {
       button.addEventListener("click", () => {
         const key = button.getAttribute("data-story-choice");
         const chapter = chapters[key];
         if (!chapter) return;
-        $$("[data-story-choice]", story).forEach(item => {
+        queryAll("[data-story-choice]", story).forEach(item => {
           const active = item === button;
           item.classList.toggle("active", active);
           item.setAttribute("aria-pressed", String(active));
@@ -298,8 +298,8 @@
   }
 
   // Lookbook filters and search.
-  const filterButtons = $$("[data-filter]");
-  const allCards = $$("[data-look-card]");
+  const filterButtons = queryAll("[data-filter]");
+  const allCards = queryAll("[data-look-card]");
   const cards = allCards.filter(card => !card.closest('[aria-hidden="true"]'));
   const search = $("[data-look-search]");
   if (filterButtons.length && cards.length) {
@@ -330,7 +330,7 @@
   }
 
   // Context-aware WhatsApp look enquiries.
-  $$("[data-enquire-look]").forEach(button => {
+  queryAll("[data-enquire-look]").forEach(button => {
     button.addEventListener("click", () => {
       const name = button.getAttribute("data-enquire-look") || "a look";
       const description = button.getAttribute("data-look-note") || "";
@@ -356,7 +356,7 @@
     }
     return result;
   }
-  $$("form[data-enquiry-form],form[data-whatsapp-form]").forEach(form=>{
+  queryAll("form[data-enquiry-form],form[data-whatsapp-form]").forEach(form=>{
     const started=$('input[name="started_at"]',form);
     if(started&&!started.value)started.value=String(Date.now());
     form.addEventListener("submit",async event=>{
@@ -381,9 +381,9 @@
   // Prefill the custom garment brief when a customer arrives from a selected look.
   const customForm = $("#customOrderForm");
   if (customForm) {
-    const wizardSteps = $$("[data-wizard-step]", customForm).length
-      ? $$("[data-wizard-step]", customForm)
-      : $$(".customiser-step", customForm);
+    const wizardSteps = queryAll("[data-wizard-step]", customForm).length
+      ? queryAll("[data-wizard-step]", customForm)
+      : queryAll(".customiser-step", customForm);
     const wizardNames = ["The piece", "Size & fit", "Fabric & finish", "Date & delivery", "Your details"];
     let activeWizardStep = 0;
     const wizardHeader = document.createElement("div");
@@ -417,7 +417,7 @@
         next.className = "btn wizard-next";
         next.textContent = ["Continue to size", "Continue to fabric", "Continue to delivery", "Continue to contact"][index] || "Continue";
         next.addEventListener("click", () => {
-          const invalid = $$("input,select,textarea", step).find(field =>
+          const invalid = queryAll("input,select,textarea", step).find(field =>
             field.required && !field.disabled && !field.checkValidity()
           );
           if (invalid) { invalid.reportValidity(); return; }
@@ -471,8 +471,8 @@
     const standardSizeInput = $("#orderStandardSize", customForm);
     const measurementFields = $("#measurementFields", customForm);
     const unitInput = $("#orderUnit", customForm);
-    const garmentGroups = $$("[data-measurement-group]", customForm);
-    const measurementInputs = $$("[data-measurement-group] input", customForm);
+    const garmentGroups = queryAll("[data-measurement-group]", customForm);
+    const measurementInputs = queryAll("[data-measurement-group] input", customForm);
     const garmentGroupMap = {
       blouse:["common","blouse"],saree:["common","blouse"],lehenga:["common","bottom"],
       suit:["common","set"],kurti:["common","set"],gown:["common","dress"],
@@ -485,7 +485,7 @@
       garmentGroups.forEach(group => {
         const show = visible.includes(group.getAttribute("data-measurement-group")) && sizeMode?.value === "custom";
         group.hidden = !show;
-        $$("input", group).forEach(input => { input.disabled = !show; });
+        queryAll("input", group).forEach(input => { input.disabled = !show; });
       });
     };
     const updateSizeMode = () => {
@@ -526,9 +526,9 @@
     garmentInput?.addEventListener("change", () => { updateMeasurementGroups(); updateSummary(); });
     sizeMode?.addEventListener("change", updateSizeMode);
     window.addEventListener("ornate-bag-updated", updateSummary);
-    $$("input,select,textarea", customForm).forEach(input => input.addEventListener("input", updateSummary));
-    $$("select", customForm).forEach(input => input.addEventListener("change", updateSummary));
-    $$("[data-order-unit]", customForm).forEach(button => {
+    queryAll("input,select,textarea", customForm).forEach(input => input.addEventListener("input", updateSummary));
+    queryAll("select", customForm).forEach(input => input.addEventListener("change", updateSummary));
+    queryAll("[data-order-unit]", customForm).forEach(button => {
       button.addEventListener("click", () => {
         const nextUnit = button.getAttribute("data-order-unit");
         const oldUnit = unitInput?.value || "cm";
@@ -542,12 +542,12 @@
           });
         }
         if (unitInput) unitInput.value = nextUnit;
-        $$("[data-order-unit]", customForm).forEach(item => {
+        queryAll("[data-order-unit]", customForm).forEach(item => {
           const active = item === button;
           item.classList.toggle("active", active);
           item.setAttribute("aria-pressed", String(active));
         });
-        $$("[data-order-unit-label]", customForm).forEach(label => label.textContent = nextUnit);
+        queryAll("[data-order-unit-label]", customForm).forEach(label => label.textContent = nextUnit);
       });
     });
     updateSizeMode();
@@ -604,7 +604,7 @@
   }
 
   // Centimetre / inch toggle on the measurement guide.
-  const unitButtons = $$("[data-unit]");
+  const unitButtons = queryAll("[data-unit]");
   if (unitButtons.length) {
     unitButtons.forEach(button => button.addEventListener("click", () => {
       const unit = button.getAttribute("data-unit");
@@ -613,7 +613,7 @@
         item.classList.toggle("active", active);
         item.setAttribute("aria-pressed", String(active));
       });
-      $$("[data-cm]").forEach(value => {
+      queryAll("[data-cm]").forEach(value => {
         const next = unit === "cm" ? value.getAttribute("data-cm") : value.getAttribute("data-in");
         value.textContent = next;
       });
@@ -621,7 +621,7 @@
   }
 
   // Prevent Sunday appointment requests from being submitted as preferred dates.
-  const dateFields = $$('input[type="date"]');
+  const dateFields = queryAll('input[type="date"]');
   const today = new Date();
   const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0,10);
   dateFields.forEach(input => {
@@ -638,7 +638,7 @@
   });
 
   // Local year in footer.
-  $$("[data-year]").forEach(node => node.textContent = String(new Date().getFullYear()));
+  queryAll("[data-year]").forEach(node => node.textContent = String(new Date().getFullYear()));
 
   // Persistent enquiry bag: a shortlist of designs, not a payment cart or stock reservation.
   const BAG_KEY = "ornate-enquiry-bag-v1";
@@ -703,8 +703,8 @@
   const renderBag = () => {
     const items = readBag();
     const count = items.length;
-    $$("[data-bag-count]").forEach(node => node.textContent = String(count));
-    $$("[data-add-to-bag]").forEach(button => {
+    queryAll("[data-bag-count]").forEach(node => node.textContent = String(count));
+    queryAll("[data-add-to-bag]").forEach(button => {
       const id = (button.getAttribute("data-design-name") || "Selected Ornate look").toLowerCase().replace(/[^a-z0-9]+/g, "-") + "|" + safeBagImage(button.getAttribute("data-design-image"));
       const saved = items.some(item => item.id === id);
       button.textContent = saved ? "Saved ✓" : "+ Add to bag";
@@ -814,7 +814,7 @@
     if (bagOverlay.hidden) return;
     if (event.key === "Escape") { closeBag(); return; }
     if (event.key !== "Tab" || !bagPanel) return;
-    const focusable = $$('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])', bagPanel);
+    const focusable = queryAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])', bagPanel);
     if (!focusable.length) return;
     const first = focusable[0], last = focusable[focusable.length - 1];
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
