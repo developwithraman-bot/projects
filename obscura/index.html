@@ -605,10 +605,10 @@ body{--black:#000;--panel:#000;color:#ededed}
  <section class="gallery-ending" id="gallery-ending" aria-label="The closing sequence">
   <div class="gallery-ending-stage">
    <div class="gallery-ending-side gallery-ending-left" id="gallery-ending-left">
-    <span>THE ROOM</span><h2>FALLS<br>AWAY.</h2>
+    <span>THE WORLD</span><h2>WHEN EVERYTHING<br>FALLS AWAY.</h2>
    </div>
       <div class="gallery-ending-side gallery-ending-right" id="gallery-ending-right">
-    <span>THE IMAGE</span><h2>REMAINS.</h2>
+    <span>AFTER THE END</span><h2>ONLY NOTHING<br>REMAINS.</h2>
    </div>
    <canvas id="ending-particle-canvas" aria-label="NOTHING, formed from interactive GPU-rendered particles in a three-dimensional field"></canvas>
    <div class="gallery-ending-meta">
@@ -1210,12 +1210,12 @@ document.addEventListener("visibilitychange",()=>{
    finalFrame.scale.setScalar(scale);
   }
   if(endingLeft){
-   endingLeft.style.opacity=String(leftIn);
    endingLeft.style.transform="translate3d("+(-116*(1-leftIn)).toFixed(2)+"%, -50%, 0)";
+   endingLeft.querySelectorAll(":scope > span, :scope > h2").forEach(node=>node.style.opacity=String(leftIn));
   }
   if(endingRight){
-   endingRight.style.opacity=String(rightIn);
    endingRight.style.transform="translate3d("+(116*(1-rightIn)).toFixed(2)+"%, -50%, 0)";
+   endingRight.querySelectorAll(":scope > span, :scope > h2").forEach(node=>node.style.opacity=String(rightIn));
   }
  }
  updateGalleryEnding(0);
@@ -1260,16 +1260,16 @@ document.addEventListener("visibilitychange",()=>{
  `;
  function random(seed){const x=Math.sin(seed*127.1+311.7)*43758.5453;return x-Math.floor(x)}
  function createGeometry(width,height){
-  const tc=document.createElement("canvas");tc.width=1800;tc.height=420;const ctx=tc.getContext("2d",{willReadFrequently:true});if(!ctx)throw Error("2D text sampler unavailable");
-  ctx.clearRect(0,0,tc.width,tc.height);ctx.textAlign="center";ctx.textBaseline="middle";let fs=270;ctx.font='700 '+fs+'px "Space Grotesk",Arial,sans-serif';
+  const tc=document.createElement("canvas");tc.width=1800;tc.height=500;const ctx=tc.getContext("2d",{willReadFrequently:true});if(!ctx)throw Error("2D text sampler unavailable");
+  ctx.clearRect(0,0,tc.width,tc.height);ctx.textAlign="center";ctx.textBaseline="middle";let fs=300;ctx.font='700 '+fs+'px "Space Grotesk",Arial,sans-serif';
   const measured=ctx.measureText("NOTHING").width;if(measured>tc.width*.9){fs*=tc.width*.9/measured;ctx.font='700 '+fs+'px "Space Grotesk",Arial,sans-serif'}
   ctx.fillStyle="#fff";ctx.fillText("NOTHING",tc.width/2,tc.height/2);
   const pixels=ctx.getImageData(0,0,tc.width,tc.height).data,samples=[];let minX=tc.width,minY=tc.height,maxX=0,maxY=0;
   for(let y=0;y<tc.height;y+=2)for(let x=0;x<tc.width;x+=2)if(pixels[(y*tc.width+x)*4+3]>96){samples.push([x,y]);minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y)}
   if(samples.length<1000)throw Error("NOTHING glyph raster is empty");
-  const rangeX=Math.max(1,maxX-minX),aspect=width/Math.max(1,height),viewWidth=2*camera.position.z*Math.tan(42*Math.PI/360)*aspect,wordWidth=viewWidth*(aspect<.72?.60:.56),scale=wordWidth/rangeX;
+  const rangeX=Math.max(1,maxX-minX),aspect=width/Math.max(1,height),viewWidth=2*camera.position.z*Math.tan(42*Math.PI/360)*aspect,wordWidth=viewWidth*(aspect<.72?.60:.58),scale=wordWidth/rangeX;
   const scatter=new Float32Array(TOTAL*3),target=new Float32Array(TOTAL*3),colors=new Float32Array(TOTAL*3),sizes=new Float32Array(TOTAL),seeds=new Float32Array(TOTAL),kinds=new Float32Array(TOTAL);
-  for(let i=0;i<GLYPH_COUNT;i++){const s=samples[Math.min(samples.length-1,Math.floor((i+.5)*samples.length/GLYPH_COUNT))],j=i*3,x=(s[0]-(minX+maxX)*.5)*scale,y=((minY+maxY)*.5-s[1])*scale,z=(random(i+17)-.5)*.9;target[j]=x;target[j+1]=y;target[j+2]=z;scatter[j]=x+(random(i+101)-.5)*4.1;scatter[j+1]=y+(random(i+211)-.5)*2.5;scatter[j+2]=z+(random(i+307)-.5)*1.35;const shade=.76+random(i+401)*.22;colors[j]=shade*.91;colors[j+1]=shade*.94;colors[j+2]=shade;sizes[i]=.72+random(i+503)*1.55;seeds[i]=random(i+601);kinds[i]=0}
+  for(let i=0;i<GLYPH_COUNT;i++){const s=samples[Math.min(samples.length-1,Math.floor((i+.5)*samples.length/GLYPH_COUNT))],j=i*3,x=(s[0]-(minX+maxX)*.5)*scale,y=((minY+maxY)*.5-s[1])*scale*1.2,z=(random(i+17)-.5)*.9;target[j]=x;target[j+1]=y;target[j+2]=z;scatter[j]=x+(random(i+101)-.5)*4.1;scatter[j+1]=y+(random(i+211)-.5)*2.5;scatter[j+2]=z+(random(i+307)-.5)*1.35;const shade=.76+random(i+401)*.22;colors[j]=shade*.91;colors[j+1]=shade*.94;colors[j+2]=shade;sizes[i]=.72+random(i+503)*1.55;seeds[i]=random(i+601);kinds[i]=0}
   const viewHeight=viewWidth/aspect;
   for(let i=0;i<AMBIENT_COUNT;i++){const n=GLYPH_COUNT+i,j=n*3,x=(random(n+701)-.5)*viewWidth*1.25,y=(random(n+809)-.5)*viewHeight*1.25,z=(random(n+907)-.5)*5.8;target[j]=x;target[j+1]=y;target[j+2]=z;scatter[j]=x+(random(n+1009)-.5)*.3;scatter[j+1]=y+(random(n+1103)-.5)*.3;scatter[j+2]=z+(random(n+1201)-.5)*.4;const shade=.36+random(n+1301)*.22;colors[j]=shade*.88;colors[j+1]=shade*.94;colors[j+2]=shade;sizes[n]=.55+random(n+1409)*.72;seeds[n]=random(n+1511);kinds[n]=1}
   const next=new T.BufferGeometry();next.setAttribute("position",new T.BufferAttribute(target,3));next.setAttribute("aScatter",new T.BufferAttribute(scatter,3));next.setAttribute("aTarget",new T.BufferAttribute(target,3));next.setAttribute("aColor",new T.BufferAttribute(colors,3));next.setAttribute("aSize",new T.BufferAttribute(sizes,1));next.setAttribute("aSeed",new T.BufferAttribute(seeds,1));next.setAttribute("aKind",new T.BufferAttribute(kinds,1));next.setDrawRange(0,TOTAL);
@@ -1448,3 +1448,11 @@ document.querySelectorAll(".observation-tab").forEach(button=>button.addEventLis
 </script>
 </body>
 </html>
+/* Keep the entering copy in the same 3D scene as the particle word. */
+.gallery-ending-stage{perspective:1500px;transform-style:preserve-3d}
+.gallery-ending-side{opacity:1!important;transform-style:preserve-3d;backface-visibility:visible}
+.gallery-ending-side>span,.gallery-ending-side>h2{position:relative;transform-style:preserve-3d;backface-visibility:visible;will-change:transform,opacity}
+.gallery-ending-side>span{transform:translate3d(0,0,34px)}
+.gallery-ending-side h2{font-weight:700;transform:translate3d(0,0,76px) rotateY(2deg);text-shadow:0 1px 0 rgba(255,255,255,.2),0 10px 26px rgba(0,0,0,.88),0 24px 54px rgba(0,0,0,.58)}
+.gallery-ending-right h2{transform:translate3d(0,0,92px) rotateY(-2deg)}
+@media(max-width:700px){.gallery-ending-side>span{transform:translate3d(0,0,22px)}.gallery-ending-side h2{transform:translate3d(0,0,42px) rotateY(1deg)}.gallery-ending-right h2{transform:translate3d(0,0,50px) rotateY(-1deg)}}
