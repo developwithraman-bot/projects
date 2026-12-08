@@ -38,3 +38,6 @@ Live URL: `https://ornate.ramans.workers.dev`
 Worker entry: `worker.js`
 Static asset binding: `ASSETS`
 Cloudflare serves the attached asset manifest directly, without a per-request GitHub fetch.
+
+## Visual framing and motion
+Portrait image focal points are set per supplied photo so desktop hero and editorial crops prioritise faces and upper-body styling. The home look rail glides continuously, pauses on hover/touch/focus/manual pause, and resumes after interaction. The studio ticker has the same interaction-aware pause behaviour. Reduced-motion preferences disable autoplay.
