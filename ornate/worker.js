@@ -64,7 +64,7 @@ function patchHtml(path,html){
  .brand .brand-copy>span:first-child,.footer-brand>span{font-family:var(--serif);font-weight:500;letter-spacing:.205em;font-variant:small-caps;line-height:1;-webkit-text-stroke:0;text-shadow:none}
  .brand .brand-copy>span .brand-t{font-weight:500;font-style:italic;-webkit-text-stroke:0;text-shadow:none}
  .brand .brand-copy small,.footer-brand small{letter-spacing:.31em;font-weight:500}
- .brand{gap:0}.brand .brand-copy>span:first-child{font-size:29px}.footer-brand>span{font-size:26px}
+ .brand{gap:0}#custom-enquiry{scroll-margin-top:104px}.brand .brand-copy>span:first-child{font-size:29px}.footer-brand>span{font-size:26px}
  @media(max-width:760px){.brand .brand-copy>span:first-child{font-size:25px;letter-spacing:.18em}.footer-brand>span{font-size:24px}}
  </style>`;
  html=html.replace("</head>",wordmarkStyle+"</head>");
