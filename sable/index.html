@@ -262,7 +262,7 @@ html,body,#reel-track,#experience,.after-reel,.field-lab,#warp-text,.portal,.por
   </div>
   <div class="chapter-index"><strong id="chapter-number">01</strong><span class="index-line"><span id="progress-fill"></span></span><span class="chapter-total">04</span></div>
   <div class="scroll-cue hero-scroll-cue"><i></i><span class="cue-reveal">SCROLL TO REVEAL</span><span class="cue-explore">SCROLL TO EXPLORE THE REEL</span></div>
-  <div id="render-state">LOADING TEN IMAGE PLATES</div>
+  <div id="render-state">LOADING FOUR IMAGE FRAMES</div>
   <div id="load-error">THE IMAGE REEL COULD NOT START.<br>SHOWING THE FIRST FRAME IN STATIC MODE.</div>
  </main>
 </section>
@@ -351,12 +351,12 @@ const chapters=[
  {k:"03 / MATERIAL & FORM",t:"Form<br>holds light.",d:"A surface is never just a surface. Texture, reflection and shadow reveal the character of an object."},
  {k:"04 / COMPOSITION",t:"Every detail<br>has a place.",d:"Study the balance between subject and empty space. Composition is the quiet structure behind an image."}
 ];
-const paths=["/media/reel-01.webp","/media/reel-02.webp","/media/reel-03.webp","/media/reel-04.webp","/media/reel-05.webp","/media/reel-06.webp","/media/reel-07.webp","/media/reel-08.webp","/media/reel-09.webp","/media/reel-10.webp"];
+const paths=["/media/01.webp","/media/02.webp","/media/03.webp","/media/04.webp"];
 const $=s=>document.querySelector(s);
 const canvas=$("#render"),track=$("#reel-track"),copy=$("#copy"),experience=$("#experience");
 const mobile=matchMedia("(max-width:700px), (pointer:coarse)").matches;
 const reducedMotion=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let renderer,scene,camera,frames=[],baseRadius=2.1,targetFormation=0,targetTurn=0,currentTurn=0,active=0,pointerX=0,pointerY=0,smoothX=0,smoothY=0,reelVisible=false,reelRaf=0,scrollUpdateRaf=0;
+let renderer,scene,camera,frames=[],baseRadius=1.62,targetTurn=0,currentTurn=0,active=0,pointerX=0,pointerY=0,smoothX=0,smoothY=0,reelVisible=false,reelRaf=0,scrollUpdateRaf=0;
 const clock=new THREE.Clock();
 const vertexShader="varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}";
 const fragmentShader="uniform sampler2D uMap;uniform float uFocus;uniform float uTime;varying vec2 vUv;void main(){vec2 baseUv=gl_FrontFacing?vUv:vec2(1.0-vUv.x,vUv.y);vec2 p=baseUv-.5;float lens=exp(-dot(p,p)*13.0);float flow=sin(baseUv.y*7.0+uTime*.12)*.0012*uFocus*lens;vec2 uv=clamp(baseUv+vec2(flow,-flow*.55),.001,.999);vec3 src=texture2D(uMap,uv).rgb;float lum=dot(src,vec3(.2126,.7152,.0722));lum=clamp((lum-.46)*1.16+.46,0.0,1.0);vec3 mono=vec3(lum);gl_FragColor=vec4(mono,1.0);}";
@@ -379,10 +379,8 @@ function updateScroll(){
  const total=Math.max(1,track.offsetHeight-innerHeight);
  const travelled=clamp(-rect.top,0,total);
  const progress=travelled/total;
- const formationProgress=clamp(progress/.22,0,1);
- targetFormation=reducedMotion?1:formationProgress;
  const sceneProgress=clamp((progress-.22)/.78,0,1);
- targetTurn=sceneProgress*(Math.PI*2);
+ targetTurn=sceneProgress*(Math.PI*1.5);
  $("#progress-fill").style.transform="scaleY("+sceneProgress+")";
  syncReelLoop();
  const frame=Math.min(3,Math.round(sceneProgress*3));
@@ -417,7 +415,7 @@ function resize(){
  camera.updateProjectionMatrix();
  renderer.setSize(w,h,false);
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?.78:1.15));
- baseRadius=mobile?1.82:2.08;
+ baseRadius=mobile?1.43:1.62;
 }
 function showFallback(error){
  console.error("SABLE reel fallback",error);
@@ -443,9 +441,7 @@ function init(){
     uniforms:{uMap:{value:texture},uFocus:{value:0},uTime:{value:0}},
     vertexShader,fragmentShader,transparent:false,depthWrite:true,depthTest:true,side:THREE.DoubleSide
    });
-   const plateWidth=mobile?2.52:3.02;
-   const plateHeight=plateWidth*(2.18/3.38);
-   const mesh=new THREE.Mesh(new THREE.PlaneGeometry(plateWidth,plateHeight,1,1),material);
+   const mesh=new THREE.Mesh(new THREE.PlaneGeometry(3.38,2.18,1,1),material);
    mesh.userData.material=material;
    scene.add(mesh);
    resolve(mesh);
@@ -453,7 +449,7 @@ function init(){
   resize();
   Promise.all(load).then(loaded=>{
    frames=loaded;
-   $("#render-state").textContent="TEN-PLATE PHOTO REEL / REALTIME 3D";
+   $("#render-state").textContent="FOUR-FRAME REEL / REALTIME 3D";
    updateScroll();
    syncReelLoop();
   }).catch(showFallback);
@@ -473,22 +469,12 @@ function renderReelFrame(){
  camera.position.x=smoothX*(mobile?.025:.075);camera.position.y=-smoothY*(mobile?.02:.055);camera.lookAt(0,0,0);
  if(!mobile){copy.style.setProperty('--depth-x',(smoothX*-10)+'px');copy.style.setProperty('--depth-y',(smoothY*-7)+'px');}
  currentTurn+=(targetTurn-currentTurn)*(reducedMotion?1:1-Math.exp(-delta*8.5));
- const halfHeight=camera.position.z*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5));
- const halfWidth=halfHeight*camera.aspect;
- const feedX=-halfWidth+Math.min(1.12,halfWidth*.27);
- const feedY=halfHeight-Math.min(.56,halfHeight*.17);
  frames.forEach((mesh,i)=>{
-  const angle=i*(Math.PI*2/frames.length)-currentTurn;
-  const focus=Math.pow(Math.max(0,Math.cos(angle)),2.2);
-  const entry=clamp((targetFormation-i*.045)/.58,0,1);
-  const form=entry*entry*(3-2*entry);
-  const endX=smoothX*.10*focus;
-  const endY=baseRadius*Math.sin(angle)+smoothY*.08*focus;
-  const endZ=baseRadius*Math.cos(angle);
-  mesh.position.set(feedX+(endX-feedX)*form,feedY+(endY-feedY)*form,.42+(endZ-.42)*form);
-  mesh.rotation.set(-.12+(-angle+smoothY*.018*focus+.12)*form,-.28+(smoothX*.022*focus+.28)*form,0);
+  const angle=i*(Math.PI/2)-currentTurn,focus=Math.pow(Math.max(0,Math.cos(angle)),2.2);
+  mesh.position.set(smoothX*.10*focus,baseRadius*Math.sin(angle)+smoothY*.08*focus,baseRadius*Math.cos(angle));
+  mesh.rotation.set(-angle+smoothY*.018*focus,smoothX*.022*focus,0);
   mesh.userData.material.uniforms.uFocus.value=focus;mesh.userData.material.uniforms.uTime.value=elapsed;
-  const scale=(.16+.84*form)*(1+focus*.045);mesh.scale.set(scale,scale,1);
+  const scale=1+focus*.045;mesh.scale.set(scale,scale,1);
  });
  renderer.render(scene,camera);
  const moving=Math.abs(targetTurn-currentTurn)>.0008||Math.abs(pointerX-smoothX)>.001||Math.abs(pointerY-smoothY)>.001;
