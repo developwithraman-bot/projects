@@ -297,8 +297,33 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
  transform:translate3d(-50%,0,38px)!important;
  transition-delay:0s;
 }
-#experience.is-image-focused #copy .kicker,
-#experience.is-image-focused #copy .description{display:none!important}
+#experience.is-image-focused #copy .kicker{display:none!important}
+#copy .description{
+ display:block!important;
+ width:min(760px,84vw);
+ max-width:760px;
+ margin:clamp(16px,2.2vh,28px) auto 0;
+ padding:0;
+ color:rgba(242,239,233,.88);
+ font-family:"Instrument Serif",serif!important;
+ font-size:clamp(27px,3vw,40px);
+ font-style:italic;
+ font-weight:400;
+ line-height:1.02;
+ letter-spacing:-.025em;
+ text-align:center;
+ text-wrap:balance;
+ transition:none;
+}
+#copy .description:before{
+ content:"";
+ display:block;
+ width:clamp(54px,6vw,82px);
+ height:1px;
+ margin:0 auto clamp(13px,1.6vh,20px);
+ background:rgba(242,239,233,.55);
+}
+#copy .description{will-change:transform,opacity,filter}
 #copy h1{
  max-width:10ch!important;
  margin:0 auto!important;
@@ -340,11 +365,18 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
   line-height:.76!important;
   letter-spacing:-.045em!important;
  }
+ #copy .description{
+  width:min(90vw,560px);
+  margin-top:17px;
+  font-size:clamp(23px,6.1vw,30px);
+  line-height:1.04;
+ }
+ #copy .description:before{margin-bottom:13px}
  #copy h1 .hero-title-line{padding-bottom:.07em;margin-bottom:-.07em}
 }
 @media(prefers-reduced-motion:reduce){
  #copy,#experience.is-image-focused #copy{transition:none!important;transform:translate3d(-50%,0,38px)!important}
- #copy h1 .hero-title-line>span{will-change:auto}
+ #copy h1 .hero-title-line>span,#copy .description{will-change:auto}
 }
 </style>
 </head>
@@ -446,10 +478,10 @@ if (!siteReducedMotion) {
 }
 
 const chapters=[
- {k:"01 / THE HUMAN FORM",t:"A face<br>in shadow.",d:"Look at the edge where light gives way to shadow. Notice how little of a face is needed to suggest a whole person."},
- {k:"02 / GEOMETRY & SPACE",t:"Space<br>has a shape.",d:"Follow the hard edges. Architecture becomes a composition of lines, weight and carefully held negative space."},
- {k:"03 / MATERIAL & FORM",t:"Form<br>holds light.",d:"A surface is never just a surface. Texture, reflection and shadow reveal the character of an object."},
- {k:"04 / COMPOSITION",t:"Every detail<br>has a place.",d:"Study the balance between subject and empty space. Composition is the quiet structure behind an image."}
+ {k:"01 / THE HUMAN FORM",t:"A face<br>in shadow.",d:"A shift in light changes the face, revealing a different balance of presence and shadow."},
+ {k:"02 / GEOMETRY & SPACE",t:"Space<br>has a shape.",d:"A single movement can change the geometry of a space, shifting its lines, weight and distance."},
+ {k:"03 / MATERIAL & FORM",t:"Form<br>holds light.",d:"A small change in light reveals the texture, reflection and quiet character held within a surface."},
+ {k:"04 / COMPOSITION",t:"Every detail<br>has a place.",d:"Every detail changes the balance between the subject and the space around it."}
 ];
 const paths=["/media/01.webp","/media/02.webp","/media/03.webp","/media/04.webp"];
 const $=s=>document.querySelector(s);
@@ -498,29 +530,35 @@ function revealHeroCopy(index){
  const lines=Array.from(title.querySelectorAll(".hero-title-line > span"));
  gsap.killTweensOf([kicker,title,description,...lines]);
  gsap.set(kicker,{autoAlpha:0});
- gsap.set(description,{autoAlpha:0});
+ gsap.set(description,{autoAlpha:0,y:22,filter:"blur(8px)"});
  gsap.set(title,{autoAlpha:1});
  gsap.set(lines,{yPercent:132,rotateX:-18,autoAlpha:0,filter:"blur(12px)"});
- if(reducedMotion){gsap.set(lines,{yPercent:0,rotateX:0,autoAlpha:1,filter:"blur(0px)"});return;}
+ if(reducedMotion){
+  gsap.set(lines,{yPercent:0,rotateX:0,autoAlpha:1,filter:"blur(0px)"});
+  gsap.set(description,{autoAlpha:1,y:0,filter:"blur(0px)"});
+  return;
+ }
  heroCopyTween=gsap.timeline({delay:.36,onComplete:()=>{heroCopyTween=null;},defaults:{overwrite:"auto"}});
  heroCopyTween.to(lines,{yPercent:0,rotateX:0,autoAlpha:1,filter:"blur(0px)",duration:1.02,stagger:.085,ease:"power4.out",clearProps:"transform,filter"});
+ heroCopyTween.to(description,{autoAlpha:1,y:0,filter:"blur(0px)",duration:.72,ease:"power3.out",clearProps:"transform,filter"},"-=.34");
 }
 function hideHeroCopy(){
  if(heroCopyTween)heroCopyTween.kill();
- const title=$("#chapter-title");
+ const title=$("#chapter-title"),description=$("#chapter-description");
  const lines=Array.from(title.querySelectorAll(".hero-title-line > span"));
  if(reducedMotion){
-  gsap.set(title,{autoAlpha:0});
+  gsap.set([title,description],{autoAlpha:0});
   experience.classList.remove("is-image-focused");
   heroCopyTween=null;
   return;
  }
  heroCopyTween=gsap.timeline({onComplete:()=>{
   experience.classList.remove("is-image-focused");
-  gsap.set(title,{clearProps:"opacity,visibility"});
+  gsap.set([title,description],{clearProps:"opacity,visibility"});
   heroCopyTween=null;
  }});
  heroCopyTween.to(lines,{yPercent:125,rotateX:16,autoAlpha:0,filter:"blur(9px)",duration:.43,stagger:.035,ease:"power3.in"});
+ heroCopyTween.to(description,{autoAlpha:0,y:16,filter:"blur(7px)",duration:.32,ease:"power2.in"},0);
  heroCopyTween.to(title,{autoAlpha:0,duration:.22,ease:"power2.in"},.16);
 }
 function closeHeroFocus(){
@@ -550,13 +588,13 @@ function focusHeroFrame(index){
  syncReelLoop();
 }
 function pickHeroImage(event){
+ if(heroFocused){closeHeroFocus();return;}
  if(!frames.length||!camera)return;
  const rect=canvas.getBoundingClientRect();
  heroPointer.set(((event.clientX-rect.left)/rect.width)*2-1,-((event.clientY-rect.top)/rect.height)*2+1);
  heroRaycaster.setFromCamera(heroPointer,camera);
  const hit=heroRaycaster.intersectObjects(frames,false)[0];
  if(hit){focusHeroFrame(frames.indexOf(hit.object));return;}
- if(heroFocused)closeHeroFocus();
 }
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function updateScroll(){
@@ -754,6 +792,12 @@ function setupHeroIdentityScroll(){
 }
 setupHeroIdentityScroll();
 canvas.addEventListener("click",pickHeroImage);
+/* In focused mode, any click away from the scene canvas exits the view.
+   The initial image-selection click passes through before focus is activated. */
+document.addEventListener("click",event=>{
+ if(!heroFocused||event.target===canvas)return;
+ closeHeroFocus();
+},true);
 window.addEventListener("scroll",scheduleScrollUpdate,{passive:true});
 window.addEventListener("resize",()=>{resize();scheduleScrollUpdate()},{passive:true});
 const reelObserver=new IntersectionObserver(entries=>{reelVisible=entries[0].isIntersecting;syncReelLoop();if(reelVisible)scheduleScrollUpdate()},{threshold:0});
