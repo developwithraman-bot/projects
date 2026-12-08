@@ -327,3 +327,10 @@ p{font-size:15px;line-height:1.78}
  .order-flow-grid article h3{font-size:21px}
  .order-flow-grid article p{font-size:12px}
 }
+.form-trap{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
+.enquiry-status,.appointment-status{margin-top:14px;font-size:13px;line-height:1.6;color:var(--ink)}
+.enquiry-status:empty,.appointment-status:empty{display:none}
+.enquiry-status a,.appointment-status a{display:inline-block;margin-top:8px;color:var(--accent-dark);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.enquiry-status[data-state="error"],.appointment-status[data-state="error"]{color:#9b382e}
+.enquiry-status[data-state="success"],.appointment-status[data-state="success"]{color:#315c43}
+.atelier-marquee{display:none!important}
