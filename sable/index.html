@@ -459,6 +459,36 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
  animation:none!important;
 }
 </style>
+<style>
+/* SABLE interaction language — typographic instructions, not generic UI labels. */
+#experience .brand:before{display:none!important;content:none!important}
+#experience .brand,.brand-symbol,.brand-word,.brand-symbol .sable-symbol{transform-style:flat!important;backface-visibility:visible!important}
+#experience .brand-symbol,#experience .brand-word,#experience .brand-symbol .sable-symbol{filter:none!important;text-shadow:none!important}
+#experience .brand-word{
+ color:transparent!important;
+ background:linear-gradient(105deg,#858d96 0%,#e5e8eb 22%,#9aa2ab 43%,#f4f5f6 58%,#a1a9b2 79%,#e0e3e7 100%)!important;
+ background-size:100% 100%!important;background-position:50% 50%!important;
+ -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
+ animation:none!important;
+}
+.hero-scroll-cue{right:var(--pad);bottom:clamp(25px,4.5vh,48px);display:flex;align-items:flex-end;gap:13px;min-width:0;color:#dedede}
+.hero-scroll-cue .cue-leader{display:block;width:34px;height:1px;margin:0 0 8px;background:rgba(225,228,232,.72);transform-origin:left center}
+.hero-scroll-cue .cue-reveal{display:none!important}
+.hero-scroll-cue .cue-explore{position:relative!important;inset:auto!important;display:flex;flex-direction:column;align-items:flex-start;gap:5px;opacity:0;white-space:normal!important;min-width:210px}
+.hero-scroll-cue .cue-index{font:7px/1.2 var(--mono);letter-spacing:.2em;color:rgba(220,224,230,.48)}
+.hero-scroll-cue .cue-main{font:500 clamp(12px,1.05vw,15px)/1 var(--display);letter-spacing:.14em;color:#f1f2f3;white-space:nowrap}
+.hero-scroll-cue .cue-main em{font-style:normal;font-weight:400;color:#aeb5bd;letter-spacing:.18em}
+.hero-scroll-cue .cue-sub{font:7px/1.3 var(--mono);letter-spacing:.16em;color:rgba(220,224,230,.5);margin-top:3px}
+@media(max-width:700px){
+ .hero-scroll-cue{right:20px;bottom:calc(24px + env(safe-area-inset-bottom));gap:9px}
+ .hero-scroll-cue .cue-leader{width:20px;margin-bottom:7px}
+ .hero-scroll-cue .cue-explore{min-width:0}
+ .hero-scroll-cue .cue-main{font-size:11px;letter-spacing:.1em}
+ .hero-scroll-cue .cue-main em{letter-spacing:.12em}
+ .hero-scroll-cue .cue-index,.hero-scroll-cue .cue-sub{font-size:6px}
+}
+@media(prefers-reduced-motion:reduce){.hero-scroll-cue .cue-leader{transform:none!important}}
+</style>
 </head>
 <body>
 <section id="reel-track" aria-label="SABLE interactive visual field guide">
@@ -474,7 +504,7 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
    <p class="description" id="chapter-description">Look at the edge where light gives way to shadow. Notice how little of a face is needed to suggest a whole person.</p>
   </div>
   <div class="chapter-index"><strong id="chapter-number">01</strong><span class="index-line"><span id="progress-fill"></span></span><span class="chapter-total">04</span></div>
-  <div class="scroll-cue hero-scroll-cue"><i></i><span class="cue-reveal">SCROLL TO REVEAL</span><span class="cue-explore">SCROLL TO EXPLORE THE REEL</span></div>
+  <div class="scroll-cue hero-scroll-cue"><i class="cue-leader"></i><span class="cue-reveal">SCROLL TO REVEAL</span><span class="cue-explore"><span class="cue-index">01 / INTERACT</span><span class="cue-main">SCROLL <em>TO TRANSFORM</em></span><span class="cue-sub">CLICK A FRAME TO INSPECT</span></span></div>
   <div id="render-state">LOADING FOUR IMAGE FRAMES</div>
   <div id="load-error">THE IMAGE REEL COULD NOT START.<br>SHOWING THE FIRST FRAME IN STATIC MODE.</div>
  </main>
@@ -628,18 +658,17 @@ function hideHeroCopy(){
  const lines=Array.from(title.querySelectorAll(".hero-title-line > span"));
  if(reducedMotion){
   gsap.set([title,description],{autoAlpha:0});
-  experience.classList.remove("is-image-focused");
+  gsap.set([title,description],{clearProps:"transform,filter"});
   heroCopyTween=null;
   return;
  }
  heroCopyTween=gsap.timeline({onComplete:()=>{
-  experience.classList.remove("is-image-focused");
-  gsap.set([title,description],{clearProps:"opacity,visibility"});
+  gsap.set([title,description],{clearProps:"transform,filter"});
   heroCopyTween=null;
  }});
- heroCopyTween.to(lines,{xPercent:58,yPercent:0,rotateX:0,autoAlpha:0,filter:"blur(5px)",duration:.78,stagger:.055,ease:"power2.inOut"});
- heroCopyTween.to(description,{autoAlpha:0,x:34,y:0,filter:"blur(5px)",duration:.72,ease:"power2.inOut"},0);
- heroCopyTween.to(title,{autoAlpha:0,duration:.62,ease:"power2.inOut"},.12);
+ heroCopyTween.to(lines,{xPercent:34,yPercent:0,rotateX:0,autoAlpha:0,filter:"blur(2px)",duration:1.12,stagger:.035,ease:"power2.inOut"});
+ heroCopyTween.to(description,{autoAlpha:0,x:18,y:0,filter:"blur(2px)",duration:1.02,ease:"power2.inOut"},0);
+ heroCopyTween.to(title,{autoAlpha:0,duration:.9,ease:"power2.inOut"},.08);
 }
 function closeHeroFocus(){
  if(!heroFocused)return;
@@ -648,10 +677,12 @@ function closeHeroFocus(){
  hideHeroCopy();
  const finish=()=>{
   heroFocusMix=0;heroFocusState.mix=0;heroFocusTween=null;
+  experience.classList.remove("is-image-focused");
+  gsap.set([$("#chapter-title"),$("#chapter-description")],{clearProps:"all"});
   window.sableLenis?.start();scheduleScrollUpdate();syncReelLoop();
  };
  if(reducedMotion){finish();return;}
- heroFocusTween=gsap.to(heroFocusState,{mix:0,duration:1.62,ease:"power3.inOut",onUpdate:()=>{heroFocusMix=heroFocusState.mix;syncReelLoop();},onComplete:finish});
+ heroFocusTween=gsap.to(heroFocusState,{mix:0,duration:1.72,ease:"power3.inOut",onUpdate:()=>{heroFocusMix=heroFocusState.mix;syncReelLoop();},onComplete:finish});
  syncReelLoop();
 }
 function focusHeroFrame(index){
@@ -814,7 +845,7 @@ function setupHeroIdentityScroll(){
   gsap.set(cueReveal,{autoAlpha:0});gsap.set(cueExplore,{autoAlpha:1});
   gsap.set(imagery,{autoAlpha:1,clipPath:"none",rotationX:0,scale:1});
   if(path){path.style.strokeDasharray="none";path.style.strokeDashoffset="0";}
-  cueExplore.textContent="SCROLL TO TRANSFORM";
+  cueExplore.innerHTML='<span class="cue-index">01 / INTERACT</span><span class="cue-main">SCROLL <em>TO TRANSFORM</em></span><span class="cue-sub">CLICK A FRAME TO INSPECT</span>';
   return;
  }
  const markSize=mobile?82:112;
@@ -827,10 +858,11 @@ function setupHeroIdentityScroll(){
   y:Math.round(experience.clientHeight*.5-brand.offsetTop-markSize*.5)
  });
  cueExplore.textContent="SCROLL TO TRANSFORM";
- gsap.set(symbol,{width:markSize,height:markSize,flex:"0 0 auto",filter:"drop-shadow(0 0 12px rgba(210,225,255,.45))"});
+ gsap.set(symbol,{width:markSize,height:markSize,flex:"0 0 auto",filter:"none",transformOrigin:"50% 50%"});
  gsap.set(brand,{gap:brandGap});
- gsap.set(word,{fontSize:wordSize,letterSpacing:".28em",clipPath:"inset(0 100% 0 0)",textShadow:"0 0 5px rgba(235,244,255,.85),0 0 18px rgba(166,198,255,.62),0 0 38px rgba(125,168,255,.28)"});
+ gsap.set(word,{fontSize:wordSize,letterSpacing:".34em",clipPath:"inset(0 100% 0 0)",textShadow:"none",filter:"none"});
  gsap.set(brand,{x:()=>logoOrigin().x,y:()=>logoOrigin().y,rotation:0,rotationX:0,rotationY:0,rotationZ:0,skewX:0,skewY:0,transformPerspective:0,force3D:false,transformOrigin:"50% 50%",autoAlpha:1});
+ gsap.set(symbol,{scale:.72,autoAlpha:0});
  gsap.set([kicker,title,description,number,indexLine,total,renderState,cueReveal,cueExplore],{autoAlpha:0});
  gsap.set(kicker,{y:14});
  gsap.set(titleLines,{yPercent:112,autoAlpha:0,force3D:false});
@@ -845,11 +877,12 @@ function setupHeroIdentityScroll(){
  const intro=gsap.timeline({delay:.28,defaults:{overwrite:"auto"}});
  /* Light energises the vector mark; the wordmark then emerges from its centre. */
  intro.to(path||{}, {strokeDashoffset:0,duration:1.35,ease:"power2.out"},0);
- intro.to(word,{clipPath:"inset(0 0% 0 0)",duration:1.05,ease:"power3.out"},.72);
+ intro.to(symbol,{scale:1,autoAlpha:1,duration:1.12,ease:"back.out(1.35)",clearProps:"transform"},0);
+ intro.to(word,{clipPath:"inset(0 0% 0 0)",letterSpacing:".28em",duration:1.12,ease:"power3.out"},.72);
  /* The complete lockup is lifted into its header position with a soft inertial overshoot. */
  intro.to(brand,{x:0,y:0,rotation:0,rotationX:0,rotationY:0,rotationZ:0,skewX:0,skewY:0,transformPerspective:0,force3D:false,gap:9,duration:1.85,ease:"power3.inOut",transformOrigin:"50% 50%"},1.48);
- intro.to(symbol,{width:25,height:25,duration:1.85,ease:"back.out(1.16)"},1.48);
- intro.to(word,{fontSize:wordBaseSize,letterSpacing:".24em",duration:1.85,ease:"back.out(1.16)",textShadow:"0 0 3px rgba(245,248,255,.65),0 0 12px rgba(180,205,255,.34),0 0 24px rgba(160,190,255,.16)"},1.48);
+ intro.to(symbol,{width:25,height:25,scale:1,duration:1.85,ease:"power3.inOut",filter:"none"},1.48);
+ intro.to(word,{fontSize:wordBaseSize,letterSpacing:".24em",duration:1.85,ease:"power3.inOut",textShadow:"none",filter:"none"},1.48);
  intro.fromTo([number,indexLine,total],{y:10,autoAlpha:0,scaleY:.88},{y:0,autoAlpha:1,scaleY:1,duration:.72,stagger:.08,ease:"power3.out"},3.22);
  intro.fromTo(renderState,{y:8,autoAlpha:0,letterSpacing:".28em"},{y:0,autoAlpha:1,letterSpacing:".14em",duration:.65,ease:"power3.out"},3.42);
  intro.fromTo(imagery,
