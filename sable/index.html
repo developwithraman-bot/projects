@@ -863,7 +863,7 @@ function setupHeroIdentityScroll(){
  /* Keep the lockup at its final dimensions; animate only compositor-friendly transforms. */
  gsap.set(brand,{gap:9,transformOrigin:"0% 0%",x:logoOrigin().x,y:logoOrigin().y,scale:openingScale,rotation:0,force3D:true,autoAlpha:1});
  gsap.set(symbol,{width:25,height:25,flex:"0 0 25px",scale:.84,autoAlpha:0,transformOrigin:"50% 50%",filter:"none"});
- gsap.set(word,{fontSize:parseFloat(getComputedStyle(word).fontSize)||11,letterSpacing:".24em",scaleX:0,autoAlpha:0,transformOrigin:"0% 50%",filter:"none",textShadow:"none"});
+ gsap.set(word,{fontSize:parseFloat(getComputedStyle(word).fontSize)||11,letterSpacing:".24em",x:-14,scaleX:1,clipPath:"inset(0 100% 0 0)",autoAlpha:0,transformOrigin:"0% 50%",filter:"none",textShadow:"none"});
  gsap.set([kicker,title,description,number,indexLine,total,renderState,cueReveal,cueExplore],{autoAlpha:0});
  gsap.set(kicker,{y:10});
  gsap.set(titleLines,{yPercent:108,autoAlpha:0,force3D:true});
@@ -878,7 +878,7 @@ function setupHeroIdentityScroll(){
  const intro=gsap.timeline({delay:.2,defaults:{overwrite:"auto"}});
  intro.to(symbol,{scale:1,autoAlpha:1,duration:.95,ease:"power2.out"},0);
  if(path)intro.to(path,{strokeDashoffset:0,duration:1.55,ease:"power2.inOut"},.08);
- intro.to(word,{scaleX:1,autoAlpha:1,duration:1.25,ease:"power3.inOut"},.72);
+ intro.to(word,{x:0,clipPath:"inset(0 0% 0 0)",autoAlpha:1,duration:1.25,ease:"power3.out",clearProps:"clipPath"},.72);
  /* The lockup travels as one layer: no per-frame font-size, width, gap or layout animation. */
  intro.to(brand,{x:0,y:0,scale:1,duration:2.85,ease:"power3.inOut",force3D:true},2.18);
  intro.to([number,indexLine,total],{y:0,autoAlpha:1,duration:.62,stagger:.07,ease:"power3.out"},5.12);
