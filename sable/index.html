@@ -1651,8 +1651,8 @@ document.querySelectorAll(".observation-tab").forEach(button=>button.addEventLis
  tl.to(lockup,{x:dx,y:dy,scale:1,duration:2.15,ease:"power3.inOut"})
    .to(shade,{autoAlpha:0,duration:1.85,ease:"power2.inOut"},"<+.12")
    .fromTo(["#render",".copy",".chapter-index",".scroll-cue","#render-state"],
-    {y:24,clipPath:"inset(0 0 100% 0)"},
-    {y:0,clipPath:"inset(0 0 0% 0)",duration:.78,stagger:.065,ease:"power3.out",clearProps:"clipPath"},
+    {clipPath:"inset(0 0 100% 0)"},
+    {clipPath:"inset(0 0 0% 0)",duration:.78,stagger:.065,ease:"power3.out",clearProps:"clipPath"},
     "<+.32")
    .add(finish);
 })();
