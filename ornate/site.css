@@ -212,3 +212,6 @@
  .bag-toast{bottom:75px;width:max-content;max-width:calc(100% - 28px);text-align:center}
  .customiser-check span{font-size:8px;padding:7px 9px}
 }
+.gallery-copy{flex-wrap:wrap}
+.gallery-copy>.bag-add{flex-basis:100%;justify-content:flex-end;margin-top:0}
+.look-meta .bag-add{display:inline-flex}
