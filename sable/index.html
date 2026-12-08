@@ -29,13 +29,13 @@ body{overflow-x:hidden;overscroll-behavior-x:none;font-family:Manrope,sans-serif
 .sable-symbol{display:block;width:100%;height:100%;overflow:visible}
 .sable-intro{position:fixed;inset:0;z-index:100000;pointer-events:auto;touch-action:none;overflow:hidden}
 .sable-intro-shade{position:absolute;inset:0;background:#090909;opacity:1;will-change:opacity}
-.sable-intro-lockup{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:18px;white-space:nowrap;transform:translate(-50%,-50%);transform-origin:50% 50%;color:#ededed;will-change:transform,opacity}
-.sable-intro-lockup .sable-symbol{width:54px;height:54px;flex:none}
-.sable-intro-lockup span{font:500 clamp(38px,5vw,54px)/1 var(--display);letter-spacing:.24em;margin-right:-.24em}
+.sable-intro-lockup{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:9px;white-space:nowrap;transform:translate(-50%,-50%);transform-origin:50% 50%;color:#ededed;will-change:transform}
+.sable-intro-lockup .sable-symbol{width:25px;height:25px;flex:none}
+.sable-intro-lockup span{display:block;font:500 11px/1 var(--display);letter-spacing:.24em;margin-right:-.24em}
 .sable-intro-pending .brand{opacity:0}
 .sable-intro-pending .sable-intro{visibility:visible}
 .sable-intro.is-finished{visibility:hidden;pointer-events:none}
-@media(max-width:700px){.brand{gap:8px}.brand-symbol{width:22px;height:22px}.sable-intro-lockup{gap:13px}.sable-intro-lockup .sable-symbol{width:43px;height:43px}.sable-intro-lockup span{font-size:clamp(34px,9vw,44px)}}
+@media(max-width:700px){.brand{gap:8px}.brand-symbol{width:22px;height:22px}.sable-intro-lockup{gap:8px}.sable-intro-lockup .sable-symbol{width:22px;height:22px}.sable-intro-lockup span{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.sable-intro-lockup,.sable-intro-shade{will-change:auto}}
 .copy{position:absolute;z-index:6;left:var(--pad);bottom:clamp(68px,10vh,108px);width:min(390px,36vw);pointer-events:none;transform:translate3d(var(--depth-x,0px),var(--depth-y,0px),34px);transform-style:preserve-3d;will-change:transform}
 .kicker{display:flex;align-items:center;gap:10px;margin-bottom:17px;color:#aaa;font:8px var(--mono);letter-spacing:.18em}
@@ -674,11 +674,16 @@ body{--black:#000;--panel:#000;color:#ededed}
 /* SABLE identity: one restrained cursor system across the entire experience. */
 @media (pointer:fine) and (hover:hover){
  html.sable-cursor-enabled,html.sable-cursor-enabled *{cursor:none!important}
- .sable-cursor{position:fixed;left:0;top:0;z-index:99999;width:34px;height:34px;border:1px solid rgba(235,235,231,.72);border-radius:50%;pointer-events:none;opacity:0;transform:translate3d(-50%,-50%,0) scale(.72);mix-blend-mode:difference;transition:width .22s ease,height .22s ease,border-color .22s ease,background .22s ease,opacity .2s ease,transform .2s ease;will-change:transform}
- .sable-cursor::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
- .sable-cursor.is-visible{opacity:1;transform:translate3d(-50%,-50%,0) scale(1)}
- .sable-cursor.is-hover{width:54px;height:54px;border-color:#fff;background:rgba(255,255,255,.08)}
- .sable-cursor.is-down{width:26px;height:26px;background:rgba(255,255,255,.18)}
+ .sable-cursor{position:fixed;left:0;top:0;z-index:99999;width:38px;height:38px;pointer-events:none;opacity:0;mix-blend-mode:difference;will-change:transform;transform:translate3d(-100px,-100px,0)}
+ .sable-cursor.is-visible{opacity:1}
+ .parallax-crosshair-art{display:block;width:100%;height:100%;overflow:visible;animation:parallax-crosshair-turn 8s linear infinite;transform-origin:50% 50%}
+ .parallax-crosshair-ring{fill:none;stroke:rgba(255,255,252,.9);stroke-width:1.15}
+ .parallax-crosshair-slash{fill:none;stroke:rgba(255,255,252,.96);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+ .parallax-crosshair-dot{fill:#fff;opacity:0;transition:opacity .08s linear}
+ .sable-cursor.is-down .parallax-crosshair-dot{opacity:1}
+ .sable-cursor.is-hover{width:54px;height:54px}
+ .sable-cursor.is-hover .parallax-crosshair-ring{stroke:#fff;stroke-width:1.35}
+ @keyframes parallax-crosshair-turn{to{transform:rotate(360deg)}}
 }
 #warp-text .material-study{transform:translate3d(0,var(--sable-image-parallax,0px),0);will-change:transform}
 #warp-text .material-side{transform:translate3d(0,var(--sable-copy-parallax,0px),0);will-change:transform}
@@ -1584,19 +1589,31 @@ document.querySelectorAll(".observation-tab").forEach(button=>button.addEventLis
 })();
 
 
-/* SABLE custom cursor: follows the pointer across every page element. */
-(()=> {
+/* PARALLAX crosshair: direct pointer tracking, no interpolation or RAF lag. */
+(()=>{
  const cursor=document.getElementById("sable-cursor");
  const fine=matchMedia("(pointer:fine) and (hover:hover)").matches;
- const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
  if(!cursor||!fine)return;
  document.documentElement.classList.add("sable-cursor-enabled");
- let x=innerWidth/2,y=innerHeight/2,tx=x,ty=y,raf=0;
- const draw=()=>{raf=0;const ease=reduced?1:.34;x+=(tx-x)*ease;y+=(ty-y)*ease;cursor.style.transform="translate3d("+x+"px,"+y+"px,0) translate(-50%,-50%)";if(Math.abs(tx-x)>.1||Math.abs(ty-y)>.1)raf=requestAnimationFrame(draw)};
- const move=e=>{tx=e.clientX;ty=e.clientY;cursor.classList.add("is-visible");if(!raf)raf=requestAnimationFrame(draw)};
- const hide=()=>cursor.classList.remove("is-visible"),down=()=>cursor.classList.add("is-down"),up=()=>cursor.classList.remove("is-down");
- const over=e=>{const t=e.target instanceof Element?e.target.closest("a,button,[role=button],input,textarea,select,label,.material-study,#portal-canvas,.study-card,.observation-tab,.compare-button,.theme-toggle"):null;cursor.classList.toggle("is-hover",!!t)};
- window.addEventListener("pointermove",move,{passive:true});window.addEventListener("pointerover",over,{passive:true});window.addEventListener("pointerdown",down,{passive:true});window.addEventListener("pointerup",up,{passive:true});window.addEventListener("blur",hide);document.addEventListener("mouseleave",hide);document.addEventListener("visibilitychange",()=>{if(document.hidden)hide()});
+ const move=e=>{
+  cursor.style.transform="translate3d("+e.clientX+"px,"+e.clientY+"px,0) translate(-50%,-50%)";
+  cursor.classList.add("is-visible");
+ };
+ const hide=()=>cursor.classList.remove("is-visible");
+ const down=()=>cursor.classList.add("is-down");
+ const up=()=>cursor.classList.remove("is-down");
+ const over=e=>{
+  const target=e.target instanceof Element?e.target.closest("a,button,[role=button],input,textarea,select,label,.material-study,#portal-canvas,.study-card,.observation-tab,.compare-button,.theme-toggle"):null;
+  cursor.classList.toggle("is-hover",!!target);
+ };
+ window.addEventListener("pointermove",move,{passive:true});
+ window.addEventListener("pointerover",over,{passive:true});
+ window.addEventListener("pointerdown",down,{passive:true});
+ window.addEventListener("pointerup",up,{passive:true});
+ window.addEventListener("pointercancel",up,{passive:true});
+ window.addEventListener("blur",hide);
+ document.addEventListener("mouseleave",hide);
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)hide()});
 })();
  
 /* SABLE warp parallax: restrained depth tied to scroll, not autonomous motion. */
@@ -1606,7 +1623,7 @@ document.querySelectorAll(".observation-tab").forEach(button=>button.addEventLis
  const request=()=>{if(!raf)raf=requestAnimationFrame(update)};window.addEventListener("scroll",request,{passive:true});window.addEventListener("resize",request,{passive:true});update();
 })();
 
-/* SABLE 2D wordmark handoff: scale, travel, then a restrained spring settle. */
+/* SABLE identity handoff: one uninterrupted 2D journey into the exact header lockup. */
 (()=>{
  const overlay=document.getElementById("sable-intro");
  const lockup=overlay?.querySelector(".sable-intro-lockup");
@@ -1625,25 +1642,21 @@ document.querySelectorAll(".observation-tab").forEach(button=>button.addEventLis
   window.sableLenis?.start();
  };
  gsap.set(brand,{autoAlpha:0});
- gsap.set(lockup,{x:0,y:0,scale:1,rotation:0,force3D:false,transformOrigin:"50% 50%"});
- if(reduced){
-  gsap.to(shade,{autoAlpha:0,duration:.2,ease:"power1.out",onComplete:finish});
-  return;
- }
+ gsap.set(lockup,{x:0,y:0,scale:reduced?1:4.4,rotation:0,force3D:false,transformOrigin:"50% 50%"});
+ if(reduced){finish();return;}
  const from=lockup.getBoundingClientRect(),to=brand.getBoundingClientRect();
  const dx=to.left+to.width/2-(from.left+from.width/2);
  const dy=to.top+to.height/2-(from.top+from.height/2);
- const scale=Math.min(to.width/from.width,to.height/from.height);
  const tl=gsap.timeline({defaults:{overwrite:"auto",force3D:false}});
- tl.to(lockup,{x:dx*.985,y:dy*.985,scale:scale*1.035,rotation:.35,duration:1.42,ease:"power3.inOut"})
-   .to(lockup,{x:dx,y:dy,scale,rotation:0,duration:.48,ease:"back.out(1.55)"},"<+.02")
-   .to(shade,{autoAlpha:0,duration:1.52,ease:"power2.inOut"},.18)
-   .fromTo(["#render",".copy",".chapter-index",".scroll-cue","#render-state"],{autoAlpha:0,y:10},{autoAlpha:1,y:0,duration:.62,stagger:.06,ease:"power2.out"},.78)
-   .to(lockup,{autoAlpha:0,duration:.14,ease:"power1.out"},">-.06")
-   .to(brand,{autoAlpha:1,duration:.2,ease:"power1.out"},"<")
+ tl.to(lockup,{x:dx,y:dy,scale:1,duration:2.15,ease:"power3.inOut"})
+   .to(shade,{autoAlpha:0,duration:1.85,ease:"power2.inOut"},"<+.12")
+   .fromTo(["#render",".copy",".chapter-index",".scroll-cue","#render-state"],
+    {y:24,clipPath:"inset(0 0 100% 0)"},
+    {y:0,clipPath:"inset(0 0 0% 0)",duration:.78,stagger:.065,ease:"power3.out",clearProps:"clipPath"},
+    "<+.32")
    .add(finish);
 })();
 </script>
-<div class="sable-cursor" id="sable-cursor" aria-hidden="true"></div>
+<div class="sable-cursor" id="sable-cursor" aria-hidden="true"><svg class="parallax-crosshair-art" viewBox="0 0 64 64"><circle class="parallax-crosshair-ring" cx="32" cy="32" r="20.5"/><path class="parallax-crosshair-slash" d="M10.5 13.5l8.5 8.5 M53.5 13.5L45 22 M10.5 50.5l8.5-8.5 M53.5 50.5L45 42"/><circle class="parallax-crosshair-dot" cx="32" cy="32" r="2.2"/></svg></div>
 </body>
 </html>
