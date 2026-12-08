@@ -509,6 +509,16 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
 @media(max-width:700px){#gallery-intro-particles{left:-18%;top:-82%;width:136%;height:264%}}
 @media(prefers-reduced-motion:reduce){#gallery-intro-title.is-particle-ready{color:inherit!important;-webkit-text-fill-color:currentColor}#gallery-intro-particles{display:none}}
 </style>
+<style id="sable-mobile-landscape">
+@media (max-width:900px) and (orientation:landscape) and (max-height:520px){
+ .portal-stage,.gallery-finale{height:100svh;height:100dvh;min-height:100svh;min-height:100dvh}
+ .gallery-finale-copy{bottom:clamp(48px,10vh,76px);max-width:min(560px,72vw)}
+ .gallery-finale-copy h2{font-size:clamp(42px,8vw,78px);margin:12px 0 10px}
+ .gallery-finale-copy p{font-size:10px;line-height:1.55;max-width:42ch}
+ .gallery-caption{bottom:clamp(42px,8vh,64px)}
+ .gallery-top,.gallery-bottom{font-size:6px}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#portal">Skip to the photographic exhibition</a>
@@ -857,7 +867,7 @@ function coverTexture(texture){
 }
 function resize(){
  if(!renderer)return;
- const w=innerWidth,h=innerHeight,aspect=w/h;
+ const w=Math.max(1,experience.clientWidth),h=Math.max(1,experience.clientHeight),aspect=w/h;
  camera.aspect=aspect;
  camera.position.z=mobile?8.0:7.35;
  camera.fov=mobile?43:39;
@@ -1021,6 +1031,8 @@ window.addEventListener("resize",()=>{resize();scheduleScrollUpdate()},{passive:
 const reelObserver=new IntersectionObserver(entries=>{reelVisible=entries[0].isIntersecting;syncReelLoop();if(reelVisible)scheduleScrollUpdate()},{threshold:0});
 reelObserver.observe(experience);
 document.addEventListener("visibilitychange",syncReelLoop);
+canvas.addEventListener("webglcontextlost",event=>{event.preventDefault();if(reelRaf){cancelAnimationFrame(reelRaf);reelRaf=0;}$("#render-state").textContent="RENDERER RECOVERING";},{passive:false});
+canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.display="none";$("#load-error").classList.remove("show");resize();updateScroll();syncReelLoop();},{passive:true});
  init();
  /* SABLE — the black runway, continuous camera path and staged afterword. */
 (()=>{
@@ -1477,6 +1489,8 @@ document.addEventListener("visibilitychange",syncReelLoop);
  canvas.addEventListener("pointerdown",event=>{pointerDown=true;downX=event.clientX;downY=event.clientY;},{passive:true});
  canvas.addEventListener("pointerup",event=>{if(!pointerDown)return;pointerDown=false;if(Math.hypot(event.clientX-downX,event.clientY-downY)>9)return;pickArtwork(event);},{passive:true});
  canvas.addEventListener("pointercancel",()=>{pointerDown=false;},{passive:true});
+ canvas.addEventListener("webglcontextlost",event=>{event.preventDefault();stop();stage.classList.add("gallery-webgl-lost");},{passive:false});
+ canvas.addEventListener("webglcontextrestored",()=>{stage.classList.remove("gallery-webgl-lost");resize();if(visible){if(reduced)render(0);else start();}},{passive:true});
  canvas.addEventListener("keydown",event=>{
   if(event.key!=="Enter"&&event.key!==" ")return;
   event.preventDefault();
@@ -1670,6 +1684,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
    material=new T.ShaderMaterial({uniforms:{uTime:{value:0},uReveal:{value:0},uPixelRatio:{value:renderer.getPixelRatio()},uAspect:{value:1},uBrush:{value:Array.from({length:4},()=>new T.Vector4())}},vertexShader,fragmentShader,transparent:true,depthWrite:false,depthTest:true,blending:T.AdditiveBlending});
    points=new T.Points(new T.BufferGeometry(),material);points.frustumCulled=false;scene.add(points);resize();
    stage.addEventListener("pointermove",addBrush,{passive:true});stage.addEventListener("pointerdown",addBrush,{passive:true});stage.addEventListener("pointerleave",()=>{lastPointer=null;pointerX=pointerY=0;pointerActive=false;start()},{passive:true});
+   stage.addEventListener("pointercancel",()=>{lastPointer=null;pointerActive=false;},{passive:true});
    canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();stop();stage.classList.add("ending-webgl-lost")},{passive:false});canvas.addEventListener("webglcontextrestored",()=>{stage.classList.remove("ending-webgl-lost");resize();if(visible)start()});
    window.addEventListener("resize",resize,{passive:true});const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible){if(reduced)render();else start()}else stop()},{threshold:.01});observer.observe(stage);
    document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(visible){if(reduced)render();else start()}});
@@ -1770,6 +1785,8 @@ document.addEventListener("visibilitychange",syncReelLoop);
    studyRenderer=new THREE.WebGLRenderer({canvas:materialCanvas,alpha:false,antialias:!isCoarse,powerPreference:"low-power"});
    studyRenderer.outputColorSpace=THREE.SRGBColorSpace;
    studyRenderer.setClearColor(0x171918,1);
+   materialCanvas.addEventListener("webglcontextlost",event=>{event.preventDefault();stop();host.classList.add("material-webgl-lost");},{passive:false});
+   materialCanvas.addEventListener("webglcontextrestored",()=>{host.classList.remove("material-webgl-lost");resize();if(visible){if(reduced)render(0);else if(impulse>.012)start();}},{passive:true});
    studyScene=new THREE.Scene();
    studyCamera=new THREE.OrthographicCamera(-1,1,1,-1,.1,10);studyCamera.position.z=2;
    studyMaterial=new THREE.ShaderMaterial({uniforms:{uMap:{value:null},uPointer:{value:pointer},uAspect:{value:1.62},uVelocity:{value:velocity},uImpulse:{value:0},uActive:{value:0},uWarpStrength:{value:.75},uTime:{value:0}},vertexShader:vertex,fragmentShader:fragment});
@@ -1818,6 +1835,27 @@ document.addEventListener("visibilitychange",syncReelLoop);
 })();
 
 
+
+/* Mobile viewport and container-resize coordination. Coalesce browser UI/orientation changes into one renderer refresh. */
+(()=>{
+ let resizeRaf=0;
+ const refresh=()=>{
+  if(resizeRaf)return;
+  resizeRaf=requestAnimationFrame(()=>{
+   resizeRaf=0;
+   window.dispatchEvent(new Event("resize"));
+  });
+ };
+ const targets=["#experience","#material-study","#portal-stage",".gallery-ending-stage","#gallery-intro-title"]
+  .map(selector=>document.querySelector(selector)).filter(Boolean);
+ if("ResizeObserver" in window){
+  const observer=new ResizeObserver(refresh);
+  targets.forEach(target=>observer.observe(target));
+ }
+ window.visualViewport?.addEventListener("resize",refresh,{passive:true});
+ window.addEventListener("orientationchange",refresh,{passive:true});
+ window.addEventListener("pageshow",refresh,{passive:true});
+})();
 
 /* Native tap highlight is suppressed on the warp artwork; the warp itself reacts on pointerdown. */
 </script>
