@@ -825,7 +825,7 @@ function setChapter(index){
  const hero=$("#experience"),brand=hero?.querySelector(".brand");
  if(!hero||!brand)return;
  let alreadyPlayed=false;
- try{alreadyPlayed=sessionStorage.getItem("sable-logo-intro-v4-played")==="1";}catch(_){}
+ try{alreadyPlayed=sessionStorage.getItem("sable-logo-intro-v5-played")==="1";}catch(_){}
  if(reducedMotion||alreadyPlayed){
   hero.classList.remove("hero-intro-pending");
   return;
@@ -849,14 +849,14 @@ function setChapter(index){
  gsap.set(brand,{transformOrigin:"0 0",x,y,scale,autoAlpha:0,force3D:true,willChange:"transform,opacity"});
  gsap.set(word,{transformOrigin:"left center",scaleX:.72,y:2,filter:"blur(7px)",autoAlpha:0,force3D:true,willChange:"transform,opacity,filter",textShadow:"0 0 0 rgba(235,242,255,0)"});
  gsap.set(imagery,{transformPerspective:1400,transformOrigin:"50% 50%",rotationY:-68,x:-54,scale:.94,filter:"blur(9px)",autoAlpha:0,force3D:true,willChange:"transform,opacity,filter"});
- gsap.set(reveal,{y:9,autoAlpha:0,force3D:true,willChange:"transform,opacity"});
+ gsap.set(reveal,{autoAlpha:0,willChange:"opacity"});
  const intro=gsap.timeline({
   defaults:{overwrite:"auto"},
   onComplete:()=>{
    gsap.set(brand,{x:0,y:0,scale:1,autoAlpha:1,clearProps:"transform,opacity,visibility,willChange"});
    gsap.set(word,{scaleX:1,y:0,filter:"none",autoAlpha:1,clearProps:"transform,opacity,visibility,willChange"});
    gsap.set(imagery,{rotationY:0,x:0,scale:1,filter:"none",autoAlpha:1,clearProps:"transform,opacity,visibility,willChange"});
-   gsap.set(reveal,{y:0,autoAlpha:1,clearProps:"transform,opacity,visibility,willChange"});
+   gsap.set(reveal,{autoAlpha:1,clearProps:"opacity,visibility,willChange"});
   }
  });
  try{sessionStorage.setItem("sable-logo-intro-v4-played","1");}catch(_){}
@@ -871,7 +871,7 @@ function setChapter(index){
   syncReelLoop();
  }},"logo-cornered+=.16");
  // Typography uses a clean opacity fade, not the image's 3D roll.
- intro.to(reveal,{autoAlpha:1,y:0,duration:1.2,ease:"power2.out",stagger:.12},"logo-cornered+=.34");
+ intro.to(reveal,{autoAlpha:1,duration:1.2,ease:"power2.out",stagger:.12},"logo-cornered+=.34");
 })();
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function updateScroll(){
