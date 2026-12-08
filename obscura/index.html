@@ -546,6 +546,20 @@ body{--black:#000;--panel:#000;color:#ededed}
  .material-hint{margin-top:18px}
 }
 </style>
+<style>
+/* Final portrait refinements and visible, depth-layered ending typography. */
+#warp-text{padding:clamp(28px,5vh,58px) 20px clamp(58px,8vh,92px)!important}
+#warp-text .material-study{width:min(100%,480px)!important;height:auto!important;aspect-ratio:480/821!important;margin:0 auto!important;overflow:hidden;perspective:1100px;transform-style:preserve-3d}
+#material-canvas{z-index:2;transform-style:preserve-3d}
+#warp-text .material-fallback{background-size:100% 100%;filter:none}
+.gallery-ending-stage{perspective:1500px;transform-style:preserve-3d}
+.gallery-ending-side{opacity:1!important;transform-style:preserve-3d;backface-visibility:visible;will-change:transform,opacity}
+.gallery-ending-side>span,.gallery-ending-side>h2{position:relative;transform-style:preserve-3d;backface-visibility:visible;will-change:transform,opacity}
+.gallery-ending-side>span{transform:translate3d(0,0,42px)}
+.gallery-ending-side h2{font-weight:800;font-size:clamp(40px,4.7vw,70px);line-height:.82;letter-spacing:-.095em;transform:translate3d(0,0,78px) rotateY(2deg);text-shadow:0 1px 0 rgba(255,255,255,.2),0 10px 26px rgba(0,0,0,.9),0 24px 54px rgba(0,0,0,.62)}
+.gallery-ending-right h2{transform:translate3d(0,0,94px) rotateY(-2deg)}
+@media(max-width:700px){.gallery-ending-side>span{transform:translate3d(0,0,24px)}.gallery-ending-side h2{font-size:clamp(19px,5.2vw,27px);transform:translate3d(0,0,48px) rotateY(1deg)}.gallery-ending-right h2{transform:translate3d(0,0,56px) rotateY(-1deg)}}
+</style>
 </head>
 <body>
 <section id="reel-track" aria-label="OBSCURA interactive visual field guide">
@@ -596,10 +610,10 @@ body{--black:#000;--panel:#000;color:#ededed}
  <section class="gallery-ending" id="gallery-ending" aria-label="The closing sequence">
   <div class="gallery-ending-stage">
    <div class="gallery-ending-side gallery-ending-left" id="gallery-ending-left">
-    <span>BEYOND THE FRAME</span><h2>EVERYTHING<br>FALLS AWAY.</h2>
+    <span>THE MOMENT BEFORE</span><h2>WHEN EVERYTHING<br>FALLS APART.</h2>
    </div>
       <div class="gallery-ending-side gallery-ending-right" id="gallery-ending-right">
-    <span>AT THE END</span><h2>ONLY NOTHING<br>REMAINS.</h2>
+    <span>WHAT IS LEFT</span><h2>REMAINS.</h2>
    </div>
    <canvas id="ending-particle-canvas" aria-label="NOTHING, formed from interactive GPU-rendered particles in a three-dimensional field"></canvas>
    <div class="gallery-ending-meta">
@@ -1454,26 +1468,3 @@ document.querySelectorAll(".observation-tab").forEach(button=>button.addEventLis
 </script>
 </body>
 </html>
-/* Keep the entering copy in the same 3D scene as the particle word. */
-.gallery-ending-stage{perspective:1500px;transform-style:preserve-3d}
-.gallery-ending-side{opacity:1!important;transform-style:preserve-3d;backface-visibility:visible}
-.gallery-ending-side>span,.gallery-ending-side>h2{position:relative;transform-style:preserve-3d;backface-visibility:visible;will-change:transform,opacity}
-.gallery-ending-side>span{transform:translate3d(0,0,34px)}
-.gallery-ending-side h2{font-weight:700;transform:translate3d(0,0,76px) rotateY(2deg);text-shadow:0 1px 0 rgba(255,255,255,.2),0 10px 26px rgba(0,0,0,.88),0 24px 54px rgba(0,0,0,.58)}
-.gallery-ending-right h2{transform:translate3d(0,0,92px) rotateY(-2deg)}
-@media(max-width:700px){.gallery-ending-side>span{transform:translate3d(0,0,22px)}.gallery-ending-side h2{transform:translate3d(0,0,42px) rotateY(1deg)}.gallery-ending-right h2{transform:translate3d(0,0,50px) rotateY(-1deg)}}
-
-<style>
-/* Final refinements: one clean liquid portrait, shared image/type refraction and true 3D ending copy. */
-#warp-text{padding:clamp(28px,5vh,58px) 20px clamp(58px,8vh,92px)!important}
-#warp-text .material-study{width:min(100%,480px)!important;height:auto!important;aspect-ratio:480/821!important;margin:0 auto!important;overflow:hidden;perspective:1100px;transform-style:preserve-3d}
-#material-canvas{z-index:2;transform-style:preserve-3d}
-#warp-text .material-fallback{background-size:100% 100%;filter:none}
-.gallery-ending-stage{perspective:1500px;transform-style:preserve-3d}
-.gallery-ending-side{transform-style:preserve-3d;backface-visibility:visible;will-change:transform,opacity}
-.gallery-ending-side>span,.gallery-ending-side>h2{position:relative;transform-style:preserve-3d;backface-visibility:visible;will-change:transform,opacity}
-.gallery-ending-side>span{transform:translate3d(0,0,42px)}
-.gallery-ending-side h2{font-weight:800;font-size:clamp(40px,4.7vw,70px);line-height:.82;letter-spacing:-.095em;transform:translate3d(0,0,78px) rotateY(2deg);text-shadow:0 1px 0 rgba(255,255,255,.2),0 10px 26px rgba(0,0,0,.9),0 24px 54px rgba(0,0,0,.62)}
-.gallery-ending-right h2{transform:translate3d(0,0,94px) rotateY(-2deg)}
-@media(max-width:700px){.gallery-ending-side>span{transform:translate3d(0,0,24px)}.gallery-ending-side h2{font-size:clamp(19px,5.2vw,27px);transform:translate3d(0,0,48px) rotateY(1deg)}.gallery-ending-right h2{transform:translate3d(0,0,56px) rotateY(-1deg)}}
-</style>
