@@ -887,21 +887,39 @@ function setChapter(index){
  }
  $("#chapter-number").textContent=String(index+1).padStart(2,"0");
 }
-/* Slow, type-led hero entrance: the headline is the transition, not a fading overlay. */
+/* Hero-only identity handoff: the SABLE mark contracts into its corner position,
+   then the headline takes over. The mark is not animated outside #experience. */
 (()=>{
+ const hero=$("#experience"),brand=hero?.querySelector(".brand");
+ if(!hero||!brand)return;
  if(reducedMotion)return;
  const titleLines=gsap.utils.toArray("#chapter-title .hero-title-line > span");
  const kicker=$("#kicker"),description=$("#chapter-description");
+ const placeLogo=()=>{
+  const heroRect=hero.getBoundingClientRect();
+  const logoRect=brand.getBoundingClientRect();
+  const x=heroRect.left+heroRect.width*.5-(logoRect.left+logoRect.width*.5);
+  const y=heroRect.top+heroRect.height*.5-(logoRect.top+logoRect.height*.5);
+  gsap.set(brand,{x,y,scale:3.65,transformOrigin:"center center",force3D:true});
+ };
+ placeLogo();
  gsap.set(titleLines,{yPercent:112});
  gsap.set([kicker,description],{y:14});
  ScrollTrigger.create({
-  trigger:"#experience",start:"top 86%",once:true,
+  trigger:hero,start:"top 86%",once:true,invalidateOnRefresh:true,
   onEnter:()=>{
+   placeLogo();
    const tl=gsap.timeline({defaults:{overwrite:"auto"}});
-   tl.to(titleLines,{yPercent:0,duration:1.42,stagger:.16,ease:"power3.out"})
-     .to(kicker,{y:0,duration:.78,ease:"power2.out"},.18)
-     .to(description,{y:0,duration:.9,ease:"power2.out"},.38);
+   tl.to(brand,{x:0,y:0,scale:1,duration:1.65,ease:"power3.inOut",force3D:true})
+     .to(titleLines,{yPercent:0,duration:1.35,stagger:.15,ease:"power3.out"},">+.12")
+     .to(kicker,{y:0,duration:.78,ease:"power2.out"},">-.72")
+     .to(description,{y:0,duration:.9,ease:"power2.out"},"<+.12");
   }
+ });
+ window.addEventListener("resize",()=>{
+  if(!ScrollTrigger.isInViewport(hero))return;
+  if(gsap.isTweening(brand))return;
+  gsap.set(brand,{clearProps:"transform"});
  });
 })();
 
