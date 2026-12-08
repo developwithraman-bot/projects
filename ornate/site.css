@@ -311,3 +311,19 @@ p{font-size:15px;line-height:1.78}
 }
 
 /* A manually draggable rail only pauses while a visitor is actually using it. */
+
+.order-flow{padding:42px 0;background:#e9e3d9;border-block:1px solid rgba(37,35,31,.08)}
+.order-flow-grid{display:grid;grid-template-columns:1.1fr repeat(3,1fr);gap:28px;align-items:start}
+.order-flow-intro h2{margin:8px 0 0;font:400 clamp(29px,3vw,42px)/1.02 var(--serif);letter-spacing:-.025em}
+.order-flow-grid article{position:relative;padding-left:18px;border-left:1px solid rgba(37,35,31,.2)}
+.order-flow-grid article>span{color:var(--accent-dark);font-size:10px;letter-spacing:.16em}
+.order-flow-grid article h3{margin:10px 0 6px;font:400 23px/1.1 var(--serif)}
+.order-flow-grid article p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+@media(max-width:760px){
+ .order-flow{padding:32px 0}
+ .order-flow-grid{grid-template-columns:1fr;gap:20px}
+ .order-flow-intro h2 br{display:none}
+ .order-flow-grid article{padding:0 0 0 15px}
+ .order-flow-grid article h3{font-size:21px}
+ .order-flow-grid article p{font-size:12px}
+}
