@@ -40,14 +40,15 @@
     revealTargets.forEach(node => node.classList.add("is-in"));
   }
 
-  // Interaction-aware infinite look rail: pauses for hover, touch, focus, drag and manual control.
+  // Interaction-aware infinite look rail: stops on engagement and sleeps its frame loop while paused.
   $("[data-rail]").forEach(rail => {
     const progress = $("[data-rail-progress]", rail.parentElement);
     const toggle = $("[data-rail-toggle]", rail.parentElement);
     const auto = rail.hasAttribute("data-auto-rail") && !reducedMotion;
     const firstTrack = $(".rail-track", rail);
-    let loopWidth = 0, previousTime = 0, paused = !auto;
+    let loopWidth = 0, previousTime = 0, paused = !auto, frame = 0;
     let over = false, focused = false, touchActive = false, manualPause = false, resumeTimer = 0;
+
     if (auto && firstTrack) {
       const clone = firstTrack.cloneNode(true);
       clone.setAttribute("aria-hidden", "true");
@@ -55,6 +56,14 @@
       clone.querySelectorAll("a,button,input,select,textarea,[tabindex]").forEach(node => node.setAttribute("tabindex", "-1"));
       rail.appendChild(clone);
     }
+
+    const updateProgress = () => {
+      if (progress) {
+        const ratio = loopWidth > 0 ? (rail.scrollLeft % loopWidth) / loopWidth : 0;
+        progress.style.transform = "scaleX(" + Math.max(0, Math.min(1, ratio)) + ")";
+      }
+    };
+
     const measure = () => {
       if (firstTrack) {
         const style = getComputedStyle(rail);
@@ -63,9 +72,21 @@
       }
       updateProgress();
     };
-    const updateProgress = () => {
-      if (progress) progress.style.transform = "scaleX(" + (loopWidth > 0 ? (rail.scrollLeft % loopWidth) / loopWidth : 0) + ")";
+
+    const tick = time => {
+      frame = 0;
+      if (paused || !auto) return;
+      if (!previousTime) previousTime = time;
+      const elapsed = Math.min(48, time - previousTime);
+      previousTime = time;
+      if (loopWidth > 0) {
+        rail.scrollLeft += elapsed * 0.018;
+        if (rail.scrollLeft >= loopWidth) rail.scrollLeft -= loopWidth;
+      }
+      updateProgress();
+      frame = window.requestAnimationFrame(tick);
     };
+
     const setPaused = value => {
       paused = Boolean(value) || !auto || manualPause || over || focused || touchActive || document.hidden;
       rail.classList.toggle("is-paused", paused);
@@ -73,37 +94,81 @@
         toggle.textContent = manualPause ? "Play auto-scroll" : "Pause motion";
         toggle.setAttribute("aria-pressed", String(manualPause));
       }
+      if (paused) {
+        if (frame) window.cancelAnimationFrame(frame);
+        frame = 0;
+        previousTime = 0;
+      } else if (!frame) {
+        previousTime = 0;
+        frame = window.requestAnimationFrame(tick);
+      }
     };
+
     const queueResume = delay => {
       window.clearTimeout(resumeTimer);
       resumeTimer = window.setTimeout(() => setPaused(false), delay || 1600);
     };
-    const tick = time => {
-      if (!previousTime) previousTime = time;
-      const elapsed = Math.min(48, time - previousTime);
-      previousTime = time;
-      if (!paused && loopWidth > 0) {
-        rail.scrollLeft += elapsed * 0.018;
-        if (rail.scrollLeft >= loopWidth) rail.scrollLeft -= loopWidth;
-      }
-      updateProgress();
-      window.requestAnimationFrame(tick);
-    };
+
     rail.addEventListener("scroll", updateProgress, { passive: true });
-    rail.addEventListener("pointerenter", () => { over = true; setPaused(true); });
-    rail.addEventListener("pointerleave", () => { over = false; if (!focused && !touchActive) queueResume(500); });
-    rail.addEventListener("pointerdown", () => { touchActive = true; setPaused(true); });
-    window.addEventListener("pointerup", () => { if (touchActive) { touchActive = false; if (!over && !focused) queueResume(1700); } });
-    rail.addEventListener("touchstart", () => { touchActive = true; setPaused(true); }, { passive: true });
-    rail.addEventListener("touchend", () => { touchActive = false; if (!over && !focused) queueResume(1900); }, { passive: true });
-    rail.addEventListener("wheel", () => { setPaused(true); if (!over && !focused) queueResume(1900); }, { passive: true });
-    rail.addEventListener("focusin", () => { focused = true; setPaused(true); });
-    rail.addEventListener("focusout", event => { if (!rail.contains(event.relatedTarget)) { focused = false; if (!over && !touchActive) queueResume(1100); } });
-    if (toggle) toggle.addEventListener("click", () => { manualPause = !manualPause; setPaused(manualPause); });
+    rail.addEventListener("pointerenter", event => {
+      if (event.pointerType === "touch") return;
+      over = true;
+      setPaused(true);
+    });
+    rail.addEventListener("pointerleave", event => {
+      if (event.pointerType === "touch") return;
+      over = false;
+      if (!focused && !touchActive) queueResume(500);
+    });
+    rail.addEventListener("pointerdown", event => {
+      if (event.pointerType === "touch") return;
+      touchActive = true;
+      setPaused(true);
+    });
+    window.addEventListener("pointerup", event => {
+      if (event.pointerType === "touch") return;
+      if (touchActive) {
+        touchActive = false;
+        if (!over && !focused) queueResume(1700);
+      }
+    });
+    rail.addEventListener("touchstart", () => {
+      touchActive = true;
+      setPaused(true);
+    }, { passive: true });
+    rail.addEventListener("touchend", () => {
+      touchActive = false;
+      if (!over && !focused) queueResume(1900);
+    }, { passive: true });
+    rail.addEventListener("wheel", () => {
+      setPaused(true);
+      if (!over && !focused) queueResume(1900);
+    }, { passive: true });
+    rail.addEventListener("focusin", () => {
+      focused = true;
+      setPaused(true);
+    });
+    rail.addEventListener("focusout", event => {
+      if (!rail.contains(event.relatedTarget)) {
+        focused = false;
+        if (!over && !touchActive) queueResume(1100);
+      }
+    });
+    if (toggle) {
+      toggle.addEventListener("click", () => {
+        manualPause = !manualPause;
+        if (!manualPause) {
+          over = false;
+          focused = false;
+          touchActive = false;
+        }
+        setPaused(manualPause);
+      });
+    }
     document.addEventListener("visibilitychange", () => setPaused(document.hidden));
     window.addEventListener("resize", measure, { passive: true });
     measure();
-    if (auto) window.requestAnimationFrame(tick);
+    if (auto) setPaused(false);
     if (reducedMotion && toggle) toggle.hidden = true;
   });
 
