@@ -1,0 +1,28 @@
+"use strict";
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const path=require("node:path");
+const root=path.resolve(__dirname,"..");
+const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
+const worker=fs.readFileSync(path.join(root,"worker.js"),"utf8");
+const match=worker.match(/^const HTML = ("(?:\\.|[^"\\])*");/);
+assert.ok(match,"Worker must embed its page");
+assert.equal(JSON.parse(match[1]),html,"Worker HTML must exactly match canonical index.html");
+const scripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+const module=scripts.find(x=>/\btype=["']module["']/i.test(x[1]));
+assert.ok(module,"Three.js module must exist");
+const temp=path.join(require("node:os").tmpdir(),"vortex-check-"+process.pid+".mjs");
+try{fs.writeFileSync(temp,module[2]);const {spawnSync}=require("node:child_process");const result=spawnSync(process.execPath,["--check",temp],{encoding:"utf8"});assert.equal(result.status,0,result.stderr+result.stdout)}finally{try{fs.unlinkSync(temp)}catch{}}
+assert.match(html,/<title>VORTEX — A Chromatic Field Guide<\/title>/);
+assert.match(html,/id="vortex-theme-toggle"/);
+assert.match(html,/data-theme="light"/);
+assert.match(html,/vortex-theme-change/);
+assert.match(html,/localStorage\.setItem\("vortex-theme"/);
+assert.match(html,/vortexAccents=\["#79d9ef","#b18cff","#ff987e","#f4c96b"\]/);
+assert.match(html,/\[\.34,\.82,1\]/);
+assert.match(worker,/const MEDIA = \{/);
+assert.match(worker,/vortex\/media\/never-still-portrait\.png/);
+assert.match(worker,/"service":"vortex"/);
+assert.doesNotMatch(html,/SABLE|sable/);
+assert.equal((html.match(/\bid="/g)||[]).length,new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1])).size,"HTML IDs must be unique");
+console.log("VORTEX source, theme system, worker parity and module syntax passed.");
