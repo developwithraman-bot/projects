@@ -5,6 +5,10 @@ import { dirname, join } from "node:path";
 const root = dirname(fileURLToPath(import.meta.url));
 const html = await readFile(join(root, "index.html"), "utf8");
 
+const inlineScripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+if (inlineScripts.length === 0) throw new Error("No inline application script was found.");
+for (const [, script] of inlineScripts) new Function(script);
+
 const redirects = {
   "/our-portfolio": "/work",
   "/portfolio": "/work",
