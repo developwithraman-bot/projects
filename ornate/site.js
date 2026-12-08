@@ -80,7 +80,7 @@
       const elapsed = Math.min(48, time - previousTime);
       previousTime = time;
       if (loopWidth > 0) {
-        rail.scrollLeft += elapsed * 0.018;
+        rail.scrollLeft += elapsed * 0.043;
         if (rail.scrollLeft >= loopWidth) rail.scrollLeft -= loopWidth;
       }
       updateProgress();
@@ -167,6 +167,7 @@
     }
     document.addEventListener("visibilitychange", () => setPaused(document.hidden));
     window.addEventListener("resize", measure, { passive: true });
+    document.addEventListener("ornate-rail-refresh", measure);
     measure();
     if (auto) setPaused(false);
     if (reducedMotion && toggle) toggle.hidden = true;
@@ -265,7 +266,7 @@
     let activeFilter = "all";
     const applyFilters = () => {
       const term = (search?.value || "").trim().toLowerCase();
-      cards.forEach(card => {
+      allCards.forEach(card => {
         const category = card.getAttribute("data-category") || "";
         const haystack = (card.textContent + " " + category).toLowerCase();
         const show = (activeFilter === "all" || category.split(" ").includes(activeFilter)) && haystack.includes(term);
@@ -273,6 +274,7 @@
       });
       const count = $("[data-look-count]");
       if (count) count.textContent = cards.filter(card => !card.hidden).length.toString().padStart(2, "0") + " looks";
+      document.dispatchEvent(new CustomEvent("ornate-rail-refresh"));
     };
     filterButtons.forEach(button => button.addEventListener("click", () => {
       activeFilter = button.getAttribute("data-filter");
@@ -321,6 +323,65 @@
   // Prefill the custom garment brief when a customer arrives from a selected look.
   const customForm = $("#customOrderForm");
   if (customForm) {
+    const wizardSteps = $("[data-wizard-step]", customForm).length
+      ? $("[data-wizard-step]", customForm)
+      : $(".customiser-step", customForm);
+    const wizardNames = ["The piece", "Size & fit", "Fabric & finish", "Date & delivery", "Your details"];
+    let activeWizardStep = 0;
+    const wizardHeader = document.createElement("div");
+    wizardHeader.className = "customiser-wizard";
+    wizardHeader.setAttribute("aria-label", "Custom order progress");
+    wizardHeader.innerHTML = '<div class="wizard-heading"><span data-wizard-counter>01 / 05</span><strong data-wizard-name>The piece</strong></div><div class="wizard-track" aria-hidden="true"><span data-wizard-progress></span></div><div class="wizard-caption">You can go back and change any answer.</div>';
+    customForm.insertBefore(wizardHeader, customForm.firstChild);
+    const wizardCounter = $("[data-wizard-counter]", wizardHeader);
+    const wizardName = $("[data-wizard-name]", wizardHeader);
+    const wizardProgress = $("[data-wizard-progress]", wizardHeader);
+    const submitRow = $(".customiser-submit", customForm);
+    wizardSteps.forEach((step, index) => {
+      step.dataset.wizardStep = String(index);
+      step.hidden = index !== 0;
+      const controls = document.createElement("div");
+      controls.className = "wizard-controls";
+      if (index > 0) {
+        const back = document.createElement("button");
+        back.type = "button";
+        back.className = "wizard-back";
+        back.textContent = "Back";
+        back.addEventListener("click", () => setWizardStep(index - 1));
+        controls.appendChild(back);
+      }
+      if (index < wizardSteps.length - 1) {
+        const next = document.createElement("button");
+        next.type = "button";
+        next.className = "btn wizard-next";
+        next.textContent = ["Continue to size", "Continue to fabric", "Continue to delivery", "Continue to contact"][index] || "Continue";
+        next.addEventListener("click", () => {
+          const invalid = $("input,select,textarea", step).find(field =>
+            field.required && !field.disabled && !field.checkValidity()
+          );
+          if (invalid) { invalid.reportValidity(); return; }
+          setWizardStep(index + 1);
+        });
+        controls.appendChild(next);
+      } else if (submitRow) {
+        controls.appendChild(submitRow);
+      }
+      step.appendChild(controls);
+    });
+    function setWizardStep(index, shouldScroll = true) {
+      activeWizardStep = Math.max(0, Math.min(wizardSteps.length - 1, index));
+      wizardSteps.forEach((step, i) => {
+        step.hidden = i !== activeWizardStep;
+        step.classList.toggle("is-current", i === activeWizardStep);
+      });
+      if (wizardCounter) wizardCounter.textContent =
+        String(activeWizardStep + 1).padStart(2, "0") + " / " + String(wizardSteps.length).padStart(2, "0");
+      if (wizardName) wizardName.textContent = wizardNames[activeWizardStep] || "Your details";
+      if (wizardProgress) wizardProgress.style.transform = "scaleX(" + ((activeWizardStep + 1) / wizardSteps.length) + ")";
+      wizardHeader.setAttribute("aria-valuenow", String(activeWizardStep + 1));
+      if (shouldScroll) customForm.scrollIntoView({behavior: reducedMotion ? "auto" : "smooth", block: "start"});
+    }
+    setWizardStep(0, false);
     const params = new URLSearchParams(window.location.search);
     const lookInput = $("#orderLook", customForm);
     const garmentInput = $("#orderGarment", customForm);
