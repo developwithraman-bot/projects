@@ -761,8 +761,9 @@ document.addEventListener("visibilitychange",syncReelLoop);
    camera.lookAt(lookTarget);
   }else{
    camera.fov=coarse?86:46;camera.updateProjectionMatrix();
-   const targetCameraX=parallaxX*(coarse?.045:.24),targetCameraY=-parallaxY*(coarse?.025:.12);
-   const targetLookX=parallaxX*(coarse?.06:.32),targetLookY=-parallaxY*(coarse?.035:.15);
+   const wallPhase=travel*(sideWorkCount-1),wallGaze=Math.cos(wallPhase*Math.PI)*(1-finalProgress);
+   const targetCameraX=parallaxX*(coarse?.045:.24)+wallGaze*(coarse?.055:.18),targetCameraY=-parallaxY*(coarse?.025:.12);
+   const targetLookX=parallaxX*(coarse?.06:.32)+wallGaze*(coarse?.12:.46),targetLookY=-parallaxY*(coarse?.035:.15);
    camera.position.x+=(targetCameraX-camera.position.x)*damping;
    camera.position.y+=(targetCameraY-camera.position.y)*damping;
    camera.position.z+=(desiredZ-camera.position.z)*damping;
