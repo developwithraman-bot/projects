@@ -108,7 +108,7 @@ html,body,#reel-track,#experience,.after-reel,.field-lab,#warp-text,.portal,.por
 .brand-symbol .sable-symbol{shape-rendering:geometricPrecision;vector-effect:non-scaling-stroke}
 .brand-word{text-shadow:none}
 .hero-title-line{display:block;overflow:hidden;padding:0 0 .055em;margin:0 0 -.055em}
-.hero-title-line>span{display:block;will-change:transform;transform:translate3d(0,112%,0)}
+.hero-title-line>span{display:block;will-change:transform}
 #kicker,#chapter-description,.chapter-index strong,.chapter-total,#render-state,.hero-scroll-cue{will-change:transform,opacity}
 @media(prefers-reduced-motion:reduce){
  .brand,.brand-symbol,.brand-word,.hero-title-line>span,#kicker,#chapter-description,.chapter-index strong,.chapter-total,#render-state,.hero-scroll-cue{will-change:auto;transform:none!important}
@@ -753,7 +753,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
   easedPointerX+=(sx-easedPointerX)*pointerEase;
   easedPointerY+=(sy-easedPointerY)*pointerEase;
   const parallaxX=reduced?0:easedPointerX,parallaxY=reduced?0:easedPointerY;
-  const damping=reduced?1:1-Math.exp(-frameDelta*6.4);
+  const damping=reduced?1:1-Math.exp(-frameDelta*7.4);
   if(focusActive&&focusRig){
    camera.position.set(focusRig.x,focusRig.y,focusRig.z);
    camera.fov=focusRig.fov;camera.updateProjectionMatrix();
@@ -1043,18 +1043,18 @@ document.addEventListener("visibilitychange",syncReelLoop);
  const TOTAL=coarse?18000:36000,GLYPH_COUNT=Math.floor(TOTAL*.88),AMBIENT_COUNT=TOTAL-GLYPH_COUNT;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t)};
  let renderer=null,scene=null,camera=null,points=null,geometry=null,material=null,raf=0,resizeFrame=0,visible=false,disposed=false,lastWidth=0,lastHeight=0;
- let progress=Number(window.sableEndingProgress)||0,pointerX=0,pointerY=0,smoothPointerX=0,smoothPointerY=0,pointerActive=false,pointerPresence=0,currentZoom=1,targetZoom=1,lastPointer=null;const brushes=[],clock=new T.Clock();
+ let progress=Number(window.sableEndingProgress)||0,visualProgress=progress,pointerX=0,pointerY=0,smoothPointerX=0,smoothPointerY=0,pointerActive=false,pointerPresence=0,currentZoom=1,targetZoom=1,lastPointer=null;const brushes=[],clock=new T.Clock();
  const vertexShader=`
   attribute vec3 aScatter;attribute vec3 aTarget;attribute vec3 aColor;attribute float aSize;attribute float aSeed;attribute float aKind;
   uniform float uTime;uniform float uReveal;uniform float uPixelRatio;uniform float uAspect;uniform vec4 uBrush[6];varying vec3 vColor;varying float vAlpha;
   void main(){
-   float glyph=1.0-aKind;float reveal=mix(0.14,uReveal,glyph);vec3 p=mix(aScatter,aTarget,smoothstep(0.0,1.0,reveal));
+   float glyph=1.0-aKind;float reveal=mix(0.14,uReveal,glyph);float revealT=clamp(reveal,0.0,1.0);float formed=revealT*revealT*revealT*(revealT*(revealT*6.0-15.0)+10.0);vec3 p=mix(aScatter,aTarget,formed);
    float breath=sin(uTime*.48+aSeed*6.2831853)*.008;p+=vec3(sin(uTime*.19+aSeed*9.0),cos(uTime*.16+aSeed*7.0),sin(uTime*.22+aSeed*11.0))*breath;
    vec4 mv=modelViewMatrix*vec4(p,1.0);vec4 cp=projectionMatrix*mv;vec2 screen=cp.xy/max(cp.w,.001);vec2 push=vec2(0.0);
    for(int b=0;b<6;b++){vec2 d=(screen-uBrush[b].xy)*vec2(uAspect,1.0);vec2 wake=uBrush[b].zw;float falloff=exp(-dot(d,d)*22.0);push+=(wake+vec2(-wake.y,wake.x)*(aSeed-.5)*1.3)*falloff*(.45+1.1*aSeed);}
    cp.xy+=push/vec2(uAspect,1.0)*cp.w;cp.z-=min(.035,length(push)*.24)*cp.w;gl_Position=cp;
    float depthScale=clamp(9.0/max(-mv.z,.25),.45,2.1);gl_PointSize=clamp(aSize*uPixelRatio*depthScale,1.0,5.4);
-   vColor=aColor;float formed=smoothstep(.025,.68,uReveal);vAlpha=mix(.13,.96,formed)*mix(1.0,.22,aKind);
+   vColor=aColor;vAlpha=mix(.13,.96,formed)*mix(1.0,.22,aKind);
   }`;
  const fragmentShader=`
   precision highp float;varying vec3 vColor;varying float vAlpha;
@@ -1080,6 +1080,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
  function render(){
   if(!renderer||!material||disposed||!lastWidth||!lastHeight)return;
   const dt=Math.min(.05,Math.max(.001,clock.getDelta())),t=clock.elapsedTime;
+  visualProgress+=(progress-visualProgress)*(1-Math.exp(-dt*10.5));if(Math.abs(progress-visualProgress)<.00035)visualProgress=progress;
   const easeFrame=1-Math.exp(-dt*5.8);
   smoothPointerX+=(pointerX-smoothPointerX)*easeFrame;
   smoothPointerY+=(pointerY-smoothPointerY)*easeFrame;
@@ -1087,7 +1088,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
   targetZoom=1+pointerPresence*.105;
   currentZoom+=(targetZoom-currentZoom)*(1-Math.exp(-dt*4.2));
   material.uniforms.uTime.value=t;
-  material.uniforms.uReveal.value=ease(.14,.66,progress);
+  material.uniforms.uReveal.value=clamp((visualProgress-.10)/.78,0,1);
   material.uniforms.uAspect.value=lastWidth/Math.max(1,lastHeight);
   const now=performance.now()*.001,u=material.uniforms.uBrush.value;
   for(let i=0;i<6;i++){const b=brushes[brushes.length-6+i];if(!b){u[i].set(0,0,0,0);continue}const age=Math.max(0,now-b.t),decay=(1-Math.exp(-age/.05))*Math.exp(-age/.75);u[i].set(b.x,b.y,b.dx*b.m*decay,b.dy*b.m*decay)}
@@ -1108,7 +1109,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
  function animate(){raf=0;if(!visible||disposed||document.hidden)return;render();raf=requestAnimationFrame(animate)}
  function start(){if(reduced||!visible||raf||disposed)return;raf=requestAnimationFrame(animate)}
  function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
- function setProgress(value){progress=clamp(Number(value)||0,0,1);if(material)material.uniforms.uReveal.value=ease(.14,.66,progress);if(reduced)render();else start()}
+ function setProgress(value){progress=clamp(Number(value)||0,0,1);if(reduced){visualProgress=progress;render()}else start()}
  function resize(){if(resizeFrame||disposed)return;resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;if(!renderer||disposed)return;const r=stage.getBoundingClientRect(),width=Math.max(1,Math.floor(r.width)),height=Math.max(1,Math.floor(r.height));if(width===lastWidth&&height===lastHeight)return;lastWidth=width;lastHeight=height;const dpr=Math.min(window.devicePixelRatio||1,coarse?.78:1.1);renderer.setPixelRatio(dpr);renderer.setSize(width,height,false);material.uniforms.uPixelRatio.value=dpr;camera.aspect=width/height;camera.updateProjectionMatrix();createGeometry(width,height);render()})}
  function addBrush(e){if(reduced||!renderer)return;pointerActive=true;const r=stage.getBoundingClientRect(),x=((e.clientX-r.left)/Math.max(1,r.width))*2-1,y=1-((e.clientY-r.top)/Math.max(1,r.height))*2;pointerX=clamp(x,-1,1);pointerY=clamp(y,-1,1);const now=performance.now()*.001;if(lastPointer){const dt=now-lastPointer.t;if(dt>.003&&dt<.2){const dx=(x-lastPointer.x)/dt,dy=(y-lastPointer.y)/dt,speed=Math.hypot(dx*(r.width/Math.max(1,r.height)),dy);if(speed>.12){brushes.push({x,y,dx:dx/speed,dy:dy/speed,m:clamp(.03*speed,.015,.1),t:now});if(brushes.length>6)brushes.shift()}}}lastPointer={x,y,t:now};start()}
  function init(){
