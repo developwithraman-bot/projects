@@ -98,11 +98,11 @@ for (const [filename, source] of Object.entries(expectedHeroSources)) {
   assert.equal(media[filename], source, "Original SABLE hero photo source changed: " + filename);
 }
 assert.doesNotMatch(JSON.stringify(media), /shopify|squarespace|wixstatic|lummi/i, "SABLE must not silently swap its original photographs for replacement stock sources");
-assert.doesNotMatch(html, /saturate\\(/i, "SABLE photographs must never be recolored by CSS saturation");
-assert.match(html, /filter:grayscale\\(1\\)/, "Fallback and editorial images must remain monochrome");
-assert.match(scriptTags[0][2], /float lum=dot\\(src,vec3\\(\\.2126,\\.7152,\\.0722\\)\\)/, "Hero shader must convert photographs to luminance");
-assert.match(scriptTags[0][2], /data\\[i\\]=data\\[i\\+1\\]=data\\[i\\+2\\]=y;/, "Gallery textures must be converted to grayscale pixels before GPU upload");
-assert.match(scriptTags[0][2], /color=vec3\\(luminance\\);/, "Optical warp must preserve monochrome output");
+assert.doesNotMatch(html, /saturate\(/i, "SABLE photographs must never be recolored by CSS saturation");
+assert.match(html, /filter:grayscale\(1\)/, "Fallback and editorial images must remain monochrome");
+assert.match(scriptTags[0][2], /float lum=dot\(src,vec3\(\.2126,\.7152,\.0722\)\)/, "Hero shader must convert photographs to luminance");
+assert.match(scriptTags[0][2], /data\[i\]=data\[i\+1\]=data\[i\+2\]=y;/, "Gallery textures must be converted to grayscale pixels before GPU upload");
+assert.match(scriptTags[0][2], /color=vec3\(luminance\);/, "Optical warp must preserve monochrome output");
 assert.ok(
   fs.existsSync(path.join(projectRoot, "media", "never-still-portrait.png")),
   "The local portrait asset must exist"
