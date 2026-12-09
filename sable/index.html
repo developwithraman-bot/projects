@@ -114,6 +114,10 @@ html,body,#reel-track,#experience,.after-reel,.field-lab,#warp-text,.portal,.por
 @media(prefers-reduced-motion:reduce){
  .brand,.brand-symbol,.brand-word,.hero-title-line>span,#kicker,#chapter-description,.chapter-index strong,.chapter-total,#render-state,.hero-scroll-cue{will-change:auto}
 }
+
+/* Restore the original fourteen-plate runway's full scroll distance. */
+.portal-track{height:1000vh!important}
+@media(max-width:700px){.portal-track{height:900vh!important}}
 </style>
 <style>
 /* Final portrait refinements and visible, depth-layered ending typography. */
@@ -1127,7 +1131,7 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
   {title:"AFTERIMAGE",category:"13 / LIGHT STUDY",note:"What remains after the first impression is often the most important part: a shift in tone, a trace of light, a remembered shape.",credit:"OBSCURA / PLATE 13"},
   {title:"A STUDY IN SOLITUDE",category:"14 / LIGHT & FORM",note:"A solitary figure crosses a monumental field of shadow. Scale, geometry and a narrow passage of light hold the composition in balance.",credit:"UNSPLASH · OBSCURA PLATE 14"}
  ];
- const sideWorkCount=works.length-1,artSpacing=14.2,firstArtworkZ=-7,finalArtworkZ=firstArtworkZ-(sideWorkCount-1)*artSpacing-10.4;
+ const sideWorkCount=works.length-1,artSpacing=10.9,firstArtworkZ=-7,finalArtworkZ=firstArtworkZ-(sideWorkCount-1)*artSpacing-10.4;
  const artworkLayouts=[
   {width:4.15,height:5.3,y:.02,tilt:-.026,yaw:.012},
   {width:5.15,height:3.72,y:.15,tilt:.018,yaw:-.015},
