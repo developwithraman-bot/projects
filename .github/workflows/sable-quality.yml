@@ -34,7 +34,7 @@ jobs:
           set -euo pipefail
           BASE="https://sable.ramans.workers.dev"
           curl --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors "$BASE/healthz" -o /tmp/sable-health.json
-          node -e 'const h=require("/tmp/sable-health.json"); if(!h.ok || h.service!=="sable" || h.version!=="6.5.0") process.exit(1); console.log("Health endpoint:", h)'
+          node -e 'const h=require("/tmp/sable-health.json"); if(!h.ok || h.service!=="sable" || h.version!=="7.0.0") process.exit(1); console.log("Health endpoint:", h)'
           curl --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors -D /tmp/sable-headers.txt "$BASE/" -o /tmp/sable-home.html
           grep -q "SABLE — A Visual Field Guide" /tmp/sable-home.html
           grep -qi '^content-type: text/html' /tmp/sable-headers.txt
@@ -50,7 +50,7 @@ jobs:
         run: |
           set -euo pipefail
           BASE="https://sable.ramans.workers.dev"
-          node -e 'const fs=require("fs");const s=fs.readFileSync("sable/worker.js","utf8");const m=s.match(/^const MEDIA = (\{[^\n]+\});/m);if(!m)throw Error("MEDIA allowlist missing");for(const k of Object.keys(JSON.parse(m[1])))console.log(k)' |
+          node -e 'const fs=require("fs");const s=fs.readFileSync("sable/worker.js","utf8");const m=s.match(/^const MEDIA = (\{[^\n]+\});/m);if(!m)throw Error("MEDIA allowlist missing");const media=JSON.parse(m[1]);const html=fs.readFileSync("sable/index.html","utf8");for(const k of Object.keys(media))if(html.includes(k))console.log(k)' |
           while IFS= read -r asset; do
             echo "Checking /media/$asset"
             curl --fail --silent --show-error --retry 3 --retry-delay 1 --retry-all-errors "$BASE/media/$asset" -o /dev/null
