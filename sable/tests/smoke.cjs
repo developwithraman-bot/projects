@@ -64,7 +64,7 @@ assert.equal(media["gallery-01.webp"], "https://cdn.shopify.com/s/files/1/0084/1
 assert.equal(media["gallery-03.webp"], "https://images.squarespace-cdn.com/content/v1/57a03fe38419c284aee921dc/1477247636046-3C2WICNWASULD6ZUE2DD/thismintymoment_DSC01356_b3.jpg");
 assert.equal(media["gallery-04.webp"], "https://images.squarespace-cdn.com/content/v1/5b0aed1f266c07fe673093c2/1613555683132-KCGWTLS4RIIDF0J936UJ/Dialogue%2B11.jpg");
 assert.equal(media["gallery-05.webp"], "https://static.wixstatic.com/media/d1618d_2d9cf594667644e89f3fe8f097276aa7~mv2.jpg/v1/fill/w_1800%2Ch_1800%2Cq_90%2Cenc_avif%2Cquality_auto/d1618d_2d9cf594667644e89f3fe8f097276aa7~mv2.jpg");
-assert.equal(media["gallery-06.webp"], "https://cdn.shopify.com/s/files/1/0254/1964/4990/t/10/assets/d99dc4306141--SpeciaFeature-Spring-colored-items-260224-25-03-a72865.jpg?v=1773395103");
+assert.equal(media["gallery-06.webp"], "https://images.unsplash.com/photo-1755956450955-11d565f19938?auto=format&fit=crop&w=1800&q=88");
 assert.doesNotMatch(html, /OBSCURA/i, "The page must retain SABLE identity");
 assert.ok(fs.existsSync(path.join(root, "media", "never-still-portrait.png")), "The original portrait asset must exist");
 assert.doesNotMatch(scripts[0][2], /\bdebugger\b/);
