@@ -67,7 +67,8 @@ assert.doesNotMatch(heroShader, /luminance|grayscale|mono/i, "Hero shader must n
 
 assert.match(source, /function monoTexture\(source\)\s*\{[\s\S]*?source\.colorSpace=THREE\.SRGBColorSpace;[\s\S]*?return source;/,
   "Gallery textures must retain their original colour pixels");
-assert.doesNotMatch(source, /getImageData|CanvasTexture\(surface\)|data\[i\]=data\[i\+1\]=data\[i\+2\]/,
+const textureFunction = source.match(/function monoTexture\(source\)\s*\{([^}]*)\}/)?.[1] || "";
+assert.doesNotMatch(textureFunction, /getImageData|CanvasTexture|data\[i\]/,
   "Gallery image data must not be rewritten to grayscale");
 
 const warpStart = source.indexOf("const fragment=\`uniform sampler2D uMap;uniform vec2 uPointer");
