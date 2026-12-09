@@ -95,7 +95,7 @@ assert.ok(fs.existsSync(path.join(projectRoot, "media", "never-still-portrait.pn
 assert.doesNotMatch(source, /\bdebugger\b/, "Remove debugger statements");
 assert.doesNotMatch(source, /console\.log\s*\(/, "Remove debug logging");
 assert.match(worker, /s-maxage=604800/, "Media responses must retain edge caching");
-assert.match(worker, /version:"6\.4\.0"/, "Worker health version must identify the restored image release");
+assert.match(worker, /version:"6\\.5\\.0"/, "Worker health version must identify the restored image release");
 
 async function runWorkerRuntimeChecks() {
   const { pathToFileURL } = require("node:url");
