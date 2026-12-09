@@ -54,6 +54,40 @@ const media = JSON.parse(mediaMatch[1]);
 for (const key of Object.keys(media)) {
   assert.ok(html.includes(key), "Allowlisted media is not referenced by the page: " + key);
 }
+
+/* Lock the original SABLE photographic selection. Never substitute, reorder, or duplicate gallery plates. */
+const expectedGalleryPaths = [
+  "/media/gallery-01.webp",
+  "/media/gallery-03.webp",
+  "/media/gallery-04.webp",
+  "/media/gallery-05.webp",
+  "/media/gallery-06.webp",
+  "/media/26.webp",
+];
+const galleryPathsMatch = scriptTags[0][2].match(/const urls=\[null,([\\s\\S]*?)\];/);
+assert.ok(galleryPathsMatch, "Original six-image SABLE gallery manifest must exist");
+const galleryPaths = JSON.parse("[" + galleryPathsMatch[1] + "]");
+assert.deepEqual(
+  galleryPaths,
+  expectedGalleryPaths,
+  "SABLE gallery image selection/order must remain the original six photographs"
+);
+const expectedGallerySources = {
+  "gallery-01.webp": "https://cdn.shopify.com/s/files/1/0084/1845/9705/files/M-KAE_21_03_20252892_LOWRES_cede2388-ac5a-466b-9247-f847f9a92861.jpg?v=1743407185&width=1800",
+  "gallery-03.webp": "https://images.squarespace-cdn.com/content/v1/57a03fe38419c284aee921dc/1477247636046-3C2WICNWASULD6ZUE2DD/thismintymoment_DSC01356_b3.jpg",
+  "gallery-04.webp": "https://images.squarespace-cdn.com/content/v1/5b0aed1f266c07fe673093c2/1613555683132-KCGWTLS4RIIDF0J936UJ/Dialogue%2B11.jpg",
+  "gallery-05.webp": "https://static.wixstatic.com/media/d1618d_2d9cf594667644e89f3fe8f097276aa7~mv2.jpg/v1/fill/w_1800%2Ch_1800%2Cq_90%2Cenc_avif%2Cquality_auto/d1618d_2d9cf594667644e89f3fe8f097276aa7~mv2.jpg",
+  "gallery-06.webp": "https://cdn.shopify.com/s/files/1/0254/1964/4990/t/10/assets/d99dc4306141--SpeciaFeature-Spring-colored-items-260224-25-03-a72865.jpg?v=1773395103",
+  "26.webp": "https://assets.lummi.ai/assets/QmQzTBXmUDQkZ4WpQTKv5Hvmw5yEFLJnriXQe1oFTrhXqR?auto=format&w=1500",
+};
+for (const [filename, source] of Object.entries(expectedGallerySources)) {
+  assert.equal(media[filename], source, "Original SABLE photo source changed: " + filename);
+}
+assert.equal(
+  new Set(Object.values(expectedGallerySources)).size,
+  expectedGalleryPaths.length,
+  "Each original SABLE gallery plate must resolve to a distinct source image"
+);
 assert.ok(
   fs.existsSync(path.join(projectRoot, "media", "never-still-portrait.png")),
   "The local portrait asset must exist"
