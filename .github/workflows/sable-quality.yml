@@ -31,17 +31,17 @@ jobs:
         if: github.event_name != 'pull_request'
         shell: bash
         run: |
-          set -euo pipefail
+          set -euxo pipefail
           BASE="https://sable.ramans.workers.dev"
           curl --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors "$BASE/healthz" -o /tmp/sable-health.json
-          node -e 'const h=require("/tmp/sable-health.json"); if(!h.ok || h.service!=="sable" || h.version!=="6.3.0") process.exit(1); console.log("Health endpoint:", h)'
+          node -e 'const h=require("/tmp/sable-health.json"); if(!h.ok || h.service!=="sable" || h.version!=="6.3.0") process.exit(1); console.log("Health endpoint passed:", h)'
           curl --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors -D /tmp/sable-headers.txt "$BASE/" -o /tmp/sable-home.html
-          grep -q "SABLE — A Visual Field Guide" /tmp/sable-home.html
-          grep -qi '^content-type: text/html' /tmp/sable-headers.txt
-          grep -qi '^x-content-type-options: nosniff' /tmp/sable-headers.txt
-          grep -qi '^x-frame-options: DENY' /tmp/sable-headers.txt
-          grep -qi "^content-security-policy: .*frame-ancestors 'none'" /tmp/sable-headers.txt
-          grep -qi '^referrer-policy: strict-origin-when-cross-origin' /tmp/sable-headers.txt
+          grep -q "SABLE — A Visual Field Guide" /tmp/sable-home.html; echo "Homepage marker passed."
+          grep -qi '^content-type: text/html' /tmp/sable-headers.txt; echo "Content type passed."
+          grep -qi '^x-content-type-options: nosniff' /tmp/sable-headers.txt; echo "No-sniff header passed."
+          grep -qi '^x-frame-options: DENY' /tmp/sable-headers.txt; echo "Frame header passed."
+          grep -qi "^content-security-policy: .*frame-ancestors 'none'" /tmp/sable-headers.txt; echo "CSP passed."
+          grep -qi '^referrer-policy: strict-origin-when-cross-origin' /tmp/sable-headers.txt; echo "Referrer policy passed."
           echo "Production homepage and security headers passed."
 
       - name: Verify every allowlisted production media endpoint
