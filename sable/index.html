@@ -559,19 +559,19 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
  </section>
 <section class="portal" id="portal" aria-label="SABLE dark photographic runway">
  <div class="portal-track" id="portal-track"><div class="portal-stage" id="portal-stage">
-  <canvas id="portal-canvas" tabindex="0" role="group" aria-label="Three-dimensional photographic runway. Scroll to move between six artworks. Focus this canvas and press Enter or Space to inspect the nearest artwork. Press Escape to close its details."></canvas>
+  <canvas id="portal-canvas" tabindex="0" role="group" aria-label="Three-dimensional photographic runway. Scroll to move between fourteen artworks. Focus this canvas and press Enter or Space to inspect the nearest artwork. Press Escape to close its details."></canvas>
   <div class="gallery-vignette" aria-hidden="true"></div>
   <header class="gallery-top"><span>SABLE</span><span id="gallery-intro-title" aria-label="THE PHOTOGRAPHIC RUNWAY">THE PHOTOGRAPHIC RUNWAY<canvas id="gallery-intro-particles" aria-hidden="true"></canvas></span></header>
-  <div class="gallery-bottom"><span>06 PLATES / ONE CONTINUOUS STUDY</span><span>SCROLL TO WALK · CLICK TO STUDY · CLICK IMAGE AGAIN TO RETURN</span></div>
-  <div class="gallery-caption" id="gallery-caption"><span>01 / 06</span><strong>THE HUMAN TRACE</strong><i>SHADOW STUDY</i></div>
+  <div class="gallery-bottom"><span>14 PLATES / ONE CONTINUOUS GALLERY</span><span>SCROLL TO WALK · CLICK TO STUDY · CLICK IMAGE AGAIN TO RETURN</span></div>
+  <div class="gallery-caption" id="gallery-caption"><span>01 / 14</span><strong>THE HUMAN TRACE</strong><i>SHADOW STUDY</i></div>
   <div class="last-plate-copy" id="last-plate-copy" aria-live="polite">
-   <span>06 / THE FINAL PLATE</span>
+   <span>14 / THE FINAL PLATE</span>
    <h2>THE LIGHT<br>STAYS.</h2>
    <p>The room falls away. The image remains.</p>
   </div>
   <div class="gallery-threshold" id="gallery-threshold" aria-hidden="true"><span>THE MATERIAL LAB / EXPERIMENT 01</span><i></i><strong>FROM MATERIAL<br>TO IMAGE</strong></div>
   <aside class="gallery-detail" id="gallery-detail" role="dialog" aria-modal="true" aria-labelledby="gallery-detail-title" aria-describedby="gallery-detail-description" aria-hidden="true">
-   <div class="gallery-detail-head"><span id="gallery-detail-index">PLATE 01 / 06</span><button class="gallery-detail-close" id="gallery-detail-close" type="button" aria-label="Close artwork details">CLOSE <span aria-hidden="true">×</span></button></div>
+   <div class="gallery-detail-head"><span id="gallery-detail-index">PLATE 01 / 14</span><button class="gallery-detail-close" id="gallery-detail-close" type="button" aria-label="Close artwork details">CLOSE <span aria-hidden="true">×</span></button></div>
    <div class="gallery-detail-copy"><span id="gallery-detail-category">01 / SHADOW STUDY</span><h2 id="gallery-detail-title">THE HUMAN TRACE</h2><p id="gallery-detail-description">The body leaves a second image behind. Here, the shadow becomes a portrait of its own — presence reduced to outline and light.</p></div>
    <div class="gallery-detail-credit" id="gallery-detail-credit">ANDREW LVOV / UNSPLASH</div>
   </aside>
@@ -589,7 +589,7 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
    <div class="gallery-ending-credit" id="gallery-ending-credit" aria-label="Made by Raman Singh">MADE BY <span>RAMAN SINGH</span></div>
    <div class="gallery-ending-meta">
     <span>SABLE / A STUDY IN LIGHT, FORM &amp; PERCEPTION</span>
-    <span>END OF EXHIBITION / 06 PLATES</span>
+    <span>END OF EXHIBITION / 14 PLATES</span>
     <a class="ending-return" href="#reel-track">BACK TO START <span aria-hidden="true">↑</span></a>
    </div>
   </div>
@@ -1052,7 +1052,7 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
  const endingLeft=document.getElementById("gallery-ending-left");
  const endingRight=document.getElementById("gallery-ending-right");
  const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches,coarse=matchMedia("(pointer:coarse)").matches;
- const roomHalfWidth=coarse?3.4:5.4,pictureX=roomHalfWidth-.38,frameX=roomHalfWidth-.31;
+ const roomHalfWidth=5.4,pictureX=5.02,frameX=5.09;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
  /* Scroll-driven title: a compact point resolves into the word, expands beyond the frame, then fades. */
  const introTitle=document.getElementById("gallery-intro-title"),introCanvas=document.getElementById("gallery-intro-particles");
@@ -1168,33 +1168,29 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
  }
 
  function addSpot(side,z,power=1180){
-
-  const spot=new THREE.SpotLight(0xfff6ec,1,0,.72,.99,2);
-  spot.power=power;spot.userData.basePower=power;spot.distance=13.5;spot.decay=2;
-  spot.penumbra=.99;
-  spot.position.set(side*(pictureX-1.55),4.25,z+2.55);
-  const target=new THREE.Object3D();target.position.set(side*pictureX,.08,z);
+  const spot=new THREE.SpotLight(0xfff8f0,1,0,.46,.88,2);
+  spot.power=power;spot.distance=0;spot.decay=2;
+  spot.position.set(side*3.6,3.85,z+1.9);
+  const target=new THREE.Object3D();target.position.set(side*5.02,.05,z);
   scene.add(target);spot.target=target;scene.add(spot);
  }
 
- function addWallArtwork(source,index){
-  const z=firstArtworkZ-index*artSpacing,layout=artworkLayouts[index%artworkLayouts.length];
-  const side=index%2===0?-1:1,rotation=side<0?Math.PI/2:-Math.PI/2;
-  const width=layout.width*.975,height=layout.height,y=layout.y;
-  const material=new THREE.MeshStandardMaterial({
-   map:source,color:0xffffff,roughness:.92,metalness:0,
-   emissive:0x090705,emissiveMap:source,
-   emissiveIntensity:.055,side:THREE.DoubleSide
-  });
-  const frameMaterial=new THREE.MeshStandardMaterial({color:0x101010,roughness:.62,metalness:.12});
-  const frame=new THREE.Mesh(new THREE.BoxGeometry(width+.28,height+.3,.12),frameMaterial);
-  frame.position.set(side*frameX,y,z);frame.rotation.set(0,rotation+layout.yaw,layout.tilt);scene.add(frame);
-  const picture=new THREE.Mesh(new THREE.PlaneGeometry(width,height),material);
-  picture.position.set(side*pictureX,y,z+.075);picture.rotation.set(0,rotation+layout.yaw,layout.tilt);
-  picture.userData.workIndex=index;picture.userData.artWidth=width;picture.userData.artHeight=height;picture.userData.gallerySide=side;
-  picture.userData.runwayMaterial=material;picture.userData.runwayFrameMaterial=frameMaterial;
-  picture.userData.baseFrameColor=frameMaterial.color.clone();picture.userData.fadeAmount=-1;
-  scene.add(picture);artworks.push(picture);
+  function addWallArtwork(source,index){
+  const z=firstArtworkZ-index*artSpacing,width=4.8,height=5.15;
+  for(const side of [-1,1]){
+   const rotation=side<0?Math.PI/2:-Math.PI/2;
+   const frameMaterial=new THREE.MeshStandardMaterial({color:0x101010,roughness:.56,metalness:.18});
+   const frame=new THREE.Mesh(new THREE.BoxGeometry(width+.28,height+.3,.12),frameMaterial);
+   frame.position.set(side*5.09,.05,z);frame.rotation.y=rotation;scene.add(frame);
+   const material=new THREE.MeshStandardMaterial({map:source,color:0xffffff,roughness:.92,metalness:0,emissive:0x090909,emissiveMap:source,emissiveIntensity:.13,side:THREE.DoubleSide});
+   const picture=new THREE.Mesh(new THREE.PlaneGeometry(width,height),material);
+   picture.position.set(side*5.02,.05,z);picture.rotation.y=rotation;
+   picture.userData.workIndex=index;picture.userData.artWidth=width;picture.userData.artHeight=height;picture.userData.gallerySide=side;
+   picture.userData.runwayMaterial=material;picture.userData.runwayFrameMaterial=frameMaterial;
+   picture.userData.baseFrameColor=frameMaterial.color.clone();picture.userData.fadeAmount=-1;
+   picture.userData.frame=frame;picture.userData.basePosition=picture.position.clone();picture.userData.baseRotation=picture.quaternion.clone();
+   scene.add(picture);artworks.push(picture);addSpot(side,z,1180);
+  }
  }
 
  function addFinalArtwork(source){
@@ -1215,36 +1211,20 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
  }
 
  function buildRunway(){
-
-  const wallMaterial=new THREE.MeshStandardMaterial({color:0x010101,roughness:.96,metalness:0});
-  const floorMaterial=new THREE.MeshBasicMaterial({color:0x030303});
+  const wallMaterial=new THREE.MeshStandardMaterial({color:0x010101,roughness:.98,metalness:0});
+  const floorMaterial=new THREE.MeshStandardMaterial({color:0x030303,roughness:.38,metalness:.08});
   const ceilingMaterial=new THREE.MeshStandardMaterial({color:0x010101,roughness:.98,metalness:0});
-  /* Soft gallery fill keeps photographs readable between focused wall washes. */
-  const ambientFill=new THREE.HemisphereLight(0xf2e7d5,0x252b36,.18);scene.add(ambientFill);
-  const warmFill=new THREE.DirectionalLight(0xffe9d8,.14);warmFill.position.set(-3.5,5,4);scene.add(warmFill);
-  const coolRim=new THREE.DirectionalLight(0xdce8ff,.07);coolRim.position.set(4,2,-8);scene.add(coolRim);
-  const roomWidth=roomHalfWidth*2,roomLength=Math.abs(finalArtworkZ)+15,centerZ=finalArtworkZ/2;
+  const roomWidth=10.8,roomLength=Math.abs(finalArtworkZ)+15,centerZ=finalArtworkZ/2;
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(roomWidth,roomLength),floorMaterial);
-  floor.rotation.x=-Math.PI/2;floor.position.set(0,-5.18,centerZ);scene.add(floor);
+  floor.rotation.x=-Math.PI/2;floor.position.set(0,-5.35,centerZ);scene.add(floor);
   const ceiling=new THREE.Mesh(new THREE.PlaneGeometry(roomWidth,roomLength),ceilingMaterial);
   ceiling.rotation.x=Math.PI/2;ceiling.position.set(0,5.35,centerZ);scene.add(ceiling);
   const left=new THREE.Mesh(new THREE.PlaneGeometry(roomLength,10.7),wallMaterial);
-  left.rotation.y=Math.PI/2;left.position.set(-roomHalfWidth,0,centerZ);scene.add(left);
+  left.rotation.y=Math.PI/2;left.position.set(-5.4,0,centerZ);scene.add(left);
   const right=new THREE.Mesh(new THREE.PlaneGeometry(roomLength,10.7),wallMaterial);
-  right.rotation.y=-Math.PI/2;right.position.set(roomHalfWidth,0,centerZ);scene.add(right);
+  right.rotation.y=-Math.PI/2;right.position.set(5.4,0,centerZ);scene.add(right);
   const end=new THREE.Mesh(new THREE.PlaneGeometry(roomWidth,10.7),wallMaterial);
   end.position.set(0,0,finalArtworkZ-.25);scene.add(end);
-  /* Lock the complete lighting topology before artwork materials are compiled. */
-  artworkLayouts.forEach((layout,index)=>{
-   const z=firstArtworkZ-index*artSpacing,side=index%2===0?-1:1;
-   addSpot(side,z,layout.width>5?1650:1450);
-  });
-  const finalSpot=new THREE.SpotLight(0xfff6eb,1,0,.68,.99,2);
-  finalSpot.power=1900;finalSpot.userData.basePower=1900;
-  finalSpot.distance=16;finalSpot.decay=2;finalSpot.penumbra=.99;
-  finalSpot.position.set(0,4.9,finalArtworkZ+5.5);
-  const finalTarget=new THREE.Object3D();finalTarget.position.set(0,0,finalArtworkZ+.04);
-  scene.add(finalTarget);finalSpot.target=finalTarget;scene.add(finalSpot);
  }
 
  function updateCaption(){
@@ -1460,7 +1440,7 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
    renderer.setSize(Math.max(1,stage.clientWidth),Math.max(1,stage.clientHeight),false);
    renderer.setClearColor(0x000000,1);
    scene=new THREE.Scene();scene.background=new THREE.Color(0x000000);
-   camera=new THREE.PerspectiveCamera(coarse?86:46,stage.clientWidth/stage.clientHeight,.1,140);
+   camera=new THREE.PerspectiveCamera(coarse?78:44,stage.clientWidth/stage.clientHeight,.1,140);
    camera.position.set(0,0,-.2);camera.lookAt(0,0,-10);
    lookTarget.set(0,0,-10);
    buildRunway();resize();
