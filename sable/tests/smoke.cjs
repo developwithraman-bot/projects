@@ -74,10 +74,12 @@ const warpStart = source.indexOf("const fragment=\`uniform sampler2D uMap;unifor
 const warpEnd = source.indexOf("\`;", warpStart) + 2;
 assert.ok(warpStart >= 0 && warpEnd > 1, "Optical warp shader must exist");
 const warpShader = source.slice(warpStart, warpEnd);
-assert.match(warpShader, /vec3 color=texture2D\(uMap,warped\)\.rgb;/, "Warp must sample the original colour image");
-assert.match(warpShader, /gl_FragColor=vec4\(color,1\.0\)/, "Warp must output the colour image");
-assert.doesNotMatch(warpShader, /luminance|vec3\(luminance\)|crossWave/i,
-  "Warp must not desaturate the image or create diagonal cross-wave streaks");
+assert.match(warpShader, /float lens=exp\\(-dot\\(delta,delta\\)\\*18\\.0\\);/, "Warp must use a smooth, non-oscillating lens field");
+assert.match(warpShader, /vec2 offset=radial\\*lens\\*energy\\*uWarpStrength\\*\\.035;/, "Warp displacement must remain smooth and radial");
+assert.match(warpShader, /vec3 color=texture2D\\(uMap,warped\\)\\.rgb;/, "Warp must sample the original colour image");
+assert.match(warpShader, /gl_FragColor=vec4\\(color,1\\.0\\)/, "Warp must output the original colour image");
+assert.doesNotMatch(warpShader, /sin\\(|cos\\(|waveHighlight|lateralDisplacement|secondary|primary/i,
+  "Warp must not generate ripple bands, streaks, or line artifacts");
 
 assert.doesNotMatch(html, /grayscale\(1\)/i, "No SABLE photograph may be forcibly converted to grayscale");
 assert.match(html, /filter:saturate\(1\.12\) contrast\(1\.04\) brightness\(\.88\)/,
@@ -92,7 +94,7 @@ assert.ok(fs.existsSync(path.join(projectRoot, "media", "never-still-portrait.pn
 assert.doesNotMatch(source, /\bdebugger\b/, "Remove debugger statements");
 assert.doesNotMatch(source, /console\.log\s*\(/, "Remove debug logging");
 assert.match(worker, /s-maxage=604800/, "Media responses must retain edge caching");
-assert.match(worker, /version:"6\.3\.0"/, "Worker health version must identify the restored image release");
+assert.match(worker, /version:"6\\.4\\.0"/, "Worker health version must identify the restored image release");
 
 async function runWorkerRuntimeChecks() {
   const { pathToFileURL } = require("node:url");
