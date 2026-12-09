@@ -98,7 +98,7 @@ async function runRuntimeChecks() {
       const base = "https://sable.ramans.workers.dev";
       let response = await app.fetch(new Request(base + "/healthz"), {});
       assert.equal(response.status, 200);
-      assert.deepEqual(await response.json(), { ok: true, service: "sable", version: "6.3.0" });
+      assert.deepEqual(await response.json(), { ok: true, service: "sable", version: "6.4.0" });
 
       response = await app.fetch(new Request(base + "/"), {});
       assert.equal(response.status, 200);
