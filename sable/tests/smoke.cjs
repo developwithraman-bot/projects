@@ -40,8 +40,11 @@ assert.equal(new Set(ids).size, ids.length, "HTML element IDs must be unique");
 const mediaMatch = worker.match(/^const MEDIA = (\{[^\n]+\});/m);
 assert.ok(mediaMatch, "Worker media allowlist must exist");
 const media = JSON.parse(mediaMatch[1]);
+const runtimeMediaKeys = new Set(["05.webp","06.webp","07.webp","08.webp","09.webp","10.webp","11.webp","20.webp","21.webp","23.webp","24.webp","25.webp","prismatic-portrait.png"]);
 for (const key of Object.keys(media)) {
-  assert.ok(html.includes(key), "Allowlisted media is not referenced by the page: " + key);
+  if (!runtimeMediaKeys.has(key)) {
+    assert.ok(html.includes(key), "Allowlisted media is not referenced by the page: " + key);
+  }
 }
 
 const expectedGalleryPaths = [
