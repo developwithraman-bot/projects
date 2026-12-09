@@ -1111,15 +1111,21 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
   window.addEventListener("resize",build,{passive:true});
  }
  initGalleryIntroParticles();
- const urls=[null,"/media/gallery-01.webp","/media/gallery-03.webp","/media/gallery-04.webp","/media/gallery-05.webp","/media/gallery-06.webp","/media/26.webp"];
- const works=[
-  null,
-  {title:"THE HUMAN TRACE",category:"01 / SUNLIT PORTRAIT",note:"A quiet portrait held in warm stone light. Soft shadow and natural color give the figure room to breathe.",credit:"M-KAE / EDITORIAL"},
-  {title:"THE PASSAGE",category:"02 / FIGURE IN SPACE",note:"A solitary figure moves through pastel geometry. Color, scale and negative space turn architecture into a quiet narrative.",credit:"THIS MINTY MOMENT / PHOTOGRAPHY"},
-  {title:"THE VANISHING POINT",category:"03 / ARCHITECTURAL STUDY",note:"A palm rises between sculptural walls. Sunlit color and clean edges reduce the city to a few essential forms.",credit:"MATTHIEU VENOT / DIALOGUE 11"},
-  {title:"THE SKIN OF A SPACE",category:"04 / COLOR & GEOMETRY",note:"Mint, coral and sky meet in a precise architectural composition. A small shift in light gives each surface its own depth.",credit:"GEORGE BYRNE / PASTEL GEOMETRY"},
-  {title:"LIGHT THROUGH MATTER",category:"05 / GLASS & REFRACTION",note:"Colored glass catches direct sunlight and sends it across the surface in delicate shadows, reflections and translucent color.",credit:"KANADEMONO / SPRING COLOR STUDY"},
-  {title:"A STUDY IN SOLITUDE",category:"06 / STILL LIFE",note:"A single translucent vessel holds the light. Its soft color and long shadow turn an ordinary object into a small study of presence.",credit:"LUMMI / STILL LIFE"}
+ const urls=[null,"/media/01.webp","/media/02.webp","/media/03.webp","/media/04.webp","/media/05.webp","/media/06.webp","/media/07.webp","/media/08.webp","/media/09.webp","/media/10.webp","/media/11.webp","/media/20.webp","/media/21.webp","/media/26.webp"];
+ const works=[null,{title:"THE HUMAN FORM",category:"01 / PORTRAIT STUDY",note:"A study of presence and absence. A small area of light carries the weight of the whole frame.",credit:"OBSCURA / PLATE 01"},
+  {title:"GEOMETRY & SPACE",category:"02 / ARCHITECTURAL STUDY",note:"Structure becomes composition. Follow the hard edges, then notice the negative space holding them together.",credit:"OBSCURA / PLATE 02"},
+  {title:"MATERIAL & FORM",category:"03 / SURFACE STUDY",note:"Texture changes how a subject is read. Look for the shift between reflection, shadow and the surface itself.",credit:"OBSCURA / PLATE 03"},
+  {title:"THE QUIET BALANCE",category:"04 / COMPOSITION STUDY",note:"A composition is held together as much by what is left empty as by what is placed inside the frame.",credit:"OBSCURA / PLATE 04"},
+  {title:"A ROOM BETWEEN",category:"05 / SPATIAL STUDY",note:"Architecture becomes an image through scale and perspective. Let the lines guide your eye toward the quieter details.",credit:"OBSCURA / PLATE 05"},
+  {title:"AFTER THE LIGHT",category:"06 / LIGHT STUDY",note:"The brightest point is only the beginning. The surrounding darkness gives the image its weight.",credit:"OBSCURA / PLATE 06"},
+  {title:"SURFACE / MEMORY",category:"07 / MATERIAL STUDY",note:"Marks, grain and imperfection give a surface its character. Read the photograph slowly, from broad tones to small details.",credit:"OBSCURA / PLATE 07"},
+  {title:"THE SECOND SILHOUETTE",category:"08 / HUMAN STUDY",note:"A second reading of the human figure, reduced to contour, contrast and the space surrounding it.",credit:"OBSCURA / PLATE 08"},
+  {title:"PASSAGE OF SHADOW",category:"09 / ARCHITECTURAL STUDY",note:"A quiet passage through light and structure. The frame is held by the tension between open space and solid form.",credit:"OBSCURA / PLATE 09"},
+  {title:"A FORM IN STILLNESS",category:"10 / FORM STUDY",note:"An exercise in restraint: one subject, a measured field of light and the silence between the two.",credit:"OBSCURA / PLATE 10"},
+  {title:"THE LONG INTERVAL",category:"11 / SPATIAL STUDY",note:"The image opens through distance. Repeating lines give the room rhythm without taking attention from the subject.",credit:"OBSCURA / PLATE 11"},
+  {title:"EDGE OF THE FRAME",category:"12 / COMPOSITION STUDY",note:"An image shaped by its boundaries. Notice how scale and placement change the weight of the composition.",credit:"OBSCURA / PLATE 12"},
+  {title:"AFTERIMAGE",category:"13 / LIGHT STUDY",note:"What remains after the first impression is often the most important part: a shift in tone, a trace of light, a remembered shape.",credit:"OBSCURA / PLATE 13"},
+  {title:"A STUDY IN SOLITUDE",category:"14 / LIGHT & FORM",note:"A solitary figure crosses a monumental field of shadow. Scale, geometry and a narrow passage of light hold the composition in balance.",credit:"UNSPLASH · OBSCURA PLATE 14"}
  ];
  const sideWorkCount=works.length-1,artSpacing=14.2,firstArtworkZ=-7,finalArtworkZ=firstArtworkZ-(sideWorkCount-1)*artSpacing-10.4;
  const artworkLayouts=[
@@ -1139,10 +1145,22 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
  const galleryStageTop=stage.querySelector(".gallery-top"),galleryStageBottom=stage.querySelector(".gallery-bottom"),vignette=stage.querySelector(".gallery-vignette");
 
  function monoTexture(source){
-  /* Preserve the photograph's original color; keep the existing texture and GPU budget. */
-  source.colorSpace=THREE.SRGBColorSpace;
-  source.needsUpdate=true;
-  return source;
+  const image=source.image,scale=Math.min(1,(coarse?1120:1600)/Math.max(image.width,image.height));
+  const surface=document.createElement("canvas");
+  surface.width=Math.max(1,Math.round(image.width*scale));surface.height=Math.max(1,Math.round(image.height*scale));
+  const context=surface.getContext("2d",{willReadFrequently:true});
+  context.drawImage(image,0,0,surface.width,surface.height);
+  const frame=context.getImageData(0,0,surface.width,surface.height),data=frame.data;
+  for(let i=0;i<data.length;i+=4){
+   const y=Math.max(0,Math.min(255,Math.round((data[i]*.2126+data[i+1]*.7152+data[i+2]*.0722-112)*1.16+112)));
+   data[i]=data[i+1]=data[i+2]=y;
+  }
+  context.putImageData(frame,0,0);
+  const texture=new THREE.CanvasTexture(surface);
+  texture.colorSpace=THREE.SRGBColorSpace;
+  texture.anisotropy=Math.min(coarse?2:8,renderer.capabilities.getMaxAnisotropy());
+  texture.minFilter=THREE.LinearMipmapLinearFilter;texture.magFilter=THREE.LinearFilter;
+  return texture;
  }
 
  function addSpot(side,z,power=1180){
