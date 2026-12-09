@@ -74,11 +74,11 @@ const warpStart = source.indexOf("const fragment=\`uniform sampler2D uMap;unifor
 const warpEnd = source.indexOf("\`;", warpStart) + 2;
 assert.ok(warpStart >= 0 && warpEnd > 1, "Optical warp shader must exist");
 const warpShader = source.slice(warpStart, warpEnd);
-assert.match(warpShader, /float lens=exp\\(-dot\\(delta,delta\\)\\*18\\.0\\);/, "Warp must use a smooth, non-oscillating lens field");
-assert.match(warpShader, /vec2 offset=radial\\*lens\\*energy\\*uWarpStrength\\*\\.035;/, "Warp displacement must remain smooth and radial");
-assert.match(warpShader, /vec3 color=texture2D\\(uMap,warped\\)\\.rgb;/, "Warp must sample the original colour image");
-assert.match(warpShader, /gl_FragColor=vec4\\(color,1\\.0\\)/, "Warp must output the original colour image");
-assert.doesNotMatch(warpShader, /sin\\(|cos\\(|waveHighlight|lateralDisplacement|secondary|primary/i,
+assert.ok(warpShader.includes("float lens=exp(-dot(delta,delta)*18.0);"), "Warp must use a smooth, non-oscillating lens field");
+assert.ok(warpShader.includes("vec2 offset=radial*lens*energy*uWarpStrength*.035;"), "Warp displacement must remain smooth and radial");
+assert.ok(warpShader.includes("vec3 color=texture2D(uMap,warped).rgb;"), "Warp must sample the original colour image");
+assert.ok(warpShader.includes("gl_FragColor=vec4(color,1.0)"), "Warp must output the original colour image");
+assert.ok(!["sin(","cos(","waveHighlight","lateralDisplacement","secondary","primary"].some(token => warpShader.includes(token)),
   "Warp must not generate ripple bands, streaks, or line artifacts");
 
 assert.doesNotMatch(html, /grayscale\(1\)/i, "No SABLE photograph may be forcibly converted to grayscale");
