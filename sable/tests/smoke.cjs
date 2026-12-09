@@ -50,20 +50,26 @@ for (const key of requiredMedia) {
 assert.match(html, /<title>SABLE — A Visual Field Guide<\/title>/);
 assert.match(html, /duration:2\.42/, "Logo lockup must retain its original travel duration");
 assert.ok(html.includes('duration:.68,ease:"power3.out"},2.38)'), "Hero imagery must begin revealing at 2.38s and finish in 0.68s");
+assert.ok(html.includes("const sceneProgress=progress;"), "The first scroll must move the hero immediately");
+assert.ok(html.includes("lerp: siteCoarsePointer ? .20 : .24"), "Scroll interpolation must respond faster");
+assert.ok(html.includes("wheelMultiplier: 1.15"), "Wheel input must be more responsive");
+assert.ok(html.includes("height:620vh!important"), "Desktop gallery runway must be shorter");
+assert.ok(html.includes("height:520vh!important"), "Mobile gallery runway must be shorter");
+assert.ok(html.includes("if(focusActive)closeArtwork();"), "Artwork focus must release on scroll");
 assert.match(html, /never-still-portrait\.png/);
 assert.match(html, /alt="Color-lit editorial fashion portrait"/, "Original SABLE portrait description must be restored");
-assert.equal(media["01.webp"], "https://images.unsplash.com/photo-1586425254904-66e1576a340a?auto=format&fit=crop&w=1600&q=85");
-assert.equal(media["26.webp"], "https://images.unsplash.com/photo-1701756178757-756b4d824d8c?auto=format&fit=crop&w=1800&q=90");
-assert.equal(media["gallery-01.webp"], "https://images.unsplash.com/photo-1705171600763-e6a13b818cef?auto=format&fit=crop&w=1800&q=88");
-assert.equal(media["gallery-03.webp"], "https://images.unsplash.com/photo-1777792405938-04bdd3f47a70?auto=format&fit=crop&w=1800&q=88");
-assert.equal(media["gallery-04.webp"], "https://images.unsplash.com/photo-1777150388527-6b789faa15e8?auto=format&fit=crop&w=1800&q=88");
-assert.equal(media["gallery-05.webp"], "https://images.unsplash.com/photo-1759516132222-d9110d5aca6b?auto=format&fit=crop&w=1800&q=88");
-assert.equal(media["gallery-06.webp"], "https://images.unsplash.com/photo-1755956450955-11d565f19938?auto=format&fit=crop&w=1800&q=88");
+assert.equal(media["01.webp"], "https://images.unsplash.com/photo-1755796594130-d25977e4951b?auto=format&fit=crop&w=1800&q=88");
+assert.equal(media["26.webp"], "https://assets.lummi.ai/assets/QmQzTBXmUDQkZ4WpQTKv5Hvmw5yEFLJnriXQe1oFTrhXqR?auto=format&w=1500");
+assert.equal(media["gallery-01.webp"], "https://cdn.shopify.com/s/files/1/0084/1845/9705/files/M-KAE_21_03_20252892_LOWRES_cede2388-ac5a-466b-9247-f847f9a92861.jpg?v=1743407185&width=1800");
+assert.equal(media["gallery-03.webp"], "https://images.squarespace-cdn.com/content/v1/57a03fe38419c284aee921dc/1477247636046-3C2WICNWASULD6ZUE2DD/thismintymoment_DSC01356_b3.jpg");
+assert.equal(media["gallery-04.webp"], "https://images.squarespace-cdn.com/content/v1/5b0aed1f266c07fe673093c2/1613555683132-KCGWTLS4RIIDF0J936UJ/Dialogue%2B11.jpg");
+assert.equal(media["gallery-05.webp"], "https://static.wixstatic.com/media/d1618d_2d9cf594667644e89f3fe8f097276aa7~mv2.jpg/v1/fill/w_1800%2Ch_1800%2Cq_90%2Cenc_avif%2Cquality_auto/d1618d_2d9cf594667644e89f3fe8f097276aa7~mv2.jpg");
+assert.equal(media["gallery-06.webp"], "https://cdn.shopify.com/s/files/1/0254/1964/4990/t/10/assets/d99dc4306141--SpeciaFeature-Spring-colored-items-260224-25-03-a72865.jpg?v=1773395103");
 assert.doesNotMatch(html, /OBSCURA/i, "The page must retain SABLE identity");
 assert.ok(fs.existsSync(path.join(root, "media", "never-still-portrait.png")), "The original portrait asset must exist");
 assert.doesNotMatch(scripts[0][2], /\bdebugger\b/);
 
-assert.match(worker, /version:"6\.2\.0"/);
+assert.match(worker, /version:"6\.3\.0"/);
 assert.match(worker, /s-maxage=604800/);
 assert.match(worker, /frame-ancestors 'none'/);
 assert.match(worker, /"x-frame-options":"DENY"/);
@@ -86,7 +92,7 @@ async function runRuntimeChecks() {
       const base = "https://sable.ramans.workers.dev";
       let response = await app.fetch(new Request(base + "/healthz"), {});
       assert.equal(response.status, 200);
-      assert.deepEqual(await response.json(), { ok: true, service: "sable", version: "6.2.0" });
+      assert.deepEqual(await response.json(), { ok: true, service: "sable", version: "6.3.0" });
 
       response = await app.fetch(new Request(base + "/"), {});
       assert.equal(response.status, 200);
