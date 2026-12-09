@@ -94,7 +94,7 @@ assert.ok(fs.existsSync(path.join(projectRoot, "media", "never-still-portrait.pn
 assert.doesNotMatch(source, /\bdebugger\b/, "Remove debugger statements");
 assert.doesNotMatch(source, /console\.log\s*\(/, "Remove debug logging");
 assert.match(worker, /s-maxage=604800/, "Media responses must retain edge caching");
-assert.match(worker, /version:"6\\.4\\.0"/, "Worker health version must identify the restored image release");
+assert.match(worker, /version:"6\.4\.0"/, "Worker health version must identify the restored image release");
 
 async function runWorkerRuntimeChecks() {
   const { pathToFileURL } = require("node:url");
@@ -117,7 +117,7 @@ async function runWorkerRuntimeChecks() {
       const base = "https://sable.ramans.workers.dev";
       let response = await sableWorker.fetch(new Request(base + "/healthz"), {});
       assert.equal(response.status, 200);
-      assert.deepEqual(await response.json(), { ok: true, service: "sable", version: "6.3.0" });
+      assert.deepEqual(await response.json(), { ok: true, service: "sable", version: "6.4.0" });
 
       response = await sableWorker.fetch(new Request(base + "/"), {});
       assert.equal(response.status, 200);
