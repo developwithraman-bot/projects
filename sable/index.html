@@ -16,7 +16,7 @@
 @media(prefers-reduced-motion:reduce){.copy,.copy h1,.copy .description,.study-card img{transition:none;transform:none!important;will-change:auto}}/* Scroll-driven identity reveal is controlled by one GSAP timeline. */.field-lab{padding:clamp(80px,12vh,138px) 0 34px;border-bottom:1px solid var(--line)}.lab-topline{display:flex;justify-content:space-between;gap:18px;color:var(--muted);font:8px var(--mono);letter-spacing:.16em}.lab-intro{display:grid;grid-template-columns:1fr minmax(220px,390px);gap:40px;align-items:end;padding:42px 0 48px}.lab-intro h2{margin:20px 0 0;font:400 clamp(48px,8vw,112px)/.86 var(--display);letter-spacing:-.085em}.lab-intro p{margin:0;color:var(--muted);font:300 12px/1.95 Manrope,sans-serif;max-width:37ch}.lab-foot{display:grid;grid-template-columns:minmax(150px,.55fr) 1fr;gap:36px;max-width:880px;margin:24px 0 0 auto;padding:0 0 32px}.lab-foot span{font:8px var(--mono);letter-spacing:.16em;color:var(--accent)}.lab-foot p{margin:0;color:var(--muted);font:300 11px/1.9 Manrope,sans-serif;max-width:56ch}
 @media(max-width:700px){.lab-topline{font-size:7px}.lab-intro{grid-template-columns:1fr;gap:22px;padding:30px 0}.lab-intro h2{font-size:clamp(50px,14vw,76px)}.lab-foot{grid-template-columns:1fr;gap:12px;margin-top:18px}}
 @media(prefers-reduced-motion:reduce){}/* Optical material study */
-.material-study{position:relative;height:clamp(360px,58vw,660px);min-height:360px;overflow:hidden;border:1px solid var(--line);background:#171717;isolation:isolate;cursor:default;touch-action:pan-y}#material-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}.material-fallback{position:absolute;inset:0;background:center/cover no-repeat url('/media/never-still-portrait.png?v=6.3.0');filter:grayscale(1) brightness(.72);z-index:0}.material-readout,.material-caption{position:absolute;z-index:3;left:22px;right:22px;display:flex;justify-content:space-between;gap:16px;color:rgba(235,235,235,.62);font:8px var(--mono);letter-spacing:.15em;pointer-events:none}.material-readout{top:20px}.material-caption{bottom:18px}.material-crosshair{display:block!important;position:absolute;width:clamp(78px,10vw,132px);height:clamp(78px,10vw,132px);border:1px solid rgba(230,240,255,.58);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);opacity:0;transition:opacity .22s ease,box-shadow .22s ease;mix-blend-mode:screen;box-shadow:0 0 0 8px rgba(210,225,255,.055),0 0 34px rgba(170,205,255,.18),inset 0 0 28px rgba(210,225,255,.10)}.material-study.lens-active .material-crosshair{opacity:1}.material-crosshair:before,.material-crosshair:after{background:rgba(235,245,255,.7)}.material-crosshair:before,.material-crosshair:after{content:"";position:absolute;background:rgba(221,221,221,.38)}.material-crosshair:before{width:1px;height:12px;left:50%;top:-6px}.material-crosshair:after{height:1px;width:12px;top:50%;left:-6px}.material-controls{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}.strength-control{display:grid;grid-template-columns:auto minmax(110px,240px) 34px;align-items:center;gap:14px;color:var(--muted);font:8px var(--mono);letter-spacing:.12em}.strength-control input{width:100%;accent-color:var(--accent);cursor:pointer}.strength-control output{color:var(--white);font:10px var(--mono);text-align:right}.compare-button{border:1px solid var(--line);border-radius:999px;padding:11px 14px;background:transparent;color:var(--white);font:8px var(--mono);letter-spacing:.12em;cursor:pointer;transition:background .2s,border-color .2s}.compare-button[aria-pressed="true"]{background:var(--white);color:var(--black);border-color:var(--white)}
+.material-study{position:relative;height:clamp(360px,58vw,660px);min-height:360px;overflow:hidden;border:1px solid var(--line);background:#171717;isolation:isolate;cursor:default;touch-action:pan-y}#material-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}.material-fallback{position:absolute;inset:0;background:center/cover no-repeat url('/media/never-still-portrait.png?v=6.4.0');filter:grayscale(1) brightness(.72);z-index:0}.material-readout,.material-caption{position:absolute;z-index:3;left:22px;right:22px;display:flex;justify-content:space-between;gap:16px;color:rgba(235,235,235,.62);font:8px var(--mono);letter-spacing:.15em;pointer-events:none}.material-readout{top:20px}.material-caption{bottom:18px}.material-crosshair{display:block!important;position:absolute;width:clamp(78px,10vw,132px);height:clamp(78px,10vw,132px);border:1px solid rgba(230,240,255,.58);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);opacity:0;transition:opacity .22s ease,box-shadow .22s ease;mix-blend-mode:screen;box-shadow:0 0 0 8px rgba(210,225,255,.055),0 0 34px rgba(170,205,255,.18),inset 0 0 28px rgba(210,225,255,.10)}.material-study.lens-active .material-crosshair{opacity:1}.material-crosshair:before,.material-crosshair:after{background:rgba(235,245,255,.7)}.material-crosshair:before,.material-crosshair:after{content:"";position:absolute;background:rgba(221,221,221,.38)}.material-crosshair:before{width:1px;height:12px;left:50%;top:-6px}.material-crosshair:after{height:1px;width:12px;top:50%;left:-6px}.material-controls{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}.strength-control{display:grid;grid-template-columns:auto minmax(110px,240px) 34px;align-items:center;gap:14px;color:var(--muted);font:8px var(--mono);letter-spacing:.12em}.strength-control input{width:100%;accent-color:var(--accent);cursor:pointer}.strength-control output{color:var(--white);font:10px var(--mono);text-align:right}.compare-button{border:1px solid var(--line);border-radius:999px;padding:11px 14px;background:transparent;color:var(--white);font:8px var(--mono);letter-spacing:.12em;cursor:pointer;transition:background .2s,border-color .2s}.compare-button[aria-pressed="true"]{background:var(--white);color:var(--black);border-color:var(--white)}
 @media(max-width:700px){.material-study{height:430px}.material-crosshair{width:clamp(62px,18vw,86px)}.material-readout,.material-caption{left:12px;right:12px;font-size:6px;letter-spacing:.1em}.material-readout{top:13px}.material-caption{bottom:13px}.material-controls{align-items:flex-start;flex-direction:column;gap:18px}.strength-control{width:100%;grid-template-columns:auto 1fr 34px}.compare-button{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.material-crosshair,.compare-button{transition:none}}/* Three-part experience */
 #warp-text{position:relative;z-index:4;background:#101010;color:#ededed;padding:clamp(68px,9vh,108px) var(--pad) clamp(54px,7vh,80px);border:0}#warp-text .lab-topline{padding-bottom:24px;border-bottom:1px solid rgba(237,237,237,.14)}#warp-text .lab-intro{grid-template-columns:1fr;gap:16px;padding:34px 0 28px}#warp-text .lab-intro h2{font-size:clamp(48px,8vw,104px);margin:0}#warp-text .lab-intro p{max-width:44ch;font-size:11px}#warp-text .material-study{height:clamp(390px,55vw,680px);border:0;background:#090909}.material-crosshair{width:clamp(70px,9vw,116px);z-index:4;box-shadow:0 0 0 7px rgba(221,221,221,.025),inset 0 0 18px rgba(221,221,221,.055)}.material-crosshair:before{height:8px;top:-4px}.material-crosshair:after{width:8px;left:-4px}.material-readout,.material-caption{z-index:5}#warp-text .material-controls{border-color:rgba(237,237,237,.15)}.material-controls-compare{justify-content:space-between}.fixed-refraction-label{color:var(--muted);font:8px var(--mono);letter-spacing:.14em}#warp-text .lab-foot{padding-bottom:0}/* Single-world gallery: architectural shell + real photographic works only. */
@@ -88,7 +88,7 @@ html,body,#reel-track,#experience,.after-reel,.field-lab,#warp-text,.portal,.por
 .gallery-ending{background:#000;color:#eee}.gallery-ending-stage{background:#000;perspective:1200px;transform-style:preserve-3d}.gallery-ending-stage::before{z-index:0;background:radial-gradient(ellipse at 50% 48%,rgba(190,198,205,.105),transparent 34%),radial-gradient(ellipse at 50% 54%,rgba(78,91,105,.12),transparent 62%),linear-gradient(0deg,rgba(0,0,0,.72),transparent 28%,transparent 72%,rgba(0,0,0,.4))}.gallery-ending-stage::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.12;background-image:radial-gradient(rgba(255,255,255,.32) .55px,transparent .8px);background-size:5px 5px;mask-image:radial-gradient(ellipse at center,#000,transparent 76%)}#ending-particle-canvas{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block;pointer-events:none;outline:0}.gallery-ending-side{z-index:4;top:50%;width:min(20vw,290px);transform:translateY(-50%);will-change:transform,opacity}.gallery-ending-left{left:clamp(22px,6vw,96px);text-align:left}.gallery-ending-right{right:clamp(22px,6vw,96px);text-align:right}.gallery-ending-side>span{color:rgba(235,239,242,.48);font-size:8px}.gallery-ending-side h2{font-size:clamp(38px,4.2vw,62px);line-height:.86;letter-spacing:-.09em}.gallery-ending-meta{z-index:5}.gallery-ending-stage.ending-webgl-lost #ending-particle-canvas{opacity:0}
 @media(max-width:700px){.gallery-ending-side{top:50%;width:27vw}.gallery-ending-left{left:14px}.gallery-ending-right{right:14px}.gallery-ending-side>span{font-size:5px;letter-spacing:.1em;margin-bottom:8px}.gallery-ending-side h2{font-size:clamp(18px,5vw,25px);line-height:.9;letter-spacing:-.075em}.gallery-ending-meta{font-size:5px;gap:8px}.gallery-ending-meta span{max-width:47%}}
 @media(prefers-reduced-motion:reduce){.gallery-ending-side{will-change:auto}}/* NEVER STILL image treatment */
-.material-study{background:#000}.material-fallback{background-image:url('/media/never-still-portrait.png?v=6.3.0');filter:none;background-color:#000}.material-title{position:absolute;z-index:2;left:50%;top:50%;width:100%;transform:translate(-50%,-50%);white-space:nowrap;text-align:center;pointer-events:none;user-select:none;font-family:var(--display,var(--sans));font-size:clamp(54px,12.8vw,190px);font-weight:700;line-height:.78;letter-spacing:-.105em;color:transparent;-webkit-text-stroke:1px rgba(242,245,248,.42);text-shadow:0 0 34px rgba(210,225,255,.12);mix-blend-mode:screen;opacity:.58}.material-readout,.material-caption{z-index:4}.material-crosshair{z-index:5}
+.material-study{background:#000}.material-fallback{background-image:url('/media/never-still-portrait.png?v=6.4.0');filter:none;background-color:#000}.material-title{position:absolute;z-index:2;left:50%;top:50%;width:100%;transform:translate(-50%,-50%);white-space:nowrap;text-align:center;pointer-events:none;user-select:none;font-family:var(--display,var(--sans));font-size:clamp(54px,12.8vw,190px);font-weight:700;line-height:.78;letter-spacing:-.105em;color:transparent;-webkit-text-stroke:1px rgba(242,245,248,.42);text-shadow:0 0 34px rgba(210,225,255,.12);mix-blend-mode:screen;opacity:.58}.material-readout,.material-caption{z-index:4}.material-crosshair{z-index:5}
 @media(max-width:700px){.material-title{font-size:clamp(42px,13vw,82px);-webkit-text-stroke:.7px rgba(242,245,248,.46)}.material-readout,.material-caption{left:12px;right:12px;font-size:6px;letter-spacing:.1em}}/* Ending: deeper Parallax/Kasane-style cursor response,pure black ground. */
 .gallery-ending-stage::before{background:linear-gradient(0deg,rgba(0,0,0,.62),transparent 24%,transparent 78%,rgba(0,0,0,.28))}.gallery-ending-stage::after{opacity:.045}.gallery-ending-side h2{position:relative;transform:translateZ(42px) rotateY(2deg);text-shadow:0 1px 0 rgba(255,255,255,.12),0 8px 22px rgba(0,0,0,.85),0 20px 42px rgba(0,0,0,.48);will-change:transform}.gallery-ending-right h2{transform:translateZ(54px) rotateY(-2deg)}.gallery-ending-side>span{transform:translateZ(24px);display:block}#ending-particle-canvas{transform:translateZ(0);will-change:transform}
 @media(max-width:700px){.gallery-ending-side h2{transform:translateZ(24px) rotateY(1deg)}.gallery-ending-right h2{transform:translateZ(30px) rotateY(-1deg)}}/* Preserve the uploaded portrait's native 480:821 aspect ratio. */
@@ -496,7 +496,7 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
 <section id="reel-track" aria-label="SABLE interactive visual field guide">
  <main id="experience" aria-label="An interactive photographic study of light, form and perception">
   <canvas id="render"></canvas>
-  <img id="fallback-image" src="/media/01.webp?v=6.3.0" alt="Color-lit editorial fashion portrait">
+  <img id="fallback-image" src="/media/01.webp?v=6.4.0" alt="Color-lit editorial fashion portrait">
   <div class="brand"><span class="brand-symbol"><svg class="sable-symbol" viewBox="0 0 64 64" role="img" aria-label="SABLE symbol"><path d="M13 27V13h14 M37 13h14v14 M51 37v14H37 M27 51H13V37" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/><circle cx="32" cy="32" r="3" fill="currentColor"/></svg></span><span class="brand-word">SABLE</span></div>
   
   
@@ -573,15 +573,14 @@ if(siteCoarsePointer) ScrollTrigger.config({ignoreMobileResize:true});
 let siteLenis = null;
 if (!siteReducedMotion) {
  siteLenis = new Lenis({
-  lerp: siteCoarsePointer ? .20 : .24,
+  lerp: siteCoarsePointer ? .28 : .26,
   smoothWheel: true,
-  syncTouch: siteCoarsePointer,
-  syncTouchLerp: .11,
+  syncTouch: false,
   touchInertiaExponent: 1.7,
   anchors: true,
   autoRaf: false,
   stopInertiaOnNavigate: true,
-  wheelMultiplier: 1.15
+  wheelMultiplier: 1.12
  });
  siteLenis.on("scroll", ScrollTrigger.update);
  gsap.ticker.add(time => siteLenis.raf(time * 1000));
@@ -595,12 +594,12 @@ const chapters=[
  {k:"03 / MATERIAL & FORM",t:"Form<br>holds light.",d:"Light catches the surface, exposing the grain, tension and depth held within its texture."},
  {k:"04 / COMPOSITION",t:"Every detail<br>has a place.",d:"Each element earns its place. The frame settles when nothing competes for attention."}
 ];
-const paths=["/media/01.webp?v=6.3.0","/media/02.webp?v=6.3.0","/media/03.webp?v=6.3.0","/media/04.webp?v=6.3.0"];
+const paths=["/media/01.webp?v=6.4.0","/media/02.webp?v=6.4.0","/media/03.webp?v=6.4.0","/media/04.webp?v=6.4.0"];
 const $=s=>document.querySelector(s);
 const canvas=$("#render"),track=$("#reel-track"),copy=$("#copy"),experience=$("#experience");
 const mobile=matchMedia("(max-width:700px), (pointer:coarse)").matches;
 const reducedMotion=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let renderer,scene,camera,frames=[],baseRadius=1.62,targetTurn=0,currentTurn=0,active=0,pointerX=0,pointerY=0,smoothX=0,smoothY=0,reelVisible=false,reelRaf=0,scrollUpdateRaf=0,heroFocusMix=0,heroFocused=false,heroFocusedIndex=-1;
+let renderer,scene,camera,frames=[],baseRadius=1.62,targetTurn=0,currentTurn=0,active=0,pointerX=0,pointerY=0,smoothX=0,smoothY=0,reelVisible=false,reelRaf=0,scrollUpdateRaf=0,lastHeroRender=0,heroFocusMix=0,heroFocused=false,heroFocusedIndex=-1;
 const heroFocusState={mix:0},heroRaycaster=new THREE.Raycaster(),heroPointer=new THREE.Vector2();
 let heroFocusVelocity=0,heroFocusReturnFinish=null;
 const clock=new THREE.Clock();
@@ -750,7 +749,7 @@ function coverTexture(texture){
  texture.minFilter=THREE.LinearMipmapLinearFilter;
  texture.magFilter=THREE.LinearFilter;
  texture.generateMipmaps=true;
- texture.anisotropy=mobile?1:Math.min(8,renderer.capabilities.getMaxAnisotropy());
+ texture.anisotropy=mobile?1:Math.min(4,renderer.capabilities.getMaxAnisotropy());
  texture.needsUpdate=true;
 }
 function resize(){
@@ -761,7 +760,7 @@ function resize(){
  camera.fov=mobile?43:39;
  camera.updateProjectionMatrix();
  renderer.setSize(w,h,false);
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?.78:1.15));
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?.62:.9));
  baseRadius=mobile?1.43:1.62;
 }
 function showFallback(error){
@@ -773,11 +772,11 @@ function showFallback(error){
 }
 function init(){
  try{
-  renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile,alpha:false,powerPreference:"low-power"});
+  renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:"low-power"});
   renderer.setClearColor(0x090a0a,1);
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?.9:1.25));
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?.62:.9));
   scene=new THREE.Scene();scene.background=new THREE.Color(0x090a0a);
   camera=new THREE.PerspectiveCamera(mobile?42:38,innerWidth/innerHeight,.1,40);
   camera.position.set(0,0,mobile?8.0:7.35);camera.lookAt(0,0,0);
@@ -811,6 +810,7 @@ function scheduleScrollUpdate(){
 function renderReelFrame(){
  reelRaf=0;
  if(!renderer||!frames.length||!reelVisible||document.hidden)return;
+ const frameNow=performance.now();if(frameNow-lastHeroRender<(mobile?1000/30:1000/45)){reelRaf=requestAnimationFrame(renderReelFrame);return;}lastHeroRender=frameNow;
  const delta=Math.min(.05,Math.max(.001,clock.getDelta())),elapsed=clock.elapsedTime,pointerEase=1-Math.exp(-delta*3.2);
  const focusOmega=7.2,focusError=heroFocusState.mix-heroFocusMix;
  heroFocusVelocity+=(focusOmega*focusOmega*focusError-2*focusOmega*heroFocusVelocity)*delta;
@@ -931,7 +931,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
  const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches,coarse=matchMedia("(pointer:coarse)").matches;
  const roomHalfWidth=coarse?3.4:5.4,pictureX=roomHalfWidth-.38,frameX=roomHalfWidth-.31;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
- const urls=[null,"/media/gallery-01.webp?v=6.3.0","/media/gallery-03.webp?v=6.3.0","/media/gallery-04.webp?v=6.3.0","/media/gallery-05.webp?v=6.3.0","/media/gallery-06.webp?v=6.3.0","/media/26.webp?v=6.3.0"];
+ const urls=[null,"/media/gallery-01.webp?v=6.4.0","/media/gallery-03.webp?v=6.4.0","/media/gallery-04.webp?v=6.4.0","/media/gallery-05.webp?v=6.4.0","/media/gallery-06.webp?v=6.4.0","/media/26.webp?v=6.4.0"];
  const works=[
   null,
   {title:"THE HUMAN TRACE",category:"01 / SHADOW STUDY",note:"The body leaves a second image behind. Here, the shadow becomes a portrait of its own — presence reduced to outline and light.",credit:"ANDREW LVOV / UNSPLASH"},
@@ -960,7 +960,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
  const galleryStageTop=stage.querySelector(".gallery-top"),galleryStageBottom=stage.querySelector(".gallery-bottom"),vignette=stage.querySelector(".gallery-vignette");
 
  function monoTexture(source){
-  const image=source.image,scale=Math.min(1,(coarse?960:1440)/Math.max(image.width,image.height));
+  const image=source.image,scale=Math.min(1,(coarse?720:1200)/Math.max(image.width,image.height));
   const surface=document.createElement("canvas");
   surface.width=Math.max(1,Math.round(image.width*scale));surface.height=Math.max(1,Math.round(image.height*scale));
   const context=surface.getContext("2d",{willReadFrequently:true});
@@ -973,7 +973,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
   context.putImageData(frame,0,0);
   const texture=new THREE.CanvasTexture(surface);
   texture.colorSpace=THREE.SRGBColorSpace;
-  texture.anisotropy=Math.min(coarse?2:8,renderer.capabilities.getMaxAnisotropy());
+  texture.anisotropy=Math.min(coarse?1:4,renderer.capabilities.getMaxAnisotropy());
   texture.minFilter=THREE.LinearMipmapLinearFilter;texture.magFilter=THREE.LinearFilter;
   return texture;
  }
@@ -1118,7 +1118,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
 
  function draw(now){
   raf=0;if(!visible||!renderer)return;
-  const dt=Math.min(.05,Math.max(.001,(now-lastFrameTime)/1000||1/60));lastFrameTime=now;
+  if(now-lastFrameTime<(coarse?1000/30:1000/45)){raf=requestAnimationFrame(draw);return;}const dt=Math.min(.05,Math.max(.001,(now-lastFrameTime)/1000||1/60));lastFrameTime=now;
   update(dt);renderer.render(scene,camera);
   const tr=clamp(progress/.88,0,1),fr=clamp((progress-.88)/.12,0,1),fp=fr*fr*(3-2*fr),iz=firstArtworkZ-tr*(sideWorkCount-1)*artSpacing,dz=lerp(iz+6.8,finalArtworkZ+8.9,fp);
   const tx=focusActive&&focusRig?focusRig.x:easedPointerX*(coarse?.045:.24),ty=focusActive&&focusRig?focusRig.y:-easedPointerY*(coarse?.025:.12),tz=focusActive&&focusRig?focusRig.z:dz;
@@ -1130,7 +1130,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
  function resize(){
   if(!renderer||!camera)return;
   const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);
-  renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.72:1.0));
+  renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.58:.82));
   camera.aspect=w/h;camera.updateProjectionMatrix();
   if(reduced){update(1);renderer.render(scene,camera);}
  }
@@ -1232,9 +1232,9 @@ document.addEventListener("visibilitychange",syncReelLoop);
 
  async function init(){
   try{
-   renderer=new THREE.WebGLRenderer({canvas,alpha:false,antialias:!coarse,powerPreference:"high-performance"});
+   renderer=new THREE.WebGLRenderer({canvas,alpha:false,antialias:false,powerPreference:"low-power"});
    renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
-   renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.72:1.1));
+   renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.58:.82));
    renderer.setSize(Math.max(1,stage.clientWidth),Math.max(1,stage.clientHeight),false);
    renderer.setClearColor(0x000000,1);
    scene=new THREE.Scene();scene.background=new THREE.Color(0x000000);
@@ -1364,9 +1364,9 @@ document.addEventListener("visibilitychange",syncReelLoop);
 (()=>{
  const stage=document.querySelector(".gallery-ending-stage"),canvas=document.getElementById("ending-particle-canvas");if(!stage||!canvas)return;
  const T=THREE,reduced=matchMedia("(prefers-reduced-motion:reduce)").matches,coarse=matchMedia("(pointer:coarse)").matches;
- const TOTAL=coarse?18000:36000,GLYPH_COUNT=Math.floor(TOTAL*.88),AMBIENT_COUNT=TOTAL-GLYPH_COUNT;
+ const TOTAL=coarse?10000:20000,GLYPH_COUNT=Math.floor(TOTAL*.88),AMBIENT_COUNT=TOTAL-GLYPH_COUNT;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t)};
- let renderer=null,scene=null,camera=null,points=null,geometry=null,material=null,raf=0,resizeFrame=0,visible=false,disposed=false,lastWidth=0,lastHeight=0;
+ let renderer=null,scene=null,camera=null,points=null,geometry=null,material=null,raf=0,resizeFrame=0,visible=false,disposed=false,lastWidth=0,lastHeight=0,lastRenderAt=0;
  let progress=Number(window.sableEndingProgress)||0,visualProgress=progress,pointerX=0,pointerY=0,smoothPointerX=0,smoothPointerY=0,pointerActive=false,pointerPresence=0,currentZoom=1,targetZoom=1,lastPointer=null;const brushes=[],clock=new T.Clock();
  const vertexShader=`
   attribute vec3 aScatter;attribute vec3 aTarget;attribute vec3 aColor;attribute float aSize;attribute float aSeed;attribute float aKind;
@@ -1438,15 +1438,15 @@ document.addEventListener("visibilitychange",syncReelLoop);
    Math.abs(camera.position.z-9.2/currentZoom)>.003;
   return moving;
  }
- function animate(){raf=0;if(!visible||disposed||document.hidden)return;if(render())raf=requestAnimationFrame(animate)}
+ function animate(){raf=0;if(!visible||disposed||document.hidden)return;const now=performance.now();if(now-lastRenderAt<(coarse?1000/30:1000/45)){raf=requestAnimationFrame(animate);return;}lastRenderAt=now;if(render())raf=requestAnimationFrame(animate)}
  function start(){if(!reduced&&visible&&!raf&&!disposed)raf=requestAnimationFrame(animate)}
  function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
  function setProgress(value){progress=clamp(Number(value)||0,0,1);if(reduced){visualProgress=progress;render()}else start()}
- function resize(){if(resizeFrame||disposed)return;resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;if(!renderer||disposed)return;const r=stage.getBoundingClientRect(),width=Math.max(1,Math.floor(r.width)),height=Math.max(1,Math.floor(r.height));if(width===lastWidth&&height===lastHeight)return;lastWidth=width;lastHeight=height;const dpr=Math.min(window.devicePixelRatio||1,coarse?.78:1.1);renderer.setPixelRatio(dpr);renderer.setSize(width,height,false);material.uniforms.uPixelRatio.value=dpr;camera.aspect=width/height;camera.updateProjectionMatrix();createGeometry(width,height);render()})}
+ function resize(){if(resizeFrame||disposed)return;resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;if(!renderer||disposed)return;const r=stage.getBoundingClientRect(),width=Math.max(1,Math.floor(r.width)),height=Math.max(1,Math.floor(r.height));if(width===lastWidth&&height===lastHeight)return;lastWidth=width;lastHeight=height;const dpr=Math.min(window.devicePixelRatio||1,coarse?.58:.82);renderer.setPixelRatio(dpr);renderer.setSize(width,height,false);material.uniforms.uPixelRatio.value=dpr;camera.aspect=width/height;camera.updateProjectionMatrix();createGeometry(width,height);render()})}
  function addBrush(e){if(reduced||!renderer)return;pointerActive=true;const r=stage.getBoundingClientRect(),x=((e.clientX-r.left)/Math.max(1,r.width))*2-1,y=1-((e.clientY-r.top)/Math.max(1,r.height))*2;pointerX=clamp(x,-1,1);pointerY=clamp(y,-1,1);const now=performance.now()*.001;if(lastPointer){const dt=now-lastPointer.t;if(dt>.003&&dt<.2){const dx=(x-lastPointer.x)/dt,dy=(y-lastPointer.y)/dt,speed=Math.hypot(dx*(r.width/Math.max(1,r.height)),dy);if(speed>.12){brushes.push({x,y,dx:dx/speed,dy:dy/speed,m:clamp(.03*speed,.015,.1),t:now});if(brushes.length>6)brushes.shift()}}}lastPointer={x,y,t:now};start()}
  function init(){
   try{
-   renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:false,powerPreference:"low-power"});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,coarse?.9:1.25));renderer.setClearColor(0x000000,0);renderer.outputColorSpace=T.SRGBColorSpace;
+   renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:false,powerPreference:"low-power"});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,coarse?.58:.82));renderer.setClearColor(0x000000,0);renderer.outputColorSpace=T.SRGBColorSpace;
    scene=new T.Scene();camera=new T.PerspectiveCamera(42,1,.1,80);camera.position.set(0,0,9.2);
    material=new T.ShaderMaterial({uniforms:{uTime:{value:0},uReveal:{value:0},uPixelRatio:{value:renderer.getPixelRatio()},uAspect:{value:1},uBrush:{value:Array.from({length:6},()=>new T.Vector4())}},vertexShader,fragmentShader,transparent:true,depthWrite:false,depthTest:true,blending:T.AdditiveBlending});
    points=new T.Points(new T.BufferGeometry(),material);points.frustumCulled=false;scene.add(points);resize();
@@ -1504,7 +1504,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
  function resize(){
   if(!studyRenderer)return;
   const r=host.getBoundingClientRect();
-  studyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,isCoarse?.78:1));
+  studyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,isCoarse?.58:.82));
   studyRenderer.setSize(Math.max(1,r.width),Math.max(1,r.height),false);
   studyCamera.left=-r.width/2;studyCamera.right=r.width/2;studyCamera.top=r.height/2;studyCamera.bottom=-r.height/2;studyCamera.updateProjectionMatrix();
   if(studyMaterial)studyMaterial.uniforms.uAspect.value=r.width/Math.max(1,r.height);
@@ -1548,7 +1548,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
  function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
  function initStudy(){
   try{
-   studyRenderer=new THREE.WebGLRenderer({canvas:materialCanvas,alpha:false,antialias:!isCoarse,powerPreference:"low-power"});
+   studyRenderer=new THREE.WebGLRenderer({canvas:materialCanvas,alpha:false,antialias:false,powerPreference:"low-power"});
    studyRenderer.outputColorSpace=THREE.SRGBColorSpace;
    studyRenderer.setClearColor(0x171918,1);
    studyScene=new THREE.Scene();
@@ -1556,7 +1556,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
    studyMaterial=new THREE.ShaderMaterial({uniforms:{uMap:{value:null},uPointer:{value:pointer},uAspect:{value:1.62},uVelocity:{value:velocity},uImpulse:{value:0},uActive:{value:0},uWarpStrength:{value:.75},uTime:{value:0}},vertexShader:vertex,fragmentShader:fragment});
    studyMesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),studyMaterial);studyScene.add(studyMesh);
    const loader=new THREE.TextureLoader();
-   loader.load("/media/never-still-portrait.png?v=6.3.0",tex=>{
+   loader.load("/media/never-still-portrait.png?v=6.4.0",tex=>{
     const image=tex.image,fitCanvas=document.createElement("canvas");fitCanvas.width=960;fitCanvas.height=1642;
     const fitContext=fitCanvas.getContext("2d");if(!fitContext)throw Error("Portrait fitting canvas unavailable");
     fitContext.fillStyle="#090909";fitContext.fillRect(0,0,fitCanvas.width,fitCanvas.height);
