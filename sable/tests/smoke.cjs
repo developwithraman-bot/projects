@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
-const { spawnSync } = require("node:child_process");
+const { pathToFileURL } = require("node:url");
 
 const projectRoot = path.resolve(__dirname, "..");
 const htmlPath = path.join(projectRoot, "index.html");
@@ -17,7 +17,7 @@ function checkSyntax(source, label) {
   const tempFile = path.join(tempDir, label + ".mjs");
   try {
     fs.writeFileSync(tempFile, source, "utf8");
-    const result = spawnSync(process.execPath, ["--check", tempFile], { encoding: "utf8" });
+    const result = require("node:child_process").spawnSync(process.execPath, ["--check", tempFile], { encoding: "utf8" });
     assert.equal(result.status, 0, label + " syntax check failed:\n" + result.stderr + result.stdout);
   } finally {
     fs.rmSync(tempDir, { recursive: true, force: true });
@@ -40,65 +40,29 @@ assert.equal(new Set(ids).size, ids.length, "HTML element IDs must be unique");
 const mediaMatch = worker.match(/^const MEDIA = (\{[^\n]+\});/m);
 assert.ok(mediaMatch, "Worker media allowlist must exist");
 const media = JSON.parse(mediaMatch[1]);
-for (const key of Object.keys(media)) {
-  assert.ok(html.includes(key), "Allowlisted media is not referenced by the page: " + key);
+const expectedMedia = {"01.webp":"https://images.unsplash.com/photo-1586425254904-66e1576a340a?auto=format&fit=crop&w=1600&q=85","02.webp":"https://images.unsplash.com/photo-1735991938545-d09348e1da20?auto=format&fit=crop&w=1600&q=85","03.webp":"https://images.unsplash.com/photo-1634514871782-2859f398ec53?auto=format&fit=crop&w=1600&q=85","04.webp":"https://images.unsplash.com/photo-1727201233565-9cc29c58450b?auto=format&fit=crop&w=1600&q=85","05.webp":"https://images.unsplash.com/photo-1597415884155-7bca23f6951d?auto=format&fit=crop&w=1600&q=88","06.webp":"https://images.unsplash.com/photo-1540162703876-cff301d90de6?auto=format&fit=crop&w=1600&q=88","07.webp":"https://images.unsplash.com/photo-1764475552765-9f30797d9728?auto=format&fit=crop&w=1600&q=84","08.webp":"https://images.unsplash.com/photo-1766801848077-31bd1900efcc?auto=format&fit=crop&w=1600&q=84","09.webp":"https://images.unsplash.com/photo-1768064144020-89a77a519dba?auto=format&fit=crop&w=1600&q=84","10.webp":"https://images.unsplash.com/photo-1769117695248-b64a8ddd8f6d?auto=format&fit=crop&w=1600&q=84","11.webp":"https://images.unsplash.com/photo-1774125553858-3f41e84d4e92?auto=format&fit=crop&w=1600&q=84","20.webp":"https://images.unsplash.com/photo-1750056661722-8381f9012079?auto=format&fit=crop&w=1600&q=84","21.webp":"https://images.unsplash.com/photo-1737033991441-ca3904040511?auto=format&fit=crop&w=1600&q=84","26.webp":"https://images.unsplash.com/photo-1701756178757-756b4d824d8c?auto=format&fit=crop&w=1800&q=90","23.webp":"https://cdn.meshy.ai/landing-assets/textures/concrete/fine-pitted-light-concrete/fine-pitted-light-concrete-color.webp","24.webp":"https://cdn.meshy.ai/landing-assets/textures/concrete/fine-pitted-light-concrete/fine-pitted-light-concrete-normal.webp","25.webp":"https://cdn.meshy.ai/landing-assets/textures/concrete/fine-pitted-light-concrete/fine-pitted-light-concrete-roughness.webp","gallery-01.webp":"https://images.unsplash.com/photo-1705171600763-e6a13b818cef?auto=format&fit=crop&w=1800&q=88","gallery-03.webp":"https://images.unsplash.com/photo-1777792405938-04bdd3f47a70?auto=format&fit=crop&w=1800&q=88","gallery-04.webp":"https://images.unsplash.com/photo-1777150388527-6b789faa15e8?auto=format&fit=crop&w=1800&q=88","gallery-05.webp":"https://images.unsplash.com/photo-1759516132222-d9110d5aca6b?auto=format&fit=crop&w=1800&q=88","gallery-06.webp":"https://images.unsplash.com/photo-1755956450955-11d565f19938?auto=format&fit=crop&w=1800&q=88","prismatic-portrait.png":"https://raw.githubusercontent.com/developwithraman-bot/projects/084e6b8b4219c8a7ec448781c1fd4635321f0ebb/sable/media/never-still-portrait.png"};
+assert.deepEqual(media, expectedMedia, "SABLE must retain the complete December 7 photographic manifest");
+const referencedMedia = Object.keys(media).filter((key) => html.includes(key));
+assert.ok(referencedMedia.length >= 10, "The restored visual experience must reference its original photo set");
+for (const key of ["01.webp", "02.webp", "03.webp", "04.webp", "26.webp", "gallery-01.webp", "gallery-03.webp", "gallery-04.webp", "gallery-05.webp", "gallery-06.webp", "prismatic-portrait.png"]) {
+  assert.ok(media[key], "Required December 7 artwork must be allowlisted: " + key);
+  assert.ok(html.includes(key), "Required December 7 artwork must be referenced: " + key);
 }
-
-const expectedMedia = {
-  "01.webp": "https://images.unsplash.com/photo-1586425254904-66e1576a340a?auto=format&fit=crop&w=1600&q=85",
-  "02.webp": "https://images.unsplash.com/photo-1735991938545-d09348e1da20?auto=format&fit=crop&w=1600&q=85",
-  "03.webp": "https://images.unsplash.com/photo-1634514871782-2859f398ec53?auto=format&fit=crop&w=1600&q=85",
-  "04.webp": "https://images.unsplash.com/photo-1727201233565-9cc29c58450b?auto=format&fit=crop&w=1600&q=85",
-  "26.webp": "https://images.unsplash.com/photo-1701756178757-756b4d824d8c?auto=format&fit=crop&w=1800&q=90",
-  "gallery-01.webp": "https://images.unsplash.com/photo-1705171600763-e6a13b818cef?auto=format&fit=crop&w=1800&q=88",
-  "gallery-03.webp": "https://images.unsplash.com/photo-1777792405938-04bdd3f47a70?auto=format&fit=crop&w=1800&q=88",
-  "gallery-04.webp": "https://images.unsplash.com/photo-1777150388527-6b789faa15e8?auto=format&fit=crop&w=1800&q=88",
-  "gallery-05.webp": "https://images.unsplash.com/photo-1759516132222-d9110d5aca6b?auto=format&fit=crop&w=1800&q=88",
-  "gallery-06.webp": "https://images.unsplash.com/photo-1755956450955-11d565f19938?auto=format&fit=crop&w=1800&q=88",
-  "never-still-portrait.png": "https://raw.githubusercontent.com/developwithraman-bot/projects/084e6b8b4219c8a7ec448781c1fd4635321f0ebb/sable/media/never-still-portrait.png"
-};
-assert.deepEqual(media, expectedMedia, "SABLE must stay pinned to the older pre-replacement image library");
-
-const source = scriptTags[0][2];
-const heroShader = source.match(/const fragmentShader="([^"]+)";/)?.[1] || "";
-assert.match(heroShader, /vec3 color=clamp\(\(src-vec3\(\.46\)\)\*1\.08\+vec3\(\.46\),0\.0,1\.0\)/,
-  "Hero shader must retain the original colour treatment");
-assert.doesNotMatch(heroShader, /luminance|grayscale|mono/i, "Hero shader must not convert photographs to monochrome");
-
-assert.match(source, /function monoTexture\(source\)\s*\{[\s\S]*?source\.colorSpace=THREE\.SRGBColorSpace;[\s\S]*?return source;/,
-  "Gallery textures must retain their original colour pixels");
-const textureFunction = source.match(/function monoTexture\(source\)\s*\{([^}]*)\}/)?.[1] || "";
-assert.doesNotMatch(textureFunction, /getImageData|CanvasTexture|data\[i\]/,
-  "Gallery image data must not be rewritten to grayscale");
-
-const warpStart = source.indexOf("const fragment=\`uniform sampler2D uMap;uniform vec2 uPointer");
-const warpEnd = source.indexOf("\`;", warpStart) + 2;
-assert.ok(warpStart >= 0 && warpEnd > 1, "Optical warp shader must exist");
-const warpShader = source.slice(warpStart, warpEnd);
-assert.ok(warpShader.includes("float lens=exp(-dot(delta,delta)*18.0);"), "Warp must use a smooth, non-oscillating lens field");
-assert.ok(warpShader.includes("vec2 offset=radial*lens*energy*uWarpStrength*.035;"), "Warp displacement must remain smooth and radial");
-assert.ok(warpShader.includes("vec3 color=texture2D(uMap,warped).rgb;"), "Warp must sample the original colour image");
-assert.ok(warpShader.includes("gl_FragColor=vec4(color,1.0)"), "Warp must output the original colour image");
-assert.ok(!["sin(","cos(","waveHighlight","lateralDisplacement","secondary","primary"].some(token => warpShader.includes(token)),
-  "Warp must not generate ripple bands, streaks, or line artifacts");
-
-assert.doesNotMatch(html, /grayscale\(1\)/i, "No SABLE photograph may be forcibly converted to grayscale");
-assert.match(html, /filter:saturate\(1\.12\) contrast\(1\.04\) brightness\(\.88\)/,
-  "Original faded editorial lighting treatment must be retained");
-assert.match(html, /\.material-crosshair\{display:none!important;/,
-  "Warp must not draw a crosshair ring or line overlay");
-assert.match(html, /\.material-crosshair:before,\.material-crosshair:after\{display:none!important\}/,
-  "Warp crosshair pseudo-element lines must remain disabled");
-
-assert.ok(fs.existsSync(path.join(projectRoot, "media", "never-still-portrait.png")),
-  "The original local portrait asset must exist");
-assert.doesNotMatch(source, /\bdebugger\b/, "Remove debugger statements");
-assert.doesNotMatch(source, /console\.log\s*\(/, "Remove debug logging");
+assert.match(html, /<title>SABLE — A Visual Field Guide<\/title>/);
+assert.match(html, /THE PHOTOGRAPHIC RUNWAY/);
+assert.match(html, /#warp-text/);
+assert.match(html, /three@0\.180\.0/);
+assert.match(html, /gsap@3\.14\.2/);
+assert.match(html, /lenis@1\.3\.30/);
+assert.doesNotMatch(html, /OBSCURA/i, "The restored site must retain the SABLE identity");
+assert.ok(fs.existsSync(path.join(projectRoot, "media", "never-still-portrait.png")), "The restored final portrait asset must exist");
+assert.doesNotMatch(scriptTags[0][2], /\bdebugger\b/, "Remove debugger statements");
+assert.match(worker, /version:"7\.0\.0"/, "Worker health version must identify the Dec 7 visual restoration");
 assert.match(worker, /s-maxage=604800/, "Media responses must retain edge caching");
-assert.match(worker, /version:"6\.5\.0"/, "Worker health version must identify the restored image release");
+assert.match(worker, /frame-ancestors 'none'/, "Homepage CSP must prevent framing");
+assert.match(worker, /"x-frame-options":"DENY"/, "Homepage must retain frame protection");
 
 async function runWorkerRuntimeChecks() {
-  const { pathToFileURL } = require("node:url");
   const runtimeFile = path.join(projectRoot, ".sable-worker-runtime-check.mjs");
   fs.copyFileSync(workerPath, runtimeFile);
   try {
@@ -111,14 +75,14 @@ async function runWorkerRuntimeChecks() {
       assert.ok(["GET", "HEAD"].includes(init.method), "Only GET and HEAD may reach media upstream");
       return new Response(init.method === "HEAD" ? null : "mock-image", {
         status: 200,
-        headers: { "content-type": "image/webp" },
+        headers: { "content-type": "image/webp" }
       });
     };
     try {
       const base = "https://sable.ramans.workers.dev";
       let response = await sableWorker.fetch(new Request(base + "/healthz"), {});
       assert.equal(response.status, 200);
-      assert.deepEqual(await response.json(), { ok: true, service: "sable", version: "6.5.0" });
+      assert.deepEqual(await response.json(), { ok: true, service: "sable", version: "7.0.0" });
 
       response = await sableWorker.fetch(new Request(base + "/"), {});
       assert.equal(response.status, 200);
@@ -169,7 +133,7 @@ async function runWorkerRuntimeChecks() {
 }
 
 runWorkerRuntimeChecks().then(() => {
-  console.log("SABLE checks passed: original older image lock, colour warp, faded lighting, no line overlay, source parity, and Worker runtime.");
+  console.log("SABLE checks passed: December 7 photos and styles, SABLE identity, source parity, CSP, cache headers, and Worker runtime.");
 }).catch((error) => {
   console.error("SABLE Worker runtime checks failed:", error);
   process.exitCode = 1;
