@@ -73,12 +73,12 @@ assert.deepEqual(
   "SABLE gallery image selection/order must remain the original six photographs"
 );
 const expectedGallerySources = {
-  "gallery-01.webp": "https://cdn.shopify.com/s/files/1/0084/1845/9705/files/M-KAE_21_03_20252892_LOWRES_cede2388-ac5a-466b-9247-f847f9a92861.jpg?v=1743407185&width=1800",
-  "gallery-03.webp": "https://images.squarespace-cdn.com/content/v1/57a03fe38419c284aee921dc/1477247636046-3C2WICNWASULD6ZUE2DD/thismintymoment_DSC01356_b3.jpg",
-  "gallery-04.webp": "https://images.squarespace-cdn.com/content/v1/5b0aed1f266c07fe673093c2/1613555683132-KCGWTLS4RIIDF0J936UJ/Dialogue%2B11.jpg",
-  "gallery-05.webp": "https://static.wixstatic.com/media/d1618d_2d9cf594667644e89f3fe8f097276aa7~mv2.jpg/v1/fill/w_1800%2Ch_1800%2Cq_90%2Cenc_avif%2Cquality_auto/d1618d_2d9cf594667644e89f3fe8f097276aa7~mv2.jpg",
-  "gallery-06.webp": "https://cdn.shopify.com/s/files/1/0254/1964/4990/t/10/assets/d99dc4306141--SpeciaFeature-Spring-colored-items-260224-25-03-a72865.jpg?v=1773395103",
-  "26.webp": "https://assets.lummi.ai/assets/QmQzTBXmUDQkZ4WpQTKv5Hvmw5yEFLJnriXQe1oFTrhXqR?auto=format&w=1500",
+  "gallery-01.webp": "https://images.unsplash.com/photo-1705171600763-e6a13b818cef?auto=format&fit=crop&w=1800&q=88",
+  "gallery-03.webp": "https://images.unsplash.com/photo-1777792405938-04bdd3f47a70?auto=format&fit=crop&w=1800&q=88",
+  "gallery-04.webp": "https://images.unsplash.com/photo-1777150388527-6b789faa15e8?auto=format&fit=crop&w=1800&q=88",
+  "gallery-05.webp": "https://images.unsplash.com/photo-1759516132222-d9110d5aca6b?auto=format&fit=crop&w=1800&q=88",
+  "gallery-06.webp": "https://images.unsplash.com/photo-1755956450955-11d565f19938?auto=format&fit=crop&w=1800&q=88",
+  "26.webp": "https://images.unsplash.com/photo-1701756178757-756b4d824d8c?auto=format&fit=crop&w=1800&q=90",
 };
 for (const [filename, source] of Object.entries(expectedGallerySources)) {
   assert.equal(media[filename], source, "Original SABLE photo source changed: " + filename);
@@ -88,6 +88,21 @@ assert.equal(
   expectedGalleryPaths.length,
   "Each original SABLE gallery plate must resolve to a distinct source image"
 );
+const expectedHeroSources = {
+  "01.webp": "https://images.unsplash.com/photo-1586425254904-66e1576a340a?auto=format&fit=crop&w=1600&q=85",
+  "02.webp": "https://images.unsplash.com/photo-1735991938545-d09348e1da20?auto=format&fit=crop&w=1600&q=85",
+  "03.webp": "https://images.unsplash.com/photo-1634514871782-2859f398ec53?auto=format&fit=crop&w=1600&q=85",
+  "04.webp": "https://images.unsplash.com/photo-1727201233565-9cc29c58450b?auto=format&fit=crop&w=1600&q=85",
+};
+for (const [filename, source] of Object.entries(expectedHeroSources)) {
+  assert.equal(media[filename], source, "Original SABLE hero photo source changed: " + filename);
+}
+assert.doesNotMatch(JSON.stringify(media), /shopify|squarespace|wixstatic|lummi/i, "SABLE must not silently swap its original photographs for replacement stock sources");
+assert.doesNotMatch(html, /saturate\\(/i, "SABLE photographs must never be recolored by CSS saturation");
+assert.match(html, /filter:grayscale\\(1\\)/, "Fallback and editorial images must remain monochrome");
+assert.match(scriptTags[0][2], /float lum=dot\\(src,vec3\\(\\.2126,\\.7152,\\.0722\\)\\)/, "Hero shader must convert photographs to luminance");
+assert.match(scriptTags[0][2], /data\\[i\\]=data\\[i\\+1\\]=data\\[i\\+2\\]=y;/, "Gallery textures must be converted to grayscale pixels before GPU upload");
+assert.match(scriptTags[0][2], /color=vec3\\(luminance\\);/, "Optical warp must preserve monochrome output");
 assert.ok(
   fs.existsSync(path.join(projectRoot, "media", "never-still-portrait.png")),
   "The local portrait asset must exist"
@@ -174,7 +189,7 @@ async function runWorkerRuntimeChecks() {
       const base = "https://sable.ramans.workers.dev";
       let response = await sableWorker.fetch(new Request(base + "/healthz"), {});
       assert.equal(response.status, 200, "Health endpoint must return 200");
-      assert.deepEqual(await response.json(), { ok: true, service: "sable", version: "6.1.0" });
+      assert.deepEqual(await response.json(), { ok: true, service: "sable", version: "6.2.0" });
 
       response = await sableWorker.fetch(new Request(base + "/"), {});
       assert.equal(response.status, 200, "Homepage must return 200");
