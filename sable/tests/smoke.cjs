@@ -40,73 +40,59 @@ assert.equal(new Set(ids).size, ids.length, "HTML element IDs must be unique");
 const mediaMatch = worker.match(/^const MEDIA = (\{[^\n]+\});/m);
 assert.ok(mediaMatch, "Worker media allowlist must exist");
 const media = JSON.parse(mediaMatch[1]);
-const runtimeMediaKeys = new Set(["05.webp","06.webp","07.webp","08.webp","09.webp","10.webp","11.webp","20.webp","21.webp","23.webp","24.webp","25.webp","prismatic-portrait.png"]);
 for (const key of Object.keys(media)) {
-  if (!runtimeMediaKeys.has(key)) {
-    assert.ok(html.includes(key), "Allowlisted media is not referenced by the page: " + key);
-  }
+  assert.ok(html.includes(key), "Allowlisted media is not referenced by the page: " + key);
 }
 
-const expectedGalleryPaths = [
-  "/media/gallery-01.webp",
-  "/media/gallery-03.webp",
-  "/media/gallery-04.webp",
-  "/media/gallery-05.webp",
-  "/media/gallery-06.webp",
-  "/media/26.webp",
-];
-const galleryPathsMatch = scriptTags[0][2].match(/const urls=\[null,([\s\S]*?)\];/);
-assert.ok(galleryPathsMatch, "Original six-image gallery manifest must exist");
-assert.deepEqual(JSON.parse("[" + galleryPathsMatch[1] + "]"), expectedGalleryPaths,
-  "Original gallery selection and order must not change");
-
-const expectedSources = {
-  "01.webp": "https://images.unsplash.com/photo-1586425254904-66e1576a340a?auto=format&fit=crop&w=1600&q=85",
+const expectedMedia = {
+  "01.webp": "https://images.unsplash.com/photo-1755796594130-d25977e4951b?auto=format&fit=crop&w=1800&q=88",
   "02.webp": "https://images.unsplash.com/photo-1735991938545-d09348e1da20?auto=format&fit=crop&w=1600&q=85",
   "03.webp": "https://images.unsplash.com/photo-1634514871782-2859f398ec53?auto=format&fit=crop&w=1600&q=85",
   "04.webp": "https://images.unsplash.com/photo-1727201233565-9cc29c58450b?auto=format&fit=crop&w=1600&q=85",
-  "05.webp": "https://images.unsplash.com/photo-1597415884155-7bca23f6951d?auto=format&fit=crop&w=1600&q=88",
-  "06.webp": "https://images.unsplash.com/photo-1540162703876-cff301d90de6?auto=format&fit=crop&w=1600&q=88",
-  "07.webp": "https://images.unsplash.com/photo-1764475552765-9f30797d9728?auto=format&fit=crop&w=1600&q=84",
-  "08.webp": "https://images.unsplash.com/photo-1766801848077-31bd1900efcc?auto=format&fit=crop&w=1600&q=84",
-  "09.webp": "https://images.unsplash.com/photo-1768064144020-89a77a519dba?auto=format&fit=crop&w=1600&q=84",
-  "10.webp": "https://images.unsplash.com/photo-1769117695248-b64a8ddd8f6d?auto=format&fit=crop&w=1600&q=84",
-  "11.webp": "https://images.unsplash.com/photo-1774125553858-3f41e84d4e92?auto=format&fit=crop&w=1600&q=84",
-  "20.webp": "https://images.unsplash.com/photo-1750056661722-8381f9012079?auto=format&fit=crop&w=1600&q=84",
-  "21.webp": "https://images.unsplash.com/photo-1737033991441-ca3904040511?auto=format&fit=crop&w=1600&q=84",
-  "26.webp": "https://images.unsplash.com/photo-1701756178757-756b4d824d8c?auto=format&fit=crop&w=1800&q=90",
-  "23.webp": "https://cdn.meshy.ai/landing-assets/textures/concrete/fine-pitted-light-concrete/fine-pitted-light-concrete-color.webp",
-  "24.webp": "https://cdn.meshy.ai/landing-assets/textures/concrete/fine-pitted-light-concrete/fine-pitted-light-concrete-normal.webp",
-  "25.webp": "https://cdn.meshy.ai/landing-assets/textures/concrete/fine-pitted-light-concrete/fine-pitted-light-concrete-roughness.webp",
-  "gallery-01.webp": "https://images.unsplash.com/photo-1705171600763-e6a13b818cef?auto=format&fit=crop&w=1800&q=88",
-  "gallery-03.webp": "https://images.unsplash.com/photo-1777792405938-04bdd3f47a70?auto=format&fit=crop&w=1800&q=88",
-  "gallery-04.webp": "https://images.unsplash.com/photo-1777150388527-6b789faa15e8?auto=format&fit=crop&w=1800&q=88",
-  "gallery-05.webp": "https://images.unsplash.com/photo-1759516132222-d9110d5aca6b?auto=format&fit=crop&w=1800&q=88",
-  "gallery-06.webp": "https://images.unsplash.com/photo-1755956450955-11d565f19938?auto=format&fit=crop&w=1800&q=88",
-  "prismatic-portrait.png": "https://raw.githubusercontent.com/developwithraman-bot/projects/5b98ad67dfbc28de0aab49060b4c4f7bf6adf2de/sable/Prismatic%20Liquid%20Chrome%20Portrait.png",
-  "never-still-portrait.png": "https://raw.githubusercontent.com/developwithraman-bot/projects/5b98ad67dfbc28de0aab49060b4c4f7bf6adf2de/sable/ChatGPT%20Image%20Dec%208,%202026,%2005_14_37%20AM.png",
+  "26.webp": "https://assets.lummi.ai/assets/QmQzTBXmUDQkZ4WpQTKv5Hvmw5yEFLJnriXQe1oFTrhXqR?auto=format&w=1500",
+  "gallery-01.webp": "https://cdn.shopify.com/s/files/1/0084/1845/9705/files/M-KAE_21_03_20252892_LOWRES_cede2388-ac5a-466b-9247-f847f9a92861.jpg?v=1743407185&width=1800",
+  "gallery-03.webp": "https://images.squarespace-cdn.com/content/v1/57a03fe38419c284aee921dc/1477247636046-3C2WICNWASULD6ZUE2DD/thismintymoment_DSC01356_b3.jpg",
+  "gallery-04.webp": "https://images.squarespace-cdn.com/content/v1/5b0aed1f266c07fe673093c2/1613555683132-KCGWTLS4RIIDF0J936UJ/Dialogue%2B11.jpg",
+  "gallery-05.webp": "https://static.wixstatic.com/media/d1618d_2d9cf594667644e89f3fe8f097276aa7~mv2.jpg/v1/fill/w_1800%2Ch_1800%2Cq_90%2Cenc_avif%2Cquality_auto/d1618d_2d9cf594667644e89f3fe8f097276aa7~mv2.jpg",
+  "gallery-06.webp": "https://cdn.shopify.com/s/files/1/0254/1964/4990/t/10/assets/d99dc4306141--SpeciaFeature-Spring-colored-items-260224-25-03-a72865.jpg?v=1773395103",
+  "never-still-portrait.png": "https://raw.githubusercontent.com/developwithraman-bot/projects/45ac4f989abdd77f65fd06eecbbfc6349d3058df/sable/media/never-still-portrait.png",
 };
-assert.deepEqual(media, expectedSources, "SABLE image allowlist must remain pinned to the original source photographs");
-assert.equal(new Set(expectedGalleryPaths.map((path) => media[path.split("/").pop()])).size,
-  expectedGalleryPaths.length, "Every gallery plate must resolve to a distinct original photograph");
-assert.doesNotMatch(JSON.stringify(media), /shopify|squarespace|wixstatic|lummi/i,
-  "Replacement image providers must not silently re-enter the media manifest");
+assert.deepEqual(media, expectedMedia, "SABLE must stay pinned to the older pre-replacement image library");
 
-assert.doesNotMatch(html, /saturate\(/i, "CSS must never restore colour saturation to SABLE photographs");
-assert.match(html, /filter:grayscale\(1\)/, "Fallback and editorial photographs must remain monochrome");
-assert.match(scriptTags[0][2], /float lum=dot\(src,vec3\(\.2126,\.7152,\.0722\)\)/,
-  "Hero shader must convert source photographs to luminance");
-assert.match(scriptTags[0][2], /data\[i\]=data\[i\+1\]=data\[i\+2\]=y;/,
-  "Gallery textures must be converted to grayscale pixels before GPU upload");
-assert.match(scriptTags[0][2], /color=vec3\(luminance\);/,
-  "Optical warp must output monochrome pixels rather than blending back source colour");
+const source = scriptTags[0][2];
+const heroShader = source.match(/const fragmentShader="([^"]+)";/)?.[1] || "";
+assert.match(heroShader, /vec3 color=clamp\(\(src-vec3\(\.46\)\)\*1\.08\+vec3\(\.46\),0\.0,1\.0\)/,
+  "Hero shader must retain the original colour treatment");
+assert.doesNotMatch(heroShader, /luminance|grayscale|mono/i, "Hero shader must not convert photographs to monochrome");
+
+assert.match(source, /function monoTexture\(source\)\s*\{[\s\S]*?source\.colorSpace=THREE\.SRGBColorSpace;[\s\S]*?return source;/,
+  "Gallery textures must retain their original colour pixels");
+assert.doesNotMatch(source, /getImageData|CanvasTexture\(surface\)|data\[i\]=data\[i\+1\]=data\[i\+2\]/,
+  "Gallery image data must not be rewritten to grayscale");
+
+const warpStart = source.indexOf("const fragment=\`uniform sampler2D uMap;uniform vec2 uPointer");
+const warpEnd = source.indexOf("\`;", warpStart) + 2;
+assert.ok(warpStart >= 0 && warpEnd > 1, "Optical warp shader must exist");
+const warpShader = source.slice(warpStart, warpEnd);
+assert.match(warpShader, /vec3 color=texture2D\(uMap,warped\)\.rgb;/, "Warp must sample the original colour image");
+assert.match(warpShader, /gl_FragColor=vec4\(color,1\.0\)/, "Warp must output the colour image");
+assert.doesNotMatch(warpShader, /luminance|vec3\(luminance\)|crossWave/i,
+  "Warp must not desaturate the image or create diagonal cross-wave streaks");
+
+assert.doesNotMatch(html, /grayscale\(1\)/i, "No SABLE photograph may be forcibly converted to grayscale");
+assert.match(html, /filter:saturate\(1\.12\) contrast\(1\.04\) brightness\(\.88\)/,
+  "Original faded editorial lighting treatment must be retained");
+assert.match(html, /\.material-crosshair\{display:none!important;/,
+  "Warp must not draw a crosshair ring or line overlay");
+assert.match(html, /\.material-crosshair:before,\.material-crosshair:after\{display:none!important\}/,
+  "Warp crosshair pseudo-element lines must remain disabled");
 
 assert.ok(fs.existsSync(path.join(projectRoot, "media", "never-still-portrait.png")),
   "The original local portrait asset must exist");
-assert.doesNotMatch(scriptTags[0][2], /\bdebugger\b/, "Remove debugger statements");
-assert.doesNotMatch(scriptTags[0][2], /console\.log\s*\(/, "Remove debug logging");
+assert.doesNotMatch(source, /\bdebugger\b/, "Remove debugger statements");
+assert.doesNotMatch(source, /console\.log\s*\(/, "Remove debug logging");
 assert.match(worker, /s-maxage=604800/, "Media responses must retain edge caching");
-assert.match(worker, /version:"6\.2\.0"/, "Worker health version must identify the monochrome release");
+assert.match(worker, /version:"6\.3\.0"/, "Worker health version must identify the restored image release");
 
 async function runWorkerRuntimeChecks() {
   const { pathToFileURL } = require("node:url");
@@ -129,7 +115,7 @@ async function runWorkerRuntimeChecks() {
       const base = "https://sable.ramans.workers.dev";
       let response = await sableWorker.fetch(new Request(base + "/healthz"), {});
       assert.equal(response.status, 200);
-      assert.deepEqual(await response.json(), { ok: true, service: "sable", version: "6.2.0" });
+      assert.deepEqual(await response.json(), { ok: true, service: "sable", version: "6.3.0" });
 
       response = await sableWorker.fetch(new Request(base + "/"), {});
       assert.equal(response.status, 200);
@@ -180,7 +166,7 @@ async function runWorkerRuntimeChecks() {
 }
 
 runWorkerRuntimeChecks().then(() => {
-  console.log("SABLE checks passed: source parity, syntax, original image lock, monochrome rendering, and Worker runtime.");
+  console.log("SABLE checks passed: original older image lock, colour warp, faded lighting, no line overlay, source parity, and Worker runtime.");
 }).catch((error) => {
   console.error("SABLE Worker runtime checks failed:", error);
   process.exitCode = 1;
