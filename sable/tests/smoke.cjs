@@ -64,7 +64,7 @@ const expectedGalleryPaths = [
   "/media/gallery-06.webp",
   "/media/26.webp",
 ];
-const galleryPathsMatch = scriptTags[0][2].match(/const urls=\[null,([\\s\\S]*?)\];/);
+const galleryPathsMatch = scriptTags[0][2].match(/const urls=\[null,([\s\S]*?)\];/);
 assert.ok(galleryPathsMatch, "Original six-image SABLE gallery manifest must exist");
 const galleryPaths = JSON.parse("[" + galleryPathsMatch[1] + "]");
 assert.deepEqual(
