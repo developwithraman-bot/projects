@@ -7,12 +7,11 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23090909'/%3E%3Cpath d='M13 27V13h14M37 13h14v14M51 37v14H37M27 51H13V37' fill='none' stroke='%23ededed' stroke-width='4' stroke-linecap='square'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23ededed'/%3E%3C/svg%3E">
 <title>SABLE — A Visual Field Guide</title>
 <meta name="description" content="An interactive material and light laboratory: explore how light, geometry, texture and composition shape perception.">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<style>:root{color-scheme:dark;--black:#090909;--white:#ededed;--muted:rgba(237,237,237,.48);--line:rgba(237,237,237,.15);--panel:#111111;--accent:#a7a7a7;--mono:"DM Mono",monospace;--display:"Space Grotesk",sans-serif;--pad:clamp(20px,4vw,64px)}*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;background:var(--black);color:var(--white);scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}body{overflow-x:hidden;overscroll-behavior-x:none;font-family:Manrope,sans-serif}#reel-track{height:500vh;height:500dvh;position:relative;background:var(--black)}#experience{position:sticky;top:0;width:100%;height:100svh;height:100dvh;overflow:hidden;background:var(--black);isolation:isolate;perspective:1500px}#render{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;outline:0;touch-action:pan-y}#experience:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 28%,rgba(0,0,0,.24) 74%,#000 120%),linear-gradient(0deg,rgba(0,0,0,.62),transparent 28%,transparent 72%,rgba(0,0,0,.46))}#experience:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");mix-blend-mode:soft-light}.brand{position:absolute;z-index:6;top:clamp(22px,4.2vh,48px);left:var(--pad);display:flex;align-items:center;gap:9px;font:500 11px var(--display);letter-spacing:.24em;pointer-events:none;color:#dedede}.brand-symbol{width:25px;height:25px;display:grid;place-items:center;flex:none;color:currentColor}.brand-symbol .sable-symbol{width:100%;height:100%;display:block}.brand-word{display:block;font-family:var(--display);font-size:11px;font-weight:500;letter-spacing:.24em;line-height:1}.brand-word{color:#f0f2f4;text-shadow:0 0 2px rgba(245,248,255,.48),0 0 8px rgba(205,220,255,.22),0 0 15px rgba(190,210,255,.10)}.sable-symbol{display:block;width:100%;height:100%;overflow:visible}.copy{position:absolute;z-index:6;left:var(--pad);bottom:clamp(68px,10vh,108px);width:min(390px,36vw);pointer-events:none;transform:translate3d(var(--depth-x,0px),var(--depth-y,0px),34px);transform-style:preserve-3d;will-change:transform}.kicker{display:flex;align-items:center;gap:10px;margin-bottom:17px;color:#aaa;font:8px var(--mono);letter-spacing:.18em}.kicker:before{content:"";width:22px;height:1px;background:currentColor}h1{margin:0;max-width:9ch;font:400 clamp(40px,5.3vw,76px)/.96 var(--display);letter-spacing:-.075em;text-wrap:balance;text-shadow:0 12px 32px rgba(0,0,0,.5);transform:translateZ(22px);transform-style:preserve-3d;transition:opacity .25s,transform .3s,filter .25s}.description{margin:16px 0 0;max-width:33ch;color:rgba(237,237,237,.55);font:300 11px/1.85 Manrope,sans-serif;transform:translateZ(9px);transition:opacity .25s,transform .3s}.chapter-index{position:absolute;z-index:6;right:var(--pad);left:auto;top:50%;display:flex;align-items:center;gap:10px;transform:translateY(-50%);color:var(--muted);font:8px var(--mono);letter-spacing:.13em;pointer-events:none}.chapter-index strong{font:400 16px var(--display);color:var(--white)}.index-line{width:1px;height:104px;background:var(--line);position:relative;margin:0 2px}.index-line span{position:absolute;inset:0;background:#ddd;transform:scaleY(0);transform-origin:top}.chapter-total{color:rgba(237,237,237,.28)}.scroll-cue{position:absolute;z-index:6;right:var(--pad);bottom:clamp(28px,5vh,54px);display:flex;align-items:center;gap:12px;color:var(--muted);font:8px var(--mono);letter-spacing:.17em;pointer-events:none}#render-state{position:absolute;z-index:6;left:var(--pad);bottom:25px;color:rgba(237,237,237,.25);font:7px var(--mono);letter-spacing:.14em;pointer-events:none}.hero-scroll-cue{min-width:150px;justify-content:flex-start}.hero-scroll-cue .cue-reveal{white-space:nowrap}.hero-scroll-cue .cue-explore{position:absolute;right:0;top:0;white-space:nowrap;opacity:0}#fallback-image{display:none;position:absolute;z-index:1;left:50%;top:50%;width:min(76vw,720px);height:min(56vh,460px);object-fit:cover;transform:translate(-50%,-50%);filter:contrast(1.06) saturate(1.12)}#load-error{position:absolute;z-index:20;inset:0;display:none;place-items:center;padding:28px;background:var(--black);color:var(--white);text-align:center;font:10px/1.8 var(--mono);letter-spacing:.08em}#load-error.show{display:grid}.after-reel{position:relative;min-height:100svh;background:var(--panel);padding:clamp(88px,14vh,160px) var(--pad) 56px;z-index:4}.after-head{display:grid;grid-template-columns:1fr minmax(220px,390px);gap:40px;align-items:end;padding-bottom:clamp(64px,10vh,120px);border-bottom:1px solid var(--line)}.after-label,.after-meta{font:8px var(--mono);letter-spacing:.18em;color:#858585}.after-head h2{margin:22px 0 0;max-width:10ch;font:400 clamp(46px,8vw,112px)/.88 var(--display);letter-spacing:-.085em}.after-head p{margin:0;color:#858585;font:300 12px/1.9 Manrope,sans-serif;max-width:34ch}.field-note{display:grid;grid-template-columns:minmax(150px,.55fr) 1fr;gap:36px;max-width:880px;margin:38px 0 0 auto;padding:24px 0;border-bottom:1px solid var(--line);border-top:1px solid var(--line)}.field-note-index{font:8px var(--mono);letter-spacing:.16em;color:#777}.field-note p,.study-card p{margin:0;color:#8c8c8c;font:300 11px/1.9 Manrope,sans-serif;max-width:56ch}.study-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,42px);padding:clamp(50px,8vh,90px) 0}.study-card{min-width:0}.study-card img{display:block;width:100%;aspect-ratio:1.55;object-fit:cover;filter:saturate(1.12) contrast(1.04) brightness(.88);transition:filter .6s,transform .8s}.study-card:hover img{filter:saturate(1.18) contrast(1.06) brightness(.98);transform:scale(.99)}.study-card span{display:block;margin-top:15px;color:#aaa;font:8px var(--mono);letter-spacing:.15em}.study-card h3{margin:8px 0 9px;font:400 clamp(20px,2.5vw,32px) var(--display);letter-spacing:-.04em}.footer{display:flex;justify-content:space-between;gap:20px;padding-top:24px;border-top:1px solid var(--line);color:#666;font:8px var(--mono);letter-spacing:.15em}
-@media(max-width:700px){:root{--pad:20px}.brand{top:calc(18px + env(safe-area-inset-top));font-size:9px;gap:9px}.copy{left:22px;right:22px;bottom:calc(76px + env(safe-area-inset-bottom));width:auto;transform:translateZ(22px)}.kicker{font-size:7px;margin-bottom:11px}h1{font-size:clamp(38px,10vw,52px);max-width:8.5ch}.description{font-size:10px;max-width:28ch;margin-top:9px}.chapter-index{right:20px;top:48%;gap:7px;font-size:7px}.chapter-index strong{font-size:14px}.index-line{height:78px}.scroll-cue{right:18px;bottom:calc(28px + env(safe-area-inset-bottom));font-size:7px;gap:8px}#render-state{left:22px;bottom:calc(25px + env(safe-area-inset-bottom));font-size:6px}.after-reel{padding-top:94px}.after-head{grid-template-columns:1fr;gap:24px;padding-bottom:58px}.after-head h2{font-size:clamp(48px,14vw,72px)}.after-head p{max-width:32ch}.field-note{grid-template-columns:1fr;gap:14px;margin-top:28px}.study-grid{grid-template-columns:1fr;gap:34px;padding:46px 0}.footer{font-size:7px;flex-wrap:wrap}
+<style>:root{color-scheme:dark;--black:#090909;--white:#ededed;--muted:rgba(237,237,237,.48);--line:rgba(237,237,237,.15);--panel:#111111;--accent:#a7a7a7;--mono:"DM Mono",monospace;--display:"Space Grotesk",sans-serif;--pad:clamp(20px,4vw,64px)}*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;background:var(--black);color:var(--white);scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}body{overflow-x:hidden;overscroll-behavior-x:none;font-family:Manrope,sans-serif}#reel-track{height:500vh;height:500dvh;position:relative;background:var(--black)}#experience{position:sticky;top:0;width:100%;height:100svh;height:100dvh;overflow:hidden;background:var(--black);isolation:isolate;perspective:1500px}#render{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;outline:0;touch-action:pan-y}#experience:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 28%,rgba(0,0,0,.24) 74%,#000 120%),linear-gradient(0deg,rgba(0,0,0,.62),transparent 28%,transparent 72%,rgba(0,0,0,.46))}#experience:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");mix-blend-mode:soft-light}.brand{position:absolute;z-index:6;top:clamp(22px,4.2vh,48px);left:var(--pad);display:flex;align-items:center;gap:9px;font:500 11px var(--display);letter-spacing:.24em;pointer-events:none;color:#dedede}.brand-symbol{width:25px;height:25px;display:grid;place-items:center;flex:none;color:currentColor}.brand-symbol .sable-symbol{width:100%;height:100%;display:block}.brand-word{display:block;font-family:var(--display);font-size:11px;font-weight:500;letter-spacing:.24em;line-height:1}.brand-word{color:#f0f2f4;text-shadow:0 0 2px rgba(245,248,255,.48),0 0 8px rgba(205,220,255,.22),0 0 15px rgba(190,210,255,.10)}.sable-symbol{display:block;width:100%;height:100%;overflow:visible}.copy{position:absolute;z-index:6;left:var(--pad);bottom:clamp(68px,10vh,108px);width:min(390px,36vw);pointer-events:none;transform:translate3d(var(--depth-x,0px),var(--depth-y,0px),34px);transform-style:preserve-3d;will-change:transform}.kicker{display:flex;align-items:center;gap:10px;margin-bottom:17px;color:#aaa;font:8px var(--mono);letter-spacing:.18em}.kicker:before{content:"";width:22px;height:1px;background:currentColor}h1{margin:0;max-width:9ch;font:400 clamp(40px,5.3vw,76px)/.96 var(--display);letter-spacing:-.075em;text-wrap:balance;text-shadow:0 12px 32px rgba(0,0,0,.5);transform:translateZ(22px);transform-style:preserve-3d;transition:opacity .25s,transform .3s,filter .25s}.description{margin:16px 0 0;max-width:33ch;color:rgba(237,237,237,.55);font:300 11px/1.85 Manrope,sans-serif;transform:translateZ(9px);transition:opacity .25s,transform .3s}.chapter-index{position:absolute;z-index:6;right:var(--pad);left:auto;top:50%;display:flex;align-items:center;gap:10px;transform:translateY(-50%);color:var(--muted);font:8px var(--mono);letter-spacing:.13em;pointer-events:none}.chapter-index strong{font:400 16px var(--display);color:var(--white)}.index-line{width:1px;height:104px;background:var(--line);position:relative;margin:0 2px}.index-line span{position:absolute;inset:0;background:#ddd;transform:scaleY(0);transform-origin:top}.chapter-total{color:rgba(237,237,237,.28)}.scroll-cue{position:absolute;z-index:6;right:var(--pad);bottom:clamp(28px,5vh,54px);display:flex;align-items:center;gap:12px;color:var(--muted);font:8px var(--mono);letter-spacing:.17em;pointer-events:none}.scroll-cue i{width:42px;height:1px;background:#aaa}#render-state{position:absolute;z-index:6;left:var(--pad);bottom:25px;color:rgba(237,237,237,.25);font:7px var(--mono);letter-spacing:.14em;pointer-events:none}.hero-scroll-cue{min-width:150px;justify-content:flex-start}.hero-scroll-cue .cue-reveal{white-space:nowrap}.hero-scroll-cue .cue-explore{position:absolute;right:0;top:0;white-space:nowrap;opacity:0}#fallback-image{display:none;position:absolute;z-index:1;left:50%;top:50%;width:min(76vw,720px);height:min(56vh,460px);object-fit:cover;transform:translate(-50%,-50%);filter:contrast(1.06) saturate(1.12)}#load-error{position:absolute;z-index:20;inset:0;display:none;place-items:center;padding:28px;background:var(--black);color:var(--white);text-align:center;font:10px/1.8 var(--mono);letter-spacing:.08em}#load-error.show{display:grid}.after-reel{position:relative;min-height:100svh;background:var(--panel);padding:clamp(88px,14vh,160px) var(--pad) 56px;z-index:4}.after-head{display:grid;grid-template-columns:1fr minmax(220px,390px);gap:40px;align-items:end;padding-bottom:clamp(64px,10vh,120px);border-bottom:1px solid var(--line)}.after-label,.after-meta{font:8px var(--mono);letter-spacing:.18em;color:#858585}.after-head h2{margin:22px 0 0;max-width:10ch;font:400 clamp(46px,8vw,112px)/.88 var(--display);letter-spacing:-.085em}.after-head p{margin:0;color:#858585;font:300 12px/1.9 Manrope,sans-serif;max-width:34ch}.field-note{display:grid;grid-template-columns:minmax(150px,.55fr) 1fr;gap:36px;max-width:880px;margin:38px 0 0 auto;padding:24px 0;border-bottom:1px solid var(--line);border-top:1px solid var(--line)}.field-note-index{font:8px var(--mono);letter-spacing:.16em;color:#777}.field-note p,.study-card p{margin:0;color:#8c8c8c;font:300 11px/1.9 Manrope,sans-serif;max-width:56ch}.study-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,42px);padding:clamp(50px,8vh,90px) 0}.study-card{min-width:0}.study-card img{display:block;width:100%;aspect-ratio:1.55;object-fit:cover;filter:saturate(1.12) contrast(1.04) brightness(.88);transition:filter .6s,transform .8s}.study-card:hover img{filter:saturate(1.18) contrast(1.06) brightness(.98);transform:scale(.99)}.study-card span{display:block;margin-top:15px;color:#aaa;font:8px var(--mono);letter-spacing:.15em}.study-card h3{margin:8px 0 9px;font:400 clamp(20px,2.5vw,32px) var(--display);letter-spacing:-.04em}.footer{display:flex;justify-content:space-between;gap:20px;padding-top:24px;border-top:1px solid var(--line);color:#666;font:8px var(--mono);letter-spacing:.15em}
+@media(max-width:700px){:root{--pad:20px}.brand{top:calc(18px + env(safe-area-inset-top));font-size:9px;gap:9px}.copy{left:22px;right:22px;bottom:calc(76px + env(safe-area-inset-bottom));width:auto;transform:translateZ(22px)}.kicker{font-size:7px;margin-bottom:11px}h1{font-size:clamp(38px,10vw,52px);max-width:8.5ch}.description{font-size:10px;max-width:28ch;margin-top:9px}.chapter-index{right:20px;top:48%;gap:7px;font-size:7px}.chapter-index strong{font-size:14px}.index-line{height:78px}.scroll-cue{right:18px;bottom:calc(28px + env(safe-area-inset-bottom));font-size:7px;gap:8px}.scroll-cue i{width:22px}#render-state{left:22px;bottom:calc(25px + env(safe-area-inset-bottom));font-size:6px}.after-reel{padding-top:94px}.after-head{grid-template-columns:1fr;gap:24px;padding-bottom:58px}.after-head h2{font-size:clamp(48px,14vw,72px)}.after-head p{max-width:32ch}.field-note{grid-template-columns:1fr;gap:14px;margin-top:28px}.study-grid{grid-template-columns:1fr;gap:34px;padding:46px 0}.footer{font-size:7px;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){.copy,.copy h1,.copy .description,.study-card img{transition:none;transform:none!important;will-change:auto}}/* Scroll-driven identity reveal is controlled by one GSAP timeline. */.field-lab{padding:clamp(80px,12vh,138px) 0 34px;border-bottom:1px solid var(--line)}.lab-topline{display:flex;justify-content:space-between;gap:18px;color:var(--muted);font:8px var(--mono);letter-spacing:.16em}.lab-intro{display:grid;grid-template-columns:1fr minmax(220px,390px);gap:40px;align-items:end;padding:42px 0 48px}.lab-intro h2{margin:20px 0 0;font:400 clamp(48px,8vw,112px)/.86 var(--display);letter-spacing:-.085em}.lab-intro p{margin:0;color:var(--muted);font:300 12px/1.95 Manrope,sans-serif;max-width:37ch}.lab-foot{display:grid;grid-template-columns:minmax(150px,.55fr) 1fr;gap:36px;max-width:880px;margin:24px 0 0 auto;padding:0 0 32px}.lab-foot span{font:8px var(--mono);letter-spacing:.16em;color:var(--accent)}.lab-foot p{margin:0;color:var(--muted);font:300 11px/1.9 Manrope,sans-serif;max-width:56ch}
 @media(max-width:700px){.lab-topline{font-size:7px}.lab-intro{grid-template-columns:1fr;gap:22px;padding:30px 0}.lab-intro h2{font-size:clamp(50px,14vw,76px)}.lab-foot{grid-template-columns:1fr;gap:12px;margin-top:18px}}
@@ -114,10 +113,6 @@ html,body,#reel-track,#experience,.after-reel,.field-lab,#warp-text,.portal,.por
 @media(prefers-reduced-motion:reduce){
  .brand,.brand-symbol,.brand-word,.hero-title-line>span,#kicker,#chapter-description,.chapter-index strong,.chapter-total,#render-state,.hero-scroll-cue{will-change:auto}
 }
-
-/* Restore the original fourteen-plate runway's full scroll distance. */
-.portal-track{height:1000vh!important}
-@media(max-width:700px){.portal-track{height:900vh!important}}
 </style>
 <style>
 /* Final portrait refinements and visible, depth-layered ending typography. */
@@ -476,7 +471,8 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
  -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
  animation:none!important;
 }
-.hero-scroll-cue{right:var(--pad);bottom:clamp(25px,4.5vh,48px);display:flex;align-items:flex-end;gap:0;min-width:0;color:#dedede}
+.hero-scroll-cue{right:var(--pad);bottom:clamp(25px,4.5vh,48px);display:flex;align-items:flex-end;gap:13px;min-width:0;color:#dedede}
+.hero-scroll-cue .cue-leader{display:block;width:34px;height:1px;margin:0 0 8px;background:rgba(225,228,232,.72);transform-origin:left center}
 .hero-scroll-cue .cue-reveal{display:none!important}
 .hero-scroll-cue .cue-explore{position:relative!important;inset:auto!important;display:flex;flex-direction:column;align-items:flex-start;gap:5px;opacity:0;white-space:normal!important;min-width:210px}
 .hero-scroll-cue .cue-index{font:7px/1.2 var(--mono);letter-spacing:.2em;color:rgba(220,224,230,.48)}
@@ -485,53 +481,21 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
 .hero-scroll-cue .cue-sub{font:7px/1.3 var(--mono);letter-spacing:.16em;color:rgba(220,224,230,.5);margin-top:3px}
 @media(max-width:700px){
  .hero-scroll-cue{right:20px;bottom:calc(24px + env(safe-area-inset-bottom));gap:9px}
+ .hero-scroll-cue .cue-leader{width:20px;margin-bottom:7px}
  .hero-scroll-cue .cue-explore{min-width:0}
  .hero-scroll-cue .cue-main{font-size:11px;letter-spacing:.1em}
  .hero-scroll-cue .cue-main em{letter-spacing:.12em}
  .hero-scroll-cue .cue-index,.hero-scroll-cue .cue-sub{font-size:6px}
 }
-</style>
-<style>
-/* Production friction fixes: keyboard access, direct section navigation and a usable detail close action. */
-.skip-link{position:fixed;z-index:100;top:12px;left:12px;padding:11px 14px;background:#ededed;color:#090909;font:8px var(--mono);letter-spacing:.12em;text-decoration:none;transform:translateY(-160%);transition:transform .2s ease}
-.skip-link:focus{transform:translateY(0)}
-.exhibition-jump{position:absolute;z-index:7;top:clamp(22px,4.2vh,48px);right:var(--pad);color:rgba(237,237,237,.56);font:8px var(--mono);letter-spacing:.15em;text-decoration:none;transition:color .2s ease}
-.exhibition-jump:hover,.exhibition-jump:focus-visible,.ending-return:hover,.ending-return:focus-visible{color:#fff}
-.exhibition-jump:focus-visible,.ending-return:focus-visible,.gallery-detail-close:focus-visible,#portal-canvas:focus-visible{outline:1px solid rgba(255,255,255,.8);outline-offset:5px}
-.gallery-detail.is-visible{pointer-events:auto}
-.gallery-detail-close{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.28);border-radius:0;padding:9px 11px;background:rgba(0,0,0,.22);color:rgba(255,255,255,.86);font:7px var(--mono);letter-spacing:.15em;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease}
-.gallery-detail-close:hover{background:#ededed;border-color:#ededed;color:#090909}
-.ending-return{color:rgba(255,255,255,.55);font:7px var(--mono);letter-spacing:.14em;text-decoration:none;white-space:nowrap;transition:color .2s ease}
-@media(max-width:700px){.exhibition-jump{top:calc(19px + env(safe-area-inset-top));right:20px;font-size:6px;letter-spacing:.1em}.gallery-detail-close{padding:8px 9px}.gallery-detail-head{align-items:center}.gallery-ending-meta{flex-wrap:wrap;align-items:flex-end}}
-@media(prefers-reduced-motion:reduce){.skip-link,.exhibition-jump,.gallery-detail-close,.ending-return{transition:none}}
-</style>
-<style>
-/* Gallery introduction: scroll-driven particle assembly, independent of the closing NOTHING scene. */
-#gallery-intro-title{position:relative;display:inline-block;white-space:nowrap;overflow:visible}
-#gallery-intro-title.is-particle-ready{color:transparent!important;-webkit-text-fill-color:transparent}
-#gallery-intro-particles{position:absolute;z-index:2;left:-20%;top:-90%;width:140%;height:280%;display:block;overflow:visible;pointer-events:none}
-@media(max-width:700px){#gallery-intro-particles{left:-18%;top:-82%;width:136%;height:264%}}
-@media(prefers-reduced-motion:reduce){#gallery-intro-title.is-particle-ready{color:inherit!important;-webkit-text-fill-color:currentColor}#gallery-intro-particles{display:none}}
-</style>
-<style id="sable-mobile-landscape">
-@media (max-width:900px) and (orientation:landscape) and (max-height:520px){
- .portal-stage,.gallery-finale{height:100svh;height:100dvh;min-height:100svh;min-height:100dvh}
- .gallery-finale-copy{bottom:clamp(48px,10vh,76px);max-width:min(560px,72vw)}
- .gallery-finale-copy h2{font-size:clamp(42px,8vw,78px);margin:12px 0 10px}
- .gallery-finale-copy p{font-size:10px;line-height:1.55;max-width:42ch}
- .gallery-caption{bottom:clamp(42px,8vh,64px)}
- .gallery-top,.gallery-bottom{font-size:6px}
-}
+@media(prefers-reduced-motion:reduce){.hero-scroll-cue .cue-leader{transform:none!important}}
 </style>
 </head>
 <body>
-<a class="skip-link" href="#portal">Skip to the photographic exhibition</a>
 <section id="reel-track" aria-label="SABLE interactive visual field guide">
  <main id="experience" aria-label="An interactive photographic study of light, form and perception">
-  <a class="exhibition-jump" href="#portal">SKIP TO EXHIBITION <span aria-hidden="true">↘</span></a>
   <canvas id="render"></canvas>
   <img id="fallback-image" src="/media/01.webp" alt="Color-lit editorial fashion portrait">
-  <div class="brand"><span class="brand-symbol"><svg class="sable-symbol" viewBox="0 0 64 64" role="img" aria-label="SABLE symbol"><path d="M13 27V13h14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/><path d="M37 13h14v14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/><path d="M51 37v14H37" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/><path d="M27 51H13V37" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/><circle cx="32" cy="32" r="3" fill="currentColor"/></svg></span><span class="brand-word">SABLE</span></div>
+  <div class="brand"><span class="brand-symbol"><svg class="sable-symbol" viewBox="0 0 64 64" role="img" aria-label="SABLE symbol"><path d="M13 27V13h14 M37 13h14v14 M51 37v14H37 M27 51H13V37" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/><circle cx="32" cy="32" r="3" fill="currentColor"/></svg></span><span class="brand-word">SABLE</span></div>
   
   
   <div class="copy" id="copy" data-depth="foreground">
@@ -540,7 +504,7 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
    <p class="description" id="chapter-description">Look at the edge where light gives way to shadow. Notice how little of a face is needed to suggest a whole person.</p>
   </div>
   <div class="chapter-index"><strong id="chapter-number">01</strong><span class="index-line"><span id="progress-fill"></span></span><span class="chapter-total">04</span></div>
-  <div class="scroll-cue hero-scroll-cue"><span class="cue-reveal">SCROLL TO REVEAL</span><span class="cue-explore"><span class="cue-index">01 / INTERACT</span><span class="cue-main">SCROLL <em>TO TRANSFORM</em></span><span class="cue-sub">CLICK A FRAME TO INSPECT</span></span></div>
+  <div class="scroll-cue hero-scroll-cue"><i class="cue-leader"></i><span class="cue-reveal">SCROLL TO REVEAL</span><span class="cue-explore"><span class="cue-index">01 / INTERACT</span><span class="cue-main">SCROLL <em>TO TRANSFORM</em></span><span class="cue-sub">CLICK A FRAME TO INSPECT</span></span></div>
   <div id="render-state">LOADING FOUR IMAGE FRAMES</div>
   <div id="load-error">THE IMAGE REEL COULD NOT START.<br>SHOWING THE FIRST FRAME IN STATIC MODE.</div>
  </main>
@@ -559,19 +523,19 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
  </section>
 <section class="portal" id="portal" aria-label="SABLE dark photographic runway">
  <div class="portal-track" id="portal-track"><div class="portal-stage" id="portal-stage">
-  <canvas id="portal-canvas" tabindex="0" role="group" aria-label="Three-dimensional photographic runway. Scroll to move between fourteen artworks. Focus this canvas and press Enter or Space to inspect the nearest artwork. Press Escape to close its details."></canvas>
+  <canvas id="portal-canvas" aria-label="A dark three-dimensional photographic runway. Scroll to travel between illuminated artworks; click an artwork to inspect it."></canvas>
   <div class="gallery-vignette" aria-hidden="true"></div>
-  <header class="gallery-top"><span>SABLE</span><span id="gallery-intro-title" aria-label="THE PHOTOGRAPHIC RUNWAY">THE PHOTOGRAPHIC RUNWAY<canvas id="gallery-intro-particles" aria-hidden="true"></canvas></span></header>
-  <div class="gallery-bottom"><span>14 PLATES / ONE CONTINUOUS GALLERY</span><span>SCROLL TO WALK · CLICK TO STUDY · CLICK IMAGE AGAIN TO RETURN</span></div>
-  <div class="gallery-caption" id="gallery-caption"><span>01 / 14</span><strong>THE HUMAN TRACE</strong><i>SHADOW STUDY</i></div>
+  <header class="gallery-top"><span>SABLE</span><span>THE PHOTOGRAPHIC RUNWAY</span></header>
+  <div class="gallery-bottom"><span>06 PLATES / ONE CONTINUOUS STUDY</span><span>SCROLL TO WALK · CLICK TO STUDY · CLICK IMAGE AGAIN TO RETURN</span></div>
+  <div class="gallery-caption" id="gallery-caption"><span>01 / 06</span><strong>THE HUMAN TRACE</strong><i>SHADOW STUDY</i></div>
   <div class="last-plate-copy" id="last-plate-copy" aria-live="polite">
-   <span>14 / THE FINAL PLATE</span>
+   <span>06 / THE FINAL PLATE</span>
    <h2>THE LIGHT<br>STAYS.</h2>
    <p>The room falls away. The image remains.</p>
   </div>
   <div class="gallery-threshold" id="gallery-threshold" aria-hidden="true"><span>THE MATERIAL LAB / EXPERIMENT 01</span><i></i><strong>FROM MATERIAL<br>TO IMAGE</strong></div>
-  <aside class="gallery-detail" id="gallery-detail" role="dialog" aria-modal="true" aria-labelledby="gallery-detail-title" aria-describedby="gallery-detail-description" aria-hidden="true">
-   <div class="gallery-detail-head"><span id="gallery-detail-index">PLATE 01 / 14</span><button class="gallery-detail-close" id="gallery-detail-close" type="button" aria-label="Close artwork details">CLOSE <span aria-hidden="true">×</span></button></div>
+  <aside class="gallery-detail" id="gallery-detail" aria-hidden="true">
+   <div class="gallery-detail-head"><span id="gallery-detail-index">PLATE 01 / 06</span></div>
    <div class="gallery-detail-copy"><span id="gallery-detail-category">01 / SHADOW STUDY</span><h2 id="gallery-detail-title">THE HUMAN TRACE</h2><p id="gallery-detail-description">The body leaves a second image behind. Here, the shadow becomes a portrait of its own — presence reduced to outline and light.</p></div>
    <div class="gallery-detail-credit" id="gallery-detail-credit">ANDREW LVOV / UNSPLASH</div>
   </aside>
@@ -589,8 +553,7 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
    <div class="gallery-ending-credit" id="gallery-ending-credit" aria-label="Made by Raman Singh">MADE BY <span>RAMAN SINGH</span></div>
    <div class="gallery-ending-meta">
     <span>SABLE / A STUDY IN LIGHT, FORM &amp; PERCEPTION</span>
-    <span>END OF EXHIBITION / 14 PLATES</span>
-    <a class="ending-return" href="#reel-track">BACK TO START <span aria-hidden="true">↑</span></a>
+    <span>END OF EXHIBITION / 06 PLATES</span>
    </div>
   </div>
  </section>
@@ -599,9 +562,8 @@ html,html *,#render,#portal-canvas,.portal,.portal *{cursor:auto!important}
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
 import { gsap } from "https://cdn.jsdelivr.net/npm/gsap@3.14.2/+esm";
 import { ScrollTrigger } from "https://cdn.jsdelivr.net/npm/gsap@3.14.2/ScrollTrigger/+esm";
-import { SplitText } from "https://cdn.jsdelivr.net/npm/gsap@3.14.2/SplitText/+esm";
 import Lenis from "https://cdn.jsdelivr.net/npm/lenis@1.3.30/+esm";
-gsap.registerPlugin(ScrollTrigger,SplitText);
+gsap.registerPlugin(ScrollTrigger);
 
 const siteReducedMotion = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const siteCoarsePointer = matchMedia("(pointer:coarse)").matches;
@@ -609,10 +571,10 @@ if(siteCoarsePointer) ScrollTrigger.config({ignoreMobileResize:true});
 let siteLenis = null;
 if (!siteReducedMotion) {
  siteLenis = new Lenis({
-  lerp: siteCoarsePointer ? .22 : .24,
+  lerp: siteCoarsePointer ? .14 : .18,
   smoothWheel: true,
   syncTouch: siteCoarsePointer,
-  syncTouchLerp: .12,
+  syncTouchLerp: .075,
   touchInertiaExponent: 1.7,
   touchMultiplier: siteCoarsePointer ? .72 : 1,
   anchors: true,
@@ -625,85 +587,6 @@ if (!siteReducedMotion) {
  gsap.ticker.lagSmoothing(0);
  window.sableLenis = siteLenis;
 }
-
-/* Kinetic typography is art-directed per section: directional warp, editorial wipes, and a centre-origin finale. */
-function initSableKineticTypography(){
- if(siteReducedMotion)return;
- const split=(element,type,build)=>{
-  if(!element||element.dataset.sableKinetic)return;
-  element.dataset.sableKinetic="true";
-  SplitText.create(element,{type,autoSplit:true,onSplit:self=>build(element,self)});
- };
- const scrub=(element,start="top 94%",end="top 42%",amount=.62)=>({trigger:element,start,end,scrub:true,invalidateOnRefresh:true});
- /* WARP: the two opposing headlines travel in from their respective edges. */
- document.querySelectorAll("#warp-text .material-side h2").forEach(element=>{
-  const direction=element.closest(".material-side-left")?-1:1;
-  split(element,"words,chars",(node,self)=>gsap.fromTo(self.chars,
-   {x:direction*74,yPercent:34,rotateY:direction*38,autoAlpha:0,filter:"blur(7px)",transformOrigin:direction<0?"0% 50%":"100% 50%"},
-   {x:0,yPercent:0,rotateY:0,autoAlpha:1,filter:"blur(0px)",ease:"none",stagger:{each:.014,from:direction<0?"start":"end"},scrollTrigger:scrub(node,"top 98%","top 40%",.58)}
-  ));
- });
- document.querySelectorAll("#warp-text .material-side p").forEach(element=>{
-  const direction=element.closest(".material-side-left")?-1:1;
-  split(element,"lines",(node,self)=>gsap.fromTo(self.lines,
-   {xPercent:direction*42,yPercent:18,autoAlpha:0,clipPath:direction<0?"inset(0 0 0 100%)":"inset(0 100% 0 0)"},
-   {xPercent:0,yPercent:0,autoAlpha:1,clipPath:"inset(0 0% 0 0%)",ease:"none",stagger:.12,scrollTrigger:scrub(node,"top 96%","bottom 46%",.55)}
-  ));
- });
- document.querySelectorAll("#warp-text .material-index,#warp-text .material-hint").forEach((element,index)=>{
-  const direction=index%2===0?-1:1;
-  split(element,"words",(node,self)=>gsap.fromTo(self.words,
-   {xPercent:direction*90,autoAlpha:0,clipPath:"inset(0 0 100% 0)"},
-   {xPercent:0,autoAlpha:1,clipPath:"inset(0 0 0% 0)",ease:"none",stagger:.09,scrollTrigger:scrub(node,"top 98%","top 58%",.5)}
-  ));
- });
- /* TRANSITION NOTE: line-by-line horizontal wipe, followed by a quieter lift. */
- document.querySelectorAll(".transition-note-copy h2").forEach(element=>{
-  split(element,"lines",(node,self)=>gsap.fromTo(self.lines,
-   {xPercent:62,clipPath:"inset(0 0 0 100%)",autoAlpha:0},
-   {xPercent:0,clipPath:"inset(0 0 0 0%)",autoAlpha:1,ease:"none",stagger:.14,scrollTrigger:scrub(node,"top 92%","bottom 48%",.7)}
-  ));
- });
- document.querySelectorAll(".transition-note-copy p,.after-head p,.field-note p,.study-card p,.last-plate-copy p").forEach((element,index)=>{
-  const direction=index%2===0?1:-1;
-  split(element,"lines",(node,self)=>gsap.fromTo(self.lines,
-   {yPercent:direction*65,xPercent:direction*12,autoAlpha:0},
-   {yPercent:0,xPercent:0,autoAlpha:1,ease:"none",stagger:.075,scrollTrigger:scrub(node,"top 96%","bottom 52%",.62)}
-  ));
- });
- /* Editorial cards: alternate lateral word reveals instead of repeating the warp move. */
- document.querySelectorAll(".after-head h2,.study-card h3").forEach((element,index)=>{
-  const direction=index%2===0?-1:1;
-  split(element,"words",(node,self)=>gsap.fromTo(self.words,
-   {xPercent:direction*115,yPercent:22,rotateZ:direction*4,autoAlpha:0},
-   {xPercent:0,yPercent:0,rotateZ:0,autoAlpha:1,ease:"none",stagger:{each:.12,from:direction<0?"start":"end"},scrollTrigger:scrub(node,"top 94%","top 48%",.65)}
-  ));
- });
- /* Last runway plate: a restrained lens-like expansion from the headline's centre. */
- document.querySelectorAll(".last-plate-copy h2").forEach(element=>{
-  split(element,"chars",(node,self)=>gsap.fromTo(self.chars,
-   {scale:.12,yPercent:18,autoAlpha:0,transformOrigin:"50% 50%",filter:"blur(9px)"},
-   {scale:1,yPercent:0,autoAlpha:1,filter:"blur(0px)",ease:"none",stagger:{each:.018,from:"center"},scrollTrigger:scrub(node,"top 92%","top 38%",.72)}
-  ));
- });
- /* Gallery threshold and ending side titles: words separate and settle into place. */
- document.querySelectorAll(".gallery-threshold strong,.gallery-ending-side h2").forEach((element,index)=>{
-  const direction=index%2===0?-1:1;
-  split(element,"words",(node,self)=>gsap.fromTo(self.words,
-   {xPercent:direction*48,yPercent:36,scale:.78,autoAlpha:0,transformOrigin:"50% 50%"},
-   {xPercent:0,yPercent:0,scale:1,autoAlpha:1,ease:"none",stagger:.1,scrollTrigger:scrub(node,"top 92%","top 44%",.68)}
-  ));
- });
- /* Small metadata gets a quick directional wipe; dynamic captions remain untouched. */
- document.querySelectorAll(".transition-note-index,.after-label,.after-meta,.field-note-index,.study-card>span,.gallery-top span:not(#gallery-intro-title),.gallery-bottom span,.gallery-ending-side>span,.gallery-ending-meta span,.last-plate-copy>span").forEach((element,index)=>{
-  const direction=index%2===0?-1:1;
-  split(element,"words",(node,self)=>gsap.fromTo(self.words,
-   {xPercent:direction*52,autoAlpha:0},
-   {xPercent:0,autoAlpha:1,ease:"none",stagger:.055,scrollTrigger:scrub(node,"top 98%","top 64%",.48)}
-  ));
- });
-}
-initSableKineticTypography();
 
 const chapters=[
  {k:"01 / THE HUMAN FORM",t:"A face<br>in shadow.",d:"A face emerges where the light ends. The shadow keeps the rest just out of reach."},
@@ -797,7 +680,7 @@ function closeHeroFocus(){
  const rect=track.getBoundingClientRect();
  const total=Math.max(1,track.offsetHeight-innerHeight);
  const progress=clamp(clamp(-rect.top,0,total)/total,0,1);
- const sceneProgress=progress;
+ const sceneProgress=clamp((progress-.30)/.70,0,1);
  targetTurn=sceneProgress*(Math.PI*1.5);
  const finish=()=>{
   heroFocusMix=0;heroFocusState.mix=0;heroFocusVelocity=0;heroFocusReturnFinish=null;heroFocusedIndex=-1;
@@ -842,7 +725,7 @@ function updateScroll(){
  const total=Math.max(1,track.offsetHeight-innerHeight);
  const travelled=clamp(-rect.top,0,total);
  const progress=travelled/total;
- const sceneProgress=progress;
+ const sceneProgress=clamp((progress-.30)/.70,0,1);
  if(!heroFocused)targetTurn=sceneProgress*(Math.PI*1.5);
  $("#progress-fill").style.transform="scaleY("+sceneProgress+")";
  syncReelLoop();
@@ -871,13 +754,13 @@ function coverTexture(texture){
 }
 function resize(){
  if(!renderer)return;
- const w=Math.max(1,experience.clientWidth),h=Math.max(1,experience.clientHeight),aspect=w/h;
+ const w=innerWidth,h=innerHeight,aspect=w/h;
  camera.aspect=aspect;
  camera.position.z=mobile?8.0:7.35;
  camera.fov=mobile?43:39;
  camera.updateProjectionMatrix();
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?.78:1.15));
  renderer.setSize(w,h,false);
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?.78:1.15));
  baseRadius=mobile?1.43:1.62;
 }
 function showFallback(error){
@@ -963,7 +846,7 @@ function setupHeroIdentityScroll(){
  const brand=experience.querySelector(".brand");
  const symbol=brand?.querySelector(".brand-symbol");
  const word=brand?.querySelector(".brand-word");
- const paths=brand?Array.from(brand.querySelectorAll(".sable-symbol path")):[];
+ const path=brand?.querySelector(".sable-symbol path");
  const kicker=$("#kicker"),title=$("#chapter-title"),description=$("#chapter-description");
  const titleLines=formatHeroHeading(chapters[0].t);
  const number=experience.querySelector(".chapter-index strong");
@@ -981,7 +864,7 @@ function setupHeroIdentityScroll(){
   gsap.set(titleLines,{clearProps:"all",autoAlpha:1});
   gsap.set(cueReveal,{autoAlpha:0});gsap.set(cueExplore,{autoAlpha:1});
   gsap.set(imagery,{autoAlpha:1,clipPath:"none",scale:1});
-  if(paths.length)paths.forEach(path=>{path.style.strokeDasharray="none";path.style.strokeDashoffset="0";});
+  if(path){path.style.strokeDasharray="none";path.style.strokeDashoffset="0";}
   return;
  }
  const openingScale=mobile?2.85:3.25;
@@ -999,16 +882,14 @@ function setupHeroIdentityScroll(){
  gsap.set(description,{y:9,autoAlpha:0});
  gsap.set([number,indexLine,total,renderState,cueReveal,cueExplore],{y:7});
  gsap.set(imagery,{transformOrigin:"50% 50%",clipPath:"inset(47% 47% 47% 47% round 1px)",scale:.985,autoAlpha:0,force3D:true});
- if(paths.length){
-  paths.forEach(path=>{
-   const length=path.getTotalLength();
-   path.style.strokeDasharray=String(length);
-   path.style.strokeDashoffset=String(length);
-  });
+ if(path){
+  const length=path.getTotalLength();
+  path.style.strokeDasharray=String(length);
+  path.style.strokeDashoffset=String(length);
  }
  const intro=gsap.timeline({delay:.2,defaults:{overwrite:"auto"}});
  intro.to(symbol,{scale:1.045,autoAlpha:1,duration:.72,ease:"back.out(1.35)"},0).to(symbol,{scale:1,duration:.32,ease:smoothEase},">-.08");
- if(paths.length)intro.to(paths,{strokeDashoffset:0,duration:1.24,ease:"power2.inOut",stagger:.045},.06);
+ if(path)intro.to(path,{strokeDashoffset:0,duration:1.24,ease:"power2.inOut"},.06);
  intro.to(word,{x:0,clipPath:"inset(0 0% 0 0)",autoAlpha:1,duration:1.02,ease:smoothEase,clearProps:"clipPath"},.58);
  /* The lockup travels as one layer: no per-frame font-size, width, gap or layout animation. */
  intro.to(brand,{x:0,y:0,scale:1,duration:2.0,ease:smoothEase,force3D:true},1.92);
@@ -1035,8 +916,6 @@ window.addEventListener("resize",()=>{resize();scheduleScrollUpdate()},{passive:
 const reelObserver=new IntersectionObserver(entries=>{reelVisible=entries[0].isIntersecting;syncReelLoop();if(reelVisible)scheduleScrollUpdate()},{threshold:0});
 reelObserver.observe(experience);
 document.addEventListener("visibilitychange",syncReelLoop);
-canvas.addEventListener("webglcontextlost",event=>{event.preventDefault();if(reelRaf){cancelAnimationFrame(reelRaf);reelRaf=0;}$("#render-state").textContent="RENDERER RECOVERING";},{passive:false});
-canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.display="none";$("#load-error").classList.remove("show");$("#render-state").textContent="FOUR-FRAME REEL / REALTIME 3D";resize();updateScroll();syncReelLoop();},{passive:true});
  init();
  /* SABLE — the black runway, continuous camera path and staged afterword. */
 (()=>{
@@ -1044,7 +923,6 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
  const galleryTrack=document.getElementById("portal-track"),caption=document.getElementById("gallery-caption");
  const progressFill=document.getElementById("gallery-progress-fill"),lastPlateCopy=document.getElementById("last-plate-copy");
  const detail=document.getElementById("gallery-detail"),detailIndex=document.getElementById("gallery-detail-index");
- const detailClose=document.getElementById("gallery-detail-close");
  const detailTitle=document.getElementById("gallery-detail-title"),detailCategory=document.getElementById("gallery-detail-category");
  const detailDescription=document.getElementById("gallery-detail-description"),detailCredit=document.getElementById("gallery-detail-credit");
  const galleryThreshold=document.getElementById("gallery-threshold");
@@ -1052,86 +930,19 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
  const endingLeft=document.getElementById("gallery-ending-left");
  const endingRight=document.getElementById("gallery-ending-right");
  const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches,coarse=matchMedia("(pointer:coarse)").matches;
- const roomHalfWidth=5.4,pictureX=5.02,frameX=5.09;
+ const roomHalfWidth=coarse?3.4:5.4,pictureX=roomHalfWidth-.38,frameX=roomHalfWidth-.31;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
- /* Scroll-driven title: a compact point resolves into the word, expands beyond the frame, then fades. */
- const introTitle=document.getElementById("gallery-intro-title"),introCanvas=document.getElementById("gallery-intro-particles");
- let introParticleField=null,introScrollProgress=0;
- function initGalleryIntroParticles(){
-  if(reduced||!introTitle||!introCanvas)return;
-  const ctx=introCanvas.getContext("2d",{alpha:true});if(!ctx)return;
-  const label="THE PHOTOGRAPHIC RUNWAY",count=coarse?620:980;
-  const random=seed=>{const v=Math.sin(seed*127.1+311.7)*43758.5453;return v-Math.floor(v);};
-  const smoothstep=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
-  let particles=[],fieldWidth=0,fieldHeight=0,pixelRatio=1;
-  function resizeField(){
-   const rect=introTitle.getBoundingClientRect();if(!rect.width||!rect.height)return;
-   pixelRatio=Math.min(window.devicePixelRatio||1,2);
-   fieldWidth=Math.max(1,rect.width*1.4);fieldHeight=Math.max(24,rect.height*2.8);
-   introCanvas.width=Math.round(fieldWidth*pixelRatio);introCanvas.height=Math.round(fieldHeight*pixelRatio);
-   ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
-   const sample=document.createElement("canvas"),sampleScale=3;
-   sample.width=Math.ceil(fieldWidth*sampleScale);sample.height=Math.ceil(fieldHeight*sampleScale);
-   const sampleCtx=sample.getContext("2d",{willReadFrequently:true});if(!sampleCtx)return;
-   sampleCtx.scale(sampleScale,sampleScale);
-   const style=getComputedStyle(introTitle);
-   sampleCtx.font=style.font;sampleCtx.textAlign="center";sampleCtx.textBaseline="middle";
-   if("letterSpacing" in sampleCtx)sampleCtx.letterSpacing=style.letterSpacing;
-   sampleCtx.fillStyle="#fff";sampleCtx.fillText(label,fieldWidth*.5,fieldHeight*.5);
-   const pixels=sampleCtx.getImageData(0,0,sample.width,sample.height).data,targets=[];
-   for(let y=0;y<sample.height;y+=2)for(let x=0;x<sample.width;x+=2){
-    if(pixels[(y*sample.width+x)*4+3]>110)targets.push([x/sampleScale,y/sampleScale]);
-   }
-   if(!targets.length)return;
-   particles=Array.from({length:count},(_,i)=>{
-    const target=targets[Math.floor(random(i+13)*targets.length)];
-    return {tx:target[0],ty:target[1],seed:random(i+71),size:.48+random(i+97)*.42,alpha:.56+random(i+131)*.44};
-   });
-   introTitle.classList.add("is-particle-ready");
-   drawIntroParticles(introScrollProgress);
-  }
-  function drawIntroParticles(progress){
-   if(!particles.length||!fieldWidth||!fieldHeight)return;
-   const t=clamp(progress/.08,0,1);
-   const birth=smoothstep(0,.16,t);
-   const expansion=1+Math.pow(clamp((t-.18)/.64,0,1),1.28)*5.8;
-   const fade=1-smoothstep(.76,1,t);
-   const cx=fieldWidth*.5,cy=fieldHeight*.5;
-   ctx.clearRect(0,0,fieldWidth,fieldHeight);
-   for(let i=0;i<particles.length;i++){
-    const p=particles[i];
-    const x=cx+(p.tx-cx)*birth*expansion;
-    const y=cy+(p.ty-cy)*birth*expansion;
-    const alpha=p.alpha*fade*(.18+.82*birth);
-    if(alpha<.003)continue;
-    ctx.fillStyle="rgba(244,242,238,"+alpha.toFixed(3)+")";
-    const size=p.size*(1+Math.max(0,expansion-1)*.12);
-    ctx.fillRect(x-size*.5,y-size*.5,size,size);
-   }
-  }
-  introParticleField={draw:drawIntroParticles};
-  const build=()=>resizeField();
-  if(document.fonts?.ready)document.fonts.ready.then(build).catch(build);else build();
-  window.addEventListener("resize",build,{passive:true});
- }
- initGalleryIntroParticles();
- const urls=[null,"/media/01.webp","/media/02.webp","/media/03.webp","/media/04.webp","/media/05.webp","/media/06.webp","/media/07.webp","/media/08.webp","/media/09.webp","/media/10.webp","/media/11.webp","/media/20.webp","/media/21.webp","/media/26.webp"];
- const works=[null,{title:"THE HUMAN FORM",category:"01 / PORTRAIT STUDY",note:"A study of presence and absence. A small area of light carries the weight of the whole frame.",credit:"OBSCURA / PLATE 01"},
-  {title:"GEOMETRY & SPACE",category:"02 / ARCHITECTURAL STUDY",note:"Structure becomes composition. Follow the hard edges, then notice the negative space holding them together.",credit:"OBSCURA / PLATE 02"},
-  {title:"MATERIAL & FORM",category:"03 / SURFACE STUDY",note:"Texture changes how a subject is read. Look for the shift between reflection, shadow and the surface itself.",credit:"OBSCURA / PLATE 03"},
-  {title:"THE QUIET BALANCE",category:"04 / COMPOSITION STUDY",note:"A composition is held together as much by what is left empty as by what is placed inside the frame.",credit:"OBSCURA / PLATE 04"},
-  {title:"A ROOM BETWEEN",category:"05 / SPATIAL STUDY",note:"Architecture becomes an image through scale and perspective. Let the lines guide your eye toward the quieter details.",credit:"OBSCURA / PLATE 05"},
-  {title:"AFTER THE LIGHT",category:"06 / LIGHT STUDY",note:"The brightest point is only the beginning. The surrounding darkness gives the image its weight.",credit:"OBSCURA / PLATE 06"},
-  {title:"SURFACE / MEMORY",category:"07 / MATERIAL STUDY",note:"Marks, grain and imperfection give a surface its character. Read the photograph slowly, from broad tones to small details.",credit:"OBSCURA / PLATE 07"},
-  {title:"THE SECOND SILHOUETTE",category:"08 / HUMAN STUDY",note:"A second reading of the human figure, reduced to contour, contrast and the space surrounding it.",credit:"OBSCURA / PLATE 08"},
-  {title:"PASSAGE OF SHADOW",category:"09 / ARCHITECTURAL STUDY",note:"A quiet passage through light and structure. The frame is held by the tension between open space and solid form.",credit:"OBSCURA / PLATE 09"},
-  {title:"A FORM IN STILLNESS",category:"10 / FORM STUDY",note:"An exercise in restraint: one subject, a measured field of light and the silence between the two.",credit:"OBSCURA / PLATE 10"},
-  {title:"THE LONG INTERVAL",category:"11 / SPATIAL STUDY",note:"The image opens through distance. Repeating lines give the room rhythm without taking attention from the subject.",credit:"OBSCURA / PLATE 11"},
-  {title:"EDGE OF THE FRAME",category:"12 / COMPOSITION STUDY",note:"An image shaped by its boundaries. Notice how scale and placement change the weight of the composition.",credit:"OBSCURA / PLATE 12"},
-  {title:"AFTERIMAGE",category:"13 / LIGHT STUDY",note:"What remains after the first impression is often the most important part: a shift in tone, a trace of light, a remembered shape.",credit:"OBSCURA / PLATE 13"},
-  {title:"A STUDY IN SOLITUDE",category:"14 / LIGHT & FORM",note:"A solitary figure crosses a monumental field of shadow. Scale, geometry and a narrow passage of light hold the composition in balance.",credit:"UNSPLASH · OBSCURA PLATE 14"}
+ const urls=[null,"/media/gallery-01.webp","/media/gallery-03.webp","/media/gallery-04.webp","/media/gallery-05.webp","/media/gallery-06.webp","/media/26.webp"];
+ const works=[
+  null,
+  {title:"THE HUMAN TRACE",category:"01 / SUNLIT PORTRAIT",note:"A quiet portrait held in warm stone light. Soft shadow and natural color give the figure room to breathe.",credit:"M-KAE / EDITORIAL"},
+  {title:"THE PASSAGE",category:"02 / FIGURE IN SPACE",note:"A solitary figure moves through pastel geometry. Color, scale and negative space turn architecture into a quiet narrative.",credit:"THIS MINTY MOMENT / PHOTOGRAPHY"},
+  {title:"THE VANISHING POINT",category:"03 / ARCHITECTURAL STUDY",note:"A palm rises between sculptural walls. Sunlit color and clean edges reduce the city to a few essential forms.",credit:"MATTHIEU VENOT / DIALOGUE 11"},
+  {title:"THE SKIN OF A SPACE",category:"04 / COLOR & GEOMETRY",note:"Mint, coral and sky meet in a precise architectural composition. A small shift in light gives each surface its own depth.",credit:"GEORGE BYRNE / PASTEL GEOMETRY"},
+  {title:"LIGHT THROUGH MATTER",category:"05 / GLASS & REFRACTION",note:"Colored glass catches direct sunlight and sends it across the surface in delicate shadows, reflections and translucent color.",credit:"KANADEMONO / SPRING COLOR STUDY"},
+  {title:"A STUDY IN SOLITUDE",category:"06 / STILL LIFE",note:"A single translucent vessel holds the light. Its soft color and long shadow turn an ordinary object into a small study of presence.",credit:"LUMMI / STILL LIFE"}
  ];
- const sideWorkCount=works.length-1,artSpacing=10.9,firstArtworkZ=-7,finalArtworkZ=firstArtworkZ-(sideWorkCount-1)*artSpacing-10.4;
+ const sideWorkCount=works.length-1,artSpacing=14.2,firstArtworkZ=-7,finalArtworkZ=firstArtworkZ-(sideWorkCount-1)*artSpacing-10.4;
  const artworkLayouts=[
   {width:4.15,height:5.3,y:.02,tilt:-.026,yaw:.012},
   {width:5.15,height:3.72,y:.15,tilt:.018,yaw:-.015},
@@ -1140,62 +951,56 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
   {width:4.55,height:4.95,y:-.05,tilt:.01,yaw:.014},
   {width:4.2,height:4.2,y:.18,tilt:-.017,yaw:-.01}
  ];
- let renderer,scene,camera,raf=0,visible=false,assetsReady=false,progress=0,lastFrameTime=0,lastCaption=-1;
+ let renderer,scene,camera,raf=0,visible=false,progress=0,lastFrameTime=0,lastCaption=-1;
  let sx=0,sy=0,easedPointerX=0,easedPointerY=0,downX=0,downY=0,pointerDown=false,artworks=[];
  let focusActive=false,focusRig=null,focusTween=null,focusedWorkIndex=-1;
 
+ let runwayMaterials=null,runwaySpotlights=[],galleryFrameMaterials=[];
  let lookTarget=new THREE.Vector3(0,0,-7),targetPosition=new THREE.Vector3();
  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
  const galleryStageTop=stage.querySelector(".gallery-top"),galleryStageBottom=stage.querySelector(".gallery-bottom"),vignette=stage.querySelector(".gallery-vignette");
 
  function monoTexture(source){
-  const image=source.image,scale=Math.min(1,(coarse?1120:1600)/Math.max(image.width,image.height));
-  const surface=document.createElement("canvas");
-  surface.width=Math.max(1,Math.round(image.width*scale));surface.height=Math.max(1,Math.round(image.height*scale));
-  const context=surface.getContext("2d",{willReadFrequently:true});
-  context.drawImage(image,0,0,surface.width,surface.height);
-  const frame=context.getImageData(0,0,surface.width,surface.height),data=frame.data;
-  for(let i=0;i<data.length;i+=4){
-   const y=Math.max(0,Math.min(255,Math.round((data[i]*.2126+data[i+1]*.7152+data[i+2]*.0722-112)*1.16+112)));
-   data[i]=data[i+1]=data[i+2]=y;
-  }
-  context.putImageData(frame,0,0);
-  const texture=new THREE.CanvasTexture(surface);
-  texture.colorSpace=THREE.SRGBColorSpace;
-  texture.anisotropy=Math.min(coarse?2:8,renderer.capabilities.getMaxAnisotropy());
-  texture.minFilter=THREE.LinearMipmapLinearFilter;texture.magFilter=THREE.LinearFilter;
-  return texture;
+  /* Preserve the photograph's original color; keep the existing texture and GPU budget. */
+  source.colorSpace=THREE.SRGBColorSpace;
+  source.needsUpdate=true;
+  return source;
  }
 
  function addSpot(side,z,power=1180){
-  const spot=new THREE.SpotLight(0xfff8f0,1,0,.46,.88,2);
-  spot.power=power;spot.distance=0;spot.decay=2;
-  spot.position.set(side*3.6,3.85,z+1.9);
-  const target=new THREE.Object3D();target.position.set(side*5.02,.05,z);
-  scene.add(target);spot.target=target;scene.add(spot);
+
+  const spot=new THREE.SpotLight(0xfff6ec,1,0,.72,.99,2);
+  spot.power=power;spot.userData.basePower=power;spot.distance=0;spot.decay=2;
+  spot.penumbra=.99;
+  spot.position.set(side*(pictureX-1.55),4.25,z+2.55);
+  const target=new THREE.Object3D();target.position.set(side*pictureX,.08,z);
+  scene.add(target);spot.target=target;scene.add(spot);runwaySpotlights.push(spot);
  }
 
-  function addWallArtwork(source,index){
-  const z=firstArtworkZ-index*artSpacing,width=4.8,height=5.15;
-  for(const side of [-1,1]){
-   const rotation=side<0?Math.PI/2:-Math.PI/2;
-   const frameMaterial=new THREE.MeshStandardMaterial({color:0x101010,roughness:.56,metalness:.18});
-   const frame=new THREE.Mesh(new THREE.BoxGeometry(width+.28,height+.3,.12),frameMaterial);
-   frame.position.set(side*5.09,.05,z);frame.rotation.y=rotation;scene.add(frame);
-   const material=new THREE.MeshStandardMaterial({map:source,color:0xffffff,roughness:.92,metalness:0,emissive:0x090909,emissiveMap:source,emissiveIntensity:.13,side:THREE.DoubleSide});
-   const picture=new THREE.Mesh(new THREE.PlaneGeometry(width,height),material);
-   picture.position.set(side*5.02,.05,z);picture.rotation.y=rotation;
-   picture.userData.workIndex=index;picture.userData.artWidth=width;picture.userData.artHeight=height;picture.userData.gallerySide=side;
-   picture.userData.runwayMaterial=material;picture.userData.runwayFrameMaterial=frameMaterial;
-   picture.userData.baseFrameColor=frameMaterial.color.clone();picture.userData.fadeAmount=-1;
-   picture.userData.frame=frame;picture.userData.basePosition=picture.position.clone();picture.userData.baseRotation=picture.quaternion.clone();
-   scene.add(picture);artworks.push(picture);addSpot(side,z,1180);
-  }
+ function addWallArtwork(source,index){
+  const z=firstArtworkZ-index*artSpacing,layout=artworkLayouts[index%artworkLayouts.length];
+  const side=index%2===0?-1:1,rotation=side<0?Math.PI/2:-Math.PI/2;
+  const width=layout.width*.975,height=layout.height,y=layout.y;
+  const material=new THREE.MeshStandardMaterial({
+   map:source,color:0xffffff,roughness:.92,metalness:0,
+   emissive:0x090705,emissiveMap:source,
+   emissiveIntensity:.055,side:THREE.DoubleSide
+  });
+  const frameMaterial=new THREE.MeshStandardMaterial({color:0x101010,roughness:.62,metalness:.12});
+  galleryFrameMaterials.push(frameMaterial);
+  const frame=new THREE.Mesh(new THREE.BoxGeometry(width+.28,height+.3,.12),frameMaterial);
+  frame.position.set(side*frameX,y,z);frame.rotation.set(0,rotation+layout.yaw,layout.tilt);scene.add(frame);
+  const picture=new THREE.Mesh(new THREE.PlaneGeometry(width,height),material);
+  picture.position.set(side*pictureX,y,z+.075);picture.rotation.set(0,rotation+layout.yaw,layout.tilt);
+  picture.userData.workIndex=index;picture.userData.artWidth=width;picture.userData.artHeight=height;picture.userData.gallerySide=side;
+  scene.add(picture);artworks.push(picture);
+  addSpot(side,z,layout.width>5?1650:1450);
  }
 
  function addFinalArtwork(source){
   const width=(coarse?5.2:5.8)*.975,height=coarse?6.0:6.6,z=finalArtworkZ;
   const frameMaterial=new THREE.MeshStandardMaterial({color:0x101010,roughness:.62,metalness:.12});
+  galleryFrameMaterials.push(frameMaterial);
   const frame=new THREE.Mesh(new THREE.BoxGeometry(width+.28,height+.3,.12),frameMaterial);
   frame.position.set(0,0,z-.06);frame.userData.basePosition=frame.position.clone();frame.userData.baseRotation=frame.quaternion.clone();scene.add(frame);
   const material=new THREE.MeshStandardMaterial({
@@ -1208,21 +1013,32 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
   picture.userData.workIndex=works.length-1;picture.userData.artWidth=width;picture.userData.artHeight=height;picture.userData.gallerySide=0;
   picture.userData.frame=frame;picture.userData.basePosition=picture.position.clone();picture.userData.baseRotation=picture.quaternion.clone();
   scene.add(picture);artworks.push(picture);
+  const spot=new THREE.SpotLight(0xfff6eb,1,0,.68,.99,2);
+  spot.power=1900;spot.userData.basePower=1900;
+  spot.distance=0;spot.decay=2;spot.penumbra=.99;spot.position.set(0,4.9,z+5.5);
+  const target=new THREE.Object3D();target.position.set(0,0,z+.04);
+  scene.add(target);spot.target=target;scene.add(spot);runwaySpotlights.push(spot);
  }
 
  function buildRunway(){
-  const wallMaterial=new THREE.MeshStandardMaterial({color:0x010101,roughness:.98,metalness:0});
-  const floorMaterial=new THREE.MeshStandardMaterial({color:0x030303,roughness:.38,metalness:.08});
+
+  const wallMaterial=new THREE.MeshStandardMaterial({color:0x010101,roughness:.96,metalness:0});
+  const floorMaterial=new THREE.MeshBasicMaterial({color:0x030303});
   const ceilingMaterial=new THREE.MeshStandardMaterial({color:0x010101,roughness:.98,metalness:0});
-  const roomWidth=10.8,roomLength=Math.abs(finalArtworkZ)+15,centerZ=finalArtworkZ/2;
+  runwayMaterials={wall:wallMaterial,floor:floorMaterial,ceiling:ceilingMaterial};
+  /* Soft gallery fill keeps photographs readable between focused wall washes. */
+  const ambientFill=new THREE.HemisphereLight(0xf2e7d5,0x252b36,.18);scene.add(ambientFill);
+  const warmFill=new THREE.DirectionalLight(0xffe9d8,.14);warmFill.position.set(-3.5,5,4);scene.add(warmFill);
+  const coolRim=new THREE.DirectionalLight(0xdce8ff,.07);coolRim.position.set(4,2,-8);scene.add(coolRim);
+  const roomWidth=roomHalfWidth*2,roomLength=Math.abs(finalArtworkZ)+15,centerZ=finalArtworkZ/2;
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(roomWidth,roomLength),floorMaterial);
-  floor.rotation.x=-Math.PI/2;floor.position.set(0,-5.35,centerZ);scene.add(floor);
+  floor.rotation.x=-Math.PI/2;floor.position.set(0,-5.18,centerZ);scene.add(floor);
   const ceiling=new THREE.Mesh(new THREE.PlaneGeometry(roomWidth,roomLength),ceilingMaterial);
   ceiling.rotation.x=Math.PI/2;ceiling.position.set(0,5.35,centerZ);scene.add(ceiling);
   const left=new THREE.Mesh(new THREE.PlaneGeometry(roomLength,10.7),wallMaterial);
-  left.rotation.y=Math.PI/2;left.position.set(-5.4,0,centerZ);scene.add(left);
+  left.rotation.y=Math.PI/2;left.position.set(-roomHalfWidth,0,centerZ);scene.add(left);
   const right=new THREE.Mesh(new THREE.PlaneGeometry(roomLength,10.7),wallMaterial);
-  right.rotation.y=-Math.PI/2;right.position.set(5.4,0,centerZ);scene.add(right);
+  right.rotation.y=-Math.PI/2;right.position.set(roomHalfWidth,0,centerZ);scene.add(right);
   const end=new THREE.Mesh(new THREE.PlaneGeometry(roomWidth,10.7),wallMaterial);
   end.position.set(0,0,finalArtworkZ-.25);scene.add(end);
  }
@@ -1255,9 +1071,11 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
   const damping=reduced?1:1-Math.exp(-frameDelta*7.4);
   if(focusActive&&focusRig){
    camera.position.set(focusRig.x,focusRig.y,focusRig.z);
+   camera.fov=focusRig.fov;camera.updateProjectionMatrix();
    lookTarget.set(focusRig.tx,focusRig.ty,focusRig.tz);
    camera.lookAt(lookTarget);
   }else{
+   camera.fov=coarse?86:46;camera.updateProjectionMatrix();
    const wallPhase=travel*(sideWorkCount-1),wallGaze=Math.cos(wallPhase*Math.PI)*(1-finalProgress);
    const targetCameraX=parallaxX*(coarse?.045:.24)+wallGaze*(coarse?.055:.18),targetCameraY=-parallaxY*(coarse?.025:.12);
    const targetLookX=parallaxX*(coarse?.06:.32)+wallGaze*(coarse?.12:.46),targetLookY=-parallaxY*(coarse?.035:.15);
@@ -1268,21 +1086,6 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
    lookTarget.y+=(targetLookY-lookTarget.y)*damping;
    lookTarget.z=camera.position.z-10;
    camera.lookAt(lookTarget);
-  }
-  /* Distant wall photographs emerge through a restrained light fade instead of popping in. */
-  for(const picture of artworks){
-   const material=picture.userData.runwayMaterial;
-   if(!material)continue;
-   const distance=camera.position.z-picture.position.z;
-   const fadeT=clamp((26-distance)/(26-13),0,1);
-   const fade=.055+.945*fadeT*fadeT*(3-2*fadeT);
-   if(Math.abs(fade-(picture.userData.fadeAmount??-1))>.003){
-    picture.userData.fadeAmount=fade;
-    material.color.setScalar(fade);
-    material.emissiveIntensity=.055*fade;
-    const frameMaterial=picture.userData.runwayFrameMaterial;
-    if(frameMaterial)frameMaterial.color.copy(picture.userData.baseFrameColor).multiplyScalar(fade);
-   }
   }
   progressFill.style.transform="scaleX("+progress.toFixed(4)+")";
   progressFill.parentElement.style.opacity=String(1-finalProgress*.9);
@@ -1308,7 +1111,7 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
  }
 
  function draw(now){
-  raf=0;if(!visible||!renderer||!assetsReady)return;
+  raf=0;if(!visible||!renderer)return;
   const dt=Math.min(.05,Math.max(.001,(now-lastFrameTime)/1000||1/60));lastFrameTime=now;
   update(dt);renderer.render(scene,camera);
   const tr=clamp(progress/.88,0,1),fr=clamp((progress-.88)/.12,0,1),fp=fr*fr*(3-2*fr),iz=firstArtworkZ-tr*(sideWorkCount-1)*artSpacing,dz=lerp(iz+6.8,finalArtworkZ+8.9,fp);
@@ -1316,14 +1119,14 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
   const moving=!!focusTween||(!focusActive&&(Math.abs(camera.position.x-tx)>.001||Math.abs(camera.position.y-ty)>.001||Math.abs(camera.position.z-tz)>.003||Math.abs(easedPointerX-sx)>.001||Math.abs(easedPointerY-sy)>.001));
   if(moving)raf=requestAnimationFrame(draw);
  }
- function start(){if(!reduced&&visible&&assetsReady&&renderer&&!raf){lastFrameTime=performance.now();raf=requestAnimationFrame(draw);}}
+ function start(){if(!reduced&&visible&&renderer&&!raf){lastFrameTime=performance.now();raf=requestAnimationFrame(draw);}}
  function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}}
  function resize(){
   if(!renderer||!camera)return;
   const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.72:.9));renderer.setSize(w,h,false);
+  renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.72:1.0));
   camera.aspect=w/h;camera.updateProjectionMatrix();
-  if(reduced&&assetsReady){update(1);renderer.render(scene,camera);}
+  if(reduced){update(1);renderer.render(scene,camera);}
  }
 
  function showArtworkDetail(index,side){
@@ -1339,12 +1142,10 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
   detail.classList.toggle("is-left",!isLeftArtwork);
   detail.classList.add("is-visible");
   detail.setAttribute("aria-hidden","false");
-  detailClose?.focus({preventScroll:true});
  }
  function hideArtworkDetail(){
   detail.classList.remove("is-visible","is-left","is-right");
   detail.setAttribute("aria-hidden","true");
-  canvas.focus({preventScroll:true});
  }
  function runwayCameraZ(){
   const travel=clamp(progress/.88,0,1);
@@ -1411,79 +1212,54 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
   pointer.set(((event.clientX-rect.left)/rect.width)*2-1,-((event.clientY-rect.top)/rect.height)*2+1);
   raycaster.setFromCamera(pointer,camera);
   const hit=raycaster.intersectObjects(artworks,false)[0];
-  const finalPlate=artworks.find(mesh=>mesh.userData.workIndex===sideWorkCount);
-  const finalHit=finalPlate&&progress>=.88?raycaster.intersectObject(finalPlate,false)[0]:null;
-  const finalFallback=!finalHit&&progress>=.92&&Math.abs(pointer.x)<.68&&Math.abs(pointer.y)<.84?finalPlate:null;
-  const selected=finalHit?.object||(progress>=.92?(finalFallback||hit?.object):hit?.object);
-  if(!selected)return;
-  const index=selected.userData.workIndex;
+  if(!hit)return;
+  const index=hit.object.userData.workIndex;
   if(focusActive){
    if(index===focusedWorkIndex)closeArtwork();
    return;
   }
-  focusOnArtwork(index,selected);
+  focusOnArtwork(index,hit.object);
  }
 
  function setProgress(next){
   if(focusActive)return;
   progress=clamp(next,0,1);
-  introScrollProgress=progress;
-  introParticleField?.draw(progress);
-  if(reduced&&assetsReady&&renderer&&camera){update(1);renderer.render(scene,camera);}else start();
+  if(reduced&&renderer&&camera){update(1);renderer.render(scene,camera);}else start();
  }
 
  async function init(){
   try{
-   renderer=new THREE.WebGLRenderer({canvas,alpha:false,antialias:false,powerPreference:"low-power"});
+   renderer=new THREE.WebGLRenderer({canvas,alpha:false,antialias:!coarse,powerPreference:"high-performance"});
    renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;
-   renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.72:1.0));
+   renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.72:1.1));
    renderer.setSize(Math.max(1,stage.clientWidth),Math.max(1,stage.clientHeight),false);
    renderer.setClearColor(0x000000,1);
    scene=new THREE.Scene();scene.background=new THREE.Color(0x000000);
-   camera=new THREE.PerspectiveCamera(coarse?78:44,stage.clientWidth/stage.clientHeight,.1,140);
+   camera=new THREE.PerspectiveCamera(coarse?86:46,stage.clientWidth/stage.clientHeight,.1,140);
    camera.position.set(0,0,-.2);camera.lookAt(0,0,-10);
    lookTarget.set(0,0,-10);
-   buildRunway();resize();
+   buildRunway();resize();update(reduced?1:1/60);renderer.render(scene,camera);
    const loader=new THREE.TextureLoader();
-   /* Load every plate as one batch; do not mutate the lit scene as images arrive. */
-   const loaded=await Promise.all(urls.slice(1).map(async(url,index)=>{
-    try{return {index:index+1,texture:await loader.loadAsync(url)};}
-    catch(error){console.warn("Runway artwork unavailable:",url,error);return {index:index+1,texture:null};}
-   }));
-   for(const item of loaded){
-    if(!item.texture)continue;
-    const texture=item.texture;texture.colorSpace=THREE.SRGBColorSpace;
-    if(item.index===sideWorkCount)texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-    const source=monoTexture(texture);
-    if(item.index===sideWorkCount)addFinalArtwork(source);
-    else addWallArtwork(source,item.index);
-    renderer.initTexture?.(texture);
-   }
-   /* Compile against the final, stable light/material graph before the runway is visible. */
-   if(typeof renderer.compileAsync==="function")await renderer.compileAsync(scene,camera);
-   else renderer.compile(scene,camera);
-   renderer.render(scene,camera);
-   assetsReady=true;
-   if(visible){if(reduced){update(1);renderer.render(scene,camera);}else start();}
-  }catch(error){
-   console.error("SABLE runway failed to initialise",error);canvas.style.display="none";
-  }
+   urls.slice(0,-1).forEach((url,index)=>{if(!url)return;loader.load(url,texture=>{
+    try{texture.colorSpace=THREE.SRGBColorSpace;addWallArtwork(monoTexture(texture),index);if(reduced)renderer.render(scene,camera);else start();}
+    catch(error){console.warn("Runway artwork preparation failed:",url,error);}
+   },undefined,error=>console.warn("Runway artwork unavailable:",url,error));});
+   loader.load(urls[urls.length-1],texture=>{
+    try{
+     texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+     addFinalArtwork(monoTexture(texture));if(reduced)renderer.render(scene,camera);else start();
+    }catch(error){console.warn("Final runway plate could not be mounted:",error);}
+   },undefined,error=>console.warn("Final runway plate unavailable:",error));
+  }catch(error){console.error("SABLE runway failed to initialise",error);canvas.style.display="none";}
  }
 
  let initialized=false;
- const ensureInitialized=()=>{if(initialized)return;initialized=true;init();};
- /* Preload and compile the runway before entry, but never animate it outside the viewport. */
- const preloadObserver=new IntersectionObserver(entries=>{
-  if(!entries[0].isIntersecting)return;
-  ensureInitialized();preloadObserver.disconnect();
- },{rootMargin:"1400px 0px"});
- preloadObserver.observe(stage);
- const visibilityObserver=new IntersectionObserver(entries=>{
+ const observer=new IntersectionObserver(entries=>{
   visible=entries[0].isIntersecting;
-  if(visible){ensureInitialized();if(assetsReady&&reduced){update(1);renderer?.render(scene,camera);}else start();}
+  if(visible){if(!initialized){initialized=true;init();}else start();}
   else stop();
- },{threshold:.01});
- visibilityObserver.observe(stage);
+ },{threshold:.01,rootMargin:"180px 0px"});
+ observer.observe(stage);
  stage.addEventListener("pointermove",event=>{
   const r=stage.getBoundingClientRect();sx=clamp((event.clientX-r.left)/r.width*2-1,-1,1);sy=clamp((event.clientY-r.top)/r.height*2-1,-1,1);
   if(reduced){update(1);renderer?.render(scene,camera);}else start();
@@ -1492,20 +1268,6 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
  canvas.addEventListener("pointerdown",event=>{pointerDown=true;downX=event.clientX;downY=event.clientY;},{passive:true});
  canvas.addEventListener("pointerup",event=>{if(!pointerDown)return;pointerDown=false;if(Math.hypot(event.clientX-downX,event.clientY-downY)>9)return;pickArtwork(event);},{passive:true});
  canvas.addEventListener("pointercancel",()=>{pointerDown=false;},{passive:true});
- canvas.addEventListener("webglcontextlost",event=>{event.preventDefault();stop();stage.classList.add("gallery-webgl-lost");},{passive:false});
- canvas.addEventListener("webglcontextrestored",()=>{stage.classList.remove("gallery-webgl-lost");resize();if(visible){if(reduced)render(0);else start();}},{passive:true});
- canvas.addEventListener("keydown",event=>{
-  if(event.key!=="Enter"&&event.key!==" ")return;
-  event.preventDefault();
-  if(focusActive)return;
-  const targetIndex=1+Math.round(clamp(progress/.88,0,1)*(sideWorkCount-1));
-  const targetArtwork=artworks.find(mesh=>mesh.userData.workIndex===targetIndex);
-  if(targetArtwork)focusOnArtwork(targetIndex,targetArtwork);
- });
- detailClose?.addEventListener("click",closeArtwork);
- detail.addEventListener("keydown",event=>{
-  if(event.key==="Tab"){event.preventDefault();detailClose?.focus();}
- });
  document.addEventListener("keydown",event=>{
   if(focusActive&&["ArrowDown","ArrowUp","PageDown","PageUp","Home","End"," "].includes(event.key)){
    event.preventDefault();return;
@@ -1599,18 +1361,18 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
 (()=>{
  const stage=document.querySelector(".gallery-ending-stage"),canvas=document.getElementById("ending-particle-canvas");if(!stage||!canvas)return;
  const T=THREE,reduced=matchMedia("(prefers-reduced-motion:reduce)").matches,coarse=matchMedia("(pointer:coarse)").matches;
- const TOTAL=coarse?14000:28000,GLYPH_COUNT=Math.floor(TOTAL*.88),AMBIENT_COUNT=TOTAL-GLYPH_COUNT;
+ const TOTAL=coarse?18000:36000,GLYPH_COUNT=Math.floor(TOTAL*.88),AMBIENT_COUNT=TOTAL-GLYPH_COUNT;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t)};
  let renderer=null,scene=null,camera=null,points=null,geometry=null,material=null,raf=0,resizeFrame=0,visible=false,disposed=false,lastWidth=0,lastHeight=0;
  let progress=Number(window.sableEndingProgress)||0,visualProgress=progress,pointerX=0,pointerY=0,smoothPointerX=0,smoothPointerY=0,pointerActive=false,pointerPresence=0,currentZoom=1,targetZoom=1,lastPointer=null;const brushes=[],clock=new T.Clock();
  const vertexShader=`
   attribute vec3 aScatter;attribute vec3 aTarget;attribute vec3 aColor;attribute float aSize;attribute float aSeed;attribute float aKind;
-  uniform float uTime;uniform float uReveal;uniform float uPixelRatio;uniform float uAspect;uniform vec4 uBrush[4];varying vec3 vColor;varying float vAlpha;
+  uniform float uTime;uniform float uReveal;uniform float uPixelRatio;uniform float uAspect;uniform vec4 uBrush[6];varying vec3 vColor;varying float vAlpha;
   void main(){
    float glyph=1.0-aKind;float reveal=mix(0.14,uReveal,glyph);float revealT=clamp(reveal,0.0,1.0);float formed=revealT*revealT*revealT*(revealT*(revealT*6.0-15.0)+10.0);vec3 p=mix(aScatter,aTarget,formed);
    float breath=sin(uTime*.48+aSeed*6.2831853)*.008;p+=vec3(sin(uTime*.19+aSeed*9.0),cos(uTime*.16+aSeed*7.0),sin(uTime*.22+aSeed*11.0))*breath;
    vec4 mv=modelViewMatrix*vec4(p,1.0);vec4 cp=projectionMatrix*mv;vec2 screen=cp.xy/max(cp.w,.001);vec2 push=vec2(0.0);
-   for(int b=0;b<4;b++){vec2 d=(screen-uBrush[b].xy)*vec2(uAspect,1.0);vec2 wake=uBrush[b].zw;float falloff=exp(-dot(d,d)*22.0);push+=(wake+vec2(-wake.y,wake.x)*(aSeed-.5)*1.3)*falloff*(.45+1.1*aSeed);}
+   for(int b=0;b<6;b++){vec2 d=(screen-uBrush[b].xy)*vec2(uAspect,1.0);vec2 wake=uBrush[b].zw;float falloff=exp(-dot(d,d)*22.0);push+=(wake+vec2(-wake.y,wake.x)*(aSeed-.5)*1.3)*falloff*(.45+1.1*aSeed);}
    cp.xy+=push/vec2(uAspect,1.0)*cp.w;cp.z-=min(.035,length(push)*.24)*cp.w;gl_Position=cp;
    float depthScale=clamp(9.0/max(-mv.z,.25),.45,2.1);gl_PointSize=clamp(aSize*uPixelRatio*depthScale,1.0,5.4);
    vColor=aColor;vAlpha=mix(.13,.96,formed)*mix(1.0,.22,aKind);
@@ -1650,14 +1412,13 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
   material.uniforms.uReveal.value=clamp((visualProgress-.10)/.78,0,1);
   material.uniforms.uAspect.value=lastWidth/Math.max(1,lastHeight);
   const now=performance.now()*.001,u=material.uniforms.uBrush.value;
-  for(let i=0;i<4;i++){const b=brushes[brushes.length-4+i];if(!b){u[i].set(0,0,0,0);continue}const age=Math.max(0,now-b.t),decay=(1-Math.exp(-age/.05))*Math.exp(-age/.75);u[i].set(b.x,b.y,b.dx*b.m*decay,b.dy*b.m*decay)}
+  for(let i=0;i<6;i++){const b=brushes[brushes.length-6+i];if(!b){u[i].set(0,0,0,0);continue}const age=Math.max(0,now-b.t),decay=(1-Math.exp(-age/.05))*Math.exp(-age/.75);u[i].set(b.x,b.y,b.dx*b.m*decay,b.dy*b.m*decay)}
   if(points){
    points.rotation.x+=(smoothPointerY*.105-points.rotation.x)*(1-Math.exp(-dt*3.8));
    points.rotation.y+=(smoothPointerX*.14-points.rotation.y)*(1-Math.exp(-dt*3.8));
    points.rotation.z=0;
    points.position.x+=(smoothPointerX*.16-points.position.x)*(1-Math.exp(-dt*3.2));
    points.position.y+=(-smoothPointerY*.10-points.position.y)*(1-Math.exp(-dt*3.2));
-   /* Preserve the original compact closing particle field. */
    points.scale.setScalar(currentZoom);
   }
   camera.position.x+=(smoothPointerX*.16-camera.position.x)*(1-Math.exp(-dt*3.4));
@@ -1678,16 +1439,15 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
  function start(){if(!reduced&&visible&&!raf&&!disposed)raf=requestAnimationFrame(animate)}
  function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
  function setProgress(value){progress=clamp(Number(value)||0,0,1);if(reduced){visualProgress=progress;render()}else start()}
- function resize(){if(resizeFrame||disposed)return;resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;if(!renderer||disposed)return;const r=stage.getBoundingClientRect(),width=Math.max(1,Math.floor(r.width)),height=Math.max(1,Math.floor(r.height));if(width===lastWidth&&height===lastHeight)return;lastWidth=width;lastHeight=height;const dpr=Math.min(window.devicePixelRatio||1,coarse?.72:.9);renderer.setPixelRatio(dpr);renderer.setSize(width,height,false);material.uniforms.uPixelRatio.value=dpr;camera.aspect=width/height;camera.updateProjectionMatrix();createGeometry(width,height);render()})}
- function addBrush(e){if(reduced||!renderer)return;pointerActive=true;const r=stage.getBoundingClientRect(),x=((e.clientX-r.left)/Math.max(1,r.width))*2-1,y=1-((e.clientY-r.top)/Math.max(1,r.height))*2;pointerX=clamp(x,-1,1);pointerY=clamp(y,-1,1);const now=performance.now()*.001;if(lastPointer){const dt=now-lastPointer.t;if(dt>.003&&dt<.2){const dx=(x-lastPointer.x)/dt,dy=(y-lastPointer.y)/dt,speed=Math.hypot(dx*(r.width/Math.max(1,r.height)),dy);if(speed>.12){brushes.push({x,y,dx:dx/speed,dy:dy/speed,m:clamp(.03*speed,.015,.1),t:now});if(brushes.length>4)brushes.shift()}}}lastPointer={x,y,t:now};start()}
+ function resize(){if(resizeFrame||disposed)return;resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;if(!renderer||disposed)return;const r=stage.getBoundingClientRect(),width=Math.max(1,Math.floor(r.width)),height=Math.max(1,Math.floor(r.height));if(width===lastWidth&&height===lastHeight)return;lastWidth=width;lastHeight=height;const dpr=Math.min(window.devicePixelRatio||1,coarse?.78:1.1);renderer.setPixelRatio(dpr);renderer.setSize(width,height,false);material.uniforms.uPixelRatio.value=dpr;camera.aspect=width/height;camera.updateProjectionMatrix();createGeometry(width,height);render()})}
+ function addBrush(e){if(reduced||!renderer)return;pointerActive=true;const r=stage.getBoundingClientRect(),x=((e.clientX-r.left)/Math.max(1,r.width))*2-1,y=1-((e.clientY-r.top)/Math.max(1,r.height))*2;pointerX=clamp(x,-1,1);pointerY=clamp(y,-1,1);const now=performance.now()*.001;if(lastPointer){const dt=now-lastPointer.t;if(dt>.003&&dt<.2){const dx=(x-lastPointer.x)/dt,dy=(y-lastPointer.y)/dt,speed=Math.hypot(dx*(r.width/Math.max(1,r.height)),dy);if(speed>.12){brushes.push({x,y,dx:dx/speed,dy:dy/speed,m:clamp(.03*speed,.015,.1),t:now});if(brushes.length>6)brushes.shift()}}}lastPointer={x,y,t:now};start()}
  function init(){
   try{
-   renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:false,powerPreference:"low-power"});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,coarse?.82:1.0));renderer.setClearColor(0x000000,0);renderer.outputColorSpace=T.SRGBColorSpace;
+   renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:false,powerPreference:"low-power"});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,coarse?.9:1.25));renderer.setClearColor(0x000000,0);renderer.outputColorSpace=T.SRGBColorSpace;
    scene=new T.Scene();camera=new T.PerspectiveCamera(42,1,.1,80);camera.position.set(0,0,9.2);
-   material=new T.ShaderMaterial({uniforms:{uTime:{value:0},uReveal:{value:0},uPixelRatio:{value:renderer.getPixelRatio()},uAspect:{value:1},uBrush:{value:Array.from({length:4},()=>new T.Vector4())}},vertexShader,fragmentShader,transparent:true,depthWrite:false,depthTest:true,blending:T.AdditiveBlending});
+   material=new T.ShaderMaterial({uniforms:{uTime:{value:0},uReveal:{value:0},uPixelRatio:{value:renderer.getPixelRatio()},uAspect:{value:1},uBrush:{value:Array.from({length:6},()=>new T.Vector4())}},vertexShader,fragmentShader,transparent:true,depthWrite:false,depthTest:true,blending:T.AdditiveBlending});
    points=new T.Points(new T.BufferGeometry(),material);points.frustumCulled=false;scene.add(points);resize();
    stage.addEventListener("pointermove",addBrush,{passive:true});stage.addEventListener("pointerdown",addBrush,{passive:true});stage.addEventListener("pointerleave",()=>{lastPointer=null;pointerX=pointerY=0;pointerActive=false;start()},{passive:true});
-   stage.addEventListener("pointercancel",()=>{lastPointer=null;pointerActive=false;},{passive:true});
    canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();stop();stage.classList.add("ending-webgl-lost")},{passive:false});canvas.addEventListener("webglcontextrestored",()=>{stage.classList.remove("ending-webgl-lost");resize();if(visible)start()});
    window.addEventListener("resize",resize,{passive:true});const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible){if(reduced)render();else start()}else stop()},{threshold:.01});observer.observe(stage);
    document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(visible){if(reduced)render();else start()}});
@@ -1788,8 +1548,6 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
    studyRenderer=new THREE.WebGLRenderer({canvas:materialCanvas,alpha:false,antialias:!isCoarse,powerPreference:"low-power"});
    studyRenderer.outputColorSpace=THREE.SRGBColorSpace;
    studyRenderer.setClearColor(0x171918,1);
-   materialCanvas.addEventListener("webglcontextlost",event=>{event.preventDefault();stop();host.classList.add("material-webgl-lost");},{passive:false});
-   materialCanvas.addEventListener("webglcontextrestored",()=>{host.classList.remove("material-webgl-lost");resize();if(visible){if(reduced)render(0);else if(impulse>.012)start();}},{passive:true});
    studyScene=new THREE.Scene();
    studyCamera=new THREE.OrthographicCamera(-1,1,1,-1,.1,10);studyCamera.position.z=2;
    studyMaterial=new THREE.ShaderMaterial({uniforms:{uMap:{value:null},uPointer:{value:pointer},uAspect:{value:1.62},uVelocity:{value:velocity},uImpulse:{value:0},uActive:{value:0},uWarpStrength:{value:.75},uTime:{value:0}},vertexShader:vertex,fragmentShader:fragment});
@@ -1809,24 +1567,18 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
   }catch(error){console.error("SABLE material study failed",error);materialCanvas.style.display="none";}
  }
  let initialized=false;
- const ensureInitialized=()=>{if(initialized)return;initialized=true;initStudy();};
- /* Warm the material shader and image early; keep its render loop strictly viewport-bound. */
- const preloadObserver=new IntersectionObserver(entries=>{
-  if(!entries[0].isIntersecting)return;
-  ensureInitialized();preloadObserver.disconnect();
- },{rootMargin:"180px 0px"});
- preloadObserver.observe(host);
- const visibilityObserver=new IntersectionObserver(entries=>{
+ const observer=new IntersectionObserver(entries=>{
   visible=entries[0].isIntersecting;
-  if(visible){ensureInitialized();if(reduced)render(0);else start();}
-  else{active=false;impulse=0;velocity.set(0,0);host.classList.remove("lens-active");stop();}
- },{threshold:.02});
- visibilityObserver.observe(host);
+  if(visible){
+   if(!initialized){initialized=true;initStudy();}
+   if(reduced)render(0);else start();
+  }else stop();
+ },{threshold:.02,rootMargin:"180px 0px"});
+ observer.observe(host);
  materialCanvas.addEventListener("pointerenter",e=>{const r=materialCanvas.getBoundingClientRect();target.set(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),1-Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)));lastTarget.copy(target);velocity.set(0,0);active=true;host.classList.add("lens-active");if(reduced)render(0);else start();},{passive:true});
  materialCanvas.addEventListener("pointermove",setPointer,{passive:true});
  materialCanvas.addEventListener("pointerdown",setPointer,{passive:true});
  materialCanvas.addEventListener("pointerleave",()=>{active=false;host.classList.remove("lens-active");velocity.set(0,0);impulse*=.35;target.set(.5,.5);if(reduced)render(0);else start();},{passive:true});
- materialCanvas.addEventListener("pointercancel",()=>{active=false;host.classList.remove("lens-active");velocity.set(0,0);impulse*=.35;if(reduced)render(0);else start();},{passive:true});
 
  window.addEventListener("resize",resize,{passive:true});
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(visible&&!reduced)start();});
@@ -1839,27 +1591,6 @@ canvas.addEventListener("webglcontextrestored",()=>{$("#fallback-image").style.d
 })();
 
 
-
-/* Mobile viewport and container-resize coordination. Coalesce browser UI/orientation changes into one renderer refresh. */
-(()=>{
- let resizeRaf=0;
- const refresh=()=>{
-  if(resizeRaf)return;
-  resizeRaf=requestAnimationFrame(()=>{
-   resizeRaf=0;
-   window.dispatchEvent(new Event("resize"));
-  });
- };
- const targets=["#experience","#material-study","#portal-stage",".gallery-ending-stage","#gallery-intro-title"]
-  .map(selector=>document.querySelector(selector)).filter(Boolean);
- if("ResizeObserver" in window){
-  const observer=new ResizeObserver(refresh);
-  targets.forEach(target=>observer.observe(target));
- }
- window.visualViewport?.addEventListener("resize",refresh,{passive:true});
- window.addEventListener("orientationchange",refresh,{passive:true});
- window.addEventListener("pageshow",refresh,{passive:true});
-})();
 
 /* Native tap highlight is suppressed on the warp artwork; the warp itself reacts on pointerdown. */
 </script>
