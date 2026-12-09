@@ -574,9 +574,9 @@ if (!siteReducedMotion) {
   lerp: siteCoarsePointer ? .14 : .18,
   smoothWheel: true,
   syncTouch: siteCoarsePointer,
-  syncTouchLerp: .075,
+  syncTouchLerp: siteCoarsePointer ? .12 : .075,
   touchInertiaExponent: 1.7,
-  touchMultiplier: siteCoarsePointer ? .72 : 1,
+  touchMultiplier: siteCoarsePointer ? .84 : 1,
   anchors: true,
   autoRaf: false,
   stopInertiaOnNavigate: true,
@@ -759,8 +759,8 @@ function resize(){
  camera.position.z=mobile?8.0:7.35;
  camera.fov=mobile?43:39;
  camera.updateProjectionMatrix();
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?.72:1.05));
  renderer.setSize(w,h,false);
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?.78:1.15));
  baseRadius=mobile?1.43:1.62;
 }
 function showFallback(error){
@@ -776,7 +776,7 @@ function init(){
   renderer.setClearColor(0x090a0a,1);
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?.9:1.25));
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?.72:1.05));
   scene=new THREE.Scene();scene.background=new THREE.Color(0x090a0a);
   camera=new THREE.PerspectiveCamera(mobile?42:38,innerWidth/innerHeight,.1,40);
   camera.position.set(0,0,mobile?8.0:7.35);camera.lookAt(0,0,0);
@@ -1124,7 +1124,8 @@ document.addEventListener("visibilitychange",syncReelLoop);
  function resize(){
   if(!renderer||!camera)return;
   const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);
-  renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.72:1.0));
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.64:1.0));
+  renderer.setSize(w,h,false);
   camera.aspect=w/h;camera.updateProjectionMatrix();
   if(reduced){update(1);renderer.render(scene,camera);}
  }
@@ -1229,9 +1230,9 @@ document.addEventListener("visibilitychange",syncReelLoop);
 
  async function init(){
   try{
-   renderer=new THREE.WebGLRenderer({canvas,alpha:false,antialias:!coarse,powerPreference:"high-performance"});
+   renderer=new THREE.WebGLRenderer({canvas,alpha:false,antialias:!coarse,powerPreference:coarse?"low-power":"high-performance"});
    renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;
-   renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.72:1.1));
+   renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?.64:1.1));
    renderer.setSize(Math.max(1,stage.clientWidth),Math.max(1,stage.clientHeight),false);
    renderer.setClearColor(0x000000,1);
    scene=new THREE.Scene();scene.background=new THREE.Color(0x000000);
@@ -1501,7 +1502,7 @@ document.addEventListener("visibilitychange",syncReelLoop);
  function resize(){
   if(!studyRenderer)return;
   const r=host.getBoundingClientRect();
-  studyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,isCoarse?.78:1));
+  studyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,isCoarse?.64:1));
   studyRenderer.setSize(Math.max(1,r.width),Math.max(1,r.height),false);
   studyCamera.left=-r.width/2;studyCamera.right=r.width/2;studyCamera.top=r.height/2;studyCamera.bottom=-r.height/2;studyCamera.updateProjectionMatrix();
   if(studyMaterial)studyMaterial.uniforms.uAspect.value=r.width/Math.max(1,r.height);
