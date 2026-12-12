@@ -58,6 +58,7 @@ const HTML = String.raw`<!doctype html>
 <figure class="gallery-item reveal"><div class="gallery-image image-reveal"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=85" alt="Close-up editorial portrait" loading="lazy"></div><figcaption class="gallery-caption"><span>02 / Your moment</span><span>Care</span></figcaption></figure>
 <figure class="gallery-item reveal"><div class="gallery-image image-reveal"><img src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=1000&q=85" alt="Natural beauty editorial portrait" loading="lazy"></div><figcaption class="gallery-caption"><span>03 / The feeling</span><span>Confidence</span></figcaption></figure>
 </div>
+<p class="visual-note">Editorial inspiration imagery · Replace with approved parlour photographs before launch.</p>
 </section>
 <section class="note-band"><h2 class="reveal">Come as you are.<br><em>Leave feeling you.</em></h2><p class="reveal">Your next little pause starts with a conversation.</p></section>
 <section class="contact" id="visit">
