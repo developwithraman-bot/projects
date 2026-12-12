@@ -38,7 +38,7 @@ export default {
  async fetch(request,env) {
   const url=new URL(request.url);
   if (url.pathname.startsWith("/api/")) {
-   if (url.origin!==ORIGIN) return json({error:"Origin not allowed."},403);
+   const requestOrigin=request.headers.get("Origin");\n   if (requestOrigin && requestOrigin!==ORIGIN) return json({error:"Origin not allowed."},403);
    if (request.method==="OPTIONS") return new Response(null,{status:204,headers:{"Access-Control-Allow-Origin":ORIGIN,"Access-Control-Allow-Methods":"POST, GET, OPTIONS","Access-Control-Allow-Headers":"Content-Type","Access-Control-Max-Age":"86400"}});
    if (url.pathname==="/api/health" && request.method==="GET") {
     try { await env.DB.prepare("SELECT 1 AS ok").first(); return json({ok:true,service:"oemlinker-api",database:"connected"}); }
