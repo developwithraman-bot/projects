@@ -67,7 +67,7 @@ assert.ok(html.includes("mix(color,vec3(luminance),1.0)"), "Material study must 
 assert.doesNotMatch(html, /OBSCURA/i, "The page must retain SABLE identity");
 assert.ok(!html.includes("never-still-portrait.png"), "No portrait asset may be referenced");
 assert.doesNotMatch(scripts[0][2], /\bdebugger\b/);
-assert.match(worker, /version:"6\.5\.0"/);
+assert.match(worker, /version:"6\.6\.0"/);
 assert.match(worker, /s-maxage=604800/);
 assert.match(worker, /frame-ancestors 'none'/);
 assert.match(worker, /"x-frame-options":"DENY"/);
