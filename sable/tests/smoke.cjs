@@ -34,7 +34,7 @@ const media = JSON.parse(mediaMatch[1]);
 const requiredMedia = [
   "01.webp", "02.webp", "03.webp", "04.webp", "26.webp",
   "gallery-01.webp", "gallery-03.webp", "gallery-04.webp",
-  "gallery-05.webp", "gallery-06.webp", "never-still-portrait.webp"
+  "gallery-05.webp", "gallery-06.webp", "never-still-portrait.png"
 ];
 for (const key of requiredMedia) {
   assert.ok(media[key], "Monochrome SABLE media must be allowlisted: " + key);
