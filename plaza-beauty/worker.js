@@ -1,4 +1,4 @@
-const HTML = String.raw\`<!doctype html>
+const HTML = String.raw`<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -120,8 +120,8 @@ if (!reduce) {
 }
 </script>
 </body>
-</html>\`;
-const FAVICON = \`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#080808"/><path d="M17 46V18h7l16 18V18h7v28h-7L24 28v18z" fill="#fff"/><circle cx="51" cy="13" r="5" fill="#f3b8c8"/></svg>\`;
+</html>`;
+const FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#080808"/><path d="M17 46V18h7l16 18V18h7v28h-7L24 28v18z" fill="#fff"/><circle cx="51" cy="13" r="5" fill="#f3b8c8"/></svg>`;
 export default {
  async fetch(request) {
   const url = new URL(request.url);
