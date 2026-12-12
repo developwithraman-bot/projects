@@ -40,6 +40,9 @@ for (const key of requiredMedia) {
   assert.ok(media[key], "Monochrome SABLE media must be allowlisted: " + key);
   assert.ok(html.includes(key), "Monochrome SABLE media must be referenced: " + key);
 }
+const heroPathMatch = html.match(/const paths=(\[[^\]]+\])/);
+assert.ok(heroPathMatch, "Hero reel image sequence must exist");
+assert.deepEqual(JSON.parse(heroPathMatch[1]), ["/media/02.webp?v=6.6.1", "/media/01.webp?v=6.6.1", "/media/03.webp?v=6.6.1", "/media/04.webp?v=6.6.1"], "The former second hero image must lead the reel");
 assert.match(html, /<title>SABLE — A Visual Field Guide<\/title>/);
 assert.match(html, /duration:2\.42/, "Logo lockup must retain its original travel duration");
 assert.ok(html.includes('duration:.68,ease:"power3.out"},2.38)'), "Hero imagery must begin revealing at 2.38s and finish in 0.68s");
@@ -89,7 +92,7 @@ async function runRuntimeChecks() {
       const base = "https://sable.ramans.workers.dev";
       let response = await app.fetch(new Request(base + "/healthz"), {});
       assert.equal(response.status, 200);
-      assert.deepEqual(await response.json(), { ok: true, service: "sable", version: "6.6.0" });
+      assert.deepEqual(await response.json(), { ok: true, service: "sable", version: "6.6.1" });
       response = await app.fetch(new Request(base + "/"), {});
       assert.equal(response.status, 200);
       assert.equal(await response.text(), html);
@@ -130,7 +133,7 @@ async function runRuntimeChecks() {
   }
 }
 runRuntimeChecks().then(() => {
-  console.log("SABLE 6.6.0 checks passed: non-human monochrome media, source parity, syntax, CSP, caching, and Worker runtime.");
+  console.log("SABLE 6.6.1 checks passed: non-human monochrome media, source parity, syntax, CSP, caching, and Worker runtime.");
 }).catch((error) => {
   console.error("SABLE runtime checks failed:", error);
   process.exitCode = 1;
