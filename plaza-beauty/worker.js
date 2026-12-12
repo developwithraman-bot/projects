@@ -1,4 +1,4 @@
-const HTML = String.raw\`<!doctype html>
+const HTML = String.raw`<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -143,15 +143,15 @@ if (!reduced) {
 }
 </script>
 </body>
-</html>\`;
-const FAVICON = \`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#11110f"/><circle cx="32" cy="32" r="25" fill="none" stroke="#f0b8c8" stroke-width="1.5"/><path d="M23 46V18h15c7 0 11 4 11 10s-4 10-11 10h-7v8zm8-15h6c2.5 0 4-1 4-3s-1.5-3-4-3h-6z" fill="#fff"/></svg>\`;
+</html>`;
+const FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#11110f"/><circle cx="32" cy="32" r="25" fill="none" stroke="#f0b8c8" stroke-width="1.5"/><path d="M23 46V18h15c7 0 11 4 11 10s-4 10-11 10h-7v8zm8-15h6c2.5 0 4-1 4-3s-1.5-3-4-3h-6z" fill="#fff"/></svg>`;
 export default {
  async fetch(request) {
   const url = new URL(request.url);
   const headers = {'x-content-type-options':'nosniff','referrer-policy':'strict-origin-when-cross-origin','x-frame-options':'SAMEORIGIN'};
   if (url.pathname === '/favicon.svg') return new Response(FAVICON,{headers:{...headers,'content-type':'image/svg+xml;charset=utf-8','cache-control':'public,max-age=86400'}});
   if (url.pathname === '/site.webmanifest') return new Response(JSON.stringify({name:'Plaza Ladies Beauty Parlour',short_name:'Plaza',start_url:'/',display:'standalone',background_color:'#f7f5f1',theme_color:'#f7f5f1',icons:[{src:'/favicon.svg',sizes:'any',type:'image/svg+xml',purpose:'any'}]}),{headers:{...headers,'content-type':'application/manifest+json;charset=utf-8','cache-control':'public,max-age=86400'}});
-  if (url.pathname === '/robots.txt') return new Response('User-agent: *\\nAllow: /',{headers:{...headers,'content-type':'text/plain;charset=utf-8'}});
+  if (url.pathname === '/robots.txt') return new Response('User-agent: *\nAllow: /',{headers:{...headers,'content-type':'text/plain;charset=utf-8'}});
   if (url.pathname !== '/' && url.pathname !== '/index.html') return new Response('Not found',{status:404,headers});
   return new Response(HTML,{headers:{...headers,'content-type':'text/html;charset=utf-8','cache-control':'no-store, no-cache, must-revalidate'}});
  }
