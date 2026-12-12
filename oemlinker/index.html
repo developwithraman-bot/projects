@@ -81,16 +81,15 @@ function App(){
   return()=>ctx.revert();
  },[]);
  const [activeStep,setActiveStep]=useState(0);
- function setActiveStepSafe(i){setActiveStep(i)}
  function closeMenu(){setMenu(false)}
  async function submit(e){
-  e.preventDefault();if(sending)return;setSending(true);setStatus("Sending your project brief…");setError(false);
+  e.preventDefault();const formElement=e.currentTarget;if(sending)return;setSending(true);setStatus("Sending your project brief…");setError(false);
   const data=Object.fromEntries(new FormData(e.currentTarget).entries());
   try{
    const response=await fetch("/api/inquiries",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
    const result=await response.json();
    if(!response.ok)throw new Error(result.error||"We could not submit the brief. Please try again.");
-   setStatus("Your brief is in. We have recorded your enquiry.");e.currentTarget.reset();
+   setStatus("Your brief is in. We have recorded your enquiry.");formElement.reset();
    const toast=document.querySelector(".toast");toast.textContent="Project enquiry received.";toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),4200);
   }catch(err){setStatus(err.message||"Connection issue. Please try again.");setError(true)}
   finally{setSending(false)}
