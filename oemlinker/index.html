@@ -70,7 +70,7 @@ body.pointer-live .cursor-orb{opacity:1}
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const meter=document.querySelector('.scroll-meter i'),hero=document.querySelector('.hero');
  const orb=document.querySelector('.cursor-orb');let raf=0,sy=0;
- const tick=()=>{raf=0;const max=document.documentElement.scrollHeight-innerHeight;meter.style.transform='scaleX('+(max>0?Math.min(1,sy/max):0)+')';if(!reduce&&hero&&sy<innerHeight*1.25){hero.style.setProperty('--scroll-y',sy*.16+'px');const bg=hero.querySelector('');hero.style.backgroundPosition='center calc(50% + '+(sy*.08)+'px)';const layer=hero;layer.style.setProperty('--hero-shift',sy*.11+'px');}};
+ const tick=()=>{raf=0;const max=document.documentElement.scrollHeight-innerHeight;meter.style.transform='scaleX('+(max>0?Math.min(1,sy/max):0)+')';if(!reduce&&hero&&sy<innerHeight*1.25)hero.style.setProperty('--hero-shift',sy*.11+'px');};
  addEventListener('scroll',()=>{sy=scrollY;if(!raf)raf=requestAnimationFrame(tick)},{passive:true});tick();
  if(!reduce&&matchMedia('(pointer:fine)').matches){document.body.classList.add('pointer-live');addEventListener('pointermove',e=>{orb.style.left=e.clientX+'px';orb.style.top=e.clientY+'px';document.querySelectorAll('.card:hover,.project:hover').forEach(el=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')})},{passive:true});}
  // Reveal headlines word-by-word while keeping their text accessible.
