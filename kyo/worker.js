@@ -4,6 +4,6 @@ export default {
   const url = new URL(request.url);
   if (url.pathname === "/health") return new Response("KYO_OK", {headers:{"content-type":"text/plain; charset=utf-8"}});
   if (url.pathname !== "/" && url.pathname !== "/index.html") return new Response("Not found", {status:404});
-  return new Response(html,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"public, max-age=300, stale-while-revalidate=86400","x-content-type-options":"nosniff","referrer-policy":"strict-origin-when-cross-origin"}});
+  return new Response(html,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","referrer-policy":"strict-origin-when-cross-origin"}});
  }
 };
