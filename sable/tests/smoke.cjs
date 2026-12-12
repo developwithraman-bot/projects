@@ -34,7 +34,7 @@ const media = JSON.parse(mediaMatch[1]);
 const requiredMedia = [
   "01.webp", "02.webp", "03.webp", "04.webp", "26.webp",
   "gallery-01.webp", "gallery-03.webp", "gallery-04.webp",
-  "gallery-05.webp", "gallery-06.webp", "never-still-portrait.png"
+  "gallery-05.webp", "gallery-06.webp", "never-still-surface.webp"
 ];
 for (const key of requiredMedia) {
   assert.ok(media[key], "Monochrome SABLE media must be allowlisted: " + key);
@@ -55,7 +55,7 @@ assert.ok(html.includes("coarse?1000/45:1000/60"), "Gallery and particle renderi
 assert.ok(html.includes("coarse?.58:.82"), "WebGL pixel ratio must be GPU-budgeted");
 assert.ok(html.includes("antialias:false"), "WebGL antialiasing must be disabled for performance");
 assert.ok(html.includes("if(focusActive)closeArtwork();"), "Artwork focus must release on scroll");
-assert.match(html, /never-still-portrait\.png/);
+assert.match(html, /never-still-surface\.webp/);
 assert.match(html, /alt="Monochrome architectural study"/, "Hero image must be non-human architecture");
 assert.ok(Object.values(media).every((url) => url.startsWith("https://images.unsplash.com/") && url.includes("sat=-100")), "Every image must be a monochrome Unsplash source");
 assert.equal(new Set(Object.values(media)).size, Object.keys(media).length, "Every image slot must use a distinct source");
@@ -65,7 +65,7 @@ assert.match(html, /THE OPEN HORIZON/);
 assert.equal(new Set(Object.values(media)).size, Object.keys(media).length, "Every photo slot must use a distinct source image");
 assert.ok(html.includes("mix(color,vec3(luminance),1.0)"), "Material study must render strictly monochrome");
 assert.doesNotMatch(html, /OBSCURA/i, "The page must retain SABLE identity");
-assert.ok(fs.existsSync(path.join(root, "media", "never-still-portrait.png")), "The original portrait asset must exist");
+assert.ok(!html.includes("never-still-portrait.png"), "No portrait asset may be referenced");
 assert.doesNotMatch(scripts[0][2], /\bdebugger\b/);
 assert.match(worker, /version:"6\.5\.0"/);
 assert.match(worker, /s-maxage=604800/);
