@@ -34,7 +34,7 @@ const media = JSON.parse(mediaMatch[1]);
 const requiredMedia = [
   "01.webp", "02.webp", "03.webp", "04.webp", "26.webp",
   "gallery-01.webp", "gallery-03.webp", "gallery-04.webp",
-  "gallery-05.webp", "gallery-06.webp", "never-still-surface.webp"
+  "gallery-05.webp", "gallery-06.webp", "never-still-portrait.webp"
 ];
 for (const key of requiredMedia) {
   assert.ok(media[key], "Monochrome SABLE media must be allowlisted: " + key);
@@ -42,7 +42,7 @@ for (const key of requiredMedia) {
 }
 const heroPathMatch = html.match(/const paths=(\[[^\]]+\])/);
 assert.ok(heroPathMatch, "Hero reel image sequence must exist");
-assert.deepEqual(JSON.parse(heroPathMatch[1]), ["/media/02.webp?v=6.6.1", "/media/01.webp?v=6.6.1", "/media/03.webp?v=6.6.1", "/media/04.webp?v=6.6.1"], "The former second hero image must lead the reel");
+assert.deepEqual(JSON.parse(heroPathMatch[1]), ["/media/02.webp?v=6.6.2", "/media/01.webp?v=6.6.2", "/media/03.webp?v=6.6.2", "/media/04.webp?v=6.6.2"], "The former second hero image must lead the reel");
 assert.match(html, /<title>SABLE — A Visual Field Guide<\/title>/);
 assert.match(html, /duration:2\.42/, "Logo lockup must retain its original travel duration");
 assert.ok(html.includes('duration:.68,ease:"power3.out"},2.38)'), "Hero imagery must begin revealing at 2.38s and finish in 0.68s");
@@ -58,17 +58,17 @@ assert.ok(html.includes("coarse?1000/45:1000/60"), "Gallery and particle renderi
 assert.ok(html.includes("coarse?.58:.82"), "WebGL pixel ratio must be GPU-budgeted");
 assert.ok(html.includes("antialias:false"), "WebGL antialiasing must be disabled for performance");
 assert.ok(html.includes("if(focusActive)closeArtwork();"), "Artwork focus must release on scroll");
-assert.match(html, /never-still-surface\.webp/);
+assert.match(html, /never-still-portrait\.webp/);
 assert.match(html, /alt="Monochrome architectural study"/, "Hero image must be non-human architecture");
-assert.ok(Object.values(media).every((url) => url.startsWith("https://images.unsplash.com/") && url.includes("sat=-100")), "Every image must be a monochrome Unsplash source");
+assert.ok(Object.entries(media).filter(([key]) => key !== "never-still-portrait.png").every(([,url]) => url.startsWith("https://images.unsplash.com/") && url.includes("sat=-100")), "Gallery media must remain monochrome Unsplash sources; the warp portrait is the sole colour exception");
 assert.equal(new Set(Object.values(media)).size, Object.keys(media).length, "Every image slot must use a distinct source");
-assert.doesNotMatch(html, /HUMAN FORM|HUMAN TRACE|A face|portrait|lone visitor|solitary figure|body leaves/i, "No human-photo subject matter or human portrait copy may remain");
+assert.doesNotMatch(html, /HUMAN FORM|HUMAN TRACE|A face|lone visitor|solitary figure|body leaves/i, "No human-photo subject matter or human portrait copy may remain");
 assert.match(html, /THE GEOMETRY OF LIGHT/);
 assert.match(html, /THE OPEN HORIZON/);
 assert.equal(new Set(Object.values(media)).size, Object.keys(media).length, "Every photo slot must use a distinct source image");
-assert.ok(html.includes("mix(color,vec3(luminance),1.0)"), "Material study must render strictly monochrome");
+assert.ok(html.includes("mix(color,vec3(luminance),0.0)"), "Warp must preserve the original portrait colour");
 assert.doesNotMatch(html, /OBSCURA/i, "The page must retain SABLE identity");
-assert.ok(!html.includes("never-still-portrait.png"), "No portrait asset may be referenced");
+assert.ok(html.includes("never-still-portrait.png"), "The original portrait must be used by the warp study");
 assert.doesNotMatch(scripts[0][2], /\bdebugger\b/);
 assert.match(worker, /version:"6\.6\.1"/);
 assert.match(worker, /s-maxage=604800/);
@@ -92,7 +92,7 @@ async function runRuntimeChecks() {
       const base = "https://sable.ramans.workers.dev";
       let response = await app.fetch(new Request(base + "/healthz"), {});
       assert.equal(response.status, 200);
-      assert.deepEqual(await response.json(), { ok: true, service: "sable", version: "6.6.1" });
+      assert.deepEqual(await response.json(), { ok: true, service: "sable", version: "6.6.2" });
       response = await app.fetch(new Request(base + "/"), {});
       assert.equal(response.status, 200);
       assert.equal(await response.text(), html);
@@ -133,7 +133,7 @@ async function runRuntimeChecks() {
   }
 }
 runRuntimeChecks().then(() => {
-  console.log("SABLE 6.6.1 checks passed: non-human monochrome media, source parity, syntax, CSP, caching, and Worker runtime.");
+  console.log("SABLE 6.6.2 checks passed: original-colour warp portrait, gallery media, source parity, syntax, CSP, caching, and Worker runtime.");
 }).catch((error) => {
   console.error("SABLE runtime checks failed:", error);
   process.exitCode = 1;
