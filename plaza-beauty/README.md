@@ -16,6 +16,11 @@ A compact, editorial shop-display website concept for Plaza Ladies Beauty Parlou
 ## Important before client handoff
 The photography is editorial reference imagery, not verified photographs of the parlour or its customers. Replace it with the owner's approved salon photographs. Confirm the address, phone, service list, timings and booking preferences with the owner before treating this concept as the final business website. No prices, reviews, staff names or service claims are invented.
 
+## Art direction refinements
+- Decorative italic emphasis has been removed; emphasis relies on scale, weight and composition.
+- The endlessly repeating slogan marquee has been replaced with a static editorial statement.
+- Page and section backgrounds remain pure black or white; rose is reserved for visual accents.
+
 ## Motion design notes
 - Staggered text entrance establishes reading order.
 - Clip-path image reveals create a clear visual aperture.
