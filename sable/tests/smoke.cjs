@@ -58,7 +58,7 @@ assert.ok(html.includes("coarse?1000/45:1000/60"), "Gallery and particle renderi
 assert.ok(html.includes("coarse?.58:.82"), "WebGL pixel ratio must be GPU-budgeted");
 assert.ok(html.includes("antialias:false"), "WebGL antialiasing must be disabled for performance");
 assert.ok(html.includes("if(focusActive)closeArtwork();"), "Artwork focus must release on scroll");
-assert.match(html, /never-still-portrait\.webp/);
+assert.match(html, /never-still-portrait\.png/);
 assert.match(html, /alt="Monochrome architectural study"/, "Hero image must be non-human architecture");
 assert.ok(Object.entries(media).filter(([key]) => key !== "never-still-portrait.png").every(([,url]) => url.startsWith("https://images.unsplash.com/") && url.includes("sat=-100")), "Gallery media must remain monochrome Unsplash sources; the warp portrait is the sole colour exception");
 assert.equal(new Set(Object.values(media)).size, Object.keys(media).length, "Every image slot must use a distinct source");
