@@ -70,7 +70,7 @@ assert.ok(html.includes("mix(color,vec3(luminance),0.0)"), "Warp must preserve t
 assert.doesNotMatch(html, /OBSCURA/i, "The page must retain SABLE identity");
 assert.ok(html.includes("never-still-portrait.png"), "The original portrait must be used by the warp study");
 assert.doesNotMatch(scripts[0][2], /\bdebugger\b/);
-assert.match(worker, /version:"6\.6\.1"/);
+assert.match(worker, /version:"6\.6\.2"/);
 assert.match(worker, /s-maxage=604800/);
 assert.match(worker, /frame-ancestors 'none'/);
 assert.match(worker, /"x-frame-options":"DENY"/);
