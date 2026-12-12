@@ -34,7 +34,7 @@ jobs:
           set -euxo pipefail
           BASE="https://sable.ramans.workers.dev"
           curl --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors "$BASE/healthz" -o /tmp/sable-health.json
-          node -e 'const h=require("/tmp/sable-health.json"); if(!h.ok || h.service!=="sable" || h.version!=="6.6.1") process.exit(1); console.log("Health endpoint passed:", h)'
+          node -e 'const h=require("/tmp/sable-health.json"); if(!h.ok || h.service!=="sable" || h.version!=="6.6.2") process.exit(1); console.log("Health endpoint passed:", h)'
           curl --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors -D /tmp/sable-headers.txt "$BASE/" -o /tmp/sable-home.html
           grep -q "SABLE — A Visual Field Guide" /tmp/sable-home.html; echo "Homepage marker passed."
           grep -qi '^content-type: text/html' /tmp/sable-headers.txt; echo "Content type passed."
