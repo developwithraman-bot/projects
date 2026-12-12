@@ -1,7 +1,7 @@
 export function initAyeshaRunway({THREE,gsap,root=document.querySelector("[data-ayesha-runway]")}={}){
  if(!THREE||!root||root.dataset.initialized==="true")return()=>{};root.dataset.initialized="true";
  const stage=root.querySelector(".ayesha-runway__stage"),track=root.querySelector(".ayesha-runway__track"),canvas=root.querySelector("canvas"),caption=root.querySelector(".ayesha-runway__caption"),progress=root.querySelector(".ayesha-runway__progress span"),detail=root.querySelector(".ayesha-runway__detail"),close=root.querySelector(".ayesha-runway__close");
- const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches,coarse=matchMedia("(pointer: coarse)").matches,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches,coarse=matchMedia("(pointer: coarse)").matches;if(reduced)return()=>{};const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  const works=[
  {title:"HOME & EVERYDAY LIFE",category:"01 / PERSONAL ASSISTANCE",note:"Ayesha brings contextual help into everyday routines, making useful information and simple actions feel closer and more natural.",image:"https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1400&q=85"},
  {title:"EDUCATION & LEARNING",category:"02 / GUIDED DISCOVERY",note:"From explanations to visual understanding, Ayesha can help turn questions into clearer, more approachable learning moments.",image:"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1400&q=85"},
