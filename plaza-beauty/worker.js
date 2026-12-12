@@ -77,6 +77,7 @@ const HTML = String.raw`<!doctype html>
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const toggle = document.querySelector('.motion-toggle');
 let motionOff = reduce;
+let stopMotion = () => {};
 toggle.setAttribute('aria-pressed', String(motionOff));
 toggle.textContent = motionOff ? 'Motion: off' : 'Motion: on';
 toggle.addEventListener('click', () => {
@@ -84,7 +85,7 @@ toggle.addEventListener('click', () => {
  toggle.setAttribute('aria-pressed', String(motionOff));
  toggle.textContent = motionOff ? 'Motion: off' : 'Motion: on';
  document.documentElement.classList.toggle('motion-off', motionOff);
- if (motionOff) document.querySelectorAll('.reveal').forEach(el => {el.style.opacity=1;el.style.transform='none'});
+ if (motionOff) { stopMotion(); document.querySelectorAll('.reveal').forEach(el => {el.style.opacity=1;el.style.transform='none'}); }
  else location.reload();
 });
 if (!reduce) {
@@ -97,7 +98,9 @@ if (!reduce) {
   gsap.registerPlugin(ScrollTrigger);
   const lenis = new Lenis({lerp:.085,smoothWheel:true,smoothTouch:false});
   lenis.on('scroll',ScrollTrigger.update);
-  gsap.ticker.add((time)=>lenis.raf(time*1000));
+  const lenisFrame = (time)=>lenis.raf(time*1000);
+  gsap.ticker.add(lenisFrame);
+  stopMotion = () => { gsap.ticker.remove(lenisFrame); ScrollTrigger.getAll().forEach(trigger=>trigger.kill()); gsap.globalTimeline.getChildren().forEach(tween=>tween.kill()); lenis.destroy(); };
   gsap.ticker.lagSmoothing(0);
   const mm = gsap.matchMedia();
   mm.add('(min-width: 761px)',()=>{
