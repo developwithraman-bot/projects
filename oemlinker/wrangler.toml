@@ -2,3 +2,8 @@ name = "oemlinker"
 main = "worker.js"
 compatibility_date = "2026-12-12"
 workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "oemlinker-production"
+database_id = "6f060dca-507c-4953-b831-138d4364fce6"
