@@ -13,6 +13,7 @@ A collection of independent, browser-first web experiences and interactive produ
 | **PARALLAX** | An interactive image-to-depth experience with real-time 3D parallax. | [parallax.ramans.workers.dev](https://parallax.ramans.workers.dev) |
 | **FORMA** | A soft pink, interactive love-note website with gentle scroll animations and tiny surprises. | Connected Cloudflare Worker |
 | **ATELIER KRONA** | A provenance-led specialty shop with a curated specimen catalog and reservation demo. | [atelier-krona.ramans.workers.dev](https://atelier-krona.ramans.workers.dev) |\n| **THE MODERN INDEX** | A premium editorial magazine template for culture, design and independent publications. | [the-modern-index.ramans.workers.dev](https://the-modern-index.ramans.workers.dev) |\n| **WAYFARER** | An immersive 3D expedition world with scroll-driven camera traversal and destination discovery. | [wayfarer-atlas.ramans.workers.dev](https://wayfarer-atlas.ramans.workers.dev) |
+| **STUDIO SHUBHRA** | An editorial photography website concept for a Shyamnagar studio. | [studio-shubhra.ramans.workers.dev](https://studio-shubhra.ramans.workers.dev) |
 
 Each project has its own source, documentation, configuration and quality workflow. Changes are scoped so one project's build or deployment does not affect the others.
 
@@ -25,6 +26,7 @@ Each project has its own source, documentation, configuration and quality workfl
 - `parallax/` — PARALLAX
 - `forma/` — FORMA
 - `atelier-krona/` — ATELIER KRONA\n- `the-modern-index/` — THE MODERN INDEX\n- `wayfarer-atlas/` — WAYFARER
+- `studio-shubhra/` — Studio Shubhra photography website concept
 - `.github/workflows/` — project-specific quality and deployment workflows
 
 ## Standalone project
