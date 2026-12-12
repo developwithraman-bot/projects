@@ -2,7 +2,7 @@
 export function initAyeshaDepth({gsap,ScrollTrigger,root=document}={}){
  if(!gsap||!ScrollTrigger||matchMedia("(prefers-reduced-motion: reduce)").matches)return()=>{};
  const ctx=gsap.context(()=>{
-  [[".hero-image-wrap",26],[".hero-glass",-16],[".depth-backdrop",34],[".depth-orbit",-22],[".warp-frame img",22],[".warp-heading",-12]].forEach(([selector,amount])=>{
+  [[".bot-image",24],[".depth-backdrop",34],[".depth-orbit",-22],[".warp-frame img",22],[".warp-heading",-12]].forEach(([selector,amount])=>{
    root.querySelectorAll(selector).forEach(el=>gsap.to(el,{yPercent:amount/3,ease:"none",scrollTrigger:{trigger:el.closest("section")||el,start:"top bottom",end:"bottom top",scrub:1.1}}));
   });
   root.querySelectorAll(".cap-card").forEach((card,i)=>gsap.to(card,{y:i%2?-18:18,ease:"none",scrollTrigger:{trigger:".cap-grid",start:"top bottom",end:"bottom top",scrub:1.4}}));
