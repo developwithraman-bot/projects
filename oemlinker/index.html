@@ -22,7 +22,7 @@ footer{padding:65px 0 24px;background:#111}.foot-top{display:flex;justify-conten
 .reveal{opacity:0;transform:translateY(35px)}.toast{position:fixed;z-index:60;right:22px;bottom:22px;background:#fff;color:#111;padding:16px 20px;font-size:12px;transform:translateY(130%);transition:transform .35s}.toast.show{transform:translateY(0)}
 @media(max-width:900px){.wrap{width:calc(100% - 48px)}.top{padding:0 24px}.nav{gap:18px}.hero-orbit{width:27vw;right:7%;top:25%}.cap-card{width:42vw;height:460px}.process-track{grid-template-columns:repeat(2,1fr);row-gap:50px}.process-line{display:none}.step{opacity:1}.contact-grid{grid-template-columns:1fr;gap:45px}.contact-copy{max-width:650px}}
 @media(max-width:620px){.wrap{width:calc(100% - 36px)}.top{height:66px;padding:0 18px}.nav{position:absolute;display:flex;flex-direction:column;align-items:stretch;gap:0;top:66px;left:0;right:0;padding:0 20px;background:#111;border-bottom:1px solid #fff;max-height:0;overflow:hidden;transition:max-height .35s}.nav.open{max-height:300px}.nav a{padding:17px 0;border-bottom:1px solid var(--line)}.nav a.active:after{display:none}.top-cta{margin-left:auto;margin-right:10px;padding:11px;font-size:8px}.menu{display:block}.hero{min-height:850px;padding:135px 0 35px}.hero-top{margin-bottom:35px}.hero-orbit{width:125px;right:9%;top:19%;opacity:.8}.hero h1{font-size:clamp(65px,15vw,92px);margin-bottom:38px}.hero h1 .row:last-child{padding-left:4vw}.hero-lower{grid-template-columns:1fr;gap:25px}.hero-lower p{font-size:12px;max-width:360px}.hero-link{justify-content:space-between}.marquee{height:50px}.intro,.capabilities,.statement,.process,.applications,.faq,.contact{padding:88px 0}.intro-grid{grid-template-columns:1fr;gap:30px}.intro h2{font-size:clamp(50px,12vw,75px)}.intro-aside{max-width:390px}.section-head{display:block;margin-bottom:36px}.section-head h2{font-size:55px}.section-head p{margin-top:20px}.cap-viewport{overflow:visible}.cap-track{display:grid;width:100%;grid-template-columns:1fr;gap:10px}.cap-card{width:100%;height:330px;padding:22px}.cap-symbol{height:100px}.part{width:85px;height:85px}.cap-card:nth-child(3) .part{width:110px;height:65px}.cap-card:nth-child(4) .part{width:80px;height:105px}.cap-card:nth-child(6) .part{width:100px;height:100px}.cap-foot{font-size:9px}.statement h2{font-size:clamp(58px,13vw,80px);margin:28px 0 42px}.statement-bottom{flex-direction:column}.process-head{display:block;margin-bottom:55px}.process-head h2{font-size:60px}.process-head p{margin-top:25px}.process-track{grid-template-columns:1fr;gap:35px}.step{padding:0 0 0 35px}.step:before{top:3px}.step h3{margin:10px 0}.step p{max-width:400px}.app-grid{grid-template-columns:1fr}.app-card{min-height:340px;padding:22px}.app-card h3{font-size:48px}.faq-grid{grid-template-columns:1fr;gap:35px}.faq h2{font-size:60px}.faq-item button{font-size:13px}.contact h2{font-size:68px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.foot-top{flex-direction:column;gap:40px}.foot-links{gap:45px}.foot-bottom{flex-direction:column;gap:12px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -57,6 +57,7 @@ const questions=[
 function App(){
  const [chosen,setChosen]=useState(0),[open,setOpen]=useState(0),[menu,setMenu]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[bad,setBad]=useState(false);
  const app=useRef(null);
+ const [active,setActive]=useState(0);
  useLayoutEffect(()=>{
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(reduced)return;
@@ -74,8 +75,7 @@ function App(){
     const track=document.querySelector(".cap-track"),viewport=document.querySelector(".cap-viewport");
     const distance=()=>Math.max(0,track.scrollWidth-viewport.clientWidth);
     gsap.to(track,{x:()=>-distance(),ease:"none",scrollTrigger:{trigger:".capabilities",start:"top top",end:()=>"+="+(distance()+window.innerHeight*.65),pin:true,scrub:1,invalidateOnRefresh:true}});
-    gsap.utils.toArray(".cap-card").forEach((card,i)=>gsap.from(card,{y:55,opacity:.4,duration:.5,scrollTrigger:{trigger:card,start:"left 90%",containerAnimation:null,horizontal:true}}));
-   });
+    });
    gsap.from(".statement h2",{y:100,opacity:0,duration:1.1,ease:"power3.out",scrollTrigger:{trigger:".statement",start:"top 70%",once:true}});
    gsap.from(".step",{y:35,opacity:.15,stagger:.15,duration:.8,ease:"power3.out",scrollTrigger:{trigger:".process-track",start:"top 75%",once:true}});
    ScrollTrigger.create({trigger:".process-track",start:"top 58%",end:"bottom 50%",onUpdate:self=>{document.querySelector(".process-line i").style.width=(self.progress*100)+"%";const n=Math.min(3,Math.floor(self.progress*4));setActive(n)}});
@@ -87,8 +87,6 @@ function App(){
   },app);
   return()=>ctx.revert();
  },[]);
- const [active,setActive]=useState(0);
- function setActiveSafe(i){setActive(i)}
  function closeMenu(){setMenu(false)}
  async function submit(e){
   e.preventDefault();if(busy)return;setBusy(true);setMessage("Sending your project brief…");setBad(false);
