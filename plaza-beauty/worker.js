@@ -9,7 +9,9 @@ const HTML = String.raw`<!doctype html>
 <meta property="og:description" content="A considered space for your next beauty appointment.">
 <meta property="og:type" content="website">
 <title>Plaza Ladies Beauty Parlour — Bhatpara</title>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n<link rel="apple-touch-icon" href="/favicon.svg">\n<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -127,7 +129,8 @@ export default {
  async fetch(request) {
   const url = new URL(request.url);
   if (url.pathname === '/favicon.svg') return new Response(FAVICON,{headers:{'content-type':'image/svg+xml;charset=utf-8','cache-control':'public,max-age=86400'}});
-  if (url.pathname === '/site.webmanifest') return new Response(JSON.stringify({name:'Plaza Ladies Beauty Parlour',short_name:'Plaza',start_url:'/',display:'standalone',background_color:'#ffffff',theme_color:'#ffffff',icons:[{src:'/favicon.svg',sizes:'any',type:'image/svg+xml',purpose:'any'}]}),{headers:{'content-type':'application/manifest+json;charset=utf-8','cache-control':'public,max-age=86400'}});\n  if (url.pathname === '/robots.txt') return new Response('User-agent: *\\nAllow: /',{headers:{'content-type':'text/plain'}});
+  if (url.pathname === '/site.webmanifest') return new Response(JSON.stringify({name:'Plaza Ladies Beauty Parlour',short_name:'Plaza',start_url:'/',display:'standalone',background_color:'#ffffff',theme_color:'#ffffff',icons:[{src:'/favicon.svg',sizes:'any',type:'image/svg+xml',purpose:'any'}]}),{headers:{'content-type':'application/manifest+json;charset=utf-8','cache-control':'public,max-age=86400'}});
+  if (url.pathname === '/robots.txt') return new Response('User-agent: *\\nAllow: /',{headers:{'content-type':'text/plain'}});
   if (url.pathname !== '/' && url.pathname !== '/index.html') return new Response('Not found',{status:404});
   return new Response(HTML,{headers:{'content-type':'text/html;charset=utf-8','cache-control':'no-store, no-cache, must-revalidate','x-content-type-options':'nosniff','referrer-policy':'strict-origin-when-cross-origin','x-frame-options':'SAMEORIGIN'}});
  }
