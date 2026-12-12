@@ -111,17 +111,104 @@ body{overflow-x:hidden}
  .reveal,.reveal.in,#site-footer .foot,#site-footer .bottom,#site-footer:before{opacity:1;transform:none;transition:none}
  .hero h1 .word>i,.head h2 .word>i,.light h2 .word>i,.ctain h2 .word>i{transform:none;transition:none}
 }
+
+/* Visual and UX rebuild — colour, hierarchy, and useful interaction */
+:root{--bg:#111b25;--paper:#f3eee6;--acid:#f08a48;--muted:#aab5bf;--line:#dce8ef25;--navy:#101d2a;--blue:#477d99;--teal:#69b5a5;--sand:#e6c7a4}
+body{background:var(--navy);color:var(--paper)}
+.top{z-index:100;background:rgba(10,22,33,.97);border-bottom:1px solid rgba(240,138,72,.35);box-shadow:0 8px 30px #06101bbd;backdrop-filter:blur(18px) saturate(145%)}
+.top.is-scrolled{background:rgba(8,19,29,.985);border-color:#f08a4880;box-shadow:0 12px 38px #050c13cc}
+.top nav{color:#e9edf0}
+.top nav a{font-weight:600}
+.brand{color:#fff}
+.mark{background:linear-gradient(145deg,#f6a36d,#df6c36);color:#14212c;border:0}
+.navcta,.btn{background:linear-gradient(110deg,#f5a36b,#e9783d);color:#17232d;box-shadow:0 8px 24px #e9783d25}
+.navcta:hover,.btn:hover{background:linear-gradient(110deg,#ffd0a8,#f08a48)}
+.hero{background-color:#152536;background-image:linear-gradient(90deg,rgba(8,20,31,.91),rgba(11,27,40,.58) 52%,rgba(11,27,40,.12)),linear-gradient(0deg,rgba(8,20,31,.88),transparent 70%),url('https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=2200&q=88')}
+.hero:before{filter:saturate(.9) contrast(1.04);opacity:.78}
+.hero:after{opacity:.12;background-image:linear-gradient(#b6d4e31c 1px,transparent 1px),linear-gradient(90deg,#b6d4e31c 1px,transparent 1px)}
+.hero h1 em{color:#ffad72}
+.eyebrow{color:#ffad72}
+.orbit{border-color:#f08a48a6;color:#ffc08f;background:#0c1d2a55;backdrop-filter:blur(5px)}
+.orbit:before,.orbit:after{border-color:#f08a4860}
+.strip{background:#172b3a;border-color:#52728655;color:#d3dce0}
+.strip b{color:#ffad72}
+.section{background:#111e2a}
+#capabilities .head h2 em{color:var(--teal)}
+.cards{gap:14px}
+.card{background:#243847;border:1px solid #a6c5d51a;cursor:pointer;outline:none;transition:border-color .35s,box-shadow .35s,transform .35s}
+.card img{filter:saturate(.78) contrast(1.04)}
+.card:hover,.card:focus-visible,.card.is-selected{border-color:#f08a48a8;box-shadow:0 16px 38px #030b1280}
+.card:focus-visible{outline:2px solid #ffad72;outline-offset:3px}
+.card:after{background:linear-gradient(0deg,rgba(5,16,25,.94),rgba(7,22,34,.05) 78%)}
+.card small{color:#ffb17d}
+.card h3{color:#fff}
+.card span{border-color:#ffbd8c;color:#ffbd8c}
+.card:hover span,.card.is-selected span{background:#f08a48;color:#10202d;border-color:#f08a48}
+.capability-detail{margin-top:16px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;gap:24px;background:linear-gradient(110deg,#203c4e,#192b3a 65%,#263b45);border:1px solid #8eb5c033;border-left:3px solid var(--acid);min-height:145px;transition:background .35s,border-color .35s}
+.capability-detail .mono{color:#ffb17d}
+.capability-detail h3{font-size:clamp(22px,3vw,32px);letter-spacing:-.06em;margin:10px 0 5px}
+.capability-detail p{font-size:13px;color:#c3d0d7;line-height:1.7;margin:0;max-width:680px}
+.detail-index{font:11px var(--mono);color:#ffb17d;white-space:nowrap}
+.light{background:linear-gradient(130deg,#1d3545,#203e4d 55%,#1b303e);border-color:#7ca5b955}
+.light h2{color:#f5f1e9}
+.light h2 em{color:#ffad72}
+.lightrow p{color:#d1d9dc}
+.lightrow .mono{color:#a8d3cb}
+.steps{border-color:#547083}
+.step{border-color:#547083}
+.step small{color:#ffb17d}
+.step h3{color:#f4eee5}
+.step p{color:#b4c2ca}
+.step.step-active h3{color:#ffb17d}
+.step.step-active:before{background:var(--teal)}
+.projects .project:after{background:linear-gradient(0deg,#071723ed,transparent 76%)}
+.project small{color:#ffb17d}
+.cta{background:linear-gradient(110deg,#293e49,#182c3a 60%,#392d29);border-color:#f08a4870}
+.ctain h2{color:#fff2e5}
+footer,#site-footer{background:#0b1721}
+#site-footer:before{background:linear-gradient(120deg,#172d3b,#0c1924 48%,#26322f)}
+#site-footer .footer-glow{background:radial-gradient(ellipse,#f08a4830,transparent 68%)}
+#site-footer .links b{color:#ffb17d}
+#site-footer .links a:hover{color:#80c6b4}
+.scroll-cue{position:absolute;z-index:2;right:8%;bottom:34px;display:flex;align-items:center;gap:13px;color:#e9d7c7;font:9px var(--mono);letter-spacing:.16em}
+.scroll-cue i{display:block;width:42px;height:1px;background:#ffad72;position:relative;overflow:hidden}
+.scroll-cue i:after{content:"";position:absolute;inset:0;background:#fff;transform:translateX(-100%);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{to{transform:translateX(100%)}}
+.top nav a[aria-current="location"]{color:#ffb17d}
+.top nav a[aria-current="location"]:after{right:0}
+.menu-toggle{background:#1b3445;border-color:#6f8e9e;color:#fff}
+.modalbg{background:#06111dcc}
+.modal{background:linear-gradient(145deg,#203746,#172733);border-left:1px solid #f08a4860}
+.modal h2{color:#fff1e4}
+.modal p{color:#c4d0d5}
+.field input,.field select,.field textarea{background:#10212d;border-color:#66808f;color:#f5f0e8;border-radius:2px}
+.field input::placeholder,.field textarea::placeholder{color:#8499a5}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#f08a48;outline:1px solid #f08a4840}
+.close{color:#fff;border-color:#78909d}
+.status{color:#8dd0bd}
+@media(max-width:850px){
+ .top nav{background:#0b1a26;border-bottom:1px solid #f08a4870;box-shadow:0 18px 35px #0008}
+ .top nav a{color:#f2eee8}
+ .scroll-cue{right:22px;bottom:25px}
+}
+@media(max-width:540px){
+ .capability-detail{padding:20px;align-items:flex-start}
+ .detail-index{font-size:9px}
+ .scroll-cue{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){.scroll-cue i:after{animation:none}}
+
 </style></head><body><div class="scroll-meter" aria-hidden="true"><i></i></div>
 <header class="top"><a class="brand" href="#"><span class="mark"><span>O</span></span> OEMLINKER</a><nav id="primary-nav"><a href="#capabilities">Capabilities</a><a href="#approach">Approach</a><a href="#applications">Applications</a></nav><button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button><a class="navcta" href="#contact" data-open>START A PROJECT ↗</a></header>
-<main><section class="hero"><div class="orbit">ENGINEERED TO CONNECT<br>PARTS · PEOPLE · PROCESS</div><div class="hero-copy"><div class="eyebrow mono">A better way to build</div><h1>Manufacturing,<br><em>connected.</em></h1><div class="sub"><p>From the first technical drawing to the final production run. Find the capability, capacity and manufacturing partner your next idea needs.</p><strong>01 — SOURCING WITHOUT THE GUESSWORK</strong></div></div></section>
+<main><section class="hero"><div class="orbit">ENGINEERED TO CONNECT<br>PARTS · PEOPLE · PROCESS</div><div class="hero-copy"><div class="eyebrow mono">A better way to build</div><h1>Manufacturing,<br><em>connected.</em></h1><div class="sub"><p>From the first technical drawing to the final production run. Find the capability, capacity and manufacturing partner your next idea needs.</p><strong>01 — SOURCING WITHOUT THE GUESSWORK</strong></div><a class="scroll-cue" href="#capabilities"><span>SCROLL TO EXPLORE</span><i></i></a></div></section>
 <div class="strip mono"><span><b>01 /</b> Precision sourcing</span><span><b>02 /</b> Capabilities</span><span><b>03 /</b> Production partners</span></div>
 <section class="section" id="capabilities"><div class="shell"><div class="head reveal"><div><div class="eyebrow mono">What can be made</div><h2>Capability is the<br>starting point.</h2></div><p>One network. Multiple processes. A clearer path from engineering intent to a manufacturable part.</p></div><div class="cards">
-<article class="card reveal"><img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=1200&q=85" alt="CNC machining equipment" loading="lazy"><div><section><small>01 / SUBTRACTIVE</small><h3>CNC machining</h3></section><span>↗</span></div></article>
-<article class="card reveal"><img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=85" alt="Metalworking" loading="lazy"><div><section><small>02 / FORMING</small><h3>Sheet metal</h3></section><span>↗</span></div></article>
-<article class="card reveal"><img src="https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=900&q=85" alt="Industrial production" loading="lazy"><div><section><small>03 / ADDITIVE</small><h3>3D printing</h3></section><span>↗</span></div></article>
-<article class="card reveal"><img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=85" alt="Tooling and assembly" loading="lazy"><div><section><small>04 / TOOLING</small><h3>Tool & die</h3></section><span>↗</span></div></article>
-<article class="card reveal"><img src="https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?auto=format&fit=crop&w=900&q=85" alt="Engineering inspection" loading="lazy"><div><section><small>05 / FINISHING</small><h3>Surface finishing</h3></section><span>↗</span></div></article>
-<article class="card reveal"><img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=85" alt="Quality inspection" loading="lazy"><div><section><small>06 / ASSURANCE</small><h3>Quality & inspection</h3></section><span>↗</span></div></article></div></div></section>
+<article class="card reveal capability-card" tabindex="0" role="button" aria-pressed="false" aria-label="Explore CNC machining" data-capability="0"><img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=1200&q=85" alt="CNC machining equipment" loading="lazy"><div><section><small>01 / SUBTRACTIVE</small><h3>CNC machining</h3></section><span>↗</span></div></article>
+<article class="card reveal capability-card" tabindex="0" role="button" aria-pressed="false" aria-label="Explore Sheet metal" data-capability="1"><img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=85" alt="Metalworking" loading="lazy"><div><section><small>02 / FORMING</small><h3>Sheet metal</h3></section><span>↗</span></div></article>
+<article class="card reveal capability-card" tabindex="0" role="button" aria-pressed="false" aria-label="Explore 3D printing" data-capability="2"><img src="https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=900&q=85" alt="Industrial production" loading="lazy"><div><section><small>03 / ADDITIVE</small><h3>3D printing</h3></section><span>↗</span></div></article>
+<article class="card reveal capability-card" tabindex="0" role="button" aria-pressed="false" aria-label="Explore Tool & die" data-capability="3"><img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=85" alt="Tooling and assembly" loading="lazy"><div><section><small>04 / TOOLING</small><h3>Tool & die</h3></section><span>↗</span></div></article>
+<article class="card reveal capability-card" tabindex="0" role="button" aria-pressed="false" aria-label="Explore Surface finishing" data-capability="4"><img src="https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?auto=format&fit=crop&w=900&q=85" alt="Engineering inspection" loading="lazy"><div><section><small>05 / FINISHING</small><h3>Surface finishing</h3></section><span>↗</span></div></article>
+<article class="card reveal capability-card" tabindex="0" role="button" aria-pressed="false" aria-label="Explore Quality & inspection" data-capability="5"><img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=85" alt="Quality inspection" loading="lazy"><div><section><small>06 / ASSURANCE</small><h3>Quality & inspection</h3></section><span>↗</span></div></article></div><div class="capability-detail" id="capability-detail" aria-live="polite"><div><span class="mono">CAPABILITY EXPLORER</span><h3>Choose a process to see where it fits.</h3><p>Select any capability above for a quick overview and typical applications.</p></div><span class="detail-index">00 / 06</span></div></div></section>
 <section class="light" id="approach"><div class="shell"><div class="eyebrow mono">The OEMLinker approach</div><h2>Less time finding a factory.<br><em>More time moving forward.</em></h2><div class="lightrow"><p>Manufacturing should not begin with a maze of calls, disconnected quotes and unclear capabilities. Start with the part, the process and the outcome. Build the right connection from there.</p><div class="mono">01 — Clear project brief<br><br>02 — Relevant capabilities<br><br>03 — Production pathway</div></div></div></section>
 <section class="section"><div class="shell"><div class="head reveal"><div><div class="eyebrow mono">A practical workflow</div><h2>From requirement<br>to ready-to-build.</h2></div><p>A structured start keeps every conversation focused on the details that matter.</p></div><div class="steps"><article class="step reveal"><small>01 / DEFINE</small><h3>Share the brief</h3><p>Describe the component, material, quantity, tolerances and timeline.</p></article><article class="step reveal"><small>02 / MATCH</small><h3>Find the fit</h3><p>Map the requirement to the right process and manufacturing capability.</p></article><article class="step reveal"><small>03 / ALIGN</small><h3>Review the route</h3><p>Clarify technical questions, production assumptions and commercial scope.</p></article><article class="step reveal"><small>04 / MAKE</small><h3>Move to production</h3><p>Take the agreed plan forward with a clear line of communication.</p></article></div></div></section>
 <section class="section" id="applications" style="padding-top:0"><div class="shell"><div class="head reveal"><div><div class="eyebrow mono">Where precision matters</div><h2>Built for real-world<br>requirements.</h2></div><p>Every component has a job to do. The manufacturing route should reflect that.</p></div><div class="projects"><article class="project reveal"><img src="https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=1400&q=85" alt="Engineering team reviewing a component" loading="lazy"><div><small>APPLICATION 01 / INDUSTRIAL</small><h3>Equipment & machinery</h3></div></article><article class="project reveal"><img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1100&q=85" alt="Precision industrial assembly" loading="lazy"><div><small>APPLICATION 02 / PRODUCT</small><h3>Product development</h3></div></article></div></div></section>
@@ -208,4 +295,39 @@ body{overflow-x:hidden}
  if(modal)modal.addEventListener('click',event=>{if(event.target===modal)closeModal()});
  document.addEventListener('keydown',event=>{if(event.key==='Escape')closeModal()});
 })();
+
+/* Capability explorer and active section navigation */
+(()=>{
+ const details=[["CNC machining","Precision milling and turning for functional parts, tight tolerances and repeatable production.","Best for: housings, brackets, shafts and engineered components."],["Sheet metal","Cutting, bending and fabrication routes for durable enclosures and formed assemblies.","Best for: panels, chassis, cabinets and structural parts."],["3D printing","Rapid additive manufacturing for early prototypes, geometry checks and low-volume parts.","Best for: concept models, fit checks and complex geometries."],["Tool & die","Dedicated tooling and production support for repeatable forming and manufacturing workflows.","Best for: dies, fixtures, moulds and production tooling."],["Surface finishing","Finishing options that improve corrosion resistance, appearance and functional performance.","Best for: anodising, coating, plating and surface preparation."],["Quality & inspection","Inspection planning and dimensional verification to keep parts aligned with specifications.","Best for: critical dimensions, first-article checks and batch quality."]];
+ const cards=[...document.querySelectorAll('.capability-card')];
+ const panel=document.querySelector('#capability-detail');
+ if(panel&&cards.length){
+   const heading=panel.querySelector('h3'),copy=panel.querySelector('p'),index=panel.querySelector('.detail-index');
+   const activate=(card)=>{
+     const n=Number(card.dataset.capability),item=details[n];
+     cards.forEach(c=>{const active=c===card;c.classList.toggle('is-selected',active);c.setAttribute('aria-pressed',String(active))});
+     heading.textContent=item[0];copy.textContent=item[1]+' '+item[2];index.textContent=String(n+1).padStart(2,'0')+' / 06';
+     panel.style.borderLeftColor=n%2?'#69b5a5':'#f08a48';
+   };
+   cards.forEach(card=>{
+     card.addEventListener('click',()=>activate(card));
+     card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate(card)}});
+   });
+ }
+ const navLinks=[...document.querySelectorAll('#primary-nav a')];
+ const sections=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ if(sections.length&&'IntersectionObserver'in window){
+   const navObserver=new IntersectionObserver(entries=>{
+     entries.forEach(entry=>{
+       if(entry.isIntersecting){
+         navLinks.forEach(a=>a.removeAttribute('aria-current'));
+         const active=navLinks.find(a=>a.getAttribute('href')==='#'+entry.target.id);
+         if(active)active.setAttribute('aria-current','location');
+       }
+     });
+   },{rootMargin:'-25% 0px -60% 0px',threshold:0});
+   sections.forEach(section=>navObserver.observe(section));
+ }
+})();
+
 </script></body></html>
