@@ -21,10 +21,10 @@ const HTML = String.raw`<!doctype html>
 *{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}::selection{background:var(--rose);color:var(--ink)}
 .site-nav{height:76px;padding:0 var(--gutter);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:10;background:#fff}.brand{font-size:14px;letter-spacing:.17em;font-weight:700;line-height:1}.brand span{display:block;font-size:8px;font-weight:500;letter-spacing:.23em;margin-top:7px}.nav-right{display:flex;align-items:center;gap:28px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}.nav-link{position:relative}.nav-link:after{content:"";position:absolute;left:0;bottom:-5px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}.nav-link:hover:after{transform:scaleX(1);transform-origin:left}.nav-cta{background:var(--rose);padding:13px 19px;border-radius:2px;transition:transform .35s var(--ease),background .35s}.nav-cta:hover{transform:translateY(-2px);background:#f0a9bd}
 .hero{min-height:calc(100svh - 76px);padding:clamp(54px,8vw,118px) var(--gutter) 62px;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.88fr);align-items:center;gap:clamp(28px,6vw,90px);overflow:hidden;position:relative}.hero-copy{position:relative;z-index:2;padding:20px 0}.eyebrow{display:flex;align-items:center;gap:12px;font-size:9px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}.eyebrow:before{content:"";width:28px;height:1px;background:var(--ink)}h1{font-size:clamp(58px,9.1vw,142px);line-height:.86;letter-spacing:-.085em;font-weight:500;margin:32px 0 27px;max-width:760px}h1 .serif{font-family:"Playfair Display",Georgia,serif;font-style:normal;font-weight:500;letter-spacing:-.075em}.hero-note{max-width:275px;margin:0 0 34px 5px;font-size:12px;line-height:1.8;color:#555}.hero-actions{display:flex;align-items:center;gap:24px;margin-left:5px}.primary-link{display:inline-flex;align-items:center;gap:16px;background:var(--ink);color:white;padding:16px 20px;font-size:10px;letter-spacing:.13em;text-transform:uppercase;transition:transform .35s var(--ease),background .35s}.primary-link:hover{transform:translateY(-3px);background:#292929}.arrow{font-size:17px;line-height:0}.text-link{font-size:10px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:5px}
-.hero-art{position:relative;min-height:560px;height:min(70vh,760px);max-height:780px;isolation:isolate}.hero-image-wrap{position:absolute;inset:0 8% 0 10%;overflow:hidden;background:#fff}.hero-image{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;transform:scale(1.08)}.hero-plate{position:absolute;right:0;top:10%;width:30%;aspect-ratio:3/4;background:var(--rose);z-index:-1}.hero-stamp{position:absolute;left:0;bottom:7%;width:116px;height:116px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;background:var(--paper);font-size:8px;letter-spacing:.15em;text-align:center;text-transform:uppercase;line-height:1.7}.hero-index{position:absolute;right:0;bottom:0;font-size:9px;letter-spacing:.14em;writing-mode:vertical-rl}
+.hero-art{position:relative;min-height:560px;height:min(70vh,760px);max-height:780px;isolation:isolate}.hero-image-wrap{position:absolute;inset:0 8% 0 10%;overflow:hidden;background:#fff}.hero-image-wrap > img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 30%;transform-origin:center bottom}.hero-plate{position:absolute;right:0;top:10%;width:30%;aspect-ratio:3/4;background:var(--rose);z-index:-1}.hero-stamp{position:absolute;left:0;bottom:7%;width:116px;height:116px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;background:var(--paper);font-size:8px;letter-spacing:.15em;text-align:center;text-transform:uppercase;line-height:1.7}.hero-index{position:absolute;right:0;bottom:0;font-size:9px;letter-spacing:.14em;writing-mode:vertical-rl}
 .statement{background:#080808;color:#fff;padding:clamp(34px,5vw,64px) var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:24px}.statement p{margin:0;font-size:clamp(24px,4.2vw,56px);line-height:.98;letter-spacing:-.055em;font-weight:500}.statement-mark{width:clamp(34px,5vw,58px);height:clamp(34px,5vw,58px);flex:0 0 auto;background:var(--rose);display:grid;place-items:center;color:#080808;font-size:24px}
 .section{padding:clamp(76px,11vw,156px) var(--gutter)}.section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:42px;gap:24px}.section-kicker{font-size:9px;letter-spacing:.2em;text-transform:uppercase}.section-title{font-size:clamp(36px,5.4vw,78px);letter-spacing:-.075em;line-height:.95;font-weight:500;margin:17px 0 0}.section-title em{font-family:"Playfair Display",Georgia,serif;font-style:normal;font-weight:500}.section-aside{font-size:11px;line-height:1.7;color:#555;max-width:190px}
-.gallery{display:grid;grid-template-columns:1.08fr .78fr 1fr;gap:clamp(12px,2vw,28px);align-items:start}.gallery-item{margin:0;min-width:0}.gallery-item:nth-child(2){margin-top:92px}.gallery-image{overflow:hidden;background:#fff;position:relative}.gallery-item:nth-child(1) .gallery-image{aspect-ratio:4/5}.gallery-item:nth-child(2) .gallery-image{aspect-ratio:3/4}.gallery-item:nth-child(3) .gallery-image{aspect-ratio:4/5}.gallery-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}.gallery-item:hover img{transform:scale(1.045)}.visual-note{font-size:9px;letter-spacing:.08em;color:#666;margin:28px 0 0;text-transform:uppercase}.gallery-caption{display:flex;justify-content:space-between;gap:10px;padding-top:13px;font-size:9px;letter-spacing:.13em;text-transform:uppercase}.gallery-caption span:last-child{color:#777}
+.gallery{display:grid;grid-template-columns:1.08fr .78fr 1fr;gap:clamp(12px,2vw,28px);align-items:start}.gallery-item{margin:0;min-width:0}.gallery-item:nth-child(2){margin-top:92px}.gallery-image{overflow:hidden;background:#fff;position:relative}.gallery-item:nth-child(1) .gallery-image{aspect-ratio:4/5}.gallery-item:nth-child(2) .gallery-image{aspect-ratio:3/4}.gallery-item:nth-child(3) .gallery-image{aspect-ratio:4/5}.gallery-image > img,.gallery-image > picture{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transform-origin:center bottom}.gallery-image > picture img{width:100%;height:100%;max-width:none;object-fit:cover}.visual-note{font-size:9px;letter-spacing:.08em;color:#666;margin:28px 0 0;text-transform:uppercase}.gallery-caption{display:flex;justify-content:space-between;gap:10px;padding-top:13px;font-size:9px;letter-spacing:.13em;text-transform:uppercase}.gallery-caption span:last-child{color:#777}
 .note-band{background:#080808;color:#fff;position:relative;overflow:hidden;padding:clamp(55px,8vw,108px) var(--gutter);display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px}.note-band:before{content:"";position:absolute;left:var(--gutter);top:0;width:72px;height:5px;background:var(--rose)}.note-band h2{font-size:clamp(40px,7vw,96px);letter-spacing:-.08em;line-height:.9;font-weight:500;margin:0;max-width:900px}.note-band h2 em{font-family:"Playfair Display",Georgia,serif;font-style:normal;font-weight:500}.note-band p{font-size:10px;line-height:1.7;max-width:180px;margin:0 0 4px;color:#fff}
 .contact{padding:clamp(76px,10vw,140px) var(--gutter) 38px;background:#fff}.contact-top{display:flex;justify-content:space-between;align-items:flex-start;gap:30px}.contact h2{font-size:clamp(48px,8.6vw,122px);line-height:.88;letter-spacing:-.085em;font-weight:500;margin:22px 0 36px}.contact h2 em{font-family:"Playfair Display",Georgia,serif;font-style:normal;font-weight:500}.contact-meta{display:grid;grid-template-columns:1fr 1fr;gap:40px;border-top:1px solid var(--line);padding-top:25px;margin-top:65px}.meta-label{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:#777;margin-bottom:12px}.meta-value{font-size:12px;line-height:1.8}.meta-value a{border-bottom:1px solid var(--line)}.footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:20px;margin-top:75px;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#777}
 .reveal{will-change:transform,opacity}.image-reveal{clip-path:inset(0 0 0 0)}.motion-toggle{position:fixed;right:16px;bottom:16px;z-index:20;background:white;border:1px solid var(--line);padding:10px 12px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
@@ -48,7 +48,7 @@ const HTML = String.raw`<!doctype html>
 </div>
 <div class="hero-art">
 <div class="hero-plate"></div>
-<div class="hero-image-wrap image-reveal"><img class="hero-image" src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=88" alt="Editorial beauty portrait" fetchpriority="high"></div>
+<div class="hero-image-wrap image-reveal" data-parallax-image><img class="hero-image" src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=88" alt="Editorial beauty portrait" loading="eager" fetchpriority="high"></div>
 <div class="hero-stamp">A moment<br>for yourself<br>✳</div><div class="hero-index">01 — PLAZA</div>
 </div>
 </section>
@@ -56,9 +56,9 @@ const HTML = String.raw`<!doctype html>
 <section class="section" id="visuals">
 <div class="section-head"><div><div class="section-kicker reveal">A visual note / 01</div><h2 class="section-title reveal">The art of<br><em>feeling good.</em></h2></div><p class="section-aside reveal">A few details. A little inspiration. Your own kind of beautiful.</p></div>
 <div class="gallery">
-<figure class="gallery-item reveal"><div class="gallery-image image-reveal"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=85" alt="Beauty tools and cosmetics arranged for an editorial still life" loading="lazy"></div><figcaption class="gallery-caption"><span>01 / The details</span><span>Beauty</span></figcaption></figure>
-<figure class="gallery-item reveal"><div class="gallery-image image-reveal"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=85" alt="Close-up editorial portrait" loading="lazy"></div><figcaption class="gallery-caption"><span>02 / Your moment</span><span>Care</span></figcaption></figure>
-<figure class="gallery-item reveal"><div class="gallery-image image-reveal"><img src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=1000&q=85" alt="Natural beauty editorial portrait" loading="lazy"></div><figcaption class="gallery-caption"><span>03 / The feeling</span><span>Confidence</span></figcaption></figure>
+<figure class="gallery-item reveal"><div class="gallery-image image-reveal" data-parallax-image><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=85" alt="Beauty tools and cosmetics arranged for an editorial still life" loading="eager"></div><figcaption class="gallery-caption"><span>01 / The details</span><span>Beauty</span></figcaption></figure>
+<figure class="gallery-item reveal"><div class="gallery-image image-reveal" data-parallax-image><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=85" alt="Close-up editorial portrait" loading="eager"></div><figcaption class="gallery-caption"><span>02 / Your moment</span><span>Care</span></figcaption></figure>
+<figure class="gallery-item reveal"><div class="gallery-image image-reveal" data-parallax-image><img src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=1000&q=85" alt="Natural beauty editorial portrait" loading="eager"></div><figcaption class="gallery-caption"><span>03 / The feeling</span><span>Confidence</span></figcaption></figure>
 </div>
 <p class="visual-note">Editorial inspiration imagery · Replace with approved parlour photographs before launch.</p>
 </section>
@@ -74,6 +74,49 @@ const HTML = String.raw`<!doctype html>
 </main>
 <button class="motion-toggle" type="button" aria-pressed="false">Motion: on</button>
 <script type="module">
+function parallaxImages(scope = document, gsap, ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+  const travel = 19;
+  const selector = "[data-parallax-image]";
+  const frames = [...scope.querySelectorAll(selector)];
+  if (scope.matches?.(selector)) frames.unshift(scope);
+  const instances = (parallaxImages.instances ??= new WeakMap());
+  const cleanups = [];
+
+  frames.forEach((frame) => {
+    instances.get(frame)?.();
+    const image = frame.querySelector(":scope > img, :scope > picture");
+    if (!image) return;
+
+    const context = gsap.context(() => {
+      gsap.fromTo(
+        image,
+        { yPercent: 0, scale: 1 + travel / 100, transformOrigin: "center bottom" },
+        {
+          yPercent: travel,
+          ease: "none",
+          scrollTrigger: {
+            trigger: frame,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        },
+      );
+    }, frame);
+
+    const cleanup = () => {
+      if (instances.get(frame) !== cleanup) return;
+      context.revert();
+      instances.delete(frame);
+    };
+    instances.set(frame, cleanup);
+    cleanups.push(cleanup);
+  });
+
+  return () => cleanups.forEach((cleanup) => cleanup());
+}
+
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const toggle = document.querySelector('.motion-toggle');
 let motionOff = reduce;
@@ -100,16 +143,17 @@ if (!reduce) {
   lenis.on('scroll',ScrollTrigger.update);
   const lenisFrame = (time)=>lenis.raf(time*1000);
   gsap.ticker.add(lenisFrame);
-  stopMotion = () => { gsap.ticker.remove(lenisFrame); ScrollTrigger.getAll().forEach(trigger=>trigger.kill()); gsap.globalTimeline.getChildren().forEach(tween=>tween.kill()); lenis.destroy(); };
+  stopMotion = () => { cleanupParallax(); gsap.ticker.remove(lenisFrame); ScrollTrigger.getAll().forEach(trigger=>trigger.kill()); gsap.globalTimeline.getChildren().forEach(tween=>tween.kill()); lenis.destroy(); };
   gsap.ticker.lagSmoothing(0);
   const mm = gsap.matchMedia();
+  const cleanupParallax = parallaxImages(document, gsap, ScrollTrigger);
   mm.add('(min-width: 761px)',()=>{
-   gsap.from('.hero-image',{scale:1.18,duration:1.65,ease:'power3.out',delay:.12});
+
    gsap.from('.hero-plate',{scaleY:0,transformOrigin:'top',duration:1.1,ease:'power3.inOut',delay:.35});
-   gsap.to('.hero-image',{yPercent:7,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+
   });
   mm.add('(max-width: 760px)',()=>{
-   gsap.from('.hero-image',{scale:1.14,duration:1.35,ease:'power3.out',delay:.12});
+
   });
   gsap.utils.toArray('.reveal').forEach((el)=>{
    if (el.closest('.hero-copy')) return;
