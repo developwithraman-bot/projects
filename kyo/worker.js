@@ -7,7 +7,7 @@ export default {
    const cacheKey = new Request("https://kyo.ramans.workers.dev/assets/kyo-hero-portrait.png");
    let cached = await caches.default.match(cacheKey);
    if (cached) return request.method === "HEAD" ? new Response(null,{headers:cached.headers}) : cached;
-   const upstream = await fetch("https://place.photo/download/people/f001-0076.png");
+   const upstream = await fetch("https://place.photo/download/people/e001-0194.png");
    if (!upstream.ok) return new Response("Portrait source unavailable", {status:502});
    const portraitResponse = new Response(upstream.body,{headers:{
     "content-type":"image/png",
