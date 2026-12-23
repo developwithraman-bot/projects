@@ -4,7 +4,7 @@ export default {
   const url = new URL(request.url);
   if (url.pathname === "/assets/kyo-goldfish-hero.png") {
    if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", {status:405});
-   const cacheKey = new Request("https://kyo.ramans.workers.dev/assets/kyo-goldfish-hero.png");
+   const cacheKey = new Request("https://kyo.ramans.workers.dev/assets/kyo-goldfish-hero.png?v=20261223-dreamy");
    let cached = await caches.default.match(cacheKey);
    if (cached) return request.method === "HEAD" ? new Response(null,{headers:cached.headers}) : cached;
    const upstream = await fetch("https://raw.githubusercontent.com/developwithraman-bot/projects/main/kyo/Dreamy%20Goldfish%20Over%20Her%20Shoulder.png");
