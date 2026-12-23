@@ -1,19 +1,33 @@
 # KYO — The Golden Current
 
-An image-led visual identity built around the meeting of portraiture, water, and motion. The new art direction pairs near-black surfaces and warm porcelain typography with a vivid koi-orange accent.
+An image-led visual identity built around portraiture, water, and movement. The art direction combines near-black surfaces, warm porcelain typography, and a restrained koi-orange accent.
 
-## Identity
-- Primary palette: ink black, warm ivory, koi orange, and muted copper.
-- Editorial language: Japanese visual culture, aquatic movement, portrait-led composition.
-- Hero concept: **AFTER CURRENT.**
-- Motion: preserve the existing GSAP/ScrollTrigger, Lenis, pointer-depth, liquid reveal, thermal/chrome modes, drag interaction, and reduced-motion fallbacks.
+## Experience
+
+- **Protected hero:** React-rendered portrait, thermal/liquid reveal, chrome mode, pointer depth, and drag interaction.
+- **Portal Descent:** two distinct scroll-controlled spatial passages, with a CSS depth fallback when WebGL is unavailable.
+- **Cylindrical archive:** six image/poster frames arranged around a 3D cylinder and rotated by vertical scroll.
+- **Local frame preview:** visitors can replace up to six gallery frames with local images. Files are previewed in-browser and are not uploaded.
+- **Accessibility:** reduced-motion layout and a CSS gallery fallback.
+
+## Regression checks
+
+Run:
+
+\`\`\`sh
+node --test tests/regression.test.mjs
+\`\`\`
+
+See REGRESSION.md for the desktop/mobile browser checklist and refinement loop.
 
 ## Development
-This is a browser-first Cloudflare Worker serving a single HTML document from `worker.js`.
+
+This is a browser-first Cloudflare Worker serving a single HTML document from worker.js.
 
 ## Deploy
-```sh
+
+\`\`\`sh
 npx wrangler deploy
-```
+\`\`\`
 
 Live: https://kyo.ramans.workers.dev
