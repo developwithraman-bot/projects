@@ -64,14 +64,20 @@ test("gallery rotation is linked to ScrollTrigger progress", () => {
   assert.match(html, /degrees=-p\*300/);
   assert.match(html, /gallery\.rotation\.y=-progress\*/);
 });
-test("local image replacement stays in the browser", () => {
+test("local image replacement is independent of WebGL and stays on-device", () => {
   assert.match(html, /LOCAL PREVIEW ONLY — YOUR IMAGES ARE NOT UPLOADED/);
   assert.match(html, /URL\.createObjectURL/);
   assert.match(html, /slice\(0,6\)/);
-  const localHandler = html.match(/localFiles\?\.addEventListener\("change",event=>\{[\s\S]*?\n \}\);/)?.[0] || "";
-  assert.ok(localHandler, "local image change handler must exist");
+  const uploaderStart = html.indexOf('<script id="kyo-gallery-local-upload">');
+  const webglStart = html.indexOf('<script type="module" id="kyo-gallery-three-engine">');
+  assert.ok(uploaderStart > -1 && webglStart > -1 && uploaderStart < webglStart,
+    "local uploader must initialize before and independently from the WebGL module");
+  const uploaderEnd = html.indexOf("</script>", uploaderStart);
+  const localHandler = html.slice(uploaderStart, uploaderEnd);
+  assert.match(localHandler, /input\.addEventListener\("change"/);
   assert.doesNotMatch(localHandler, /\bfetch\s*\(/);
   assert.doesNotMatch(localHandler, /XMLHttpRequest/);
+  assert.match(html, /window\.__KYO_GALLERY_REPLACE_FRAME/);
 });
 test("CSS fallback and reduced-motion layout exist", () => {
   assert.match(html, /kyo-gallery-fallback/);
