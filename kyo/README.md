@@ -1,12 +1,12 @@
-# KYO — 境界を越えて。
+# KYO — The Golden Current
 
-A Japanese neo-modern editorial journal exploring culture, art, architecture and visual identity.
+An image-led visual identity built around the meeting of portraiture, water, and motion. The new art direction pairs near-black surfaces and warm porcelain typography with a vivid koi-orange accent.
 
-## Direction
-- Full-bleed editorial compositions with a red/black identity and shifting electric color fields.
-- Japanese display typography paired with contemporary grotesk typography.
-- Image-led storytelling, asymmetric spreads, oversized type and restrained kinetic motion.
-- Responsive, accessible and reduced-motion aware.
+## Identity
+- Primary palette: ink black, warm ivory, koi orange, and muted copper.
+- Editorial language: Japanese visual culture, aquatic movement, portrait-led composition.
+- Hero concept: **AFTER CURRENT.**
+- Motion: preserve the existing GSAP/ScrollTrigger, Lenis, pointer-depth, liquid reveal, thermal/chrome modes, drag interaction, and reduced-motion fallbacks.
 
 ## Development
 This is a browser-first Cloudflare Worker serving a single HTML document from `worker.js`.
