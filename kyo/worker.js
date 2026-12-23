@@ -7,7 +7,7 @@ export default {
    const cacheKey = new Request("https://kyo.ramans.workers.dev/assets/kyo-goldfish-hero.png");
    let cached = await caches.default.match(cacheKey);
    if (cached) return request.method === "HEAD" ? new Response(null,{headers:cached.headers}) : cached;
-   const upstream = await fetch("https://raw.githubusercontent.com/developwithraman-bot/projects/main/kyo/4d672943-3450-4dc9-a5eb-ebbf8e181967%28use%20this%20chat%29.png");
+   const upstream = await fetch("https://raw.githubusercontent.com/developwithraman-bot/projects/main/kyo/Dreamy%20Goldfish%20Over%20Her%20Shoulder.png");
    if (!upstream.ok) return new Response("Portrait source unavailable", {status:502});
    const portraitResponse = new Response(upstream.body,{headers:{
     "content-type":"image/png",
