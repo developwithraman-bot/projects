@@ -14,6 +14,11 @@ mkdir -p "$APP_DIR"
 unzip -q "$ARCHIVE" -d "$APP_DIR"
 
 cd "$APP_DIR"
+
+# Vite 8.4.x declares esbuild 0.27/0.28 as its optional peer.
+# The exported package.json pins esbuild 0.25.x, so align that
+# temporary build copy with Vite's supported peer range.
+npm pkg set 'devDependencies.esbuild=^0.28.2'
 npm install --no-audit --no-fund
 npm run build
 
