@@ -32,6 +32,14 @@ cd "$(dirname "$PACKAGE_JSON")"
 [[ -f index.html || -d src ]] || fail "The extracted directory does not look like a Vite app."
 printf '[solstice] App root: %s\n' "$PWD"
 
+# Apply the repository-owned Beyond the Stars design layer to the unpacked app.
+THEME_SOURCE="$ROOT/solstice-beyond-the-stars.css"
+[[ -s "$THEME_SOURCE" ]] || fail "Missing design layer: $THEME_SOURCE"
+mkdir -p public
+cp "$THEME_SOURCE" public/solstice-beyond-the-stars.css
+node -e 'const fs=require("fs"); const p="index.html"; let h=fs.readFileSync(p,"utf8"); const tag="<link rel=\"stylesheet\" href=\"/solstice-beyond-the-stars.css\">"; if (!h.includes(tag)) { if (/<\\/head>/i.test(h)) h=h.replace(/<\\/head>/i, tag+"\\n</head>"); else h=tag+"\\n"+h; fs.writeFileSync(p,h); }'
+printf '[solstice] Beyond the Stars stylesheet attached.\\n'
+
 # Vite 8.4.x needs the newer esbuild optional-peer range; keep this
 # compatibility adjustment confined to the disposable build workspace.
 npm pkg set 'devDependencies.esbuild=^0.28.2'
