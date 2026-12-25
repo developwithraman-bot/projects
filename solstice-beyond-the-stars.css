@@ -1,0 +1,53 @@
+/* SOLSTICE — Beyond the Stars visual system
+   Monochrome celestial art direction; intentionally restrained and static. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  color-scheme: dark;
+  --solstice-void: #050609;
+  --solstice-ink: #080a0f;
+  --solstice-paper: #edf0f5;
+  --solstice-muted: #9299a6;
+  --solstice-silver: #c7ccd5;
+  --solstice-line: rgba(220, 228, 240, .19);
+  --solstice-display: "Space Grotesk", "Arial", sans-serif;
+  --solstice-mono: "DM Mono", "Courier New", monospace;
+  --solstice-focus: #e8edf6;
+}
+
+html { background: var(--solstice-void); }
+body {
+  background-color: var(--solstice-void);
+  color: var(--solstice-paper);
+  font-family: var(--solstice-display);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01" on;
+}
+::selection { color: #050609; background: #dce2ec; }
+:focus-visible { outline: 1px solid var(--solstice-focus); outline-offset: 4px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .24em; }
+button, input, select, textarea { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+img, video, canvas { max-width: 100%; }
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--solstice-display);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+small, time, [data-mono], .mono, .eyebrow, .overline, .caption, .metadata {
+  font-family: var(--solstice-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+hr { border: 0; border-top: 1px solid var(--solstice-line); }
+:where(button, a, input, select, textarea):focus-visible { outline-color: var(--solstice-silver); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
