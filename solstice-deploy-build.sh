@@ -32,10 +32,8 @@ cd "$(dirname "$PACKAGE_JSON")"
 [[ -f index.html || -d src ]] || fail "The extracted directory does not look like a Vite app."
 printf '[solstice] App root: %s\n' "$PWD"
 
-# Ship the entry layer as first-party static assets. The Worker injects the links.
-mkdir -p public/__solstice
-cp "$ROOT/solstice-beyond-the-stars.css" public/__solstice/experience.css
-cp "$ROOT/solstice-entry.js" public/__solstice/experience.js
+# The Worker serves its versioned theme and intro endpoints directly.
+# This intentionally bypasses stale copies that may remain in the ASSETS binding.
 
 # Vite 8.4.x needs the newer esbuild optional-peer range; keep this
 # compatibility adjustment confined to the disposable build workspace.
