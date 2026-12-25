@@ -68,7 +68,7 @@ const ENTRY_JS = String.raw`(() => {
     loader.setAttribute("aria-label", "Solstice — The Glass Observatory");
     loader.innerHTML = '<div class="solstice-entry-core">' +
       '<div class="solstice-entry-brand" aria-label="Solstice"><svg class="solstice-entry-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23"></circle><path d="M32 5v12M32 47v12M5 32h12M47 32h12"></path></svg><span class="solstice-entry-word"><span>SOLSTICE</span></span></div>' +
-      '<div class="solstice-entry-middle"><p class="solstice-entry-index">THE GLASS OBSERVATORY <span>—</span> 01 / 01</p><h1 class="solstice-entry-title">A quieter view<br><span>of the infinite.</span></h1></div>' +
+      '<div class="solstice-entry-middle"><p class="solstice-entry-index">THE GLASS OBSERVATORY <span>—</span> 01 / 01</p><h1 class="solstice-entry-title">The Glass<br><span>Observatory.</span></h1></div>' +
       '<div class="solstice-entry-foot"><p class="solstice-entry-meta">AN INTERACTIVE OBSERVATION<br>LIGHT / SPACE / TIME</p><button class="solstice-entry-enter" type="button" id="solstice-enter"><span>ENTER THE OBSERVATORY</span><span aria-hidden="true">→</span></button></div>' +
       '</div>';
     document.body.classList.add("solstice-entry-locked");
@@ -166,7 +166,7 @@ export default {
 
     const injectedHead = '<link rel="preconnect" href="https://fonts.googleapis.com">' +
       '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
-      '<link rel="stylesheet" href="/__solstice/experience.css?v=20261225-2" data-solstice-entry-layer>';
+      '<link rel="stylesheet" href="/__solstice/experience.css?v=20261225-3" data-solstice-entry-layer>';
     const injectedScript = '<script defer src="/__solstice/experience.js?v=20261225-2" data-solstice-entry-layer></script>';
     const headClose = html.toLowerCase().indexOf("</head>");
     if (headClose >= 0) html = html.slice(0, headClose) + injectedHead + html.slice(headClose);
