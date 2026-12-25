@@ -1,117 +1,134 @@
 // SOLSTICE — The Glass Observatory entry experience.
 // This Worker wraps the existing ASSETS binding; it does not replace site assets.
 
-const THEME_CSS = String.raw`@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-:root{color-scheme:dark!important;--solstice-void:#050609;--solstice-ink:#080a0f;--solstice-paper:#edf0f5;--solstice-muted:#9299a6;--solstice-silver:#c7ccd5;--solstice-line:rgba(220,228,240,.19);--solstice-display:'Space Grotesk',Arial,sans-serif;--solstice-mono:'DM Mono',monospace}
-html,body{color-scheme:dark!important;background-color:var(--solstice-void)}
-html[data-theme='dark'],html.dark{color-scheme:dark!important;background:#050609}
-body{background-color:var(--solstice-void);color:var(--solstice-paper);font-family:var(--solstice-display);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;font-feature-settings:'ss01' on}
-::selection{color:#050609;background:#dce2ec}:focus-visible{outline:1px solid #e8edf6;outline-offset:4px}
-button,input,select,textarea{font:inherit}button{-webkit-tap-highlight-color:transparent}
-h1,h2,h3,h4,h5,h6{font-family:var(--solstice-display);font-weight:500;letter-spacing:-.045em;text-wrap:balance}
-small,time,[data-mono],.mono,.eyebrow,.overline,.caption,.metadata{font-family:var(--solstice-mono);letter-spacing:.12em;text-transform:uppercase}
+const THEME_CSS = String.raw`@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{color-scheme:dark!important;--solstice-void:#090909;--solstice-panel:#111;--solstice-paper:#ededed;--solstice-muted:rgba(237,237,237,.48);--solstice-line:rgba(237,237,237,.15);--solstice-display:"Space Grotesk",Arial,sans-serif;--solstice-body:"Manrope",Arial,sans-serif;--solstice-mono:"DM Mono",monospace;--solstice-pad:clamp(20px,4vw,64px)}
+html,body{background:#090909!important;color:#ededed!important}
+body{font-family:var(--solstice-body)!important;font-weight:300;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+::selection{background:#ededed;color:#090909}
+:focus-visible{outline:1px solid #ededed!important;outline-offset:4px}
+h1,h2,h3,h4,h5,h6,[class*="heading"],[class*="title"]{font-family:var(--solstice-display);font-weight:400;letter-spacing:-.065em;text-wrap:balance}
+small,time,[data-mono],.mono,.eyebrow,.overline,.caption,.metadata,[class*="eyebrow"],[class*="label"]{font-family:var(--solstice-mono);letter-spacing:.14em;text-transform:uppercase}
 hr{border:0;border-top:1px solid var(--solstice-line)}
+button,input,select,textarea{font:inherit}
+button,a,[role="button"]{-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button{border-radius:0}
+img,video,canvas{max-width:100%}
 body.solstice-entry-locked{overflow:hidden!important}
-#solstice-entry{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;background:#050609;color:#edf0f5;opacity:1;visibility:visible;transition:opacity .8s cubic-bezier(.22,1,.36,1),visibility .8s;isolation:isolate}
-#solstice-entry:before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(119,139,171,.105),transparent 56%),linear-gradient(180deg,rgba(255,255,255,.018),transparent 32%,rgba(255,255,255,.012))}
-#solstice-entry:after{content:'';position:absolute;width:min(78vw,760px);aspect-ratio:1;border:1px solid rgba(214,224,241,.075);border-radius:50%;box-shadow:0 0 0 54px rgba(214,224,241,.018),0 0 0 108px rgba(214,224,241,.012);pointer-events:none;animation:solstice-orbit 22s linear infinite}
-.solstice-entry-core{position:relative;z-index:1;width:min(680px,calc(100% - 48px));padding:48px 0;text-align:center;display:flex;flex-direction:column;align-items:center}
-.solstice-entry-mark{width:42px;height:42px;margin-bottom:34px;position:relative;display:grid;place-items:center}
-.solstice-entry-mark:before,.solstice-entry-mark:after{content:'';position:absolute;inset:6px;border:1px solid rgba(226,234,246,.72);transform:rotate(45deg)}
-.solstice-entry-mark:after{inset:13px;border-color:rgba(226,234,246,.35);transform:rotate(0)}
-.solstice-entry-kicker{margin:0 0 24px;color:#9da8b9;font:10px/1.4 var(--solstice-mono);letter-spacing:.23em;text-transform:uppercase}
-.solstice-entry-title{margin:0;color:#f0f2f6;font:500 clamp(54px,9vw,112px)/.91 var(--solstice-display);letter-spacing:-.085em;display:flex;flex-direction:column;align-items:center}
-.solstice-entry-title span{display:block;overflow:hidden;padding:0 .08em .11em;animation:solstice-word-in 1s cubic-bezier(.16,1,.3,1) both}
-.solstice-entry-title span+span{animation-delay:.13s;color:#aeb7c5}
-.solstice-entry-subtitle{margin:26px 0 0;color:#8993a3;font:11px/1.7 var(--solstice-mono);letter-spacing:.11em;text-transform:uppercase}
-.solstice-entry-loading{width:min(260px,70%);margin:47px 0 0}
-.solstice-entry-loading-label{display:flex;justify-content:space-between;gap:16px;color:#737f90;font:9px/1.4 var(--solstice-mono);letter-spacing:.14em;text-transform:uppercase}
-.solstice-entry-track{height:1px;margin-top:12px;background:rgba(220,228,240,.17);overflow:hidden}
-.solstice-entry-progress{height:100%;width:0;background:#d9e0ec;box-shadow:0 0 12px rgba(217,224,236,.5);transition:width 1.2s cubic-bezier(.16,1,.3,1)}
-#solstice-entry.is-ready .solstice-entry-progress{width:100%}
-.solstice-entry-enter{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:48px;margin-top:34px;padding:0 22px;border:1px solid rgba(220,228,240,.36);border-radius:0;background:transparent;color:#eef2f8;font:10px/1 var(--solstice-mono);letter-spacing:.15em;text-transform:uppercase;cursor:pointer;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .55s,transform .55s,background .3s,border-color .3s}
-#solstice-entry.is-ready .solstice-entry-enter{opacity:1;transform:translateY(0);pointer-events:auto}
-.solstice-entry-enter:hover{background:#edf0f5;color:#050609;border-color:#edf0f5}
-.solstice-entry-enter span{font-size:16px;transition:transform .3s}.solstice-entry-enter:hover span{transform:translateX(4px)}
-.solstice-entry-foot{margin:34px 0 0;color:#596474;font:9px/1.5 var(--solstice-mono);letter-spacing:.16em;text-transform:uppercase}
+#solstice-entry{position:fixed;inset:0;z-index:2147483000;background:#090909;color:#ededed;opacity:1;visibility:visible;isolation:isolate;transition:opacity .9s cubic-bezier(.22,1,.36,1),visibility .9s;overflow:hidden}
+#solstice-entry:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 18% 22%,rgba(255,255,255,.035),transparent 38%),linear-gradient(180deg,rgba(255,255,255,.012),transparent 38%,rgba(255,255,255,.018))}
+#solstice-entry:after{content:"";position:absolute;left:var(--solstice-pad);right:var(--solstice-pad);top:clamp(82px,13vh,132px);height:1px;background:rgba(237,237,237,.13);transform:scaleX(0);transform-origin:left;transition:transform 1.05s cubic-bezier(.16,1,.3,1) .72s}
+.solstice-entry-core{position:absolute;inset:0;padding:clamp(22px,4.2vh,48px) var(--solstice-pad) clamp(24px,4vh,44px);display:flex;flex-direction:column;align-items:stretch;justify-content:space-between}
+.solstice-entry-brand{position:relative;z-index:2;display:flex;align-items:center;gap:12px;width:max-content;min-height:28px;color:#ededed}
+.solstice-entry-mark{width:26px;height:26px;flex:none;overflow:visible}
+.solstice-entry-mark circle,.solstice-entry-mark path{fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:square;stroke-dasharray:180;stroke-dashoffset:180}
+.solstice-entry-mark circle{transition:stroke-dashoffset 1.15s cubic-bezier(.16,1,.3,1) .12s}
+.solstice-entry-mark path{transition:stroke-dashoffset .85s cubic-bezier(.16,1,.3,1) .38s}
+.solstice-entry-word{display:block;overflow:hidden;color:#ededed;font:500 11px/1 var(--solstice-display);letter-spacing:.25em;clip-path:inset(0 100% 0 0);transition:clip-path 1.05s cubic-bezier(.16,1,.3,1) .42s}
+.solstice-entry-word span{display:block;transform:translateX(-12px);opacity:0;transition:transform .85s cubic-bezier(.16,1,.3,1) .48s,opacity .65s ease .48s}
+.solstice-entry-middle{position:absolute;left:var(--solstice-pad);top:50%;transform:translateY(-42%);max-width:min(560px,72vw);pointer-events:none}
+.solstice-entry-index{display:flex;align-items:center;gap:10px;margin:0 0 20px;color:rgba(237,237,237,.45);font:8px/1.4 var(--solstice-mono);letter-spacing:.18em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:opacity .6s ease .95s,transform .7s cubic-bezier(.16,1,.3,1) .95s}
+.solstice-entry-index:before{content:"";width:22px;height:1px;background:currentColor}
+.solstice-entry-title{margin:0;color:#ededed;font:400 clamp(44px,8vw,104px)/.91 var(--solstice-display);letter-spacing:-.085em;max-width:8ch;opacity:0;transform:translateY(18px);filter:blur(5px);transition:opacity .9s ease 1.05s,transform 1s cubic-bezier(.16,1,.3,1) 1.05s,filter 1s ease 1.05s}
+.solstice-entry-title span{display:block;color:rgba(237,237,237,.58)}
+.solstice-entry-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.solstice-entry-meta{margin:0;color:rgba(237,237,237,.36);font:8px/1.7 var(--solstice-mono);letter-spacing:.15em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:opacity .65s ease 1.35s,transform .7s cubic-bezier(.16,1,.3,1) 1.35s}
+.solstice-entry-enter{display:inline-flex;align-items:center;gap:24px;min-height:44px;padding:0 0 0 16px;border:1px solid rgba(237,237,237,.25);background:transparent;color:#ededed;font:8px/1 var(--solstice-mono);letter-spacing:.17em;text-transform:uppercase;cursor:pointer;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .7s ease 1.48s,transform .8s cubic-bezier(.16,1,.3,1) 1.48s,border-color .25s,background .25s,color .25s}
+.solstice-entry-enter span:first-child{padding-right:2px}
+.solstice-entry-enter span:last-child{display:grid;place-items:center;width:44px;height:44px;border-left:1px solid rgba(237,237,237,.2);font-size:15px;transition:transform .3s,border-color .3s}
+.solstice-entry-enter:hover{background:#ededed;color:#090909;border-color:#ededed}
+.solstice-entry-enter:hover span:last-child{border-color:rgba(9,9,9,.2);transform:translateX(2px)}
+#solstice-entry.is-ready:after{transform:scaleX(1)}
+#solstice-entry.is-ready .solstice-entry-mark circle,#solstice-entry.is-ready .solstice-entry-mark path{stroke-dashoffset:0}
+#solstice-entry.is-ready .solstice-entry-word{clip-path:inset(0 0 0 0)}
+#solstice-entry.is-ready .solstice-entry-word span{transform:translateX(0);opacity:1}
+#solstice-entry.is-ready .solstice-entry-index,#solstice-entry.is-ready .solstice-entry-title,#solstice-entry.is-ready .solstice-entry-meta,#solstice-entry.is-ready .solstice-entry-enter{opacity:1;transform:translateY(0);filter:blur(0);pointer-events:auto}
 #solstice-entry.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
-.solstice-text-reveal{clip-path:inset(0 0 100% 0);transition:clip-path .9s cubic-bezier(.16,1,.3,1)}
-.solstice-text-reveal.solstice-text-visible{clip-path:inset(0 -2% -3% -2%)}
-@keyframes solstice-word-in{from{transform:translateY(110%);opacity:0;filter:blur(8px)}to{transform:translateY(0);opacity:1;filter:blur(0)}}
-@keyframes solstice-orbit{to{transform:rotate(360deg)}}
-@media(max-width:600px){.solstice-entry-core{width:calc(100% - 36px)}.solstice-entry-mark{margin-bottom:28px}.solstice-entry-loading{margin-top:38px}.solstice-entry-foot{font-size:8px;letter-spacing:.1em}#solstice-entry:after{width:88vw}}
-@media(prefers-reduced-motion:reduce){#solstice-entry:after{animation:none}.solstice-entry-title span{animation:none}.solstice-entry-progress{transition:none}.solstice-text-reveal{clip-path:none!important;transition:none!important}.solstice-entry-enter{transition:none}}
+.solstice-action-reveal{opacity:0;transform:translateY(12px);transition:opacity .7s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+.solstice-action-reveal.solstice-action-visible{opacity:1;transform:translateY(0)}
+.solstice-ui-line{border-color:var(--solstice-line)!important}
+@media(max-width:700px){:root{--solstice-pad:20px}.solstice-entry-core{padding:calc(20px + env(safe-area-inset-top)) var(--solstice-pad) calc(22px + env(safe-area-inset-bottom))}.solstice-entry-middle{max-width:82vw}.solstice-entry-title{font-size:clamp(48px,14vw,76px)}.solstice-entry-foot{align-items:flex-start;flex-direction:column;gap:22px}.solstice-entry-meta{font-size:7px}.solstice-entry-enter{align-self:flex-end}.solstice-entry-word{font-size:10px}#solstice-entry:after{top:calc(72px + env(safe-area-inset-top))}}
+@media(prefers-reduced-motion:reduce){#solstice-entry,#solstice-entry:before,#solstice-entry:after,.solstice-entry-mark circle,.solstice-entry-mark path,.solstice-entry-word,.solstice-entry-word span,.solstice-entry-index,.solstice-entry-title,.solstice-entry-meta,.solstice-entry-enter,.solstice-action-reveal{transition:none!important;animation:none!important;filter:none!important;transform:none!important}#solstice-entry:after{transform:scaleX(1)}.solstice-entry-mark circle,.solstice-entry-mark path{stroke-dashoffset:0}.solstice-entry-word{clip-path:none}.solstice-entry-word span,.solstice-entry-index,.solstice-entry-title,.solstice-entry-meta,.solstice-entry-enter{opacity:1;pointer-events:auto}}
 `;
 
 const ENTRY_JS = String.raw`(() => {
   const root = document.documentElement;
-  root.dataset.theme = 'dark';
-  root.classList.add('dark');
-  root.style.colorScheme = 'dark';
+  root.dataset.theme = "dark";
+  root.classList.add("dark");
+  root.style.colorScheme = "dark";
 
   const install = () => {
-    if (document.getElementById('solstice-entry')) return;
-    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const loader = document.createElement('div');
-    loader.id = 'solstice-entry';
-    loader.setAttribute('role', 'dialog');
-    loader.setAttribute('aria-modal', 'true');
-    loader.setAttribute('aria-label', 'Enter the Solstice observatory');
+    if (document.getElementById("solstice-entry")) return;
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const loader = document.createElement("div");
+    loader.id = "solstice-entry";
+    loader.setAttribute("role", "dialog");
+    loader.setAttribute("aria-modal", "true");
+    loader.setAttribute("aria-label", "Solstice — The Glass Observatory");
     loader.innerHTML = '<div class="solstice-entry-core">' +
-      '<div class="solstice-entry-mark" aria-hidden="true"></div>' +
-      '<p class="solstice-entry-kicker">THE GLASS OBSERVATORY</p>' +
-      '<h1 class="solstice-entry-title"><span>Solstice</span><span>Observatory</span></h1>' +
-      '<p class="solstice-entry-subtitle">An observation in light, space and time.</p>' +
-      '<div class="solstice-entry-loading"><div class="solstice-entry-loading-label"><span id="solstice-entry-status">Aligning the observatory</span><span>01 / 01</span></div><div class="solstice-entry-track" role="progressbar" aria-label="Preparing the observatory" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="solstice-entry-progress"></div></div></div>' +
-      '<button class="solstice-entry-enter" type="button" id="solstice-enter">Enter the observatory <span aria-hidden="true">→</span></button>' +
-      '<p class="solstice-entry-foot">ENTER THE GLASS OBSERVATORY</p>' +
+      '<div class="solstice-entry-brand" aria-label="Solstice"><svg class="solstice-entry-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23"></circle><path d="M32 5v12M32 47v12M5 32h12M47 32h12"></path></svg><span class="solstice-entry-word"><span>SOLSTICE</span></span></div>' +
+      '<div class="solstice-entry-middle"><p class="solstice-entry-index">THE GLASS OBSERVATORY <span>—</span> 01 / 01</p><h1 class="solstice-entry-title">A quieter view<br><span>of the infinite.</span></h1></div>' +
+      '<div class="solstice-entry-foot"><p class="solstice-entry-meta">AN INTERACTIVE OBSERVATION<br>LIGHT / SPACE / TIME</p><button class="solstice-entry-enter" type="button" id="solstice-enter"><span>ENTER THE OBSERVATORY</span><span aria-hidden="true">→</span></button></div>' +
       '</div>';
-    document.body.classList.add('solstice-entry-locked');
+    document.body.classList.add("solstice-entry-locked");
     document.body.appendChild(loader);
-    const enter = loader.querySelector('#solstice-enter');
-    const progress = loader.querySelector('[role="progressbar"]');
+    const enter = loader.querySelector("#solstice-enter");
     let dismissed = false;
+    let ready = false;
     const showEnter = () => {
-      if (dismissed || loader.classList.contains('is-ready')) return;
-      loader.classList.add('is-ready');
-      progress.setAttribute('aria-valuenow', '100');
-      loader.querySelector('#solstice-entry-status').textContent = 'The observatory is ready';
+      if (dismissed || ready) return;
+      ready = true;
+      loader.classList.add("is-ready");
       enter.focus({ preventScroll: true });
     };
     const started = performance.now();
-    const readyOnLoad = () => setTimeout(showEnter, Math.max(0, (reduced ? 120 : 1150) - (performance.now() - started)));
-    if (document.readyState === 'complete') readyOnLoad();
-    else window.addEventListener('load', readyOnLoad, { once: true });
-    window.setTimeout(showEnter, reduced ? 350 : 1900);
+    const readyOnLoad = () => window.setTimeout(showEnter, Math.max(0, (reduced ? 80 : 1250) - (performance.now() - started)));
+    if (document.readyState === "complete") readyOnLoad();
+    else window.addEventListener("load", readyOnLoad, { once: true });
+    window.setTimeout(showEnter, reduced ? 180 : 1900);
 
-    const leave = () => {
-      if (dismissed || !loader.classList.contains('is-ready')) return;
-      dismissed = true;
-      document.body.classList.remove('solstice-entry-locked');
-      loader.classList.add('is-leaving');
-      window.setTimeout(() => loader.remove(), reduced ? 0 : 850);
-    };
-    enter.addEventListener('click', leave);
-
-    if (!reduced && 'IntersectionObserver' in window) {
-      const headings = Array.from(document.querySelectorAll('h1,h2,h3,[data-solstice-reveal]'))
-        .filter((el) => !el.closest('#solstice-entry') && !el.hasAttribute('data-no-reveal') && !el.closest('[data-no-reveal]'));
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
+    const revealActions = () => {
+      const candidates = Array.from(document.querySelectorAll("a,button,[role='button'],input[type='submit'],[data-action]"))
+        .filter(el => !el.closest("#solstice-entry") && !el.closest("[aria-hidden='true']") && !el.hasAttribute("data-no-reveal"));
+      candidates.forEach((el, i) => {
+        if (el.dataset.solsticeRevealDone) return;
+        el.dataset.solsticeRevealDone = "1";
+        el.classList.add("solstice-action-reveal");
+        el.style.transitionDelay = Math.min(i % 7, 6) * 55 + "ms";
+      });
+      if (!("IntersectionObserver" in window)) {
+        candidates.forEach(el => el.classList.add("solstice-action-visible"));
+        return;
+      }
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
           if (!entry.isIntersecting) return;
-          entry.target.classList.add('solstice-text-visible');
+          entry.target.classList.add("solstice-action-visible");
           observer.unobserve(entry.target);
         });
-      }, { threshold: 0.16, rootMargin: '0px 0px -5% 0px' });
-      headings.forEach((el, index) => {
-        el.classList.add('solstice-text-reveal');
-        el.style.transitionDelay = Math.min(index % 5, 4) * 75 + 'ms';
-        observer.observe(el);
-      });
-    }
+      }, { threshold: 0.08, rootMargin: "0px 0px -3% 0px" });
+      candidates.forEach(el => observer.observe(el));
+    };
+
+    const leave = () => {
+      if (dismissed || !ready) return;
+      dismissed = true;
+      document.body.classList.remove("solstice-entry-locked");
+      loader.classList.add("is-leaving");
+      window.setTimeout(() => {
+        loader.remove();
+        document.body.classList.add("solstice-experience-entered");
+        revealActions();
+      }, reduced ? 0 : 880);
+    };
+    enter.addEventListener("click", leave);
+    loader.addEventListener("keydown", event => {
+      if (event.key === "Escape" && ready) leave();
+    });
   };
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install, { once: true });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", install, { once: true });
   else install();
 })();`;
 
