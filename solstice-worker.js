@@ -118,7 +118,9 @@ const ENTRY_JS = String.raw`(() => {
 function textAsset(body, contentType, request) {
   const headers = new Headers({
     "content-type": contentType,
-    "cache-control": "public, max-age=3600, stale-while-revalidate=86400",
+    "cache-control": "private, no-store, no-cache, max-age=0, must-revalidate",
+    "pragma": "no-cache",
+    "expires": "0",
     "x-content-type-options": "nosniff"
   });
   return new Response(request.method === "HEAD" ? null : body, { status: 200, headers });
@@ -129,11 +131,6 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/__solstice/experience.css" || url.pathname === "/__solstice/experience.js") {
       const isCss = url.pathname.endsWith(".css");
-      const asset = await env.ASSETS.fetch(request);
-      const expectedType = isCss ? "text/css" : "javascript";
-      if (asset.status === 200 && (asset.headers.get("content-type") || "").toLowerCase().includes(expectedType)) {
-        return asset;
-      }
       return isCss
         ? textAsset(THEME_CSS, "text/css; charset=utf-8", request)
         : textAsset(ENTRY_JS, "application/javascript; charset=utf-8", request);
@@ -152,8 +149,8 @@ export default {
 
     const injectedHead = '<link rel="preconnect" href="https://fonts.googleapis.com">' +
       '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
-      '<link rel="stylesheet" href="/__solstice/experience.css" data-solstice-entry-layer>';
-    const injectedScript = '<script defer src="/__solstice/experience.js" data-solstice-entry-layer></script>';
+      '<link rel="stylesheet" href="/__solstice/experience.css?v=20261225-2" data-solstice-entry-layer>';
+    const injectedScript = '<script defer src="/__solstice/experience.js?v=20261225-2" data-solstice-entry-layer></script>';
     const headClose = html.toLowerCase().indexOf("</head>");
     if (headClose >= 0) html = html.slice(0, headClose) + injectedHead + html.slice(headClose);
     else html = injectedHead + html;
@@ -166,6 +163,9 @@ export default {
     headers.delete("content-encoding");
     headers.delete("etag");
     headers.delete("last-modified");
+    headers.set("cache-control", "private, no-store, no-cache, max-age=0, must-revalidate");
+    headers.set("pragma", "no-cache");
+    headers.set("expires", "0");
     return new Response(html, { status: response.status, statusText: response.statusText, headers });
   }
 };
