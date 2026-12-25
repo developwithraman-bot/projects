@@ -14,12 +14,12 @@
     loader.setAttribute('aria-label', 'Enter the Solstice observatory');
     loader.innerHTML = '<div class="solstice-entry-core">' +
       '<div class="solstice-entry-mark" aria-hidden="true"></div>' +
-      '<p class="solstice-entry-kicker">SOLSTICE <span aria-hidden="true">/</span> THE GLASS OBSERVATORY</p>' +
-      '<h1 class="solstice-entry-title"><span>Beyond</span><span>the Stars</span></h1>' +
+      '<p class="solstice-entry-kicker">THE GLASS OBSERVATORY</p>' +
+      '<h1 class="solstice-entry-title"><span>Solstice</span><span>Observatory</span></h1>' +
       '<p class="solstice-entry-subtitle">An observation in light, space and time.</p>' +
       '<div class="solstice-entry-loading"><div class="solstice-entry-loading-label"><span id="solstice-entry-status">Aligning the observatory</span><span>01 / 01</span></div><div class="solstice-entry-track" role="progressbar" aria-label="Preparing the observatory" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="solstice-entry-progress"></div></div></div>' +
       '<button class="solstice-entry-enter" type="button" id="solstice-enter">Enter the observatory <span aria-hidden="true">→</span></button>' +
-      '<p class="solstice-entry-foot">A QUIETER PLACE BEYOND THE VISIBLE</p>' +
+      '<p class="solstice-entry-foot">ENTER THE GLASS OBSERVATORY</p>' +
       '</div>';
     document.body.classList.add('solstice-entry-locked');
     document.body.appendChild(loader);
