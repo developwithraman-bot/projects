@@ -54,6 +54,7 @@ compatibility_flags = ["nodejs_compat"]
 directory = "./dist"
 binding = "ASSETS"
 not_found_handling = "single-page-application"
+run_worker_first = true
 WRANGLER
 
 printf '\n[solstice] Build successful. Output size: '
