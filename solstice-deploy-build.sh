@@ -32,13 +32,10 @@ cd "$(dirname "$PACKAGE_JSON")"
 [[ -f index.html || -d src ]] || fail "The extracted directory does not look like a Vite app."
 printf '[solstice] App root: %s\n' "$PWD"
 
-# Apply the repository-owned Beyond the Stars design layer to the unpacked app.
-THEME_SOURCE="$ROOT/solstice-beyond-the-stars.css"
-[[ -s "$THEME_SOURCE" ]] || fail "Missing design layer: $THEME_SOURCE"
-mkdir -p public
-cp "$THEME_SOURCE" public/solstice-beyond-the-stars.css
-node -e 'const fs=require("fs"); const p="index.html"; let h=fs.readFileSync(p,"utf8"); const tag="<link rel=\"stylesheet\" href=\"/solstice-beyond-the-stars.css\">"; if (!h.includes(tag)) { if (/<\\/head>/i.test(h)) h=h.replace(/<\\/head>/i, tag+"\n</head>"); else h=tag+"\n"+h; fs.writeFileSync(p,h); }'
-printf '[solstice] Beyond the Stars stylesheet attached.\\n'
+# Ship the entry layer as first-party static assets. The Worker injects the links.
+mkdir -p public/__solstice
+cp "$ROOT/solstice-beyond-the-stars.css" public/__solstice/experience.css
+cp "$ROOT/solstice-entry.js" public/__solstice/experience.js
 
 # Vite 8.4.x needs the newer esbuild optional-peer range; keep this
 # compatibility adjustment confined to the disposable build workspace.
@@ -47,13 +44,7 @@ npm install --no-audit --no-fund
 npm run build
 [[ -s dist/index.html ]] || fail "Build completed without dist/index.html."
 
-cat > worker.js <<'WORKER'
-export default {
-  async fetch(request, env) {
-    return env.ASSETS.fetch(request);
-  }
-};
-WORKER
+cp "$ROOT/solstice-worker.js" worker.js
 
 cat > wrangler.toml <<'WRANGLER'
 name = "solstice"
