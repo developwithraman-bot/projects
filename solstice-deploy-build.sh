@@ -37,7 +37,7 @@ THEME_SOURCE="$ROOT/solstice-beyond-the-stars.css"
 [[ -s "$THEME_SOURCE" ]] || fail "Missing design layer: $THEME_SOURCE"
 mkdir -p public
 cp "$THEME_SOURCE" public/solstice-beyond-the-stars.css
-node -e 'const fs=require("fs"); const p="index.html"; let h=fs.readFileSync(p,"utf8"); const tag="<link rel=\"stylesheet\" href=\"/solstice-beyond-the-stars.css\">"; if (!h.includes(tag)) { if (/<\\/head>/i.test(h)) h=h.replace(/<\\/head>/i, tag+"\\n</head>"); else h=tag+"\\n"+h; fs.writeFileSync(p,h); }'
+node -e 'const fs=require("fs"); const p="index.html"; let h=fs.readFileSync(p,"utf8"); const tag="<link rel=\"stylesheet\" href=\"/solstice-beyond-the-stars.css\">"; if (!h.includes(tag)) { if (/<\\/head>/i.test(h)) h=h.replace(/<\\/head>/i, tag+"\n</head>"); else h=tag+"\n"+h; fs.writeFileSync(p,h); }'
 printf '[solstice] Beyond the Stars stylesheet attached.\\n'
 
 # Vite 8.4.x needs the newer esbuild optional-peer range; keep this
