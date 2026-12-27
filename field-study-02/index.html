@@ -48,15 +48,6 @@
       display: block;
       z-index: 1;
     }
-    #dust {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      opacity: .38;
-    }
     .vignette {
       position: absolute;
       inset: 0;
@@ -324,7 +315,6 @@
   <main>
     <section id="experience" aria-label="Interactive spatial study">
       <div id="stage">
-        <canvas id="dust" aria-hidden="true"></canvas>
         <canvas id="gl" aria-label="Interactive 3D assembly made of machined cross couplers"></canvas>
         <div class="vignette"></div>
         <div class="grain"></div>
@@ -374,7 +364,6 @@
   (() => {
     'use strict';
     const canvas = document.getElementById('gl');
-    const dustCanvas = document.getElementById('dust');
     const stage = document.getElementById('stage');
     const gl = canvas.getContext('webgl2', {alpha:true, antialias:true, powerPreference:'high-performance'});
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -690,22 +679,7 @@
       width=Math.max(1,rect.width);height=Math.max(1,rect.height);dpr=Math.min(window.devicePixelRatio||1,1.7);
       canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
       gl.viewport(0,0,canvas.width,canvas.height);
-      dustCanvas.width=Math.round(width*dpr);dustCanvas.height=Math.round(height*dpr);
-      dustCanvas.style.width=width+'px';dustCanvas.style.height=height+'px';
-      drawDust();
     }
-    const dust=[];
-    function makeDust(){
-      let seed=144;
-      const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
-      for(let i=0;i<130;i++) dust.push({x:rand(),y:rand(),r:.35+rand()*1.05,a:.12+rand()*.28,phase:rand()*6.28});
-    }
-    function drawDust(){
-      const ctx=dustCanvas.getContext('2d');if(!ctx)return;
-      ctx.clearRect(0,0,dustCanvas.width,dustCanvas.height);
-      for(const p of dust){ctx.fillStyle='rgba(185,202,226,'+p.a+')';ctx.beginPath();ctx.arc(p.x*dustCanvas.width,p.y*dustCanvas.height,p.r*dpr,0,Math.PI*2);ctx.fill();}
-    }
-    makeDust();
     function pointerMove(event){
       const r=stage.getBoundingClientRect();
       pointer.tx=((event.clientX-r.left)/r.width-.5)*2;
