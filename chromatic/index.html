@@ -71,17 +71,51 @@ body.has-pointer .cursor{opacity:1}body.is-down .cursor{width:20px;height:20px}
 @media(max-width:760px){.visual-sequence{height:250svh}.sequence-copy{left:7vw;right:15vw;bottom:12vh}.sequence-copy h2{font-size:clamp(32px,9vw,52px)}.sequence-count{right:7vw;bottom:6vh}.sequence-image img{object-position:center}.sequence-sticky:before{border:0}}
 @media(prefers-reduced-motion:reduce){.visual-sequence{height:auto}.sequence-sticky{height:auto;position:relative;display:grid;gap:0}.sequence-image{position:relative;inset:auto;clip-path:none!important;transform:none!important;aspect-ratio:4/5}.sequence-copy,.sequence-count{display:none}}
 
+
+/* Immersive portrait hero — image-led, restrained, scroll-responsive */
+.hero--immersive{height:100svh;min-height:650px;padding:0;display:block;background:#111;color:#fff;isolation:isolate}
+.hero--immersive .hero-image-wrap{position:absolute;inset:0;width:100%;height:100%;min-height:0;overflow:hidden;background:#aab9c4;transform:translate3d(0,0,0);will-change:transform}
+.hero--immersive .hero-image-wrap img{width:100%;height:100%;object-fit:cover;object-position:52% 43%;display:block;transform:scale(1.12);clip-path:inset(0 0 100% 0);transition:clip-path 1.45s cubic-bezier(.76,0,.18,1),transform 2.1s cubic-bezier(.2,.7,.15,1);will-change:transform,clip-path}
+.hero--immersive.is-ready .hero-image-wrap img{clip-path:inset(0);transform:scale(1.015)}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(0,0,0,.04) 72%),linear-gradient(0deg,rgba(0,0,0,.48),transparent 56%);pointer-events:none}
+.hero-rail{position:absolute;z-index:3;top:108px;left:5vw;right:5vw;display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:9px;letter-spacing:.17em;text-transform:uppercase;font-weight:600}
+.hero-content{position:absolute;z-index:3;left:8vw;bottom:10vh;color:#fff;max-width:850px}
+.hero-kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 24px;color:#ffffffd6}
+.hero-content h1{font:500 clamp(76px,12.2vw,176px)/.78 "Space Grotesk",sans-serif;letter-spacing:-.095em;margin:0 0 42px;text-wrap:balance}
+.hero-content h1 span{font-weight:400;font-style:italic;letter-spacing:-.09em}
+.hero-baseline{display:flex;align-items:end;gap:clamp(50px,12vw,190px)}
+.hero-baseline p{font-size:12px;line-height:1.6;color:#ffffffd6;margin:0}
+.hero-baseline>span{font-size:9px;letter-spacing:.15em;font-weight:600;white-space:nowrap}
+.hero-baseline i{display:inline-block;width:42px;height:1px;background:#fff;margin:0 0 3px 12px}
+.hero-index{position:absolute;z-index:3;right:5vw;bottom:10vh;display:flex;align-items:center;gap:10px;color:#fff;font-size:9px;letter-spacing:.1em}
+.hero-index-line{height:1px;width:36px;background:#ffffff99}
+.site-head{position:absolute;mix-blend-mode:normal;color:#fff;border-color:#ffffff35;background:linear-gradient(180deg,#0003,transparent)}
+.site-head .head-right a:hover{color:#fff;opacity:.65}
+@media(max-width:760px){
+ .hero--immersive{min-height:600px;height:100svh}
+ .hero--immersive .hero-image-wrap img{object-position:56% center}
+ .hero-rail{top:82px;left:6vw;right:6vw;font-size:8px;letter-spacing:.12em}
+ .hero-content{left:7vw;right:9vw;bottom:13vh}
+ .hero-kicker{font-size:8px;margin-bottom:19px}
+ .hero-content h1{font-size:clamp(66px,17vw,112px);margin-bottom:30px}
+ .hero-baseline{gap:24px;justify-content:space-between}
+ .hero-baseline p{font-size:10px}
+ .hero-baseline>span{font-size:8px}
+ .hero-baseline i{width:20px;margin-left:5px}
+ .hero-index{right:6vw;bottom:6vh}
+}
+@media(prefers-reduced-motion:reduce){.hero--immersive .hero-image-wrap img{clip-path:none;transform:none;transition:none}.hero--immersive.is-ready .hero-image-wrap img{transform:none}}
+
 </style></head>
 <body>
 <div class="cursor" aria-hidden="true"></div>
 <header class="site-head"><a class="wordmark" href="#top">CHROMATIC<sup>®</sup></a><nav class="head-right"><a href="#collection">THE CAMPAIGN</a><a href="#studio">FOR BRANDS</a><a href="#contact">ENQUIRE ↗</a></nav></header>
 <main id="top">
-<section class="hero" aria-label="Campaign introduction">
-<div class="hero-top"><span>Independent campaign platform</span><span>Campaign 001 — Instinct</span></div>
-<h1 class="hero-title"><span>A NEW POINT</span><span class="outline">OF VIEW.</span></h1>
-<div class="hero-image-wrap" id="hero-image"><img src="https://raw.githubusercontent.com/developwithraman-bot/projects/main/%F0%9F%98%81.jpg" alt="Editorial portrait beside an orange and black cat, the visual centrepiece of the fictional Instinct campaign" fetchpriority="high"></div>
-<div class="hero-caption"><span>NO SOFT EDGES — COLLECTION 01</span><strong>01 / 03</strong></div>
-<div class="hero-bottom"><p>A considered collection, presented through image, material and detail.</p><span class="scroll-cue">SCROLL TO EXPLORE <i></i></span></div>
+<section class="hero hero--immersive" aria-label="Campaign introduction">
+  <div class="hero-image-wrap" id="hero-image"><img src="https://raw.githubusercontent.com/developwithraman-bot/projects/main/%F0%9F%98%81.jpg" alt="Editorial portrait beside an orange and black cat, photographed for the Instinct campaign" fetchpriority="high"><div class="hero-shade" aria-hidden="true"></div></div>
+  <div class="hero-rail"><span>CHROMATIC®</span><span>CAMPAIGN 001&nbsp; / &nbsp;INSTINCT</span></div>
+  <div class="hero-content"><p class="hero-kicker">NO SOFT EDGES&nbsp; — &nbsp;COLLECTION 01</p><h1>Instinct<br><span>in focus.</span></h1><div class="hero-baseline"><p>A portrait of the collection.<br>Form, colour and character.</p><span>SCROLL TO EXPLORE <i></i></span></div></div>
+  <div class="hero-index"><span>01</span><span class="hero-index-line"></span><span>03</span></div>
 </section>
 <section class="section statement">
 <div class="reveal"><p class="eyebrow">The idea / 001</p><h2>Designed with intent. <em>Made to be worn.</em></h2></div>
@@ -171,6 +205,9 @@ addEventListener('scroll',requestSequence,{passive:true});
 addEventListener('resize',requestSequence,{passive:true});
 updateSequence();
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const heroSection=document.querySelector('.hero--immersive');
+const heroImage=hero&&hero.querySelector('img');
+if(heroImage){const revealHero=()=>requestAnimationFrame(()=>heroSection&&heroSection.classList.add('is-ready'));if(heroImage.complete)revealHero();else heroImage.addEventListener('load',revealHero,{once:true});}
 const hero=document.querySelector('#hero-image'),heroImg=hero.querySelector('img'),cursor=document.querySelector('.cursor');
 let tx=0,ty=0,x=0,y=0,cx=-80,cy=-80,raf=0,scrollZoom=1.08;
 const tick=()=>{
@@ -193,7 +230,8 @@ if(fine&&!reduced){
 const updateScroll=()=>{
  if(reduced)return;
  const r=hero.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height)));
- scrollZoom=1.08+p*.42;if(!raf)raf=requestAnimationFrame(tick);
+ scrollZoom=1.015+p*.12;if(heroSection)heroSection.style.setProperty('--hero-scroll',p.toFixed(3));
+ if(!raf)raf=requestAnimationFrame(tick);
 };
 addEventListener('scroll',updateScroll,{passive:true});updateScroll();
 document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
