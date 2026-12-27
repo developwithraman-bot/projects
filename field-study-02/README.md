@@ -1,35 +1,20 @@
-# KEEP / 014 — Study 002
+# KINTSU — Repair in Gold
 
-A rebuild of the first WebGL study. This version is based on two distinct reference ingredients:
+A scroll-driven 3D story for a concept repair studio. A pocket radio moves through a sequence of memory, fracture, disassembly and repair.
 
-- **Lusion:** a tactile, cursor-reactive hero object and continuous 3D storytelling rather than a static 3D ornament.
-- **KPRverse:** archive/world-building language, controlled console-like framing and strong editorial hierarchy.
+## Experience
+- Scroll-controlled chapter progression with nine narrative beats.
+- Three.js radio model with individually animated components, exploded assembly and gold kintsugi seams.
+- Kinetic editorial typography, Japanese character motifs and chapter transitions.
+- Pointer-driven rotation and part inspection.
+- Optional procedural soundtrack and chapter auto-play.
+- Gold, silver and red-lacquer repair seam controls.
+- Responsive layout and reduced-motion preference handling.
 
-## Visual system
-
-- Near-black environment with a restrained cobalt accent and porcelain / graphite / silver materials.
-- Oversized typography sits outside the main geometry.
-- A custom 3D assembly built from beveled mesh components, with socket rings and recessed bores.
-- The object cluster separates into an orbital configuration and re-aligns as scroll progresses.
-
-## Interaction
-
-- Pointer movement shifts the view and adds subtle torque / spatial displacement.
-- Pointer press triggers a short assembly impulse.
-- Native scrolling controls camera movement and the three assembly states.
-- The index panel jumps between the three scroll states.
-- The replay action returns to the opening frame.
-- Reduced-motion preference suppresses autonomous motion.
-
-## Technical implementation
-
-- Self-contained HTML, CSS, JavaScript and WebGL 2 GLSL.
-- Custom subdivided rounded-box, torus and inset-bore mesh generation.
-- Per-object merged geometry: 11 draw calls per frame for the assembly, rather than separate draw calls for every component.
-- Custom directional / studio-lobe material shading with metalness, roughness, Fresnel and tone compression.
-- No third-party runtime libraries, image assets, fonts or API calls.
-- Worker serves the HTML and provides a JSON health endpoint at `/health`.
+## Runtime
+- Self-contained HTML, CSS and JavaScript in `index.html`.
+- Three.js r128, GSAP 3.12.5 / ScrollTrigger and Lenis loaded from public CDNs.
+- Cloudflare Worker serves the index and exposes `/health`.
 
 ## Local use
-
-Open `index.html` in a current browser with WebGL 2 and hardware acceleration enabled. The browser may block WebGL on `file://`; a local static server is preferable.
+Open `index.html` through a local static server in a current browser with WebGL enabled.
