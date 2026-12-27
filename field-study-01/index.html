@@ -1,862 +1,254 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0e12">
-  <title>FIELD STUDY 01 — Spatial Systems</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --ink: #0b0e12;
-      --paper: #e8edf0;
-      --muted: #87929b;
-      --line: rgba(207, 222, 231, 0.16);
-      --accent: #92d9e8;
-      --accent-dim: rgba(146, 217, 232, 0.22);
-      --gutter: clamp(22px, 4vw, 64px);
-    }
-
-    * { box-sizing: border-box; }
-
-    html { background: var(--ink); scroll-behavior: auto; }
-
-    body {
-      margin: 0;
-      background: var(--ink);
-      color: var(--paper);
-      font-family: Inter, "Helvetica Neue", Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    button { font: inherit; }
-
-    #sequence {
-      position: relative;
-      min-height: 340svh;
-      background: var(--ink);
-    }
-
-    #stage {
-      position: sticky;
-      top: 0;
-      width: 100%;
-      height: 100svh;
-      min-height: 560px;
-      overflow: hidden;
-      isolation: isolate;
-      background:
-        radial-gradient(ellipse at 55% 46%, rgba(22, 39, 49, 0.38) 0%, rgba(11, 14, 18, 0) 47%),
-        #0b0e12;
-    }
-
-    #particleField, #webgl {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    #particleField { z-index: 0; opacity: .75; }
-    #webgl { z-index: 1; }
-
-    .grain {
-      pointer-events: none;
-      position: absolute;
-      inset: 0;
-      z-index: 4;
-      opacity: .075;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
-      mix-blend-mode: soft-light;
-    }
-
-    .topbar {
-      position: absolute;
-      inset: 0 0 auto;
-      height: 78px;
-      z-index: 8;
-      padding: 0 var(--gutter);
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      border-bottom: 1px solid rgba(207, 222, 231, .10);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--paper);
-      text-decoration: none;
-      width: max-content;
-      font-size: 11px;
-      font-weight: 650;
-      letter-spacing: .17em;
-    }
-
-    .brand-mark {
-      width: 22px;
-      height: 22px;
-      border: 1px solid rgba(208, 232, 240, .72);
-      display: grid;
-      place-items: center;
-      transform: rotate(45deg);
-    }
-
-    .brand-mark::after {
-      content: "";
-      width: 7px;
-      height: 7px;
-      background: var(--accent);
-      display: block;
-    }
-
-    .top-center, .top-right, .eyebrow, .micro, .hud, .chapter-index, .scroll-note, .footerline {
-      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-      text-transform: uppercase;
-      letter-spacing: .13em;
-    }
-
-    .top-center {
-      color: #7f8a91;
-      font-size: 9px;
-      letter-spacing: .2em;
-    }
-
-    .top-right {
-      justify-self: end;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      font-size: 9px;
-      color: #aeb9bf;
-    }
-
-    .live-indicator { display: inline-flex; align-items: center; gap: 8px; }
-    .live-indicator::before {
-      content: "";
-      width: 5px;
-      height: 5px;
-      background: #91d7b7;
-      border-radius: 50%;
-      box-shadow: 0 0 10px rgba(145, 215, 183, .7);
-    }
-
-    .parallax-toggle {
-      border: 1px solid rgba(206, 221, 230, .24);
-      color: #c8d1d5;
-      background: rgba(15, 21, 26, .35);
-      padding: 9px 12px;
-      cursor: pointer;
-      border-radius: 0;
-      font-family: "SFMono-Regular", Consolas, monospace;
-      font-size: 9px;
-      letter-spacing: .12em;
-      transition: border-color .25s, color .25s, background .25s;
-    }
-
-    .parallax-toggle:hover { border-color: var(--accent); color: white; background: rgba(146,217,232,.08); }
-
-    .left-rail {
-      position: absolute;
-      z-index: 6;
-      left: var(--gutter);
-      top: 50%;
-      transform: translateY(-44%);
-      width: min(430px, 39vw);
-      pointer-events: none;
-    }
-
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      color: var(--accent);
-      font-size: 9px;
-      margin-bottom: 26px;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 27px;
-      height: 1px;
-      background: var(--accent);
-      opacity: .85;
-    }
-
-    h1 {
-      font-size: clamp(42px, 6.3vw, 88px);
-      letter-spacing: -.075em;
-      line-height: .91;
-      font-weight: 470;
-      margin: 0;
-      max-width: 560px;
-      text-wrap: balance;
-    }
-
-    h1 .line { display: block; overflow: hidden; padding: 0 .08em .08em 0; margin-right: -.08em; }
-    h1 .line span { display: inline-block; transition: transform .8s cubic-bezier(.2,.75,.2,1), opacity .55s ease; }
-
-    .intro-copy {
-      color: #9ba7ad;
-      max-width: 290px;
-      font-size: 12px;
-      line-height: 1.75;
-      margin: 27px 0 0 2px;
-      font-weight: 350;
-      transition: opacity .35s ease, transform .5s ease;
-    }
-
-    .chapter-index {
-      margin-top: 39px;
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      color: #a5b0b6;
-      font-size: 9px;
-    }
-
-    .chapter-index .number { color: var(--accent); }
-    .chapter-index .rule { width: 46px; height: 1px; background: rgba(176, 196, 205, .35); }
-
-    .right-rail {
-      position: absolute;
-      z-index: 6;
-      top: 50%;
-      right: var(--gutter);
-      transform: translateY(-50%);
-      width: 145px;
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-      pointer-events: none;
-    }
-
-    .hud { font-size: 8px; color: #67757d; line-height: 1.6; }
-    .hud strong { display: block; color: #c2cdd2; font-weight: 500; font-size: 10px; letter-spacing: .08em; margin-top: 5px; }
-
-    .vertical-marker {
-      position: absolute;
-      right: calc(var(--gutter) + 166px);
-      top: 50%;
-      transform: translateY(-50%);
-      width: 1px;
-      height: 150px;
-      z-index: 5;
-      background: linear-gradient(to bottom, transparent, rgba(162, 190, 202, .4), transparent);
-    }
-
-    .vertical-marker::after {
-      content: "";
-      position: absolute;
-      left: -2px;
-      top: calc(var(--progress, 0) * 100%);
-      width: 5px;
-      height: 13px;
-      background: var(--accent);
-      box-shadow: 0 0 12px rgba(146,217,232,.55);
-      transform: translateY(-50%);
-    }
-
-    .bottom-left {
-      position: absolute;
-      z-index: 7;
-      left: var(--gutter);
-      bottom: 27px;
-      color: #718088;
-      font: 9px/1.6 "SFMono-Regular", Consolas, monospace;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-
-    .bottom-left strong { color: #bbc7cc; font-weight: 500; }
-
-    .bottom-right {
-      position: absolute;
-      z-index: 7;
-      right: var(--gutter);
-      bottom: 27px;
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      color: #a1adb3;
-      font: 9px "SFMono-Regular", Consolas, monospace;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-
-    .scroll-track { width: 54px; height: 1px; background: rgba(190, 211, 220, .25); position: relative; overflow: hidden; }
-    .scroll-track::after {
-      content: "";
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 24px;
-      background: var(--accent);
-      transform: translateX(-100%);
-      animation: track 2.1s ease-in-out infinite;
-    }
-
-    @keyframes track { 0% { transform: translateX(-110%); } 65%,100% { transform: translateX(230%); } }
-
-    .side-note {
-      position: absolute;
-      z-index: 6;
-      left: 50%;
-      bottom: 28px;
-      transform: translateX(-50%);
-      color: #65737a;
-      font: 8px "SFMono-Regular", Consolas, monospace;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .stage-number {
-      position: absolute;
-      z-index: 6;
-      right: var(--gutter);
-      top: 106px;
-      color: rgba(186, 206, 215, .2);
-      font: 10px "SFMono-Regular", Consolas, monospace;
-      letter-spacing: .16em;
-    }
-
-    .stage-number span { color: var(--accent); }
-
-    .scroll-spacer { height: 240svh; pointer-events: none; }
-
-    @media (max-width: 760px) {
-      #stage { min-height: 620px; }
-      .topbar { height: 66px; grid-template-columns: 1fr auto; }
-      .top-center { display: none; }
-      .top-right { gap: 10px; }
-      .live-indicator { display: none; }
-      .left-rail { top: auto; bottom: 112px; transform: none; width: calc(100% - 2 * var(--gutter)); }
-      h1 { font-size: clamp(43px, 12vw, 72px); max-width: 430px; }
-      .intro-copy { margin-top: 14px; max-width: 285px; font-size: 11px; }
-      .eyebrow { margin-bottom: 17px; }
-      .chapter-index { margin-top: 20px; }
-      .right-rail, .vertical-marker, .side-note { display: none; }
-      .stage-number { top: 86px; }
-      .bottom-left, .bottom-right { bottom: 18px; font-size: 8px; }
-      .bottom-right { gap: 8px; }
-      .scroll-track { width: 30px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KINTSU, repair in gold</title>
+<meta name="claude:search" content="A scroll-driven 3D story for KINTSU, a concept repair studio for broken electronics. A pocket radio shatters, opens to show its parts and is mended with gold seams as you scroll. pitch black Tokyo and Swiss editorial style with kinetic type, like a kintsugi motion website.">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,800&family=Archivo:wdth,wght@62..125,400..900&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{--a:#e8b04b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit;margin:0}
+html{background:#000;touch-action:pan-y}
+body{color:#f4efe6;font:500 1rem/1.5 Archivo,sans-serif;overflow-x:hidden;user-select:none}
+canvas{position:fixed;inset:0;pointer-events:none}
+.kanji{position:fixed;left:50%;top:50%;translate:-50% -50%;font:900 75vmin/1 "Zen Kaku Gothic New",sans-serif;color:var(--a);opacity:.07}
+section{height:175vh}
+.panel{position:fixed;z-index:2;left:5vw;top:0;bottom:0;width:40vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;pointer-events:none;visibility:hidden;opacity:0;transition:.35s}
+.panel.right{left:55vw}
+.panel.on{visibility:visible;opacity:1}
+.panel.on button,.panel.on .row{pointer-events:auto}
+h1,h2{font:900 clamp(2.4rem,5.4vw,6rem)/.95 Archivo,sans-serif;font-stretch:110%;letter-spacing:-.03em;text-transform:uppercase}
+.alt{font:italic 800 clamp(2.6rem,6vw,6.6rem)/1 "Bodoni Moda",serif;text-transform:none}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .08em .08em 0}
+.w span{display:inline-block;transform:translateY(120%);transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.on .w span{transform:none}
+p{margin-top:1rem;max-width:22rem;border-left:4px solid var(--a);padding-left:1rem}
+button{font:800 .85rem Archivo,sans-serif;color:inherit;background:#000;border:1px solid #f4efe655;padding:.6rem .9rem;cursor:pointer}
+button:hover,button[aria-pressed=true]{border-color:var(--a);color:var(--a)}
+button:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
+header{position:fixed;z-index:3;left:5vw;right:5vw;top:calc(1rem + env(safe-area-inset-top,0px));display:flex;gap:.6rem;align-items:center}
+header b{font-stretch:125%;margin-right:auto}
+nav{position:fixed;z-index:3;right:12px;top:50%;translate:0 -50%;display:grid;gap:8px}
+nav button{width:10px;height:28px;padding:0}nav button[aria-pressed=true]{background:var(--a)}
+.info{position:fixed;z-index:3;left:5vw;right:5vw;bottom:calc(14px + env(safe-area-inset-bottom,0px));text-align:center;font-size:.9rem;color:var(--a);pointer-events:none}
+@media (max-width:760px){.panel,.panel.right{left:5vw;width:86vw;justify-content:flex-end;padding-bottom:9vh}h1,h2{font-size:10vw}.alt{font-size:11.5vw}p{font-size:.9rem}}
+.w span{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s));opacity:0;transition:transform 1s cubic-bezier(.16,1,.3,1),opacity .5s;text-shadow:0 0 24px #000}.on .w span{transform:none;opacity:1}
+.w{overflow:visible}.panel{translate:0 var(--j,0)}
+.mq{position:fixed;left:0;white-space:nowrap;font:900 16vw/1 Archivo,"Zen Kaku Gothic New",sans-serif;font-stretch:125%;color:transparent;-webkit-text-stroke:1px #ffffff24}
+.wipe{position:fixed;top:-20vh;left:0;width:40vw;height:140vh;background:var(--a);transform:translateX(-200%) skewX(-18deg);pointer-events:none}
+.wave{position:fixed;left:0;bottom:0;width:100%;height:50px;fill:none;stroke:var(--a);stroke-width:2;opacity:.6}
+nav button{height:18px}
+</style>
 </head>
 <body>
-  <main id="sequence">
-    <section id="stage" aria-label="Interactive WebGL spatial study">
-      <canvas id="particleField" aria-hidden="true"></canvas>
-      <canvas id="webgl" aria-label="A real-time 3D assembly that responds to pointer movement and scrolling"></canvas>
-      <div class="grain"></div>
+<div class="kanji" aria-hidden="true">朝</div>
+<div class="mq" style="top:9vh" aria-hidden="true">KINTSU 金継ぎ REPAIR IN GOLD KINTSU 金継ぎ</div><div class="mq" style="bottom:7vh" aria-hidden="true">壊れても終わりじゃない NOTHING IS FINISHED</div>
+<div class="wipe" aria-hidden="true"></div><svg class="wave" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+<header><b>KINTSU</b><span class="clock">06:00</span><button class="auto" aria-pressed="false">Auto-play</button><button class="snd" aria-pressed="false">Play music</button></header>
+<nav aria-label="Chapters"></nav>
+<div class="panel"><h1>Six a.m. Grandpa’s song.</h1><p>For twenty years, Hana woke to this radio. Drag it to turn it. Tap a part to name it. Turn on the music.</p></div>
+<div class="panel right"><h2 class="alt">Then it slipped.</h2><p>The first morning without him. Her hands shook. The song stopped.</p></div>
+<div class="panel"><h2>She kept every piece.</h2><p>Board, speaker, dial. His thumbprint still on it.</p></div>
+<div class="panel right"><h2 class="alt">We joined them in gold.</h2><p>Choose how her breaks will show.</p><div class="row"><button data-c="ffc53d" aria-pressed="true">Gold</button><button data-c="dfe6ee" aria-pressed="false">Silver</button><button data-c="ff3d2e" aria-pressed="false">Red lacquer</button></div></div>
+<div class="panel"><h2>Listen. It’s six.</h2><p>Nothing is finished just because it broke.</p></div>
+<div class="panel right"><h2 class="alt">The song got out.</h2><p>Something small slipped from the gold. It follows your hand. Hana calls it Kin.</p></div>
+<div class="panel"><h2>Everything he hummed.</h2><p>Every tune, loose in the dark. Push through them.</p></div>
+<div class="panel right"><h2 class="alt">One word remains.</h2><p>継. To carry on.</p></div>
+<div class="panel"><h2>Now it’s her song.</h2><p>Six a.m. again. Hana turns the dial herself.</p><div class="row"><button class="again">Play her morning again</button></div></div>
+<div class="info" aria-live="polite"></div>
+<main><section></section><section></section><section></section><section></section><section></section><section></section><section></section><section></section><section style="height:100vh"></section></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(()=>{
+const T=THREE,M=T.MathUtils,$=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+gsap.registerPlugin(ScrollTrigger);
+let lenis,P=0,p=0;
+if(!calm&&window.Lenis){lenis=new Lenis({lerp:.08});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+ScrollTrigger.create({start:0,end:'max',onUpdate:s=>P=s.progress});
+const max=()=>document.documentElement.scrollHeight-innerHeight;
+const go=(k,d=2)=>lenis?lenis.scrollTo(max()*k/8,{duration:d,easing:x=>x<.5?4*x*x*x:1-Math.pow(2-2*x,3)/2}):scrollTo(0,max()*k/8);
+$$('h1,h2').forEach(h=>h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w"><span style="transition-delay:${i*70}ms">${w}</span></span>`).join(' '));
+const panels=$$('.panel'),dots=panels.map((_,k)=>{const b=document.createElement('button');b.ariaLabel='Chapter '+(k+1);b.onclick=()=>go(k);$('nav').appendChild(b);return b});
 
-      <header class="topbar">
-        <a class="brand" href="#top" aria-label="Field Study home">
-          <span class="brand-mark"></span>
-          <span>FIELD / SYSTEMS</span>
-        </a>
-        <div class="top-center">A study in spatial continuity</div>
-        <div class="top-right">
-          <span class="live-indicator">REALTIME / WEBGL</span>
-          <button class="parallax-toggle" id="parallaxToggle" type="button" aria-pressed="true">PARALLAX&nbsp; ON</button>
-        </div>
-      </header>
+const R=new T.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;
+document.body.insertBefore(R.domElement,$('header'));
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,100);cam.position.z=10;
+const studio=new T.Scene();[[0xffffff,0,6,2,8,2],[0xffd9a0,-7,0,1,2,8],[0x8899ff,7,1,-2,2,8],[0xffffff,2,1,8,3,3]].forEach(([c,x,y,z,w,h])=>{const q=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:c,side:2}));q.position.set(x,y,z);q.lookAt(0,0,0);studio.add(q)});
+scene.environment=new T.PMREMGenerator(R).fromScene(studio,.04).texture;
+const light=(c,i,x,y,z)=>{const l=new T.DirectionalLight(c,i);l.position.set(x,y,z);scene.add(l);return l};
+scene.add(new T.HemisphereLight(0xffffff,0x222233,.55));light(0xffffff,.8,-3,4,6);
+const rimA=light(0xffffff,1.2,5,1,-1),rimB=light(0xffffff,.6,-5,-2,1);
 
-      <div class="stage-number">FIELD NOTE <span>01</span> — 03</div>
+const mat=(c,r=.4,m=0)=>new T.MeshPhysicalMaterial({color:new T.Color(c).convertSRGBToLinear(),roughness:r,metalness:m,clearcoat:.6,clearcoatRoughness:.2});
+const skin=mat('#e9e1d2',.3,.1),chrome=mat('#cfd2d6',.2,.85),black=mat('#141318',.35),green=mat('#1f6b52',.5),copper=mat('#c07a3c',.3,.8),leather=mat('#6b3421',.7);
+const seam=new T.MeshBasicMaterial({color:0xffc53d,transparent:true,opacity:0});
+const radio=new T.Group();scene.add(radio);
+const parts=[];
+const group=(name,home,out,delay,spin=0)=>{const g=new T.Group();g.position.set(...home);radio.add(g);parts.push({g,h:g.position.clone(),d:new T.Vector3(...out),delay,spin});g.userData.name=name;return g};
+const add=(geo,m,par,x=0,y=0,z=0)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);par.add(o);return o};
+const box=(w,h,d,m,par,x,y,z)=>add(new T.BoxGeometry(w,h,d),m,par,x,y,z);
+const cyl=(r,d,m,par,x,y,z,n=40)=>{const o=add(new T.CylinderGeometry(r,r,d,n),m,par,x,y,z);o.rotation.x=Math.PI/2;return o};
+const tor=(r,t,m,par,x,y,z)=>add(new T.TorusGeometry(r,t,12,64),m,par,x,y,z);
+const round=(w,h,r,path=new T.Shape())=>{const x=w/2,y=h/2;path.moveTo(-x+r,-y);path.lineTo(x-r,-y);path.quadraticCurveTo(x,-y,x,-y+r);path.lineTo(x,y-r);path.quadraticCurveTo(x,y,x-r,y);path.lineTo(-x+r,y);path.quadraticCurveTo(-x,y,-x,y-r);path.lineTo(-x,-y+r);path.quadraticCurveTo(-x,-y,-x+r,-y);return path};
+const slab=(w,h,r,d,hole,bev=.05)=>{const s=round(w,h,r);if(hole)s.holes.push(round(w-hole,h-hole,r*.8,new T.Path()));return new T.ExtrudeGeometry(s,{depth:d,bevelThickness:bev,bevelSize:bev,bevelSegments:4,curveSegments:12})};
 
-      <div class="left-rail" id="leftRail">
-        <div class="eyebrow" id="eyebrow">INTERACTIVE STUDY / 001</div>
-        <h1 id="headline">
-          <span class="line"><span>Geometry</span></span>
-          <span class="line"><span>in motion.</span></span>
-        </h1>
-        <p class="intro-copy" id="introCopy">A machined threshold suspended in a responsive field. Move through its structure; let the architecture change with you.</p>
-        <div class="chapter-index"><span class="number" id="chapterNum">01</span><span class="rule"></span><span id="chapterTitle">THE THRESHOLD</span></div>
-      </div>
+const shell=group('Case, moulded resin',[0,0,0],[0,0,-1.7],.15);
+add(slab(3.92,2.32,.35,.85,.3),skin,shell,0,0,-.5);add(slab(3.92,2.32,.35,.08),skin,shell,0,0,-.6);
+[-1.4,1.4].forEach(x=>cyl(.14,.16,black,shell,x,-1.27,0).rotation.x=0);
+const strap=add(new T.TorusGeometry(1.5,.07,10,48,Math.PI),leather,shell,0,1.2,-.3);strap.scale.y=.4;
 
-      <div class="right-rail" aria-hidden="true">
-        <div class="hud">SYSTEM / 01<strong>ORBITAL GATE</strong></div>
-        <div class="hud">GEOMETRY<strong>HARD SURFACE</strong></div>
-        <div class="hud">INPUT<strong>POINTER + SCROLL</strong></div>
-        <div class="hud">RENDER<strong>REAL-TIME SHADER</strong></div>
-      </div>
+const G=[[],[],[],[]];
+for(let j=0;j<4;j++)for(let i=0;i<6;i++){const inner=i%5&&j%3,corner=!(i%5)&&!(j%3);G[j][i]=new T.Vector2((-1.95+i*.78+(inner?Math.sin(i*7+j*3)*.2:0))*(corner?.94:1),(-1.15+j*.767+(inner?Math.cos(i*5+j*11)*.2:0))*(corner?.9:1))}
+const shard=t=>{const c=t.reduce((a,v)=>a.add(v),new T.Vector2()).divideScalar(3),l=t.map(v=>v.clone().sub(c));
+ const g=group('Front face, broken shard',[c.x,c.y,.4],[c.x*.42,c.y*.5,.55+.12*c.length()],M.clamp((2.2-Math.hypot(c.x-1.9,c.y+1.1)*.5)*-.12+.25,0,.4),.45);
+ add(new T.ExtrudeGeometry(new T.Shape(l),{depth:.16,bevelEnabled:false}),skin,g);
+ l.forEach((a,k)=>{const b=l[(k+1)%3];box(a.distanceTo(b),.02,.012,seam,g,(a.x+b.x)/2,(a.y+b.y)/2,.166).rotation.z=Math.atan2(b.y-a.y,b.x-a.x)})};
+for(let j=0;j<3;j++)for(let i=0;i<5;i++){const a=G[j][i],b=G[j][i+1],c=G[j+1][i+1],d=G[j+1][i];((i+j)%2?[[a,b,d],[b,c,d]]:[[a,b,c],[a,c,d]]).forEach(shard)}
 
-      <div class="vertical-marker" id="verticalMarker" aria-hidden="true"></div>
-      <div class="bottom-left"><strong>OBJECT 001</strong><br>Machined volume / variable state</div>
-      <div class="side-note">The environment is responding to your position</div>
-      <div class="bottom-right"><span>SCROLL TO TRAVERSE</span><span class="scroll-track"></span><span>↓</span></div>
-    </section>
-    <div class="scroll-spacer" aria-hidden="true"></div>
-  </main>
+const trim=group('Chrome trim',[0,0,.57],[0,0,1.9],.1);add(slab(3.94,2.34,.36,.03,.12,.025),chrome,trim);
+[[-1.75,.95],[1.75,.95],[-1.75,-.95],[1.75,-.95]].forEach(([x,y])=>{const g=group('Brass screw',[x,y,.62],[x*.2,y*.25,2.5],0,6);cyl(.07,.08,copper,g,0,0,0,20);box(.1,.018,.02,black,g,0,0,.045)});
+const pcb=group('Circuit board',[0,0,-.2],[0,0,-.3],.3);
+box(3.2,1.8,.06,green,pcb,0,0,0);
+[[-.9,.4],[.2,-.4],[1,.3]].forEach(([x,y])=>{box(.45,.3,.1,black,pcb,x,y,.08);for(let k=-2;k<3;k++)box(.03,.42,.03,chrome,pcb,x+k*.09,y,.05)});
+for(let k=0;k<14;k++)cyl(.07,.2,k%2?chrome:copper,pcb,-1.4+k*.21,k%3*.12-.75,.13,16);
+for(let k=0;k<6;k++)tor(.2,.025,copper,pcb,1.2,-.35,.06+k*.04);
+const spk=group('Speaker, 8 ohm',[-.95,-.05,.16],[-.35,0,.55],.2);
+const cone=add(new T.CylinderGeometry(.6,.2,.2,48,1,true),black.clone(),spk);cone.material.side=2;cone.rotation.x=Math.PI/2;
+add(new T.SphereGeometry(.2,24,16),chrome,spk);tor(.62,.05,chrome,spk,0,0,.1);
+const gr=group('Speaker grille',[-.95,-.05,.62],[-.55,0,2.2],.05);
+tor(.72,.055,chrome,gr,0,0,0);
+for(let y=-6;y<7;y++)box(2*Math.sqrt(.5-(y*.1)**2),.035,.035,chrome,gr,0,y*.1,0);
+const dial=group('Tuning dial',[.95,-.3,.7],[.5,-.2,1.9],.1,1);
+const knob=new T.Group();dial.add(knob);
+cyl(.45,.24,black,knob,0,0,0);cyl(.32,.27,chrome,knob,0,0,0);
+for(let k=0;k<32;k++){const a=k*Math.PI/16;box(.04,.07,.24,chrome,knob,Math.cos(a)*.45,Math.sin(a)*.45,0).rotation.z=a-Math.PI/2}
+box(.04,.2,.02,black,knob,0,.18,.14);
+const win=group('Station window',[.95,.62,.62],[.45,.3,1.5],.15);
+add(slab(1.5,.42,.08,.04,0,.02),black,win);for(let k=0;k<15;k++)box(.012,k%7?.09:.18,.01,chrome,win,-.63+k*.09,0,.07);
+const needle=box(.025,.34,.02,new T.MeshBasicMaterial({color:0xff3d2e}),win,0,0,.085);
+const ant=group('Telescopic antenna',[0,1.45,-.1],[0,.75,0],.25);
+[[.075,1,-.75],[.055,.9,.15],[.035,.8,.95]].forEach(([r,l,x])=>cyl(r,l,chrome,ant,x,0,0,16).rotation.set(0,0,Math.PI/2));
+add(new T.SphereGeometry(.09,16,12),chrome,ant,1.38,0,0);box(.14,.24,.14,chrome,ant,-1.25,-.1,0);
 
-  <script>
-    (() => {
-      const canvas = document.getElementById('webgl');
-      const particleCanvas = document.getElementById('particleField');
-      const stage = document.getElementById('stage');
-      const headline = document.getElementById('headline');
-      const eyebrow = document.getElementById('eyebrow');
-      const introCopy = document.getElementById('introCopy');
-      const chapterNum = document.getElementById('chapterNum');
-      const chapterTitle = document.getElementById('chapterTitle');
-      const verticalMarker = document.getElementById('verticalMarker');
-      const toggle = document.getElementById('parallaxToggle');
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const n=700,dg=new T.BufferGeometry();dg.setAttribute('position',new T.BufferAttribute(new Float32Array(n*3).map((_,i)=>(Math.random()-.5)*(i%3?12:22)),3));
+const dm=new T.PointsMaterial({size:.025,transparent:true,opacity:.45});const dust=new T.Points(dg,dm);scene.add(dust);
 
-      const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'high-performance' });
-      if (!gl) {
-        document.getElementById('introCopy').textContent = 'This experience requires WebGL 2. Please open it in a modern browser with hardware acceleration enabled.';
-        return;
-      }
+const N=3500,cg=new T.BufferGeometry(),cp=new Float32Array(N*3);cg.setAttribute('position',new T.BufferAttribute(cp,3));
+const cm=new T.PointsMaterial({size:.05,transparent:true,blending:T.AdditiveBlending,depthWrite:false}),cloud=new T.Points(cg,cm);cloud.frustumCulled=false;scene.add(cloud);
+const cv=document.createElement('canvas');cv.width=cv.height=128;const cx=cv.getContext('2d');cx.font='900 112px serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('継',64,68);
+const px=cx.getImageData(0,0,128,128).data,glyph=[];for(let y=0;y<128;y++)for(let x=0;x<128;x++)if(px[(y*128+x)*4+3]>128)glyph.push([(x-64)/28,(64-y)/28]);
+const swarm=new T.Group();scene.add(swarm);
+const geos=[new T.SphereGeometry(.26,32,24),new T.TorusGeometry(.22,.1,16,32),new T.CylinderGeometry(.14,.14,.55,32)],skins=[mat('#e8b04b',.15,1),mat('#c8102e',.2),mat('#f4efe6',.2),mat('#2436c9',.2),mat('#101014',.1,.4)];
+const balls=Array.from({length:80},(_,k)=>{const m=new T.Mesh(geos[k%3],skins[k%5]);m.position.set((Math.random()-.5)*9,(Math.random()-.5)*7,(Math.random()-.5)*4);m.userData={v:new T.Vector3(),name:'A tune he hummed'};swarm.add(m);return m});
+const kin=Array.from({length:26},(_,k)=>{const m=new T.Mesh(new T.SphereGeometry(.11*(1-k/30),16,12),new T.MeshBasicMaterial({color:0xffc53d,transparent:true,opacity:1-k/30,depthTest:false}));cam.add(m);return m});
+const tmp=new T.Vector3(),aim=new T.Vector3();let my=0;
+addEventListener('pointermove',e=>my=e.clientY/innerHeight-.5);
+const track=v=>x=>{const i=Math.min(3,Math.floor(x*4));return M.lerp(v[i],v[i+1],M.smoothstep(x*4-i,.1,.9))};
+const boom=track([0,.55,1,0,0]),ry=track([-.3,.45,-.75,.25,6.03]),rx=track([.05,.25,.15,0,.05]),glow=track([0,0,0,1,1]),power=track([1,0,0,.3,1]),side=track([1,-1,1,-1,1]);
+const cols=['#e9e1d2','#c8102e','#2436c9','#17161c','#e8481c'].map(c=>new T.Color(c).convertSRGBToLinear()),acc=['#e8b04b','#ff3d2e','#6676ff','#ffc53d','#ff6a3d','#39e6c8','#ff4fa3','#ffc53d','#e8b04b'];
+let W,H,wide,act=-1,drag=0,spin=0,down,last,mx=0;
+const resize=()=>{R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();H=20*Math.tan(M.degToRad(17.5));W=H*cam.aspect;wide=innerWidth>760};
+addEventListener('resize',resize);resize();
+addEventListener('pointerdown',e=>{if(!e.target.closest('button')){down=[e.clientX,e.clientY];last=e.clientX}});
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;if(down){drag+=(e.clientX-last)*.01;last=e.clientX}});
+addEventListener('pointercancel',()=>down=null);
+const ray=new T.Raycaster();let timer;
+addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){
+ ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},cam);
+ const hit=ray.intersectObject(radio,true)[0];let o=hit&&hit.object;while(o&&!o.userData.name)o=o.parent;
+ if(o)chime(76);$('.info').textContent=o?o.userData.name:'';clearTimeout(timer);timer=setTimeout(()=>$('.info').textContent='',2500)}down=null});
+$$('[data-c]').forEach(b=>b.onclick=()=>{seam.color.set('#'+b.dataset.c);chime(88);$$('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+let auto=false,wait;const stop=()=>{auto=false;clearTimeout(wait);$('.auto').setAttribute('aria-pressed',false)};
+const step=()=>{const k=Math.round(P*8)+1;if(!auto||k>8)return stop();go(k,3.6);wait=setTimeout(step,7200)};
+$('.auto').onclick=()=>{if(auto)return stop();auto=true;$('.auto').setAttribute('aria-pressed',true);step()};
+addEventListener('wheel',stop);addEventListener('touchstart',e=>{if(!e.target.closest('button'))stop()});
+$('.again').onclick=()=>go(0,3);
+let ac,on=false,bus,lp,wet,noise,beat=0,next=0,speed=0;
+const hz=n=>440*Math.pow(2,(n-69)/12);
+// bpm, chord, filter, pad, melody every n steps, drums
+const score=[[76,[57,61,64,68],1800,.035,2,0],[52,[50,53,56,62],500,.05,8,0],[66,[52,55,59,62],900,.04,4,1],[72,[53,57,60,64],2200,.045,2,0],[84,[57,61,64,69],3600,.05,2,1],[96,[54,57,61,64],4200,.035,1,1],[116,[50,57,62,66],5200,.03,1,2],[60,[45,52,57,64],1400,.06,8,0],[88,[57,61,64,69],6000,.055,1,2]];
+const song=[12,16,19,23,21,19,16,14,12,14,16,19,16,14,12,7];
+const env=(node,t,v,a,d,dest)=>{const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d);node.connect(g);g.connect(dest);node.start(t);node.stop(t+a+d+.05)};
+const tone=(f,type,t,v,a,d,dest=lp,det=0)=>{const o=ac.createOscillator();o.type=type;o.frequency.value=f;o.detune.value=det;env(o,t,v,a,d,dest)};
+const hiss=(t,v,d,f0,f1)=>{const src=ac.createBufferSource(),q=ac.createBiquadFilter();src.buffer=noise;q.type='bandpass';q.frequency.setValueAtTime(f0,t);q.frequency.exponentialRampToValueAtTime(f1,t+d);q.connect(bus);q.connect(wet);env(src,t,v,d*.2,d*.8,q)};
+const thump=(t,v,f=120)=>{const o=ac.createOscillator();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(38,t+.25);env(o,t,v,.005,.35,bus)};
+const chime=n=>{if(on){const t=ac.currentTime;tone(hz(n),'sine',t,.14,.005,1.6,wet);tone(hz(n+12),'sine',t,.06,.005,1,bus)}};
+const sfx=k=>{if(!on)return;const t=ac.currentTime;if(k===1){thump(t,.7,220);hiss(t,.3,1.2,4000,200)}else hiss(t,.09,1.1,300,5000)};
+const build=()=>{ac=new(window.AudioContext||window.webkitAudioContext)();
+ bus=ac.createGain();const comp=ac.createDynamicsCompressor();bus.connect(comp);comp.connect(ac.destination);
+ noise=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate);noise.getChannelData(0).forEach((_,k,a)=>a[k]=Math.random()*2-1);
+ const ir=ac.createBuffer(2,ac.sampleRate*3,ac.sampleRate);for(let c=0;c<2;c++)ir.getChannelData(c).forEach((_,k,a)=>a[k]=(Math.random()*2-1)*Math.pow(1-k/a.length,3));
+ const verb=ac.createConvolver();verb.buffer=ir;wet=ac.createGain();wet.connect(verb);const out=ac.createGain();out.gain.value=.5;verb.connect(out);out.connect(bus);
+ lp=ac.createBiquadFilter();lp.type='lowpass';lp.connect(bus);lp.connect(wet);next=ac.currentTime+.05};
+setInterval(()=>{if(!on)return;if(next<ac.currentTime)next=ac.currentTime+.05;
+ const k=Math.round(p*8),[bpm,ch,cut,pad,every,drum]=score[k],len=15/bpm;
+ lp.frequency.setTargetAtTime(Math.min(12000,cut*(1+speed*60)),ac.currentTime,.2);
+ while(next<ac.currentTime+.12){const t=next,n=beat%16;
+  if(!n)ch.forEach(m=>[-9,9].forEach(d=>tone(hz(m),'sawtooth',t,pad*.5,len*5,len*12,lp,d)));
+  if(n%8===0)tone(hz(ch[0]-24),'sine',t,.2,.02,len*6,bus);
+  if(n%every===0){const m=ch[0]+song[(beat/every|0)%16]+(k===5?12:0);const broken=k===1?Math.random()*90-45:0;
+   tone(hz(m),'triangle',t,.11,.005,len*4,lp,broken);tone(hz(m+12),'sine',t,.035,.005,len*7,wet,broken)}
+  if(drum&&n%(drum>1?4:8)===0)thump(t,.3);
+  if(drum>1&&n%4===2)hiss(t,.07,.08,8000,9000);
+  if(k===2&&n%4===0)hiss(t,.05,.04,2500,2500);
+  beat++;next+=len}},25);
+$('.snd').onclick=e=>{if(!ac)build();on=!on;on?ac.resume():ac.suspend();e.target.textContent=on?'Music on':'Play music';e.target.setAttribute('aria-pressed',on);if(on)chime(81)};
+document.addEventListener('visibilitychange',()=>{if(ac&&on)document.hidden?ac.suspend():ac.resume()});
 
-      const vertexSource = `#version 300 es
-        in vec2 a_position;
-        void main() {
-          gl_Position = vec4(a_position, 0.0, 1.0);
-        }
-      `;
+// camera per chapter: orbit, height, distance, roll
+const shots=[[0,0,9.2,0],[.55,.4,10.6,-.09],[-.65,.25,10.8,.06],[.3,-.3,8.8,0],[-.15,.08,9.8,0],[.8,.35,11,.07],[-.75,-.25,9,-.06],[0,0,9.2,0],[.2,.1,9.4,0]];
+const shot=(c,j)=>{const i=Math.min(7,Math.floor(c));return M.lerp(shots[i][j],shots[i+1][j],M.smootherstep(c-i,.12,.88))};
+scene.add(cam);let intro=calm?0:1,ox=0,oy=0;
 
-      const fragmentSource = `#version 300 es
-        precision highp float;
-        out vec4 outColor;
-        uniform vec2 uResolution;
-        uniform float uTime;
-        uniform vec2 uPointer;
-        uniform float uProgress;
-
-        const float MAX_DIST = 30.0;
-        const int MAX_STEPS = 92;
-
-        mat2 rot2(float a) { float c = cos(a), s = sin(a); return mat2(c,-s,s,c); }
-
-        float sdRoundBox(vec3 p, vec3 b, float r) {
-          vec3 q = abs(p) - b;
-          return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0) - r;
-        }
-
-        float sdBox(vec3 p, vec3 b) {
-          vec3 q = abs(p) - b;
-          return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0);
-        }
-
-        float sdTorusZ(vec3 p, vec2 t) {
-          vec2 q = vec2(length(p.xy) - t.x, p.z);
-          return length(q) - t.y;
-        }
-
-        float sdOctahedron(vec3 p, float s) {
-          p = abs(p);
-          float m = p.x + p.y + p.z - s;
-          vec3 q;
-          if (3.0 * p.x < m) q = p.xyz;
-          else if (3.0 * p.y < m) q = p.yzx;
-          else if (3.0 * p.z < m) q = p.zxy;
-          else return m * 0.57735027;
-          float k = clamp(0.5 * (q.z - q.y + s), 0.0, s);
-          return length(vec3(q.x, q.y - s + k, q.z - k));
-        }
-
-        vec2 opU(vec2 a, vec2 b) { return a.x < b.x ? a : b; }
-
-        vec2 mapScene(vec3 p) {
-          vec2 result = vec2(1000.0, 0.0);
-          vec3 q = p;
-          q.xz = rot2(0.16 * sin(uTime * 0.13) + uProgress * 0.56) * q.xz;
-
-          float leftBar = sdRoundBox(q - vec3(-1.47, 0.0, 0.0), vec3(0.115, 1.58, 0.16), 0.045);
-          float rightBar = sdRoundBox(q - vec3(1.47, 0.0, 0.0), vec3(0.115, 1.58, 0.16), 0.045);
-          float topBar = sdRoundBox(q - vec3(0.0, 1.47, 0.0), vec3(1.58, 0.115, 0.16), 0.045);
-          float bottomBar = sdRoundBox(q - vec3(0.0, -1.47, 0.0), vec3(1.58, 0.115, 0.16), 0.045);
-          float squareFrame = min(min(leftBar, rightBar), min(topBar, bottomBar));
-          float circularFrame = sdTorusZ(q - vec3(0.0, 0.0, 0.0), vec2(1.55, 0.12));
-          float frameMorph = smoothstep(0.26, 0.78, uProgress);
-          float frameShape = mix(squareFrame, circularFrame, frameMorph);
-          result = opU(result, vec2(frameShape, 2.0));
-
-          // Machined corner nodes and recessed inner rails.
-          for (int i = 0; i < 4; i++) {
-            float sx = (i == 0 || i == 2) ? -1.47 : 1.47;
-            float sy = (i < 2) ? -1.47 : 1.47;
-            vec3 node = q - vec3(sx, sy, 0.0);
-            float nodeD = sdRoundBox(node, vec3(0.19, 0.19, 0.205), 0.025);
-            result = opU(result, vec2(nodeD, 3.0));
-          }
-
-          float innerRail = sdTorusZ(q - vec3(0.0, 0.0, 0.015), vec2(1.08, 0.027));
-          result = opU(result, vec2(innerRail, 4.0));
-
-          // Faceted centrepiece: clipped octahedron with a machined cubic shoulder.
-          vec3 core = p - vec3(0.0, 0.0, 0.22);
-          core.xz = rot2(uTime * 0.19 + uProgress * 1.18) * core.xz;
-          core.xy = rot2(0.15 * sin(uTime * 0.31) + uPointer.x * 0.11) * core.xy;
-          float faceted = sdOctahedron(core, 0.94);
-          float shoulder = sdRoundBox(core, vec3(0.55, 0.55, 0.55), 0.07);
-          float coreShape = max(faceted, shoulder);
-          result = opU(result, vec2(coreShape, 1.0));
-
-          // A narrow luminous seam cuts through the centre, not a floating decoration.
-          float seam = sdRoundBox(core - vec3(0.0, 0.0, 0.49), vec3(0.34, 0.014, 0.014), 0.009);
-          result = opU(result, vec2(seam, 5.0));
-
-          // Two offset calibration blocks make the assembly read as built hardware.
-          vec3 blockA = p - vec3(-2.08, 0.64, -0.12);
-          blockA.xy = rot2(0.24 + uProgress * 0.35) * blockA.xy;
-          float blockD = sdRoundBox(blockA, vec3(0.20, 0.28, 0.23), 0.035);
-          result = opU(result, vec2(blockD, 3.0));
-
-          vec3 blockB = p - vec3(2.08, -0.66, -0.18);
-          blockB.xy = rot2(-0.28 - uProgress * 0.25) * blockB.xy;
-          float blockE = sdRoundBox(blockB, vec3(0.18, 0.24, 0.20), 0.03);
-          result = opU(result, vec2(blockE, 3.0));
-
-          // Fine retaining pins sit just behind the front plane.
-          float pin1 = sdRoundBox(q - vec3(-0.92, 0.0, -0.19), vec3(0.035, 0.21, 0.035), 0.012);
-          float pin2 = sdRoundBox(q - vec3(0.92, 0.0, -0.19), vec3(0.035, 0.21, 0.035), 0.012);
-          result = opU(result, vec2(min(pin1, pin2), 3.0));
-
-          float floorD = p.y + 1.95;
-          result = opU(result, vec2(floorD, 6.0));
-          return result;
-        }
-
-        vec3 calcNormal(vec3 p) {
-          vec2 e = vec2(0.0015, 0.0);
-          return normalize(vec3(
-            mapScene(p + e.xyy).x - mapScene(p - e.xyy).x,
-            mapScene(p + e.yxy).x - mapScene(p - e.yxy).x,
-            mapScene(p + e.yyx).x - mapScene(p - e.yyx).x
-          ));
-        }
-
-        float calcAO(vec3 p, vec3 n) {
-          float occ = 0.0;
-          float weight = 1.0;
-          for (int i = 1; i <= 5; i++) {
-            float h = 0.045 * float(i);
-            float d = mapScene(p + n * h).x;
-            occ += (h - d) * weight;
-            weight *= 0.72;
-          }
-          return clamp(1.0 - 2.0 * occ, 0.35, 1.0);
-        }
-
-        float softShadow(vec3 ro, vec3 rd, float mint, float maxt) {
-          float res = 1.0;
-          float t = mint;
-          for (int i = 0; i < 34; i++) {
-            float h = mapScene(ro + rd * t).x;
-            res = min(res, 10.0 * h / t);
-            t += clamp(h, 0.025, 0.22);
-            if (h < 0.001 || t > maxt) break;
-          }
-          return clamp(res, 0.0, 1.0);
-        }
-
-        vec3 materialColor(float id, vec3 p) {
-          if (id < 1.5) return vec3(0.58, 0.68, 0.72);
-          if (id < 2.5) return vec3(0.18, 0.25, 0.29);
-          if (id < 3.5) return vec3(0.30, 0.39, 0.43);
-          if (id < 4.5) return vec3(0.055, 0.11, 0.14);
-          if (id < 5.5) return vec3(0.31, 0.82, 0.93);
-          return vec3(0.045, 0.075, 0.085);
-        }
-
-        vec3 shade(vec3 p, vec3 rd, vec2 hit) {
-          vec3 n = calcNormal(p);
-          vec3 lightA = normalize(vec3(-0.55, 0.82, 0.75));
-          vec3 lightB = normalize(vec3(0.78, 0.18, 0.48));
-          vec3 viewDir = -rd;
-          vec3 base = materialColor(hit.y, p);
-          float ao = calcAO(p, n);
-          float diffA = max(dot(n, lightA), 0.0);
-          float diffB = max(dot(n, lightB), 0.0);
-          float shadow = softShadow(p + n * 0.012, lightA, 0.03, 6.0);
-          vec3 halfA = normalize(lightA + viewDir);
-          float spec = pow(max(dot(n, halfA), 0.0), hit.y < 1.5 ? 84.0 : 42.0);
-          float fres = pow(1.0 - max(dot(n, viewDir), 0.0), 4.0);
-          vec3 col = base * (0.105 + diffA * 0.88 * shadow + diffB * 0.22) * ao;
-          col += spec * vec3(0.56, 0.73, 0.79) * (hit.y < 1.5 ? 1.35 : 0.65);
-          col += fres * vec3(0.14, 0.39, 0.48) * 0.48;
-
-          if (hit.y > 4.5 && hit.y < 5.5) col += vec3(0.12, 0.66, 0.82) * 2.2;
-
-          if (hit.y > 5.5) {
-            vec2 gridUV = p.xz * 1.18;
-            vec2 grid = abs(fract(gridUV - 0.5) - 0.5) / max(fwidth(gridUV), vec2(0.0001));
-            float line = 1.0 - min(min(grid.x, grid.y), 1.0);
-            float radial = exp(-length(p.xz) * 0.42);
-            col = vec3(0.018, 0.035, 0.043) + line * vec3(0.027, 0.075, 0.085);
-            col += radial * vec3(0.018, 0.07, 0.09);
-            col *= 0.7 + 0.3 * ao;
-          }
-
-          return col;
-        }
-
-        void main() {
-          vec2 uv = (2.0 * gl_FragCoord.xy - uResolution.xy) / uResolution.y;
-          float p = clamp(uProgress, 0.0, 1.0);
-          vec3 ro = vec3(mix(-0.12, 0.78, smoothstep(0.08, 0.92, p)), 0.10 + sin(p * 3.14159) * 0.34, 7.45 - p * 1.15);
-          ro.x += uPointer.x * 0.34;
-          ro.y += uPointer.y * 0.24;
-          vec3 target = vec3(0.0, -0.02 + p * 0.08, 0.0);
-          vec3 forward = normalize(target - ro);
-          vec3 right = normalize(cross(forward, vec3(0.0, 1.0, 0.0)));
-          vec3 up = normalize(cross(right, forward));
-          vec3 rd = normalize(forward + uv.x * right * 1.28 + uv.y * up * 1.28);
-
-          float t = 0.0;
-          vec2 hit = vec2(-1.0, 0.0);
-          for (int i = 0; i < MAX_STEPS; i++) {
-            vec3 pos = ro + rd * t;
-            vec2 h = mapScene(pos);
-            if (h.x < 0.0014) { hit = vec2(t, h.y); break; }
-            t += h.x * 0.82;
-            if (t > MAX_DIST) break;
-          }
-
-          if (hit.x < 0.0) {
-            outColor = vec4(0.0);
-            return;
-          }
-
-          vec3 pos = ro + rd * hit.x;
-          vec3 col = shade(pos, rd, vec2(hit.x, hit.y));
-          float fog = 1.0 - exp(-hit.x * 0.055);
-          vec3 fogCol = vec3(0.012, 0.022, 0.029);
-          col = mix(col, fogCol, fog * 0.7);
-          col = col / (1.0 + col * 0.42);
-          col = pow(col, vec3(0.92));
-          outColor = vec4(col, 1.0);
-        }
-      `;
-
-      function compileShader(type, source) {
-        const shader = gl.createShader(type);
-        gl.shaderSource(shader, source);
-        gl.compileShader(shader);
-        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-          const message = gl.getShaderInfoLog(shader);
-          gl.deleteShader(shader);
-          throw new Error(message || 'Shader compilation failed');
-        }
-        return shader;
-      }
-
-      function createProgram(vertex, fragment) {
-        const program = gl.createProgram();
-        gl.attachShader(program, compileShader(gl.VERTEX_SHADER, vertex));
-        gl.attachShader(program, compileShader(gl.FRAGMENT_SHADER, fragment));
-        gl.linkProgram(program);
-        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) || 'Program link failed');
-        return program;
-      }
-
-      let program;
-      try {
-        program = createProgram(vertexSource, fragmentSource);
-      } catch (error) {
-        console.error(error);
-        introCopy.textContent = 'The WebGL shader could not initialise on this device. Check the browser console for the compilation detail.';
-        return;
-      }
-
-      const positions = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, positions);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
-      const positionLocation = gl.getAttribLocation(program, 'a_position');
-      gl.enableVertexAttribArray(positionLocation);
-      gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
-      const uniforms = {
-        resolution: gl.getUniformLocation(program, 'uResolution'),
-        time: gl.getUniformLocation(program, 'uTime'),
-        pointer: gl.getUniformLocation(program, 'uPointer'),
-        progress: gl.getUniformLocation(program, 'uProgress')
-      };
-      gl.useProgram(program);
-      gl.enable(gl.BLEND);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-
-      let width = 1, height = 1, dpr = 1;
-      let pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-      let rawProgress = 0, smoothProgress = 0;
-      let parallaxEnabled = true;
-      let lastTime = 0;
-
-      function resize() {
-        const rect = stage.getBoundingClientRect();
-        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        width = Math.max(1, Math.floor(rect.width * dpr));
-        height = Math.max(1, Math.floor(rect.height * dpr));
-        canvas.width = width;
-        canvas.height = height;
-        canvas.style.width = rect.width + 'px';
-        canvas.style.height = rect.height + 'px';
-        particleCanvas.width = width;
-        particleCanvas.height = height;
-        particleCanvas.style.width = rect.width + 'px';
-        particleCanvas.style.height = rect.height + 'px';
-        gl.viewport(0, 0, width, height);
-        gl.uniform2f(uniforms.resolution, width, height);
-        resizeParticles(rect.width, rect.height, dpr);
-      }
-
-      window.addEventListener('resize', resize, { passive: true });
-
-      stage.addEventListener('pointermove', event => {
-        const rect = stage.getBoundingClientRect();
-        pointer.tx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-        pointer.ty = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
-      }, { passive: true });
-
-      stage.addEventListener('pointerleave', () => { pointer.tx = 0; pointer.ty = 0; }, { passive: true });
-
-      toggle.addEventListener('click', () => {
-        parallaxEnabled = !parallaxEnabled;
-        toggle.setAttribute('aria-pressed', String(parallaxEnabled));
-        toggle.innerHTML = parallaxEnabled ? 'PARALLAX&nbsp; ON' : 'PARALLAX&nbsp; OFF';
-        toggle.style.color = parallaxEnabled ? '#c8d1d5' : '#78858c';
-      });
-
-      const chapters = [
-        {
-          eyebrow: 'INTERACTIVE STUDY / 001',
-          lines: ['Geometry', 'in motion.'],
-          copy: 'A machined threshold suspended in a responsive field. Move through its structure; let the architecture change with you.',
-          num: '01', title: 'THE THRESHOLD'
-        },
-        {
-          eyebrow: 'STRUCTURAL STUDY / 002',
-          lines: ['A volume', 'reconfigured.'],
-          copy: 'The frame softens into an orbit. The camera leaves its frontal axis while the core keeps its own measured rotation.',
-          num: '02', title: 'THE ORBIT'
-        },
-        {
-          eyebrow: 'SPATIAL STUDY / 003',
-          lines: ['Space', 'responds.'],
-          copy: 'The assembly is no longer a fixed object. Perspective, parallax and field forces turn the visitor into part of the system.',
-          num: '03', title: 'THE FIELD'
-        }
-      ];
-      let activeChapter = 0;
-
-      function setChapter(index) {
-        if (index === activeChapter) return;
-        activeChapter = index;
-        const item = chapters[index];
-        eyebrow.textContent = item.eyebrow;
-        headline.innerHTML = item.lines.map(line => `<span class="line"><span>${line}</span></span>`).join('');
-        introCopy.textContent = item.copy;
-        chapterNum.textContent = item.num;
-        chapterTitle.textContent = item.title;
-        headline.querySelectorAll('.line span').forEach((line, i) => {
-          line.style.transform = 'translateY(112%)';
-          line.style.opacity = '0';
-          requestAnimationFrame(() => requestAnimationFrame(() => {
-            line.style.transform = 'translateY(0)';
-            line.style.opacity = '1';
-          }));
-        });
-      }
-
-      function updateScroll() {
-        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        rawProgress = Math.min(1, Math.max(0, window.scrollY / max));
-        const index = rawProgress < 0.34 ? 0 : rawProgress < 0.69 ? 1 : 2;
-        setChapter(index);
-        verticalMarker.style.setProperty('--progress', rawProgress.toFixed(3));
-      }
-      window.addEventListener('scroll', updateScroll, { passive: true });
-
-      // Low-density point field: each point has depth and a small cursor force.
-      const pctx = particleCanvas.getContext('2d');
-      let particles = [];
-      let particleWidth = 1, particleHeight = 1, particleDpr = 1;
-      function resizeParticles(w, h, scale) {
-        particleWidth = w;
-        particleHeight = h;
-        particleDpr = scale;
-        const count = Math.min(190, Math.max(90, Math.floor((w * h) / 7600)));
-        particles = Array.from({ length: count }, (_, i) => ({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          z: 0.25 + Math.random() * 0.9,
-          r: 0.35 + Math.random() * 0.8,
-          phase: Math.random() * Math.PI * 2,
-          vx: 0,
-          vy: 0
-        }));
-      }
-
-      function drawParticles(time) {
-        pctx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
-        pctx.save();
-        pctx.scale(particleDpr, particleDpr);
-        const mx = (pointer.x * 0.5 + 0.5) * particleWidth;
-        const my = (-pointer.y * 0.5 + 0.5) * particleHeight;
-        for (let i = 0; i < particles.length; i++) {
-          const part = particles[i];
-          const drift = reducedMotion ? 0 : 0.15 + part.z * 0.25;
-          part.x += Math.sin(time * 0.00018 + part.phase) * drift * 0.22 + part.vx;
-          part.y += Math.cos(time * 0.00014 + part.phase) * drift * 0.18 + part.vy;
-          part.vx *= 0.94;
-          part.vy *= 0.94;
-          if (parallaxEnabled) {
-            const dx = part.x - mx;
-            const dy = part.y - my;
-            const dist = Math.sqrt(dx * dx + dy * dy) + 0.001;
-            if (dist < 125) {
-              const force = (1 - dist / 125) * 0.16 * part.z;
-              part.vx += (dx / dist) * force;
-              part.vy += (dy / dist) * force;
-            }
-          }
-          if (part.x < -3) part.x = particleWidth + 3;
-          if (part.x > particleWidth + 3) part.x = -3;
-          if (part.y < -3) part.y = particleHeight + 3;
-          if (part.y > particleHeight + 3) part.y = -3;
-          const alpha = 0.16 + part.z * 0.28;
-          pctx.fillStyle = `rgba(159, 207, 220, ${alpha})`;
-          pctx.beginPath();
-          pctx.arc(part.x, part.y, part.r * part.z, 0, Math.PI * 2);
-          pctx.fill();
-        }
-        pctx.restore();
-      }
-
-      function render(time) {
-        const delta = Math.min(0.04, Math.max(0.001, (time - lastTime) / 1000 || 0.016));
-        lastTime = time;
-        pointer.x += (pointer.tx - pointer.x) * (1 - Math.pow(0.001, delta));
-        pointer.y += (pointer.ty - pointer.y) * (1 - Math.pow(0.001, delta));
-        if (!parallaxEnabled) {
-          pointer.x *= 0.90;
-          pointer.y *= 0.90;
-        }
-        smoothProgress += (rawProgress - smoothProgress) * (1 - Math.pow(0.0008, delta));
-        gl.clearColor(0, 0, 0, 0);
-        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-        gl.useProgram(program);
-        gl.uniform1f(uniforms.time, reducedMotion ? 0 : time * 0.001);
-        gl.uniform2f(uniforms.pointer, parallaxEnabled ? pointer.x : 0, parallaxEnabled ? pointer.y : 0);
-        gl.uniform1f(uniforms.progress, smoothProgress);
-        gl.drawArrays(gl.TRIANGLES, 0, 6);
-        drawParticles(time);
-        requestAnimationFrame(render);
-      }
-
-      resize();
-      updateScroll();
-      requestAnimationFrame(render);
-    })();
-  </script>
+gsap.ticker.add(time=>{
+ const vel=(P-p)*(calm?0:.1);p+=(P-p)*(calm?1:.07);speed+=(Math.abs(vel)-speed)*.1;intro*=.975;
+ const c=p*8,q4=Math.min(c,4)/4,S=M.smoothstep,vis=1-S(c,4.3,5)+S(c,7.3,8);
+ const e=boom(q4),t=calm?0:time,i=Math.min(3,Math.floor(q4*4)),f=S(q4*4-i,.1,.9),now=Math.round(c);
+ parts.forEach(({g,h,d,delay,spin},k)=>{const q=M.smoothstep(e,delay,delay+.6);g.position.copy(h).addScaledVector(d,q);g.position.x+=Math.sin(k*12.9)*q*.7;g.position.y+=Math.cos(k*7.3)*q*.6;g.position.z+=Math.sin(k*4.1)*q*.5;g.rotation.set(Math.sin(k*3)*q*spin*1.8+t*q*.2*Math.sin(k),Math.cos(k*2)*q*spin*1.8,spin>1?q*spin:Math.sin(k)*q*spin*.3)});
+ skin.color.copy(cols[i]).lerp(cols[i+1],f);seam.opacity=glow(q4);
+ knob.rotation.z=-p*18;needle.position.x=Math.sin(p*18)*.55+(power(q4)*Math.sin(t*3)*.02);
+ const fit=Math.min((wide?W*.48:W*.86)/(4.3*(1+.6*e)),(wide?H*.72:H*.4)/(3.2*(1+.4*e)));
+ radio.scale.setScalar(fit*vis*.9+1e-4);radio.visible=vis>.01;
+ radio.position.set(0,Math.sin(t*1.3)*.05,0);
+ const want=c<=4?(wide?side(q4)*W*.23:0):(wide?(now%2?-1:1)*W*.23:0);ox+=(want-ox)*(c<=4?1:.07);oy=wide?0:H*.19;
+ const az=shot(c,0)+(calm?0:mx*.18)+intro*2,el=shot(c,1)+(calm?0:my*.12),far=shot(c,2)+intro*9;
+ cam.position.set(Math.sin(az)*Math.cos(el)*far,Math.sin(el)*far,Math.cos(az)*Math.cos(el)*far);cam.lookAt(0,0,0);cam.rotateZ(shot(c,3));
+ cam.setViewOffset(innerWidth,innerHeight,-ox/W*innerWidth,oy/H*innerHeight,innerWidth,innerHeight);
+ spin+=(drag-spin)*.12;if(!down)drag*=.985;
+ radio.rotation.set(rx(q4),ry(q4)+spin+(calm?0:mx*.25)+(1-vis)*6,Math.sin(p*25)*.08);
+ const vx=wide?(now%2?-1:1)*W*.23:0,vy=wide?0:H*.19,sc=wide?1:.55;
+ cloud.scale.setScalar(sc);
+ const w=S(c,6.2,6.9);cm.opacity=S(c,4.3,5)*(1-S(c,7.3,7.9))*(1-.8*S(c,5.4,6)*(1-S(c,6.3,6.8)));cloud.visible=cm.opacity>.01;
+ if(cloud.visible){for(let k=0;k<N;k++){const u=k/N*Math.PI*2,g=glyph[k*7%glyph.length]||[0,0],n=Math.sin(k*91.7),m=Math.cos(k*47.3);
+  const ax=Math.sin(u*3+t*.4)*2.6+n*.25,ay=Math.sin(u*5+t)*1.4+m*.25,az=Math.cos(u*2+t*.6)*1.5+n*m*.4;
+  cp[k*3]=M.lerp(ax,g[0]+n*.03,w);cp[k*3+1]=M.lerp(ay,g[1]+m*.03,w);cp[k*3+2]=M.lerp(az,n*.12,w)}cg.attributes.position.needsUpdate=true}
+ const sw=S(c,5.3,5.9)*(1-S(c,6.4,6.9));swarm.visible=sw>.01;
+ if(swarm.visible){swarm.scale.setScalar(sw*sc);aim.set(mx*W-ox,-my*H-oy,0).applyQuaternion(cam.quaternion).divideScalar(sc);
+  balls.forEach((b,k)=>{const v=b.userData.v;v.addScaledVector(b.position,-.0025);tmp.copy(b.position).sub(aim);const d=tmp.length();if(d<1.8)v.addScaledVector(tmp,(1.8-d)*.03/(d+.1));
+   for(let j=k+1;j<80;j++){tmp.copy(b.position).sub(balls[j].position);const l=tmp.length();if(l<.55&&l>0){tmp.multiplyScalar((.55-l)*.12/l);v.add(tmp);balls[j].userData.v.sub(tmp)}}
+   v.multiplyScalar(.92);b.position.add(v);b.rotation.x+=v.y+.005;b.rotation.y+=v.x+.005})}
+ const free=S(c,4.3,5);
+ kin.forEach((m,k)=>{if(k)m.position.lerp(kin[k-1].position,.35);else{tmp.set((mx*W-ox)*.9+Math.sin(t*2.1)*(.5+free),(-my*H-oy)*.9+Math.cos(t*1.7)*(.5+free),-9);m.position.lerp(tmp,.05)}m.visible=c>3.6;m.scale.setScalar(.4+free*.8)});
+ document.querySelectorAll('.mq').forEach((m,k)=>m.style.transform=`translateX(${k?-140+p*220+t%200*.3:-p*220-t%200*.3}vw) skewX(${M.clamp(-vel*900,-25,25)}deg)`);
+ let d='M0 30';for(let x=8;x<=1000;x+=8)d+='L'+x+' '+(30+Math.sin(x*.07+t*9)*Math.sin(x*.013-t*2)*26*(c>4?1:power(q4))).toFixed(1);document.querySelector('.wave path').setAttribute('d',d);
+ dust.rotation.y=t*.03+p*3;
+ panels.forEach((x,k)=>x.classList.toggle('on',k===now&&Math.abs(c-now)<.32));
+ if(now!==act){if(act>=0)sfx(now);act=now;
+  const r=(a)=>(Math.random()-.5)*a;panels[act].style.setProperty('--j',r(wide?18:4)+'vh');
+  panels[act].querySelectorAll('.w span').forEach(x=>{x.style.setProperty('--x',r(innerWidth)+'px');x.style.setProperty('--y',r(innerHeight)+'px');x.style.setProperty('--r',r(140)+'deg');x.style.setProperty('--s',.3+Math.random()*2.2)});
+  if(!calm)gsap.fromTo('.wipe',{xPercent:-200,x:0},{xPercent:0,x:innerWidth*1.6,duration:.9,ease:'power3.inOut'});dots.forEach((x,k)=>x.setAttribute('aria-pressed',k===act));
+  $('.kanji').textContent='朝落中継還歌響継朝'[act];$('.clock').textContent=['06:00','06:01','23:40','03:15','06:00','00:00','00:00','05:59','06:00'][act];
+  document.documentElement.style.setProperty('--a',acc[act]);[rimA.color,rimB.color,dm.color].forEach(c=>c.set(acc[act]))}
+ R.render(scene,cam);
+});
+})();
+</script>
 </body>
 </html>
