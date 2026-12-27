@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#fff"><meta name="description" content="Chromatic creates high-impact digital campaign experiences for fashion, beauty and culture-led brands.">
 <title>CHROMATIC® — Make them look twice.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--red:#ef3025;--black:#151515;--paper:#fff;--muted:#777;--line:#e8e6e3;--ease:cubic-bezier(.2,.75,.2,1);--progress:0}
 *{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--paper)}body{margin:0;color:var(--black);font-family:"DM Sans",Arial,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}::selection{background:var(--red);color:white}
@@ -106,16 +106,94 @@ body.has-pointer .cursor{opacity:1}body.is-down .cursor{width:20px;height:20px}
 }
 @media(prefers-reduced-motion:reduce){.hero--immersive .hero-image-wrap img{clip-path:none;transform:none;transition:none}.hero--immersive.is-ready .hero-image-wrap img{transform:none}}
 
+
+/* Neo-Tokyo editorial system */
+:root{--red:#d91e18;--black:#0d0d0d;--paper:#f4f4f2;--muted:#8b8b87;--line:#ffffff26}
+html{background:#0d0d0d}
+body{background:#f4f4f2}
+.site-head{height:74px;padding:0 5vw;background:linear-gradient(180deg,#0d0d0d88,transparent);border:0;color:#f4f4f2;mix-blend-mode:normal}
+.wordmark{font:600 14px "Space Grotesk";letter-spacing:-.06em}
+.head-right{font:10px "IBM Plex Mono",monospace;letter-spacing:.08em;gap:28px}
+.head-right a{opacity:.8}
+.head-right a:hover{color:#d91e18}
+.hero--immersive{height:100svh;min-height:680px;padding:0;display:block;background:#0d0d0d;color:#f4f4f2;isolation:isolate}
+.hero--immersive .hero-image-wrap{position:absolute;inset:0 0 0 auto;width:66%;height:100%;min-height:0;overflow:hidden;background:#1b3644;transform:none;will-change:clip-path;clip-path:inset(0 0 0 100%);transition:clip-path 1.55s cubic-bezier(.76,0,.18,1)}
+.hero--immersive.is-ready .hero-image-wrap{clip-path:inset(0)}
+.hero--immersive .hero-image-wrap img{width:100%;height:100%;object-fit:cover;object-position:51% 42%;display:block;transform:scale(1.07);filter:url(#heroWarp);transition:transform 2.6s cubic-bezier(.2,.7,.15,1);will-change:transform,filter}
+.hero--immersive.is-ready .hero-image-wrap img{transform:scale(1.015)}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,#0d0d0d66,transparent 42%),linear-gradient(0deg,#0d0d0d4d,transparent 36%);pointer-events:none}
+.hero-image-index{position:absolute;z-index:2;right:26px;bottom:24px;color:#f4f4f2;font:9px "IBM Plex Mono";letter-spacing:.12em}
+.hero-rail{position:absolute;z-index:5;top:102px;left:5vw;right:5vw;display:flex;justify-content:space-between;align-items:center;color:#f4f4f2;font:9px "IBM Plex Mono";letter-spacing:.12em;text-transform:uppercase}
+.hero-content{position:absolute;z-index:4;left:8vw;top:50%;bottom:auto;transform:translateY(-42%);color:#f4f4f2;max-width:47%;padding:0}
+.hero-kicker{font:9px "IBM Plex Mono";letter-spacing:.13em;text-transform:uppercase;margin:0 0 28px;color:#d4a017}
+.hero-content h1{font:600 clamp(82px,11.4vw,164px)/.78 "Barlow Condensed",sans-serif;letter-spacing:-.045em;margin:0 0 42px;text-wrap:balance;color:#f4f4f2}
+.hero-content h1 span{color:#d91e18}
+.hero-baseline{display:flex;align-items:end;gap:clamp(28px,5vw,76px)}
+.hero-baseline p{font:11px/1.65 "DM Sans",sans-serif;color:#bdbdb7;margin:0}
+.hero-baseline>span{font:9px "IBM Plex Mono";letter-spacing:.1em;color:#8b8b87;white-space:nowrap}
+.hero-vertical{position:absolute;z-index:4;left:5vw;bottom:11vh;writing-mode:vertical-rl;color:#4a7c8c;font:9px "IBM Plex Mono";letter-spacing:.15em}
+.hero-index{position:absolute;z-index:5;right:5vw;bottom:7vh;display:flex;align-items:center;gap:12px;color:#f4f4f2;font:9px "IBM Plex Mono";letter-spacing:.1em}
+.hero-index-line{height:1px;width:42px;background:#d91e18}
+.hero-image-wrap:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#ffffff12,transparent 36%,#00000018)}
+.sequence-image{clip-path:inset(0 0 0 100%);opacity:0;transform:scale(1.045);transition:opacity .5s ease}
+.sequence-image:first-child{clip-path:inset(0);opacity:1}
+.sequence-image img{filter:url(#sequenceWarp) saturate(.88);transform:scale(1.025);transition:transform 1.8s cubic-bezier(.2,.7,.15,1)}
+.sequence-copy p,.sequence-count{font-family:"IBM Plex Mono",monospace}
+.sequence-copy h2{font-family:"Barlow Condensed",sans-serif;font-weight:600;letter-spacing:-.025em;text-transform:uppercase}
+.sequence-image:after{background:linear-gradient(90deg,#0d0d0db8 0%,#0d0d0d20 72%),linear-gradient(0deg,#0d0d0d80,transparent 54%)}
+.story{background:#1b3644;color:#f4f4f2}
+.story .eyebrow{color:#d4a017}
+.story-foot p{color:#d0d9da}
+.story-foot span{color:#9eb4b9;font:9px "IBM Plex Mono"}
+.eyebrow{font:9px "IBM Plex Mono";letter-spacing:.14em}
+.section-head h2,.statement h2,.capabilities h2,.studio h2,.contact h2{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:-.035em}
+.footer{font-family:"IBM Plex Mono",monospace}
+@media(max-width:760px){
+ .site-head{height:62px;padding:0 6vw}
+ .head-right{gap:14px;font-size:8px}
+ .hero--immersive{height:100svh;min-height:640px}
+ .hero--immersive .hero-image-wrap{inset:0 0 0 auto;width:84%;height:72%;top:14%;clip-path:inset(0 0 0 100%)}
+ .hero--immersive.is-ready .hero-image-wrap{clip-path:inset(0)}
+ .hero--immersive .hero-image-wrap img{object-position:54% center}
+ .hero-rail{top:82px;left:6vw;right:6vw;font-size:7px;letter-spacing:.08em}
+ .hero-content{left:7vw;top:auto;bottom:18vh;transform:none;max-width:82%;right:8vw}
+ .hero-kicker{font-size:8px;margin-bottom:17px}
+ .hero-content h1{font-size:clamp(72px,18vw,116px);line-height:.78;margin-bottom:23px}
+ .hero-baseline{gap:26px}
+ .hero-baseline p{font-size:10px}
+ .hero-baseline>span{font-size:8px}
+ .hero-vertical{left:6vw;bottom:7vh;font-size:8px}
+ .hero-index{right:6vw;bottom:7vh;font-size:8px}
+ .hero-image-index{right:12px;bottom:12px;font-size:7px}
+ .sequence-copy{left:7vw;right:15vw;bottom:12vh}
+ .sequence-copy h2{font-size:clamp(36px,10vw,58px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero--immersive .hero-image-wrap{clip-path:none;transition:none}
+ .hero--immersive .hero-image-wrap img{filter:none;transform:none;transition:none}
+ .sequence-image{transition:none;filter:none}
+}
+
 </style></head>
 <body>
 <div class="cursor" aria-hidden="true"></div>
+<svg class="filter-defs" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg"><filter id="heroWarp" x="-12%" y="-12%" width="124%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".012 .024" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="sequenceWarp" x="-12%" y="-12%" width="124%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".009 .021" numOctaves="2" seed="12" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <header class="site-head"><a class="wordmark" href="#top">CHROMATIC<sup>®</sup></a><nav class="head-right"><a href="#collection">THE CAMPAIGN</a><a href="#studio">FOR BRANDS</a><a href="#contact">ENQUIRE ↗</a></nav></header>
 <main id="top">
 <section class="hero hero--immersive" aria-label="Campaign introduction">
-  <div class="hero-image-wrap" id="hero-image"><img src="https://raw.githubusercontent.com/developwithraman-bot/projects/main/%F0%9F%98%81.jpg" alt="Editorial portrait beside an orange and black cat, photographed for the Instinct campaign" fetchpriority="high"><div class="hero-shade" aria-hidden="true"></div></div>
-  <div class="hero-rail"><span>CHROMATIC®</span><span>CAMPAIGN 001&nbsp; / &nbsp;INSTINCT</span></div>
-  <div class="hero-content"><p class="hero-kicker">NO SOFT EDGES&nbsp; — &nbsp;COLLECTION 01</p><h1>Instinct<br><span>in focus.</span></h1><div class="hero-baseline"><p>A portrait of the collection.<br>Form, colour and character.</p><span>SCROLL TO EXPLORE <i></i></span></div></div>
-  <div class="hero-index"><span>01</span><span class="hero-index-line"></span><span>03</span></div>
+  <div class="hero-image-wrap" id="hero-image">
+    <img src="https://raw.githubusercontent.com/developwithraman-bot/projects/main/%F0%9F%98%81.jpg" alt="Editorial portrait beside an orange and black cat" fetchpriority="high">
+    <div class="hero-shade" aria-hidden="true"></div>
+    <span class="hero-image-index">PLATE 001&nbsp; / &nbsp;2026</span>
+  </div>
+  <div class="hero-rail"><span>CHROMATIC®</span><span>INDEPENDENT CAMPAIGN STUDIO&nbsp; — &nbsp;KOLKATA</span></div>
+  <div class="hero-content">
+    <p class="hero-kicker">NO SOFT EDGES&nbsp; / &nbsp;COLLECTION 01</p>
+    <h1>Instinct<span>,</span><br>in colour.</h1>
+    <div class="hero-baseline"><p>An editorial study of<br>form, colour and character.</p><span>01 — 03</span></div>
+  </div>
+  <div class="hero-vertical" aria-hidden="true">視&nbsp; / &nbsp;COLOUR STUDY</div>
+  <div class="hero-index"><span>SCROLL TO EXPLORE</span><span class="hero-index-line"></span><span>↓</span></div>
 </section>
 <section class="section statement">
 <div class="reveal"><p class="eyebrow">The idea / 001</p><h2>Designed with intent. <em>Made to be worn.</em></h2></div>
@@ -164,77 +242,68 @@ body.has-pointer .cursor{opacity:1}body.is-down .cursor{width:20px;height:20px}
 <footer class="footer"><span>CHROMATIC® — DIGITAL CAMPAIGN EXPERIENCES</span><span>INDEPENDENT BY DESIGN</span><span>© 2026 · DEMONSTRATION CONCEPT</span></footer>
 <script>
 (()=>{
-const seq=document.querySelector('.visual-sequence');
-const seqImgs=[...document.querySelectorAll('.sequence-image')];
-const seqLabel=document.querySelector('#sequence-label');
-const seqTitle=document.querySelector('#sequence-title');
-const seqCount=document.querySelector('#sequence-count');
-const seqCopy=[
- ['01 — The collection','A point of view, expressed in every detail.'],
- ['02 — The fragrance','A quieter study of material and scent.'],
- ['03 — The formula','Made to be part of the everyday.']
-];
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let scrollQueued=false;
-function updateSequence(){
- if(!seq||reduced)return;
- const rect=seq.getBoundingClientRect();
- const travel=Math.max(1,seq.offsetHeight-innerHeight);
- const progress=Math.max(0,Math.min(2,(-rect.top/travel)*2));
- const index=Math.min(2,Math.floor(progress));
- const local=progress-index;
- seqImgs.forEach((layer,n)=>{
-   const img=layer.querySelector('img');
-   if(n===0){
-     layer.style.clipPath='inset(0)';
-     layer.style.transform='translate3d(0,0,0) scale('+(1.075-local*.018).toFixed(4)+')';
-   }else{
-     const reveal=Math.max(0,Math.min(1,progress-(n-1)));
-     layer.style.clipPath='inset(0 0 0 '+((1-reveal)*100).toFixed(2)+'%)';
-     layer.style.transform='translate3d(0,0,0) scale('+(1.095-reveal*.02).toFixed(4)+')';
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+ const hero=document.querySelector('.hero--immersive');
+ const heroFrame=document.querySelector('#hero-image');
+ const heroImg=heroFrame?.querySelector('img');
+ const heroWarp=document.querySelector('#heroWarp feDisplacementMap');
+ const seq=document.querySelector('.visual-sequence');
+ const layers=[...document.querySelectorAll('.sequence-image')];
+ const seqWarp=document.querySelector('#sequenceWarp feDisplacementMap');
+ const seqLabel=document.querySelector('#sequence-label');
+ const seqTitle=document.querySelector('#sequence-title');
+ const seqCount=document.querySelector('#sequence-count');
+ const copy=[['01 — The collection','A point of view, expressed in every detail.'],['02 — The fragrance','A quieter study of material and scent.'],['03 — The formula','Made to be part of the everyday.']];
+ let frame=0, pointerX=0,pointerY=0,px=0,py=0,scrollQueued=false;
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ function revealHero(){
+   if(!hero||reduced){hero?.classList.add('is-ready');return}
+   hero.classList.add('is-ready');
+   if(heroWarp){
+     const start=performance.now(),duration=1550;
+     const animate=now=>{const p=clamp((now-start)/duration,0,1),ease=1-Math.pow(1-p,3);heroWarp.setAttribute('scale',String((1-ease)*42));if(p<1)requestAnimationFrame(animate);else heroWarp.setAttribute('scale','0')};
+     requestAnimationFrame(animate);
    }
-   const depth=(n-index);
-   img.style.transform='translate3d(0,'+(depth*-.45).toFixed(2)+'%,0) scale(1.025)';
- });
- if(seqLabel)seqLabel.textContent=seqCopy[index][0];
- if(seqTitle)seqTitle.textContent=seqCopy[index][1];
- if(seqCount)seqCount.textContent='0'+(index+1)+' / 03';
-}
-function requestSequence(){if(!scrollQueued){scrollQueued=true;requestAnimationFrame(()=>{updateSequence();scrollQueued=false})}}
-addEventListener('scroll',requestSequence,{passive:true});
-addEventListener('resize',requestSequence,{passive:true});
-updateSequence();
-const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-const heroSection=document.querySelector('.hero--immersive');
-const heroImage=document.querySelector('#hero-image img');
-if(heroImage){const revealHero=()=>requestAnimationFrame(()=>heroSection&&heroSection.classList.add('is-ready'));if(heroImage.complete)revealHero();else heroImage.addEventListener('load',revealHero,{once:true});}
-const hero=document.querySelector('#hero-image'),heroImg=hero.querySelector('img'),cursor=document.querySelector('.cursor');
-let tx=0,ty=0,x=0,y=0,cx=-80,cy=-80,raf=0,scrollZoom=1.08;
-const tick=()=>{
- raf=0;x+=(tx-x)*.075;y+=(ty-y)*.075;
- cx+=(window._cx-cx)*.24;cy+=(window._cy-cy)*.24;
- if(!reduced&&hero){hero.style.transform='translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0)';heroImg.style.transform='scale('+scrollZoom.toFixed(3)+')'}
- if(fine)cursor.style.transform='translate3d('+cx+'px,'+cy+'px,0) translate(-50%,-50%)';
- if(Math.abs(tx-x)>.1||Math.abs(ty-y)>.1||(fine&&(Math.abs(window._cx-cx)>.2||Math.abs(window._cy-cy)>.2)))raf=requestAnimationFrame(tick);
-};
-window._cx=-80;window._cy=-80;
-if(fine&&!reduced){
- addEventListener('pointermove',e=>{
-  tx=(e.clientX/innerWidth-.5)*-13;ty=(e.clientY/innerHeight-.5)*-13;
-  window._cx=e.clientX;window._cy=e.clientY;
-  document.body.classList.add('has-pointer');if(!raf)raf=requestAnimationFrame(tick);
- },{passive:true});
- addEventListener('pointerdown',()=>document.body.classList.add('is-down'));
- addEventListener('pointerup',()=>document.body.classList.remove('is-down'));
-}
-const updateScroll=()=>{
- if(reduced)return;
- const r=hero.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height)));
- scrollZoom=1.015+p*.12;if(heroSection)heroSection.style.setProperty('--hero-scroll',p.toFixed(3));
- if(!raf)raf=requestAnimationFrame(tick);
-};
-addEventListener('scroll',updateScroll,{passive:true});updateScroll();
-document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+ }
+ if(heroImg){if(heroImg.complete)revealHero();else heroImg.addEventListener('load',revealHero,{once:true});}
+ function updateSequence(){
+   scrollQueued=false;if(!seq||reduced)return;
+   const rect=seq.getBoundingClientRect(),travel=Math.max(1,seq.offsetHeight-innerHeight);
+   const progress=clamp((-rect.top/travel)*2,0,2),index=Math.min(2,Math.floor(progress)),local=progress-index;
+   layers.forEach((layer,n)=>{
+     const img=layer.querySelector('img');
+     if(n===0){
+       const fade=clamp(1-progress,0,1);
+       layer.style.opacity=String(progress<1?1:1-(progress-1)*.12);
+       layer.style.clipPath='inset(0)';
+       img.style.transform='scale('+(1.04-local*.018).toFixed(4)+')';
+       return;
+     }
+     const reveal=clamp(progress-(n-1),0,1),ease=reveal*reveal*(3-2*reveal);
+     layer.style.opacity=String(ease);
+     layer.style.clipPath='inset(0 0 0 '+((1-ease)*100).toFixed(2)+'%)';
+     layer.style.transform='scale('+(1.055-ease*.035).toFixed(4)+')';
+     img.style.transform='scale('+(1.035-ease*.02).toFixed(4)+')';
+     if(n===index+1&&seqWarp)seqWarp.setAttribute('scale',String((1-ease)*30));
+   });
+   if(seqLabel)seqLabel.textContent=copy[index][0];
+   if(seqTitle)seqTitle.textContent=copy[index][1];
+   if(seqCount)seqCount.textContent='0'+(index+1)+' / 03';
+ }
+ function requestSequence(){if(!scrollQueued){scrollQueued=true;requestAnimationFrame(updateSequence)}}
+ addEventListener('scroll',requestSequence,{passive:true});addEventListener('resize',requestSequence,{passive:true});updateSequence();
+ const cursor=document.querySelector('.cursor');
+ if(fine&&!reduced&&cursor){
+   addEventListener('pointermove',e=>{
+     pointerX=e.clientX;pointerY=e.clientY;document.body.classList.add('has-pointer');
+     if(!frame)frame=requestAnimationFrame(()=>{
+       frame=0;px+=(pointerX-px)*.18;py+=(pointerY-py)*.18;
+       cursor.style.transform='translate3d('+px+'px,'+py+'px,0) translate(-50%,-50%)';
+     });
+   },{passive:true});
+ }
+ document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
 })();
 </script>
 </body></html>
