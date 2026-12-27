@@ -117,7 +117,7 @@ body{background:#f4f4f2}
 .head-right a{opacity:.8}
 .head-right a:hover{color:#d91e18}
 .hero--immersive{height:100svh;min-height:680px;padding:0;display:block;background:#0d0d0d;color:#f4f4f2;isolation:isolate}
-.hero--immersive .hero-image-wrap{position:absolute;inset:0 0 0 auto;width:66%;height:100%;min-height:0;overflow:hidden;background:#1b3644;transform:none;will-change:clip-path;clip-path:inset(0 0 0 100%);transition:clip-path 1.55s cubic-bezier(.76,0,.18,1)}
+.hero--immersive .hero-image-wrap{position:absolute;inset:0 0 0 auto;width:66%;height:100%;min-height:0;overflow:hidden;background:#1b3644;transform:none;will-change:clip-path,transform;transform:translate3d(var(--mx,0px),var(--my,0px),0);clip-path:inset(0 0 0 100%);transition:clip-path 1.55s cubic-bezier(.76,0,.18,1)}
 .hero--immersive.is-ready .hero-image-wrap{clip-path:inset(0)}
 .hero--immersive .hero-image-wrap img{width:100%;height:100%;object-fit:cover;object-position:51% 42%;display:block;transform:scale(1.07);filter:url(#heroWarp);transition:transform 2.6s cubic-bezier(.2,.7,.15,1);will-change:transform,filter}
 .hero--immersive.is-ready .hero-image-wrap img{transform:scale(1.015)}
@@ -266,7 +266,7 @@ body{background:#f4f4f2}
      requestAnimationFrame(animate);
    }
  }
- if(heroImg){if(heroImg.complete)revealHero();else heroImg.addEventListener('load',revealHero,{once:true});}
+ if(heroImg){if(heroImg.complete)revealHero();else{heroImg.addEventListener('load',revealHero,{once:true});heroImg.addEventListener('error',revealHero,{once:true});}}
  function updateSequence(){
    scrollQueued=false;if(!seq||reduced)return;
    const rect=seq.getBoundingClientRect(),travel=Math.max(1,seq.offsetHeight-innerHeight);
@@ -296,7 +296,7 @@ body{background:#f4f4f2}
  const cursor=document.querySelector('.cursor');
  if(fine&&!reduced&&cursor){
    addEventListener('pointermove',e=>{
-     pointerX=e.clientX;pointerY=e.clientY;document.body.classList.add('has-pointer');
+     pointerX=e.clientX;pointerY=e.clientY;document.body.classList.add('has-pointer');if(heroFrame){const mx=((e.clientX/innerWidth)-.5)*-9,my=((e.clientY/innerHeight)-.5)*-7;heroFrame.style.setProperty('--mx',mx.toFixed(2)+'px');heroFrame.style.setProperty('--my',my.toFixed(2)+'px');}
      if(!frame)frame=requestAnimationFrame(()=>{
        frame=0;px+=(pointerX-px)*.18;py+=(pointerY-py)*.18;
        cursor.style.transform='translate3d('+px+'px,'+py+'px,0) translate(-50%,-50%)';
