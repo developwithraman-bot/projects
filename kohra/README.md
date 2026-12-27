@@ -1,6 +1,6 @@
 # Kohra — Cloudflare Worker
 
-This Worker serves the committed `kohra-final-site.zip` export as a self-contained website. The archive is embedded in `worker.js`; the Worker extracts individual entries on demand using the Workers Compression Streams API. No GitHub, CDN, or other asset-origin request is needed at runtime.
+This Worker serves the committed `kohra-final-site.zip` export as a self-contained website. The archive is embedded in `worker.js`; the Worker extracts individual entries on demand using the Workers Compression Streams API. The Worker does not fetch the archive from GitHub at runtime; bundled files are served from the embedded copy. Any third-party resources explicitly referenced by the original HTML remain unchanged.
 
 ## Deploy
 
