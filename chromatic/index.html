@@ -206,7 +206,7 @@ addEventListener('resize',requestSequence,{passive:true});
 updateSequence();
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const heroSection=document.querySelector('.hero--immersive');
-const heroImage=hero&&hero.querySelector('img');
+const heroImage=document.querySelector('#hero-image img');
 if(heroImage){const revealHero=()=>requestAnimationFrame(()=>heroSection&&heroSection.classList.add('is-ready'));if(heroImage.complete)revealHero();else heroImage.addEventListener('load',revealHero,{once:true});}
 const hero=document.querySelector('#hero-image'),heroImg=hero.querySelector('img'),cursor=document.querySelector('.cursor');
 let tx=0,ty=0,x=0,y=0,cx=-80,cy=-80,raf=0,scrollZoom=1.08;
