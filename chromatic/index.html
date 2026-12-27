@@ -43,6 +43,31 @@ body.has-pointer .cursor{opacity:1}body.is-down .cursor{width:20px;height:20px}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.in{opacity:1;transform:translateY(0)}
 @media(max-width:760px){.site-head{height:62px;padding:0 6vw}.head-right{gap:16px;font-size:9px}.head-right a:first-child{display:none}.hero{padding:96px 6vw 30px;min-height:100svh}.hero-top{font-size:8px;margin-bottom:20px}.hero-title{font-size:clamp(43px,12vw,78px);margin-bottom:24px}.hero-image-wrap{width:min(84vw,470px);height:49svh;min-height:300px}.hero-caption{width:min(84vw,470px);font-size:8px}.hero-bottom{margin-top:26px;align-items:start}.hero-bottom p{max-width:190px;font-size:10px}.scroll-cue{font-size:8px;white-space:nowrap}.section{padding:90px 7vw}.statement,.studio{grid-template-columns:1fr;gap:32px}.statement h2{font-size:clamp(48px,12vw,78px)}.statement-copy{font-size:13px}.campaign{padding-top:90px;padding-bottom:100px}.section-head{display:block;margin-bottom:30px}.section-head p{margin-top:16px}.products{grid-template-columns:1fr;gap:34px}.product-art{height:390px}.product-meta h3{font-size:15px}.story{padding:95px 7vw}.story h2{font-size:clamp(55px,13vw,95px)}.story-foot{margin-top:55px;display:block}.story-foot span{display:block;margin-top:25px}.capabilities{grid-template-columns:1fr;gap:40px}.cap h3{font-size:16px}.cap{grid-template-columns:28px 1fr;gap:12px}.cap>b{display:none}.contact{padding:95px 7vw 55px}.contact h2{font-size:clamp(58px,14vw,100px)}.contact-row{margin-top:48px;display:block}.contact-link{margin-top:35px}.footer{padding:20px 7vw;flex-wrap:wrap}.footer span:last-child{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Refinement: photography leads; typography stays still. */
+.reveal,.reveal.in{opacity:1!important;transform:none!important;transition:none!important}
+.story h2,.hero-title{letter-spacing:-.07em}
+.story h2{font-size:clamp(46px,8vw,112px);line-height:.92;font-weight:600;text-transform:none;letter-spacing:-.075em}
+.story h2 span{display:inline}
+.story h2 span+span:before{content:" "}
+.story{background:#f4f3f0;color:#171717}
+.story .eyebrow{color:var(--red)}
+.story-foot p{color:#555}
+.story-foot span{color:#777}
+.hero-title{font-weight:600;text-transform:none;line-height:.95}
+.hero-title .outline{-webkit-text-stroke:1px var(--red)}
+.visual-sequence{height:285svh;position:relative;background:#111}
+.sequence-sticky{height:100svh;position:sticky;top:0;overflow:hidden;background:#111}
+.sequence-image{position:absolute;inset:0;opacity:0;transform:scale(1.12);transition:opacity .35s linear;will-change:transform,opacity}
+.sequence-image img{width:100%;height:100%;object-fit:cover;display:block}
+.sequence-image.active{opacity:1}
+.sequence-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0008,transparent 75%),linear-gradient(0deg,#0005,transparent 45%)}
+.sequence-copy{position:absolute;z-index:3;left:8vw;bottom:10vh;color:white;max-width:520px}
+.sequence-copy p{font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 18px;color:#ffffffb8}
+.sequence-copy h2{font:500 clamp(38px,6vw,78px)/.98 "Space Grotesk";letter-spacing:-.065em;margin:0}
+.sequence-count{position:absolute;z-index:4;right:5vw;bottom:10vh;color:#fff;font-size:10px;letter-spacing:.12em}
+.photo-note{font-size:10px;color:#888;margin-top:12px}
+@media(max-width:760px){.visual-sequence{height:240svh}.sequence-copy{left:7vw;right:7vw;bottom:9vh}.sequence-copy h2{font-size:clamp(38px,10vw,60px)}.sequence-count{right:7vw;bottom:4vh}.story h2{font-size:clamp(42px,11vw,76px)}}
 </style></head>
 <body>
 <div class="cursor" aria-hidden="true"></div>
@@ -50,17 +75,26 @@ body.has-pointer .cursor{opacity:1}body.is-down .cursor{width:20px;height:20px}
 <main id="top">
 <section class="hero" aria-label="Campaign introduction">
 <div class="hero-top"><span>Independent campaign platform</span><span>Campaign 001 — Instinct</span></div>
-<h1 class="hero-title"><span>MAKE THEM</span><span class="outline">LOOK TWICE.</span></h1>
+<h1 class="hero-title"><span>A NEW POINT</span><span class="outline">OF VIEW.</span></h1>
 <div class="hero-image-wrap" id="hero-image"><img src="https://raw.githubusercontent.com/developwithraman-bot/projects/main/%F0%9F%98%81.jpg" alt="Editorial portrait beside an orange and black cat, the visual centrepiece of the fictional Instinct campaign" fetchpriority="high"></div>
 <div class="hero-caption"><span>NO SOFT EDGES — COLLECTION 01</span><strong>01 / 03</strong></div>
-<div class="hero-bottom"><p>A fictional campaign for a new kind of independent label. Built to make a first impression feel like a world.</p><span class="scroll-cue">SCROLL TO EXPLORE <i></i></span></div>
+<div class="hero-bottom"><p>A considered collection, presented through image, material and detail.</p><span class="scroll-cue">SCROLL TO EXPLORE <i></i></span></div>
 </section>
 <section class="section statement">
-<div class="reveal"><p class="eyebrow">The idea / 001</p><h2>Not made to fit in. <em>Made to be remembered.</em></h2></div>
-<div class="statement-copy reveal"><p><strong>NO SOFT EDGES</strong> is a fictional fashion and culture label built around instinct, self-expression and considered design.</p><p>Its digital campaign turns a collection into a story: one clear point of view, a recognisable visual language and a direct path from discovery to product.</p></div>
+<div class="reveal"><p class="eyebrow">The idea / 001</p><h2>Designed with intent. <em>Made to be worn.</em></h2></div>
+<div class="statement-copy reveal"><p><strong>NO SOFT EDGES</strong> is a fictional independent label exploring form, colour and personal style.</p><p>This campaign presents its first collection through a focused editorial experience, with product information and a clear route to enquire.</p></div>
 </section>
+
+<section class="visual-sequence" id="campaign-film" aria-label="Campaign photography sequence">
+<div class="sequence-sticky">
+<div class="sequence-image active"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=2200&q=85" alt="Fashion editorial portrait in a modern street setting"></div>
+<div class="sequence-image"><img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=2200&q=85" alt="Perfume bottle photographed as an editorial product still life"></div>
+<div class="sequence-image"><img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=2200&q=85" alt="Skincare product still life with soft natural light"></div>
+<div class="sequence-copy"><p id="sequence-label">01 — The collection</p><h2 id="sequence-title">A point of view, expressed in every detail.</h2></div>
+<div class="sequence-count" id="sequence-count">01 / 03</div>
+</div></section>
 <section class="section campaign" id="collection">
-<div class="section-head reveal"><div><p class="eyebrow">Collection 01 / Instinct</p><h2>Objects with<br>an attitude.</h2></div><p>A considered edit of form, texture and character. Demonstration products and sample styling.</p></div>
+<div class="section-head reveal"><div><p class="eyebrow">Collection 01 / Instinct</p><h2>The collection.</h2></div><p>Three pieces from the first collection.</p></div>
 <div class="products">
 <article class="product reveal"><div class="product-art"><span class="product-no">FORM / 01</span><div class="object coat" aria-hidden="true"></div></div><div class="product-meta"><div><h3>The Afterhours Jacket</h3><p>Structured cotton · Relaxed cut</p></div><span class="price">₹8,900*</span></div></article>
 <article class="product reveal"><div class="product-art"><span class="product-no">SCENT / 02</span><div class="object bottle" aria-hidden="true"></div></div><div class="product-meta"><div><h3>Instinct No. 02</h3><p>Warm resin · Citrus · Cedar</p></div><span class="price">₹4,200*</span></div></article>
@@ -69,8 +103,8 @@ body.has-pointer .cursor{opacity:1}body.is-down .cursor{width:20px;height:20px}
 <p style="font-size:9px;color:#999;margin:25px 0 0">*Illustrative product concepts and sample INR pricing for this fictional demonstration brand. Not available for purchase.</p>
 </section>
 <section class="story">
-<div class="reveal"><p class="eyebrow">The campaign language</p><h2><span>FEEL</span><span>FIRST.</span><span>EXPLAIN</span><span>LATER.</span></h2></div>
-<div class="story-foot reveal"><p>Every detail has a job: establish a point of view, make the product desirable, and help the right person take the next step. No noise for the sake of noise.</p><span>Art direction / Digital experience / Launch</span></div>
+<div class="reveal"><p class="eyebrow">Collection / In context</p><h2><span>Form,</span><span>texture</span><span>and the</span><span>everyday.</span></h2></div>
+<div class="story-foot reveal"><p>A closer look at the pieces, the materials and the visual language behind the collection.</p><span>Art direction / Digital experience / Launch</span></div>
 </section>
 <section class="section capabilities">
 <div class="reveal"><p class="eyebrow">What makes it work</p><h2>A campaign<br>with a job<br>to do.</h2></div>
@@ -82,21 +116,22 @@ body.has-pointer .cursor{opacity:1}body.is-down .cursor{width:20px;height:20px}
 </div>
 </section>
 <section class="section studio" id="studio">
-<div class="reveal"><p class="eyebrow">Chromatic / Digital campaign studio</p><h2>Make your next launch <span>mean something.</span></h2></div>
-<div class="studio-copy reveal"><p><strong>Chromatic creates bespoke campaign websites for ambitious fashion, beauty, fragrance and lifestyle brands.</strong></p><p>From art direction and interaction design to responsive development and launch-ready product journeys, each experience is shaped around the brand—not a template.</p><p>Built for independent labels ready to look established, established brands ready to evolve, and teams with a launch worth making noise about.</p><a class="studio-tag" href="#contact">Explore a campaign partnership ↗</a></div>
+<div class="reveal"><p class="eyebrow">Chromatic / Digital campaign studio</p><h2>Digital campaigns <span>made for brands.</span></h2></div>
+<div class="studio-copy reveal"><p><strong>Chromatic creates bespoke campaign websites for ambitious fashion, beauty, fragrance and lifestyle brands.</strong></p><p>From art direction and interaction design to responsive development and launch-ready product journeys, each experience is shaped around the brand—not a template.</p><p>For fashion, beauty and lifestyle teams introducing a collection, product or new identity.</p><a class="studio-tag" href="#contact">Explore a campaign partnership ↗</a></div>
 </section>
 <section class="contact" id="contact">
-<div class="reveal"><p class="eyebrow">For founders / Creative teams / Brand directors</p><h2>Have a launch<br>worth <span>looking at?</span></h2></div>
-<div class="contact-row reveal"><p>Tell us what you're building, what you're launching and what the experience needs to achieve. Start with a short project brief.</p><a class="contact-link" id="contact-link" href="mailto:?subject=Chromatic%20campaign%20enquiry&body=Hello%20Chromatic%2C%0A%0AI%27m%20planning%20a%20campaign%20for%3A%0A%0ABrand%3A%0ALaunch%20or%20project%3A%0ATimeline%3A%0ABudget%20range%3A%0A%0ALet%27s%20talk.">START A PROJECT <b>↗</b></a></div>
+<div class="reveal"><p class="eyebrow">For founders / Creative teams / Brand directors</p><h2>Planning a new<br><span>campaign?</span></h2></div>
+<div class="contact-row reveal"><p>Share a little about your brand, your launch and what you need the website to do.</p><a class="contact-link" id="contact-link" href="mailto:?subject=Chromatic%20campaign%20enquiry&body=Hello%20Chromatic%2C%0A%0AI%27m%20planning%20a%20campaign%20for%3A%0A%0ABrand%3A%0ALaunch%20or%20project%3A%0ATimeline%3A%0ABudget%20range%3A%0A%0ALet%27s%20talk.">START A PROJECT <b>↗</b></a></div>
 </section>
 </main>
 <footer class="footer"><span>CHROMATIC® — DIGITAL CAMPAIGN EXPERIENCES</span><span>INDEPENDENT BY DESIGN</span><span>© 2026 · DEMONSTRATION CONCEPT</span></footer>
 <script>
+(()=>{const seq=document.querySelector('.visual-sequence'),seqImgs=[...document.querySelectorAll('.sequence-image')],seqLabel=document.querySelector('#sequence-label'),seqTitle=document.querySelector('#sequence-title'),seqCount=document.querySelector('#sequence-count');const seqCopy=[['01 — The collection','A point of view, expressed in every detail.'],['02 — The fragrance','A quieter study of material and scent.'],['03 — The formula','Made to be part of the everyday.']];const updateSequence=()=>{if(!seq)return;const r=seq.getBoundingClientRect(),travel=seq.offsetHeight-innerHeight,p=Math.max(0,Math.min(.999,(-r.top)/Math.max(1,travel))),i=Math.min(2,Math.floor(p*3));seqImgs.forEach((el,n)=>{el.classList.toggle('active',n===i);const im=el.querySelector('img');im.style.transform='scale('+(1.08+Math.max(0,Math.min(1,p*3-i))*.09).toFixed(3)+')'});seqLabel.textContent=seqCopy[i][0];seqTitle.textContent=seqCopy[i][1];seqCount.textContent='0'+(i+1)+' / 03'};addEventListener('scroll',updateSequence,{passive:true});updateSequence();
 (()=>{const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches,hero=document.querySelector('#hero-image'),heroImg=hero.querySelector('img'),cursor=document.querySelector('.cursor');let tx=0,ty=0,x=0,y=0,cx=-80,cy=-80,raf=0,scrollZoom=1.08;
 const tick=()=>{raf=0;x+=(tx-x)*.075;y+=(ty-y)*.075;cx+=(window._cx-cx)*.24;cy+=(window._cy-cy)*.24;if(!reduced&&hero){hero.style.transform='translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0)';heroImg.style.transform='scale('+scrollZoom.toFixed(3)+')'}if(fine)cursor.style.transform='translate3d('+cx+'px,'+cy+'px,0) translate(-50%,-50%)';if(Math.abs(tx-x)>.1||Math.abs(ty-y)>.1||(fine&&(Math.abs(window._cx-cx)>.2||Math.abs(window._cy-cy)>.2)))raf=requestAnimationFrame(tick)};
 if(fine&&!reduced){window._cx=-80;window._cy=-80;addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*-13;ty=(e.clientY/innerHeight-.5)*-13;window._cx=e.clientX;window._cy=e.clientY;document.body.classList.add('has-pointer');if(!raf)raf=requestAnimationFrame(tick)},{passive:true});addEventListener('pointerdown',()=>document.body.classList.add('is-down'));addEventListener('pointerup',()=>document.body.classList.remove('is-down'));}else{window._cx=-80;window._cy=-80}
 const updateScroll=()=>{if(reduced)return;const r=hero.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height)));scrollZoom=1.08+p*.42;if(!raf)raf=requestAnimationFrame(tick)};addEventListener('scroll',updateScroll,{passive:true});updateScroll();
-if('IntersectionObserver'in window&&!reduced){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
 })();
 </script>
 </body></html>
