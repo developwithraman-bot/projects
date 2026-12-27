@@ -1,6 +1,6 @@
 name = "kohra"
 main = "worker.js"
-compatibility_date = "2026-12-28"
+compatibility_date = "2026-12-27"
 workers_dev = true
 
 [observability]
