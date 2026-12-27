@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <title>KEEP / 014 — A Study in Form</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --black: #090b10;
+      --white: #f0f0ec;
+      --muted: #8d939b;
+      --blue: #3158ff;
+      --hairline: rgba(229, 235, 244, .17);
+      --gutter: clamp(22px, 4.2vw, 68px);
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--black); scroll-behavior: auto; }
+    body {
+      margin: 0;
+      color: var(--white);
+      background: var(--black);
+      font-family: Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    button, a { font: inherit; }
+    button { color: inherit; }
+    #experience { height: 360svh; position: relative; background: var(--black); }
+    #stage {
+      height: 100svh;
+      min-height: 580px;
+      position: sticky;
+      top: 0;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 68% 44%, rgba(28, 43, 77, .23), transparent 43%),
+        radial-gradient(ellipse at 50% 110%, rgba(35, 54, 84, .20), transparent 48%),
+        #090b10;
+    }
+    #gl {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+    #dust {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: .38;
+    }
+    .vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(9,11,16,.96) 0%, rgba(9,11,16,.79) 22%, rgba(9,11,16,.13) 54%, rgba(9,11,16,.08) 100%),
+                  linear-gradient(0deg, rgba(9,11,16,.75), transparent 24%, transparent 76%, rgba(9,11,16,.42));
+    }
+    .grain {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: .045;
+      mix-blend-mode: screen;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+    }
+    .masthead {
+      position: absolute;
+      z-index: 8;
+      inset: 0 0 auto;
+      height: 76px;
+      padding: 0 var(--gutter);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      border-bottom: 1px solid rgba(229,235,244,.12);
+    }
+    .wordmark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: max-content;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+    }
+    .mark {
+      width: 19px;
+      height: 19px;
+      position: relative;
+      display: inline-block;
+      transform: rotate(45deg);
+      border: 1px solid #d6d9df;
+    }
+    .mark::before, .mark::after {
+      content: "";
+      position: absolute;
+      background: var(--blue);
+    }
+    .mark::before { width: 1px; height: 25px; left: 8px; top: -4px; }
+    .mark::after { width: 25px; height: 1px; left: -4px; top: 8px; }
+    .masthead-center, .masthead-right, .eyebrow, .micro, .stage-meta, .chapter, .bottom-meta, .console-line {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      text-transform: uppercase;
+      letter-spacing: .13em;
+    }
+    .masthead-center { color: #858d98; font-size: 9px; letter-spacing: .2em; }
+    .masthead-right { justify-self: end; display: flex; align-items: center; gap: 25px; font-size: 9px; color: #c4c9d0; }
+    .nav-link { color: inherit; text-decoration: none; position: relative; }
+    .nav-link::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -5px; height: 1px; background: var(--blue); transition: right .35s ease; }
+    .nav-link:hover::after { right: 0; }
+    .menu-trigger {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 8px 0 8px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--white);
+      cursor: pointer;
+      font: inherit;
+      font-size: 9px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .menu-trigger span { display: block; width: 17px; height: 9px; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; position: relative; }
+    .menu-trigger span::after { content: ""; position: absolute; left: 0; right: 4px; top: 3px; border-top: 1px solid currentColor; }
+    .left-copy {
+      position: absolute;
+      z-index: 7;
+      left: var(--gutter);
+      top: 50%;
+      width: min(42vw, 520px);
+      transform: translateY(-44%);
+      pointer-events: none;
+    }
+    .eyebrow { display: flex; align-items: center; gap: 12px; color: #9ca6b4; font-size: 9px; margin-bottom: 27px; }
+    .eyebrow b { color: #6481ff; font-weight: 500; }
+    .eyebrow::before { content: ""; display: block; width: 25px; height: 1px; background: #6481ff; }
+    h1 {
+      font-size: clamp(54px, 7.1vw, 112px);
+      line-height: .82;
+      letter-spacing: -.09em;
+      font-weight: 700;
+      margin: 0;
+      max-width: 560px;
+    }
+    h1 span { display: block; overflow: hidden; padding: 0 .07em .11em 0; margin-right: -.07em; }
+    h1 em { color: #5272ff; font-style: normal; }
+    .intro {
+      max-width: 275px;
+      color: #9ca4ae;
+      font-size: 12px;
+      line-height: 1.75;
+      font-weight: 400;
+      margin: 25px 0 0 2px;
+    }
+    .chapter {
+      display: flex;
+      gap: 13px;
+      align-items: center;
+      margin-top: 34px;
+      font-size: 9px;
+      color: #b8c0ca;
+    }
+    .chapter-no { color: #7290ff; }
+    .chapter-rule { width: 42px; height: 1px; background: rgba(220,230,243,.4); }
+    .stage-meta {
+      position: absolute;
+      z-index: 6;
+      top: 105px;
+      right: var(--gutter);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      color: #8e98a6;
+      font-size: 8px;
+    }
+    .stage-meta strong { color: #f0f0ec; font-weight: 500; }
+    .bottom-meta {
+      position: absolute;
+      z-index: 7;
+      left: var(--gutter);
+      bottom: 29px;
+      color: #88919b;
+      font-size: 8px;
+      line-height: 1.8;
+    }
+    .bottom-meta strong { color: #dce1e7; font-weight: 500; }
+    .bottom-right {
+      position: absolute;
+      z-index: 7;
+      bottom: 29px;
+      right: var(--gutter);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #aeb7c0;
+      font: 9px "SFMono-Regular", Consolas, monospace;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .progress-track { height: 1px; width: 64px; background: rgba(210,220,230,.24); overflow: hidden; }
+    .progress-fill { width: 100%; height: 100%; background: #6481ff; transform-origin: left; transform: scaleX(0); }
+    .object-tag {
+      position: absolute;
+      z-index: 6;
+      right: clamp(25px, 8vw, 120px);
+      bottom: 18%;
+      color: rgba(220,229,240,.7);
+      font: 8px/1.7 "SFMono-Regular", Consolas, monospace;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      text-align: right;
+      pointer-events: none;
+    }
+    .object-tag strong { color: #f0f0ec; font-weight: 500; }
+    .cursor-label {
+      position: absolute;
+      z-index: 9;
+      left: 0;
+      top: 0;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(18px, 18px);
+      font: 8px "SFMono-Regular", Consolas, monospace;
+      letter-spacing: .12em;
+      color: #c6d0dc;
+      text-transform: uppercase;
+      transition: opacity .2s;
+    }
+    .command-panel {
+      position: absolute;
+      z-index: 12;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(440px, 100%);
+      padding: 110px 42px 38px;
+      background: #10131b;
+      border-left: 1px solid rgba(225,234,245,.17);
+      transform: translateX(101%);
+      transition: transform .65s cubic-bezier(.16,1,.3,1);
+      display: flex;
+      flex-direction: column;
+    }
+    .command-panel.open { transform: translateX(0); }
+    .panel-kicker { color: #7890ff; font: 9px "SFMono-Regular", Consolas, monospace; letter-spacing: .16em; text-transform: uppercase; }
+    .panel-title { margin: 36px 0 42px; font-size: clamp(36px, 5vw, 57px); line-height: .9; letter-spacing: -.07em; }
+    .panel-link {
+      padding: 16px 0;
+      border-top: 1px solid rgba(229,235,244,.13);
+      display: flex;
+      justify-content: space-between;
+      color: #d7dce3;
+      text-decoration: none;
+      font-size: 16px;
+      letter-spacing: -.03em;
+      transition: color .25s, padding .3s;
+    }
+    .panel-link:hover { color: white; padding-left: 9px; }
+    .panel-link small { color: #75808f; font: 9px "SFMono-Regular", Consolas, monospace; letter-spacing: .12em; }
+    .panel-foot { margin-top: auto; color: #75808f; font: 9px/1.8 "SFMono-Regular", Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; }
+    .panel-close { position: absolute; top: 36px; right: var(--gutter); border: 1px solid rgba(229,235,244,.24); background: transparent; color: #dce1e7; width: 37px; height: 37px; cursor: pointer; font-size: 20px; line-height: 1; }
+    .afterword {
+      min-height: 100svh;
+      padding: clamp(70px, 10vw, 150px) var(--gutter) 45px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(240px, .7fr);
+      gap: 8vw;
+      background: #efeee8;
+      color: #11141b;
+      align-items: end;
+    }
+    .afterword-kicker { color: #3158ff; font: 9px "SFMono-Regular", Consolas, monospace; text-transform: uppercase; letter-spacing: .16em; }
+    .afterword h2 { margin: 25px 0 0; font-size: clamp(45px, 8vw, 116px); font-weight: 700; line-height: .82; letter-spacing: -.095em; max-width: 950px; }
+    .afterword-copy { max-width: 300px; padding-bottom: 7px; font-size: 13px; line-height: 1.7; color: #555b62; }
+    .afterword-copy p { margin: 0 0 26px; }
+    .replay { appearance: none; border: 0; border-bottom: 1px solid #171a22; background: none; padding: 0 0 9px; color: #12151c; cursor: pointer; display: flex; gap: 24px; justify-content: space-between; width: 100%; text-align: left; font: 10px "SFMono-Regular", Consolas, monospace; letter-spacing: .13em; text-transform: uppercase; }
+    .replay:hover { color: #3158ff; border-color: #3158ff; }
+    .legal-line { grid-column: 1 / -1; display: flex; justify-content: space-between; margin-top: 72px; padding-top: 18px; border-top: 1px solid rgba(17,20,27,.2); color: #73777c; font: 8px "SFMono-Regular", Consolas, monospace; text-transform: uppercase; letter-spacing: .13em; }
+    @media (max-width: 800px) {
+      .masthead { height: 65px; grid-template-columns: 1fr auto; }
+      .masthead-center, .masthead-right .nav-link { display: none; }
+      .left-copy { top: auto; bottom: 95px; width: calc(100% - 2 * var(--gutter)); transform: none; }
+      h1 { font-size: clamp(54px, 14vw, 90px); }
+      .intro { margin-top: 15px; max-width: 250px; font-size: 11px; }
+      .eyebrow { margin-bottom: 19px; }
+      .chapter { margin-top: 19px; }
+      .vignette { background: linear-gradient(0deg, rgba(9,11,16,.93) 0%, rgba(9,11,16,.68) 29%, transparent 65%, rgba(9,11,16,.32) 100%); }
+      .stage-meta { top: 84px; font-size: 7px; }
+      .object-tag { display: none; }
+      .bottom-meta { bottom: 18px; font-size: 7px; }
+      .bottom-right { bottom: 18px; font-size: 7px; gap: 8px; }
+      .progress-track { width: 34px; }
+      .afterword { min-height: 90svh; display: block; padding-top: 90px; }
+      .afterword h2 { font-size: clamp(48px, 13vw, 86px); }
+      .afterword-copy { margin-top: 46px; }
+      .legal-line { margin-top: 75px; gap: 20px; }
+    }
+    @media (max-height: 650px) and (min-width: 801px) {
+      h1 { font-size: clamp(50px, 7vw, 82px); }
+      .left-copy { transform: translateY(-39%); }
+      .intro { margin-top: 15px; }
+      .chapter { margin-top: 19px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section id="experience" aria-label="Interactive spatial study">
+      <div id="stage">
+        <canvas id="dust" aria-hidden="true"></canvas>
+        <canvas id="gl" aria-label="Interactive 3D assembly made of machined cross couplers"></canvas>
+        <div class="vignette"></div>
+        <div class="grain"></div>
+        <header class="masthead">
+          <a class="wordmark" href="#top" aria-label="Keep system home"><span class="mark"></span><span>KEEP / 014</span></a>
+          <div class="masthead-center">An interactive study in form</div>
+          <div class="masthead-right">
+            <a class="nav-link" href="#afterword">ARCHIVE</a>
+            <button class="menu-trigger" id="menuOpen" type="button"><span></span> INDEX</button>
+          </div>
+        </header>
+        <div class="stage-meta"><span>WORLD / 01</span><strong>THE KEEP</strong><span>·</span><span>ACCESS OPEN</span></div>
+        <div class="left-copy">
+          <div class="eyebrow">MATERIAL STUDY <b> / 002</b></div>
+          <h1 id="headline"><span>FORM,</span><span>UNDER <em>FORCE.</em></span></h1>
+          <p class="intro" id="intro">A system of machined connectors, held in suspension. Move through the assembly. Change its state.</p>
+          <div class="chapter"><span class="chapter-no" id="chapterNo">01</span><span class="chapter-rule"></span><span id="chapterName">ASSEMBLY</span></div>
+        </div>
+        <div class="object-tag" id="objectTag">PRIMARY ASSET <strong>KC—014 / A</strong><br>ALLOY / CERAMIC / BLUE-01</div>
+        <div class="bottom-meta"><strong>POINTER</strong> / ORBIT &amp; DISPLACE<br><strong>SCROLL</strong> / RECONFIGURE</div>
+        <div class="bottom-right"><span id="scrollLabel">ENTER THE ASSEMBLY</span><span class="progress-track"><span class="progress-fill" id="progressFill"></span></span><span id="progressValue">00</span></div>
+        <div class="cursor-label" id="cursorLabel">MOVE / TO INTERACT</div>
+        <aside class="command-panel" id="commandPanel" aria-hidden="true">
+          <button class="panel-close" id="menuClose" type="button" aria-label="Close index">×</button>
+          <div class="panel-kicker">KEEP ARCHIVE / 014</div>
+          <div class="panel-title">A world<br>in pieces.</div>
+          <a class="panel-link" href="#experience" data-jump="0"><span>01 — Assembly</span><small>FORM</small></a>
+          <a class="panel-link" href="#experience" data-jump="0.46"><span>02 — Separation</span><small>FORCE</small></a>
+          <a class="panel-link" href="#experience" data-jump="0.84"><span>03 — Alignment</span><small>STATE</small></a>
+          <div class="panel-foot">Record no. KC—014<br>Archive status / accessible<br>Signal received / live</div>
+        </aside>
+      </div>
+    </section>
+    <section class="afterword" id="afterword">
+      <div>
+        <div class="afterword-kicker">KEEP ARCHIVE / RECORD 014</div>
+        <h2>THE PARTS<br>REMEMBER<br>THE WHOLE.</h2>
+      </div>
+      <div class="afterword-copy">
+        <p>One form, many configurations. The assembly is never fixed; pressure, position and perspective decide what it becomes.</p>
+        <button class="replay" id="replay" type="button"><span>REPLAY THE STUDY</span><span>↗</span></button>
+      </div>
+      <div class="legal-line"><span>REAL-TIME FORM / WEBGL 2</span><span>KEEP / 014 — STUDY 002</span><span>END OF RECORD</span></div>
+    </section>
+  </main>
+  <script>
+  (() => {
+    'use strict';
+    const canvas = document.getElementById('gl');
+    const dustCanvas = document.getElementById('dust');
+    const stage = document.getElementById('stage');
+    const gl = canvas.getContext('webgl2', {alpha:true, antialias:true, powerPreference:'high-performance'});
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const $ = (id) => document.getElementById(id);
+    const chapterNo = $('chapterNo'), chapterName = $('chapterName');
+    const intro = $('intro'), scrollLabel = $('scrollLabel'), progressFill = $('progressFill'), progressValue = $('progressValue');
+    const commandPanel = $('commandPanel');
+    if (!gl) {
+      intro.textContent = 'This study requires WebGL 2. Enable hardware acceleration or open the experience in a current desktop browser.';
+      return;
+    }
+
+    const vertexShader = `#version 300 es
+      precision highp float;
+      layout(location=0) in vec3 aPosition;
+      layout(location=1) in vec3 aNormal;
+      layout(location=2) in vec3 aColor;
+      layout(location=3) in vec3 aMaterial;
+      uniform mat4 uModel;
+      uniform mat4 uView;
+      uniform mat4 uProjection;
+      uniform mat3 uNormalMatrix;
+      out vec3 vWorldPosition;
+      out vec3 vNormal;
+      out vec3 vColor;
+      out vec3 vMaterial;
+      void main() {
+        vec4 world = uModel * vec4(aPosition, 1.0);
+        vWorldPosition = world.xyz;
+        vNormal = normalize(uNormalMatrix * aNormal);
+        vColor = aColor;
+        vMaterial = aMaterial;
+        gl_Position = uProjection * uView * world;
+      }
+    `;
+    const fragmentShader = `#version 300 es
+      precision highp float;
+      in vec3 vWorldPosition;
+      in vec3 vNormal;
+      in vec3 vColor;
+      in vec3 vMaterial;
+      uniform vec3 uCamera;
+      out vec4 outColor;
+      float saturate(float x) { return clamp(x, 0.0, 1.0); }
+      void main() {
+        vec3 N = normalize(vNormal);
+        vec3 V = normalize(uCamera - vWorldPosition);
+        vec3 L1 = normalize(vec3(-0.55, 0.82, 0.78));
+        vec3 L2 = normalize(vec3(0.78, 0.26, 0.45));
+        vec3 L3 = normalize(vec3(-0.12, -0.32, -0.95));
+        float rough = clamp(vMaterial.y, 0.08, 0.92);
+        float metal = clamp(vMaterial.x, 0.0, 1.0);
+        float ndl1 = max(dot(N, L1), 0.0);
+        float ndl2 = max(dot(N, L2), 0.0);
+        float ndl3 = max(dot(N, L3), 0.0);
+        vec3 H1 = normalize(L1 + V);
+        vec3 H2 = normalize(L2 + V);
+        float exponent = mix(150.0, 10.0, rough * rough);
+        float spec1 = pow(max(dot(N, H1), 0.0), exponent);
+        float spec2 = pow(max(dot(N, H2), 0.0), exponent * 0.62);
+        vec3 F0 = mix(vec3(0.045), vColor, metal);
+        float fres = pow(1.0 - saturate(dot(N, V)), 5.0);
+        vec3 diffuse = vColor * (0.15 + ndl1 * 0.92 + ndl2 * 0.25 + ndl3 * 0.12);
+        vec3 specular = (F0 * (spec1 * 1.7 + spec2 * 0.65) + vec3(0.16,0.22,0.31) * fres * 0.55);
+        // Broad reflected studio panels: crisp enough to reveal bevels, restrained enough to avoid plastic gloss.
+        vec3 R = reflect(-V, N);
+        float panelA = pow(max(dot(R, normalize(vec3(-0.8,0.55,0.2))), 0.0), mix(8.0, 30.0, 1.0-rough));
+        float panelB = pow(max(dot(R, normalize(vec3(0.45,0.75,-0.1))), 0.0), mix(5.0, 20.0, 1.0-rough));
+        vec3 env = vec3(0.28,0.36,0.52) * panelA + vec3(0.58,0.66,0.82) * panelB;
+        vec3 color = diffuse * (1.0 - metal * 0.68) + specular + env * (0.16 + metal * 0.7);
+        color += vColor * vMaterial.z;
+        // ACES-like tone compression and display conversion.
+        color = color / (color + vec3(1.0));
+        color = pow(max(color, 0.0), vec3(1.0/2.2));
+        outColor = vec4(color, 1.0);
+      }
+    `;
+
+    function compile(type, source) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        const message = gl.getShaderInfoLog(shader) || 'Shader compilation failed';
+        gl.deleteShader(shader);
+        throw new Error(message);
+      }
+      return shader;
+    }
+    function makeProgram(vs, fs) {
+      const program = gl.createProgram();
+      gl.attachShader(program, compile(gl.VERTEX_SHADER, vs));
+      gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) || 'Program link failed');
+      return program;
+    }
+    const program = makeProgram(vertexShader, fragmentShader);
+    const loc = {
+      position: gl.getAttribLocation(program, 'aPosition'),
+      normal: gl.getAttribLocation(program, 'aNormal'),
+      model: gl.getUniformLocation(program, 'uModel'),
+      view: gl.getUniformLocation(program, 'uView'),
+      projection: gl.getUniformLocation(program, 'uProjection'),
+      normalMatrix: gl.getUniformLocation(program, 'uNormalMatrix'),
+      camera: gl.getUniformLocation(program, 'uCamera'),
+      color: gl.getUniformLocation(program, 'uColor')
+    };
+
+    function geometry(positions, normals, indices) {
+      const vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+      const p = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, p);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(loc.position);
+      gl.vertexAttribPointer(loc.position, 3, gl.FLOAT, false, 0, 0);
+      const n = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, n);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(normals), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(loc.normal);
+      gl.vertexAttribPointer(loc.normal, 3, gl.FLOAT, false, 0, 0);
+      const ib = gl.createBuffer();
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(indices), gl.STATIC_DRAW);
+      gl.bindVertexArray(null);
+      return {vao, count:indices.length, positions:new Float32Array(positions), normals:new Float32Array(normals), indices:new Uint32Array(indices)};
+    }
+
+    // Generate a subdivided, physically rounded box. The bevel is part of the mesh, not a flat icon or SDF silhouette.
+    function roundedBox(w, h, d, radius, steps=7) {
+      const half = [w/2, h/2, d/2];
+      const inner = half.map(v => Math.max(0.001, v-radius));
+      const positions = [], normals = [], indices = [];
+      const faces = [
+        {axis:0, sign:1, u:1, v:2}, {axis:0, sign:-1, u:2, v:1},
+        {axis:1, sign:1, u:2, v:0}, {axis:1, sign:-1, u:0, v:2},
+        {axis:2, sign:1, u:0, v:1}, {axis:2, sign:-1, u:1, v:0}
+      ];
+      for (const face of faces) {
+        const start = positions.length / 3;
+        for (let y=0; y<=steps; y++) {
+          for (let x=0; x<=steps; x++) {
+            const p = [0,0,0];
+            p[face.axis] = half[face.axis] * face.sign;
+            p[face.u] = -half[face.u] + (2*half[face.u]*x/steps);
+            p[face.v] = -half[face.v] + (2*half[face.v]*y/steps);
+            const c = p.map((v,i)=>Math.max(-inner[i], Math.min(inner[i],v)));
+            const delta = p.map((v,i)=>v-c[i]);
+            const len = Math.hypot(delta[0],delta[1],delta[2]) || 1;
+            const pos = c.map((v,i)=>v + delta[i]/len*radius);
+            let normal = delta.map(v=>v/len);
+            if (Math.hypot(delta[0],delta[1],delta[2]) < 1e-6) { normal = [0,0,0]; normal[face.axis]=face.sign; }
+            positions.push(...pos); normals.push(...normal);
+          }
+        }
+        for (let y=0; y<steps; y++) {
+          for (let x=0; x<steps; x++) {
+            const a=start+y*(steps+1)+x, b=a+1, c=a+steps+1, e=c+1;
+            indices.push(a,b,c, b,e,c);
+          }
+        }
+      }
+      return geometry(positions,normals,indices);
+    }
+    function torus(major, tube, radial=36, tubular=10) {
+      const positions=[], normals=[], indices=[];
+      for(let i=0;i<=radial;i++) {
+        const u=i/radial*Math.PI*2;
+        for(let j=0;j<=tubular;j++) {
+          const v=j/tubular*Math.PI*2;
+          const nx=Math.cos(v)*Math.cos(u), ny=Math.cos(v)*Math.sin(u), nz=Math.sin(v);
+          positions.push((major+tube*Math.cos(v))*Math.cos(u),(major+tube*Math.cos(v))*Math.sin(u),tube*Math.sin(v));
+          normals.push(nx,ny,nz);
+        }
+      }
+      for(let i=0;i<radial;i++) for(let j=0;j<tubular;j++) {
+        const a=i*(tubular+1)+j,b=a+tubular+1;
+        indices.push(a,b,a+1,b,b+1,a+1);
+      }
+      return geometry(positions,normals,indices);
+    }
+    function disk(radius, depth, segments=40) {
+      const positions=[], normals=[], indices=[];
+      positions.push(0,0,depth/2); normals.push(0,0,1);
+      for(let i=0;i<=segments;i++) {
+        const a=i/segments*Math.PI*2;
+        positions.push(Math.cos(a)*radius,Math.sin(a)*radius,depth/2); normals.push(0,0,1);
+      }
+      for(let i=1;i<=segments;i++) indices.push(0,i,i+1);
+      const back=positions.length/3; positions.push(0,0,-depth/2); normals.push(0,0,-1);
+      const base=positions.length/3;
+      for(let i=0;i<=segments;i++) {
+        const a=i/segments*Math.PI*2;
+        positions.push(Math.cos(a)*radius,Math.sin(a)*radius,-depth/2); normals.push(0,0,-1);
+      }
+      for(let i=1;i<=segments;i++) indices.push(back,base+i+1,base+i);
+      return geometry(positions,normals,indices);
+    }
+    const G = {
+      barH: roundedBox(2.08,.66,.62,.115,8),
+      barV: roundedBox(.66,2.08,.62,.115,8),
+      hub: roundedBox(.77,.77,.69,.11,8),
+      ring: torus(.155,.038,36,12),
+      ringSmall: torus(.10,.018,28,8),
+      bore: disk(.115,.022,36),
+      plate: roundedBox(.34,.07,.035,.025,4),
+      capsule: roundedBox(.12,.035,.025,.012,4)
+    };
+    const mat = {
+      porcelain: {color:[.79,.81,.83], metal:.18, rough:.24, emission:0},
+      cobalt: {color:[.045,.11,.82], metal:.34, rough:.2, emission:.025},
+      graphite: {color:[.065,.075,.095], metal:.72, rough:.25, emission:0},
+      silver: {color:[.42,.49,.58], metal:.86, rough:.18, emission:0},
+      black: {color:[.012,.016,.023], metal:.3, rough:.34, emission:0},
+      signal: {color:[.12,.25,.98], metal:.3, rough:.24, emission:.14}
+    };
+    function part(geo, material, position=[0,0,0], rotation=[0,0,0], scale=[1,1,1]) { return {geo, material, position, rotation, scale}; }
+    const socketPositions = [[-.78,0],[.78,0],[0,-.78],[0,.78]];
+    function makeCross(materialName, detailName='silver') {
+      const parts=[];
+      parts.push(part(G.barH,materialName));
+      parts.push(part(G.barV,materialName));
+      parts.push(part(G.hub,detailName));
+      for(let i=0;i<socketPositions.length;i++) {
+        const [x,y]=socketPositions[i];
+        parts.push(part(G.bore,'black',[x,y,.319]));
+        parts.push(part(G.ring,detailName,[x,y,.34]));
+        parts.push(part(G.ringSmall,'signal',[x,y,.343]));
+      }
+      // Three inset index marks on the top shoulder: a manufacturing detail, not decorative UI.
+      parts.push(part(G.plate,detailName,[0,.18,.355]));
+      parts.push(part(G.capsule,'signal',[0,.18,.377]));
+      return parts;
+    }
+
+    const objects = [
+      {name:'A', pos:[.82,.12,.05], rot:[.28,-.38,.16], scale:1.12, material:'cobalt', detail:'silver', mass:1.3},
+      {name:'B', pos:[-.92,1.05,-.8], rot:[-.48,.34,-.62], scale:.65, material:'porcelain', detail:'silver', mass:.8},
+      {name:'C', pos:[2.12,1.12,-1.15], rot:[.34,.61,.4], scale:.58, material:'graphite', detail:'silver', mass:.72},
+      {name:'D', pos:[-1.92,-.2,-.25], rot:[.52,-.25,.92], scale:.73, material:'porcelain', detail:'graphite', mass:.9},
+      {name:'E', pos:[-.56,-1.34,-.9], rot:[-.72,.56,.38], scale:.63, material:'cobalt', detail:'silver', mass:.8},
+      {name:'F', pos:[1.91,-1.18,-.42], rot:[.61,.18,-.49], scale:.67, material:'graphite', detail:'porcelain', mass:.86},
+      {name:'G', pos:[-.05,1.93,-1.65], rot:[.3,-.8,.42], scale:.42, material:'silver', detail:'cobalt', mass:.6},
+      {name:'H', pos:[2.83,.02,-1.6], rot:[-.8,.43,-.2], scale:.42, material:'porcelain', detail:'silver', mass:.55},
+      {name:'I', pos:[-2.7,1.3,-1.9], rot:[.24,.62,.95], scale:.39, material:'cobalt', detail:'silver', mass:.55},
+      {name:'J', pos:[-2.38,-1.45,-1.7], rot:[.8,-.3,.2], scale:.43, material:'graphite', detail:'silver', mass:.58},
+      {name:'K', pos:[.9,-2.13,-1.7], rot:[-.28,.86,-.7], scale:.38, material:'silver', detail:'graphite', mass:.5}
+    ].map((o,i)=>({...o, parts:makeCross(o.material,o.detail), velocity:[0,0,0], rotationVelocity:[0,0,0], impulse:0, phase:i*1.37}));
+
+    // Minimal matrix math, kept local so the scene has no runtime library dependency.
+    const identity=()=>new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);
+    function multiply(a,b) {
+      const o=new Float32Array(16);
+      for(let c=0;c<4;c++) for(let r=0;r<4;r++) o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];
+      return o;
+    }
+    function translate(x,y,z) { const m=identity();m[12]=x;m[13]=y;m[14]=z;return m; }
+    function scaleM(x,y,z) { const m=identity();m[0]=x;m[5]=y;m[10]=z;return m; }
+    function rotateX(a) { const m=identity(),c=Math.cos(a),s=Math.sin(a);m[5]=c;m[6]=s;m[9]=-s;m[10]=c;return m; }
+    function rotateY(a) { const m=identity(),c=Math.cos(a),s=Math.sin(a);m[0]=c;m[2]=-s;m[8]=s;m[10]=c;return m; }
+    function rotateZ(a) { const m=identity(),c=Math.cos(a),s=Math.sin(a);m[0]=c;m[1]=s;m[4]=-s;m[5]=c;return m; }
+    function perspective(fov,aspect,near,far) {
+      const f=1/Math.tan(fov/2),nf=1/(near-far),m=new Float32Array(16);
+      m[0]=f/aspect;m[5]=f;m[10]=(far+near)*nf;m[11]=-1;m[14]=2*far*near*nf;return m;
+    }
+    function lookAt(eye,target,up=[0,1,0]) {
+      let zx=eye[0]-target[0],zy=eye[1]-target[1],zz=eye[2]-target[2];let l=Math.hypot(zx,zy,zz)||1;zx/=l;zy/=l;zz/=l;
+      let xx=up[1]*zz-up[2]*zy,xy=up[2]*zx-up[0]*zz,xz=up[0]*zy-up[1]*zx;l=Math.hypot(xx,xy,xz)||1;xx/=l;xy/=l;xz/=l;
+      const yx=zy*xz-zz*xy,yy=zz*xx-zx*xz,yz=zx*xy-zy*xx;
+      const m=identity();m[0]=xx;m[1]=yx;m[2]=zx;m[4]=xy;m[5]=yy;m[6]=zy;m[8]=xz;m[9]=yz;m[10]=zz;
+      m[12]=-(xx*eye[0]+xy*eye[1]+xz*eye[2]);m[13]=-(yx*eye[0]+yy*eye[1]+yz*eye[2]);m[14]=-(zx*eye[0]+zy*eye[1]+zz*eye[2]);return m;
+    }
+    function normalMatrix(m) {
+      // Inverse transpose of upper-left 3x3; non-uniform scaling is not used, but keep the full transform correct.
+      const a=m[0],b=m[4],c=m[8],d=m[1],e=m[5],f=m[9],g=m[2],h=m[6],i=m[10];
+      const A=e*i-f*h,B=f*g-d*i,C=d*h-e*g,det=a*A+b*B+c*C || 1;
+      return new Float32Array([A/det,(c*h-b*i)/det,(b*f-c*e)/det,B/det,(a*i-c*g)/det,(c*d-a*f)/det,C/det,(b*g-a*h)/det,(a*e-b*d)/det]);
+    }
+    function mergeParts(parts) {
+      const positions=[], normals=[], colors=[], materialData=[], indices=[];
+      for (const item of parts) {
+        const local=multiply(translate(...item.position),multiply(rotateZ(item.rotation[2]),multiply(rotateY(item.rotation[1]),multiply(rotateX(item.rotation[0]),scaleM(...item.scale)))));
+        const nmat=normalMatrix(local), source=item.geo, base=positions.length/3, material=mat[item.material];
+        for(let i=0;i<source.positions.length;i+=3) {
+          const x=source.positions[i],y=source.positions[i+1],z=source.positions[i+2];
+          positions.push(local[0]*x+local[4]*y+local[8]*z+local[12],local[1]*x+local[5]*y+local[9]*z+local[13],local[2]*x+local[6]*y+local[10]*z+local[14]);
+          const nx=source.normals[i],ny=source.normals[i+1],nz=source.normals[i+2];
+          const tx=nmat[0]*nx+nmat[3]*ny+nmat[6]*nz,ty=nmat[1]*nx+nmat[4]*ny+nmat[7]*nz,tz=nmat[2]*nx+nmat[5]*ny+nmat[8]*nz;
+          const len=Math.hypot(tx,ty,tz)||1;normals.push(tx/len,ty/len,tz/len);
+          colors.push(...material.color);materialData.push(material.metal,material.rough,material.emission);
+        }
+        for(const index of source.indices) indices.push(base+index);
+      }
+      const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+      const buffers=[];
+      const attrs=[[positions,0],[normals,1],[colors,2],[materialData,3]];
+      for(const [data,location] of attrs) {
+        const buffer=gl.createBuffer();buffers.push(buffer);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);gl.enableVertexAttribArray(location);gl.vertexAttribPointer(location,3,gl.FLOAT,false,0,0);
+      }
+      const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(indices),gl.STATIC_DRAW);gl.bindVertexArray(null);
+      return {vao,count:indices.length,buffers,indexBuffer:ib};
+    }
+    const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+    const mix=(a,b,t)=>a+(b-a)*t;
+    const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
+    const pointer={x:0,y:0,tx:0,ty:0,down:false,parallax:true};
+    let width=1,height=1,dpr=1,scrollProgress=0,lastTime=0,burst=0,scrollTarget=0;
+    let camera=[0,0,9.4], cameraTarget=[0,0,9.4];
+
+    function resize() {
+      const rect=stage.getBoundingClientRect();
+      width=Math.max(1,rect.width);height=Math.max(1,rect.height);dpr=Math.min(window.devicePixelRatio||1,1.7);
+      canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+      gl.viewport(0,0,canvas.width,canvas.height);
+      dustCanvas.width=Math.round(width*dpr);dustCanvas.height=Math.round(height*dpr);
+      dustCanvas.style.width=width+'px';dustCanvas.style.height=height+'px';
+      drawDust();
+    }
+    const dust=[];
+    function makeDust(){
+      let seed=144;
+      const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+      for(let i=0;i<130;i++) dust.push({x:rand(),y:rand(),r:.35+rand()*1.05,a:.12+rand()*.28,phase:rand()*6.28});
+    }
+    function drawDust(){
+      const ctx=dustCanvas.getContext('2d');if(!ctx)return;
+      ctx.clearRect(0,0,dustCanvas.width,dustCanvas.height);
+      for(const p of dust){ctx.fillStyle='rgba(185,202,226,'+p.a+')';ctx.beginPath();ctx.arc(p.x*dustCanvas.width,p.y*dustCanvas.height,p.r*dpr,0,Math.PI*2);ctx.fill();}
+    }
+    makeDust();
+    function pointerMove(event){
+      const r=stage.getBoundingClientRect();
+      pointer.tx=((event.clientX-r.left)/r.width-.5)*2;
+      pointer.ty=-((event.clientY-r.top)/r.height-.5)*2;
+      $('cursorLabel').style.opacity=window.innerWidth>800?'1':'0';
+      $('cursorLabel').style.transform='translate('+(event.clientX+15)+'px,'+(event.clientY+13)+'px)';
+    }
+    stage.addEventListener('pointermove',pointerMove,{passive:true});
+    stage.addEventListener('pointerleave',()=>{$('cursorLabel').style.opacity='0';pointer.tx=0;pointer.ty=0;},{passive:true});
+    stage.addEventListener('pointerdown',()=>{pointer.down=true;burst=1;});
+    window.addEventListener('pointerup',()=>{pointer.down=false;});
+    $('menuOpen').addEventListener('click',()=>{commandPanel.classList.add('open');commandPanel.setAttribute('aria-hidden','false');});
+    $('menuClose').addEventListener('click',()=>{commandPanel.classList.remove('open');commandPanel.setAttribute('aria-hidden','true');});
+    commandPanel.querySelectorAll('[data-jump]').forEach(link=>link.addEventListener('click',e=>{
+      e.preventDefault();const p=Number(link.dataset.jump);const bounds=$('experience').getBoundingClientRect();const start=window.scrollY+bounds.top;window.scrollTo({top:start+p*($('experience').offsetHeight-window.innerHeight),behavior:reducedMotion?'auto':'smooth'});commandPanel.classList.remove('open');commandPanel.setAttribute('aria-hidden','true');
+    }));
+    $('replay').addEventListener('click',()=>window.scrollTo({top:0,behavior:reducedMotion?'auto':'smooth'}));
+
+    function updateScroll(){
+      const r=$('experience').getBoundingClientRect();
+      scrollProgress=clamp(-r.top/Math.max(1,r.height-window.innerHeight),0,1);
+      progressFill.style.transform='scaleX('+scrollProgress+')';
+      progressValue.textContent=String(Math.round(scrollProgress*100)).padStart(2,'0');
+      let n=1,name='ASSEMBLY',label='ENTER THE ASSEMBLY',copy='A system of machined connectors, held in suspension. Move through the assembly. Change its state.';
+      if(scrollProgress>.34){n=2;name='SEPARATION';label='FOLLOW THE FORCE';copy='The joints release. Every component takes its own path through the field.';}
+      if(scrollProgress>.72){n=3;name='ALIGNMENT';label='RETURN TO FORM';copy='Distance becomes structure. The scattered parts find a new relation.';}
+      chapterNo.textContent=String(n).padStart(2,'0');chapterName.textContent=name;scrollLabel.textContent=label;
+      if(intro.textContent!==copy) intro.textContent=copy;
+    }
+    window.addEventListener('scroll',updateScroll,{passive:true});
+
+    for (const object of objects) { object.geo = mergeParts(object.parts); object.vao = object.geo.vao; object.count = object.geo.count; }
+    // The 11 reusable component meshes are now merged into one draw per complete assembly.
+    for (const item of Object.values(G)) gl.deleteVertexArray(item.vao);
+    function drawObject(object, parent) {
+      gl.uniformMatrix4fv(loc.model,false,parent);
+      gl.uniformMatrix3fv(loc.normalMatrix,false,normalMatrix(parent));
+      gl.bindVertexArray(object.vao);
+      gl.drawElements(gl.TRIANGLES,object.count,gl.UNSIGNED_INT,0);
+    }
+
+    function frame(now){
+      requestAnimationFrame(frame);
+      const time=Math.min(.04,(now-lastTime)/1000||0);lastTime=now;
+      const t=reducedMotion?0:now*.001;
+      const response=1-Math.pow(.001,time*60);
+      const targetPointerX=pointer.parallax?pointer.tx:0;
+      const targetPointerY=pointer.parallax?pointer.ty:0;
+      pointer.x+=(targetPointerX-pointer.x)*response;
+      pointer.y+=(targetPointerY-pointer.y)*response;
+      const p=scrollProgress;
+      const transition=smooth(.23,.83,p);
+      const align=smooth(.73,1,p);
+      cameraTarget=[mix(0,.58,transition)+pointer.x*.13,mix(0,.1,transition)+pointer.y*.1,mix(9.35,7.65,transition)+align*1.45];
+      camera[0]=mix(camera[0],cameraTarget[0],response*.72);camera[1]=mix(camera[1],cameraTarget[1],response*.72);camera[2]=mix(camera[2],cameraTarget[2],response*.72);
+      gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
+      gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      gl.useProgram(program);
+      const aspect=width/height;
+      const projection=perspective((38+(1-aspect)*5)*Math.PI/180,aspect,.1,60);
+      const view=lookAt(camera,[.35+pointer.x*.07,0,0]);
+      gl.uniformMatrix4fv(loc.view,false,view);gl.uniformMatrix4fv(loc.projection,false,projection);gl.uniform3fv(loc.camera,camera);
+      if(burst>0) burst=Math.max(0,burst-time*1.65);
+      for(let i=0;i<objects.length;i++){
+        const o=objects[i];
+        const angle=(i/objects.length)*Math.PI*2+.35;
+        const radius=1.85+(i%3)*.24;
+        const ringPos=[Math.cos(angle)*radius+0.38,Math.sin(angle)*radius*.72,Math.sin(angle*2)*.52-.3];
+        const target=[mix(o.pos[0],ringPos[0],transition),mix(o.pos[1],ringPos[1],transition),mix(o.pos[2],ringPos[2],transition)];
+        const mousePush=(pointer.x*.19)*(i%2?1:-1);
+        target[0]+=pointer.x*.22 + mousePush;
+        target[1]+=pointer.y*.15 + Math.sin(t*.7+o.phase)*.06;
+        target[2]+=Math.cos(t*.55+o.phase)*.09;
+        if(burst>0){
+          const burstStrength=burst*burst;
+          target[0]+=Math.sin(o.phase*4.3)*.52*burstStrength;
+          target[1]+=Math.cos(o.phase*2.9)*.44*burstStrength;
+          target[2]+=Math.sin(o.phase*1.7)*.6*burstStrength;
+        }
+        const follow=1-Math.exp(-time*(4.5+o.mass*1.5));
+        o.current=o.current||o.pos.slice();o.rotation=o.rotation||o.rot.slice();
+        for(let k=0;k<3;k++) o.current[k]=mix(o.current[k],target[k],follow);
+        const rotTarget=[o.rot[0]+pointer.y*.16+Math.sin(t*.31+o.phase)*.055, o.rot[1]+pointer.x*.24+t*.045*(i%2?1:-1)+p*.45, o.rot[2]+pointer.x*.12+Math.cos(t*.25+o.phase)*.045+p*(i%2?-.7:.7)];
+        for(let k=0;k<3;k++) o.rotation[k]=mix(o.rotation[k],rotTarget[k],follow*.75);
+        const scaleFactor=mix(1,.83,align);
+        const parent=multiply(translate(...o.current),multiply(rotateZ(o.rotation[2]),multiply(rotateY(o.rotation[1]),multiply(rotateX(o.rotation[0]),scaleM(o.scale*scaleFactor,o.scale*scaleFactor,o.scale*scaleFactor)))));
+        drawObject(o.geo,parent);
+      }
+    }
+    try {
+      resize(); updateScroll();
+      const observer=new ResizeObserver(resize);observer.observe(stage);
+      requestAnimationFrame(frame);
+    } catch(error) {
+      console.error(error);
+      intro.textContent='The geometry could not be initialised on this device. Reload with WebGL 2 enabled.';
+    }
+  })();
+  </script>
+</body>
+</html>
