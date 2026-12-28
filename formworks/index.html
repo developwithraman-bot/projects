@@ -1196,6 +1196,7 @@ const storyContent=[
  {kicker:'06 / WHAT COMES NEXT',title:'Bring the idea into focus.',copy:'Tell us what you want to make. We will find its form.',tone:'light',palette:'form',motion:'right'}
 ];
 const clampStory=v=>Math.max(0,Math.min(1,v));
+const clampPointer=v=>Math.max(-1,Math.min(1,v));
 const mixStory=(a,b,t)=>a+(b-a)*t;
 const smoothStory=t=>t*t*(3-2*t);
 const storyCameraPath=[[0,.10,13.8],[.18,.20,13.2],[-.14,.14,12.8],[.14,-.08,12.1],[-.10,.12,11.7],[.04,0,11.1]];
@@ -1434,7 +1435,7 @@ const renderStoryFrame=(time,dt)=>{
  const pointerDepth=mobile?.12:.72;
  storyCamera.position.set(cam[0]+storyPointerX*pointerDepth,cam[1]-storyPointerY*(mobile?.08:.42),cam[2]+(mobile?3.7:0));
  storyCamera.lookAt((mobile?0:0.32)+storyPointerX*.2,(mobile?-.62:0)-storyPointerY*.12,-1.05);
- storyRig.position.set((mobile?0:rig[0])-(mobile?0:storyPointerX*.2),rig[1]+storyPointerY*.12,rig[2]);
+ storyRig.position.set((mobile?0:rig[0])-(mobile?0:storyPointerX*.2),mobile?-1.28+storyPointerY*.08:rig[1]+storyPointerY*.12,rig[2]);
  storyRig.scale.setScalar((mobile?.78:1)*(1+storyCurrentProgress*.085));
  storyRig.rotation.set(.34+storyPointerY*.14,.08+storyPointerX*.13, time*.105+storyCurrentProgress*.88);
  if(storyFarField){storyFarField.position.set(-storyPointerX*.18,storyPointerY*.12,0);storyFarField.rotation.z=time*.001+storyCurrentProgress*.045;}
@@ -1491,9 +1492,8 @@ storyStage?.addEventListener('pointermove',event=>{
  if(event.pointerType==='touch')return;
  const rect=storyStage.getBoundingClientRect();
  if(!rect.width||!rect.height)return;
- storyTargetX=clampStory(((event.clientX-rect.left)/rect.width-.5)*2);
- storyTargetY=clampStory(((event.clientY-rect.top)/rect.height-.5)*2);
- storyTargetY=clampStory(((event.clientY-rect.top)/rect.height-.5)*2);
+ storyTargetX=clampPointer(((event.clientX-rect.left)/rect.width-.5)*2);
+ storyTargetY=clampPointer(((event.clientY-rect.top)/rect.height-.5)*2);
  scheduleStoryFrame();
 },{passive:true});
 storyStage?.addEventListener('pointerleave',()=>{storyTargetX=0;storyTargetY=0;scheduleStoryFrame();},{passive:true});
