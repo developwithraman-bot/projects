@@ -248,6 +248,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(max-width:900px){.hero-stage{min-height:390px}.carousel-viewport{height:clamp(410px,68vw,590px)}.project-card{width:72vw;height:clamp(340px,54vw,520px)}}
 @media(max-width:650px){.hero-stage{height:40vh;min-height:290px;max-height:390px;margin-top:16px}.particle-label{font-size:6px}.particle-label-top{top:3%}.particle-label-bottom{bottom:3%}.carousel-viewport{height:clamp(410px,116vw,540px);perspective:1100px}.project-card{width:82vw;height:min(112vw,500px);max-height:500px}.project-card .project-overlay{padding:18px}.project-card .project-title{font-size:48px}.carousel-footer{padding-top:22px}}
 @media(prefers-reduced-motion:reduce){.project-card{transition:none!important}.hero-stage #particle-field{display:none}.particle-fallback{opacity:.5}}
+
+/* Portal gallery refinement: stable depth stack, wrap-safe transitions and visible aperture. */
+.carousel-viewport{perspective:1650px;perspective-origin:50% 47%;overflow:hidden;isolation:isolate;contain:paint}
+.carousel-viewport:before{inset:0;background:radial-gradient(ellipse at 50% 52%,rgba(215,123,85,.16),transparent 43%),radial-gradient(ellipse at 50% 52%,rgba(238,237,232,.055),transparent 68%);filter:blur(18px)}
+.carousel-viewport:after{content:"";position:absolute;z-index:0;pointer-events:none;left:50%;top:50%;width:min(78vw,1040px);height:min(42vw,440px);transform:translate(-50%,-50%) rotateX(66deg);border:1px solid rgba(238,237,232,.17);border-radius:50%;box-shadow:0 0 0 28px rgba(238,237,232,.025),0 0 0 58px rgba(215,123,85,.035),0 0 70px rgba(215,123,85,.12);opacity:.8}
+.project-track{position:relative;width:100%;height:100%;transform-style:preserve-3d;will-change:transform;z-index:1}
+.project-card{transition:transform 1.05s cubic-bezier(.16,1,.3,1),opacity .8s ease,filter .8s ease;transform-style:preserve-3d;backface-visibility:hidden;will-change:transform,opacity;box-shadow:0 34px 100px rgba(0,0,0,.42)}
+.project-card.is-active{outline:1px solid rgba(238,237,232,.18);box-shadow:0 38px 120px rgba(0,0,0,.5),0 0 60px rgba(215,123,85,.08)}
+.project-card:not(.is-active){filter:brightness(.72) saturate(.78)}
+@media(max-width:650px){.carousel-viewport:after{width:115vw;height:64vw;opacity:.62}.project-card{max-width:86vw}}
+@media(prefers-reduced-motion:reduce){.carousel-viewport:after{display:none}.project-card{transition:none!important}}
 </style>
 </head>
 <body>
@@ -373,19 +384,19 @@ const particleCanvas=document.getElementById("particle-field");
 if(stage&&particleCanvas&&!reduced){
  try{
   const renderer=new THREE.WebGLRenderer({canvas:particleCanvas,alpha:true,antialias:!coarse,powerPreference:"low-power"});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,coarse?1:1.35));
   renderer.setSize(stage.clientWidth,stage.clientHeight,false);
   renderer.setClearColor(0x000000,0);
   const scene=new THREE.Scene();
   const camera=new THREE.PerspectiveCamera(38,stage.clientWidth/stage.clientHeight,.1,100);
   camera.position.set(0,0,9.4);
-  const cols=164,rows=112,positions=new Float32Array(cols*rows*3),seeds=new Float32Array(cols*rows);
+  const cols=136,rows=92,positions=new Float32Array(cols*rows*3),seeds=new Float32Array(cols*rows);
   let p=0;
   for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
    positions[p*3]=(x/(cols-1)-.5)*7.5;
    positions[p*3+1]=(y/(rows-1)-.5)*5.05;
    positions[p*3+2]=0;
-   seeds[p]=(Math.sin(x*12.9898+y*78.233)*43758.5453)%1;
+   seeds[p]=Math.abs(Math.sin(x*12.9898+y*78.233)*43758.5453)%1;
    p++;
   }
   const geometry=new THREE.BufferGeometry();
@@ -454,42 +465,56 @@ if(!reduced){
 }
 const viewport=document.getElementById("carousel-viewport"),track=document.getElementById("project-track"),cards=track?[...track.querySelectorAll(".project-card")]:[],progress=document.getElementById("carousel-progress"),prev=document.getElementById("prev-project"),next=document.getElementById("next-project"),counter=document.querySelector(".work-count strong");
 if(viewport&&cards.length){
- let active=0,dragging=false,startX=0,dragDelta=0,lastWheel=0,wheelLock=false;
- const total=cards.length,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
- const wrap=i=>(i%total+total)%total;
- function paint(){
-  const mobile=matchMedia("(max-width:650px)").matches;
+ let active=0,dragging=false,startX=0,dragDelta=0,lastWheel=0,suppressClick=false;
+ const total=cards.length,wrap=i=>(i%total+total)%total;
+ const mobile=()=>matchMedia("(max-width:650px)").matches;
+ function deltaFor(i,origin){let d=i-origin;if(d>total/2)d-=total;if(d< -total/2)d+=total;return d;}
+ function paint(previous=active,teleport=false){
+  const isMobile=mobile(),width=viewport.clientWidth;
+  const spread=width*(isMobile?.53:.49),depth=isMobile?235:340,angle=isMobile?24:27;
   cards.forEach((card,i)=>{
-   let delta=i-active;
-   if(delta>total/2)delta-=total;
-   if(delta< -total/2)delta+=total;
-   const distance=Math.abs(delta),side=mobile?62:66,depth=mobile?170:235,angle=mobile?28:32;
-   const x=delta*side, z=-distance*depth, ry=delta*-angle, scale=Math.max(.66,1-distance*.105), opacity=Math.max(.28,1-distance*.2);
-   card.style.transform="translate3d(calc(-50% + "+x+"vw),-50%,"+z+"px) rotateY("+ry+"deg) scale("+scale+")";
-   card.style.opacity=opacity;
-   card.style.zIndex=String(100-distance);
+   const delta=deltaFor(i,active),oldDelta=deltaFor(i,previous),distance=Math.abs(delta);
+   const x=delta*spread,z=-distance*depth,ry=delta*-angle;
+   const scale=Math.max(.62,1-distance*(isMobile?.105:.09));
+   const opacity=Math.max(.08,1-distance*(isMobile?.24:.22));
+   const transform="translate3d(calc(-50% + "+x+"px),-50%,"+z+"px) rotateY("+ry+"deg) scale("+scale+")";
+   const wrapped=teleport&&Math.abs(delta-oldDelta)>1.5;
+   if(wrapped)card.style.transition="none";
+   card.style.transform=transform;
+   card.style.opacity=String(opacity);
+   card.style.zIndex=String(100-Math.round(distance*10));
    card.style.pointerEvents=distance>1?"none":"auto";
-   card.setAttribute("aria-hidden",distance===0?"false":"true");
+   card.setAttribute("aria-hidden",distance>1?"true":"false");
+   card.inert=distance>1;
    card.classList.toggle("is-active",distance===0);
+   if(wrapped)requestAnimationFrame(()=>{card.style.transition="";});
   });
   if(progress)progress.style.width=((active+1)/total*100)+"%";
   if(counter)counter.textContent=String(active+1).padStart(2,"0")+" / "+String(total).padStart(2,"0");
-  if(prev)prev.disabled=false;if(next)next.disabled=false;
  }
- function go(index){active=wrap(index);paint();}
+ function go(index){const previous=active;active=wrap(index);paint(previous,true);}
  if(prev)prev.addEventListener("click",()=>go(active-1));
  if(next)next.addEventListener("click",()=>go(active+1));
  viewport.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(active+1);}if(e.key==="ArrowLeft"){e.preventDefault();go(active-1);}});
- viewport.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;dragging=true;startX=e.clientX;dragDelta=0;viewport.classList.add("is-dragging");viewport.setPointerCapture?.(e.pointerId);});
- viewport.addEventListener("pointermove",e=>{if(!dragging)return;dragDelta=e.clientX-startX;});
- const release=()=>{if(!dragging)return;dragging=false;viewport.classList.remove("is-dragging");if(Math.abs(dragDelta)>36)go(active+(dragDelta<0?1:-1));};
- viewport.addEventListener("pointerup",release);viewport.addEventListener("pointercancel",release);
+ viewport.addEventListener("pointerdown",e=>{
+  if(e.target.closest("a,button"))return;
+  if(e.pointerType==="mouse"&&e.button!==0)return;
+  dragging=true;startX=e.clientX;dragDelta=0;suppressClick=false;
+  viewport.classList.add("is-dragging");
+  try{viewport.setPointerCapture(e.pointerId);}catch(_){}
+ });
+ viewport.addEventListener("pointermove",e=>{if(!dragging)return;dragDelta=e.clientX-startX;if(Math.abs(dragDelta)>8)suppressClick=true;});
+ const release=()=>{if(!dragging)return;dragging=false;viewport.classList.remove("is-dragging");if(Math.abs(dragDelta)>38)go(active+(dragDelta<0?1:-1));};
+ viewport.addEventListener("pointerup",release);
+ viewport.addEventListener("pointercancel",release);
+ viewport.addEventListener("click",e=>{if(suppressClick){e.preventDefault();e.stopPropagation();suppressClick=false;}},true);
  viewport.addEventListener("wheel",e=>{
-  const now=performance.now();if(now-lastWheel<520)return;
-  if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||Math.abs(e.deltaY)>8){e.preventDefault();lastWheel=now;go(active+((e.deltaX||e.deltaY)>0?1:-1));}
+  if(Math.abs(e.deltaX)<18)return;
+  const now=performance.now();if(now-lastWheel<420)return;
+  e.preventDefault();lastWheel=now;go(active+(e.deltaX>0?1:-1));
  },{passive:false});
- window.addEventListener("resize",paint,{passive:true});
- paint();
+ window.addEventListener("resize",()=>paint(active,false),{passive:true});
+ paint(active,false);
 }
 const form=document.getElementById("enquiry-form"),message=document.getElementById("form-message");
 if(form)form.addEventListener("submit",e=>{e.preventDefault();if(!form.reportValidity())return;if(message)message.textContent="Your details are valid, but enquiry delivery is not configured yet. Contact the studio directly to send your brief.";});
