@@ -283,11 +283,12 @@ const draw=now=>{
 };
 const startHero=()=>{if(!heroRaf&&!document.hidden){heroVisible=true;heroLastFrame=0;heroRaf=requestAnimationFrame(draw);}};
 const stopHero=()=>{heroVisible=false;if(heroRaf){cancelAnimationFrame(heroRaf);heroRaf=0;}};
-if('IntersectionObserver'in window){
+if(reduced){
+ heroVisible=true;heroRenderer.render(heroScene,heroCamera);
+}else if('IntersectionObserver'in window){
  const observer=new IntersectionObserver(entries=>{if(entries[0]?.isIntersecting)startHero();else stopHero();},{rootMargin:'12% 0px'});
  observer.observe(heroRoot);
 }else{heroVisible=true;heroRaf=requestAnimationFrame(draw);}
-if(reduced){heroVisible=true;heroRenderer.render(heroScene,heroCamera);}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopHero();else if(!reduced)startHero();});
 }catch(e){console.error('FORMWORKS cinematic hero fallback',e);}
 
