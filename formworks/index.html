@@ -1082,6 +1082,31 @@ footer a{color:rgba(242,241,238,.65)}
  .story-transition-wipe{display:none!important}
 }
 </style>
+
+<style id="formworks-hard-vertical-progress">
+/* Dedicated straight vertical indicator. No SVG, circle, ring, or rounded capsule. */
+#hero-progress-line{
+ position:absolute!important;z-index:20!important;left:auto!important;right:clamp(26px,8vw,120px)!important;top:50%!important;
+ width:28px!important;height:176px!important;aspect-ratio:auto!important;
+ transform:translateY(-50%)!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:space-between!important;gap:12px!important;
+ border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;
+ filter:none!important;pointer-events:none!important;color:#f3eee5!important;
+}
+#hero-progress-line>span{font:500 9px/1 "DM Mono",monospace!important;letter-spacing:.04em!important;font-variant-numeric:tabular-nums}
+#hero-progress-line>small{position:static!important;inset:auto!important;font:6px/1 "DM Mono",monospace!important;letter-spacing:.12em!important;white-space:nowrap;color:rgba(238,239,232,.55)!important}
+#hero-progress-line .hero-progress-track{position:relative!important;display:block!important;flex:1 1 auto!important;width:1px!important;min-height:100px!important;max-height:none!important;height:auto!important;overflow:hidden!important;border:0!important;border-radius:0!important;background:rgba(210,220,220,.28)!important}
+#hero-progress-line .hero-progress-track i{position:absolute!important;display:block!important;left:0!important;right:0!important;top:0!important;bottom:auto!important;width:100%!important;height:100%!important;border:0!important;border-radius:0!important;background:#d8b48c!important;box-shadow:0 0 8px rgba(120,184,197,.35)!important;transform:scaleY(0);transform-origin:top center!important;will-change:transform}
+.story-stage[data-tone="light"] #hero-progress-line{color:#182b31!important}
+.story-stage[data-tone="light"] #hero-progress-line>small{color:rgba(24,43,49,.58)!important}
+.story-stage[data-tone="light"] #hero-progress-line .hero-progress-track{background:rgba(24,43,49,.22)!important}
+.story-stage[data-tone="light"] #hero-progress-line .hero-progress-track i{background:#a96f55!important}
+@media(max-width:760px){
+ #hero-progress-line{right:18px!important;top:64%!important;width:24px!important;height:142px!important}
+ #hero-progress-line .hero-progress-track{min-height:78px!important}
+}
+@media(prefers-reduced-motion:reduce){#hero-progress-line .hero-progress-track i{transition:none!important}}
+</style>
 </head>
 <body>
 <div class="site-progress" id="site-progress" aria-hidden="true"><span id="site-progress-fill"></span></div>
@@ -1103,9 +1128,9 @@ footer a{color:rgba(242,241,238,.65)}
   </div>
   <div class="story-object-label">FORM CORE <i>—</i> PHASE 02 / BLOCKOUT</div>
   
-  <div class="portal-progress" aria-label="Experience progress">
-   <span class="portal-progress-count" id="story-progress">00%</span>
-   <div class="portal-progress-rail" aria-hidden="true"><i id="portal-progress-fill"></i></div>
+  <div id="hero-progress-line" aria-label="Experience progress">
+   <span id="story-progress">00%</span>
+   <div class="hero-progress-track" aria-hidden="true"><i id="portal-progress-fill"></i></div>
    <small id="portal-progress-chapter">01 / 06</small>
   </div>
   <div class="story-transition-wipe" id="story-transition-wipe" aria-hidden="true"></div>
