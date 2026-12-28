@@ -996,6 +996,29 @@ footer a{color:rgba(242,241,238,.65)}
 }
 @media(prefers-reduced-motion:reduce){#contact input,#contact textarea,#contact .btn{transition:none!important}}
 
+
+/* Cinematic chapter UI: no numbered side rail or viewport-edge progress strip. */
+.story-index,[data-story-to],.story-progress-track,.story-readout,.site-progress{display:none!important}
+.portal-progress{position:absolute;z-index:7;left:69%;top:50%;width:clamp(82px,8vw,112px);aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;pointer-events:none;color:#f3eee5;filter:drop-shadow(0 0 18px rgba(108,190,201,.24));}
+.portal-progress svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:rotate(-90deg)}
+.portal-progress-track,.portal-progress-value{fill:none;stroke-width:1.2}
+.portal-progress-track{stroke:rgba(220,230,226,.2)}
+.portal-progress-value{stroke:#d8b48c;stroke-linecap:round;stroke-dasharray:301.593;stroke-dashoffset:301.593;filter:drop-shadow(0 0 5px rgba(216,180,140,.55))}
+.portal-progress span{font:500 clamp(13px,1.2vw,17px)/1 "DM Mono",monospace;letter-spacing:-.04em;color:inherit;font-variant-numeric:tabular-nums}
+.portal-progress small{position:absolute;top:calc(50% + 15px);font:6px/1 "DM Mono",monospace;letter-spacing:.14em;color:rgba(238,239,232,.48)}
+.story-stage[data-tone="light"] .portal-progress{color:#182b31}
+.story-stage[data-tone="light"] .portal-progress-track{stroke:rgba(24,43,49,.2)}
+.story-stage[data-tone="light"] .portal-progress-value{stroke:#a96f55}
+.story-stage[data-tone="light"] .portal-progress small{color:rgba(24,43,49,.52)}
+.story-transition-wipe{position:absolute;z-index:6;inset:0;pointer-events:none;opacity:0;background:linear-gradient(112deg,#b8795f 0%,#d5c4a7 34%,#6d9da2 68%,#172d38 100%);clip-path:polygon(0 0,0 0,0 100%,0 100%);will-change:clip-path;mix-blend-mode:normal}
+.story-panel .story-kicker,.story-panel h1,.story-panel p{will-change:transform,opacity,filter}
+.story-panel h1{transform-origin:left center}
+@media(max-width:760px){
+ .portal-progress{left:50%;top:65%;width:clamp(76px,22vw,94px)}
+ .portal-progress small{font-size:5px}
+}
+@media(prefers-reduced-motion:reduce){.story-transition-wipe{display:none!important}.portal-progress-value{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -1018,14 +1041,12 @@ footer a{color:rgba(242,241,238,.65)}
   </div>
   <div class="story-object-label">FORM CORE <i>—</i> PHASE 02 / BLOCKOUT</div>
   <div class="story-readout"><span>SCROLL PROGRESS</span><strong id="story-progress">c 0.000</strong></div>
-  <nav class="story-index" id="story-index" aria-label="Choose a story chapter">
- <button type="button" data-story-to="0" aria-label="Go to chapter 1, The Signal" aria-current="step">01</button>
- <button type="button" data-story-to="1" aria-label="Go to chapter 2, The Raw Material">02</button>
- <button type="button" data-story-to="2" aria-label="Go to chapter 3, The Design">03</button>
- <button type="button" data-story-to="3" aria-label="Go to chapter 4, The Engineering">04</button>
- <button type="button" data-story-to="4" aria-label="Go to chapter 5, The Experience">05</button>
- <button type="button" data-story-to="5" aria-label="Go to chapter 6, The Form">06</button>
-</nav>
+  <div class="portal-progress" aria-label="Experience progress">
+   <svg viewBox="0 0 112 112" aria-hidden="true"><circle class="portal-progress-track" cx="56" cy="56" r="48"/><circle class="portal-progress-value" id="portal-progress-value" cx="56" cy="56" r="48"/></svg>
+   <span id="story-progress">00%</span><small id="portal-progress-chapter">01 / 06</small>
+  </div>
+  <div class="story-transition-wipe" id="story-transition-wipe" aria-hidden="true"></div>
+
  <div class="story-scroll-hint">SCROLL TO CONTINUE <span>↓</span></div>
   <div class="story-progress-track" aria-hidden="true"><i id="story-progress-fill"></i></div>
  </div>
@@ -1105,7 +1126,7 @@ const projectData=[
 $('track').innerHTML=projectData.map((p,i)=>'<article class="card" tabindex="0" role="button" aria-label="Open '+p[0]+' concept" data-project="'+i+'"><div class="art" style="--c:'+p[3]+';--r:'+p[4]+'"><small>'+p[0]+'</small><strong>'+p[2]+'</strong></div><h3>'+p[0]+'</h3><p class="m">'+p[1]+' concept</p></article>').join('');
 /* PHASE 2 — one reversible scroll-progress driver and a plain cube */
 const storyRoot=$('top'),storyStage=$('story-stage'),storyCanvas=$('story-canvas');
-const storyProgress=$('story-progress'),storyProgressFill=$('story-progress-fill');
+const storyProgress=$('story-progress'),portalProgressValue=$('portal-progress-value'),portalProgressChapter=$('portal-progress-chapter'),storyTransitionWipe=$('story-transition-wipe'),storyPanel=$('story-stage').querySelector('.story-panel');
 const storyKicker=$('story-kicker'),storyTitle=$('story-title'),storyCopy=$('story-copy');
 const storyContent=[
  {kicker:'01 / AN OPENING',title:'Make room for the unexpected.',copy:'We build digital places with a point of view.',tone:'dark',palette:'signal',motion:'left'},
@@ -1115,20 +1136,32 @@ const storyContent=[
  {kicker:'05 / ENTER THE EXPERIENCE',title:'The best work pulls you in.',copy:'Not another page. A world worth spending time in.',tone:'dark',palette:'experience',motion:'left'},
  {kicker:'06 / WHAT COMES NEXT',title:'Bring the idea into focus.',copy:'Tell us what you want to make. We will find its form.',tone:'light',palette:'form',motion:'right'}
 ];
-const storyNavButtons=[...document.querySelectorAll('[data-story-to]')];
+let storyTransitionTimeline=null;
 const storyChapters=[...document.querySelectorAll('.story-chapter')];
-const setStoryTitle=value=>{
- storyStage.classList.remove('is-title-ready');storyTitle.replaceChildren();
- [...value].forEach((character,index)=>{
-  const span=document.createElement('span');span.className=character===' '?'story-space':'story-char';
-  span.textContent=character;span.style.setProperty('--char-index',index);storyTitle.appendChild(span);
- });
- requestAnimationFrame(()=>storyStage.classList.add('is-title-ready'));
+const setStoryTitle=value=>{storyTitle.textContent=value;};
+const applyStoryChapter=chapter=>{
+ storyKicker.textContent=chapter.kicker;setStoryTitle(chapter.title);storyCopy.textContent=chapter.copy;
+ storyStage.dataset.tone=chapter.tone;storyStage.dataset.palette=chapter.palette;storyStage.dataset.motion=chapter.motion;
 };
-storyNavButtons.forEach(button=>button.addEventListener('click',()=>{
- const chapter=storyChapters[Number(button.dataset.storyTo)];if(!chapter)return;
- window.scrollTo({top:window.scrollY+chapter.getBoundingClientRect().top,behavior:still?'auto':'smooth'});
-}));
+const transitionStoryChapter=chapter=>{
+ if(storyTransitionTimeline){storyTransitionTimeline.kill();storyTransitionTimeline=null;}
+ if(still||!window.gsap){
+  applyStoryChapter(chapter);
+  storyStage.classList.remove('is-title-ready');void storyStage.offsetWidth;storyStage.classList.add('is-title-ready');
+  return;
+ }
+ const gs=window.gsap,parts=[storyKicker,storyTitle,storyCopy];
+ storyTransitionTimeline=gs.timeline({defaults:{overwrite:true}});
+ gs.set(storyTransitionWipe,{clipPath:'polygon(0 0,0 0,0 100%,0 100%)',opacity:1});
+ storyTransitionTimeline
+  .to(parts,{y:-34,autoAlpha:0,filter:'blur(14px)',duration:.24,stagger:.035,ease:'power2.in'})
+  .to(storyTransitionWipe,{clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)',duration:.43,ease:'power4.inOut'},'-=.08')
+  .call(()=>{applyStoryChapter(chapter);gs.set(parts,{y:38,autoAlpha:0,filter:'blur(16px)'});})
+  .set(storyTransitionWipe,{clipPath:'polygon(100% 0,100% 0,100% 100%,100% 100%)'})
+  .to(storyTransitionWipe,{clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)',duration:.42,ease:'power4.inOut'})
+  .to(parts,{y:0,autoAlpha:1,filter:'blur(0px)',duration:.72,stagger:.075,ease:'power3.out'},'-=.28')
+  .set(storyTransitionWipe,{opacity:0});
+};
 const storyClamp=value=>Math.max(0,Math.min(1,value));
 let c=0,targetC=0,storyFrame=0,storyLastTime=0,storyInView=false,activeStoryChapter=-1;
 let storyRenderer=null,storyScene=null,storyCamera=null,portalRig=null,portalRings=[],portalDust=null;
@@ -1190,13 +1223,13 @@ const resizeStory=()=>{
 };
 const updateStoryChapter=()=>{
  const next=Math.min(storyContent.length-1,Math.floor(c*storyContent.length));if(next===activeStoryChapter)return;
- activeStoryChapter=next;const chapter=storyContent[next];
- storyKicker.textContent=chapter.kicker;setStoryTitle(chapter.title);storyCopy.textContent=chapter.copy;
- storyStage.dataset.tone=chapter.tone;storyStage.dataset.palette=chapter.palette;storyStage.dataset.motion=chapter.motion;
- storyNavButtons.forEach((button,index)=>{const active=index===next;button.classList.toggle('is-active',active);if(active)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');});
+ activeStoryChapter=next;transitionStoryChapter(storyContent[next]);
+ if(portalProgressChapter)portalProgressChapter.textContent=String(next+1).padStart(2,'0')+' / 06';
 };
 const renderStoryFrame=()=>{
- storyProgress.textContent='c '+c.toFixed(3);storyProgressFill.style.transform='scaleX('+c.toFixed(5)+')';updateStoryChapter();
+ storyProgress.textContent=String(Math.round(c*100)).padStart(2,'0')+'%';
+ if(portalProgressValue)portalProgressValue.style.strokeDashoffset=String(301.593*(1-c));
+ updateStoryChapter();
  if(!storyRenderer||!storyScene||!storyCamera)return;
  const mobile=matchMedia('(max-width:760px)').matches,chapterPhase=(c*6)%1,chapterIndex=Math.min(5,Math.floor(c*6)),travel=storyClamp((c-.76)/.24);
  const cameraPath=[[0,.1,14.8],[.85,.2,10.2],[-.95,.35,12.1],[.72,-.3,7.1],[-.68,.24,9.4],[0,0,3.15]];
@@ -1421,14 +1454,20 @@ const createCreatorScene=()=>{
   creatorStage.addEventListener('pointerleave',()=>{creatorPointerX=0;creatorPointerY=0;},{passive:true});
  }catch(error){console.error('Formworks creator field fallback',error);}
 };
-// Minimal direction: founder cards and typography carry this section; no secondary WebGL scene.
+// Cinematic section entrances, synchronized with scroll rather than autoplay.
 if(window.gsap&&window.ScrollTrigger&&!still){
  gsap.registerPlugin(ScrollTrigger);
  gsap.to(creatorRig,{spin:6.2,depth:1,roll:1,duration:1,ease:'none',scrollTrigger:{trigger:'#creators',start:'top bottom',end:'bottom top',scrub:1}});
  gsap.from('.creators-heading h2',{y:55,autoAlpha:0,filter:'blur(12px)',duration:1,ease:'power3.out',scrollTrigger:{trigger:'.creators-heading',start:'top 78%'}});
  gsap.from('.creator-card',{y:70,rotateX:9,autoAlpha:0,stagger:.13,duration:1.05,ease:'power3.out',scrollTrigger:{trigger:'.creator-grid',start:'top 82%'}});
  gsap.from('.creator-mark',{scale:.72,autoAlpha:0,stagger:.12,duration:1.1,ease:'power4.out',scrollTrigger:{trigger:'.creator-grid',start:'top 78%'}});
- gsap.to('#site-progress-fill',{scaleX:1,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:true}});
+ gsap.from('.work-head',{y:58,autoAlpha:0,filter:'blur(12px)',duration:1,ease:'power3.out',scrollTrigger:{trigger:'.work-head',start:'top 82%'}});
+ gsap.from('#track .card',{y:70,rotateY:8,autoAlpha:0,stagger:.12,duration:1.05,ease:'power3.out',scrollTrigger:{trigger:'#gal',start:'top 78%'}});
+ gsap.from('.section-heading > *',{y:48,autoAlpha:0,filter:'blur(10px)',stagger:.1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#services',start:'top 75%'}});
+ gsap.from('.bento > *',{y:56,rotateX:5,autoAlpha:0,stagger:.09,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.bento',start:'top 78%'}});
+ gsap.from('#process > *',{y:44,autoAlpha:0,filter:'blur(9px)',stagger:.1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#process',start:'top 78%'}});
+ gsap.from('.note',{y:50,autoAlpha:0,filter:'blur(12px)',duration:1,ease:'power3.out',scrollTrigger:{trigger:'.note-section',start:'top 78%'}});
+ gsap.from('#contact h2,#contact>p,#contact .form > *',{y:42,autoAlpha:0,filter:'blur(10px)',stagger:.1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#contact',start:'top 78%'}});
 }
 creatorCards.forEach((card,index)=>{
  const setActive=active=>{creatorRig.focus=active?index+1:0;creatorCards.forEach((item,i)=>item.classList.toggle('is-active',active&&i===index));};
