@@ -1205,6 +1205,7 @@ let storyRenderer=null,storyScene=null,storyCamera=null,storyRig=null,storyParti
 let storyFrame=0,storyLastTime=0,storyLastRender=0,storyInView=false,storyTargetProgress=0,storyCurrentProgress=0;
 let storyTargetX=0,storyTargetY=0,storyPointerX=0,storyPointerY=0,storyActiveChapter=-1,storyDisplayedChapter=0;
 let storyTransitionTimeline=null,storyPendingChapter=null,lastProgressPercent=-1,resizeObserver=null;
+let storyIsMobile=matchMedia('(max-width:760px)').matches,storyPanelX=NaN,storyPanelY=NaN;
 const applyStoryChapter=(chapter,index)=>{
  storyKicker.textContent=chapter.kicker;storyTitle.textContent=chapter.title;storyCopy.textContent=chapter.copy;
  storyStage.dataset.tone=chapter.tone;storyStage.dataset.palette=chapter.palette;storyStage.dataset.motion=chapter.motion;
@@ -1405,7 +1406,8 @@ const initStory3D=()=>{
 const resizeStory=()=>{
  if(!storyRenderer||!storyCamera)return;
  const width=Math.max(1,storyStage.clientWidth),height=Math.max(1,storyStage.clientHeight);
- const mobile=matchMedia('(max-width:760px)').matches;
+ storyIsMobile=matchMedia('(max-width:760px)').matches;
+ const mobile=storyIsMobile;
  storyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?.9:1.2));
  storyRenderer.setSize(width,height,false);
  storyCamera.aspect=width/height;
@@ -1425,18 +1427,20 @@ const renderStoryFrame=(time,dt)=>{
  updateStoryProgressUI();
  setStoryChapterFromProgress();
  if(!storyRenderer||!storyScene||!storyCamera||!storyRig)return;
- const mobile=matchMedia('(max-width:760px)').matches;
+ const mobile=storyIsMobile;
  const segment=storyCurrentProgress*storyContent.length;
  const index=Math.min(storyContent.length-1,Math.floor(segment));
  const phase=index===storyContent.length-1?1:segment-index;
  const ease=smoothStory(phase),next=Math.min(storyCameraPath.length-1,index+1);
- const cam=storyCameraPath[index].map((v,i)=>mixStory(v,storyCameraPath[next][i],ease));
- const rig=storyRigPath[index].map((v,i)=>mixStory(v,storyRigPath[next][i],ease));
+ const camA=storyCameraPath[index],camB=storyCameraPath[next];
+ const rigA=storyRigPath[index],rigB=storyRigPath[next];
+ const camX=mixStory(camA[0],camB[0],ease),camY=mixStory(camA[1],camB[1],ease),camZ=mixStory(camA[2],camB[2],ease);
+ const rigX=mixStory(rigA[0],rigB[0],ease),rigY=mixStory(rigA[1],rigB[1],ease),rigZ=mixStory(rigA[2],rigB[2],ease);
  const pointerDepth=mobile?.12:.72;
- storyCamera.position.set(cam[0]+storyPointerX*pointerDepth,cam[1]-storyPointerY*(mobile?.08:.42),cam[2]+(mobile?3.7:0));
+ storyCamera.position.set(camX+storyPointerX*pointerDepth,camY-storyPointerY*(mobile?.08:.42),camZ+(mobile?3.7:0));
  storyCamera.lookAt((mobile?0:0.32)+storyPointerX*.2,(mobile?-.62:0)-storyPointerY*.12,-1.05);
- storyRig.position.set((mobile?0:rig[0])-(mobile?0:storyPointerX*.2),mobile?-1.28+storyPointerY*.08:rig[1]+storyPointerY*.12,rig[2]);
- storyRig.scale.setScalar((mobile?.78:1)*(1+storyCurrentProgress*.085));
+ storyRig.position.set((mobile?0:rigX)-(mobile?0:storyPointerX*.2),mobile?-1.28+storyPointerY*.08:rigY+storyPointerY*.12,rigZ);
+ storyRig.scale.setScalar((mobile?.78:.84)*(1+storyCurrentProgress*.065));
  storyRig.rotation.set(.34+storyPointerY*.14,.08+storyPointerX*.13, time*.105+storyCurrentProgress*.88);
  if(storyFarField){storyFarField.position.set(-storyPointerX*.18,storyPointerY*.12,0);storyFarField.rotation.z=time*.001+storyCurrentProgress*.045;}
  if(storyNearField){storyNearField.position.set(-storyPointerX*.42,storyPointerY*.28,0);storyNearField.rotation.z=-time*.003;}
@@ -1448,15 +1452,16 @@ const renderStoryFrame=(time,dt)=>{
   storyParticleUniforms.uPixelRatio.value=storyRenderer.getPixelRatio();
  }
  if(storyPanel){
-  storyPanel.style.setProperty('--story-parallax-x',(storyPointerX*(mobile?4:10)).toFixed(2)+'px');
-  storyPanel.style.setProperty('--story-parallax-y',(storyPointerY*(mobile?3:6)).toFixed(2)+'px');
+  const px=storyPointerX*(mobile?4:10),py=storyPointerY*(mobile?3:6);
+  if(!Number.isFinite(storyPanelX)||Math.abs(px-storyPanelX)>.35){storyPanel.style.setProperty('--story-parallax-x',px.toFixed(2)+'px');storyPanelX=px;}
+  if(!Number.isFinite(storyPanelY)||Math.abs(py-storyPanelY)>.35){storyPanel.style.setProperty('--story-parallax-y',py.toFixed(2)+'px');storyPanelY=py;}
  }
  storyRenderer.render(storyScene,storyCamera);
 };
 const drawStory=(now)=>{
  storyFrame=0;
  if(!storyInView||document.hidden)return;
- const mobile=matchMedia('(max-width:760px)').matches;
+ const mobile=storyIsMobile;
  if(!still&&mobile&&storyLastRender&&now-storyLastRender<1000/30){
   storyFrame=requestAnimationFrame(drawStory);
   return;
