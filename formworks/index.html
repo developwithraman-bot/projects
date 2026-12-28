@@ -933,7 +933,7 @@ if(window.gsap&&window.ScrollTrigger){
   meshes.forEach((m,i)=>{const d=Math.abs(m.position.z-camera.position.z);m.material.opacity=1;m.scale.setScalar(1);});
   if(selected>=0){const m=meshes[selected];const focusZ=m.position.z+3.1;camera.position.z+=(focusZ-camera.position.z)*(1-Math.exp(-dt*3));camera.position.x+=(m.position.x*.86-camera.position.x)*(1-Math.exp(-dt*3));camera.lookAt(m.position.x,m.position.y,m.position.z);}
   renderer.render(scene,camera);updateCaption();
-  if((!reduced||Math.abs(progress-targetProgress)>.0005||Math.abs(sx-px)>.001)&&selected<0)raf=requestAnimationFrame(frame);
+  const focusPending=selected>=0&&(Math.abs(camera.position.z-(meshes[selected].position.z+3.1))>.02||Math.abs(camera.position.x-meshes[selected].position.x*.86)>.02);if((selected<0&&(!reduced||Math.abs(progress-targetProgress)>.0005||Math.abs(sx-px)>.001))||focusPending)raf=requestAnimationFrame(frame);
  }
  function start(){if(visible&&!raf){last=performance.now();raf=requestAnimationFrame(frame);}}
  function showDetail(i){selected=i;const p=projects[i];document.getElementById('fw-gallery-detail-cat').textContent=p.cat;document.getElementById('fw-gallery-detail-title').textContent=p.name;document.getElementById('fw-gallery-detail-copy').textContent=p.desc;detail.classList.add('is-visible');detail.setAttribute('aria-hidden','false');close.classList.add('is-visible');start();}
