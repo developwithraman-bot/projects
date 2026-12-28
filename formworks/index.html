@@ -1279,11 +1279,11 @@ const initStory3D=()=>{
     'float innerGlow=1.0-smoothstep(1.0,3.55,radius);vAlpha=(0.28+0.58*innerGlow)*(0.72+0.28*sin(aSeed*3.0+uTime*0.7));',
     'vColor=mix(vec3(0.38,0.72,0.78),vec3(0.91,0.59,0.39),clamp(0.5+0.5*sin(aAngle*1.7+aSeed),0.0,1.0));',
     '}'
-   ].join('\\n'),
+   ].join('\n'),
    fragmentShader:[
     'precision highp float;varying float vAlpha;varying vec3 vColor;',
     'void main(){vec2 p=gl_PointCoord-0.5;float d=length(p);float core=1.0-smoothstep(0.04,0.5,d);float halo=exp(-d*15.0);float alpha=(core*0.52+halo*0.48)*vAlpha;if(alpha<0.012)discard;gl_FragColor=vec4(vColor,alpha);}'
-   ].join('\\n'),
+   ].join('\n'),
    transparent:true,depthWrite:false,blending:T.AdditiveBlending
   });
   blackholeParticles=new T.Points(particleGeometry,particleMaterial);blackholeParticles.frustumCulled=false;portalRig.add(blackholeParticles);
