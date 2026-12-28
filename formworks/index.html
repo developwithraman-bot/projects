@@ -637,6 +637,63 @@ footer a{color:#f2f2f0!important}
  .gallery-controls button{width:42px;height:42px}
 }
 @media(prefers-reduced-motion:reduce){#track .card,#track .card .art,.gallery-controls button,.nav-mobile{transition:none!important}}
+
+/* PHASE 2 — scroll-story layers and monochrome blockout */
+.story{position:relative;isolation:isolate;margin:0;padding:0!important;background:#080808;color:#f2f2f0}
+.story-stage{position:sticky;top:0;z-index:3;isolation:isolate;height:100svh;min-height:560px;margin-bottom:-100svh;overflow:hidden;background:#080808;color:#f2f2f0;transition:background-color .75s ease,color .75s ease}
+.story-stage[data-tone="light"]{background:#f4f4f2;color:#111}
+#story-canvas{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;pointer-events:none}
+.story-meta{position:absolute;z-index:4;top:88px;left:6vw;right:6vw;display:flex;align-items:center;justify-content:space-between;gap:20px;color:rgba(244,244,242,.52);font:9px/1.5 "DM Mono",ui-monospace,monospace;letter-spacing:.18em}
+.story-meta i,.story-object-label i{padding:0 7px;font-style:normal;color:rgba(145,145,145,.7)}
+.story-stage[data-tone="light"] .story-meta{color:rgba(17,17,17,.48)}
+.story-panel{position:absolute;z-index:4;left:7vw;top:47%;width:min(40rem,43vw);transform:translateY(-50%);pointer-events:none}
+.story-kicker{display:block;margin-bottom:24px;color:rgba(238,238,236,.55);font:10px/1.5 "DM Mono",ui-monospace,monospace;letter-spacing:.2em}
+.story-stage[data-tone="light"] .story-kicker{color:rgba(17,17,17,.48)}
+.story-panel h1{max-width:10ch;margin:0;color:inherit;font-size:clamp(3.2rem,6.6vw,7.2rem);font-weight:500;line-height:.91;letter-spacing:-.075em;text-wrap:balance}
+.story-panel p{max-width:37ch;margin:22px 0 0;color:rgba(238,238,236,.58);font-size:clamp(14px,1.25vw,17px);line-height:1.7}
+.story-stage[data-tone="light"] .story-panel p{color:rgba(17,17,17,.58)}
+.story-object-label{position:absolute;z-index:4;right:7vw;bottom:15%;color:rgba(238,238,236,.46);font:9px/1.5 "DM Mono",ui-monospace,monospace;letter-spacing:.17em}
+.story-stage[data-tone="light"] .story-object-label{color:rgba(17,17,17,.43)}
+.story-readout{position:absolute;z-index:4;left:7vw;bottom:5.3%;display:flex;align-items:baseline;gap:14px;color:rgba(238,238,236,.4);font:9px/1.5 "DM Mono",ui-monospace,monospace;letter-spacing:.14em}
+.story-readout strong{color:inherit;font-size:12px;font-weight:400;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.story-stage[data-tone="light"] .story-readout{color:rgba(17,17,17,.46)}
+.story-scroll-hint{position:absolute;z-index:4;right:7vw;bottom:5.3%;display:flex;align-items:center;gap:12px;color:rgba(238,238,236,.4);font:9px/1.5 "DM Mono",ui-monospace,monospace;letter-spacing:.14em}
+.story-scroll-hint span{font-size:15px}
+.story-stage[data-tone="light"] .story-scroll-hint{color:rgba(17,17,17,.46)}
+.story-progress-track{position:absolute;z-index:5;left:0;right:0;bottom:0;height:2px;background:rgba(127,127,127,.18)}
+.story-progress-track i{display:block;width:100%;height:100%;background:currentColor;transform:scaleX(0);transform-origin:left center;will-change:transform}
+.story-cube-fallback{display:none;position:absolute;z-index:2;left:68%;top:48%;width:clamp(135px,19vw,255px);aspect-ratio:1;border:1px solid rgba(240,240,240,.7);transform:translate(-50%,-50%) rotateX(-22deg) rotateY(34deg);box-shadow:24px 24px 0 -23px rgba(240,240,240,.35),-24px -24px 0 -23px rgba(240,240,240,.22)}
+.story-stage[data-tone="light"] .story-cube-fallback{border-color:rgba(17,17,17,.72);box-shadow:24px 24px 0 -23px rgba(17,17,17,.35),-24px -24px 0 -23px rgba(17,17,17,.2)}
+.story-chapters{position:relative;z-index:0}
+.story-chapter{height:155svh;min-height:900px;margin:0;padding:0}
+.story-chapter--dark{background:#080808}
+.story-chapter--light{background:#f4f4f2}
+.story-chapter:last-child{height:155svh}
+@media(max-width:760px){
+ .story-stage{min-height:540px}
+ .story-meta{top:76px;left:24px;right:24px;font-size:8px;letter-spacing:.11em}
+ .story-meta span:last-child{max-width:42%;text-align:right}
+ .story-panel{left:24px;right:24px;top:27%;width:auto;transform:none}
+ .story-kicker{margin-bottom:15px;font-size:9px}
+ .story-panel h1{max-width:11ch;font-size:clamp(2.75rem,12.6vw,4.6rem)}
+ .story-panel p{max-width:32ch;margin-top:14px;font-size:13px}
+ .story-cube-fallback{left:50%;top:66%;width:clamp(128px,38vw,190px)}
+ .story-object-label{right:24px;bottom:15%;font-size:7px;letter-spacing:.12em}
+ .story-readout{left:24px;bottom:5%;gap:9px;font-size:8px}
+ .story-readout strong{font-size:11px}
+ .story-scroll-hint{right:24px;bottom:5%;gap:7px;font-size:7px;letter-spacing:.1em}
+ .story-chapter{height:155svh;min-height:780px}
+}
+@media(max-width:390px){
+ .story-meta span:last-child{max-width:38%;font-size:7px}
+ .story-panel h1{font-size:clamp(2.55rem,12vw,3.4rem)}
+ .story-panel p{max-width:29ch;font-size:12px}
+ .story-object-label{bottom:14%;font-size:6px}
+ .story-scroll-hint{font-size:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .story-stage{transition:none}
+}
 </style>
 </head>
 <body>
@@ -655,25 +712,30 @@ footer a{color:#f2f2f0!important}
   <a href="#work">Selected work <span>01</span></a><a href="#services">Capabilities <span>02</span></a><a href="#creators">Studio <span>03</span></a><a href="#process">Approach <span>04</span></a><a href="#contact">Start a project <span>↗</span></a>
  </div>
 </nav>
-<header class="hero" id="top"><canvas id="c" aria-hidden="true"></canvas>
-<div id="hero-fallback" aria-hidden="true">
- <div class="fallback-world" id="fallback-world">
-  <div class="fallback-atmosphere"></div>
-  <div class="fallback-portal" id="fallback-portal">
-   <i class="fallback-ring ring-a"></i><i class="fallback-ring ring-b"></i><i class="fallback-ring ring-c"></i><i class="fallback-ring ring-d"></i>
-   <i class="fallback-aperture"></i><i class="fallback-core-glow"></i>
+<section class="story" id="top" aria-label="Formworks six-part studio story">
+ <div class="story-stage" id="story-stage" data-tone="dark">
+  <canvas id="story-canvas" aria-hidden="true"></canvas>
+  <div class="story-cube-fallback" id="story-cube-fallback" aria-hidden="true"></div>
+  <div class="story-meta"><span>FORMWORKS / DIGITAL STUDIO</span><span>EST. 2026 <i>—</i> INDEPENDENT BY DESIGN</span></div>
+  <div class="story-panel" aria-live="polite">
+   <span class="story-kicker" id="story-kicker">01 / THE SIGNAL</span>
+   <h1 id="story-title">Every idea begins somewhere.</h1>
+   <p id="story-copy">A point of view gives the first thought a place to stand.</p>
   </div>
-  <div class="fallback-tunnel">
-   <i></i><i></i><i></i><i></i>
-  </div>
-  <article class="fallback-panel fallback-panel-a"><span>01 / EXPERIENCE</span><strong>Made to matter.</strong><small>Identity, interface and a digital point of view.</small><b></b></article>
-  <article class="fallback-panel fallback-panel-b"><span>02 / ATMOSPHERE</span><strong>A world, layered.</strong><small>A considered experience from the first frame.</small><b></b></article>
-  <article class="fallback-panel fallback-panel-c"><span>03 / PRECISION</span><strong>Built with intent.</strong><small>Every detail has a reason to be there.</small><b></b></article>
-  <div class="fallback-coordinate">FORMWORKS <span>—</span> DIGITAL WORLDS / 001</div>
+  <div class="story-object-label">FORM CORE <i>—</i> PHASE 02 / BLOCKOUT</div>
+  <div class="story-readout"><span>SCROLL PROGRESS</span><strong id="story-progress">c 0.000</strong></div>
+  <div class="story-scroll-hint">SCROLL TO CONTINUE <span>↓</span></div>
+  <div class="story-progress-track" aria-hidden="true"><i id="story-progress-fill"></i></div>
  </div>
-</div>
-<p class="cap">It begins with structure.</p><p class="cap">Then a voice in type.</p><p class="cap">Colour gives it character.</p><p class="cap">And it becomes your website.</p>
-<div class="title"><span class="hero-kicker">INDEPENDENT DIGITAL STUDIO <i></i> EST. 2026</span><h1>Ideas, given form.</h1><p>Formworks shapes distinctive digital experiences through design, technology and motion. Built with intent. Made to be remembered.</p><div class="hero-actions"><a class="btn" href="#work">Explore selected work <span>↗</span></a><a class="hero-secondary" href="#creators">Meet the creators <span>↓</span></a></div></div></header>
+ <div class="story-chapters">
+  <article class="story-chapter story-chapter--dark" data-chapter="0" aria-label="Chapter 1: The Signal"></article>
+  <article class="story-chapter story-chapter--light" data-chapter="1" aria-label="Chapter 2: The Raw Material"></article>
+  <article class="story-chapter story-chapter--dark" data-chapter="2" aria-label="Chapter 3: The Design"></article>
+  <article class="story-chapter story-chapter--light" data-chapter="3" aria-label="Chapter 4: The Engineering"></article>
+  <article class="story-chapter story-chapter--dark" data-chapter="4" aria-label="Chapter 5: The Experience"></article>
+  <article class="story-chapter story-chapter--light" data-chapter="5" aria-label="Chapter 6: The Form"></article>
+ </div>
+</section>
 <section id="work">
  <div class="work-head">
   <div><span class="work-kicker">02 / THE SELECTED STUDIES</span><h2>Selected work<span class="work-period">.</span></h2></div>
@@ -739,148 +801,118 @@ const projectData=[
  ['Orbit Labs','Product launch','Small satellites, clear signal','#111111','50% 0','A launch experience for a technology brand. Precision-led typography and a focused product story put the idea ahead of the interface.']
 ];
 $('track').innerHTML=projectData.map((p,i)=>'<article class="card" tabindex="0" role="button" aria-label="Open '+p[0]+' concept" data-project="'+i+'"><div class="art" style="--c:'+p[3]+';--r:'+p[4]+'"><small>'+p[0]+'</small><strong>'+p[2]+'</strong></div><h3>'+p[0]+'</h3><p class="m">'+p[1]+' concept</p></article>').join('');
-/* Cinematic hero rig: native scroll owns camera travel; pointer motion stays deliberately subtle. */
-const heroRig={cx:0,cy:.28,cz:14.2,tx:0,ty:0,tz:-1.2,fov:39,rx:.015,ry:-.08,rz:0,ringScale:.78,worldY:0,fog:.025};
-const heroPalette={mix:0,objects:1}; // Held constant: the portal remains in a true black room throughout the scroll journey.
-const heroApplySurface=()=>{const root=document.querySelector('.hero');if(!root)return;root.style.setProperty('--hero-page-mix','0');root.style.backgroundColor='#050706';const fallback=$('hero-fallback');if(fallback)fallback.style.opacity='1';};
-let heroRenderer=null,heroScene=null,heroCamera=null,portalGroup=null,heroRaf=0,heroVisible=false;
-let heroPointerX=0,heroPointerY=0,heroSmoothX=0,heroSmoothY=0,heroDpr=1,heroLastFrame=0,heroPerfWindow=0,heroSlowFrames=0;
-if(window.THREE)try{
-const T=THREE,canvas=$('c'),mobile=matchMedia('(max-width:760px)').matches,reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const heroRoot=document.querySelector('.hero');
-heroDpr=Math.min(devicePixelRatio||1,mobile?.5:.66);
-heroRenderer=new T.WebGLRenderer({canvas,antialias:!mobile,alpha:false,powerPreference:'high-performance',stencil:false,depth:true});
-heroRenderer.setPixelRatio(heroDpr);heroRenderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
-heroRenderer.outputEncoding=T.sRGBEncoding;heroRenderer.toneMapping=T.ACESFilmicToneMapping;heroRenderer.toneMappingExposure=1.06;
-heroRenderer.shadowMap.enabled=false;
-heroScene=new T.Scene();const heroDeepColor=new T.Color(0x050706),heroPageColor=new T.Color(0xe9eeea);heroScene.background=heroDeepColor.clone();heroScene.fog=new T.FogExp2(0x050706,heroRig.fog);
-heroCamera=new T.PerspectiveCamera(heroRig.fov,Math.max(.1,canvas.clientWidth/Math.max(1,canvas.clientHeight)),.1,100);
-heroCamera.position.set(heroRig.cx,heroRig.cy,heroRig.cz);heroCamera.lookAt(0,0,-1);
-heroScene.add(new T.AmbientLight(0x7a897a,.46));
-const keyLight=new T.PointLight(0xffffff,2.7,30);keyLight.position.set(-3,4,5);heroScene.add(keyLight);
-const rimLight=new T.PointLight(0xbfc3c6,3.0,34);rimLight.position.set(4,-2,-8);heroScene.add(rimLight);
-const warmLight=new T.PointLight(0xe8e8e8,1.05,24);warmLight.position.set(-5,-1,-6);heroScene.add(warmLight);
-const world=new T.Group();heroScene.add(world);portalGroup=new T.Group();world.add(portalGroup);
-const steel=new T.MeshStandardMaterial({color:0xd1d1d1,metalness:.88,roughness:.24,emissive:0x454545,emissiveIntensity:.42});
-const graphite=new T.MeshStandardMaterial({color:0x222222,metalness:.9,roughness:.28,emissive:0x252525,emissiveIntensity:.34});
-const ice=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.92,blending:T.AdditiveBlending,depthWrite:false});
-const haloMat=new T.MeshBasicMaterial({color:0xbcbcbc,transparent:true,opacity:.12,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide});
-const torus=(radius,tube,mat,segments=180)=>new T.Mesh(new T.TorusGeometry(radius,tube,12,segments),mat);
-portalGroup.add(torus(2.92,.11,graphite),torus(2.77,.07,steel),torus(2.59,.024,ice),torus(2.47,.025,graphite),torus(2.4,.016,ice));
-portalGroup.add(torus(2.82,.25,haloMat));
-const ledBand=(radius,count,color,size,phase=0)=>{const positions=new Float32Array(count*3);for(let i=0;i<count;i++){const a=i/count*Math.PI*2+phase;positions[i*3]=Math.cos(a)*radius;positions[i*3+1]=Math.sin(a)*radius;positions[i*3+2]=.025;}const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.BufferAttribute(positions,3));const material=new T.PointsMaterial({color,size,transparent:true,opacity:.96,blending:T.AdditiveBlending,depthWrite:false,sizeAttenuation:false});const points=new T.Points(geometry,material);portalGroup.add(points);return points;};
-const ledPrimary=ledBand(2.59,mobile?56:88,0xffffff,mobile?.055:.045);
-const ledSecondary=ledBand(2.42,mobile?36:56,0xbfc3c6,mobile?.038:.03,.035);
-const aperture=new T.Mesh(new T.CircleGeometry(2.39,112),new T.MeshBasicMaterial({color:0x050505,transparent:true,opacity:.62,side:T.DoubleSide,depthWrite:false}));
-aperture.position.z=-.22;portalGroup.add(aperture);
-const apertureGlow=new T.Mesh(new T.CircleGeometry(2.23,96),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.075,side:T.DoubleSide,blending:T.AdditiveBlending,depthWrite:false}));
-apertureGlow.position.z=-.24;portalGroup.add(apertureGlow);
-/* Receding, slightly canted ribs create a real tunnel parallax when the lens crosses the threshold. */
-for(let i=0;i<6;i++){
- const z=-1.25-i*1.72,scale=1-i*.085,g=new T.Group();g.position.z=z;g.scale.setScalar(scale);
- g.rotation.set(i*.018,(i%2?1:-1)*.035,i*.012);
- const mat=new T.MeshStandardMaterial({color:i%2?0x555555:0xbcbcbc,metalness:.84,roughness:.32,transparent:true,opacity:.48-i*.045,emissive:0x303030,emissiveIntensity:.62});
- g.add(torus(2.42,.026,mat,144));g.add(torus(2.28,.011,new T.MeshBasicMaterial({color:i%2?0xbcbcbc:0xffffff,transparent:true,opacity:.32-i*.025,blending:T.AdditiveBlending,depthWrite:false}),144));
- world.add(g);
-}
-/* Two sculptural textless frames are removed: the LED portal and scroll chapters carry the story. */
-const orbitMat=new T.MeshBasicMaterial({color:0x888888,transparent:true,opacity:.2,depthWrite:false});
-for(let n=0;n<2;n++){const pts=[];for(let i=0;i<=96;i++){const a=i/96*Math.PI*2;pts.push(new T.Vector3(Math.cos(a)*(3.35+n*.42),Math.sin(a)*(3.35+n*.42),Math.sin(a*2+n)*(.24+n*.13)-n*2));}const curve=new T.CatmullRomCurve3(pts);world.add(new T.Mesh(new T.TubeGeometry(curve,128,.008,4,false),orbitMat));}
-const count=mobile?220:520,positions=new Float32Array(count*3);let seed=7281;
-const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
-for(let i=0;i<count;i++){positions[i*3]=(rand()-.5)*24;positions[i*3+1]=(rand()-.5)*14;positions[i*3+2]=rand()*-34+7;}
-const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(positions,3));
-const stars=new T.Points(pg,new T.PointsMaterial({color:0xe8e8e8,size:mobile?.015:.018,transparent:true,opacity:.34,depthWrite:false,sizeAttenuation:true}));world.add(stars);
-const floor=new T.GridHelper(40,40,0x536575,0x26313b);floor.position.set(0,-3.55,-8);floor.material.transparent=true;floor.material.opacity=.1;world.add(floor);
-const heroFadeMaterials=[];
-world.traverse(object=>{
- if(!object.material)return;
- const list=Array.isArray(object.material)?object.material:[object.material];
- list.forEach(material=>{
-  if(heroFadeMaterials.some(item=>item.material===material))return;
-  const base=typeof material.opacity==='number'?material.opacity:1;
-  material.transparent=true;heroFadeMaterials.push({material,base});
- });
-});
-const resize=()=>{if(!heroRenderer)return;const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);heroRenderer.setSize(w,h,false);heroCamera.aspect=w/h;heroCamera.fov=mobile?43:heroRig.fov;heroCamera.updateProjectionMatrix();};
-addEventListener('resize',resize,{passive:true});resize();
-addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;heroPointerX=(e.clientX/innerWidth-.5)*2;heroPointerY=(e.clientY/innerHeight-.5)*2;},{passive:true});
-addEventListener('pointerleave',()=>{heroPointerX=0;heroPointerY=0;},{passive:true});
-const draw=now=>{
- heroRaf=0;if(!heroVisible||document.hidden)return;
- if(now-heroLastFrame<25){heroRaf=requestAnimationFrame(draw);return;}
- const dt=Math.min(.05,Math.max(.001,(now-heroLastFrame)/1000||.016));heroLastFrame=now;
- const ease=1-Math.exp(-dt*3.8);heroSmoothX+=(heroPointerX-heroSmoothX)*ease;heroSmoothY+=(heroPointerY-heroSmoothY)*ease;
- heroCamera.position.set(heroRig.cx+heroSmoothX*(mobile?.035:.105),heroRig.cy-heroSmoothY*(mobile?.025:.07),heroRig.cz);
- heroCamera.lookAt(heroRig.tx+heroSmoothX*.035,heroRig.ty-heroSmoothY*.025,heroRig.tz);
- const targetFov=mobile?43+(heroRig.fov-39)*.14:heroRig.fov;
- if(Math.abs(heroCamera.fov-targetFov)>.035){heroCamera.fov=targetFov;heroCamera.updateProjectionMatrix();}
- portalGroup.rotation.set(heroRig.rx+heroSmoothY*.014,heroRig.ry+heroSmoothX*.022,heroRig.rz);
- portalGroup.scale.setScalar(heroRig.ringScale);world.rotation.y=heroRig.worldY+heroSmoothX*.006;
- heroScene.background.copy(heroDeepColor);
- heroScene.fog.color.copy(heroDeepColor);
- heroScene.fog.density=heroRig.fog*(1-heroPalette.mix*.94);
- heroFadeMaterials.forEach(item=>{item.material.opacity=item.base*heroPalette.objects;});
- stars.rotation.y+=dt*.0009;stars.position.x=heroSmoothX*.06;
- ledPrimary.material.opacity=.82+.16*(.5+.5*Math.sin(now*.0011));ledSecondary.material.opacity=.56+.22*(.5+.5*Math.sin(now*.00083+1.3));
- heroRenderer.render(heroScene,heroCamera);
- const frameMs=dt*1000;heroPerfWindow+=frameMs;heroSlowFrames+=frameMs>22?1:0;
- if(heroPerfWindow>2400){
-  if(heroSlowFrames>54&&heroDpr>.56){heroDpr=Math.max(.56,heroDpr*.86);heroRenderer.setPixelRatio(heroDpr);resize();}
-  heroPerfWindow=0;heroSlowFrames=0;
+/* PHASE 2 — one reversible scroll-progress driver and a plain cube */
+const storyRoot=$('story'),storyStage=$('story-stage'),storyCanvas=$('story-canvas');
+const storyProgress=$('story-progress'),storyProgressFill=$('story-progress-fill');
+const storyKicker=$('story-kicker'),storyTitle=$('story-title'),storyCopy=$('story-copy');
+const storyFallback=$('story-cube-fallback');
+const storyContent=[
+ {kicker:'01 / THE SIGNAL',title:'Every idea begins somewhere.',copy:'A point of view gives the first thought a place to stand.',tone:'dark'},
+ {kicker:'02 / THE RAW MATERIAL',title:'Before form, there is possibility.',copy:'A collection of signals becomes something worth shaping.',tone:'light'},
+ {kicker:'03 / THE DESIGN',title:'Clarity gives ideas direction.',copy:'Structure turns possibility into an experience with intent.',tone:'dark'},
+ {kicker:'04 / THE ENGINEERING',title:'Built to work. Designed to feel.',copy:'The system beneath the surface makes every interaction count.',tone:'light'},
+ {kicker:'05 / THE EXPERIENCE',title:'The experience is the difference.',copy:'Every detail should move the whole idea forward.',tone:'dark'},
+ {kicker:'06 / THE FORM',title:'Give your next idea form.',copy:'A clear point of view, made real and ready to meet the world.',tone:'light'}
+];
+const storyClamp=value=>Math.max(0,Math.min(1,value));
+let c=0,targetC=0,storyFrame=0,storyLastTime=0,storyInView=false,activeStoryChapter=-1;
+let storyRenderer=null,storyScene=null,storyCamera=null,storyCube=null;
+const updateStoryChapter=()=>{
+ const next=Math.min(storyContent.length-1,Math.floor(c*storyContent.length));
+ if(next===activeStoryChapter)return;
+ activeStoryChapter=next;
+ const chapter=storyContent[next];
+ storyKicker.textContent=chapter.kicker;storyTitle.textContent=chapter.title;storyCopy.textContent=chapter.copy;
+ storyStage.dataset.tone=chapter.tone;
+ if(storyCube)storyCube.material.color.setHex(chapter.tone==='light'?0x262626:0xe1e1df);
+ if(storyCube)storyCube.material.roughness=chapter.tone==='light' ? 0.42 : 0.3;
+};
+const renderStoryFrame=()=>{
+ storyProgress.textContent='c '+c.toFixed(3);
+ storyProgressFill.style.transform='scaleX('+c.toFixed(5)+')';
+ updateStoryChapter();
+ if(storyCube&&storyCamera){
+  const mobile=matchMedia('(max-width:760px)').matches;
+  storyCube.rotation.x=-.28+c*.88;
+  storyCube.rotation.y=.5+c*1.9;
+  storyCube.rotation.z=-.08+c*.34;
+  storyCube.position.set(mobile?0:1.62,mobile?-1.08:0,0);
+  storyCamera.position.set(mobile ? 0 : .34+c*.2,mobile ? .08 : .1+c*.06,mobile ? 8.9-c*.32 : 8.2-c*.48);
+  storyCamera.lookAt(mobile ? 0 : .92,mobile ? -.62 : 0,0);
  }
- if(!reduced||heroVisible)heroRaf=requestAnimationFrame(draw);
+ if(storyRenderer&&storyScene&&storyCamera)storyRenderer.render(storyScene,storyCamera);
 };
-const startHero=()=>{if(!heroRaf&&!document.hidden){heroVisible=true;heroLastFrame=0;heroRaf=requestAnimationFrame(draw);}};
-const stopHero=()=>{heroVisible=false;if(heroRaf){cancelAnimationFrame(heroRaf);heroRaf=0;}};
-if(reduced){
- heroPalette.mix=0;heroPalette.objects=1;heroScene.background.copy(heroDeepColor);heroScene.fog.color.copy(heroDeepColor);heroFadeMaterials.forEach(item=>{item.material.opacity=item.base;});heroVisible=true;heroRenderer.render(heroScene,heroCamera);heroApplySurface();
-}else if('IntersectionObserver'in window){
- const observer=new IntersectionObserver(entries=>{if(entries[0]?.isIntersecting)startHero();else stopHero();},{rootMargin:'12% 0px'});
- observer.observe(heroRoot);
-}else{heroVisible=true;heroRaf=requestAnimationFrame(draw);}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopHero();else if(!reduced)startHero();});
-}catch(e){console.error('FORMWORKS cinematic hero fallback',e);document.querySelector('.hero')?.classList.add('no-webgl');}
-
-const fallbackWorld=$('fallback-world'),fallbackRoot=document.querySelector('.hero');
-let fallbackPointerX=0,fallbackPointerY=0;
-const fallbackClamp=(v,min,max)=>Math.max(min,Math.min(max,v));
-const syncFallbackScene=()=>{
- if(!fallbackWorld||!fallbackRoot?.classList.contains('no-webgl'))return;
- const progress=fallbackClamp((14.2-heroRig.cz)/22,0,1);
- const zoom=fallbackClamp(.82+(14.2-heroRig.cz)*.031,.78,1.48);
- const x=-heroRig.cx*22-fallbackPointerX*12-heroRig.tx*10;
- const y=heroRig.cy*12+fallbackPointerY*10-heroRig.ty*10;
- const rx=heroRig.rx*57+fallbackPointerY*1.8,ry=heroRig.ry*57+fallbackPointerX*2.8,rz=heroRig.worldY*32;
- fallbackWorld.style.transform='translate3d(calc(-50% + '+x.toFixed(2)+'px),calc(-50% + '+y.toFixed(2)+'px),0) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) rotateZ('+rz.toFixed(2)+'deg) scale('+zoom.toFixed(3)+')';
- fallbackWorld.style.setProperty('--flight',progress.toFixed(3));
- const portal=$('fallback-portal');if(portal)portal.style.filter='blur('+((1-progress)*.5).toFixed(2)+'px)';
+const drawStory=(now)=>{
+ storyFrame=0;
+ if(!storyInView||document.hidden)return;
+ const dt=Math.min(.05,Math.max(.001,(now-storyLastTime)/1000||.016));
+ storyLastTime=now;
+ if(still)c=targetC;
+ else c+=(targetC-c)*(1-Math.exp(-dt*5.8));
+ renderStoryFrame();
+ if(!still&&Math.abs(targetC-c)>.00035)storyFrame=requestAnimationFrame(drawStory);
 };
-fallbackRoot?.addEventListener('pointermove',event=>{
- if(event.pointerType==='touch')return;
- fallbackPointerX=(event.clientX/innerWidth-.5)*2;fallbackPointerY=(event.clientY/innerHeight-.5)*2;syncFallbackScene();
-},{passive:true});
-fallbackRoot?.addEventListener('pointerleave',()=>{fallbackPointerX=0;fallbackPointerY=0;syncFallbackScene();},{passive:true});
-syncFallbackScene();
-heroApplySurface();
-
-if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-gsap.registerPlugin(ScrollTrigger);
-const caps=[...document.querySelectorAll('.cap')];
-const journey=gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=360%',pin:true,scrub:.72,anticipatePin:1,invalidateOnRefresh:true},onUpdate:()=>{syncFallbackScene();heroApplySurface();}});
-journey.to('.title',{autoAlpha:0,y:-28,filter:'blur(14px)',duration:.38,ease:'power2.in'},0);
-journey.to(heroRig,{cx:0,cy:.12,cz:9.1,tx:0,ty:0,tz:-2.2,fov:35,ringScale:1.02,ry:.015,fog:.028,duration:.9,ease:'none'},0);
-journey.to(heroRig,{cx:-1.18,cy:.36,cz:4.65,tx:0,ty:0,tz:-4.1,fov:42,ringScale:1.2,ry:.2,rx:-.045,worldY:.07,fog:.031,duration:1.1,ease:'none'},.92);
-journey.to(heroRig,{cx:1.18,cy:.48,cz:-1.8,tx:0,ty:0,tz:-7.7,fov:48,ringScale:1.46,ry:-.24,rx:.06,worldY:-.12,fog:.034,duration:1.15,ease:'none'},2.02);
-journey.to(heroRig,{cx:.08,cy:-.12,cz:-7.25,tx:0,ty:0,tz:-12.6,fov:43,ringScale:1.3,ry:-.04,rx:0,worldY:0,fog:.026,duration:1.05,ease:'none'},3.17);
-caps.forEach((c,i)=>{const t=.38+i*.82;journey.fromTo(c,{opacity:0,filter:'blur(12px)',y:18},{opacity:1,filter:'blur(0px)',y:0,duration:.24,ease:'power2.out'},t);if(i<3)journey.to(c,{opacity:0,filter:'blur(10px)',y:-14,duration:.22,ease:'power2.in'},t+.56);});
-journey.to('.cap',{opacity:0,filter:'blur(14px)',y:-22,duration:.28,ease:'power2.in'},3.72);
-journey.to(heroRig,{cx:0,cy:0,cz:-12.2,tx:0,ty:0,tz:-20,fov:38,ringScale:.96,ry:0,rx:0,worldY:0,fog:.014,duration:1.12,ease:'none'},4.1);
-/* Keep the portal black through the final camera passage; the next chapter changes only at the section boundary. */
+const scheduleStoryFrame=()=>{
+ if(!storyInView)return;
+ if(!storyFrame){storyLastTime=0;storyFrame=requestAnimationFrame(drawStory);}
+};
+const measureStoryProgress=()=>{
+ const rect=storyRoot.getBoundingClientRect();
+ const top=window.scrollY+rect.top;
+ const range=Math.max(1,storyRoot.offsetHeight-window.innerHeight);
+ targetC=storyClamp((window.scrollY-top)/range);
+ if(still)c=targetC;
+ scheduleStoryFrame();
+};
+const resizeStory=()=>{
+ if(!storyRenderer||!storyCamera)return;
+ const width=Math.max(1,storyStage.clientWidth),height=Math.max(1,storyStage.clientHeight);
+ const mobile=matchMedia('(max-width:760px)').matches;
+ storyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1:1.25));
+ storyRenderer.setSize(width,height,false);
+ storyCamera.aspect=width/height;storyCamera.updateProjectionMatrix();
+ scheduleStoryFrame();
+};
+if(window.THREE&&storyCanvas){
+ try{
+  const T=THREE,mobile=matchMedia('(max-width:760px)').matches;
+  storyRenderer=new T.WebGLRenderer({canvas:storyCanvas,alpha:true,antialias:!mobile,powerPreference:'low-power',stencil:false,depth:true});
+  storyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1:1.25));
+  storyRenderer.setSize(Math.max(1,storyStage.clientWidth),Math.max(1,storyStage.clientHeight),false);
+  storyRenderer.setClearColor(0x000000,0);
+  storyScene=new T.Scene();
+  storyCamera=new T.PerspectiveCamera(38,Math.max(.1,storyStage.clientWidth/Math.max(1,storyStage.clientHeight)),.1,60);
+  storyCamera.position.set(mobile ? 0 : .34,mobile ? .08 : .1,8.2);
+  storyCamera.lookAt(mobile ? 0 : .92,mobile ? -.62 : 0,0);
+  storyScene.add(new T.AmbientLight(0xffffff,.72));
+  const storyKey=new T.DirectionalLight(0xffffff,2.15);storyKey.position.set(-3,4,5);storyScene.add(storyKey);
+  const storyFill=new T.DirectionalLight(0x999999,.8);storyFill.position.set(4,-2,-3);storyScene.add(storyFill);
+  const storyMaterial=new T.MeshStandardMaterial({color:0xe1e1df,metalness:.28,roughness:.3});
+  storyCube=new T.Mesh(new T.BoxGeometry(1.82,1.82,1.82),storyMaterial);
+  storyCube.position.set(mobile ? 0 : 1.62,mobile ? -1.08 : 0,0);storyScene.add(storyCube);
+  storyStage.classList.add('has-webgl');
+  if(storyFallback)storyFallback.style.display='none';
+ }catch(error){
+  console.warn('Formworks story blockout using CSS fallback.',error);
+  document.documentElement.classList.add('story-no-webgl');
+ }
 }else{
-document.documentElement.classList.add('static');
-heroPalette.mix=0;heroPalette.objects=1;heroApplySurface();
+ document.documentElement.classList.add('story-no-webgl');
 }
+if(storyCanvas)storyCanvas.addEventListener('webglcontextlost',event=>{event.preventDefault();document.documentElement.classList.add('story-no-webgl');storyStage.classList.remove('has-webgl');if(storyFallback)storyFallback.style.display='block';},{passive:false});
+if('IntersectionObserver'in window){
+ const storyObserver=new IntersectionObserver(entries=>{
+  storyInView=!!entries[0]?.isIntersecting;
+  if(storyInView){measureStoryProgress();scheduleStoryFrame();}
+  else if(storyFrame){cancelAnimationFrame(storyFrame);storyFrame=0;}
+ },{rootMargin:'12% 0px'});
+ storyObserver.observe(storyRoot);
+}else storyInView=true;
+window.addEventListener('scroll',measureStoryProgress,{passive:true});
+window.addEventListener('resize',()=>{measureStoryProgress();resizeStory();},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){measureStoryProgress();scheduleStoryFrame();}else if(storyFrame){cancelAnimationFrame(storyFrame);storyFrame=0;}});
+measureStoryProgress();
+if(storyInView){renderStoryFrame();scheduleStoryFrame();}
 
 /* Infinite 3D coverflow: each project owns independent pose values, so snapping is stable. */
 const gallery=$('gal'),track=$('track'),cards=[...track.children],galleryState={position:0};
