@@ -732,11 +732,11 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
  addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
 })();
 const projectData=[
- ['Saffron Table','Restaurant','Dinner, booked in two taps','#c9a14a','50%','A warmer digital front door for a neighbourhood dining room. The concept pairs tactile food-led colour with clear reservations and a quietly confident editorial rhythm.'],
- ['Northline','Architecture','Quiet houses, full of light','#10251c','50% 50% 0 0','An architectural portfolio built around natural light, material detail and unhurried browsing. The layout gives each space room to breathe.'],
- ['Mira Atelier','Fashion store','Made slowly, worn for years','#f4efe2','0','A considered storefront for an independent label. Large image moments, restrained typography and a slower product-discovery experience shape the direction.'],
- ['Ledgerly','Finance','Books that stay balanced','#2a150c','30%','A finance product concept that turns dense information into a calm, readable workspace. Clear hierarchy makes the complex feel approachable.'],
- ['Orbit Labs','Product launch','Small satellites, clear signal','#e09a4a','50% 0','A launch experience for a technology brand. Precision-led typography and a focused product story put the idea ahead of the interface.']
+ ['Saffron Table','Restaurant','Dinner, booked in two taps','#202020','50%','A warmer digital front door for a neighbourhood dining room. The concept pairs tactile food-led colour with clear reservations and a quietly confident editorial rhythm.'],
+ ['Northline','Architecture','Quiet houses, full of light','#3b3b3b','50% 50% 0 0','An architectural portfolio built around natural light, material detail and unhurried browsing. The layout gives each space room to breathe.'],
+ ['Mira Atelier','Fashion store','Made slowly, worn for years','#5a5a5a','0','A considered storefront for an independent label. Large image moments, restrained typography and a slower product-discovery experience shape the direction.'],
+ ['Ledgerly','Finance','Books that stay balanced','#777777','30%','A finance product concept that turns dense information into a calm, readable workspace. Clear hierarchy makes the complex feel approachable.'],
+ ['Orbit Labs','Product launch','Small satellites, clear signal','#111111','50% 0','A launch experience for a technology brand. Precision-led typography and a focused product story put the idea ahead of the interface.']
 ];
 $('track').innerHTML=projectData.map((p,i)=>'<article class="card" tabindex="0" role="button" aria-label="Open '+p[0]+' concept" data-project="'+i+'"><div class="art" style="--c:'+p[3]+';--r:'+p[4]+'"><small>'+p[0]+'</small><strong>'+p[2]+'</strong></div><h3>'+p[0]+'</h3><p class="m">'+p[1]+' concept</p></article>').join('');
 /* Cinematic hero rig: native scroll owns camera travel; pointer motion stays deliberately subtle. */
