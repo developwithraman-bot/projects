@@ -267,7 +267,8 @@ const draw=now=>{
  const ease=1-Math.exp(-dt*3.8);heroSmoothX+=(heroPointerX-heroSmoothX)*ease;heroSmoothY+=(heroPointerY-heroSmoothY)*ease;
  heroCamera.position.set(heroRig.cx+heroSmoothX*(mobile?.035:.105),heroRig.cy-heroSmoothY*(mobile?.025:.07),heroRig.cz);
  heroCamera.lookAt(heroRig.tx+heroSmoothX*.035,heroRig.ty-heroSmoothY*.025,heroRig.tz);
- if(Math.abs(heroCamera.fov-heroRig.fov)>.04){heroCamera.fov=mobile?43:heroRig.fov;heroCamera.updateProjectionMatrix();}
+ const targetFov=mobile?43+(heroRig.fov-39)*.14:heroRig.fov;
+ if(Math.abs(heroCamera.fov-targetFov)>.035){heroCamera.fov=targetFov;heroCamera.updateProjectionMatrix();}
  portalGroup.rotation.set(heroRig.rx+heroSmoothY*.014,heroRig.ry+heroSmoothX*.022,heroRig.rz);
  portalGroup.scale.setScalar(heroRig.ringScale);world.rotation.y=heroRig.worldY+heroSmoothX*.006;
  heroScene.fog.density=heroRig.fog;
