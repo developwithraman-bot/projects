@@ -259,6 +259,43 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .project-card:not(.is-active){filter:brightness(.72) saturate(.78)}
 @media(max-width:650px){.carousel-viewport:after{width:115vw;height:64vw;opacity:.62}.project-card{max-width:86vw}}
 @media(prefers-reduced-motion:reduce){.carousel-viewport:after{display:none}.project-card{transition:none!important}}
+
+/* FORMWORKS visual system aligned to Develop with Raman. */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+:root{--canvas:#fff;--canvas-inverse:#000;--ink:#000;--ink-deep:#2f2f2f;--ink-mid:#5a5a5a;--ink-mute:#898989;--hairline:#ddd;--hairline-inv:rgba(255,255,255,.18);--link-blue:#0072f0;--ease:cubic-bezier(.22,.61,.36,1);--pad:clamp(24px,5vw,96px);--display:"Space Grotesk",Arial,sans-serif;--body:"Space Grotesk",Arial,sans-serif;--mono:"Space Grotesk",Arial,sans-serif}
+html{background:#fff;scroll-behavior:smooth;scroll-padding-top:104px}body{background:#fff;color:#000;font:400 15px/1.6 "Space Grotesk",Helvetica,Arial,sans-serif;letter-spacing:-.001em}.site-shell{overflow:clip}
+.topbar{position:sticky;top:0;z-index:50;height:104px;padding:0 clamp(24px,5vw,96px);background:#000;color:#fff;border:0;transition:height .35s cubic-bezier(.22,.61,.36,1)}.topbar.is-compact{height:76px}
+.brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 clamp(18px,2.3vw,30px)/1 Archivo,sans-serif;letter-spacing:0;text-transform:uppercase;gap:10px;white-space:nowrap}.brand-mark{width:28px;height:28px}.brand-mark:before{border-radius:50%;transform:none;border-color:#fff}.brand-mark:after{inset:8px;border-radius:50%;transform:none;border-color:#88bcd8}
+.nav{width:100%;display:flex;justify-content:flex-start;gap:clamp(14px,2.5vw,40px);padding:0}.nav-link{color:#fff;opacity:1;font:700 13px "Space Grotesk",sans-serif;letter-spacing:0;text-transform:none}.nav-link:hover{opacity:.68}.nav-contact{margin-left:auto;border:1px solid rgba(255,255,255,.62);border-radius:100px;padding:12px 18px;font-size:13px}.menu-toggle{display:none}
+.hero{min-height:calc(100svh - 104px);height:auto;display:flex;align-items:center;justify-content:flex-start;grid-template-columns:1fr;padding:clamp(80px,10vw,150px) clamp(24px,8vw,150px);background:#000;color:#fff;overflow:hidden;isolation:isolate}
+.hero:before{content:"";display:block;position:absolute;inset:0;z-index:-2;opacity:1;background-image:url("https://ramans.pages.dev/develop-with-raman-assets/profile-bhutan.webp");background-position:center calc(42% + var(--hero-shift,0px));background-size:cover;background-repeat:no-repeat;mask-image:none}
+.hero:after{content:"";display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.72) 38%,rgba(0,0,0,.16)),linear-gradient(0deg,rgba(0,0,0,.5),transparent 60%)}
+.hero-copy{max-width:780px;z-index:2}.hero-kicker{font-size:14px;font-weight:500;text-transform:uppercase;color:rgba(255,255,255,.74);letter-spacing:.02em;margin-bottom:24px}.hero-kicker:before{display:none}
+.hero h1{font:300 clamp(54px,7vw,100px)/1.04 "Space Grotesk",sans-serif;letter-spacing:-.06em;max-width:10ch;margin:0 0 24px}.hero h1 span{display:block;color:#fff;font:300 1em/1.04 "Space Grotesk",sans-serif;letter-spacing:-.06em}
+.hero-intro{max-width:640px;color:rgba(255,255,255,.82);font-size:16px;line-height:1.65;margin:24px 0 34px}.hero-actions{gap:12px}
+.button-primary{height:46px;padding:12px 24px;border-radius:8px;background:#fff;color:#000;border:1px solid #fff;font:400 14px "Space Grotesk",sans-serif;letter-spacing:0;text-transform:none;gap:18px}.button-primary:hover{background:transparent;color:#fff;transform:none}
+.text-link{font:400 14px "Space Grotesk",sans-serif;letter-spacing:0;text-transform:none;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:8px;padding:12px 20px}.hero-stage{display:none!important}
+.hero-index,.scroll-cue{font:12px "Space Grotesk",sans-serif;letter-spacing:0;color:rgba(255,255,255,.76)}.hero-index span{color:#88bcd8}.scroll-cue:before{background:#88bcd8}
+.philosophy{background:#fff;color:#000;padding:clamp(90px,12vw,180px) clamp(24px,8vw,150px)}.philosophy .section-label,.section-label{font:500 14px "Space Grotesk",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#5a5a5a}
+.philosophy h2{font:800 clamp(30px,3.6vw,48px)/1.06 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;letter-spacing:-.01em;max-width:1100px;margin:32px 0 36px}.philosophy h2 span{color:#898989}
+.philosophy-bottom{grid-template-columns:minmax(0,640px) 1fr;gap:48px}.philosophy-bottom p{font:400 16px/1.65 "Space Grotesk",sans-serif;color:#2f2f2f}.philosophy-mark{font:500 18px/1.35 "Space Grotesk",sans-serif;letter-spacing:-.01em;color:#5a5a5a;justify-self:end}
+.work{background:#000;color:#fff;padding:clamp(90px,12vw,180px) 0}.work-head{padding:0 clamp(24px,8vw,150px);margin-bottom:42px}.work-head .section-label{color:#b5b5b5}.work-head h2{font:800 clamp(30px,3.6vw,48px)/1.06 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;letter-spacing:-.01em;margin-top:24px}.work-count{font:13px "Space Grotesk",sans-serif;color:#aaa}.work-count strong{font:700 20px "Space Grotesk",sans-serif;color:#fff}
+.carousel-viewport{height:auto;min-height:0;overflow-x:auto;overflow-y:hidden;perspective:none;contain:none;padding:10px clamp(24px,8vw,150px) 32px;cursor:grab;touch-action:pan-x pan-y;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.carousel-viewport::-webkit-scrollbar{display:none}.carousel-viewport:after,.carousel-viewport:before{display:none!important}.carousel-viewport.is-dragging{cursor:grabbing}
+.project-track{position:relative;display:flex;gap:24px;width:max-content;height:auto;transform:none!important;transform-style:flat;will-change:scroll-position;z-index:auto}
+.project-card{position:relative;left:auto;top:auto;flex:0 0 min(74vw,880px);width:min(74vw,880px);min-width:0;height:clamp(360px,50vw,620px);margin:0;transform:none!important;opacity:1!important;z-index:auto!important;pointer-events:auto!important;scroll-snap-align:center;backface-visibility:visible;filter:none!important;transition:box-shadow .35s,border-color .35s;box-shadow:none;border:1px solid #333;outline:none}
+.project-card.is-active{box-shadow:0 24px 70px rgba(255,255,255,.08);border-color:#777}.project-card.is-clone{pointer-events:none}.project-card .project-visual{transform:none}.project-card .project-visual img{transform:scale(1.02);transition:transform .8s cubic-bezier(.22,.61,.36,1)}.project-card:hover .project-visual img{transform:scale(1.06)}
+.project-card .project-overlay{transform:none;padding:clamp(20px,3vw,38px)}.project-card .project-title{font:700 clamp(36px,5vw,70px)/.96 "Space Grotesk",sans-serif;letter-spacing:-.06em}.project-description{font-size:14px;line-height:1.6;max-width:480px}.project-number,.project-type,.project-status{font:500 11px "Space Grotesk",sans-serif;letter-spacing:.02em}.project-action{font:500 13px "Space Grotesk",sans-serif;letter-spacing:0;text-transform:none;border-bottom:0}
+.carousel-footer{padding:0 clamp(24px,8vw,150px);margin-top:10px}.progress{height:2px;background:#444}.progress span{height:2px;background:#fff}.carousel-hint{font:12px "Space Grotesk",sans-serif;letter-spacing:0;color:#aaa}.carousel-controls button{width:44px;height:44px;border:1px solid #777;border-radius:8px;background:transparent;color:#fff;font-size:18px}.carousel-controls button:hover:not(:disabled){background:#fff;color:#000;border-color:#fff}
+.capabilities{background:#f5f5f5;color:#000;padding:clamp(90px,12vw,180px) clamp(24px,8vw,150px)}.cap-head h2,.approach-head h2,.founders-head h2{font:800 clamp(30px,3.6vw,48px)/1.06 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;letter-spacing:-.01em}.cap-intro,.approach-head>p,.founders-head>p{font-size:16px;line-height:1.65;color:#5a5a5a}
+.cap-row{grid-template-columns:70px minmax(220px,1fr) minmax(260px,.8fr);border-color:#ddd;padding:26px 0}.cap-title{font:700 clamp(24px,3vw,36px)/1.15 "Space Grotesk",sans-serif;letter-spacing:-.04em}.cap-desc{font:400 15px/1.65 "Space Grotesk",sans-serif;color:#5a5a5a}.cap-row:hover .cap-title{color:#0072f0}
+.approach{background:#fff;color:#000;padding:clamp(90px,12vw,180px) clamp(24px,8vw,150px)}.steps{grid-template-columns:1fr;border-top:1px solid #ddd}.step,.step:not(:first-child){min-height:0;padding:24px 0;display:grid;grid-template-columns:70px minmax(180px,.7fr) 1fr;gap:20px;align-items:baseline;border:0;border-bottom:1px solid #ddd}.step h3{font:700 clamp(24px,3vw,36px)/1.15 "Space Grotesk",sans-serif;letter-spacing:-.04em}.step p{font:400 15px/1.65 "Space Grotesk",sans-serif;color:#5a5a5a;max-width:500px}
+.founders{background:#000;color:#fff;padding:clamp(90px,12vw,180px) clamp(24px,8vw,150px)}.founders-head .section-label{color:#aaa}.founders-head>p{color:#c3c3c3}.founder-grid{gap:0;border-top:1px solid #444;border-bottom:1px solid #444}.founder,.founder+.founder{min-height:210px;padding:28px 30px 28px 0;border:0}.founder+.founder{border-left:1px solid #444;padding-left:30px}.founder-name{font:700 clamp(48px,7vw,90px)/.95 "Space Grotesk",sans-serif;letter-spacing:-.07em}.founder-role{font:500 13px "Space Grotesk",sans-serif;letter-spacing:0;color:#aaa}
+.contact{background:#fff;color:#000;padding:clamp(90px,12vw,180px) clamp(24px,8vw,150px)}.contact h2{font:800 clamp(30px,3.6vw,48px)/1.06 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;letter-spacing:-.01em}.contact-copy{font:400 16px/1.65 "Space Grotesk",sans-serif;color:#5a5a5a}
+.field label{font:500 13px "Space Grotesk",sans-serif;letter-spacing:0}.field input,.field textarea,.field select{border:1px solid #ddd;border-radius:8px;font:400 15px "Space Grotesk",sans-serif}.form-submit{background:#000;border:1px solid #000;border-radius:8px;color:#fff;font:400 15px "Space Grotesk",sans-serif;letter-spacing:0;text-transform:none}.form-submit:hover{background:#fff;color:#000}
+.footer{background:#000;color:#fff;border-top:1px solid #333}.footer-note,.footer-links a{font:400 13px "Space Grotesk",sans-serif;letter-spacing:0}.reveal{opacity:1;transform:none}
+@media(max-width:1023px){.topbar{height:72px;padding:0 24px}.topbar.is-compact{height:64px}.brand{left:24px;transform:translateY(-50%);font-size:17px}.nav{display:none;position:fixed;inset:72px 0 auto 0;background:#fff;color:#000;padding:34px 28px 42px;flex-direction:column;align-items:stretch;gap:18px;box-shadow:0 18px 30px rgba(0,0,0,.12)}.nav.is-open{display:flex}.nav-link{color:#000;font-size:24px;font-weight:400}.nav-contact{margin:10px 0 0;border-color:#000;color:#000}.menu-toggle{display:block;margin-left:auto;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:100px;padding:10px 15px}.hero{min-height:calc(100svh - 72px);padding:90px 24px}.cap-row{grid-template-columns:50px minmax(180px,1fr) minmax(220px,.9fr)}}
+@media(max-width:650px){.hero{min-height:calc(92svh - 72px);padding:90px 24px 100px}.hero h1{font-size:clamp(48px,12vw,72px);max-width:10ch}.hero-intro{font-size:14px;max-width:500px}.hero-index{right:24px;bottom:24px}.scroll-cue{left:24px;bottom:24px}.philosophy,.capabilities,.approach,.founders,.contact{padding:80px 24px}.philosophy h2,.work-head h2,.cap-head h2,.approach-head h2,.founders-head h2,.contact h2{font-size:clamp(27px,8vw,40px)}.philosophy-bottom{grid-template-columns:1fr;gap:24px}.philosophy-mark{justify-self:start}.work-head{padding:0 24px;flex-direction:row;align-items:end}.carousel-viewport{padding:8px 7vw 28px}.project-card{flex-basis:86vw;width:86vw;height:clamp(400px,72svh,560px)}.project-card .project-title{font-size:clamp(38px,10vw,54px)}.project-description{font-size:12px}.carousel-footer{padding:0 24px;grid-template-columns:1fr auto;gap:16px}.carousel-hint{grid-column:1;grid-row:2}.carousel-controls{grid-column:2;grid-row:1 / span 2}.cap-row{grid-template-columns:34px 1fr;gap:10px 14px}.cap-desc{grid-column:2;grid-row:2}.step,.step:not(:first-child){grid-template-columns:34px 1fr;gap:6px 14px;padding:20px 0}.step p{grid-column:2}.founder-grid{grid-template-columns:1fr}.founder,.founder+.founder{min-height:150px;padding:22px 0;border-left:0}.founder+.founder{border-top:1px solid #444}.founder-name{font-size:clamp(48px,13vw,68px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project-visual img{transition:none!important}.topbar{transition:none}}
 </style>
 </head>
 <body>
@@ -369,155 +406,49 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 </main>
 <script type="module">
 import Lenis from "https://cdn.jsdelivr.net/npm/lenis@1.3.30/+esm";
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 import { gsap } from "https://cdn.jsdelivr.net/npm/gsap@3.14.2/+esm";
 import { ScrollTrigger } from "https://cdn.jsdelivr.net/npm/gsap@3.14.2/ScrollTrigger/+esm";
 gsap.registerPlugin(ScrollTrigger);
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const coarse=matchMedia("(pointer: coarse)").matches;
-const lenis=reduced?null:new Lenis({lerp:coarse ? .36 : .28,smoothWheel:true,syncTouch:false,touchInertiaExponent:1.7,anchors:true,autoRaf:false,stopInertiaOnNavigate:true,wheelMultiplier:1});
+const lenis=reduced?null:new Lenis({lerp:coarse?.34:.22,smoothWheel:true,syncTouch:false,anchors:true,autoRaf:false});
 if(lenis){lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
-const menu=document.querySelector(".menu-toggle"),nav=document.querySelector(".nav");
+const header=document.querySelector(".topbar"),menu=document.querySelector(".menu-toggle"),nav=document.querySelector(".nav");
 if(menu&&nav){menu.addEventListener("click",()=>{const open=nav.classList.toggle("is-open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"CLOSE −":"MENU +";});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("is-open");menu.setAttribute("aria-expanded","false");menu.textContent="MENU +";}));}
-const stage=document.getElementById("hero-stage");
-const particleCanvas=document.getElementById("particle-field");
-if(stage&&particleCanvas&&!reduced){
- try{
-  const renderer=new THREE.WebGLRenderer({canvas:particleCanvas,alpha:true,antialias:!coarse,powerPreference:"low-power"});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,coarse?1:1.35));
-  renderer.setSize(stage.clientWidth,stage.clientHeight,false);
-  renderer.setClearColor(0x000000,0);
-  const scene=new THREE.Scene();
-  const camera=new THREE.PerspectiveCamera(38,stage.clientWidth/stage.clientHeight,.1,100);
-  camera.position.set(0,0,9.4);
-  const cols=136,rows=92,positions=new Float32Array(cols*rows*3),seeds=new Float32Array(cols*rows);
-  let p=0;
-  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
-   positions[p*3]=(x/(cols-1)-.5)*7.5;
-   positions[p*3+1]=(y/(rows-1)-.5)*5.05;
-   positions[p*3+2]=0;
-   seeds[p]=Math.abs(Math.sin(x*12.9898+y*78.233)*43758.5453)%1;
-   p++;
-  }
-  const geometry=new THREE.BufferGeometry();
-  geometry.setAttribute("position",new THREE.BufferAttribute(positions,3));
-  geometry.setAttribute("aSeed",new THREE.BufferAttribute(seeds,1));
-  const material=new THREE.ShaderMaterial({
-   transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
-   uniforms:{uProgress:{value:0},uPointer:{value:new THREE.Vector2(0,0)},uTime:{value:0}},
-   vertexShader:`attribute float aSeed; uniform float uProgress; uniform vec2 uPointer; uniform float uTime; varying float vTone; varying float vAlpha;
-   void main(){
-    vec3 pos=position;
-    float x=pos.x; float y=pos.y;
-    float ribbon=sin(x*1.05+y*.72+uProgress*3.1);
-    float crease=sin(x*1.72-y*.55-uProgress*2.0);
-    float fold=exp(-pow(y-(sin(x*.92+uProgress*2.4)*.72),2.0)*1.35);
-    float depth= ribbon*.24+crease*.11+fold*(.48+uProgress*.42);
-    float aperture=exp(-pow(x*.36,2.0)-pow(y*.52,2.0));
-    depth+=aperture*sin(uProgress*3.14159)*.7;
-    pos.z=depth+(aSeed-.5)*.075;
-    pos.x+=uPointer.x*(.12+abs(y)*.035);
-    pos.y+=uPointer.y*(.10+abs(x)*.025);
-    pos.z+=sin(uProgress*3.14159)*.18;
-    vec4 mv=modelViewMatrix*vec4(pos,1.0);
-    gl_Position=projectionMatrix*mv;
-    gl_PointSize=(1.0+2.0*fold+2.1*aperture)*(34.0/-mv.z)*min(1.35,1.0+uProgress*.2);
-    vTone=clamp(fold*.7+aperture*.5+(aSeed*.13),0.0,1.0);
-    float edge=1.0-smoothstep(2.9,3.9,abs(x));
-    vAlpha=edge*(.34+fold*.54+aperture*.22);
-   }`,
-   fragmentShader:`varying float vTone; varying float vAlpha;
-   void main(){
-    vec2 uv=gl_PointCoord-.5;
-    float d=length(uv);
-    float alpha=(1.0-smoothstep(.12,.5,d))*vAlpha;
-    vec3 ivory=vec3(.83,.82,.76);
-    vec3 copper=vec3(.84,.39,.23);
-    vec3 color=mix(ivory,copper,smoothstep(.46,.96,vTone));
-    gl_FragColor=vec4(color,alpha);
-   }`
-  });
-  const points=new THREE.Points(geometry,material);scene.add(points);
-  const render=()=>renderer.render(scene,camera);
-  const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();render();};
-  const pointer=e=>{const r=stage.getBoundingClientRect();material.uniforms.uPointer.value.set(((e.clientX-r.left)/r.width-.5)*2,-((e.clientY-r.top)/r.height-.5)*2);render();};
-  if(!coarse){stage.addEventListener("pointermove",pointer);stage.addEventListener("pointerleave",()=>{material.uniforms.uPointer.value.set(0,0);render();});}
-  const particleScroll=gsap.timeline({scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1,onUpdate:self=>{material.uniforms.uProgress.value=self.progress;render();}}});
-  particleScroll.to(material.uniforms.uProgress,{value:1,ease:"none"},0);
-  window.addEventListener("resize",resize,{passive:true});
-  render();
-  stage.classList.add("has-particles");
- }catch(error){console.warn("Particle field fallback:",error);stage.classList.add("particle-fallback-active");}
+if(header&&!reduced)ScrollTrigger.create({start:24,onUpdate:self=>header.classList.toggle("is-compact",self.scroll()>24)});
+const viewport=document.getElementById("carousel-viewport"),track=document.getElementById("project-track");
+let cards=track?[...track.querySelectorAll(".project-card")]:[];
+const progress=document.getElementById("carousel-progress"),prev=document.getElementById("prev-project"),next=document.getElementById("next-project"),counter=document.querySelector(".work-count strong");
+if(viewport&&track&&cards.length){
+ const originals=cards.slice(),count=originals.length;
+ originals.forEach(card=>{const clone=card.cloneNode(true);clone.classList.add("is-clone");clone.setAttribute("aria-hidden","true");clone.inert=true;clone.querySelectorAll("a,button").forEach(el=>el.setAttribute("tabindex","-1"));track.append(clone);});
+ originals.slice().reverse().forEach(card=>{const clone=card.cloneNode(true);clone.classList.add("is-clone");clone.setAttribute("aria-hidden","true");clone.inert=true;clone.querySelectorAll("a,button").forEach(el=>el.setAttribute("tabindex","-1"));track.prepend(clone);});
+ cards=[...track.querySelectorAll(".project-card")];
+ let active=0,scrollTimer=0,dragging=false,startX=0,startScroll=0;
+ const step=()=>{const card=cards[active+count];return card?card.getBoundingClientRect().width+parseFloat(getComputedStyle(track).gap||0):viewport.clientWidth;};
+ const centerAt=index=>{const card=cards[index];if(card)viewport.scrollTo({left:card.offsetLeft-(viewport.clientWidth-card.offsetWidth)/2,behavior:reduced?"auto":"smooth"});};
+ function update(){const center=viewport.scrollLeft+viewport.clientWidth/2;let nearest=0,best=Infinity;cards.forEach((card,i)=>{const d=Math.abs(card.offsetLeft+card.offsetWidth/2-center);if(d<best){best=d;nearest=i;}});if(nearest<count){viewport.scrollLeft+=step()*count;nearest+=count;}if(nearest>=count*2){viewport.scrollLeft-=step()*count;nearest-=count;}active=((nearest-count)%count+count)%count;cards.forEach((card,i)=>card.classList.toggle("is-active",i>=count&&i<count*2&&i-count===active));if(progress)progress.style.width=((active+1)/count*100)+"%";if(counter)counter.textContent=String(active+1).padStart(2,"0")+" / "+String(count).padStart(2,"0");}
+ function go(dir){centerAt(count+((active+dir)%count+count)%count);}
+ prev?.addEventListener("click",()=>go(-1));next?.addEventListener("click",()=>go(1));
+ viewport.addEventListener("scroll",()=>{update();clearTimeout(scrollTimer);scrollTimer=setTimeout(update,100);},{passive:true});
+ viewport.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(1);}if(e.key==="ArrowLeft"){e.preventDefault();go(-1);}});
+ viewport.addEventListener("pointerdown",e=>{if(e.target.closest("a,button"))return;dragging=true;startX=e.clientX;startScroll=viewport.scrollLeft;viewport.classList.add("is-dragging");try{viewport.setPointerCapture(e.pointerId);}catch(_){}});
+ viewport.addEventListener("pointermove",e=>{if(dragging){const dx=e.clientX-startX;if(Math.abs(dx)>4)viewport.scrollLeft=startScroll-dx;}});
+ const release=()=>{if(dragging){dragging=false;viewport.classList.remove("is-dragging");update();}};
+ viewport.addEventListener("pointerup",release);viewport.addEventListener("pointercancel",release);
+ viewport.addEventListener("wheel",e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&Math.abs(e.deltaX)>10){e.preventDefault();viewport.scrollBy({left:e.deltaX,behavior:"auto"});}},{passive:false});
+ window.addEventListener("resize",()=>centerAt(count+active),{passive:true});
+ requestAnimationFrame(()=>{centerAt(count);update();});
 }
 if(!reduced){
-  gsap.utils.toArray(".section-label,.philosophy h2,.philosophy-bottom,.work-head,.cap-head,.approach-head,.founders-head,.contact-grid").forEach((el,i)=>{
-    gsap.fromTo(el,{y:42,autoAlpha:0},{y:0,autoAlpha:1,duration:1.05,ease:"power4.out",delay:0,scrollTrigger:{trigger:el,start:"top 88%",once:true}});
-  });
-  gsap.utils.toArray(".cap-row,.step,.founder").forEach((el,i)=>{
-    gsap.fromTo(el,{y:34,autoAlpha:0},{y:0,autoAlpha:1,duration:.85,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 91%",once:true}});
-  });
-  gsap.to(".philosophy h2",{yPercent:-9,ease:"none",scrollTrigger:{trigger:".philosophy",start:"top bottom",end:"bottom top",scrub:1}});
-  gsap.fromTo(".philosophy-mark",{x:36,autoAlpha:.35},{x:0,autoAlpha:1,ease:"none",scrollTrigger:{trigger:".philosophy-bottom",start:"top bottom",end:"bottom 55%",scrub:.8}});
-  gsap.utils.toArray(".project-visual img").forEach(img=>{
-    gsap.fromTo(img,{scale:1.16,yPercent:-3},{scale:1.04,yPercent:3,ease:"none",scrollTrigger:{trigger:img.closest(".project-card"),start:"top bottom",end:"bottom top",scrub:1}});
-  });
-  gsap.fromTo(".contact h2",{y:70,autoAlpha:0},{y:0,autoAlpha:1,duration:1.1,ease:"power4.out",scrollTrigger:{trigger:".contact",start:"top 72%",once:true}});
-}
-const viewport=document.getElementById("carousel-viewport"),track=document.getElementById("project-track"),cards=track?[...track.querySelectorAll(".project-card")]:[],progress=document.getElementById("carousel-progress"),prev=document.getElementById("prev-project"),next=document.getElementById("next-project"),counter=document.querySelector(".work-count strong");
-if(viewport&&cards.length){
- let active=0,dragging=false,startX=0,dragDelta=0,lastWheel=0,suppressClick=false;
- const total=cards.length,wrap=i=>(i%total+total)%total;
- const mobile=()=>matchMedia("(max-width:650px)").matches;
- function deltaFor(i,origin){let d=i-origin;if(d>total/2)d-=total;if(d< -total/2)d+=total;return d;}
- function paint(previous=active,teleport=false){
-  const isMobile=mobile(),width=viewport.clientWidth;
-  const spread=width*(isMobile?.53:.49),depth=isMobile?235:340,angle=isMobile?24:27;
-  cards.forEach((card,i)=>{
-   const delta=deltaFor(i,active),oldDelta=deltaFor(i,previous),distance=Math.abs(delta);
-   const x=delta*spread,z=-distance*depth,ry=delta*-angle;
-   const scale=Math.max(.62,1-distance*(isMobile?.105:.09));
-   const opacity=Math.max(.08,1-distance*(isMobile?.24:.22));
-   const transform="translate3d(calc(-50% + "+x+"px),-50%,"+z+"px) rotateY("+ry+"deg) scale("+scale+")";
-   const wrapped=teleport&&Math.abs(delta-oldDelta)>1.5;
-   if(wrapped)card.style.transition="none";
-   card.style.transform=transform;
-   card.style.opacity=String(opacity);
-   card.style.zIndex=String(100-Math.round(distance*10));
-   card.style.pointerEvents=distance>1?"none":"auto";
-   card.setAttribute("aria-hidden",distance>1?"true":"false");
-   card.inert=distance>1;
-   card.classList.toggle("is-active",distance===0);
-   if(wrapped)requestAnimationFrame(()=>{card.style.transition="";});
-  });
-  if(progress)progress.style.width=((active+1)/total*100)+"%";
-  if(counter)counter.textContent=String(active+1).padStart(2,"0")+" / "+String(total).padStart(2,"0");
- }
- function go(index){const previous=active;active=wrap(index);paint(previous,true);}
- if(prev)prev.addEventListener("click",()=>go(active-1));
- if(next)next.addEventListener("click",()=>go(active+1));
- viewport.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(active+1);}if(e.key==="ArrowLeft"){e.preventDefault();go(active-1);}});
- viewport.addEventListener("pointerdown",e=>{
-  if(e.target.closest("a,button"))return;
-  if(e.pointerType==="mouse"&&e.button!==0)return;
-  dragging=true;startX=e.clientX;dragDelta=0;suppressClick=false;
-  viewport.classList.add("is-dragging");
-  try{viewport.setPointerCapture(e.pointerId);}catch(_){}
- });
- viewport.addEventListener("pointermove",e=>{if(!dragging)return;dragDelta=e.clientX-startX;if(Math.abs(dragDelta)>8)suppressClick=true;});
- const release=()=>{if(!dragging)return;dragging=false;viewport.classList.remove("is-dragging");if(Math.abs(dragDelta)>38)go(active+(dragDelta<0?1:-1));};
- viewport.addEventListener("pointerup",release);
- viewport.addEventListener("pointercancel",release);
- viewport.addEventListener("click",e=>{if(suppressClick){e.preventDefault();e.stopPropagation();suppressClick=false;}},true);
- viewport.addEventListener("wheel",e=>{
-  if(Math.abs(e.deltaX)<18)return;
-  const now=performance.now();if(now-lastWheel<420)return;
-  e.preventDefault();lastWheel=now;go(active+(e.deltaX>0?1:-1));
- },{passive:false});
- window.addEventListener("resize",()=>paint(active,false),{passive:true});
- paint(active,false);
+ gsap.utils.toArray(".philosophy .section-label,.philosophy h2,.philosophy-bottom,.work-head,.cap-head,.approach-head,.founders-head,.contact-grid").forEach(el=>gsap.fromTo(el,{y:28,autoAlpha:0},{y:0,autoAlpha:1,duration:.8,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%",once:true}}));
+ gsap.utils.toArray(".cap-row,.step,.founder").forEach((el,i)=>gsap.fromTo(el,{y:22,autoAlpha:0},{y:0,autoAlpha:1,duration:.65,delay:(i%4)*.045,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 92%",once:true}}));
+ gsap.to(".hero",{ "--hero-shift":"90px",ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
+ gsap.to(".hero-copy",{yPercent:-12,autoAlpha:.72,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
+ gsap.utils.toArray(".project-visual img").forEach(img=>gsap.fromTo(img,{scale:1.08},{scale:1,ease:"none",scrollTrigger:{trigger:img.closest(".project-card"),start:"top bottom",end:"bottom top",scrub:1}}));
 }
 const form=document.getElementById("enquiry-form"),message=document.getElementById("form-message");
-if(form)form.addEventListener("submit",e=>{e.preventDefault();if(!form.reportValidity())return;if(message)message.textContent="Your details are valid, but enquiry delivery is not configured yet. Contact the studio directly to send your brief.";});
+if(form)form.addEventListener("submit",e=>{e.preventDefault();if(!form.reportValidity())return;if(message)message.textContent="Enquiry delivery is not connected yet. Please contact the studio directly to send your brief.";});
 </script>
 </body>
 </html>
