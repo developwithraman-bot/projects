@@ -1143,13 +1143,60 @@ footer a{color:rgba(242,241,238,.65)}
  #track .card{width:clamp(228px,68vw,330px)!important;max-width:76vw!important}
 }
 </style>
+
+<style id="formworks-premium-interaction-layer">
+:root{--site-pointer-x:0;--site-pointer-y:0;--site-scroll:0}
+@media(hover:hover) and (pointer:fine){
+ body{cursor:none}
+ a,button,input,textarea,[role="button"]{cursor:none}
+ .site-cursor{position:fixed;z-index:99999;left:0;top:0;width:7px;height:7px;border-radius:50%;background:#f1eee7;mix-blend-mode:difference;pointer-events:none;opacity:0;transform:translate3d(-50%,-50%,0);will-change:transform,opacity}
+ .site-cursor-ring{position:fixed;z-index:99998;left:0;top:0;width:34px;height:34px;border:1px solid rgba(235,231,220,.72);border-radius:50%;pointer-events:none;opacity:0;transform:translate3d(-50%,-50%,0);will-change:transform,width,height,border-color;backdrop-filter:blur(1px)}
+ .site-cursor.is-visible,.site-cursor-ring.is-visible{opacity:1}
+ .site-cursor-ring.is-active{width:54px;height:54px;border-color:rgba(216,180,140,.95)}
+ .site-cursor.is-pressed{transform:translate3d(-50%,-50%,0) scale(.65)}
+}
+[data-magnetic]{--mag-x:0px;--mag-y:0px;translate:var(--mag-x) var(--mag-y);transition:translate .38s cubic-bezier(.2,.8,.2,1)}
+[data-magnetic].magnetic-active{transition:translate .12s cubic-bezier(.2,.8,.2,1)}
+#site-nav .nav-cta,[data-magnetic].btn,.gallery-controls button,.project-return{will-change:translate,transform}
+.story-stage #story-canvas{translate:calc(var(--site-pointer-x)*-9px) calc(var(--site-pointer-y)*-7px);transition:translate .2s linear}
+.story-stage .story-meta{translate:calc(var(--site-pointer-x)*-3px) calc(var(--site-pointer-y)*-2px)}
+.story-stage .story-object-label{translate:calc(var(--site-pointer-x)*-5px) calc(var(--site-pointer-y)*-4px)}
+#gal:before{transform:translate(calc(-50% + var(--site-pointer-x)*13px),calc(-50% + var(--site-pointer-y)*10px));transition:transform .22s linear}
+#gal:after{background-position:calc(50% + var(--site-pointer-x)*8px) calc(50% + var(--site-pointer-y)*8px)}
+.work-head{translate:calc(var(--site-pointer-x)*-2px) calc(var(--site-pointer-y)*-2px)}
+.creators-stage #creator-canvas{translate:calc(var(--site-pointer-x)*-7px) calc(var(--site-pointer-y)*-5px)}
+.creators-stage .creator-fallback{translate:calc(var(--site-pointer-x)*-10px) calc(var(--site-pointer-y)*-7px)}
+.section-heading,.creators-heading{translate:calc(var(--site-pointer-x)*-1.5px) calc(var(--site-pointer-y)*-1.5px)}
+#contact:before{translate:calc(var(--site-pointer-x)*-12px) calc(var(--site-pointer-y)*-9px)}
+#track .card .art{--spot-x:50%;--spot-y:50%}
+#track .card .art:before{background:radial-gradient(circle at var(--spot-x) var(--spot-y),rgba(255,255,255,.38),transparent 35%),radial-gradient(ellipse at 76% 26%,var(--c2) 0%,transparent 34%),radial-gradient(ellipse at 12% 100%,var(--glow),transparent 48%),linear-gradient(125deg,rgba(255,255,255,.23),transparent 38%,rgba(4,12,28,.22))}
+#track .card.is-nearest .art{box-shadow:0 50px 135px rgba(10,16,23,.3),0 0 82px var(--glow),inset 0 1px 0 rgba(255,255,255,.62)}
+#gal .gallery-energy{position:absolute;z-index:0;left:50%;top:50%;width:min(56vw,690px);aspect-ratio:1;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);background:conic-gradient(from var(--energy-angle,0deg),rgba(240,106,67,.0),rgba(8,127,145,.18),rgba(168,45,120,.12),rgba(184,117,22,.16),rgba(51,73,203,.15),rgba(240,106,67,.0));filter:blur(36px);opacity:.7;animation:galleryEnergy 18s linear infinite}
+@keyframes galleryEnergy{to{--energy-angle:360deg}}
+#gal .gallery-energy:after{content:"";position:absolute;inset:18%;border-radius:50%;border:1px solid rgba(255,255,255,.16);box-shadow:0 0 80px rgba(120,180,205,.1),inset 0 0 70px rgba(120,180,205,.08)}
+.gallery-rail .gallery-index i{position:relative;overflow:hidden}
+.gallery-rail .gallery-index i:after{content:"";position:absolute;inset:0;background:#b16d55;transform:scaleX(var(--gallery-progress,0));transform-origin:left}
+#track .card .art{transition:box-shadow .6s cubic-bezier(.2,.7,.2,1),filter .6s,border-radius .6s}
+@media(max-width:760px),(hover:none),(pointer:coarse){
+ body{cursor:auto}
+ .site-cursor,.site-cursor-ring{display:none!important}
+ [data-magnetic]{translate:none!important;transition:none!important}
+ .story-stage #story-canvas,.story-stage .story-meta,.story-stage .story-object-label,#gal:before,.work-head,.creators-stage #creator-canvas,.creators-stage .creator-fallback,.section-heading,.creators-heading,#contact:before{translate:none}
+ #gal .gallery-energy{width:100vw;opacity:.46;filter:blur(25px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .site-cursor,.site-cursor-ring,#gal .gallery-energy{display:none!important}
+ [data-magnetic],.story-stage #story-canvas,.story-stage .story-meta,.story-stage .story-object-label,#gal:before,.work-head,.creators-stage #creator-canvas,.creators-stage .creator-fallback,.section-heading,.creators-heading,#contact:before{translate:none!important;transition:none!important}
+}
+</style>
 </head>
 <body>
+<div class="site-cursor" id="site-cursor" aria-hidden="true"></div><div class="site-cursor-ring" id="site-cursor-ring" aria-hidden="true"></div>
 <div class="site-progress" id="site-progress" aria-hidden="true"><span id="site-progress-fill"></span></div>
 <nav id="site-nav" aria-label="Main navigation">
  <a class="brand-lockup" href="#top" aria-label="Formworks home"><span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 44 44" role="presentation" focusable="false"><path d="M10 34V10h23M10 21h16M23 34l10-24 8 24M27 25h10" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" stroke-linejoin="miter"/></svg><i></i></span><span class="brand-word">FORMWORKS<span class="brand-period">.</span><small>INDEPENDENT DIGITAL STUDIO</small></span></a>
  <div class="nav-links" id="nav-links"><a href="#work">WORK <i>01</i></a><a href="#services">PRACTICE <i>02</i></a><a href="#creators">STUDIO <i>03</i></a><a href="#process">METHOD <i>04</i></a></div>
- <a class="nav-cta" href="#contact"><span>START A PROJECT</span><b>↗</b></a>
+ <a class="nav-cta" data-magnetic href="#contact"><span>START A PROJECT</span><b>↗</b></a>
  <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-mobile"><i></i><i></i></button>
  <div class="nav-mobile" id="nav-mobile" aria-hidden="true"><a href="#work">Work <span>01</span></a><a href="#services">Practice <span>02</span></a><a href="#creators">Studio <span>03</span></a><a href="#process">Method <span>04</span></a><a href="#contact">Start a project <span>↗</span></a></div>
 </nav>
@@ -1187,6 +1234,7 @@ footer a{color:rgba(242,241,238,.65)}
   <p class="m">A few directions, made tangible.<br><span>Drag to explore · Select to open</span></p>
  </div>
  <div id="gal" aria-label="Infinite project carousel">
+  <div class="gallery-energy" aria-hidden="true"></div>
   <div class="gallery-orbit gallery-orbit-a" aria-hidden="true"></div>
   <div class="gallery-orbit gallery-orbit-b" aria-hidden="true"></div>
   <div id="track"></div>
@@ -1194,7 +1242,7 @@ footer a{color:rgba(242,241,238,.65)}
  </div>
  <div class="gallery-rail">
   <div class="gallery-index"><span id="gallery-current">01</span><i></i><span>05</span><small>CONCEPT COLLECTION</small></div>
-  <div class="gallery-controls"><button type="button" id="gallery-prev" aria-label="Previous project">←</button><button type="button" id="gallery-next" aria-label="Next project">→</button></div>
+  <div class="gallery-controls"><button data-magnetic type="button" id="gallery-prev" aria-label="Previous project">←</button><button data-magnetic type="button" id="gallery-next" aria-label="Next project">→</button></div>
   <p>DRAG / SWIPE TO ROTATE</p>
  </div>
 </section>
@@ -1405,7 +1453,7 @@ if(storyInView){renderStoryFrame();scheduleStoryFrame();}
 
 /* Infinite 3D coverflow: each project owns independent pose values, so snapping is stable. */
 const gallery=$('gal'),track=$('track'),cards=[...track.children],galleryState={position:0};
-let galleryVisible=false,galleryHover=false,galleryDragging=false,galleryPointerId=null,galleryStartX=0,galleryStartPosition=0,galleryMoved=false,galleryAuto=true,galleryDownCard=null;
+let galleryVisible=false,galleryHover=false,galleryDragging=false,galleryPointerId=null,galleryStartX=0,galleryStartPosition=0,galleryMoved=false,galleryAuto=true,galleryDownCard=null,galleryVelocity=0,galleryLastX=0,galleryLastTime=0;
 let projectOpen=false,projectOverlay=null,projectClone=null,projectOrigin=null,projectOriginRect=null,projectOpenTimeline=null;
 const wrapOffset=(value,count)=>((value+count/2)%count+count)%count-count/2;
 const galleryRadius=()=>Math.min(245,Math.max(118,innerWidth*(innerWidth<760?.29:.205)));
@@ -1430,7 +1478,7 @@ const renderGallery=()=>{
  const active=((Math.round(galleryState.position)%cards.length)+cards.length)%cards.length;
  $('gallery-current').textContent=String(active+1).padStart(2,'0');
 };
-const snapGallery=()=>{gsap.killTweensOf(galleryState);gsap.to(galleryState,{position:Math.round(galleryState.position),duration:.88,ease:'elastic.out(1,.72)',onUpdate:renderGallery});};
+const snapGallery=(target=Math.round(galleryState.position))=>{gsap.killTweensOf(galleryState);gsap.to(galleryState,{position:target,duration:1.02,ease:'expo.out',onUpdate:renderGallery});};
 const pauseAuto=()=>{galleryAuto=false;};
 const resumeAuto=()=>{gsap.delayedCall(2.6,()=>{if(!galleryHover&&!galleryDragging&&!projectOpen)galleryAuto=true;});};
 const galleryTick=(time,delta)=>{
@@ -1490,7 +1538,7 @@ gallery.addEventListener('pointerenter',()=>{galleryHover=true;pauseAuto();});
 gallery.addEventListener('pointerleave',()=>{galleryHover=false;resumeAuto();});
 gallery.addEventListener('pointerdown',event=>{
  if(projectOpen||event.target.closest('button'))return;
- galleryDragging=true;galleryPointerId=event.pointerId;galleryStartX=event.clientX;galleryStartPosition=galleryState.position;galleryMoved=false;galleryDownCard=event.target.closest('.card');pauseAuto();
+ galleryDragging=true;galleryPointerId=event.pointerId;galleryStartX=event.clientX;galleryLastX=event.clientX;galleryLastTime=performance.now();galleryVelocity=0;galleryStartPosition=galleryState.position;galleryMoved=false;galleryDownCard=event.target.closest('.card');pauseAuto();
  gallery.classList.add('is-dragging');gallery.setPointerCapture?.(event.pointerId);
 });
 gallery.addEventListener('pointermove',event=>{
@@ -1503,7 +1551,7 @@ const finishGalleryDrag=event=>{
  galleryDragging=false;galleryPointerId=null;gallery.classList.remove('is-dragging');
  if(galleryMoved)gsap.delayedCall(.12,()=>{galleryMoved=false;});
  const tapCard=!galleryMoved?galleryDownCard:null;galleryDownCard=null;
- if(tapCard){gsap.killTweensOf(galleryState);openProject(tapCard,Number(tapCard.dataset.project));}else{snapGallery();}resumeAuto();
+ if(tapCard){gsap.killTweensOf(galleryState);openProject(tapCard,Number(tapCard.dataset.project));}else{const projected=galleryState.position-galleryVelocity*260/(galleryRadius()*.88);snapGallery(Math.round(projected));}resumeAuto();
 };
 gallery.addEventListener('pointerup',finishGalleryDrag);
 gallery.addEventListener('pointercancel',finishGalleryDrag);
@@ -1627,5 +1675,48 @@ if(window.gsap&&window.ScrollTrigger){
 
 
 
+
+
+/* Global pointer field, magnetic controls and inertial carousel response. */
+(()=>{
+ const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const root=document.documentElement,dot=$('site-cursor'),ring=$('site-cursor-ring');
+ if(fine&&!reduced&&dot&&ring){
+  let x=innerWidth*.5,y=innerHeight*.5,rx=x,ry=y,tx=x,ty=y,active=false,raf=0;
+  const draw=()=>{raf=0;rx+=(tx-rx)*.2;ry+=(ty-ry)*.2;dot.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)';ring.style.transform='translate3d('+rx+'px,'+ry+'px,0) translate(-50%,-50%)';if(Math.abs(tx-rx)+Math.abs(ty-ry)>.2)raf=requestAnimationFrame(draw);};
+  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;tx=x;ty=y;dot.classList.add('is-visible');ring.classList.add('is-visible');if(!raf)raf=requestAnimationFrame(draw);},{passive:true});
+  addEventListener('pointerdown',()=>dot.classList.add('is-pressed'),{passive:true});
+  addEventListener('pointerup',()=>dot.classList.remove('is-pressed'),{passive:true});
+  document.addEventListener('pointerover',e=>{const hit=e.target.closest('a,button,[role="button"],.card,input,textarea');ring.classList.toggle('is-active',!!hit);},{passive:true});
+  addEventListener('blur',()=>{dot.classList.remove('is-visible');ring.classList.remove('is-visible');});
+ }
+ let px=0,py=0,sx=0,sy=0,scrollTarget=0,scrollValue=0,raf=0;
+ const update=()=>{
+  raf=0;sx+=(px-sx)*.12;sy+=(py-sy)*.12;scrollValue+=(scrollTarget-scrollValue)*.12;
+  root.style.setProperty('--site-pointer-x',sx.toFixed(3));root.style.setProperty('--site-pointer-y',sy.toFixed(3));root.style.setProperty('--site-scroll',scrollValue.toFixed(4));
+  if(Math.abs(px-sx)+Math.abs(py-sy)+Math.abs(scrollTarget-scrollValue)>.002)raf=requestAnimationFrame(update);
+ };
+ if(fine&&!reduced){
+  addEventListener('pointermove',e=>{px=(e.clientX/Math.max(1,innerWidth)-.5)*2;py=(e.clientY/Math.max(1,innerHeight)-.5)*2;if(!raf)raf=requestAnimationFrame(update);},{passive:true});
+  addEventListener('pointerleave',()=>{px=0;py=0;if(!raf)raf=requestAnimationFrame(update);});
+ }
+ const measureScroll=()=>{scrollTarget=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);if(!raf)raf=requestAnimationFrame(update);};
+ addEventListener('scroll',measureScroll,{passive:true});measureScroll();
+ if(fine&&!reduced){
+  const magnets=[...document.querySelectorAll('[data-magnetic],.btn,.gallery-controls button,.project-return')];
+  magnets.forEach(el=>{
+   el.setAttribute('data-magnetic','');
+   let bounds=null;
+   el.addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch')return;bounds=el.getBoundingClientRect();
+    const nx=(e.clientX-(bounds.left+bounds.width/2))/Math.max(1,bounds.width/2);
+    const ny=(e.clientY-(bounds.top+bounds.height/2))/Math.max(1,bounds.height/2);
+    el.style.setProperty('--mag-x',(nx*8).toFixed(2)+'px');el.style.setProperty('--mag-y',(ny*6).toFixed(2)+'px');el.classList.add('magnetic-active');
+   });
+   el.addEventListener('pointerleave',()=>{el.style.setProperty('--mag-x','0px');el.style.setProperty('--mag-y','0px');el.classList.remove('magnetic-active');});
+  });
+ }
+})();
 
 </script></body></html>
