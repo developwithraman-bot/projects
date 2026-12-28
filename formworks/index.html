@@ -7,7 +7,7 @@
 <meta name="description" content="Formworks is an independent creative technology studio building distinctive digital experiences through design, immersive 3D and motion.">
 <meta name="theme-color" content="#101822">
 <meta property="og:title" content="Formworks — Creative Technology & Digital Experiences">
-<meta property="og:description" content="Digital experiences, formed with intent.">
+<meta property="og:description" content="Formworks — independent creative technology studio. Digital worlds, shaped with intent.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23090b0e'/%3E%3Cpath d='M15 12h34v8H23v8h20v8H23v16h-8z' fill='%23e9e6df'/%3E%3Cpath d='M39 36h10v16H39z' fill='%23b8795d'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -662,7 +662,7 @@ const openProject=(card,index)=>{
  projectOverlay=document.createElement('div');projectOverlay.id='project-overlay';
  projectClone=card.cloneNode(true);projectClone.classList.add('project-expanded');
  projectClone.setAttribute('role','dialog');projectClone.setAttribute('aria-modal','true');projectClone.setAttribute('aria-label',data[0]+' project concept');
- projectClone.style.setProperty('--project-color',color);
+ projectClone.style.setProperty('--project-color',color);projectClone.style.setProperty('--card-ink',getComputedStyle(art).getPropertyValue('--card-ink').trim()||'#fff');
  Object.assign(projectClone.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',margin:'0',position:'fixed',transform:'none'});
  const expandedArt=projectClone.querySelector('.art');Object.assign(expandedArt.style,{height:artRect.height+'px',aspectRatio:'auto'});
  const detail=document.createElement('div');detail.className='project-expansion';
