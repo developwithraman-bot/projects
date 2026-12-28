@@ -9,7 +9,7 @@
 <meta property="og:title" content="Formworks — Independent Digital Studio">
 <meta property="og:description" content="Digital experiences, formed with intent.">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23090b0e'/%3E%3Cpath d='M15 12h34v8H23v8h20v8H23v16h-8z' fill='%23e9e6df'/%3E%3Cpath d='M39 36h10v16H39z' fill='%23b8795d'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='28%25'%3E%3Cstop stop-color='%23d8b48c'/%3E%3Cstop offset='.48' stop-color='%2378b8c5'/%3E%3Cstop offset='1' stop-color='%23121e2b'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='17' fill='%230d1720'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='url(%23g)' stroke-width='7'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none' stroke='%23f0d8b7' stroke-opacity='.9' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23f0d8b7'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -908,6 +908,60 @@ footer a{color:rgba(242,241,238,.65)}
 }
 @media(prefers-reduced-motion:reduce){.story-portal{filter:none!important;transition:none!important}}
 
+
+/* KOHRA-LED SPATIAL STORY — actual WebGL scene, not a CSS ring */
+#story-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block;pointer-events:none}
+.story-stage{isolation:isolate;overflow:hidden;transition:background-color .8s,color .8s}
+.story-stage[data-palette="signal"]{background:#101923;color:#f4eee4}
+.story-stage[data-palette="material"]{background:#d9d4c9;color:#172b31}
+.story-stage[data-palette="design"]{background:#183747;color:#edf2ed}
+.story-stage[data-palette="engine"]{background:#cbd8d4;color:#182b2a}
+.story-stage[data-palette="experience"]{background:#302334;color:#f2e9e5}
+.story-stage[data-palette="form"]{background:#e7d6c1;color:#202a2b}
+.story-stage[data-tone="light"] .story-meta,.story-stage[data-tone="light"] .story-kicker,.story-stage[data-tone="light"] .story-readout,.story-stage[data-tone="light"] .story-object-label,.story-stage[data-tone="light"] .story-scroll-hint{color:rgba(24,37,39,.62)}
+.story-panel{z-index:3;transition:top .75s cubic-bezier(.2,.8,.2,1),left .75s cubic-bezier(.2,.8,.2,1),right .75s cubic-bezier(.2,.8,.2,1),width .75s}
+.story-panel h1{max-width:9ch;text-wrap:pretty}
+.story-char{display:inline-block;opacity:0;filter:blur(11px);transform:translate3d(0,115%,0) rotateX(-35deg);transform-origin:50% 100%;transition:transform .95s cubic-bezier(.16,1,.3,1),opacity .6s ease,filter .95s ease;transition-delay:calc(var(--char-index)*9ms)}
+.story-stage.is-title-ready .story-char{opacity:1;filter:blur(0);transform:translate3d(0,0,0) rotateX(0)}
+.story-stage[data-motion="right"] .story-char{transform:translate3d(85px,0,0) rotateY(28deg);transition-delay:calc((100 - var(--char-index))*7ms)}
+.story-stage.is-title-ready[data-motion="right"] .story-char{transform:translate3d(0,0,0) rotateY(0)}
+.story-stage[data-motion="up"] .story-char{transform:translate3d(0,-85px,0) scale(.82);transition-delay:calc(var(--char-index)*14ms)}
+.story-stage.is-title-ready[data-motion="up"] .story-char{transform:translate3d(0,0,0) scale(1)}
+.story-stage[data-motion="depth"] .story-char{transform:translate3d(0,0,-100px) scale(.72);filter:blur(18px)}
+.story-stage.is-title-ready[data-motion="depth"] .story-char{transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+.story-stage[data-motion="right"] .story-panel{left:auto;right:13vw;top:46%;width:min(39rem,42vw)}
+.story-stage[data-motion="up"] .story-panel{left:50%;top:23%;width:min(700px,76vw);transform:translateX(-50%);text-align:center}
+.story-stage[data-motion="up"] .story-panel h1,.story-stage[data-motion="up"] .story-panel p{margin-left:auto;margin-right:auto}
+.story-stage[data-motion="depth"] .story-panel{left:8vw;top:65%;width:min(32rem,38vw)}
+.story-stage[data-motion="depth"] .story-panel h1{font-size:clamp(3.5rem,7.6vw,8rem)}
+.story-stage[data-motion="left"] .story-panel{left:8vw;right:auto;top:50%;width:min(42rem,46vw)}
+.story-index{z-index:7;backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%)}
+.story-stage[data-tone="light"] .story-index{background:rgba(247,246,239,.3);border-color:rgba(24,37,39,.18)}
+.story-stage[data-tone="light"] .story-index button{color:rgba(24,37,39,.65)}
+.story-stage[data-tone="light"] .story-index button.is-active{background:#244c58;color:#f6f0e6}
+.story-progress-track i{background:linear-gradient(90deg,#c77d61,#dfc28f,#77bfca)}
+#work{position:relative;z-index:4;margin-top:-1px;border-radius:38px 38px 0 0;overflow:hidden;background:#e9e3d9!important;color:#20292b!important;box-shadow:0 -36px 100px rgba(0,0,0,.2)}
+#work:before{content:"";position:absolute;inset:0 0 auto;height:22vh;pointer-events:none;background:linear-gradient(180deg,rgba(120,174,185,.2),transparent)}
+#work .work-head,#work #gal,#work .gallery-rail{position:relative;z-index:1}
+#work .work-period{color:#b16d55}
+#work .work-kicker{color:#8d796b}
+#track .card .art{border-radius:24px}
+#track .card:nth-child(1) .art{--c:#9b604a}
+#track .card:nth-child(2) .art{--c:#536f77}
+#track .card:nth-child(3) .art{--c:#8d6476}
+#track .card:nth-child(4) .art{--c:#a58a4f}
+#track .card:nth-child(5) .art{--c:#435f9a}
+@media(max-width:760px){
+ .story-panel,.story-stage[data-motion="left"] .story-panel{left:24px;right:24px;top:13%;width:auto;transform:none;text-align:left}
+ .story-stage[data-motion="right"] .story-panel{left:24px;right:24px;top:13%;width:auto}
+ .story-stage[data-motion="up"] .story-panel{left:24px;right:24px;top:13%;width:auto;transform:none;text-align:left}
+ .story-stage[data-motion="up"] .story-panel h1,.story-stage[data-motion="up"] .story-panel p{margin-left:0;margin-right:0}
+ .story-stage[data-motion="depth"] .story-panel{left:24px;right:24px;top:13%;width:auto}
+ #story-canvas{opacity:.9}
+ #work{border-radius:24px 24px 0 0}
+}
+@media(prefers-reduced-motion:reduce){.story-char{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -921,11 +975,7 @@ footer a{color:rgba(242,241,238,.65)}
 </nav>
 <section class="story" id="top" aria-label="Formworks six-part studio story">
  <div class="story-stage" id="story-stage" data-tone="dark">
-  <div class="story-portal" id="story-portal" aria-hidden="true">
-   <div class="portal-aura"></div><div class="portal-tunnel"><i></i><i></i><i></i><i></i></div>
-   <div class="portal-ring portal-ring--outer"></div><div class="portal-ring portal-ring--mid"></div><div class="portal-ring portal-ring--inner"></div>
-   <div class="portal-aperture"><span></span></div><div class="portal-core"></div>
-  </div>
+  <canvas id="story-canvas" aria-hidden="true"></canvas>
   <div class="story-meta"><span>FORMWORKS / DIGITAL STUDIO</span><span>EST. 2026 <i>—</i> INDEPENDENT BY DESIGN</span></div>
   <div class="story-panel" aria-live="polite">
    <span class="story-kicker" id="story-kicker">01 / THE SIGNAL</span>
@@ -1020,27 +1070,24 @@ const projectData=[
 ];
 $('track').innerHTML=projectData.map((p,i)=>'<article class="card" tabindex="0" role="button" aria-label="Open '+p[0]+' concept" data-project="'+i+'"><div class="art" style="--c:'+p[3]+';--r:'+p[4]+'"><small>'+p[0]+'</small><strong>'+p[2]+'</strong></div><h3>'+p[0]+'</h3><p class="m">'+p[1]+' concept</p></article>').join('');
 /* PHASE 2 — one reversible scroll-progress driver and a plain cube */
-const storyRoot=$('top'),storyStage=$('story-stage'),storyPortal=$('story-portal');
+const storyRoot=$('top'),storyStage=$('story-stage'),storyCanvas=$('story-canvas');
 const storyProgress=$('story-progress'),storyProgressFill=$('story-progress-fill');
 const storyKicker=$('story-kicker'),storyTitle=$('story-title'),storyCopy=$('story-copy');
-
 const storyContent=[
- {kicker:'01 / THE SIGNAL',title:'IDEAS / BEGIN.',copy:'A point of view is the starting point.',tone:'dark',palette:'signal'},
- {kicker:'02 / THE RAW MATERIAL',title:'FIND THE / MATERIAL.',copy:'Possibility becomes something tangible.',tone:'light',palette:'material'},
- {kicker:'03 / THE DESIGN',title:'GIVE IT / DIRECTION.',copy:'Structure turns a thought into an experience.',tone:'dark',palette:'design'},
- {kicker:'04 / THE ENGINEERING',title:'MAKE IT / WORK.',copy:'The details are designed to work together.',tone:'light',palette:'engine'},
- {kicker:'05 / THE EXPERIENCE',title:'MAKE IT / FELT.',copy:'The best interactions leave a clear impression.',tone:'dark',palette:'experience'},
- {kicker:'06 / THE FORM',title:'GIVE IT / FORM.',copy:'A considered idea, made real.',tone:'light',palette:'form'}
+ {kicker:'01 / AN OPENING',title:'Make room for the unexpected.',copy:'We build digital places with a point of view.',tone:'dark',palette:'signal',motion:'left'},
+ {kicker:'02 / MATERIAL STUDIES',title:'Shape is only the beginning.',copy:'A little tension. A little wonder. A lot of intention.',tone:'light',palette:'material',motion:'right'},
+ {kicker:'03 / A NEW PERSPECTIVE',title:'Move beyond the familiar.',copy:'Identity, interface and interaction become one language.',tone:'dark',palette:'design',motion:'up'},
+ {kicker:'04 / MADE TO RESPOND',title:'Every detail has a reason.',copy:'Technology should disappear into the feeling of using it.',tone:'light',palette:'engine',motion:'depth'},
+ {kicker:'05 / ENTER THE EXPERIENCE',title:'The best work pulls you in.',copy:'Not another page. A world worth spending time in.',tone:'dark',palette:'experience',motion:'left'},
+ {kicker:'06 / WHAT COMES NEXT',title:'Bring the idea into focus.',copy:'Tell us what you want to make. We will find its form.',tone:'light',palette:'form',motion:'right'}
 ];
 const storyNavButtons=[...document.querySelectorAll('[data-story-to]')];
 const storyChapters=[...document.querySelectorAll('.story-chapter')];
 const setStoryTitle=value=>{
  storyStage.classList.remove('is-title-ready');storyTitle.replaceChildren();
  [...value].forEach((character,index)=>{
-  const span=document.createElement('span');
-  span.className=character===' '?'story-space':'story-char';
-  span.textContent=character;
-  span.style.setProperty('--char-index',index);storyTitle.appendChild(span);
+  const span=document.createElement('span');span.className=character===' '?'story-space':'story-char';
+  span.textContent=character;span.style.setProperty('--char-index',index);storyTitle.appendChild(span);
  });
  requestAnimationFrame(()=>storyStage.classList.add('is-title-ready'));
 };
@@ -1050,64 +1097,95 @@ storyNavButtons.forEach(button=>button.addEventListener('click',()=>{
 }));
 const storyClamp=value=>Math.max(0,Math.min(1,value));
 let c=0,targetC=0,storyFrame=0,storyLastTime=0,storyInView=false,activeStoryChapter=-1;
-let storyRenderer=null,storyScene=null,storyCamera=null,storyCube=null;
-const updateStoryChapter=()=>{
- const next=Math.min(storyContent.length-1,Math.floor(c*storyContent.length));
- if(next===activeStoryChapter)return;
- activeStoryChapter=next;
- const chapter=storyContent[next];
- storyKicker.textContent=chapter.kicker;setStoryTitle(chapter.title);storyCopy.textContent=chapter.copy;
- storyNavButtons.forEach((button,index)=>{const active=index===next;button.classList.toggle('is-active',active);if(active)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');});
- storyStage.dataset.tone=chapter.tone;
- storyStage.dataset.palette=chapter.palette;
-};
-const renderStoryFrame=()=>{
- storyProgress.textContent='c '+c.toFixed(3);
- storyProgressFill.style.transform='scaleX('+c.toFixed(5)+')';
- updateStoryChapter();
- if(storyPortal){
-  const mobile=matchMedia('(max-width:760px)').matches;
-  const approach=Math.max(0,Math.min(1,(c-.72)/.28));
-  const scale=.82+c*.22+approach*.36;
-  storyPortal.style.setProperty('--portal-c',c.toFixed(4));
-  storyPortal.style.setProperty('--portal-approach',approach.toFixed(4));
-  storyPortal.style.transform='translate3d('+(mobile?'-50%,-50%,0':'-50%,-50%,0')+') perspective(1100px) rotateX('+(8-c*7)+'deg) rotateY('+(mobile?0: -12+c*24)+'deg) rotateZ('+(-7+c*18)+'deg) scale('+scale+')';
-  storyPortal.style.opacity=String(Math.max(.38,1-approach*.38));
- }
-};
-const drawStory=(now)=>{
- storyFrame=0;
- if(!storyInView||document.hidden)return;
- const dt=Math.min(.05,Math.max(.001,(now-storyLastTime)/1000||.016));
- storyLastTime=now;
- if(still)c=targetC;
- else c+=(targetC-c)*(1-Math.exp(-dt*5.8));
- renderStoryFrame();
- if(!still&&Math.abs(targetC-c)>.00035)storyFrame=requestAnimationFrame(drawStory);
-};
-const scheduleStoryFrame=()=>{
- if(!storyInView)return;
- if(!storyFrame){storyLastTime=0;storyFrame=requestAnimationFrame(drawStory);}
-};
-const measureStoryProgress=()=>{
- const rect=storyRoot.getBoundingClientRect();
- const top=window.scrollY+rect.top;
- const range=Math.max(1,storyRoot.offsetHeight-window.innerHeight);
- targetC=storyClamp((window.scrollY-top)/range);
- if(still)c=targetC;
- scheduleStoryFrame();
+let storyRenderer=null,storyScene=null,storyCamera=null,portalRig=null,portalRings=[],portalDust=null;
+let pointerX=0,pointerY=0,targetPointerX=0,targetPointerY=0;
+const initStory3D=()=>{
+ if(!window.THREE||!storyCanvas)return;
+ try{
+  const T=window.THREE;
+  storyRenderer=new T.WebGLRenderer({canvas:storyCanvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+  storyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));storyRenderer.setSize(storyStage.clientWidth,storyStage.clientHeight,false);
+  storyRenderer.outputEncoding=T.sRGBEncoding;storyRenderer.toneMapping=T.ACESFilmicToneMapping;storyRenderer.toneMappingExposure=1.18;
+  storyScene=new T.Scene();storyScene.fog=new T.FogExp2(0x101923,.035);
+  storyCamera=new T.PerspectiveCamera(37,storyStage.clientWidth/storyStage.clientHeight,.1,180);storyCamera.position.set(0,.1,13);
+  storyScene.add(new T.HemisphereLight(0xc6dce7,0x1b1620,1.1));
+  const key=new T.PointLight(0xd8b38b,85,32);key.position.set(-5,5,7);storyScene.add(key);
+  const cool=new T.PointLight(0x67bfd0,105,38);cool.position.set(5,-3,3);storyScene.add(cool);
+  const back=new T.PointLight(0x9b6a89,65,30);back.position.set(0,4,-7);storyScene.add(back);
+  portalRig=new T.Group();storyScene.add(portalRig);
+  const metal=new T.MeshPhysicalMaterial({color:0xc8b79f,metalness:.86,roughness:.2,clearcoat:1,clearcoatRoughness:.12});
+  const ice=new T.MeshPhysicalMaterial({color:0x82c2cf,metalness:.68,roughness:.16,clearcoat:1,emissive:0x164c5c,emissiveIntensity:.55});
+  const warm=new T.MeshPhysicalMaterial({color:0xd28d6d,metalness:.62,roughness:.23,emissive:0x572718,emissiveIntensity:.38});
+  const dark=new T.MeshPhysicalMaterial({color:0x111d28,metalness:.35,roughness:.28,transparent:true,opacity:.86,side:T.DoubleSide});
+  [{r:3.05,t:.105,z:0,mat:metal},{r:2.78,t:.038,z:-.16,mat:ice},{r:2.46,t:.075,z:-.42,mat:warm},{r:2.12,t:.027,z:-.7,mat:ice},{r:1.72,t:.055,z:-1.02,mat:metal},{r:1.28,t:.022,z:-1.35,mat:warm}].forEach((spec,i)=>{
+   const mesh=new T.Mesh(new T.TorusGeometry(spec.r,spec.t,18,180),spec.mat);
+   mesh.position.z=spec.z;mesh.rotation.x=i%2?-.13:.12;mesh.rotation.y=i%2?.1:-.08;portalRig.add(mesh);portalRings.push(mesh);
+  });
+  const aperture=new T.Mesh(new T.CircleGeometry(1.95,96),dark);aperture.position.z=-1.58;portalRig.add(aperture);
+  const core=new T.Mesh(new T.SphereGeometry(.62,48,32),new T.MeshPhysicalMaterial({color:0x9dcbd0,metalness:.28,roughness:.13,transmission:.42,thickness:1.6,emissive:0x275a69,emissiveIntensity:.55}));
+  core.position.set(0,0,-1.92);portalRig.add(core);
+  const orbit=new T.Mesh(new T.TorusGeometry(1.05,.012,8,160),new T.MeshBasicMaterial({color:0xe5c9a3,transparent:true,opacity:.8}));
+  orbit.position.set(0,0,-2.08);orbit.rotation.x=.9;portalRig.add(orbit);
+  const tunnel=new T.Group();portalRig.add(tunnel);
+  for(let i=0;i<9;i++){
+   const ring=new T.Mesh(new T.TorusGeometry(2.65-i*.17,.009,6,120),new T.MeshBasicMaterial({color:i%2?0x8bc7d2:0xd6a77e,transparent:true,opacity:.23-i*.012}));
+   ring.position.z=-2.4-i*.52;ring.scale.setScalar(1-i*.035);tunnel.add(ring);portalRings.push(ring);
+  }
+  const count=1100,positions=new Float32Array(count*3);
+  for(let i=0;i<count;i++){const radius=3.4+Math.random()*7,angle=Math.random()*Math.PI*2;positions[i*3]=Math.cos(angle)*radius;positions[i*3+1]=Math.sin(angle)*radius;positions[i*3+2]=(Math.random()-.5)*25;}
+  const pGeo=new T.BufferGeometry();pGeo.setAttribute('position',new T.BufferAttribute(positions,3));
+  portalDust=new T.Points(pGeo,new T.PointsMaterial({color:0xc0d7d9,size:.024,transparent:true,opacity:.52,depthWrite:false}));storyScene.add(portalDust);
+  const halo=new T.Mesh(new T.TorusGeometry(3.32,.006,5,180),new T.MeshBasicMaterial({color:0x8ac4cf,transparent:true,opacity:.3}));
+  halo.position.z=-.4;portalRig.add(halo);portalRings.push(halo);
+  storyStage.classList.add('has-webgl');resizeStory();
+ }catch(error){storyStage.classList.add('no-webgl');storyRenderer=null;}
 };
 const resizeStory=()=>{
  if(!storyRenderer||!storyCamera)return;
- const width=Math.max(1,storyStage.clientWidth),height=Math.max(1,storyStage.clientHeight);
- const mobile=matchMedia('(max-width:760px)').matches;
- storyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1:1.25));
- storyRenderer.setSize(width,height,false);
- storyCamera.aspect=width/height;storyCamera.updateProjectionMatrix();
- scheduleStoryFrame();
+ const width=Math.max(1,storyStage.clientWidth),height=Math.max(1,storyStage.clientHeight),mobile=matchMedia('(max-width:760px)').matches;
+ storyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1:1.45));storyRenderer.setSize(width,height,false);
+ storyCamera.aspect=width/height;storyCamera.updateProjectionMatrix();scheduleStoryFrame();
 };
-/* Portal hero is CSS-driven for deterministic rendering on desktop and mobile. */
-storyStage.classList.add('portal-ready');
+const updateStoryChapter=()=>{
+ const next=Math.min(storyContent.length-1,Math.floor(c*storyContent.length));if(next===activeStoryChapter)return;
+ activeStoryChapter=next;const chapter=storyContent[next];
+ storyKicker.textContent=chapter.kicker;setStoryTitle(chapter.title);storyCopy.textContent=chapter.copy;
+ storyStage.dataset.tone=chapter.tone;storyStage.dataset.palette=chapter.palette;storyStage.dataset.motion=chapter.motion;
+ storyNavButtons.forEach((button,index)=>{const active=index===next;button.classList.toggle('is-active',active);if(active)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');});
+};
+const renderStoryFrame=()=>{
+ storyProgress.textContent='c '+c.toFixed(3);storyProgressFill.style.transform='scaleX('+c.toFixed(5)+')';updateStoryChapter();
+ if(!storyRenderer||!storyScene||!storyCamera)return;
+ const mobile=matchMedia('(max-width:760px)').matches,chapterPhase=(c*6)%1,chapterIndex=Math.min(5,Math.floor(c*6)),travel=storyClamp((c-.76)/.24);
+ const cameraPath=[[0,.1,13],[.6,.15,11.4],[-.6,.2,9.4],[.45,-.15,7.4],[-.35,.1,5.4],[0,0,3.8]];
+ const a=Math.min(4,chapterIndex),b=a+1,local=chapterIndex===5?1:chapterPhase,ease=local*local*(3-2*local),lerp=(x,y)=>x+(y-x)*ease;
+ storyCamera.position.set(lerp(cameraPath[a][0],cameraPath[b][0])+pointerX*(mobile?.12:.42),lerp(cameraPath[a][1],cameraPath[b][1])-pointerY*(mobile?.08:.26),lerp(cameraPath[a][2],cameraPath[b][2]));
+ storyCamera.lookAt(pointerX*(mobile?.08:.2),pointerY*(mobile?.06:.16),-1.1-travel*2.6);
+ portalRig.position.set((mobile?0:1.3)-pointerX*.18,pointerY*.14,-.2-travel*1.9);
+ portalRig.rotation.set(.12+Math.sin(c*7)*.12+pointerY*.09,c*1.05+pointerX*.18,Math.sin(c*5)*.1);
+ portalRig.scale.setScalar(1+Math.sin(c*Math.PI*2)*.035+travel*.62);
+ portalRings.forEach((ring,index)=>{ring.rotation.z=(index%2?1:-1)*(c*1.2+index*.12);});
+ if(portalDust){portalDust.rotation.z=-c*.12;portalDust.position.z=travel*1.4;}
+ storyScene.fog.density=.032+travel*.012;storyRenderer.render(storyScene,storyCamera);
+};
+const drawStory=(now)=>{
+ storyFrame=0;if(!storyInView||document.hidden)return;
+ const dt=Math.min(.05,Math.max(.001,(now-storyLastTime)/1000||.016));storyLastTime=now;
+ if(still)c=targetC;else c+=(targetC-c)*(1-Math.exp(-dt*5.8));
+ pointerX+=(targetPointerX-pointerX)*(1-Math.exp(-dt*5));pointerY+=(targetPointerY-pointerY)*(1-Math.exp(-dt*5));
+ renderStoryFrame();
+ if(!still&&(Math.abs(targetC-c)>.00035||Math.abs(targetPointerX-pointerX)>.002||Math.abs(targetPointerY-pointerY)>.002))storyFrame=requestAnimationFrame(drawStory);
+};
+const scheduleStoryFrame=()=>{if(storyInView&&!storyFrame){storyLastTime=0;storyFrame=requestAnimationFrame(drawStory);}};
+const measureStoryProgress=()=>{
+ const rect=storyRoot.getBoundingClientRect(),top=window.scrollY+rect.top,range=Math.max(1,storyRoot.offsetHeight-window.innerHeight);
+ targetC=storyClamp((window.scrollY-top)/range);if(still)c=targetC;scheduleStoryFrame();
+};
+storyStage.addEventListener('pointermove',event=>{
+ const rect=storyStage.getBoundingClientRect();targetPointerX=((event.clientX-rect.left)/rect.width-.5)*2;targetPointerY=((event.clientY-rect.top)/rect.height-.5)*2;scheduleStoryFrame();
+},{passive:true});
+storyStage.addEventListener('pointerleave',()=>{targetPointerX=0;targetPointerY=0;scheduleStoryFrame();});
+initStory3D();
 if('IntersectionObserver'in window){
  const storyObserver=new IntersectionObserver(entries=>{
   storyInView=!!entries[0]?.isIntersecting;
