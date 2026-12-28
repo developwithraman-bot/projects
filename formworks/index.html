@@ -1481,7 +1481,6 @@ const renderStoryFrame=()=>{
  data.halo.intensity=14+signalOn*24+arrival*12;
  data.architecture.rotation.y=Math.sin(c*Math.PI*2)*.025+pointerX*.025;
  data.architecture.position.z=-arrival*.35;
- frameMaterial.emissive.setHex(0x15222b);frameMaterial.emissiveIntensity=.12+signalOn*.12;
  if(portalDust){portalDust.rotation.y=c*.035;portalDust.position.z=-arrival*.5;}
  storyRenderer.render(storyScene,storyCamera);
 };
