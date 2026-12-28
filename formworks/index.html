@@ -1043,6 +1043,14 @@ footer a{color:rgba(242,241,238,.65)}
  #site-nav .nav-cta span{font-size:6px!important}
 }
 
+
+.story-panel h1{perspective:900px}
+.story-word,.story-copy-word{display:inline-block;transform-origin:50% 100%;will-change:transform,opacity,filter}
+.story-word{opacity:0;animation:formTitleWord .78s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--word-index)*34ms)}
+.story-copy-word{opacity:0;animation:formCopyWord .58s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--word-index)*14ms + 100ms)}
+@keyframes formTitleWord{0%{opacity:0;transform:translate3d(0,105%,0) rotateX(-14deg);filter:blur(6px)}100%{opacity:1;transform:translate3d(0,0,0) rotateX(0);filter:blur(0)}}
+@keyframes formCopyWord{0%{opacity:0;transform:translate3d(0,9px,0);filter:blur(4px)}100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){.story-word,.story-copy-word{opacity:1!important;animation:none!important;transform:none!important;filter:none!important}}
 </style>
 </head>
 <body>
@@ -1162,9 +1170,19 @@ const storyContent=[
 ];
 let storyTransitionTimeline=null;
 const storyChapters=[...document.querySelectorAll('.story-chapter')];
-const setStoryTitle=value=>{storyTitle.textContent=value;};
+const fillKineticWords=(element,value,className)=>{
+ element.textContent='';element.setAttribute('aria-label',value);
+ let index=0;
+ value.split(/(\s+)/).forEach(token=>{
+  if(!token)return;
+  if(/^\s+$/.test(token)){element.appendChild(document.createTextNode(token));return;}
+  const word=document.createElement('span');word.className=className;word.setAttribute('aria-hidden','true');word.style.setProperty('--word-index',index++);word.textContent=token;element.appendChild(word);
+ });
+};
+const setStoryTitle=value=>fillKineticWords(storyTitle,value,'story-word');
+const setStoryCopy=value=>fillKineticWords(storyCopy,value,'story-copy-word');
 const applyStoryChapter=chapter=>{
- storyKicker.textContent=chapter.kicker;setStoryTitle(chapter.title);storyCopy.textContent=chapter.copy;
+ storyKicker.textContent=chapter.kicker;setStoryTitle(chapter.title);setStoryCopy(chapter.copy);
  storyStage.dataset.tone=chapter.tone;storyStage.dataset.palette=chapter.palette;storyStage.dataset.motion=chapter.motion;
 };
 let pendingStoryChapter=null;
@@ -1174,12 +1192,15 @@ const transitionStoryChapter=chapter=>{
  const gs=window.gsap,parts=[storyKicker,storyTitle,storyCopy];
  gs.set(storyTransitionWipe,{clipPath:'inset(0 100% 0 0)',opacity:1});
  storyTransitionTimeline=gs.timeline({defaults:{overwrite:'auto'}})
-  .to(parts,{y:-22,autoAlpha:0,filter:'blur(8px)',duration:.34,stagger:.045,ease:'power2.inOut'})
-  .to(storyTransitionWipe,{clipPath:'inset(0 0% 0 0)',duration:.48,ease:'power2.inOut'},'-=.1')
-  .call(()=>{applyStoryChapter(chapter);gs.set(parts,{y:24,autoAlpha:0,filter:'blur(8px)'});})
+  .to(parts,{y:-16,autoAlpha:0,filter:'blur(6px)',duration:.32,stagger:.035,ease:'power2.inOut'})
+  .to(storyTransitionWipe,{clipPath:'inset(0 0% 0 0)',duration:.5,ease:'power2.inOut'},'-=.08')
+  .call(()=>{
+   applyStoryChapter(chapter);
+   gs.set([storyTitle,storyCopy],{y:0,autoAlpha:1,filter:'blur(0px)'});
+   gs.fromTo(storyKicker,{y:10,autoAlpha:0},{y:0,autoAlpha:1,duration:.44,ease:'power3.out'});
+  })
   .set(storyTransitionWipe,{clipPath:'inset(0 0 0 100%)'})
-  .to(storyTransitionWipe,{clipPath:'inset(0 0 0 0%)',duration:.52,ease:'power2.inOut'})
-  .to(parts,{y:0,autoAlpha:1,filter:'blur(0px)',duration:.68,stagger:.075,ease:'power3.out'},'-=.32')
+  .to(storyTransitionWipe,{clipPath:'inset(0 0 0 0%)',duration:.62,ease:'power2.inOut'})
   .to(storyTransitionWipe,{opacity:0,duration:.18},'>')
   .call(()=>{storyTransitionTimeline=null;const next=pendingStoryChapter;pendingStoryChapter=null;if(next&&next!==chapter)transitionStoryChapter(next);});
 };
