@@ -1495,44 +1495,35 @@ const initStory3D=()=>{
   });
   storyShaderMaterials.push(bgMat);
   const bg=new T.Mesh(new T.PlaneGeometry(70,44),bgMat);bg.position.set(0,0,-27);bg.renderOrder=-10;storyScene.add(bg);
-  const architecture=new T.Group();portalRig.add(architecture);
-  const frameShape=new T.Shape();frameShape.moveTo(-1.9,-2.45);frameShape.lineTo(1.9,-2.45);frameShape.lineTo(1.9,2.45);frameShape.lineTo(-1.9,2.45);frameShape.closePath();
-  const frameHole=new T.Path();frameHole.moveTo(-1.28,-1.82);frameHole.lineTo(-1.28,1.82);frameHole.lineTo(1.28,1.82);frameHole.lineTo(1.28,-1.82);frameHole.closePath();frameShape.holes.push(frameHole);
-  const frameGeometry=new T.ExtrudeGeometry(frameShape,{depth:.28,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:.065,bevelThickness:.065,curveSegments:16});frameGeometry.translate(0,0,-.14);
-  const frameMesh=new T.Mesh(frameGeometry,new T.MeshPhysicalMaterial({color:0x9baab4,metalness:.9,roughness:.19,clearcoat:1,clearcoatRoughness:.07,reflectivity:1}));architecture.add(frameMesh);
-  const innerFrame=new T.Mesh(new T.BoxGeometry(2.62,3.72,.055),new T.MeshPhysicalMaterial({color:0x6e8796,metalness:.82,roughness:.16,transparent:true,opacity:.58,clearcoat:1}));innerFrame.position.z=-.2;architecture.add(innerFrame);
-  const glassVertex='varying vec2 vUv;varying vec3 vNormal;varying vec3 vViewPosition;void main(){vUv=uv;vec4 mv=modelViewMatrix*vec4(position,1.);vViewPosition=-mv.xyz;vNormal=normalize(normalMatrix*normal);gl_Position=projectionMatrix*mv;}';
-  const glassFragment=[
-   'precision highp float;uniform float uTime;uniform vec2 uMouse;uniform float uScrollVelocity;uniform vec2 uResolution;varying vec2 vUv;varying vec3 vNormal;varying vec3 vViewPosition;',
-   'void main(){vec3 n=normalize(vNormal),v=normalize(vViewPosition);float fres=pow(1.-abs(dot(n,v)),2.25);',
-   'float wave=.5+.5*sin(vUv.y*17.+vUv.x*8.+uTime*.62+uScrollVelocity*.035);float interference=.5+.5*sin((vUv.x*2.1-vUv.y*1.7)*18.+uTime*.3+uMouse.x*2.);',
-   'vec3 ice=vec3(.24,.52,.61),blue=vec3(.10,.25,.39),amber=vec3(.53,.31,.20);vec3 color=mix(blue,ice,wave*.45+fres*.45);',
-   'color=mix(color,amber,pow(interference,5.)*.22);float alpha=.12+fres*.43+wave*.045;gl_FragColor=vec4(color,alpha);}'
-  ].join('\n');
-  const glass=()=>new T.ShaderMaterial({uniforms:makeUniforms(),vertexShader:glassVertex,fragmentShader:glassFragment,transparent:true,depthWrite:false,side:T.DoubleSide,toneMapped:false});
-  const leftPanel=new T.Mesh(new T.BoxGeometry(1.24,3.54,.075),glass()),rightPanel=new T.Mesh(new T.BoxGeometry(1.24,3.54,.075),glass());
-  leftPanel.position.set(-.63,0,.02);rightPanel.position.set(.63,0,.02);architecture.add(leftPanel,rightPanel);storyShaderMaterials.push(leftPanel.material,rightPanel.material);
-  const signalMaterial=new T.MeshBasicMaterial({color:0xd9c49f,transparent:true,opacity:0});
-  const signal=new T.Mesh(new T.BoxGeometry(.035,3.22,.055),signalMaterial);signal.position.set(0,0,.19);signal.scale.y=.02;architecture.add(signal);
-  const sill=new T.Mesh(new T.BoxGeometry(4.15,.09,.72),new T.MeshPhysicalMaterial({color:0x647985,metalness:.86,roughness:.2,clearcoat:1}));sill.position.set(0,-2.52,-.12);architecture.add(sill);
-  const guideLine=new T.Mesh(new T.BoxGeometry(3.3,.012,.025),new T.MeshBasicMaterial({color:0x9ec8dd,transparent:true,opacity:.5}));guideLine.position.set(0,-2.455,.28);architecture.add(guideLine);
-  const halo=new T.PointLight(0x9bc8df,18,15);halo.position.set(0,.1,2.4);architecture.add(halo);
-  const ribbonVertex='varying vec2 vUv;varying vec3 vNormal;varying vec3 vViewPosition;void main(){vUv=uv;vec4 mv=modelViewMatrix*vec4(position,1.);vViewPosition=-mv.xyz;vNormal=normalize(normalMatrix*normal);gl_Position=projectionMatrix*mv;}';
-  const ribbonFragment=[
-   'precision highp float;uniform float uTime;uniform float uPhase;uniform vec2 uMouse;uniform float uScrollVelocity;uniform vec2 uResolution;varying vec2 vUv;varying vec3 vNormal;varying vec3 vViewPosition;',
-   'void main(){vec3 n=normalize(vNormal),v=normalize(vViewPosition);float fres=pow(1.-abs(dot(n,v)),2.);',
-   'float sweep=.5+.5*sin(vUv.x*13.-uTime*.42+uPhase+uScrollVelocity*.045+uMouse.x);',
-   'vec3 c1=vec3(.28,.66,.72),c2=vec3(.75,.49,.32),c3=vec3(.46,.42,.72);',
-   'vec3 col=mix(c1,c2,smoothstep(.15,.88,sweep));col=mix(col,c3,smoothstep(.62,1.,sin(vUv.x*5.+uPhase)*.5+.5));',
-   'float alpha=.13+fres*.58+smoothstep(.78,1.,sweep)*.16;gl_FragColor=vec4(col,alpha);}'
-  ].join('\n');
-  const ribbons=[];
-  for(let r=0;r<3;r++){
-   const pts=[];for(let i=0;i<96;i++){const t=i/96*Math.PI*2,rx=2.14+r*.19,ry=2.72+r*.2;pts.push(new T.Vector3(Math.cos(t)*rx,Math.sin(t)*ry,.18+Math.sin(t*2+r*1.7)*(.28+r*.035)+(r-1)*.2));}
-   const curve=new T.CatmullRomCurve3(pts,true,'centripetal',.5),geometry=new T.TubeGeometry(curve,220,.012+r*.003,5,true);
-   const material=new T.ShaderMaterial({uniforms:{...makeUniforms(),uPhase:{value:r*1.9}},vertexShader:ribbonVertex,fragmentShader:ribbonFragment,transparent:true,depthWrite:false,side:T.DoubleSide,toneMapped:false});
-   storyShaderMaterials.push(material);const ribbon=new T.Mesh(geometry,material);ribbon.renderOrder=3;architecture.add(ribbon);ribbons.push(ribbon);
+
+  const metal=new T.MeshPhysicalMaterial({color:0xc8b79f,metalness:.86,roughness:.2,clearcoat:1,clearcoatRoughness:.12});
+  const ice=new T.MeshPhysicalMaterial({color:0x82c2cf,metalness:.68,roughness:.16,clearcoat:1,emissive:0x164c5c,emissiveIntensity:.55});
+  const warm=new T.MeshPhysicalMaterial({color:0xd28d6d,metalness:.62,roughness:.23,clearcoat:1,emissive:0x572718,emissiveIntensity:.38});
+  const dark=new T.MeshPhysicalMaterial({color:0x111d28,metalness:.35,roughness:.28,transparent:true,opacity:.86,side:T.DoubleSide});
+  [{r:3.05,t:.105,z:0,mat:metal},{r:2.78,t:.038,z:-.16,mat:ice},{r:2.46,t:.075,z:-.42,mat:warm},{r:2.12,t:.027,z:-.7,mat:ice},{r:1.72,t:.055,z:-1.02,mat:metal},{r:1.28,t:.022,z:-1.35,mat:warm}].forEach((spec,i)=>{
+   const mesh=new T.Mesh(new T.TorusGeometry(spec.r,spec.t,18,180),spec.mat);
+   mesh.position.z=spec.z;mesh.rotation.x=i%2?-.13:.12;mesh.rotation.y=i%2?.1:-.08;portalRig.add(mesh);portalRings.push(mesh);
+  });
+  const aperture=new T.Mesh(new T.CircleGeometry(1.95,96),dark);aperture.position.z=-1.58;portalRig.add(aperture);
+  const core=new T.Mesh(new T.SphereGeometry(.62,48,32),new T.MeshPhysicalMaterial({color:0x9dcbd0,metalness:.28,roughness:.13,transmission:.42,thickness:1.6,emissive:0x275a69,emissiveIntensity:.55}));
+  core.position.set(0,0,-1.92);portalRig.add(core);
+  const orbit=new T.Mesh(new T.TorusGeometry(1.05,.012,8,160),new T.MeshBasicMaterial({color:0xe5c9a3,transparent:true,opacity:.8}));
+  orbit.position.set(0,0,-2.08);orbit.rotation.x=.9;portalRig.add(orbit);
+  const tunnel=new T.Group();portalRig.add(tunnel);
+  for(let i=0;i<13;i++){
+   const ring=new T.Mesh(new T.TorusGeometry(2.9-i*.125,.012-i*.00035,8,160),new T.MeshPhysicalMaterial({color:i%2?0x8bc7d2:0xd6a77e,metalness:.72,roughness:.2,transparent:true,opacity:.32-i*.016,emissive:i%2?0x123b48:0x3a2014,emissiveIntensity:.32}));
+   ring.position.z=-2.1-i*.48;ring.rotation.z=i*.045;ring.scale.setScalar(1-i*.022);tunnel.add(ring);portalRings.push(ring);
   }
+  const throat=new T.Mesh(new T.CylinderGeometry(2.85,1.38,6.9,96,1,true),new T.MeshPhysicalMaterial({color:0x8bb7c1,metalness:.74,roughness:.24,transparent:true,opacity:.105,side:T.DoubleSide,wireframe:true}));
+  throat.rotation.x=Math.PI/2;throat.position.z=-5.25;tunnel.add(throat);
+  const innerSleeve=new T.Mesh(new T.CylinderGeometry(1.34,1.05,5.4,64,1,true),new T.MeshBasicMaterial({color:0xd7a77e,transparent:true,opacity:.075,side:T.DoubleSide,wireframe:true}));
+  innerSleeve.rotation.x=Math.PI/2;innerSleeve.position.z=-7.3;tunnel.add(innerSleeve);
+  const depthLight=new T.PointLight(0x69c2d0,42,16);depthLight.position.set(0,0,-6.2);tunnel.add(depthLight);
+  const warmDepthLight=new T.PointLight(0xd28d6d,24,12);warmDepthLight.position.set(0,0,-10.2);tunnel.add(warmDepthLight);
+  const halo=new T.Mesh(new T.TorusGeometry(3.52,.012,8,220),new T.MeshBasicMaterial({color:0x8ac4cf,transparent:true,opacity:.38}));
+  halo.position.z=.18;portalRig.add(halo);portalRings.push(halo);
+  const foregroundArc=new T.Mesh(new T.TorusGeometry(3.82,.018,8,220),new T.MeshPhysicalMaterial({color:0xd8b48c,metalness:.88,roughness:.18,transparent:true,opacity:.62,clearcoat:1}));
+  foregroundArc.position.set(-.16,.08,.52);foregroundArc.rotation.set(.16,.08,.12);portalRig.add(foregroundArc);portalRings.push(foregroundArc);
   const fill=new T.PointLight(0xd6e0e7,28,18);fill.position.set(-3,3,4);storyScene.add(fill);
   const rim=new T.PointLight(0x6b91a8,38,18);rim.position.set(3,-2,-4);storyScene.add(rim);
   const count=360,positions=new Float32Array(count*3);let seed=41827;
@@ -1546,7 +1537,7 @@ const initStory3D=()=>{
    transparent:true,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false
   });
   storyShaderMaterials.push(dustMaterial);portalDust=new T.Points(dustGeometry,dustMaterial);storyScene.add(portalDust);
-  portalRings=[frameMesh,innerFrame];portalRig.userData={architecture,leftPanel,rightPanel,signal,halo,ribbons,bgUniforms};
+  portalRig.userData={bgUniforms};
   storyStage.classList.add('has-webgl');resizeStory();
  }catch(error){
   storyStage.classList.add('no-webgl');
@@ -1580,19 +1571,14 @@ const renderStoryFrame=()=>{
  storyCamera.lookAt(cameraTarget[0]+pointerX*(mobile?.06:.16),cameraTarget[1]+pointerY*(mobile?.05:.1),cameraTarget[2]);
  storyCamera.rotation.z=Math.sin(c*Math.PI*2)*.014+pointerX*.007-direction*momentum*.007;
  const targetFov=35+momentum*2.4+Math.sin(c*Math.PI*2)*.2;storyCamera.fov+=(targetFov-storyCamera.fov)*.13;storyCamera.updateProjectionMatrix();
- const data=portalRig.userData,open=storySmooth(.24,.47,c),signalOn=storySmooth(.43,.62,c),arrival=storySmooth(.76,.98,c);
- portalRig.position.set((mobile?.04:1.58)+pointerX*-.09,Math.sin(c*Math.PI*2)*.035+pointerY*-.035,-.18-arrival*.55);
- portalRig.rotation.set(.025+pointerY*.04,-.08+c*.27+pointerX*.09,.012+Math.sin(c*Math.PI*1.7)*.016);
- portalRig.scale.setScalar(.92+storySmooth(.68,.96,c)*.17);
- data.leftPanel.position.x=-.63-open*1.34;data.rightPanel.position.x=.63+open*1.34;
- data.leftPanel.rotation.y=-open*.27;data.rightPanel.rotation.y=open*.27;
- data.signal.scale.y=Math.max(.02,signalOn);data.signal.material.opacity=.12+signalOn*.88;
- data.halo.intensity=13+signalOn*28+arrival*14;
- data.architecture.rotation.y=Math.sin(c*Math.PI*2)*.03+pointerX*.03;
- data.architecture.rotation.x=pointerY*.025+Math.sin(c*Math.PI*1.3)*.012;
- data.architecture.position.z=-arrival*.42;
- data.ribbons.forEach((ribbon,index)=>{ribbon.rotation.y=Math.sin(c*Math.PI*2+index)*(.06+momentum*.05)+pointerX*.04;ribbon.rotation.x=Math.cos(c*Math.PI*1.6+index)*.035+pointerY*.025;ribbon.scale.setScalar(.96+Math.sin(storyTime*.42+index*1.8)*.012+arrival*.025);});
- if(portalDust){portalDust.rotation.y=c*.045;portalDust.position.z=-arrival*.5;}
+ const travel=storySmooth(.76,.98,c);
+ portalRig.position.set((mobile?0:1.62)+Math.sin(c*Math.PI*2)*.08-pointerX*(mobile?.12:.24),pointerY*.2+Math.sin(c*Math.PI*2)*.09,-.55-travel*2.65);
+ portalRig.rotation.set(.16+Math.sin(c*Math.PI*2.2)*.09+pointerY*.1,c*1.28+pointerX*.24,Math.sin(c*Math.PI*1.7)*.075);
+ const portalBreath=1+Math.sin(storyTime*.55)*.018;
+ portalRig.scale.setScalar(portalBreath+travel*.78);
+ portalRig.children.forEach((child,index)=>{if(child.isMesh&&child.material&&child.material.emissiveIntensity!==undefined)child.material.emissiveIntensity=.28+Math.sin(storyTime*1.2+index*.37)*.16;});
+ portalRings.forEach((ring,index)=>{ring.rotation.z=(index%2?1:-1)*(c*1.2+index*.12);});
+ if(portalDust){portalDust.rotation.z=-c*.12;portalDust.position.z=travel*1.4;}
  storyShaderMaterials.forEach(material=>{const u=material.uniforms;if(!u)return;if(u.uTime)u.uTime.value=storyTime;if(u.uMouse)u.uMouse.value.set(pointerX,pointerY);if(u.uScrollVelocity)u.uScrollVelocity.value=storyVelocity;});
  storyRenderer.render(storyScene,storyCamera);
 };
