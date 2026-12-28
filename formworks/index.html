@@ -296,6 +296,19 @@ html{background:#fff;scroll-behavior:smooth;scroll-padding-top:104px}body{backgr
 @media(max-width:1023px){.topbar{height:72px;padding:0 24px}.topbar.is-compact{height:64px}.brand{left:24px;transform:translateY(-50%);font-size:17px}.nav{display:none;position:fixed;inset:72px 0 auto 0;background:#fff;color:#000;padding:34px 28px 42px;flex-direction:column;align-items:stretch;gap:18px;box-shadow:0 18px 30px rgba(0,0,0,.12)}.nav.is-open{display:flex}.nav-link{color:#000;font-size:24px;font-weight:400}.nav-contact{margin:10px 0 0;border-color:#000;color:#000}.menu-toggle{display:block;margin-left:auto;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:100px;padding:10px 15px}.hero{min-height:calc(100svh - 72px);padding:90px 24px}.cap-row{grid-template-columns:50px minmax(180px,1fr) minmax(220px,.9fr)}}
 @media(max-width:650px){.hero{min-height:calc(92svh - 72px);padding:90px 24px 100px}.hero h1{font-size:clamp(48px,12vw,72px);max-width:10ch}.hero-intro{font-size:14px;max-width:500px}.hero-index{right:24px;bottom:24px}.scroll-cue{left:24px;bottom:24px}.philosophy,.capabilities,.approach,.founders,.contact{padding:80px 24px}.philosophy h2,.work-head h2,.cap-head h2,.approach-head h2,.founders-head h2,.contact h2{font-size:clamp(27px,8vw,40px)}.philosophy-bottom{grid-template-columns:1fr;gap:24px}.philosophy-mark{justify-self:start}.work-head{padding:0 24px;flex-direction:row;align-items:end}.carousel-viewport{padding:8px 7vw 28px}.project-card{flex-basis:86vw;width:86vw;height:clamp(400px,72svh,560px)}.project-card .project-title{font-size:clamp(38px,10vw,54px)}.project-description{font-size:12px}.carousel-footer{padding:0 24px;grid-template-columns:1fr auto;gap:16px}.carousel-hint{grid-column:1;grid-row:2}.carousel-controls{grid-column:2;grid-row:1 / span 2}.cap-row{grid-template-columns:34px 1fr;gap:10px 14px}.cap-desc{grid-column:2;grid-row:2}.step,.step:not(:first-child){grid-template-columns:34px 1fr;gap:6px 14px;padding:20px 0}.step p{grid-column:2}.founder-grid{grid-template-columns:1fr}.founder,.founder+.founder{min-height:150px;padding:22px 0;border-left:0}.founder+.founder{border-top:1px solid #444}.founder-name{font-size:clamp(48px,13vw,68px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project-visual img{transition:none!important}.topbar{transition:none}}
+
+.faq{background:#f5f5f5;color:#000;padding:clamp(90px,12vw,180px) clamp(24px,8vw,150px)}
+.faq-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:54px}
+.faq-head h2{font:800 clamp(30px,3.6vw,48px)/1.06 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;letter-spacing:-.01em;margin-top:24px}
+.faq-head>p{max-width:320px;color:#5a5a5a;font-size:16px;line-height:1.65}
+.faq-list{border-top:1px solid #ddd}
+.faq-item{border-bottom:1px solid #ddd;padding:22px 0}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;font:600 clamp(17px,2vw,22px)/1.35 "Space Grotesk",sans-serif}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:after{content:"+";font:400 26px "Space Grotesk",sans-serif;color:#0072f0}
+.faq-item[open] summary:after{content:"−"}
+.faq-item p{max-width:720px;padding:18px 40px 4px 0;color:#5a5a5a;font:400 15px/1.7 "Space Grotesk",sans-serif}
+@media(max-width:650px){.faq{padding:80px 24px}.faq-head{display:block;margin-bottom:30px}.faq-head>p{margin-top:20px}.faq-head h2{font-size:clamp(27px,8vw,40px)}.faq-item{padding:18px 0}.faq-item summary{font-size:17px}}
 </style>
 </head>
 <body>
@@ -304,7 +317,7 @@ html{background:#fff;scroll-behavior:smooth;scroll-padding-top:104px}body{backgr
 <a class="brand" href="#top" aria-label="FORMWORKS home"><span class="brand-mark" aria-hidden="true"></span><span>FORMWORKS</span></a>
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">MENU +</button>
 <nav class="nav" id="main-nav" aria-label="Main navigation">
-<a class="nav-link" href="#work">Selected work</a><a class="nav-link" href="#capabilities">Capabilities</a><a class="nav-link" href="#approach">Approach</a><a class="nav-link" href="#studio">Studio</a><a class="nav-link nav-contact" href="#contact">Start a project ↗</a>
+<a class="nav-link" href="#philosophy">About</a><a class="nav-link" href="#capabilities">Services</a><a class="nav-link" href="#work">Projects</a><a class="nav-link" href="#questions">Questions</a><a class="nav-link nav-contact" href="#contact">Contact ↗</a>
 </nav>
 </header>
 <main class="site-shell" id="top">
@@ -385,9 +398,18 @@ html{background:#fff;scroll-behavior:smooth;scroll-padding-top:104px}body{backgr
 <article class="founder"><span class="founder-role mono">Co-founder / 02</span><div><h3 class="founder-name">Aryaman</h3></div></article>
 </div>
 </section>
+<section class="faq" id="questions">
+<div class="faq-head"><div><div class="section-label">06 / Questions & answers</div><h2>Good to know.</h2></div><p>Some useful context before we start a conversation.</p></div>
+<div class="faq-list">
+<details class="faq-item"><summary>What does FORMWORKS work on?</summary><p>We work across digital experiences, websites, software, intelligent systems and business automation—bringing design and engineering into one connected practice.</p></details>
+<details class="faq-item"><summary>Can you handle design and development together?</summary><p>Yes. Creative direction, interface design and technical development are considered together, so the visual idea and the final implementation stay aligned.</p></details>
+<details class="faq-item"><summary>How does a project begin?</summary><p>Start with a short brief through the enquiry form. We review the goals, requirements and scope before proposing a practical direction.</p></details>
+<details class="faq-item"><summary>What happens after launch?</summary><p>Handover and next steps are discussed as part of the project scope, including the source and any ongoing support requirements agreed for the work.</p></details>
+</div>
+</section>
 <section class="contact" id="contact">
 <div class="contact-grid">
-<div><div class="section-label">06 / Start a conversation</div><h2>Have a project in mind?</h2><p class="contact-copy">Tell us what you are building, what needs to change, or where you need a technical partner.</p></div>
+<div><div class="section-label">07 / Start a conversation</div><h2>Have a project in mind?</h2><p class="contact-copy">Tell us what you are building, what needs to change, or where you need a technical partner.</p></div>
 <form class="contact-form" id="enquiry-form">
 <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
 <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
