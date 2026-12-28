@@ -974,7 +974,7 @@ const setStoryTitle=value=>{
  [...value].forEach((character,index)=>{
   const span=document.createElement('span');
   span.className=character===' '?'story-space':'story-char';
-  span.textContent=character===' '?'\\u00a0':character;
+  span.textContent=character;
   span.style.setProperty('--char-index',index);storyTitle.appendChild(span);
  });
  requestAnimationFrame(()=>storyStage.classList.add('is-title-ready'));
