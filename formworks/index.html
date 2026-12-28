@@ -321,8 +321,10 @@ if(lenis){lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t
 const menu=document.querySelector(".menu-toggle"),nav=document.querySelector(".nav");
 if(menu&&nav){menu.addEventListener("click",()=>{const open=nav.classList.toggle("is-open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"CLOSE −":"MENU +";});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("is-open");menu.setAttribute("aria-expanded","false");menu.textContent="MENU +";}));}
 const stage=document.getElementById("hero-stage"),canvas=document.getElementById("form-scene");
+const glProbe=document.createElement("canvas");
+const webglAvailable=!!(glProbe.getContext("webgl2")||glProbe.getContext("webgl"));
 let renderer=null,raf=0,visible=true;
-if(stage&&canvas&&!reduced){
+if(stage&&canvas&&!reduced&&webglAvailable){
  try{
   renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:!coarse,powerPreference:"low-power"});
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,coarse?1:1.35));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.32;
