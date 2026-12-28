@@ -945,12 +945,32 @@ footer a{color:rgba(242,241,238,.65)}
 #work .work-head,#work #gal,#work .gallery-rail{position:relative;z-index:1}
 #work .work-period{color:#b16d55}
 #work .work-kicker{color:#8d796b}
+/* Chromatic immersion: each project carries its own luminous colour field. */
+#gal{perspective:1900px;perspective-origin:50% 46%;isolation:isolate}
+#gal:before{content:"";position:absolute;z-index:0;left:50%;top:48%;width:min(72vw,920px);height:min(52vw,620px);transform:translate(-50%,-50%);pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(104,155,190,.2),rgba(124,98,185,.09) 34%,transparent 70%);filter:blur(34px);opacity:.9}
+#gal:after{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(90deg,#e9e3d9 0%,rgba(233,227,217,0) 17%,rgba(233,227,217,0) 83%,#e9e3d9 100%);opacity:.62}
+#track .card{filter:drop-shadow(0 20px 44px rgba(16,25,40,.12));}
+#track .card .art{color:var(--ink,#fff);background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 46%,#111 54%));border:1px solid rgba(255,255,255,.32);box-shadow:0 30px 90px rgba(9,17,29,.2),0 0 48px color-mix(in srgb,var(--c) 38%,transparent),inset 0 1px 0 rgba(255,255,255,.5);overflow:hidden}
+#track .card .art:before{content:"";position:absolute;inset:-20%;z-index:1;pointer-events:none;opacity:.9;background:radial-gradient(ellipse at 76% 26%,var(--c2) 0%,transparent 34%),radial-gradient(ellipse at 12% 100%,var(--glow),transparent 48%),linear-gradient(125deg,rgba(255,255,255,.23),transparent 38%,rgba(4,12,28,.22));mix-blend-mode:screen;transform:translate3d(var(--glow-x,0),var(--glow-y,0),0) scale(1.04);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+#track .card .art:after{z-index:1;right:-9%;bottom:-58%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.95),var(--c2) 13%,var(--c) 43%,transparent 70%);opacity:.8;filter:blur(1px);transform:translateZ(18px);box-shadow:0 0 65px var(--glow)}
+#track .card .art small,#track .card .art strong{z-index:3;text-shadow:0 2px 22px rgba(5,10,24,.18)}
+#track .card .art small{font-weight:600;opacity:.94}
+#track .card .art strong{max-width:9ch;font-size:clamp(1.9rem,4vw,3.65rem);letter-spacing:-.075em}
+#track .card h3{color:#20292b}
+#track .card>p{color:#727a7e}
+#track .card:hover .art,#track .card:focus-visible .art{box-shadow:0 48px 125px rgba(10,16,23,.28),0 0 72px var(--glow),inset 0 1px 0 rgba(255,255,255,.58)}
+#track .card:hover .art:before,#track .card:focus-visible .art:before{opacity:1;transform:translate3d(2%,-2%,0) scale(1.1)}
+.gallery-orbit{border-color:rgba(73,116,148,.2);box-shadow:0 0 100px rgba(72,147,190,.11),inset 0 0 100px rgba(72,147,190,.07)}
+.gallery-orbit-b{border-color:rgba(181,106,155,.16)}
+@media(max-width:760px){#gal:after{opacity:.34}#gal:before{width:110vw;height:85vw}}
+@media(prefers-reduced-motion:reduce){#track .card .art:before,#track .card .art:after{transition:none!important}}
+
 #track .card .art{border-radius:24px}
-#track .card:nth-child(1) .art{--c:#9b604a}
-#track .card:nth-child(2) .art{--c:#536f77}
-#track .card:nth-child(3) .art{--c:#8d6476}
-#track .card:nth-child(4) .art{--c:#a58a4f}
-#track .card:nth-child(5) .art{--c:#435f9a}
+#track .card:nth-child(1) .art{--c:#f06a43;--c2:#ffb34f;--glow:rgba(255,105,62,.72);--ink:#fff8ed}
+#track .card:nth-child(2) .art{--c:#087f91;--c2:#45e0d0;--glow:rgba(40,222,211,.68);--ink:#efffff}
+#track .card:nth-child(3) .art{--c:#a82d78;--c2:#ff7bb7;--glow:rgba(255,75,169,.72);--ink:#fff2fa}
+#track .card:nth-child(4) .art{--c:#b87516;--c2:#f1dc55;--glow:rgba(239,205,65,.68);--ink:#fffbea}
+#track .card:nth-child(5) .art{--c:#3349cb;--c2:#5bd6ff;--glow:rgba(86,115,255,.74);--ink:#f3f5ff}
 @media(max-width:760px){
  .story-panel,.story-stage[data-motion="left"] .story-panel{left:24px;right:24px;top:13%;width:auto;transform:none;text-align:left}
  .story-stage[data-motion="right"] .story-panel{left:24px;right:24px;top:13%;width:auto}
@@ -1390,19 +1410,21 @@ let projectOpen=false,projectOverlay=null,projectClone=null,projectOrigin=null,p
 const wrapOffset=(value,count)=>((value+count/2)%count+count)%count-count/2;
 const galleryRadius=()=>Math.min(245,Math.max(118,innerWidth*(innerWidth<760?.29:.205)));
 const renderGallery=()=>{
- const count=cards.length,mobile=innerWidth<760,radius=galleryRadius(),depth=mobile?205:250,turn=1.24,verticalStep=mobile?105:132;
+ const count=cards.length,mobile=innerWidth<760,radius=galleryRadius(),depth=mobile?230:285,turn=1.18,verticalStep=mobile?112:142;
  cards.forEach((card,index)=>{
   const offset=wrapOffset(index-galleryState.position,count),angle=offset*turn;
-  const front=(Math.cos(angle)+1)*.5,near=Math.pow(front,1.35);
+  const front=(Math.cos(angle)+1)*.5,near=Math.pow(front,1.55),edge=Math.sin(angle);
   const x=Math.sin(angle)*radius;
-  const y=offset*verticalStep+Math.sin(angle*2)*12;
+  const y=offset*verticalStep+Math.sin(angle*2)*17;
   const z=Math.cos(angle)*depth;
-  const yaw=-Math.sin(angle)*20,roll=Math.sin(angle)*3.5;
-  const scale=.68+near*.32,opacity=.12+Math.pow(front,1.65)*.88,blur=(1-front)*1.65;
+  const yaw=-edge*(mobile?24:29),roll=edge*5.2,pitch=(1-front)*-5.5;
+  const scale=.62+near*.4,opacity=.08+Math.pow(front,1.45)*.92,blur=(1-front)*2.1;
+  card.style.setProperty('--glow-x',(edge*9).toFixed(2)+'px');
+  card.style.setProperty('--glow-y',(Math.sin(angle*1.4)*7).toFixed(2)+'px');
   gsap.set(card,{
-   xPercent:-50,yPercent:-50,x,y,z,rotationY:yaw,rotationZ:roll,rotationX:(1-front)*-2.2,
-   scale,autoAlpha:opacity,filter:'blur('+blur.toFixed(2)+'px)',
-   zIndex:Math.round(front*100+10),transformPerspective:1750
+   xPercent:-50,yPercent:-50,x,y,z,rotationY:yaw,rotationZ:roll,rotationX:pitch,
+   scale,autoAlpha:opacity,filter:'blur('+blur.toFixed(2)+'px) saturate('+(1.05+near*.55).toFixed(2)+')',
+   zIndex:Math.round(front*100+10),transformPerspective:1900
   });
  });
  const active=((Math.round(galleryState.position)%cards.length)+cards.length)%cards.length;
