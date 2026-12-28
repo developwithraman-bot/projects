@@ -1189,6 +1189,14 @@ footer a{color:rgba(242,241,238,.65)}
  [data-magnetic],.story-stage #story-canvas,.story-stage .story-meta,.story-stage .story-object-label,#gal:before,.work-head,.creators-stage #creator-canvas,.creators-stage .creator-fallback,.section-heading,.creators-heading,#contact:before{translate:none!important;transition:none!important}
 }
 </style>
+<style id="formworks-hero-dynamics">
+.story-panel h1{perspective:900px;transform-style:preserve-3d}
+.story-word{display:inline-block;overflow:clip;vertical-align:top;padding-bottom:.07em;margin-bottom:-.07em}
+.story-word-inner{display:inline-block;transform-origin:50% 100%;backface-visibility:hidden;will-change:transform,filter,opacity}
+.story-panel p,.story-kicker{will-change:transform,filter,opacity}
+#story-canvas{will-change:transform}
+@media(prefers-reduced-motion:reduce){.story-word-inner,.story-panel p,.story-kicker{will-change:auto}}
+</style>
 </head>
 <body>
 <div class="site-cursor" id="site-cursor" aria-hidden="true"></div><div class="site-cursor-ring" id="site-cursor-ring" aria-hidden="true"></div>
@@ -1308,7 +1316,17 @@ const storyContent=[
 ];
 let storyTransitionTimeline=null;
 const storyChapters=[...document.querySelectorAll('.story-chapter')];
-const setStoryTitle=value=>{storyTitle.textContent=value;};
+const setStoryTitle=value=>{
+ storyTitle.textContent='';
+ storyTitle.setAttribute('aria-label',value);
+ const words=value.split(/\s+/);
+ words.forEach((word,index)=>{
+  const outer=document.createElement('span'),inner=document.createElement('span');
+  outer.className='story-word';inner.className='story-word-inner';inner.textContent=word;
+  outer.appendChild(inner);storyTitle.appendChild(outer);
+  if(index<words.length-1)storyTitle.appendChild(document.createTextNode(' '));
+ });
+};
 const applyStoryChapter=chapter=>{
  storyKicker.textContent=chapter.kicker;setStoryTitle(chapter.title);storyCopy.textContent=chapter.copy;
  storyStage.dataset.tone=chapter.tone;storyStage.dataset.palette=chapter.palette;storyStage.dataset.motion=chapter.motion;
@@ -1320,18 +1338,21 @@ const transitionStoryChapter=chapter=>{
   storyStage.classList.remove('is-title-ready');void storyStage.offsetWidth;storyStage.classList.add('is-title-ready');
   return;
  }
- const gs=window.gsap,parts=[storyKicker,storyTitle,storyCopy];
- gs.killTweensOf(parts);
+ const gs=window.gsap,parts=[storyKicker,storyCopy];
+ const oldWords=storyTitle.querySelectorAll('.story-word-inner');
+ gs.killTweensOf([...parts,...oldWords]);
  storyTransitionTimeline=gs.timeline({defaults:{overwrite:true}});
  storyTransitionTimeline
-  .to(parts,{y:-14,autoAlpha:0,filter:'blur(6px)',duration:.24,ease:'power2.in',stagger:.035})
+  .to(oldWords,{yPercent:-118,rotationX:26,filter:'blur(7px)',autoAlpha:0,duration:.16,ease:'power3.in',stagger:.012})
+  .to(parts,{y:-8,autoAlpha:0,filter:'blur(4px)',duration:.13,ease:'power2.in',stagger:.018},'<')
   .call(()=>{applyStoryChapter(chapter);})
-  .fromTo(parts,{y:20,autoAlpha:0,filter:'blur(9px)'},{y:0,autoAlpha:1,filter:'blur(0px)',duration:.68,stagger:.075,ease:'power3.out',immediateRender:false},'-=.015');
+  .fromTo(storyTitle.querySelectorAll('.story-word-inner'),{yPercent:125,rotationX:-30,filter:'blur(9px)',autoAlpha:0,scale:.97},{yPercent:0,rotationX:0,filter:'blur(0px)',autoAlpha:1,scale:1,duration:.48,ease:'power4.out',stagger:.032,clearProps:'transform,filter,opacity'},'-=.015')
+  .fromTo(parts,{y:13,autoAlpha:0,filter:'blur(5px)'},{y:0,autoAlpha:1,filter:'blur(0px)',duration:.34,stagger:.045,ease:'power3.out',clearProps:'transform,filter,opacity'},'-=.31');
 };
 const storyClamp=value=>Math.max(0,Math.min(1,value));
 let c=0,targetC=0,storyFrame=0,storyLastTime=0,storyInView=false,activeStoryChapter=-1;
 let storyRenderer=null,storyScene=null,storyCamera=null,portalRig=null,portalRings=[],portalDust=null;
-let pointerX=0,pointerY=0,targetPointerX=0,targetPointerY=0;
+let pointerX=0,pointerY=0,targetPointerX=0,targetPointerY=0,storyVelocity=0;
 const initStory3D=()=>{
  if(!window.THREE||!storyCanvas)return;
  try{
@@ -1407,9 +1428,13 @@ const renderStoryFrame=()=>{
   return p1.map((v,k)=>.5*((2*v)+(-p0[k]+p2[k])*t+(2*p0[k]-5*v+4*p2[k]-p3[k])*t2+(-p0[k]+3*v-3*p2[k]+p3[k])*t3));
  };
  const cameraPosition=samplePath(cameraPath,c),cameraTarget=samplePath(lookPath,c),chapterDrift=samplePath(driftPath,c)[0];
- storyCamera.position.set(cameraPosition[0]+pointerX*(mobile?.12:.42),cameraPosition[1]-pointerY*(mobile?.08:.26),cameraPosition[2]);
- storyCamera.lookAt(cameraTarget[0]+pointerX*(mobile?.1:.26),cameraTarget[1]+pointerY*(mobile?.08:.2),cameraTarget[2]-travel*1.8);
- storyCamera.rotation.z=Math.sin(c*Math.PI*1.8)*.022+pointerX*.01;
+ const phase=chapterPhase*Math.PI*2,momentum=Math.min(1,Math.abs(storyVelocity)*.075),direction=Math.sign(storyVelocity);
+ const orbitX=Math.sin(phase*.72+c*2.4)*(.075+momentum*.12),orbitY=Math.cos(phase*.8+c*1.7)*(.045+momentum*.075);
+ storyCamera.position.set(cameraPosition[0]+pointerX*(mobile?.2:.62)+orbitX+direction*momentum*.12,cameraPosition[1]-pointerY*(mobile?.13:.38)+orbitY-direction*momentum*.06,cameraPosition[2]-momentum*.34);
+ storyCamera.lookAt(cameraTarget[0]+pointerX*(mobile?.16:.38)+orbitX*.35,cameraTarget[1]+pointerY*(mobile?.12:.28)+orbitY*.35,cameraTarget[2]-travel*1.8);
+ storyCamera.rotation.z=Math.sin(c*Math.PI*2.4)*(.026+momentum*.026)+pointerX*.018-direction*momentum*.012;
+ const targetFov=37+momentum*2.8+Math.sin(phase)*.35;
+ storyCamera.fov+=(targetFov-storyCamera.fov)*.16;storyCamera.updateProjectionMatrix();
  portalRig.position.set((mobile?0:1.62)+chapterDrift-pointerX*.24,pointerY*.2+Math.sin(c*Math.PI*2)*.09,-.55-travel*2.65);
  portalRig.rotation.set(.16+Math.sin(c*Math.PI*2.2)*.09+pointerY*.1,c*1.28+pointerX*.24,Math.sin(c*Math.PI*1.7)*.075+chapterDrift*.035);
  const portalBreath=1+Math.sin(c*Math.PI*1.5)*.035;
@@ -1422,7 +1447,7 @@ const renderStoryFrame=()=>{
 const drawStory=(now)=>{
  storyFrame=0;if(!storyInView||document.hidden)return;
  const dt=Math.min(.05,Math.max(.001,(now-storyLastTime)/1000||.016));storyLastTime=now;
- if(still)c=targetC;else c+=(targetC-c)*(1-Math.exp(-dt*5.8));
+ if(still){c=targetC;storyVelocity=0;}else{const gap=targetC-c;storyVelocity+=(gap/Math.max(dt,.001)-storyVelocity)*(1-Math.exp(-dt*8));c+=(gap)*(1-Math.exp(-dt*10.5));}
  pointerX+=(targetPointerX-pointerX)*(1-Math.exp(-dt*5));pointerY+=(targetPointerY-pointerY)*(1-Math.exp(-dt*5));
  renderStoryFrame();
  if(!still&&(Math.abs(targetC-c)>.00035||Math.abs(targetPointerX-pointerX)>.002||Math.abs(targetPointerY-pointerY)>.002))storyFrame=requestAnimationFrame(drawStory);
