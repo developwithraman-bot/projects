@@ -1019,44 +1019,39 @@ footer a{color:rgba(242,241,238,.65)}
 }
 @media(prefers-reduced-motion:reduce){.story-transition-wipe{display:none!important}.portal-progress-value{transition:none!important}}
 
-
-/* FORM 02 — visible CTA, GPU particle atmosphere and motion cleanup */
-#site-nav{z-index:100;visibility:visible;opacity:1}
-#site-nav .nav-cta{display:flex!important;visibility:visible!important;opacity:1!important;position:relative;z-index:102;flex:0 0 auto}
-#site-nav .nav-cta span{white-space:nowrap}
-.story-transition-wipe{clip-path:inset(0 100% 0 0);will-change:clip-path,opacity}
-#story-canvas{transform:translateZ(0);backface-visibility:hidden}
+</style>
+<style id="formworks-final-nav-logo">
+#site-nav .brand-lockup{gap:12px;min-width:0;flex-shrink:0}
+#site-nav .brand-symbol{width:40px!important;height:40px!important;flex:0 0 40px;display:grid!important;place-items:center;position:relative;border:1px solid rgba(242,242,240,.24)!important;border-radius:11px!important;background:rgba(255,255,255,.045)!important;color:#f2f2f0!important;overflow:hidden}
+#site-nav .brand-symbol svg{display:block;width:29px!important;height:29px!important;overflow:visible}
+#site-nav .brand-symbol i{position:absolute;right:6px;bottom:6px;width:4px;height:4px;border-radius:50%;background:#c9a16a;box-shadow:0 0 9px rgba(201,161,106,.55)}
+#site-nav .brand-word{font-weight:650!important;letter-spacing:-.065em!important}
+#site-nav .brand-word small{letter-spacing:.13em!important}
+#site-nav .nav-cta{display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative;z-index:3;flex:0 0 auto;align-items:center;justify-content:center;white-space:nowrap;min-height:42px;padding:11px 15px!important;border:1px solid rgba(255,255,255,.34)!important;border-radius:999px!important;background:#f2f2f0!important;color:#080808!important;font:600 10px/1 "DM Mono",ui-monospace,monospace!important;letter-spacing:.09em!important}
+#site-nav .nav-cta span,#site-nav .nav-cta b{color:#080808!important}
+#site-nav .nav-cta:hover{background:#d9c4a5!important;border-color:#d9c4a5!important;color:#080808!important}
 @media(max-width:700px){
- #site-nav{gap:8px}
- #site-nav .brand-lockup{min-width:0;gap:8px}
- #site-nav .brand-symbol{width:29px;height:29px;flex:0 0 29px}
- #site-nav .brand-word{font-size:12px}
- #site-nav .nav-links{display:none!important}
- #site-nav .nav-cta{display:flex!important;gap:6px;padding:8px 9px;margin-left:auto;border-radius:999px;font-size:7px!important;letter-spacing:.04em!important}
- #site-nav .nav-cta span{font-size:7px!important}
- #site-nav .nav-cta b{font-size:11px}
- #site-nav .nav-toggle{margin-left:0;flex:0 0 30px;width:30px}
+ #site-nav{gap:8px!important;padding-left:12px!important;padding-right:10px!important}
+ #site-nav .brand-lockup{gap:8px!important;min-width:0}
+ #site-nav .brand-symbol{width:32px!important;height:32px!important;flex-basis:32px}
+ #site-nav .brand-symbol svg{width:24px!important;height:24px!important}
+ #site-nav .brand-word{font-size:13px!important}
+ #site-nav .brand-word small{display:none!important}
+ #site-nav .nav-cta{display:inline-flex!important;margin-left:auto!important;min-height:36px;padding:9px 10px!important;gap:7px!important;font-size:8px!important}
+ #site-nav .nav-cta b{font-size:12px!important}
+ #site-nav .nav-toggle{width:34px;height:34px;flex:0 0 34px;margin-left:0!important}
 }
-@media(max-width:370px){
- #site-nav .brand-word small{display:none}
- #site-nav .nav-cta{padding:7px 7px;gap:4px}
- #site-nav .nav-cta span{font-size:6px!important}
+@media(max-width:360px){
+ #site-nav .brand-word{font-size:11px!important}
+ #site-nav .nav-cta{font-size:7px!important;padding:8px!important}
 }
-
-
-.story-panel h1{perspective:900px}
-.story-word,.story-copy-word{display:inline-block;transform-origin:50% 100%;will-change:transform,opacity,filter}
-.story-word{opacity:0;animation:formTitleWord .78s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--word-index)*34ms)}
-.story-copy-word{opacity:0;animation:formCopyWord .58s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--word-index)*14ms + 100ms)}
-@keyframes formTitleWord{0%{opacity:0;transform:translate3d(0,105%,0) rotateX(-14deg);filter:blur(6px)}100%{opacity:1;transform:translate3d(0,0,0) rotateX(0);filter:blur(0)}}
-@keyframes formCopyWord{0%{opacity:0;transform:translate3d(0,9px,0);filter:blur(4px)}100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
-@media(prefers-reduced-motion:reduce){.story-word,.story-copy-word{opacity:1!important;animation:none!important;transform:none!important;filter:none!important}}
+@media(prefers-reduced-motion:reduce){#site-nav .brand-symbol,#site-nav .nav-cta{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="site-progress" id="site-progress" aria-hidden="true"><span id="site-progress-fill"></span></div>
 <nav id="site-nav" aria-label="Main navigation">
- <a class="brand-lockup" href="#top" aria-label="Formworks home"><span class="brand-symbol" aria-hidden="true">F<span>/</span></span><span class="brand-word">FORMWORKS<span class="brand-period">.</span><small>INDEPENDENT DIGITAL STUDIO</small></span></a>
+ <a class="brand-lockup" href="#top" aria-label="Formworks home"><span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 44 44" role="presentation" focusable="false"><path d="M10 34V10h23M10 21h16M23 34l10-24 8 24M27 25h10" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" stroke-linejoin="miter"/></svg><i></i></span><span class="brand-word">FORMWORKS<span class="brand-period">.</span><small>INDEPENDENT DIGITAL STUDIO</small></span></a>
  <div class="nav-links" id="nav-links"><a href="#work">WORK <i>01</i></a><a href="#services">PRACTICE <i>02</i></a><a href="#creators">STUDIO <i>03</i></a><a href="#process">METHOD <i>04</i></a></div>
  <a class="nav-cta" href="#contact"><span>START A PROJECT</span><b>↗</b></a>
  <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-mobile"><i></i><i></i></button>
@@ -1170,51 +1165,40 @@ const storyContent=[
 ];
 let storyTransitionTimeline=null;
 const storyChapters=[...document.querySelectorAll('.story-chapter')];
-const fillKineticWords=(element,value,className)=>{
- element.textContent='';element.setAttribute('aria-label',value);
- let index=0;
- value.split(/(\s+)/).forEach(token=>{
-  if(!token)return;
-  if(/^\s+$/.test(token)){element.appendChild(document.createTextNode(token));return;}
-  const word=document.createElement('span');word.className=className;word.setAttribute('aria-hidden','true');word.style.setProperty('--word-index',index++);word.textContent=token;element.appendChild(word);
- });
-};
-const setStoryTitle=value=>fillKineticWords(storyTitle,value,'story-word');
-const setStoryCopy=value=>fillKineticWords(storyCopy,value,'story-copy-word');
+const setStoryTitle=value=>{storyTitle.textContent=value;};
 const applyStoryChapter=chapter=>{
- storyKicker.textContent=chapter.kicker;setStoryTitle(chapter.title);setStoryCopy(chapter.copy);
+ storyKicker.textContent=chapter.kicker;setStoryTitle(chapter.title);storyCopy.textContent=chapter.copy;
  storyStage.dataset.tone=chapter.tone;storyStage.dataset.palette=chapter.palette;storyStage.dataset.motion=chapter.motion;
 };
-let pendingStoryChapter=null;
 const transitionStoryChapter=chapter=>{
- if(still||!window.gsap){applyStoryChapter(chapter);return;}
- if(storyTransitionTimeline&&storyTransitionTimeline.isActive()){pendingStoryChapter=chapter;return;}
+ if(storyTransitionTimeline){storyTransitionTimeline.kill();storyTransitionTimeline=null;}
+ if(still||!window.gsap){
+  applyStoryChapter(chapter);
+  storyStage.classList.remove('is-title-ready');void storyStage.offsetWidth;storyStage.classList.add('is-title-ready');
+  return;
+ }
  const gs=window.gsap,parts=[storyKicker,storyTitle,storyCopy];
- gs.set(storyTransitionWipe,{clipPath:'inset(0 100% 0 0)',opacity:1});
- storyTransitionTimeline=gs.timeline({defaults:{overwrite:'auto'}})
-  .to(parts,{y:-16,autoAlpha:0,filter:'blur(6px)',duration:.32,stagger:.035,ease:'power2.inOut'})
-  .to(storyTransitionWipe,{clipPath:'inset(0 0% 0 0)',duration:.5,ease:'power2.inOut'},'-=.08')
-  .call(()=>{
-   applyStoryChapter(chapter);
-   gs.set([storyTitle,storyCopy],{y:0,autoAlpha:1,filter:'blur(0px)'});
-   gs.fromTo(storyKicker,{y:10,autoAlpha:0},{y:0,autoAlpha:1,duration:.44,ease:'power3.out'});
-  })
-  .set(storyTransitionWipe,{clipPath:'inset(0 0 0 100%)'})
-  .to(storyTransitionWipe,{clipPath:'inset(0 0 0 0%)',duration:.62,ease:'power2.inOut'})
-  .to(storyTransitionWipe,{opacity:0,duration:.18},'>')
-  .call(()=>{storyTransitionTimeline=null;const next=pendingStoryChapter;pendingStoryChapter=null;if(next&&next!==chapter)transitionStoryChapter(next);});
+ storyTransitionTimeline=gs.timeline({defaults:{overwrite:true}});
+ gs.set(storyTransitionWipe,{clipPath:'polygon(0 0,0 0,0 100%,0 100%)',opacity:1});
+ storyTransitionTimeline
+  .to(parts,{y:-34,autoAlpha:0,filter:'blur(14px)',duration:.24,stagger:.035,ease:'power2.in'})
+  .to(storyTransitionWipe,{clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)',duration:.43,ease:'power4.inOut'},'-=.08')
+  .call(()=>{applyStoryChapter(chapter);gs.set(parts,{y:38,autoAlpha:0,filter:'blur(16px)'});})
+  .set(storyTransitionWipe,{clipPath:'polygon(100% 0,100% 0,100% 100%,100% 100%)'})
+  .to(storyTransitionWipe,{clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)',duration:.42,ease:'power4.inOut'})
+  .to(parts,{y:0,autoAlpha:1,filter:'blur(0px)',duration:.72,stagger:.075,ease:'power3.out'},'-=.28')
+  .set(storyTransitionWipe,{opacity:0});
 };
 const storyClamp=value=>Math.max(0,Math.min(1,value));
 let c=0,targetC=0,storyFrame=0,storyLastTime=0,storyInView=false,activeStoryChapter=-1;
-let storyRenderer=null,storyScene=null,storyCamera=null,portalRig=null,portalRings=[],portalDust=null,blackholeParticles=null,particleMaterial=null,nebulaMaterial=null;
+let storyRenderer=null,storyScene=null,storyCamera=null,portalRig=null,portalRings=[],portalDust=null;
 let pointerX=0,pointerY=0,targetPointerX=0,targetPointerY=0;
 const initStory3D=()=>{
  if(!window.THREE||!storyCanvas)return;
  try{
   const T=window.THREE;
-  storyRenderer=new T.WebGLRenderer({canvas:storyCanvas,alpha:true,antialias:false,powerPreference:'high-performance',stencil:false,depth:true});
-  const mobile=matchMedia('(max-width:760px)').matches;
-  storyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?.82:1.15));storyRenderer.setSize(storyStage.clientWidth,storyStage.clientHeight,false);
+  storyRenderer=new T.WebGLRenderer({canvas:storyCanvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+  storyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));storyRenderer.setSize(storyStage.clientWidth,storyStage.clientHeight,false);
   storyRenderer.outputEncoding=T.sRGBEncoding;storyRenderer.toneMapping=T.ACESFilmicToneMapping;storyRenderer.toneMappingExposure=1.18;
   storyScene=new T.Scene();storyScene.fog=new T.FogExp2(0x101923,.035);
   storyCamera=new T.PerspectiveCamera(37,storyStage.clientWidth/storyStage.clientHeight,.1,180);storyCamera.position.set(0,.1,13);
@@ -1222,15 +1206,6 @@ const initStory3D=()=>{
   const key=new T.PointLight(0xd8b38b,85,32);key.position.set(-5,5,7);storyScene.add(key);
   const cool=new T.PointLight(0x67bfd0,105,38);cool.position.set(5,-3,3);storyScene.add(cool);
   const back=new T.PointLight(0x9b6a89,65,30);back.position.set(0,4,-7);storyScene.add(back);
-
-  const nebulaGeometry=new T.PlaneGeometry(46,30,1,1);
-  nebulaMaterial=new T.ShaderMaterial({
-   uniforms:{uTime:{value:0},uPointer:{value:new T.Vector2()}},
-   vertexShader:'varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-   fragmentShader:'precision highp float; varying vec2 vUv; uniform float uTime; uniform vec2 uPointer; void main(){vec2 uv=vUv-0.5;uv.x+=uPointer.x*0.025;uv.y-=uPointer.y*0.018;float a=exp(-dot((uv-vec2(-0.2,0.08))*vec2(2.0,1.1),(uv-vec2(-0.2,0.08))*vec2(2.0,1.1))*4.0);float b=exp(-dot((uv-vec2(0.28,-0.18))*vec2(1.5,2.4),(uv-vec2(0.28,-0.18))*vec2(1.5,2.4))*5.0);float grain=0.94+0.06*sin(uv.x*170.0+uv.y*130.0+uTime*0.12);vec3 col=mix(vec3(0.12,0.34,0.39),vec3(0.48,0.23,0.16),clamp(b*1.4,0.0,1.0));float alpha=clamp((a*0.22+b*0.18)*grain,0.0,0.24);gl_FragColor=vec4(col,alpha);}',
-   transparent:true,depthWrite:false,side:T.DoubleSide
-  });
-  const nebulaLayer=new T.Mesh(nebulaGeometry,nebulaMaterial);nebulaLayer.position.set(0,0,-20);storyScene.add(nebulaLayer);
   portalRig=new T.Group();storyScene.add(portalRig);
   const metal=new T.MeshPhysicalMaterial({color:0xc8b79f,metalness:.86,roughness:.2,clearcoat:1,clearcoatRoughness:.12});
   const ice=new T.MeshPhysicalMaterial({color:0x82c2cf,metalness:.68,roughness:.16,clearcoat:1,emissive:0x164c5c,emissiveIntensity:.55});
@@ -1264,57 +1239,13 @@ const initStory3D=()=>{
   halo.position.z=.18;portalRig.add(halo);portalRings.push(halo);
   const foregroundArc=new T.Mesh(new T.TorusGeometry(3.82,.018,8,220),new T.MeshPhysicalMaterial({color:0xd8b48c,metalness:.88,roughness:.18,transparent:true,opacity:.62,clearcoat:1}));
   foregroundArc.position.set(-.16,.08,.52);foregroundArc.rotation.set(.16,.08,.12);portalRig.add(foregroundArc);portalRings.push(foregroundArc);
-
-  // GPU vertex-shader accretion field: particle motion stays on the GPU; JS only updates uniforms.
-  const blackholeCore=new T.Mesh(new T.SphereGeometry(.82,48,32),new T.MeshBasicMaterial({color:0x010204}));
-  blackholeCore.position.set(0,0,-1.72);blackholeCore.scale.set(1,1,.78);portalRig.add(blackholeCore);
-  const photonRing=new T.Mesh(new T.TorusGeometry(.94,.024,10,180),new T.MeshBasicMaterial({color:0xe4b88e,transparent:true,opacity:.88,blending:T.AdditiveBlending,depthWrite:false}));
-  photonRing.position.z=-1.55;photonRing.rotation.set(1.18,.12,.08);portalRig.add(photonRing);
-  const particleCount=matchMedia('(max-width:760px)').matches?10500:28000;
-  const particleGeometry=new T.BufferGeometry(),zeroPositions=new Float32Array(particleCount*3);
-  const radii=new Float32Array(particleCount),angles=new Float32Array(particleCount),heights=new Float32Array(particleCount),sizes=new Float32Array(particleCount),seeds=new Float32Array(particleCount);
-  let particleSeed=82731;
-  const particleRandom=()=>{particleSeed=(particleSeed*1664525+1013904223)>>>0;return particleSeed/4294967296;};
-  for(let i=0;i<particleCount;i++){radii[i]=1.03+Math.pow(particleRandom(),.78)*2.55;angles[i]=particleRandom()*Math.PI*2;heights[i]=(particleRandom()-.5)*.3;sizes[i]=.55+particleRandom()*1.35;seeds[i]=particleRandom()*100;}
-  particleGeometry.setAttribute('position',new T.BufferAttribute(zeroPositions,3));
-  particleGeometry.setAttribute('aRadius',new T.BufferAttribute(radii,1));
-  particleGeometry.setAttribute('aAngle',new T.BufferAttribute(angles,1));
-  particleGeometry.setAttribute('aHeight',new T.BufferAttribute(heights,1));
-  particleGeometry.setAttribute('aSize',new T.BufferAttribute(sizes,1));
-  particleGeometry.setAttribute('aSeed',new T.BufferAttribute(seeds,1));
-  particleMaterial=new T.ShaderMaterial({
-   uniforms:{uTime:{value:0},uProgress:{value:0},uPointer:{value:new T.Vector2()},uPixelRatio:{value:storyRenderer.getPixelRatio()}},
-   vertexShader:[
-    'precision highp float;',
-    'attribute float aRadius;attribute float aAngle;attribute float aHeight;attribute float aSize;attribute float aSeed;',
-    'uniform float uTime;uniform float uProgress;uniform vec2 uPointer;uniform float uPixelRatio;',
-    'varying float vAlpha;varying vec3 vColor;',
-    'void main(){',
-    'float angularSpeed=0.16+0.62/(aRadius+0.3);',
-    'float angle=aAngle+uTime*angularSpeed+sin(uTime*0.22+aSeed)*0.1+uProgress*0.72;',
-    'float radius=aRadius+sin(uTime*0.72+aSeed*5.0)*0.035;',
-    'vec3 p=vec3(cos(angle)*radius,sin(angle)*radius*0.43+aHeight,sin(angle*2.0+aSeed+uTime*0.28)*0.22+aHeight*0.55);',
-    'p.xy+=uPointer*(0.045+0.12/(radius+0.35));',
-    'vec4 mvPosition=modelViewMatrix*vec4(p,1.0);gl_Position=projectionMatrix*mvPosition;',
-    'gl_PointSize=clamp(aSize*uPixelRatio*(46.0/max(1.0,-mvPosition.z)),1.0,7.0);',
-    'float innerGlow=1.0-smoothstep(1.0,3.55,radius);vAlpha=(0.28+0.58*innerGlow)*(0.72+0.28*sin(aSeed*3.0+uTime*0.7));',
-    'vColor=mix(vec3(0.38,0.72,0.78),vec3(0.91,0.59,0.39),clamp(0.5+0.5*sin(aAngle*1.7+aSeed),0.0,1.0));',
-    '}'
-   ].join('\n'),
-   fragmentShader:[
-    'precision highp float;varying float vAlpha;varying vec3 vColor;',
-    'void main(){vec2 p=gl_PointCoord-0.5;float d=length(p);float core=1.0-smoothstep(0.04,0.5,d);float halo=exp(-d*15.0);float alpha=(core*0.52+halo*0.48)*vAlpha;if(alpha<0.012)discard;gl_FragColor=vec4(vColor,alpha);}'
-   ].join('\n'),
-   transparent:true,depthWrite:false,blending:T.AdditiveBlending
-  });
-  blackholeParticles=new T.Points(particleGeometry,particleMaterial);blackholeParticles.frustumCulled=false;portalRig.add(blackholeParticles);
   storyStage.classList.add('has-webgl');resizeStory();
  }catch(error){storyStage.classList.add('no-webgl');storyRenderer=null;}
 };
 const resizeStory=()=>{
  if(!storyRenderer||!storyCamera)return;
  const width=Math.max(1,storyStage.clientWidth),height=Math.max(1,storyStage.clientHeight),mobile=matchMedia('(max-width:760px)').matches;
- storyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?.82:1.15));storyRenderer.setSize(width,height,false);
+ storyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1:1.45));storyRenderer.setSize(width,height,false);
  storyCamera.aspect=width/height;storyCamera.updateProjectionMatrix();scheduleStoryFrame();
 };
 const updateStoryChapter=()=>{
@@ -1322,7 +1253,7 @@ const updateStoryChapter=()=>{
  activeStoryChapter=next;transitionStoryChapter(storyContent[next]);
  if(portalProgressChapter)portalProgressChapter.textContent=String(next+1).padStart(2,'0')+' / 06';
 };
-const renderStoryFrame=(now=performance.now())=>{
+const renderStoryFrame=()=>{
  storyProgress.textContent=String(Math.round(c*100)).padStart(2,'0')+'%';
  if(portalProgressValue)portalProgressValue.style.strokeDashoffset=String(301.593*(1-c));
  updateStoryChapter();
@@ -1341,17 +1272,15 @@ const renderStoryFrame=(now=performance.now())=>{
  portalRig.children.forEach((child,index)=>{if(child.isMesh&&child.material&&child.material.emissiveIntensity!==undefined)child.material.emissiveIntensity=.28+Math.sin(c*5+index*.37)*.16;});
  portalRings.forEach((ring,index)=>{ring.rotation.z=(index%2?1:-1)*(c*1.2+index*.12);});
  if(portalDust){portalDust.rotation.z=-c*.12;portalDust.position.z=travel*1.4;}
- if(particleMaterial){particleMaterial.uniforms.uTime.value=now*.001;particleMaterial.uniforms.uProgress.value=c;particleMaterial.uniforms.uPointer.value.set(pointerX,pointerY);}
- if(nebulaMaterial){nebulaMaterial.uniforms.uTime.value=now*.001;nebulaMaterial.uniforms.uPointer.value.set(pointerX,pointerY);}
  storyScene.fog.density=.032+travel*.012;storyRenderer.render(storyScene,storyCamera);
 };
 const drawStory=(now)=>{
  storyFrame=0;if(!storyInView||document.hidden)return;
  const dt=Math.min(.05,Math.max(.001,(now-storyLastTime)/1000||.016));storyLastTime=now;
- if(still)c=targetC;else c+=(targetC-c)*(1-Math.exp(-dt*9.2));
- pointerX+=(targetPointerX-pointerX)*(1-Math.exp(-dt*7.5));pointerY+=(targetPointerY-pointerY)*(1-Math.exp(-dt*7.5));
- renderStoryFrame(now);
- if(!still&&storyInView&&storyRenderer)storyFrame=requestAnimationFrame(drawStory);
+ if(still)c=targetC;else c+=(targetC-c)*(1-Math.exp(-dt*5.8));
+ pointerX+=(targetPointerX-pointerX)*(1-Math.exp(-dt*5));pointerY+=(targetPointerY-pointerY)*(1-Math.exp(-dt*5));
+ renderStoryFrame();
+ if(!still&&(Math.abs(targetC-c)>.00035||Math.abs(targetPointerX-pointerX)>.002||Math.abs(targetPointerY-pointerY)>.002))storyFrame=requestAnimationFrame(drawStory);
 };
 const scheduleStoryFrame=()=>{if(storyInView&&!storyFrame){storyLastTime=0;storyFrame=requestAnimationFrame(drawStory);}};
 const measureStoryProgress=()=>{
@@ -1379,7 +1308,7 @@ if(storyInView){renderStoryFrame();scheduleStoryFrame();}
 
 /* Infinite 3D coverflow: each project owns independent pose values, so snapping is stable. */
 const gallery=$('gal'),track=$('track'),cards=[...track.children],galleryState={position:0};
-let galleryVisible=false,galleryHover=false,galleryDragging=false,galleryPointerId=null,galleryStartX=0,galleryStartPosition=0,galleryMoved=false,galleryAuto=false,galleryDownCard=null;
+let galleryVisible=false,galleryHover=false,galleryDragging=false,galleryPointerId=null,galleryStartX=0,galleryStartPosition=0,galleryMoved=false,galleryAuto=true,galleryDownCard=null;
 let projectOpen=false,projectOverlay=null,projectClone=null,projectOrigin=null,projectOriginRect=null,projectOpenTimeline=null;
 const wrapOffset=(value,count)=>((value+count/2)%count+count)%count-count/2;
 const galleryRadius=()=>Math.min(390,Math.max(210,innerWidth*.36));
@@ -1396,7 +1325,7 @@ const renderGallery=()=>{
 };
 const snapGallery=()=>{gsap.killTweensOf(galleryState);gsap.to(galleryState,{position:Math.round(galleryState.position),duration:.88,ease:'elastic.out(1,.72)',onUpdate:renderGallery});};
 const pauseAuto=()=>{galleryAuto=false;};
-const resumeAuto=()=>{galleryAuto=false;};
+const resumeAuto=()=>{gsap.delayedCall(2.6,()=>{if(!galleryHover&&!galleryDragging&&!projectOpen)galleryAuto=true;});};
 const galleryTick=(time,delta)=>{
  if(still||!galleryVisible||galleryHover||galleryDragging||projectOpen||!galleryAuto)return;
  galleryState.position+=Math.min(40,delta||16)/1000*.115;renderGallery();
@@ -1560,6 +1489,7 @@ if(window.gsap&&window.ScrollTrigger&&!still){
  gsap.from('.creator-card',{y:70,rotateX:9,autoAlpha:0,stagger:.13,duration:1.05,ease:'power3.out',scrollTrigger:{trigger:'.creator-grid',start:'top 82%'}});
  gsap.from('.creator-mark',{scale:.72,autoAlpha:0,stagger:.12,duration:1.1,ease:'power4.out',scrollTrigger:{trigger:'.creator-grid',start:'top 78%'}});
  gsap.from('.work-head',{y:58,autoAlpha:0,filter:'blur(12px)',duration:1,ease:'power3.out',scrollTrigger:{trigger:'.work-head',start:'top 82%'}});
+ gsap.from('#track .card',{y:70,rotateY:8,autoAlpha:0,stagger:.12,duration:1.05,ease:'power3.out',scrollTrigger:{trigger:'#gal',start:'top 78%'}});
  gsap.from('.section-heading > *',{y:48,autoAlpha:0,filter:'blur(10px)',stagger:.1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#services',start:'top 75%'}});
  gsap.from('.bento > *',{y:56,rotateX:5,autoAlpha:0,stagger:.09,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.bento',start:'top 78%'}});
  gsap.from('#process > *',{y:44,autoAlpha:0,filter:'blur(9px)',stagger:.1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#process',start:'top 78%'}});
