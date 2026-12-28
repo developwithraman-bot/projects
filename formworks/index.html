@@ -1293,7 +1293,6 @@ footer a{color:rgba(242,241,238,.65)}
 <style>
 .story-stage.has-webgl .story-panel{visibility:hidden;opacity:0;pointer-events:none}
 #story-canvas{contain:strict;transform:translateZ(0)}
-@media(prefers-reduced-motion:reduce){.story-stage.has-webgl .story-panel{visibility:visible;opacity:1}}
 </style>
 </head>
 <body>
@@ -1625,7 +1624,7 @@ const renderStoryFrame=(dt=1/60)=>{
  storyCamera.position.set(cameraPosition[0]+pointerX*(mobile?.1:.38)+orbitX+direction*momentum*.1,cameraPosition[1]-pointerY*(mobile?.07:.2)+orbitY-direction*momentum*.04,cameraPosition[2]-momentum*.24);
  storyCamera.lookAt(cameraTarget[0]+pointerX*(mobile?.06:.16),cameraTarget[1]+pointerY*(mobile?.05:.1),cameraTarget[2]);
  if(storyTypeMesh){
-  storyTypeReveal+=(1-storyTypeReveal)*(1-Math.exp(-dt*8.2));
+  storyTypeReveal=still?1:storyTypeReveal+(1-storyTypeReveal)*(1-Math.exp(-dt*8.2));
   storyTypeMesh.material.opacity=Math.min(1,storyTypeReveal);
   storyTypeMesh.position.x=(mobile?0:-1.25)+pointerX*(mobile?.012:.035)+Math.sin(c*Math.PI)* (mobile?0:.04);
   storyTypeMesh.position.y=(mobile?.02:.14)+pointerY*.018+Math.sin(c*Math.PI*.9)*.018;
