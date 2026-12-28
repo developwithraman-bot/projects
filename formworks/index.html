@@ -516,7 +516,7 @@ const galleryTick=(time,delta)=>{
 };
 const openProject=(card,index)=>{
  if(projectOpen)return;
- projectOpen=true;pauseAuto();projectOrigin=card;projectOriginRect=card.getBoundingClientRect();
+ projectOpen=true;pauseAuto();gsap.killTweensOf(galleryState);projectOrigin=card;projectOriginRect=card.getBoundingClientRect();
  const art=card.querySelector('.art'),artRect=art.getBoundingClientRect(),color=getComputedStyle(art).getPropertyValue('--c').trim()||'#202a34',data=projectData[index],rect=projectOriginRect;
  projectOverlay=document.createElement('div');projectOverlay.id='project-overlay';
  projectClone=card.cloneNode(true);projectClone.classList.add('project-expanded');
@@ -540,7 +540,7 @@ const openProject=(card,index)=>{
 };
 const closeProject=()=>{
  if(!projectOpen||!projectClone||!projectOrigin||!projectOriginRect)return;
- const card=projectOrigin,clone=projectClone,overlay=projectOverlay,rect=card.getBoundingClientRect(),art=clone.querySelector('.art'),detail=clone.querySelector('.project-expansion'),artHeight=projectOrigin.querySelector('.art').getBoundingClientRect().height;
+ const card=projectOrigin,clone=projectClone,overlay=projectOverlay,rect=projectOriginRect,art=clone.querySelector('.art'),detail=clone.querySelector('.project-expansion'),artHeight=projectOrigin.querySelector('.art').getBoundingClientRect().height;
  projectOpenTimeline?.kill();
  gsap.timeline({defaults:{ease:'expo.inOut'},onComplete:()=>{
   card.style.visibility='';overlay.remove();document.body.classList.remove('project-is-open');
@@ -580,7 +580,7 @@ const finishGalleryDrag=event=>{
  galleryDragging=false;galleryPointerId=null;gallery.classList.remove('is-dragging');
  if(galleryMoved)gsap.delayedCall(.12,()=>{galleryMoved=false;});
  const tapCard=!galleryMoved?galleryDownCard:null;galleryDownCard=null;
- snapGallery();if(tapCard)openProject(tapCard,Number(tapCard.dataset.project));resumeAuto();
+ if(tapCard){gsap.killTweensOf(galleryState);openProject(tapCard,Number(tapCard.dataset.project));}else{snapGallery();}resumeAuto();
 };
 gallery.addEventListener('pointerup',finishGalleryDrag);
 gallery.addEventListener('pointercancel',finishGalleryDrag);
