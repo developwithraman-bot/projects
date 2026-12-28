@@ -193,6 +193,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(max-width:650px){.hero{padding:125px 22px 66px;min-height:auto}.hero h1{font-size:clamp(66px,16vw,106px)}.hero-intro{font-size:12px;max-width:320px}.hero-stage{height:46vh;min-height:330px;max-height:460px;margin:0 -8px}.scene-annotation{font-size:6px;letter-spacing:.12em}.work-head{align-items:start;gap:22px;flex-direction:column}.work-head h2{font-size:clamp(52px,14vw,80px)}.carousel-viewport{padding:26px 7vw 38px}.project-card{flex-basis:86vw;width:86vw;height:clamp(440px,70svh,600px)}.project-overlay{padding:20px}.project-top{gap:10px}.project-type{max-width:44%;text-align:right}.project-bottom{grid-template-columns:1fr;gap:18px}.project-title{font-size:clamp(50px,13vw,76px)}.project-description{font-size:10px;max-width:290px}.project-action{justify-self:start}.carousel-footer{grid-template-columns:1fr auto;gap:16px}.carousel-hint{grid-column:1;grid-row:2}.carousel-controls{grid-column:2;grid-row:1 / span 2}.cap-row{grid-template-columns:34px 1fr;gap:10px 14px}.cap-title{font-size:30px}.cap-desc{grid-column:2;grid-row:2}.step,.step:not(:first-child){grid-template-columns:34px 1fr;gap:6px 14px;padding:20px 0}.step p{grid-column:2}.founder-grid{grid-template-columns:1fr}.founder,.founder+.founder{min-height:170px;padding:24px 0;border-left:0}.founder+.founder{border-top:1px solid rgba(241,240,235,.2)}.contact h2{font-size:clamp(54px,14vw,82px)}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.project-card,.project-visual img{transition:none!important}.carousel-viewport{scroll-behavior:auto}}
 
+
+/* Final refinements: remove fallback ornament during successful WebGL rendering. */
+.hero h1{max-width:11ch;font-size:clamp(62px,8.1vw,122px)}
+.scene-fallback{opacity:0;transition:opacity .4s ease}
+.hero-stage.scene-fallback-active .scene-fallback{opacity:1}
+@media(max-width:650px){.hero h1{font-size:clamp(64px,15vw,100px);max-width:11ch}}
 </style>
 </head>
 <body>
@@ -207,9 +213,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <main class="site-shell" id="top">
 <section class="hero" aria-labelledby="hero-title">
 <div class="hero-copy">
-<div class="hero-kicker eyebrow">INDEPENDENT CREATIVE TECHNOLOGY STUDIO</div>
-<h1 id="hero-title">Ideas,<br><span>engineered.</span></h1>
-<p class="hero-intro">We bring design, motion and engineering together to build digital experiences, software and intelligent systems.</p>
+<div class="hero-kicker eyebrow">RAMAN & ARYAMAN / INDEPENDENT STUDIO</div>
+<h1 id="hero-title">Creative<br><span>technology.</span></h1>
+<p class="hero-intro">We design and build digital experiences, software and intelligent systems—bringing visual direction and engineering into one practice.</p>
 <div class="hero-actions"><a class="button-primary" href="#work">Explore the work <span>↘</span></a><a class="text-link" href="#capabilities">Capabilities</a></div>
 </div>
 <div class="hero-stage" id="hero-stage" aria-label="Interactive three-dimensional study of interlocking architectural forms">
@@ -240,7 +246,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 </article>
 <article class="project-card">
 <div class="project-visual kohra"><img src="https://kohra.ramans.workers.dev/og.jpg" alt="Kohra Darjeeling tea concept brand preview" loading="lazy"></div>
-<div class="project-overlay"><div class="project-top"><span class="project-number">03 / KOHRA</span><span class="project-type">Commerce concept</span></div><div class="project-bottom"><div><h3 class="project-title">KOHRA</h3><p class="project-description">A Darjeeling tea concept store with a garden-to-cup story and an editorial shopping journey.</p></div><a class="project-action" href="https://kohra.ramans.workers.dev" target="_blank" rel="noopener noreferrer">Explore project <span>↗</span></a></div></div>
+<div class="project-overlay"><div class="project-top"><span class="project-number">03 / KOHRA</span><span class="project-type">Commerce concept</span></div><div class="project-bottom"><div><h3 class="project-title">KOHRA</h3><p class="project-description">A Darjeeling tea concept store shaped around origin, craft and a garden-to-cup story.</p></div><a class="project-action" href="https://kohra.ramans.workers.dev" target="_blank" rel="noopener noreferrer">Explore project <span>↗</span></a></div></div>
 </article>
 <article class="project-card">
 <div class="project-visual aurelle"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&amp;fit=crop&amp;w=1800&amp;q=85" alt="Aurelle editorial fashion portrait" loading="lazy"></div>
@@ -248,7 +254,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 </article>
 <article class="project-card">
 <div class="project-visual obscura"><div class="project-plate obscura-plate"><span>IMAGE ARCHIVE</span><strong>OBSCURA</strong><small>Preview and live destination pending verification</small></div></div>
-<div class="project-overlay"><div class="project-top"><span class="project-number">05 / OBSCURA</span><span class="project-type">Experimental visual study</span></div><div class="project-bottom"><div><h3 class="project-title">OBSCURA</h3><p class="project-description">A monochromatic visual study in sculptural composition, image sequencing and depth. Destination pending verification.</p><div class="project-status">Archive / destination pending verification</div></div><span class="project-action is-disabled" aria-disabled="true">Link pending <span>—</span></span></div></div>
+<div class="project-overlay"><div class="project-top"><span class="project-number">05 / OBSCURA</span><span class="project-type">Experimental visual study</span></div><div class="project-bottom"><div><h3 class="project-title">OBSCURA</h3><p class="project-description">A monochromatic visual study in composition, image sequencing and depth. Destination pending verification.</p><div class="project-status">Archive / destination pending verification</div></div><span class="project-action is-disabled" aria-disabled="true">Link pending <span>—</span></span></div></div>
 </article>
 <article class="project-card">
 <div class="project-visual kyo"><img src="https://raw.githubusercontent.com/developwithraman-bot/projects/main/kyo/Dreamy%20Goldfish%20Over%20Her%20Shoulder.png" alt="Kyo portrait with a goldfish over the subject's shoulder" loading="lazy"></div>
@@ -267,7 +273,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 </div>
 </section>
 <section class="approach" id="approach">
-<div class="approach-head"><div><div class="section-label">04 / Approach</div><h2>From brief<br>to build.</h2></div><p>A clear process. Direct collaboration. No unnecessary hand-offs.</p></div>
+<div class="approach-head"><div><div class="section-label">04 / Approach</div><h2>From brief<br>to build.</h2></div><p>Strategy, design and engineering stay connected from first sketch to launch.</p></div>
 <div class="steps">
 <div class="step"><span class="step-num">01</span><div><h3>Discover</h3><p>Understand the business, the people and the opportunity.</p></div></div>
 <div class="step"><span class="step-num">02</span><div><h3>Define</h3><p>Establish the strategy, scope and technical architecture.</p></div></div>
@@ -310,7 +316,7 @@ import { ScrollTrigger } from "https://cdn.jsdelivr.net/npm/gsap@3.14.2/ScrollTr
 gsap.registerPlugin(ScrollTrigger);
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const coarse=matchMedia("(pointer: coarse)").matches;
-const lenis=reduced?null:new Lenis({lerp:coarse ? .36 : .12,smoothWheel:true,syncTouch:false,touchInertiaExponent:1.7,anchors:true,autoRaf:false,stopInertiaOnNavigate:true,wheelMultiplier:1});
+const lenis=reduced?null:new Lenis({lerp:coarse ? .36 : .28,smoothWheel:true,syncTouch:false,touchInertiaExponent:1.7,anchors:true,autoRaf:false,stopInertiaOnNavigate:true,wheelMultiplier:1});
 if(lenis){lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
 const menu=document.querySelector(".menu-toggle"),nav=document.querySelector(".nav");
 if(menu&&nav){menu.addEventListener("click",()=>{const open=nav.classList.toggle("is-open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"CLOSE −":"MENU +";});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("is-open");menu.setAttribute("aria-expanded","false");menu.textContent="MENU +";}));}
@@ -364,7 +370,7 @@ if(viewport&&cards.length){
  window.addEventListener("resize",metrics);metrics();
 }
 const form=document.getElementById("enquiry-form"),message=document.getElementById("form-message");
-if(form)form.addEventListener("submit",e=>{e.preventDefault();if(!form.reportValidity())return;if(message)message.textContent="Your details are valid, but enquiry delivery is not configured yet. Contact the studio directly to send this brief.";});
+if(form)form.addEventListener("submit",e=>{e.preventDefault();if(!form.reportValidity())return;if(message)message.textContent="Your details are valid, but enquiry delivery is not configured yet. Contact the studio directly to send your brief.";});
 </script>
 </body>
 </html>
