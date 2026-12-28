@@ -846,6 +846,68 @@ footer a{color:rgba(242,241,238,.65)}
 }
 @media(max-width:390px){.story-panel h1{font-size:clamp(3.15rem,14vw,4rem)}.story-index{right:10px;gap:2px}.story-index button{width:22px;height:24px}.story-index button.is-active{width:29px}.story-readout{left:18px}}
 @media(prefers-reduced-motion:reduce){.story-char,.story-stage,.nav-mobile,.nav-links a:after,.creator-card-reveal{transition:none!important}.story-char{opacity:1!important;transform:none!important;filter:none!important}body:after{display:none}}
+
+/* FORM CORE — portal hero + colour-led chapter system */
+.story-stage{--portal-c:0;--portal-approach:0;overflow:hidden;background:#101923;color:#f5f0e8;transition:background-color .7s,color .7s}
+.story-stage[data-palette="signal"]{background:#101923;color:#f4eee4}
+.story-stage[data-palette="material"]{background:#e8e0d3;color:#1c292b}
+.story-stage[data-palette="design"]{background:#142c3a;color:#edf2ed}
+.story-stage[data-palette="engine"]{background:#dce4df;color:#182b2a}
+.story-stage[data-palette="experience"]{background:#302334;color:#f2e9e5}
+.story-stage[data-palette="form"]{background:#e8d7c2;color:#202a2b}
+.story-stage[data-tone="light"] .story-meta{color:rgba(24,37,39,.55)}
+.story-stage[data-tone="light"] .story-panel p{color:rgba(24,37,39,.68)}
+.story-stage[data-tone="light"] .story-kicker,.story-stage[data-tone="light"] .story-readout,.story-stage[data-tone="light"] .story-object-label,.story-stage[data-tone="light"] .story-scroll-hint{color:rgba(24,37,39,.56)}
+.story-stage[data-tone="light"] .story-index{background:rgba(255,255,255,.26);border-color:rgba(24,37,39,.18)}
+.story-stage[data-tone="light"] .story-index button{color:rgba(24,37,39,.58)}
+.story-stage[data-tone="light"] .story-index button.is-active{background:#203d43;color:#f5eee4}
+.story-portal{position:absolute;z-index:1;left:70%;top:48%;width:clamp(300px,42vw,590px);aspect-ratio:1;transform:translate3d(-50%,-50%,0) perspective(1100px) rotateX(8deg) rotateY(-12deg);transform-style:preserve-3d;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 35px 75px rgba(0,0,0,.18))}
+.portal-aura{position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(circle,rgba(93,169,193,.26),rgba(198,122,95,.12) 38%,transparent 70%);filter:blur(28px);transform:translateZ(-80px)}
+.portal-ring{position:absolute;display:block;border-radius:50%;transform-style:preserve-3d}
+.portal-ring--outer{inset:0;border:clamp(5px,.8vw,10px) solid transparent;background:linear-gradient(135deg,#d7c5a5,#7aaec0 30%,#d08a6c 66%,#526c83) border-box;mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);box-shadow:0 0 18px rgba(119,187,208,.28),0 0 80px rgba(185,119,95,.17),inset 0 0 28px rgba(255,255,255,.3);transform:translateZ(42px) rotateZ(-9deg)}
+.portal-ring--mid{inset:7%;border:2px solid rgba(218,228,218,.7);box-shadow:0 0 30px rgba(105,178,201,.42),inset 0 0 24px rgba(202,141,111,.16);transform:translateZ(15px) rotateZ(14deg)}
+.portal-ring--inner{inset:14%;border:1px solid rgba(202,221,222,.52);box-shadow:inset 0 0 36px rgba(105,178,201,.2),0 0 26px rgba(105,178,201,.2);transform:translateZ(-8px) rotateZ(-18deg)}
+.portal-aperture{position:absolute;inset:19%;border-radius:50%;transform:translateZ(-35px);background:radial-gradient(circle at 50% 45%,rgba(205,155,123,.52),rgba(44,88,111,.8) 43%,rgba(10,20,31,.98) 76%);box-shadow:inset 0 0 70px rgba(0,0,0,.6),0 0 75px rgba(88,159,190,.25);overflow:hidden}
+.portal-aperture span{position:absolute;inset:-25%;border-radius:50%;border:1px solid rgba(225,212,190,.42);transform:rotateX(67deg) scaleY(.62);box-shadow:0 0 40px rgba(104,173,196,.25)}
+.portal-core{position:absolute;inset:35%;border-radius:50%;background:radial-gradient(circle,#f0c59c 0,rgba(191,125,101,.38) 32%,transparent 72%);filter:blur(13px);transform:translateZ(-10px)}
+.portal-tunnel{position:absolute;inset:0;transform-style:preserve-3d}
+.portal-tunnel i{position:absolute;left:50%;top:50%;width:74%;aspect-ratio:1;border:1px solid rgba(153,202,211,.3);border-radius:50%;transform:translate(-50%,-50%) translateZ(calc(-70px - var(--portal-c)*110px)) scale(calc(.9 - var(--portal-c)*.12));box-shadow:0 0 24px rgba(111,176,199,.12)}
+.portal-tunnel i:nth-child(2){width:58%;transform:translate(-50%,-50%) translateZ(-170px) scale(.78)}
+.portal-tunnel i:nth-child(3){width:42%;transform:translate(-50%,-50%) translateZ(-260px) scale(.64)}
+.portal-tunnel i:nth-child(4){width:26%;transform:translate(-50%,-50%) translateZ(-350px) scale(.5)}
+.story-stage[data-tone="light"] .portal-ring--mid{border-color:rgba(31,65,72,.65)}
+.story-stage[data-tone="light"] .portal-ring--inner{border-color:rgba(31,65,72,.5)}
+.story-panel{z-index:3;max-width:min(48vw,650px)}
+.story-object-label,.story-readout,.story-index,.story-scroll-hint{z-index:4}
+.story-object-label{color:rgba(238,230,215,.48)}
+.story-index{border:1px solid rgba(230,226,214,.2);background:rgba(255,255,255,.055);backdrop-filter:blur(18px);border-radius:999px;padding:7px}
+.story-index button{border-radius:999px}
+.story-index button.is-active{background:#c77d61;color:#fff}
+.story-progress-track i{background:linear-gradient(90deg,#c77d61,#d8b879,#79b7c5)}
+.story-stage[data-tone="light"] .story-progress-track i{background:linear-gradient(90deg,#a85e49,#547d82,#b28b55)}
+#work{position:relative;z-index:4;margin-top:0;border-radius:30px 30px 0 0;overflow:hidden;background:#e9e3d9!important;color:#20292b!important;box-shadow:0 -28px 90px rgba(0,0,0,.12)}
+#work:before{content:"";position:absolute;z-index:0;left:0;right:0;top:0;height:clamp(100px,18vh,210px);pointer-events:none;background:linear-gradient(180deg,rgba(197,125,95,.13),transparent)}
+#work .work-head,#work #gal,#work .gallery-rail{position:relative;z-index:1}
+#work .work-period{color:#b16d55}
+#work .work-kicker{color:#8d796b}
+#work .art{border-radius:22px}
+#track .card .art:after{background:rgba(255,239,218,.84)}
+#track .card:nth-child(2) .art:after{background:rgba(188,216,211,.8)}
+#track .card:nth-child(3) .art:after{background:rgba(222,185,200,.82)}
+#track .card:nth-child(4) .art:after{background:rgba(236,211,151,.84)}
+#track .card:nth-child(5) .art:after{background:rgba(177,196,230,.84)}
+@media(max-width:760px){
+ .story-portal{left:50%;top:40%;width:clamp(235px,67vw,340px);opacity:.88}
+ .story-panel{left:24px;right:24px;top:12%;max-width:none}
+ .story-panel h1{max-width:10ch}
+ #work{border-radius:22px 22px 0 0}
+}
+@media(max-width:430px){
+ .story-portal{top:47%;width:clamp(220px,64vw,285px)}
+ .story-panel{top:10%}
+}
+@media(prefers-reduced-motion:reduce){.story-portal{filter:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -859,8 +921,11 @@ footer a{color:rgba(242,241,238,.65)}
 </nav>
 <section class="story" id="top" aria-label="Formworks six-part studio story">
  <div class="story-stage" id="story-stage" data-tone="dark">
-  <canvas id="story-canvas" aria-hidden="true"></canvas>
-  <div class="story-cube-fallback" id="story-cube-fallback" aria-hidden="true"></div>
+  <div class="story-portal" id="story-portal" aria-hidden="true">
+   <div class="portal-aura"></div><div class="portal-tunnel"><i></i><i></i><i></i><i></i></div>
+   <div class="portal-ring portal-ring--outer"></div><div class="portal-ring portal-ring--mid"></div><div class="portal-ring portal-ring--inner"></div>
+   <div class="portal-aperture"><span></span></div><div class="portal-core"></div>
+  </div>
   <div class="story-meta"><span>FORMWORKS / DIGITAL STUDIO</span><span>EST. 2026 <i>—</i> INDEPENDENT BY DESIGN</span></div>
   <div class="story-panel" aria-live="polite">
    <span class="story-kicker" id="story-kicker">01 / THE SIGNAL</span>
@@ -947,25 +1012,25 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
  addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
 })();
 const projectData=[
- ['Saffron Table','Restaurant','Dinner, booked in two taps','#202020','50%','A warmer digital front door for a neighbourhood dining room. The concept pairs tactile food-led colour with clear reservations and a quietly confident editorial rhythm.'],
- ['Northline','Architecture','Quiet houses, full of light','#3b3b3b','50% 50% 0 0','An architectural portfolio built around natural light, material detail and unhurried browsing. The layout gives each space room to breathe.'],
- ['Mira Atelier','Fashion store','Made slowly, worn for years','#5a5a5a','0','A considered storefront for an independent label. Large image moments, restrained typography and a slower product-discovery experience shape the direction.'],
- ['Ledgerly','Finance','Books that stay balanced','#777777','30%','A finance product concept that turns dense information into a calm, readable workspace. Clear hierarchy makes the complex feel approachable.'],
- ['Orbit Labs','Product launch','Small satellites, clear signal','#111111','50% 0','A launch experience for a technology brand. Precision-led typography and a focused product story put the idea ahead of the interface.']
+ ['Saffron Table','Restaurant','Dinner, booked in two taps','#9b604a','50%','A warmer digital front door for a neighbourhood dining room. The concept pairs tactile food-led colour with clear reservations and a quietly confident editorial rhythm.'],
+ ['Northline','Architecture','Quiet houses, full of light','#536f77','50% 50% 0 0','An architectural portfolio built around natural light, material detail and unhurried browsing. The layout gives each space room to breathe.'],
+ ['Mira Atelier','Fashion store','Made slowly, worn for years','#8d6476','0','A considered storefront for an independent label. Large image moments, restrained typography and a slower product-discovery experience shape the direction.'],
+ ['Ledgerly','Finance','Books that stay balanced','#a58a4f','30%','A finance product concept that turns dense information into a calm, readable workspace. Clear hierarchy makes the complex feel approachable.'],
+ ['Orbit Labs','Product launch','Small satellites, clear signal','#435f9a','50% 0','A launch experience for a technology brand. Precision-led typography and a focused product story put the idea ahead of the interface.']
 ];
 $('track').innerHTML=projectData.map((p,i)=>'<article class="card" tabindex="0" role="button" aria-label="Open '+p[0]+' concept" data-project="'+i+'"><div class="art" style="--c:'+p[3]+';--r:'+p[4]+'"><small>'+p[0]+'</small><strong>'+p[2]+'</strong></div><h3>'+p[0]+'</h3><p class="m">'+p[1]+' concept</p></article>').join('');
 /* PHASE 2 — one reversible scroll-progress driver and a plain cube */
-const storyRoot=$('top'),storyStage=$('story-stage'),storyCanvas=$('story-canvas');
+const storyRoot=$('top'),storyStage=$('story-stage'),storyPortal=$('story-portal');
 const storyProgress=$('story-progress'),storyProgressFill=$('story-progress-fill');
 const storyKicker=$('story-kicker'),storyTitle=$('story-title'),storyCopy=$('story-copy');
-const storyFallback=$('story-cube-fallback');
+
 const storyContent=[
- {kicker:'01 / THE SIGNAL',title:'IDEAS / BEGIN.',copy:'A point of view is the starting point.',tone:'dark'},
- {kicker:'02 / THE RAW MATERIAL',title:'FIND THE / MATERIAL.',copy:'Possibility becomes something tangible.',tone:'light'},
- {kicker:'03 / THE DESIGN',title:'GIVE IT / DIRECTION.',copy:'Structure turns a thought into an experience.',tone:'dark'},
- {kicker:'04 / THE ENGINEERING',title:'MAKE IT / WORK.',copy:'The details are designed to work together.',tone:'light'},
- {kicker:'05 / THE EXPERIENCE',title:'MAKE IT / FELT.',copy:'The best interactions leave a clear impression.',tone:'dark'},
- {kicker:'06 / THE FORM',title:'GIVE IT / FORM.',copy:'A considered idea, made real.',tone:'light'}
+ {kicker:'01 / THE SIGNAL',title:'IDEAS / BEGIN.',copy:'A point of view is the starting point.',tone:'dark',palette:'signal'},
+ {kicker:'02 / THE RAW MATERIAL',title:'FIND THE / MATERIAL.',copy:'Possibility becomes something tangible.',tone:'light',palette:'material'},
+ {kicker:'03 / THE DESIGN',title:'GIVE IT / DIRECTION.',copy:'Structure turns a thought into an experience.',tone:'dark',palette:'design'},
+ {kicker:'04 / THE ENGINEERING',title:'MAKE IT / WORK.',copy:'The details are designed to work together.',tone:'light',palette:'engine'},
+ {kicker:'05 / THE EXPERIENCE',title:'MAKE IT / FELT.',copy:'The best interactions leave a clear impression.',tone:'dark',palette:'experience'},
+ {kicker:'06 / THE FORM',title:'GIVE IT / FORM.',copy:'A considered idea, made real.',tone:'light',palette:'form'}
 ];
 const storyNavButtons=[...document.querySelectorAll('[data-story-to]')];
 const storyChapters=[...document.querySelectorAll('.story-chapter')];
@@ -994,23 +1059,21 @@ const updateStoryChapter=()=>{
  storyKicker.textContent=chapter.kicker;setStoryTitle(chapter.title);storyCopy.textContent=chapter.copy;
  storyNavButtons.forEach((button,index)=>{const active=index===next;button.classList.toggle('is-active',active);if(active)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');});
  storyStage.dataset.tone=chapter.tone;
- if(storyCube)storyCube.material.color.setHex(chapter.tone==='light'?0x262626:0xe1e1df);
- if(storyCube)storyCube.material.roughness=chapter.tone==='light' ? 0.42 : 0.3;
+ storyStage.dataset.palette=chapter.palette;
 };
 const renderStoryFrame=()=>{
  storyProgress.textContent='c '+c.toFixed(3);
  storyProgressFill.style.transform='scaleX('+c.toFixed(5)+')';
  updateStoryChapter();
- if(storyCube&&storyCamera){
+ if(storyPortal){
   const mobile=matchMedia('(max-width:760px)').matches;
-  storyCube.rotation.x=-.22+c*.72;
-  storyCube.rotation.y=.34+c*1.32;
-  storyCube.rotation.z=-.08+c*.34;
-  storyCube.position.set(mobile?0:2.28,mobile?-1.02:0,0);
-  storyCamera.position.set(mobile ? 0 : .34+c*.2,mobile ? .08 : .1+c*.06,mobile ? 8.9-c*.32 : 8.2-c*.48);
-  storyCamera.lookAt(mobile ? 0 : .92,mobile ? -.62 : 0,0);
+  const approach=Math.max(0,Math.min(1,(c-.72)/.28));
+  const scale=.82+c*.22+approach*.36;
+  storyPortal.style.setProperty('--portal-c',c.toFixed(4));
+  storyPortal.style.setProperty('--portal-approach',approach.toFixed(4));
+  storyPortal.style.transform='translate3d('+(mobile?'-50%,-50%,0':'-50%,-50%,0')+') perspective(1100px) rotateX('+(8-c*7)+'deg) rotateY('+(mobile?0: -12+c*24)+'deg) rotateZ('+(-7+c*18)+'deg) scale('+scale+')';
+  storyPortal.style.opacity=String(Math.max(.38,1-approach*.38));
  }
- if(storyRenderer&&storyScene&&storyCamera)storyRenderer.render(storyScene,storyCamera);
 };
 const drawStory=(now)=>{
  storyFrame=0;
@@ -1043,33 +1106,8 @@ const resizeStory=()=>{
  storyCamera.aspect=width/height;storyCamera.updateProjectionMatrix();
  scheduleStoryFrame();
 };
-if(window.THREE&&storyCanvas){
- try{
-  const T=THREE,mobile=matchMedia('(max-width:760px)').matches;
-  storyRenderer=new T.WebGLRenderer({canvas:storyCanvas,alpha:true,antialias:!mobile,powerPreference:'low-power',stencil:false,depth:true});
-  storyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1:1.25));
-  storyRenderer.setSize(Math.max(1,storyStage.clientWidth),Math.max(1,storyStage.clientHeight),false);
-  storyRenderer.setClearColor(0x000000,0);
-  storyScene=new T.Scene();
-  storyCamera=new T.PerspectiveCamera(38,Math.max(.1,storyStage.clientWidth/Math.max(1,storyStage.clientHeight)),.1,60);
-  storyCamera.position.set(mobile ? 0 : .34,mobile ? .08 : .1,8.2);
-  storyCamera.lookAt(mobile ? 0 : .92,mobile ? -.62 : 0,0);
-  storyScene.add(new T.AmbientLight(0xffffff,.72));
-  const storyKey=new T.DirectionalLight(0xffffff,2.15);storyKey.position.set(-3,4,5);storyScene.add(storyKey);
-  const storyFill=new T.DirectionalLight(0x999999,.8);storyFill.position.set(4,-2,-3);storyScene.add(storyFill);
-  const storyMaterial=new T.MeshStandardMaterial({color:0xe1e1df,metalness:.28,roughness:.3});
-  storyCube=new T.Mesh(new T.BoxGeometry(1.82,1.82,1.82),storyMaterial);
-  storyCube.position.set(mobile ? 0 : 1.62,mobile ? -1.08 : 0,0);storyScene.add(storyCube);
-  storyStage.classList.add('has-webgl');
-  if(storyFallback)storyFallback.style.display='none';
- }catch(error){
-  console.warn('Formworks story blockout using CSS fallback.',error);
-  document.documentElement.classList.add('story-no-webgl');
- }
-}else{
- document.documentElement.classList.add('story-no-webgl');
-}
-if(storyCanvas)storyCanvas.addEventListener('webglcontextlost',event=>{event.preventDefault();document.documentElement.classList.add('story-no-webgl');storyStage.classList.remove('has-webgl');if(storyFallback)storyFallback.style.display='block';},{passive:false});
+/* Portal hero is CSS-driven for deterministic rendering on desktop and mobile. */
+storyStage.classList.add('portal-ready');
 if('IntersectionObserver'in window){
  const storyObserver=new IntersectionObserver(entries=>{
   storyInView=!!entries[0]?.isIntersecting;
