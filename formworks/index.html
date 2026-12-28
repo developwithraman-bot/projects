@@ -1377,7 +1377,10 @@ footer a{color:rgba(242,241,238,.65)}
 
 <footer><span>Formworks<span class="brand-period">.</span></span><span>Independent digital studio / 2026</span><a href="#top">Back to top ↑</a></footer>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liq"><feTurbulence type="fractalNoise" baseFrequency=".006 .02" result="n"/><feDisplacementMap id="disp" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
-<scrip
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
 const $=id=>document.getElementById(id);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* Responsive topbar menu */
@@ -1950,13 +1953,6 @@ if(window.gsap&&window.ScrollTrigger){
     const nx=(e.clientX-(bounds.left+bounds.width/2))/Math.max(1,bounds.width/2);
     const ny=(e.clientY-(bounds.top+bounds.height/2))/Math.max(1,bounds.height/2);
     el.style.setProperty('--mag-x',(nx*8).toFixed(2)+'px');el.style.setProperty('--mag-y',(ny*6).toFixed(2)+'px');el.classList.add('magnetic-active');
-   });
-   el.addEventListener('pointerleave',()=>{el.style.setProperty('--mag-x','0px');el.style.setProperty('--mag-y','0px');el.classList.remove('magnetic-active');});
-  });
- }
-})();
-
-tyle.setProperty('--mag-y',(ny*6).toFixed(2)+'px');el.classList.add('magnetic-active');
    });
    el.addEventListener('pointerleave',()=>{el.style.setProperty('--mag-x','0px');el.style.setProperty('--mag-y','0px');el.classList.remove('magnetic-active');});
   });
