@@ -741,6 +741,7 @@ const createCreatorScene=()=>{
    creatorCamera.lookAt(0,0,0);creatorScene.fog.density=.035-creatorRig.depth*.004;
    creatorRenderer.render(creatorScene,creatorCamera);creatorRaf=requestAnimationFrame(render);
   };
+  if(still){resize();creatorRenderer.render(creatorScene,creatorCamera);return;}
   const start=()=>{if(!creatorRaf&&!document.hidden){creatorOnScreen=true;creatorLast=0;creatorRaf=requestAnimationFrame(render);}};
   const stop=()=>{creatorOnScreen=false;if(creatorRaf){cancelAnimationFrame(creatorRaf);creatorRaf=0;}};
   if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{if(entries[0]?.isIntersecting)start();else stop();},{rootMargin:'15% 0px'});observer.observe(creatorStage);}else start();
@@ -760,10 +761,10 @@ if(window.gsap&&window.ScrollTrigger&&!still){
 }
 creatorCards.forEach((card,index)=>{
  const setActive=active=>{creatorRig.focus=active?index+1:0;creatorCards.forEach((item,i)=>item.classList.toggle('is-active',active&&i===index));};
- card.addEventListener('pointerenter',()=>setActive(true));card.addEventListener('pointerleave',()=>{if(document.activeElement!==card)setActive(false);});
+ card.addEventListener('pointerenter',()=>setActive(true));card.addEventListener('pointerleave',event=>{if(event.pointerType==='touch')return;if(document.activeElement!==card)setActive(false);});
  card.addEventListener('focus',()=>setActive(true));card.addEventListener('blur',()=>setActive(false));
  card.addEventListener('pointermove',event=>{if(event.pointerType==='touch')return;const r=card.getBoundingClientRect(),x=(event.clientX-r.left)/r.width,y=(event.clientY-r.top)/r.height;card.style.setProperty('--spot-x',(x*100).toFixed(1)+'%');card.style.setProperty('--spot-y',(y*100).toFixed(1)+'%');card.style.transform='perspective(1200px) rotateX('+((.5-y)*3.2).toFixed(2)+'deg) rotateY('+((x-.5)*4.2).toFixed(2)+'deg) translateZ(8px)';});
- card.addEventListener('pointerdown',event=>{if(event.pointerType==='touch'){const active=!card.classList.contains('is-active');creatorCards.forEach(x=>x.classList.remove('is-active'));card.classList.toggle('is-active',active);creatorRig.focus=active?index+1:0;}});
+ card.addEventListener('click',()=>{const active=!card.classList.contains('is-active');creatorCards.forEach(x=>x.classList.remove('is-active'));card.classList.toggle('is-active',active);creatorRig.focus=active?index+1:0;});
  card.addEventListener('pointerleave',()=>{card.style.transform='';});
  card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();const active=!card.classList.contains('is-active');creatorCards.forEach(x=>x.classList.remove('is-active'));card.classList.toggle('is-active',active);creatorRig.focus=active?index+1:0;}});
 });
