@@ -1290,6 +1290,11 @@ footer a{color:rgba(242,241,238,.65)}
 @media(max-width:390px){.story-panel h1{font-size:clamp(2.9rem,12.8vw,3.8rem)}}
 @media(prefers-reduced-motion:reduce){.story-scroll-hint span{animation:none!important}#site-nav,#site-nav .nav-links a,#site-nav .nav-cta,.gallery-controls button,.btn,#contact input,#contact textarea{transition:none!important}.story-word-inner{will-change:auto}}
 </style>
+<style>
+.story-stage.has-webgl .story-panel{visibility:hidden;opacity:0;pointer-events:none}
+#story-canvas{contain:strict;transform:translateZ(0)}
+@media(prefers-reduced-motion:reduce){.story-stage.has-webgl .story-panel{visibility:visible;opacity:1}}
+</style>
 </head>
 <body>
 <div class="site-cursor" id="site-cursor" aria-hidden="true"></div><div class="site-cursor-ring" id="site-cursor-ring" aria-hidden="true"></div>
@@ -1301,16 +1306,16 @@ footer a{color:rgba(242,241,238,.65)}
  <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-mobile"><i></i><i></i></button>
  <div class="nav-mobile" id="nav-mobile" aria-hidden="true"><a href="#work">Work <span>01</span></a><a href="#services">Practice <span>02</span></a><a href="#creators">Studio <span>03</span></a><a href="#process">Method <span>04</span></a><a href="#contact">Start a project <span>↗</span></a></div>
 </nav>
-<section class="story" id="top" aria-label="Formworks six-part studio story">
+<section class="story" id="top" aria-label="Formworks story: from first signal to forward momentum">
  <div class="story-stage" id="story-stage" data-tone="dark">
   <canvas id="story-canvas" aria-hidden="true"></canvas>
   <div class="story-meta"><span>FORMWORKS / DIGITAL STUDIO</span><span>EST. 2026 <i>—</i> INDEPENDENT BY DESIGN</span></div>
   <div class="story-panel" aria-live="polite">
-   <span class="story-kicker" id="story-kicker">01 / THE PURPOSE</span>
-   <h1 id="story-title">Make your business easier to choose.</h1>
-   <p id="story-copy">We design and build digital experiences that make your value clear—and give people a better way to act.</p>
+   <span class="story-kicker" id="story-kicker">01 / THE SIGNAL</span>
+   <h1 id="story-title">Every good idea starts with a signal.</h1>
+   <p id="story-copy">There is something worth sharing. The first challenge is helping the right people see why it matters.</p>
   </div>
-  <div class="story-object-label">01 — DEFINE THE REAL NEED</div>
+  <div class="story-object-label">01 — FIND WHAT’S WORTH SHARING</div>
   
   <div class="portal-progress" aria-label="Experience progress">
    <div class="portal-progress-rail" aria-hidden="true"><i id="portal-progress-fill"></i></div>
@@ -1321,12 +1326,12 @@ footer a{color:rgba(242,241,238,.65)}
   
  </div>
  <div class="story-chapters">
-  <article class="story-chapter story-chapter--dark" data-chapter="0" aria-label="Chapter 1: The Purpose"></article>
-  <article class="story-chapter story-chapter--light" data-chapter="1" aria-label="Chapter 2: The Strategy"></article>
-  <article class="story-chapter story-chapter--dark" data-chapter="2" aria-label="Chapter 3: The Identity"></article>
-  <article class="story-chapter story-chapter--light" data-chapter="3" aria-label="Chapter 4: The Experience"></article>
-  <article class="story-chapter story-chapter--dark" data-chapter="4" aria-label="Chapter 5: The Engineering"></article>
-  <article class="story-chapter story-chapter--light" data-chapter="5" aria-label="Chapter 6: The Outcome"></article>
+  <article class="story-chapter story-chapter--dark" data-chapter="0" aria-label="Chapter 1: The Signal"></article>
+  <article class="story-chapter story-chapter--light" data-chapter="1" aria-label="Chapter 2: The Clarity"></article>
+  <article class="story-chapter story-chapter--dark" data-chapter="2" aria-label="Chapter 3: The Form"></article>
+  <article class="story-chapter story-chapter--light" data-chapter="3" aria-label="Chapter 4: The Journey"></article>
+  <article class="story-chapter story-chapter--dark" data-chapter="4" aria-label="Chapter 5: The Build"></article>
+  <article class="story-chapter story-chapter--light" data-chapter="5" aria-label="Chapter 6: The Momentum"></article>
  </div>
 </section>
 <section id="work">
@@ -1373,8 +1378,7 @@ footer a{color:rgba(242,241,238,.65)}
 
 <footer><span>Formworks<span class="brand-period">.</span></span><span>Independent digital studio / 2026</span><a href="#top">Back to top ↑</a></footer>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liq"><feTurbulence type="fractalNoise" baseFrequency=".006 .02" result="n"/><feDisplacementMap id="disp" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script>
+<scrip
 const $=id=>document.getElementById(id);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* Responsive topbar menu */
@@ -1399,12 +1403,12 @@ const storyRoot=$('top'),storyStage=$('story-stage'),storyCanvas=$('story-canvas
 const storyProgress=$('story-progress'),portalProgressFill=$('portal-progress-fill'),portalProgressChapter=$('portal-progress-chapter'),storyTransitionWipe=$('story-transition-wipe'),storyPanel=$('story-stage').querySelector('.story-panel');
 const storyKicker=$('story-kicker'),storyTitle=$('story-title'),storyCopy=$('story-copy'),storyObjectLabel=document.querySelector('.story-object-label');
 const storyContent=[
- {kicker:'01 / THE PURPOSE',title:'Make your business easier to choose.',copy:'We design and build digital experiences that make your value clear—and give people a better way to act.',object:'01 — DEFINE THE REAL NEED',tone:'dark',palette:'signal',motion:'left'},
- {kicker:'02 / THE STRATEGY',title:'Start with what people need.',copy:'We align your audience, your offer and the action that matters before a visual direction takes shape.',object:'02 — FIND THE RIGHT DIRECTION',tone:'dark',palette:'material',motion:'right'},
- {kicker:'03 / THE IDENTITY',title:'Give your idea a recognisable form.',copy:'A considered visual language makes your brand feel distinct, consistent and worth remembering.',object:'03 — BUILD A CLEAR IDENTITY',tone:'dark',palette:'design',motion:'up'},
- {kicker:'04 / THE EXPERIENCE',title:'Make every step feel effortless.',copy:'Clear structure and purposeful interaction help people find what they need and move with confidence.',object:'04 — DESIGN THE JOURNEY',tone:'dark',palette:'engine',motion:'depth'},
- {kicker:'05 / THE ENGINEERING',title:'Build it to work everywhere.',copy:'We turn the design into a fast, responsive and accessible experience across screens.',object:'05 — MAKE IT WORK IN THE REAL WORLD',tone:'dark',palette:'experience',motion:'left'},
- {kicker:'06 / THE OUTCOME',title:'Launch something that earns its place.',copy:'A useful digital foundation for your next stage—with room to learn, improve and grow.',object:'06 — READY FOR WHAT COMES NEXT',tone:'dark',palette:'form',motion:'right'}
+ {kicker:'01 / THE SIGNAL',title:'Every good idea starts with a signal.',copy:'There is something worth sharing. The first challenge is helping the right people see why it matters.',object:'01 — FIND WHAT’S WORTH SHARING',tone:'dark',palette:'signal',motion:'left'},
+ {kicker:'02 / THE CLARITY',title:'Clarity gives it direction.',copy:'We uncover the real need, the people behind it, and the one change that would make the biggest difference.',object:'02 — TURN INSIGHT INTO DIRECTION',tone:'dark',palette:'material',motion:'right'},
+ {kicker:'03 / THE FORM',title:'A distinct identity makes it felt.',copy:'We shape a visual language that carries the character of the business—and stays recognisable wherever it appears.',object:'03 — GIVE THE IDEA A FORM',tone:'dark',palette:'design',motion:'up'},
+ {kicker:'04 / THE JOURNEY',title:'Then the journey starts to flow.',copy:'Every page, interaction and decision has a purpose: help people understand, trust, and take the next step.',object:'04 — MAKE THE NEXT STEP NATURAL',tone:'dark',palette:'engine',motion:'depth'},
+ {kicker:'05 / THE BUILD',title:'Every detail earns its place.',copy:'We engineer the experience to feel considered and work reliably across screens, devices, and real-world use.',object:'05 — BUILD FOR REAL USE',tone:'dark',palette:'experience',motion:'left'},
+ {kicker:'06 / THE MOMENTUM',title:'Now the business can move forward.',copy:'A clearer presence. A smoother experience. A digital foundation ready to evolve with what comes next.',object:'06 — READY FOR WHAT’S NEXT',tone:'dark',palette:'form',motion:'right'}
 ];
 let storyTransitionTimeline=null;
 const storyChapters=[...document.querySelectorAll('.story-chapter')];
@@ -1419,12 +1423,51 @@ const setStoryTitle=value=>{
   if(index<words.length-1)storyTitle.appendChild(document.createTextNode(' '));
  });
 };
+const drawStoryTypography=chapter=>{
+ if(!storyTypeContext||!storyTypeTexture)return;
+ const ctx=storyTypeContext,canvas=storyTypeCanvas,mobile=storyTypeMobile,W=canvas.width,H=canvas.height;
+ ctx.clearRect(0,0,W,H);
+ ctx.textBaseline='alphabetic';
+ const chapterNo=String(Math.max(0,storyContent.indexOf(chapter))+1).padStart(2,'0');
+ ctx.fillStyle='#d8b48c';
+ ctx.font=mobile?'500 34px "DM Mono",monospace':'500 24px "DM Mono",monospace';
+ ctx.fillText(chapter.kicker.toUpperCase(),mobile?64:82,mobile?178:142);
+ ctx.fillRect(mobile?64:82,mobile?218:178,mobile?104:126,3);
+ const titleSize=mobile?76:88,titleLine=mobile?90:101,maxTitle=mobile?770:1220;
+ ctx.font='600 '+titleSize+'px "Space Grotesk",Arial,sans-serif';
+ ctx.fillStyle='#f2f0eb';
+ ctx.shadowColor='rgba(0,0,0,.28)';ctx.shadowBlur=18;ctx.shadowOffsetY=5;
+ const titleLines=[];let line='';
+ chapter.title.split(/\s+/).forEach(word=>{
+  const test=line?line+' '+word:word;
+  if(line&&ctx.measureText(test).width>maxTitle){titleLines.push(line);line=word;}else line=test;
+ });
+ if(line)titleLines.push(line);
+ const titleY=mobile?365:282;
+ titleLines.forEach((row,index)=>ctx.fillText(row,mobile?64:82,titleY+index*titleLine));
+ ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+ ctx.fillStyle='rgba(238,238,234,.72)';
+ ctx.font=mobile?'400 31px "Manrope",Arial,sans-serif':'400 27px "Manrope",Arial,sans-serif';
+ const copyLines=[];let copyLine='';
+ chapter.copy.split(/\s+/).forEach(word=>{
+  const test=copyLine?copyLine+' '+word:word;
+  if(copyLine&&ctx.measureText(test).width>(mobile?760:1210)){copyLines.push(copyLine);copyLine=word;}else copyLine=test;
+ });
+ if(copyLine)copyLines.push(copyLine);
+ const copyY=titleY+titleLines.length*titleLine+(mobile?54:62),copyLineHeight=mobile?45:42;
+ copyLines.slice(0,4).forEach((row,index)=>ctx.fillText(row,mobile?66:84,copyY+index*copyLineHeight));
+ ctx.fillStyle='rgba(216,180,140,.72)';
+ ctx.font=mobile?'500 20px "DM Mono",monospace':'500 16px "DM Mono",monospace';
+ ctx.fillText('FORMWORKS  /  DESIGN  —  DEVELOPMENT  —  DIGITAL',mobile?66:84,H-(mobile?86:66));
+ storyTypeTexture.needsUpdate=true;
+};
 const applyStoryChapter=chapter=>{
- storyKicker.textContent=chapter.kicker;setStoryTitle(chapter.title);storyCopy.textContent=chapter.copy;if(storyObjectLabel&&chapter.object)storyObjectLabel.textContent=chapter.object;
+ storyKicker.textContent=chapter.kicker;setStoryTitle(chapter.title);storyCopy.textContent=chapter.copy;if(storyObjectLabel&&chapter.object)storyObjectLabel.textContent=chapter.object;drawStoryTypography(chapter);storyTypeReveal=0;if(storyTypeMesh)storyTypeMesh.material.opacity=0;
  storyStage.dataset.tone=chapter.tone;storyStage.dataset.palette=chapter.palette;storyStage.dataset.motion=chapter.motion;
 };
 const transitionStoryChapter=chapter=>{
  if(storyTransitionTimeline){storyTransitionTimeline.kill();storyTransitionTimeline=null;}
+ if(storyRenderer){applyStoryChapter(chapter);return;}
  if(still||!window.gsap){
   applyStoryChapter(chapter);
   storyStage.classList.remove('is-title-ready');void storyStage.offsetWidth;storyStage.classList.add('is-title-ready');
@@ -1444,9 +1487,10 @@ const transitionStoryChapter=chapter=>{
 const storyClamp=value=>Math.max(0,Math.min(1,value));
 let c=0,targetC=0,storyFrame=0,storyLastTime=0,storyInView=false,activeStoryChapter=-1;
 let storyRenderer=null,storyScene=null,storyCamera=null,portalRig=null,portalRings=[],portalDust=null,storyShaderMaterials=[],storyTime=0;
+let storyTypeCanvas=null,storyTypeContext=null,storyTypeTexture=null,storyTypeMesh=null,storyTypeMobile=false,storyTypeReveal=0;
 let pointerX=0,pointerY=0,targetPointerX=0,targetPointerY=0,storyVelocity=0;
-const storyCameraPath=[[0,.15,14.2],[.72,.38,12.3],[2.28,.62,9.85],[.72,.16,7.55],[1.42,.08,5.55],[1.62,.02,3.85]];
-const storyLookPath=[[1.3,0,0],[1.48,.04,0],[1.68,.04,-.08],[1.48,.02,-.16],[1.6,0,-.55],[1.62,0,-1.25]];
+const storyCameraPath=[[0,.1,14.2],[.18,.18,12.55],[.46,.28,10.85],[.82,.22,9.05],[1.12,.1,7.35],[1.42,.035,5.75]];
+const storyLookPath=[[1.3,0,0],[1.34,.025,0],[1.42,.035,-.06],[1.5,.02,-.18],[1.57,.005,-.62],[1.62,0,-1.18]];
 const storyClamp01=v=>Math.max(0,Math.min(1,v));
 const storySmooth=(a,b,v)=>{const t=storyClamp01((v-a)/(b-a));return t*t*(3-2*t);};
 const storySamplePath=(path,progress)=>{
@@ -1459,13 +1503,24 @@ const initStory3D=()=>{
  try{
   const T=window.THREE,mobile=matchMedia('(max-width:760px)').matches;
   storyRenderer=new T.WebGLRenderer({canvas:storyCanvas,alpha:true,antialias:false,powerPreference:'high-performance',stencil:false});
-  storyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1:1.35));
+  storyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1:1.15));
   storyCanvas.addEventListener('webglcontextlost',event=>{event.preventDefault();storyStage.classList.remove('has-webgl');storyStage.classList.add('no-webgl');if(storyFrame){cancelAnimationFrame(storyFrame);storyFrame=0;}},{passive:false});
   storyRenderer.setSize(Math.max(1,storyStage.clientWidth),Math.max(1,storyStage.clientHeight),false);
   storyRenderer.outputEncoding=T.sRGBEncoding;storyRenderer.toneMapping=T.ACESFilmicToneMapping;storyRenderer.toneMappingExposure=1.12;
   storyScene=new T.Scene();storyScene.fog=new T.FogExp2(0x101923,.025);
   storyCamera=new T.PerspectiveCamera(36,storyStage.clientWidth/Math.max(1,storyStage.clientHeight),.1,180);
   storyCamera.position.set(0,.1,14.2);
+  storyTypeMobile=mobile;
+  storyTypeCanvas=document.createElement('canvas');
+  storyTypeCanvas.width=mobile?900:1400;storyTypeCanvas.height=mobile?1220:900;
+  storyTypeContext=storyTypeCanvas.getContext('2d',{alpha:true});
+  storyTypeTexture=new T.CanvasTexture(storyTypeCanvas);storyTypeTexture.encoding=T.sRGBEncoding;
+  const storyTypeMaterial=new T.MeshBasicMaterial({map:storyTypeTexture,transparent:true,opacity:0,depthTest:true,depthWrite:false,side:T.DoubleSide,toneMapped:false});
+  storyTypeMesh=new T.Mesh(new T.PlaneGeometry(mobile?1.92:5.0,mobile?2.6:3.22),storyTypeMaterial);
+  storyTypeMesh.position.set(mobile?0:-1.25,mobile?.02:.14,mobile?-5.25:-6.15);
+  storyTypeMesh.renderOrder=100;
+  storyCamera.add(storyTypeMesh);storyScene.add(storyCamera);
+  drawStoryTypography(storyContent[0]);
   storyScene.add(new T.HemisphereLight(0xc6dce7,0x17151b,.9));
   const key=new T.PointLight(0xd8b38b,68,34);key.position.set(-5,5,7);storyScene.add(key);
   const cool=new T.PointLight(0x67bfd0,76,40);cool.position.set(5,-3,3);storyScene.add(cool);
@@ -1548,7 +1603,7 @@ const initStory3D=()=>{
 const resizeStory=()=>{
  if(!storyRenderer||!storyCamera)return;
  const width=Math.max(1,storyStage.clientWidth),height=Math.max(1,storyStage.clientHeight),mobile=matchMedia('(max-width:760px)').matches;
- storyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1:1.35));storyRenderer.setSize(width,height,false);
+ storyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1:1.15));storyRenderer.setSize(width,height,false);
  storyCamera.aspect=width/height;storyCamera.updateProjectionMatrix();
  storyShaderMaterials.forEach(material=>{const resolution=material.uniforms&&material.uniforms.uResolution;if(resolution&&resolution.value)resolution.value.set(width,height);});
  scheduleStoryFrame();
@@ -1558,7 +1613,7 @@ const updateStoryChapter=()=>{
  activeStoryChapter=next;transitionStoryChapter(storyContent[next]);
  if(portalProgressChapter)portalProgressChapter.textContent=String(next+1).padStart(2,'0')+' / 06';
 };
-const renderStoryFrame=()=>{
+const renderStoryFrame=(dt=1/60)=>{
  if(storyProgress)storyProgress.textContent=String(Math.round(c*100)).padStart(2,'0')+'%';
  if(portalProgressFill)portalProgressFill.style.transform='scaleY('+c+')';
  updateStoryChapter();
@@ -1566,11 +1621,20 @@ const renderStoryFrame=()=>{
  const mobile=matchMedia('(max-width:760px)').matches;
  const cameraPosition=storySamplePath(storyCameraPath,c),cameraTarget=storySamplePath(storyLookPath,c);
  const momentum=Math.min(1,Math.abs(storyVelocity)*.06),direction=Math.sign(storyVelocity);
- const orbitX=Math.sin(c*Math.PI*2.15)*(.035+momentum*.07),orbitY=Math.cos(c*Math.PI*1.8)*(.025+momentum*.045);
+ const orbitX=Math.sin(c*Math.PI*1.15)*(.018+momentum*.035),orbitY=Math.cos(c*Math.PI*1.05)*(.014+momentum*.025);
  storyCamera.position.set(cameraPosition[0]+pointerX*(mobile?.1:.38)+orbitX+direction*momentum*.1,cameraPosition[1]-pointerY*(mobile?.07:.2)+orbitY-direction*momentum*.04,cameraPosition[2]-momentum*.24);
  storyCamera.lookAt(cameraTarget[0]+pointerX*(mobile?.06:.16),cameraTarget[1]+pointerY*(mobile?.05:.1),cameraTarget[2]);
- storyCamera.rotation.z=Math.sin(c*Math.PI*2)*.014+pointerX*.007-direction*momentum*.007;
- const targetFov=35+momentum*2.4+Math.sin(c*Math.PI*2)*.2;storyCamera.fov+=(targetFov-storyCamera.fov)*.13;storyCamera.updateProjectionMatrix();
+ if(storyTypeMesh){
+  storyTypeReveal+=(1-storyTypeReveal)*(1-Math.exp(-dt*8.2));
+  storyTypeMesh.material.opacity=Math.min(1,storyTypeReveal);
+  storyTypeMesh.position.x=(mobile?0:-1.25)+pointerX*(mobile?.012:.035)+Math.sin(c*Math.PI)* (mobile?0:.04);
+  storyTypeMesh.position.y=(mobile?.02:.14)+pointerY*.018+Math.sin(c*Math.PI*.9)*.018;
+  storyTypeMesh.rotation.y=-.016+pointerX*.004;
+  storyTypeMesh.rotation.x=pointerY*.003;
+  storyTypeMesh.scale.setScalar(1+momentum*.006);
+ }
+ storyCamera.rotation.z=Math.sin(c*Math.PI*1.15)*.008+pointerX*.004-direction*momentum*.004;
+ const targetFov=35+momentum*1.8+Math.sin(c*Math.PI*1.15)*.12;storyCamera.fov+=(targetFov-storyCamera.fov)*(1-Math.exp(-dt*8.5));storyCamera.updateProjectionMatrix();
  const travel=storySmooth(.76,.98,c);
  portalRig.position.set((mobile?0:1.62)+Math.sin(c*Math.PI*2)*.08-pointerX*(mobile?.12:.24),pointerY*.2+Math.sin(c*Math.PI*2)*.09,-.55-travel*2.65);
  portalRig.rotation.set(.16+Math.sin(c*Math.PI*2.2)*.09+pointerY*.1,c*1.28+pointerX*.24,Math.sin(c*Math.PI*1.7)*.075);
@@ -1584,11 +1648,11 @@ const renderStoryFrame=()=>{
 };
 const drawStory=(now)=>{
  storyFrame=0;if(!storyInView||document.hidden)return;
- const dt=Math.min(.033,Math.max(.001,(now-storyLastTime)/1000||.016));storyLastTime=now;
- if(still){c=targetC;storyVelocity=0;}else{const gap=targetC-c;storyVelocity+=(gap/Math.max(dt,.001)-storyVelocity)*(1-Math.exp(-dt*8.5));c+=gap*(1-Math.exp(-dt*11.5));storyTime+=dt;}
+ const dt=Math.min(.05,Math.max(.001,(now-storyLastTime)/1000||.016));storyLastTime=now;
+ if(still){c=targetC;storyVelocity=0;}else{const gap=targetC-c;storyVelocity+=(gap/Math.max(dt,.001)-storyVelocity)*(1-Math.exp(-dt*8.5));c+=gap*(1-Math.exp(-dt*7.8));storyTime+=dt;}
  pointerX+=(targetPointerX-pointerX)*(1-Math.exp(-dt*(still?20:7.5)));
  pointerY+=(targetPointerY-pointerY)*(1-Math.exp(-dt*(still?20:7.5)));
- renderStoryFrame();
+ renderStoryFrame(dt);
  if(!still&&storyInView)storyFrame=requestAnimationFrame(drawStory);
  else if(still&&(Math.abs(targetC-c)>.00035||Math.abs(targetPointerX-pointerX)>.002||Math.abs(targetPointerY-pointerY)>.002))storyFrame=requestAnimationFrame(drawStory);
 };
@@ -1887,6 +1951,13 @@ if(window.gsap&&window.ScrollTrigger){
     const nx=(e.clientX-(bounds.left+bounds.width/2))/Math.max(1,bounds.width/2);
     const ny=(e.clientY-(bounds.top+bounds.height/2))/Math.max(1,bounds.height/2);
     el.style.setProperty('--mag-x',(nx*8).toFixed(2)+'px');el.style.setProperty('--mag-y',(ny*6).toFixed(2)+'px');el.classList.add('magnetic-active');
+   });
+   el.addEventListener('pointerleave',()=>{el.style.setProperty('--mag-x','0px');el.style.setProperty('--mag-y','0px');el.classList.remove('magnetic-active');});
+  });
+ }
+})();
+
+tyle.setProperty('--mag-y',(ny*6).toFixed(2)+'px');el.classList.add('magnetic-active');
    });
    el.addEventListener('pointerleave',()=>{el.style.setProperty('--mag-x','0px');el.style.setProperty('--mag-y','0px');el.classList.remove('magnetic-active');});
   });
