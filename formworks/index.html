@@ -1438,6 +1438,7 @@ const initStory3D=()=>{
   const T=window.THREE,mobile=matchMedia('(max-width:760px)').matches;
   storyRenderer=new T.WebGLRenderer({canvas:storyCanvas,alpha:true,antialias:false,powerPreference:'high-performance',stencil:false});
   storyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1:1.35));
+  storyCanvas.addEventListener('webglcontextlost',event=>{event.preventDefault();storyStage.classList.remove('has-webgl');storyStage.classList.add('no-webgl');if(storyFrame){cancelAnimationFrame(storyFrame);storyFrame=0;}},{passive:false});
   storyRenderer.setSize(Math.max(1,storyStage.clientWidth),Math.max(1,storyStage.clientHeight),false);
   storyRenderer.outputEncoding=T.sRGBEncoding;storyRenderer.toneMapping=T.ACESFilmicToneMapping;storyRenderer.toneMappingExposure=1.12;
   storyScene=new T.Scene();storyScene.fog=new T.FogExp2(0x101923,.025);
@@ -1466,7 +1467,7 @@ const initStory3D=()=>{
     'float sideGlow=exp(-pow((uv.x-.83)*3.2,2.))*exp(-pow((uv.y-.5)*1.4,2.));',
     'vec3 deep=vec3(.012,.022,.032),teal=vec3(.035,.115,.137),bronze=vec3(.19,.115,.085),mist=vec3(.28,.42,.43);',
     'vec3 col=deep+teal*(.16+flow*.18+radial*.48)+bronze*(sideGlow*.16)+mist*(pow(max(0.,n-.52),2.)*.25);',
-    'float vignette=smoothstep(1.05,.18,length((uv-.5)*vec2(1.1,1.)));float grain=(hash(gl_FragCoord.xy+uTime)-.5)*.018;',
+    'float vignette=1.0-smoothstep(.18,1.05,length((uv-.5)*vec2(1.1,1.)));float grain=(hash(gl_FragCoord.xy+uTime)-.5)*.018;',
     'col=col*vignette+deep*(1.-vignette)+grain;gl_FragColor=vec4(col,1.);}'
    ].join('\n')
   });
