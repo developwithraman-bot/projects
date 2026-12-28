@@ -309,6 +309,52 @@ html{background:#fff;scroll-behavior:smooth;scroll-padding-top:104px}body{backgr
 .faq-item[open] summary:after{content:"−"}
 .faq-item p{max-width:720px;padding:18px 40px 4px 0;color:#5a5a5a;font:400 15px/1.7 "Space Grotesk",sans-serif}
 @media(max-width:650px){.faq{padding:80px 24px}.faq-head{display:block;margin-bottom:30px}.faq-head>p{margin-top:20px}.faq-head h2{font-size:clamp(27px,8vw,40px)}.faq-item{padding:18px 0}.faq-item summary{font-size:17px}}
+
+/* FORMWORKS / KYO-LED VISUAL SYSTEM */
+:root{--ink:#090909;--paper:#f1eee8;--paper2:#e8e4dc;--accent:#f16a36;--display:"Anton",Impact,sans-serif;--body:"Space Grotesk",Arial,sans-serif;--mono:"DM Mono",monospace;--ease:cubic-bezier(.76,0,.24,1)}
+body{font-family:var(--body)}
+.brand,.hero h1,.philosophy h2,.work-head h2,.project-title,.cap-head h2,.cap-title,.approach-head h2,.step h3,.founders-head h2,.founder-name,.faq-head h2,.contact h2{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:-.025em}
+.hero.kyo-hero{height:100svh;min-height:720px;max-height:1080px;display:block;overflow:hidden;padding:0;background:#090909;isolation:isolate}
+.hero.kyo-hero:before{opacity:.08;background-size:88px 88px;background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);mask-image:linear-gradient(90deg,transparent,black 45%,black)}
+.hero.kyo-hero:after{z-index:0;background:linear-gradient(90deg,#090909 0%,#090909e8 25%,#09090955 54%,transparent 78%),linear-gradient(0deg,#090909 0%,transparent 22%,transparent 78%,#09090966 100%);pointer-events:none}
+#formworks-face{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block;pointer-events:none}
+.hero.kyo-hero .hero-copy{position:absolute;z-index:3;left:var(--pad);top:50%;transform:translateY(-50%);max-width:min(58vw,740px);padding:0}
+.hero.kyo-hero .hero-kicker{font:9px/1.5 var(--mono);letter-spacing:.16em;color:#c5bdb5;margin-bottom:clamp(24px,5vh,54px)}
+.hero.kyo-hero .kyo-mark{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px #f16a3622}
+.hero.kyo-hero h1{font:400 clamp(76px,11.8vw,178px)/.78 var(--display);letter-spacing:-.035em;max-width:8ch;margin:0 0 28px;color:var(--paper);text-transform:uppercase}
+.hero.kyo-hero h1 span{color:var(--accent);font-weight:400}
+.hero.kyo-hero .hero-intro{font:400 clamp(12px,1vw,14px)/1.8 var(--body);color:#c1b7b0;max-width:34ch;margin:0 0 30px}
+.hero.kyo-hero .button-primary{background:var(--accent);border-color:var(--accent);color:#090909;font:500 9px var(--mono)}
+.hero.kyo-hero .button-primary:hover{background:transparent;color:var(--paper)}
+.hero.kyo-hero .text-link{color:#d1c7bf;border-color:#d1c7bf88}
+.hero.kyo-hero .particle-label{position:absolute;z-index:3;font:8px/1.6 var(--mono);letter-spacing:.15em;color:#b5aaa2;text-transform:uppercase}
+.hero.kyo-hero .particle-label span{color:var(--accent)}
+.hero.kyo-hero .particle-label-top{top:112px;right:var(--pad)}
+.hero.kyo-hero .particle-label-bottom{right:var(--pad);bottom:42px;display:flex;gap:28px}
+.hero.kyo-hero .scroll-cue{z-index:3;left:var(--pad);bottom:38px;color:#9d938b}
+.hero.kyo-hero .scroll-cue:before{background:var(--accent)}
+.hero.kyo-hero .hero-index{z-index:3;color:#9d938b}
+.hero.kyo-hero .hero-index span{color:var(--accent)}
+@media(max-width:1023px){
+ .hero.kyo-hero{min-height:760px}
+ .hero.kyo-hero .hero-copy{max-width:62vw}
+ .hero.kyo-hero h1{font-size:clamp(72px,12vw,130px)}
+}
+@media(max-width:650px){
+ .hero.kyo-hero{height:100svh;min-height:740px;max-height:none;padding:0}
+ .hero.kyo-hero .hero-copy{top:15svh;left:24px;right:24px;transform:none;max-width:none}
+ .hero.kyo-hero .hero-kicker{font-size:7px;letter-spacing:.11em;margin-bottom:22px}
+ .hero.kyo-hero h1{font-size:clamp(64px,16vw,104px);max-width:8ch;margin-bottom:18px}
+ .hero.kyo-hero .hero-intro{font-size:11px;line-height:1.65;max-width:30ch;margin-bottom:20px}
+ .hero.kyo-hero .hero-actions{gap:16px}
+ .hero.kyo-hero .button-primary{padding:13px 14px}
+ .hero.kyo-hero .particle-label-top{top:auto;right:24px;bottom:112px}
+ .hero.kyo-hero .particle-label-bottom{left:24px;right:24px;bottom:76px;justify-content:space-between;gap:10px;font-size:7px}
+ .hero.kyo-hero .scroll-cue{left:24px;bottom:24px;font-size:7px}
+ .hero.kyo-hero .hero-index{right:24px;bottom:24px;font-size:7px}
+ .hero.kyo-hero:after{background:linear-gradient(180deg,#090909 0%,#090909ed 18%,#09090970 48%,#09090918 70%,#090909 100%)}
+}
+@media(prefers-reduced-motion:reduce){#formworks-face{display:none}.hero.kyo-hero{background:#090909 url("https://kyo.ramans.workers.dev/assets/kyo-goldfish-hero.png") no-repeat 75% center;background-size:auto 78%}}
 </style>
 </head>
 <body>
@@ -321,17 +367,16 @@ html{background:#fff;scroll-behavior:smooth;scroll-padding-top:104px}body{backgr
 </nav>
 </header>
 <main class="site-shell" id="top">
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero kyo-hero" aria-labelledby="hero-title" id="formworks-hero">
+<canvas id="formworks-face" aria-hidden="true"></canvas>
 <div class="hero-copy">
-<div class="hero-kicker eyebrow">RAMAN & ARYAMAN / INDEPENDENT STUDIO</div>
-<h1 id="hero-title">Creative<br><span>technology.</span></h1>
-<p class="hero-intro">We design and build digital experiences, software and intelligent systems—bringing visual direction and engineering into one practice.</p>
+<div class="hero-kicker eyebrow"><span class="kyo-mark"></span> RAMAN & ARYAMAN / INDEPENDENT STUDIO</div>
+<h1 id="hero-title">Ideas into<br><span>experiences.</span></h1>
+<p class="hero-intro">We shape digital experiences, software and intelligent systems through considered design and precise engineering.</p>
 <div class="hero-actions"><a class="button-primary" href="#work">Explore the work <span>↘</span></a><a class="text-link" href="#capabilities">Capabilities</a></div>
 </div>
-
-<div class="particle-label particle-label-top mono">FW—001 <span>/ FIELD STUDY</span></div>
-<div class="particle-label particle-label-bottom mono"><span>FORM / LIGHT / MATTER</span><span>SCROLL TO DISTORT</span></div>
-</div>
+<div class="particle-label particle-label-top mono">FW—001 <span>/ HUMAN SIGNAL</span></div>
+<div class="particle-label particle-label-bottom mono"><span>FORM / LIGHT / MOTION</span><span>MOVE TO DISTORT</span></div>
 <div class="scroll-cue eyebrow">Scroll to explore</div><div class="hero-index mono">FW / <span>001</span> — 2026</div>
 </section>
 <section class="philosophy" id="philosophy">
@@ -469,6 +514,88 @@ if(!reduced){
 }
 const form=document.getElementById("enquiry-form"),message=document.getElementById("form-message");
 if(form)form.addEventListener("submit",e=>{e.preventDefault();if(!form.reportValidity())return;if(message)message.textContent="Enquiry delivery is not connected yet. Please contact the studio directly to send your brief.";});
+
+/* KYO-inspired thermal point-cloud portrait. No WebGL or 3D scene. */
+(()=>{
+ const hero=document.getElementById("formworks-hero"),canvas=document.getElementById("formworks-face");
+ if(!hero||!canvas)return;
+ const ctx=canvas.getContext("2d",{alpha:true,desynchronized:true});
+ if(!ctx)return;
+ const source=new Image();source.crossOrigin="anonymous";source.decoding="async";
+ source.src="https://kyo.ramans.workers.dev/assets/kyo-goldfish-hero.png";
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const coarse=matchMedia("(pointer: coarse)").matches;
+ const scratch=document.createElement("canvas"),sctx=scratch.getContext("2d",{willReadFrequently:true});
+ let points=[],w=0,h=0,dpr=1,raf=0,last=0,scroll=0,px=-9999,py=-9999,ready=false;
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+ const ramp=v=>{
+  const stops=[[0,[3,8,30]],[.16,[16,48,180]],[.34,[0,174,205]],[.51,[54,211,145]],[.69,[224,236,71]],[.84,[245,132,48]],[1,[255,207,139]]];
+  for(let i=1;i<stops.length;i++)if(v<=stops[i][0]){const a=stops[i-1],b=stops[i],t=(v-a[0])/(b[0]-a[0]);return a[1].map((n,j)=>Math.round(n+(b[1][j]-n)*t))}
+  return stops[stops.length-1][1];
+ };
+ function rebuild(){
+  const r=hero.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);dpr=Math.min(devicePixelRatio||1,coarse?1.15:1.5);
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(!source.complete||!source.naturalWidth)return;
+  const mobile=matchMedia("(max-width:650px)").matches;
+  const boxW=w*(mobile?.96:.58),boxH=h*(mobile?.60:.91);
+  const scale=Math.min(boxW/source.naturalWidth,boxH/source.naturalHeight);
+  const dw=source.naturalWidth*scale,dh=source.naturalHeight*scale;
+  const ox=mobile?(w-dw)*.5:w*.76-dw*.5,oy=mobile?h-dh+8:(h-dh)*.5+8;
+  const sw=Math.max(150,Math.round(dw/(coarse?3.7:3.2))),sh=Math.max(180,Math.round(dh/(coarse?3.7:3.2)));
+  scratch.width=sw;scratch.height=sh;sctx.clearRect(0,0,sw,sh);sctx.drawImage(source,0,0,sw,sh);
+  let data;try{data=sctx.getImageData(0,0,sw,sh).data}catch(e){return}
+  const stride=coarse?3:2.5;points=[];
+  for(let y=0;y<sh;y+=stride)for(let x=0;x<sw;x+=stride){
+   const i=(Math.floor(y)*sw+Math.floor(x))*4,a=data[i+3]/255;if(a<.12)continue;
+   const rr=data[i]/255,gg=data[i+1]/255,bb=data[i+2]/255;
+   const lum=.2126*rr+.7152*gg+.0722*bb;
+   const saturation=Math.max(rr,gg,bb)-Math.min(rr,gg,bb);
+   if(lum<.045&&saturation<.12)continue;
+   const thermal=clamp(lum*.92+Math.max(0,rr-bb)*.18,0,1),c=ramp(thermal);
+   const tx=ox+x/sw*dw,ty=oy+y/sh*dh;
+   points.push({x:tx,y:ty,ox:tx,oy:ty,c,seed:Math.random()*Math.PI*2,size:.65+lum*1.15,lum});
+  }
+  ready=points.length>0;
+ }
+ function frame(now){
+  raf=0;if(document.hidden)return;
+  const dt=Math.min(34,now-(last||now));last=now;
+  ctx.clearRect(0,0,w,h);
+  if(ready){
+   const scrollT=scroll, pointerActive=px>-1000;
+   const drift=scrollT*48;
+   for(let i=0;i<points.length;i++){
+    const p=points[i],dx=p.x-px,dy=p.y-py,dist=Math.hypot(dx,dy);
+    const influence=pointerActive&&!coarse?smooth(170,0,dist):0;
+    const force=influence*18;
+    const wave=Math.sin(p.seed+now*.00032+p.y*.009)*(.7+scrollT*3.4);
+    const x=p.ox+Math.cos(p.seed)*wave+(dist>0?dx/dist*force:0)+scrollT*(p.oy-h*.5)*.12;
+    const y=p.oy+Math.sin(p.seed)*wave+(dist>0?dy/dist*force:0)+scrollT*7;
+    const alpha=.48+p.lum*.48;
+    ctx.globalAlpha=alpha;ctx.fillStyle="rgb("+p.c.join(",")+")";
+    ctx.beginPath();ctx.arc(x,y,p.size*(1+influence*.5),0,Math.PI*2);ctx.fill();
+   }
+   ctx.globalAlpha=1;
+   if(!reduced&&scrollT<.98)raf=requestAnimationFrame(frame);
+   else if(!reduced&&pointerActive&&!coarse)raf=requestAnimationFrame(frame);
+  }
+ }
+ const wake=()=>{if(!raf&&!reduced){last=0;raf=requestAnimationFrame(frame)}};
+ source.onload=()=>{rebuild();wake()};
+ source.onerror=()=>{canvas.style.display="none"};
+ const onMove=e=>{const r=hero.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;wake()};
+ hero.addEventListener("pointermove",onMove,{passive:true});
+ hero.addEventListener("pointerleave",()=>{px=py=-9999;wake()},{passive:true});
+ const updateScroll=()=>{const r=hero.getBoundingClientRect();scroll=clamp(-r.top/Math.max(1,r.height),0,1);wake()};
+ addEventListener("scroll",updateScroll,{passive:true});
+ addEventListener("resize",()=>{rebuild();wake()},{passive:true});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0}else wake()});
+ if(reduced){source.onload=()=>{rebuild();ctx.clearRect(0,0,w,h)}}
+ rebuild();updateScroll();wake();
+})();
+
 </script>
 </body>
 </html>
