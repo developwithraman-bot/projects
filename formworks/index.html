@@ -465,7 +465,7 @@ if(viewport&&cards.length){
    if(delta< -total/2)delta+=total;
    const distance=Math.abs(delta),side=mobile?62:66,depth=mobile?170:235,angle=mobile?28:32;
    const x=delta*side, z=-distance*depth, ry=delta*-angle, scale=Math.max(.66,1-distance*.105), opacity=Math.max(.28,1-distance*.2);
-   card.style.transform="translate3d(calc(-50% + "+x+"%),0,"+z+"px) rotateY("+ry+"deg) scale("+scale+")";
+   card.style.transform="translate3d(calc(-50% + "+x+"vw),-50%,"+z+"px) rotateY("+ry+"deg) scale("+scale+")";
    card.style.opacity=opacity;
    card.style.zIndex=String(100-distance);
    card.style.pointerEvents=distance>1?"none":"auto";
