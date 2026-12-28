@@ -182,7 +182,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <div class="philosophy-bottom reveal"><p>FORMWORKS is an independent studio working across design, software and intelligent technology. We turn open-ended ideas into clear, considered digital outcomes — made to be useful, and made to last.</p><div class="philosophy-mark">Creative thinking.<br>Technical execution.</div></div>
 </section>
 <section class="work" id="work">
-<div class="work-head"><div><div class="section-label">02 / Selected work</div><h2>Made to take form.</h2></div><div class="work-count mono"><strong>05 / 06</strong>Live destinations verified</div></div>
+<div class="work-head"><div><div class="section-label">02 / Selected work</div><h2>Made to take form.</h2></div><div class="work-count mono"><strong>01 / 06</strong>Projects in sequence</div></div>
 <div class="carousel-viewport" id="carousel-viewport" tabindex="0" aria-label="Selected projects carousel. Use arrow keys to navigate.">
 <div class="project-track" id="project-track">
 <article class="project-card">
@@ -275,9 +275,9 @@ if(art&&!reduce){var ticking=false;window.addEventListener('scroll',function(){i
 var viewport=document.getElementById('carousel-viewport'),track=document.getElementById('project-track'),progress=document.getElementById('carousel-progress'),prev=document.getElementById('prev-project'),next=document.getElementById('next-project');
 if(viewport&&track){
 var cards=Array.prototype.slice.call(track.querySelectorAll('.project-card')),current=0,drag=false,start=0,left=0,moved=false;
-function nearest(){var center=viewport.scrollLeft+viewport.clientWidth*.35,best=0,dist=Infinity;cards.forEach(function(card,i){var d=Math.abs(card.offsetLeft-center);if(d<dist){dist=d;best=i;}});return best;}
+function nearest(){var center=viewport.getBoundingClientRect().left+viewport.clientWidth*.35,best=0,dist=Infinity;cards.forEach(function(card,i){var d=Math.abs(card.getBoundingClientRect().left-center);if(d<dist){dist=d;best=i;}});return best;}
 function update(){current=nearest();if(progress)progress.style.width=((current+1)/cards.length*100)+'%';var count=document.querySelector('.work-count strong');if(count)count.textContent=String(current+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');if(prev)prev.disabled=current===0;if(next)next.disabled=current===cards.length-1;}
-function go(i){i=Math.max(0,Math.min(cards.length-1,i));viewport.scrollTo({left:cards[i].offsetLeft-viewport.offsetLeft,behavior:reduce?'auto':'smooth'});}
+function go(i){i=Math.max(0,Math.min(cards.length-1,i));var delta=cards[i].getBoundingClientRect().left-viewport.getBoundingClientRect().left;viewport.scrollTo({left:viewport.scrollLeft+delta,behavior:reduce?'auto':'smooth'});}
 viewport.addEventListener('scroll',update,{passive:true});
 if(prev)prev.addEventListener('click',function(){go(nearest()-1);});
 if(next)next.addEventListener('click',function(){go(nearest()+1);});
