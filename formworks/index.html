@@ -1082,6 +1082,11 @@ footer a{color:rgba(242,241,238,.65)}
  .story-transition-wipe{display:none!important}
 }
 </style>
+
+<style id="formworks-disable-swipe-transition">
+.story-transition-wipe{display:none!important;opacity:0!important;visibility:hidden!important;}
+.story-panel .story-kicker,.story-panel h1,.story-panel p{will-change:opacity;}
+</style>
 </head>
 <body>
 <div class="site-progress" id="site-progress" aria-hidden="true"><span id="site-progress-fill"></span></div>
@@ -1199,38 +1204,27 @@ const storyContent=[
  {kicker:'05 / ENTER THE EXPERIENCE',title:'The best work pulls you in.',copy:'Not another page. A world worth spending time in.',tone:'dark',palette:'experience',motion:'left'},
  {kicker:'06 / WHAT COMES NEXT',title:'Bring the idea into focus.',copy:'Tell us what you want to make. We will find its form.',tone:'light',palette:'form',motion:'right'}
 ];
-let storyTransitionTimeline=null,queuedStoryChapter=null,transitioningStory=false;
+let storyTransitionTimeline=null;
 const storyChapters=[...document.querySelectorAll('.story-chapter')];
 const setStoryTitle=value=>{storyTitle.textContent=value;};
 const applyStoryChapter=chapter=>{
  storyKicker.textContent=chapter.kicker;setStoryTitle(chapter.title);storyCopy.textContent=chapter.copy;
  storyStage.dataset.tone=chapter.tone;storyStage.dataset.palette=chapter.palette;storyStage.dataset.motion=chapter.motion;
 };
-const runStoryTransition=chapter=>{
+const transitionStoryChapter=chapter=>{
+ if(storyTransitionTimeline){storyTransitionTimeline.kill();storyTransitionTimeline=null;}
  if(still||!window.gsap){
   applyStoryChapter(chapter);
   storyStage.classList.remove('is-title-ready');void storyStage.offsetWidth;storyStage.classList.add('is-title-ready');
-  transitioningStory=false;return;
+  return;
  }
  const gs=window.gsap,parts=[storyKicker,storyTitle,storyCopy];
- transitioningStory=true;
- storyTransitionTimeline=gs.timeline({defaults:{overwrite:'auto'},onComplete:()=>{
-  transitioningStory=false;storyTransitionTimeline=null;
-  if(queuedStoryChapter){const next=queuedStoryChapter;queuedStoryChapter=null;if(next!==chapter)runStoryTransition(next);}
- }});
- gs.set(storyTransitionWipe,{clipPath:'inset(0 100% 0 0)',opacity:1});
+ gs.killTweensOf(parts);
+ storyTransitionTimeline=gs.timeline({defaults:{overwrite:true}});
  storyTransitionTimeline
-  .to(parts,{y:-18,autoAlpha:0,filter:'blur(5px)',duration:.32,stagger:.025,ease:'power2.in'})
-  .to(storyTransitionWipe,{clipPath:'inset(0 0% 0 0)',duration:.48,ease:'power2.inOut'},'-=.16')
-  .call(()=>{applyStoryChapter(chapter);gs.set(parts,{y:22,autoAlpha:0,filter:'blur(6px)'});})
-  .set(storyTransitionWipe,{clipPath:'inset(0 0 0 100%)'})
-  .to(storyTransitionWipe,{clipPath:'inset(0 0 0 0%)',duration:.5,ease:'power2.inOut'})
-  .to(parts,{y:0,autoAlpha:1,filter:'blur(0px)',duration:.78,stagger:.085,ease:'power3.out'},'-=.34')
-  .to(storyTransitionWipe,{opacity:0,duration:.18,ease:'none'},'-=.12');
-};
-const transitionStoryChapter=chapter=>{
- if(transitioningStory){queuedStoryChapter=chapter;return;}
- runStoryTransition(chapter);
+  .to(parts,{autoAlpha:0,duration:.12,ease:'power1.out',stagger:.012})
+  .call(()=>{applyStoryChapter(chapter);})
+  .fromTo(parts,{y:0,autoAlpha:0},{y:0,autoAlpha:1,duration:.24,stagger:.025,ease:'power1.out'});
 };
 const storyClamp=value=>Math.max(0,Math.min(1,value));
 let c=0,targetC=0,storyFrame=0,storyLastTime=0,storyInView=false,activeStoryChapter=-1;
