@@ -1256,9 +1256,9 @@ const transitionStoryChapter=chapter=>{
  gs.killTweensOf(parts);
  storyTransitionTimeline=gs.timeline({defaults:{overwrite:true}});
  storyTransitionTimeline
-  .to(parts,{autoAlpha:0,duration:.12,ease:'power1.out',stagger:.012})
+  .to(parts,{y:-14,autoAlpha:0,filter:'blur(6px)',duration:.24,ease:'power2.in',stagger:.035})
   .call(()=>{applyStoryChapter(chapter);})
-  .fromTo(parts,{y:0,autoAlpha:0},{y:0,autoAlpha:1,duration:.24,stagger:.025,ease:'power1.out'});
+  .fromTo(parts,{y:20,autoAlpha:0,filter:'blur(9px)'},{y:0,autoAlpha:1,filter:'blur(0px)',duration:.68,stagger:.075,ease:'power3.out',immediateRender:false},'-=.015');
 };
 const storyClamp=value=>Math.max(0,Math.min(1,value));
 let c=0,targetC=0,storyFrame=0,storyLastTime=0,storyInView=false,activeStoryChapter=-1;
@@ -1331,14 +1331,20 @@ const renderStoryFrame=()=>{
  if(!storyRenderer||!storyScene||!storyCamera)return;
  const mobile=matchMedia('(max-width:760px)').matches,chapterPhase=(c*6)%1,chapterIndex=Math.min(5,Math.floor(c*6)),travel=storyClamp((c-.76)/.24);
  const cameraPath=[[0,.1,14.8],[.85,.2,10.2],[-.95,.35,12.1],[.72,-.3,7.1],[-.68,.24,9.4],[0,0,3.15]];
- const a=Math.min(4,chapterIndex),b=a+1,local=chapterIndex===5?1:chapterPhase,ease=local*local*(3-2*local),lerp=(x,y)=>x+(y-x)*ease;
- storyCamera.position.set(lerp(cameraPath[a][0],cameraPath[b][0])+pointerX*(mobile?.12:.42),lerp(cameraPath[a][1],cameraPath[b][1])-pointerY*(mobile?.08:.26),lerp(cameraPath[a][2],cameraPath[b][2]));
- storyCamera.lookAt(pointerX*(mobile?.1:.26),pointerY*(mobile?.08:.2),-1.45-travel*3.8);
- storyCamera.rotation.z=Math.sin(chapterIndex*.92+chapterPhase*Math.PI)*.035+pointerX*.012;
- const chapterDrift=[-.42,.56,-.68,.48,-.38,0][chapterIndex]||0;
- portalRig.position.set((mobile?0:1.62)+chapterDrift-pointerX*.24,pointerY*.2+Math.sin(chapterPhase*Math.PI)*.16,-.55-travel*2.65);
- portalRig.rotation.set(.16+Math.sin(c*8.4)*.16+pointerY*.12,c*1.28+pointerX*.24+chapterIndex*.13,Math.sin(c*6.4)*.13+chapterDrift*.045);
- const portalBreath=1+Math.sin(c*Math.PI*2.7)*.055;
+ const lookPath=[[0,0,-1.45],[.12,.08,-1.7],[-.12,.12,-1.9],[.1,-.08,-2.2],[-.08,.06,-2.55],[0,0,-5.25]];
+ const driftPath=[[-.42,0,0],[.56,0,0],[-.68,0,0],[.48,0,0],[-.38,0,0],[0,0,0]];
+ const samplePath=(path,progress)=>{
+  const p=storyClamp(progress)*(path.length-1),i=Math.min(path.length-2,Math.floor(p)),t=p-i,t2=t*t,t3=t2*t;
+  const p0=path[Math.max(0,i-1)],p1=path[i],p2=path[i+1],p3=path[Math.min(path.length-1,i+2)];
+  return p1.map((v,k)=>.5*((2*v)+(-p0[k]+p2[k])*t+(2*p0[k]-5*v+4*p2[k]-p3[k])*t2+(-p0[k]+3*v-3*p2[k]+p3[k])*t3));
+ };
+ const cameraPosition=samplePath(cameraPath,c),cameraTarget=samplePath(lookPath,c),chapterDrift=samplePath(driftPath,c)[0];
+ storyCamera.position.set(cameraPosition[0]+pointerX*(mobile?.12:.42),cameraPosition[1]-pointerY*(mobile?.08:.26),cameraPosition[2]);
+ storyCamera.lookAt(cameraTarget[0]+pointerX*(mobile?.1:.26),cameraTarget[1]+pointerY*(mobile?.08:.2),cameraTarget[2]-travel*1.8);
+ storyCamera.rotation.z=Math.sin(c*Math.PI*1.8)*.022+pointerX*.01;
+ portalRig.position.set((mobile?0:1.62)+chapterDrift-pointerX*.24,pointerY*.2+Math.sin(c*Math.PI*2)*.09,-.55-travel*2.65);
+ portalRig.rotation.set(.16+Math.sin(c*Math.PI*2.2)*.09+pointerY*.1,c*1.28+pointerX*.24,Math.sin(c*Math.PI*1.7)*.075+chapterDrift*.035);
+ const portalBreath=1+Math.sin(c*Math.PI*1.5)*.035;
  portalRig.scale.setScalar(portalBreath+travel*.78);
  portalRig.children.forEach((child,index)=>{if(child.isMesh&&child.material&&child.material.emissiveIntensity!==undefined)child.material.emissiveIntensity=.28+Math.sin(c*5+index*.37)*.16;});
  portalRings.forEach((ring,index)=>{ring.rotation.z=(index%2?1:-1)*(c*1.2+index*.12);});
