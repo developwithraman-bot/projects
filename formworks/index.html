@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#11110f">
+<meta name="theme-color" content="#000000">
 <meta name="description" content="FORMWORKS is an independent creative technology studio working across digital experiences, software and intelligent systems.">
 <meta property="og:title" content="FORMWORKS — Creative technology">
 <meta property="og:description" content="Creative direction, interactive experiences and technology.">
@@ -328,9 +328,7 @@ html{background:#fff;scroll-behavior:smooth;scroll-padding-top:104px}body{backgr
 <p class="hero-intro">We design and build digital experiences, software and intelligent systems—bringing visual direction and engineering into one practice.</p>
 <div class="hero-actions"><a class="button-primary" href="#work">Explore the work <span>↘</span></a><a class="text-link" href="#capabilities">Capabilities</a></div>
 </div>
-<div class="hero-stage" id="hero-stage" aria-label="A flowing three-dimensional field of fine particles, responding to scroll and pointer movement">
-<canvas id="particle-field" aria-hidden="true"></canvas>
-<div class="particle-fallback" aria-hidden="true"></div>
+
 <div class="particle-label particle-label-top mono">FW—001 <span>/ FIELD STUDY</span></div>
 <div class="particle-label particle-label-bottom mono"><span>FORM / LIGHT / MATTER</span><span>SCROLL TO DISTORT</span></div>
 </div>
@@ -463,8 +461,8 @@ if(viewport&&track&&cards.length){
  requestAnimationFrame(()=>{centerAt(count);update();});
 }
 if(!reduced){
- gsap.utils.toArray(".philosophy .section-label,.philosophy h2,.philosophy-bottom,.work-head,.cap-head,.approach-head,.founders-head,.contact-grid").forEach(el=>gsap.fromTo(el,{y:28,autoAlpha:0},{y:0,autoAlpha:1,duration:.8,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%",once:true}}));
- gsap.utils.toArray(".cap-row,.step,.founder").forEach((el,i)=>gsap.fromTo(el,{y:22,autoAlpha:0},{y:0,autoAlpha:1,duration:.65,delay:(i%4)*.045,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 92%",once:true}}));
+ gsap.utils.toArray(".philosophy .section-label,.philosophy h2,.philosophy-bottom,.work-head,.cap-head,.approach-head,.founders-head,.faq-head,.contact-grid").forEach(el=>gsap.fromTo(el,{y:28,autoAlpha:0},{y:0,autoAlpha:1,duration:.8,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%",once:true}}));
+ gsap.utils.toArray(".cap-row,.step,.founder,.faq-item").forEach((el,i)=>gsap.fromTo(el,{y:22,autoAlpha:0},{y:0,autoAlpha:1,duration:.65,delay:(i%4)*.045,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 92%",once:true}}));
  gsap.to(".hero",{ "--hero-shift":"90px",ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
  gsap.to(".hero-copy",{yPercent:-12,autoAlpha:.72,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
  gsap.utils.toArray(".project-visual img").forEach(img=>gsap.fromTo(img,{scale:1.08},{scale:1,ease:"none",scrollTrigger:{trigger:img.closest(".project-card"),start:"top bottom",end:"bottom top",scrub:1}}));
