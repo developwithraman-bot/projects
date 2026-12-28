@@ -19,6 +19,55 @@ nav b{margin-right:auto;font-size:16px}button,input,textarea{font:inherit}
 #c{position:absolute;inset:0;width:100%;height:100%}.title{position:absolute;inset:auto 24px 7vh}
 h1{font-size:clamp(2.2rem,4.6vw,4rem)}.title p{color:#a1a1a6;max-width:46ch;margin:12px auto 20px}
 .cap{position:absolute;z-index:2;left:50%;top:46%;width:min(720px,86vw);transform:translate(-50%,-50%);font-size:clamp(1.35rem,3vw,2.25rem);letter-spacing:-.035em;line-height:1.08;text-wrap:balance;text-shadow:0 5px 34px #000;opacity:0;pointer-events:none}.hero:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 22%,rgba(0,0,0,.22) 72%,rgba(0,0,0,.64));}
+
+/* WebGL fallback: CSS 3D composition keeps the camera choreography alive on GPU-restricted browsers. */
+.hero:after{z-index:2}
+.hero .title{z-index:4}
+#hero-fallback{display:none;position:absolute;z-index:1;inset:0;overflow:hidden;perspective:1250px;perspective-origin:50% 47%;background:radial-gradient(ellipse at 50% 46%,#14212c 0%,#080d13 38%,#030507 76%)}
+.hero.no-webgl #hero-fallback{display:block}
+.hero.no-webgl #c{display:none}
+.fallback-world{position:absolute;left:50%;top:48%;width:min(100vw,1120px);height:min(90vh,780px);transform:translate3d(-50%,-50%,0) scale(.82);transform-style:preserve-3d;transform-origin:50% 50%;will-change:transform}
+.fallback-atmosphere{position:absolute;inset:-22%;pointer-events:none;transform:translateZ(-240px);background:radial-gradient(ellipse at 50% 48%,rgba(112,161,196,.26),transparent 26%),radial-gradient(ellipse at 50% 48%,rgba(73,119,155,.16),transparent 48%);filter:blur(42px)}
+.fallback-portal{position:absolute;left:50%;top:47%;width:clamp(290px,45vw,520px);aspect-ratio:1;transform:translate(-50%,-50%) rotateX(9deg);transform-style:preserve-3d}
+.fallback-ring{position:absolute;inset:0;display:block;border-radius:50%;border:1px solid rgba(211,228,242,.5);transform-style:preserve-3d}
+.fallback-ring.ring-a{inset:0;border-width:9px;border-color:#485968 #c3ccd3 #657d91 #283640;box-shadow:0 0 12px rgba(154,198,231,.26),0 0 54px rgba(83,139,180,.18),inset 0 0 28px rgba(168,201,227,.18);transform:translateZ(45px)}
+.fallback-ring.ring-b{inset:5.5%;border-width:2px;border-color:rgba(207,224,237,.78);box-shadow:0 0 24px rgba(114,165,205,.35);transform:translateZ(25px) rotateZ(8deg)}
+.fallback-ring.ring-c{inset:11%;border-width:1px;border-color:rgba(133,179,213,.55);box-shadow:inset 0 0 24px rgba(111,158,194,.12);transform:translateZ(-8px) rotateZ(-12deg)}
+.fallback-ring.ring-d{inset:-6%;border-width:1px;border-style:dashed;border-color:rgba(132,160,181,.24);transform:translateZ(-46px) rotateZ(4deg)}
+.fallback-aperture{position:absolute;inset:15%;display:block;border-radius:50%;transform:translateZ(-28px);background:radial-gradient(ellipse at 50% 44%,rgba(90,128,157,.2),rgba(10,18,27,.84) 58%,rgba(3,7,12,.96) 78%);box-shadow:inset 0 0 60px rgba(74,122,161,.25),0 0 64px rgba(75,131,174,.15)}
+.fallback-core-glow{position:absolute;inset:25%;border-radius:50%;transform:translateZ(-12px);background:radial-gradient(circle,rgba(126,177,213,.22),rgba(31,61,83,.08) 38%,transparent 70%);filter:blur(15px)}
+.fallback-tunnel{position:absolute;left:50%;top:47%;width:1px;height:1px;transform-style:preserve-3d}
+.fallback-tunnel i{position:absolute;left:0;top:0;width:clamp(190px,31vw,360px);aspect-ratio:1;border:1px solid rgba(140,175,200,.35);border-radius:50%;transform:translate(-50%,-50%) translateZ(calc(var(--flight,0)*120px - 90px)) scale(calc(.82 + var(--i,0)*.045));box-shadow:0 0 22px rgba(111,159,198,.09);opacity:calc(.2 + var(--flight,0)*.25)}
+.fallback-tunnel i:nth-child(1){--i:0;transform:translate(-50%,-50%) translateZ(-80px) scale(.92)}
+.fallback-tunnel i:nth-child(2){--i:1;transform:translate(-50%,-50%) translateZ(-170px) scale(.78)}
+.fallback-tunnel i:nth-child(3){--i:2;transform:translate(-50%,-50%) translateZ(-270px) scale(.65)}
+.fallback-tunnel i:nth-child(4){--i:3;transform:translate(-50%,-50%) translateZ(-390px) scale(.52)}
+.fallback-panel{position:absolute;width:clamp(190px,25vw,286px);min-height:156px;padding:18px 19px;display:flex;flex-direction:column;gap:10px;border:1px solid rgba(220,234,245,.24);border-radius:13px;color:#e8edf1;background:linear-gradient(135deg,rgba(31,43,54,.78),rgba(9,15,21,.68));box-shadow:0 24px 76px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(9px);transform-style:preserve-3d}
+.fallback-panel span{font:8px ui-monospace,monospace;letter-spacing:.18em;color:#8ea9bd}
+.fallback-panel strong{font-size:clamp(18px,2.2vw,26px);font-weight:500;letter-spacing:-.045em}
+.fallback-panel small{font-size:10px;line-height:1.5;color:rgba(227,235,241,.57);max-width:28ch}
+.fallback-panel b{height:1px;width:100%;margin-top:auto;background:linear-gradient(90deg,rgba(151,190,219,.72),transparent)}
+.fallback-panel-a{left:1.5%;top:33%;transform:translateZ(110px) rotateY(16deg) rotateX(-4deg)}
+.fallback-panel-b{right:.5%;top:24%;transform:translateZ(-80px) rotateY(-19deg) rotateX(5deg)}
+.fallback-panel-c{right:15%;bottom:2%;width:clamp(180px,20vw,240px);min-height:116px;transform:translateZ(190px) rotateY(-9deg) rotateX(3deg)}
+.fallback-coordinate{position:absolute;left:50%;bottom:1%;width:max-content;max-width:90%;transform:translateX(-50%) translateZ(130px);font:8px ui-monospace,monospace;letter-spacing:.2em;color:rgba(197,215,229,.38)}
+.fallback-coordinate span{padding:0 9px;color:#92b2cb}
+.hero.no-webgl .cap{z-index:5}
+@media(max-width:760px){
+ .fallback-world{width:120vw;height:80vh;top:45%;transform:translate3d(-50%,-50%,0) scale(.88)}
+ .fallback-portal{width:min(70vw,390px);top:45%}
+ .fallback-panel{width:clamp(142px,40vw,190px);min-height:112px;padding:12px;gap:7px}
+ .fallback-panel span{font-size:7px}.fallback-panel strong{font-size:16px}.fallback-panel small{font-size:9px}
+ .fallback-panel-a{left:-2%;top:30%;transform:translateZ(90px) rotateY(12deg)}
+ .fallback-panel-b{right:-2%;top:21%;transform:translateZ(-80px) rotateY(-15deg)}
+ .fallback-panel-c{right:14%;bottom:1%;width:160px;min-height:100px;transform:translateZ(125px) rotateY(-8deg)}
+ .fallback-coordinate{font-size:6px;bottom:0}
+}
+@media(max-width:420px){
+ .fallback-panel-a{left:-5%;top:28%}.fallback-panel-b{right:-6%;top:19%}
+ .fallback-panel-c{right:10%;bottom:1%}
+}
+
 section{padding:120px 6vw}
 #work{background:var(--g);height:100vh;min-height:640px;padding:80px 0 30px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 #work>h2,#work>p{padding:0 6vw}
@@ -147,6 +196,22 @@ footer{padding:40px 6vw;border-top:1px solid #d2d2d7;font-size:13px;color:var(--
 <body>
 <nav><b>Raman Studio</b><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a><button class="btn" id="open">Sign in</button></nav>
 <header class="hero"><canvas id="c" aria-hidden="true"></canvas>
+<div id="hero-fallback" aria-hidden="true">
+ <div class="fallback-world" id="fallback-world">
+  <div class="fallback-atmosphere"></div>
+  <div class="fallback-portal" id="fallback-portal">
+   <i class="fallback-ring ring-a"></i><i class="fallback-ring ring-b"></i><i class="fallback-ring ring-c"></i><i class="fallback-ring ring-d"></i>
+   <i class="fallback-aperture"></i><i class="fallback-core-glow"></i>
+  </div>
+  <div class="fallback-tunnel">
+   <i></i><i></i><i></i><i></i>
+  </div>
+  <article class="fallback-panel fallback-panel-a"><span>01 / EXPERIENCE</span><strong>Made to matter.</strong><small>Identity, interface and a digital point of view.</small><b></b></article>
+  <article class="fallback-panel fallback-panel-b"><span>02 / ATMOSPHERE</span><strong>A world, layered.</strong><small>A considered experience from the first frame.</small><b></b></article>
+  <article class="fallback-panel fallback-panel-c"><span>03 / PRECISION</span><strong>Built with intent.</strong><small>Every detail has a reason to be there.</small><b></b></article>
+  <div class="fallback-coordinate">RAMAN STUDIO <span>—</span> DIGITAL WORLDS / 001</div>
+ </div>
+</div>
 <p class="cap">It begins with structure.</p><p class="cap">Then a voice in type.</p><p class="cap">Colour gives it character.</p><p class="cap">And it becomes your website.</p>
 <div class="title"><h1>Websites, made with care.</h1><p>Raman Studio is a small team designing and building websites for people who want theirs to feel considered.</p><a class="btn" href="#work">View our work</a></div></header>
 <section id="work"><h2>Selected work</h2><p class="m">Sample concepts, shown until real projects replace them.</p><div id="gal"><div id="track"></div></div></section>
@@ -291,12 +356,33 @@ if(reduced){
  observer.observe(heroRoot);
 }else{heroVisible=true;heroRaf=requestAnimationFrame(draw);}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopHero();else if(!reduced)startHero();});
-}catch(e){console.error('FORMWORKS cinematic hero fallback',e);}
+}catch(e){console.error('FORMWORKS cinematic hero fallback',e);document.querySelector('.hero')?.classList.add('no-webgl');}
+
+const fallbackWorld=$('fallback-world'),fallbackRoot=document.querySelector('.hero');
+let fallbackPointerX=0,fallbackPointerY=0;
+const fallbackClamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+const syncFallbackScene=()=>{
+ if(!fallbackWorld||!fallbackRoot?.classList.contains('no-webgl'))return;
+ const progress=fallbackClamp((14.2-heroRig.cz)/22,0,1);
+ const zoom=fallbackClamp(.82+(14.2-heroRig.cz)*.031,.78,1.48);
+ const x=-heroRig.cx*22-fallbackPointerX*12-heroRig.tx*10;
+ const y=heroRig.cy*12+fallbackPointerY*10-heroRig.ty*10;
+ const rx=heroRig.rx*57+fallbackPointerY*1.8,ry=heroRig.ry*57+fallbackPointerX*2.8,rz=heroRig.worldY*32;
+ fallbackWorld.style.transform='translate3d(calc(-50% + '+x.toFixed(2)+'px),calc(-50% + '+y.toFixed(2)+'px),0) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) rotateZ('+rz.toFixed(2)+'deg) scale('+zoom.toFixed(3)+')';
+ fallbackWorld.style.setProperty('--flight',progress.toFixed(3));
+ const portal=$('fallback-portal');if(portal)portal.style.filter='blur('+((1-progress)*.5).toFixed(2)+'px)';
+};
+fallbackRoot?.addEventListener('pointermove',event=>{
+ if(event.pointerType==='touch')return;
+ fallbackPointerX=(event.clientX/innerWidth-.5)*2;fallbackPointerY=(event.clientY/innerHeight-.5)*2;syncFallbackScene();
+},{passive:true});
+fallbackRoot?.addEventListener('pointerleave',()=>{fallbackPointerX=0;fallbackPointerY=0;syncFallbackScene();},{passive:true});
+syncFallbackScene();
 
 if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
 gsap.registerPlugin(ScrollTrigger);
 const caps=[...document.querySelectorAll('.cap')];
-const journey=gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=340%',pin:true,scrub:.72,anticipatePin:1,invalidateOnRefresh:true}});
+const journey=gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=340%',pin:true,scrub:.72,anticipatePin:1,invalidateOnRefresh:true},onUpdate:syncFallbackScene});
 journey.to('.title',{autoAlpha:0,y:-28,filter:'blur(14px)',duration:.38,ease:'power2.in'},0);
 journey.to(heroRig,{cx:0,cy:.12,cz:9.1,tx:0,ty:0,tz:-2.2,fov:35,ringScale:1.02,ry:.015,fog:.028,duration:.9,ease:'none'},0);
 journey.to(heroRig,{cx:-1.18,cy:.36,cz:4.65,tx:0,ty:0,tz:-4.1,fov:42,ringScale:1.2,ry:.2,rx:-.045,worldY:.07,fog:.031,duration:1.1,ease:'none'},.92);
