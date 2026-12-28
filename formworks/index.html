@@ -115,6 +115,37 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   .project-visual img{transition:none!important}
 }
 
+
+/* Image-led, Kyo-inspired direction: layered depth without WebGL or 3D. */
+.hero:before{display:none}.hero:after{background:linear-gradient(90deg,rgba(17,17,15,.97),rgba(17,17,15,.55) 52%,rgba(17,17,15,.08))}
+.hero-stage{perspective:none;display:block;min-height:520px;height:min(72vh,760px)}
+.hero-stage:before{display:none}
+.hero-art{position:absolute;inset:2% 0 5%;overflow:visible;--scroll-shift:0px}
+.hero-image{position:absolute;overflow:hidden;will-change:transform;transition:transform .8s cubic-bezier(.16,1,.3,1);transform:translate(var(--mx,0px),calc(var(--my,0px) + var(--scroll-shift,0px)))}
+.hero-image img{width:100%;height:100%;object-fit:cover}
+.hero-image-back{width:56%;height:66%;left:8%;top:10%;border:1px solid rgba(238,237,232,.18)}
+.hero-image-back img{filter:saturate(.68) contrast(1.08)}
+.hero-image-front{width:46%;height:72%;right:3%;bottom:5%;border:1px solid rgba(238,237,232,.28);box-shadow:18px 18px 0 rgba(215,123,85,.13)}
+.hero-image-front img{object-position:center 34%;filter:saturate(.82) contrast(1.04)}
+.hero-image-tag{position:absolute;left:12px;bottom:12px;padding:7px 9px;background:rgba(17,17,15,.72);color:rgba(255,255,255,.8);font:8px var(--mono);letter-spacing:.13em;text-transform:uppercase}
+.hero-type-fragment{position:absolute;left:0;top:0;color:var(--paper);font:400 clamp(50px,8vw,112px)/.72 var(--display);letter-spacing:-.09em;pointer-events:none;mix-blend-mode:difference;transform:translate(var(--mx,0px),var(--my,0px))}
+.hero-type-fragment i{color:var(--accent);font-weight:400}
+.hero-index-card{position:absolute;right:0;top:13%;padding:12px 14px;border:1px solid rgba(238,237,232,.32);background:rgba(17,17,15,.72);color:rgba(238,237,232,.75);font:8px/1.7 var(--mono);letter-spacing:.14em}
+.hero-index-card span{display:block;color:var(--accent);margin-top:8px}
+.scene-note{left:0;bottom:0}
+.carousel-viewport{overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y}
+.carousel-viewport::-webkit-scrollbar{display:none}
+.carousel-viewport.is-dragging{cursor:grabbing;scroll-behavior:auto;user-select:none}
+.project-track{transform:none!important;transition:none;gap:18px;will-change:auto}
+.project-card{scroll-snap-align:start;flex:0 0 min(72vw,880px);min-width:0}
+.carousel-controls button:disabled{opacity:.28;cursor:default}
+.carousel-controls button:focus-visible,.carousel-viewport:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.project-visual img{transition:transform .9s cubic-bezier(.16,1,.3,1),filter .9s}
+.project-card:hover .project-visual img{transform:scale(1.035)}
+@media(max-width:900px){.hero-stage{min-height:390px}.project-card{flex-basis:82vw}}
+@media(max-width:650px){.hero-stage{height:39vh;min-height:290px;max-height:390px;margin-top:12px}.hero-image-back{width:61%;height:58%;left:2%;top:13%}.hero-image-front{width:55%;height:66%;right:0;bottom:3%}.hero-type-fragment{font-size:clamp(48px,13vw,78px)}.hero-index-card{top:4%;right:0;font-size:7px}.scene-note{bottom:-7%}.project-card{flex-basis:88vw}}
+@media(prefers-reduced-motion:reduce){.hero-image,.hero-type-fragment,.project-visual img{transition:none!important}.carousel-viewport{scroll-behavior:auto}}
+
 </style>
 </head>
 <body>
@@ -134,8 +165,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <p class="hero-intro">We bring creative thinking and technical execution together to build digital experiences, intelligent systems and useful software.</p>
 <div class="hero-actions"><a class="button-primary" href="#work">Explore selected work <span>↘</span></a><a class="text-link" href="#capabilities">What we do</a></div>
 </div>
-<div class="hero-stage" aria-label="Interactive structural form">
-<canvas id="form-scene" aria-hidden="true"></canvas><div class="scene-fallback" id="scene-fallback" aria-hidden="true"></div><div class="scene-note">An assembled study in balance and tension</div>
+<div class="hero-stage" aria-label="Layered image composition">
+<div class="hero-art" id="hero-art">
+<div class="hero-image hero-image-back" data-depth="1"><img src="https://raw.githubusercontent.com/developwithraman-bot/projects/main/kasane/photos/escultura-orbital-v20261005.webp" alt="" fetchpriority="high"><span class="hero-image-tag">01 / Image in motion</span></div>
+<div class="hero-image hero-image-front" data-depth="2"><img src="https://raw.githubusercontent.com/developwithraman-bot/projects/main/kyo/Dreamy%20Goldfish%20Over%20Her%20Shoulder.png" alt="Kyo portrait with a goldfish over the subject's shoulder" fetchpriority="high"><span class="hero-image-tag">02 / Visual systems</span></div>
+<div class="hero-type-fragment" data-depth="3">FORM<br><i>WORKS</i></div>
+<div class="hero-index-card">INDEPENDENT<br>BY DESIGN <span>FW—001</span></div>
+</div>
+<div class="scene-note">Design / Technology / Direction</div>
 </div>
 <div class="scroll-cue eyebrow">Scroll to explore</div><div class="hero-index mono">FW / <span>001</span> — 2026</div>
 </section>
@@ -220,25 +257,40 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 </section>
 <footer class="footer"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span>FORMWORKS</span></a><span class="footer-note">Ideas take form · © 2026 FORMWORKS</span><nav class="footer-links" aria-label="Footer"><a href="#work">Work</a><a href="#capabilities">Capabilities</a><a href="#contact">Contact</a></nav></footer>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
 <script>
 (function(){
 'use strict';
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var menu=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav');
 if(menu&&nav){menu.addEventListener('click',function(){var open=nav.classList.toggle('is-open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'CLOSE −':'MENU +';});nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('is-open');menu.setAttribute('aria-expanded','false');menu.textContent='MENU +';});});}
-var cursor=document.querySelector('.cursor-dot');
-if(cursor&&window.matchMedia('(pointer:fine)').matches&&!reduce){var cx=0,cy=0,tx=0,ty=0;window.addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;cursor.style.opacity='1';},{passive:true});function cursorLoop(){cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;cursor.style.transform='translate('+cx+'px,'+cy+'px) translate(-50%,-50%)';requestAnimationFrame(cursorLoop);}cursorLoop();}
 var reveal=document.querySelectorAll('.reveal');
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target);}});},{threshold:.12});reveal.forEach(function(el){io.observe(el);});}else{reveal.forEach(function(el){el.classList.add('is-visible');});}
-var track=document.getElementById('project-track'),viewport=document.getElementById('carousel-viewport'),progress=document.getElementById('carousel-progress'),prev=document.getElementById('prev-project'),next=document.getElementById('next-project');
-if(track&&viewport){var cards=Array.prototype.slice.call(track.children),index=0,startX=0,baseX=0,dragging=false,dragged=false;function cardStep(){return cards[0].getBoundingClientRect().width+18;}function moveTo(i){index=Math.max(0,Math.min(cards.length-1,i));var max=Math.max(0,track.scrollWidth-viewport.clientWidth);var x=Math.min(index*cardStep(),max);track.style.transform='translate3d('+(-x)+'px,0,0)';if(progress)progress.style.width=((index+1)/cards.length*100)+'%';if(prev)prev.disabled=index===0;if(next)next.disabled=index===cards.length-1;}function pointerDown(e){if(e.pointerType==='mouse'&&e.button!==0)return;dragging=true;dragged=false;startX=e.clientX;baseX=index*cardStep();viewport.classList.add('is-dragging');viewport.setPointerCapture&&viewport.setPointerCapture(e.pointerId);}function pointerMove(e){if(!dragging)return;var dx=e.clientX-startX;if(Math.abs(dx)>5)dragged=true;var max=Math.max(0,track.scrollWidth-viewport.clientWidth);var x=Math.max(0,Math.min(max,baseX-dx));track.style.transform='translate3d('+(-x)+'px,0,0)';}function pointerUp(){if(!dragging)return;dragging=false;viewport.classList.remove('is-dragging');if(dragged){var transform=track.style.transform;var m=transform.match(/-?\\d+(?:\\.\\d+)?/);var x=m?Math.abs(parseFloat(m[0])):0;moveTo(Math.round(x/cardStep()));}else moveTo(index);}viewport.addEventListener('pointerdown',pointerDown);viewport.addEventListener('pointermove',pointerMove);viewport.addEventListener('pointerup',pointerUp);viewport.addEventListener('pointercancel',pointerUp);viewport.addEventListener('click',function(e){if(dragged){e.preventDefault();e.stopPropagation();dragged=false;}},true);viewport.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();moveTo(index+1);}if(e.key==='ArrowLeft'){e.preventDefault();moveTo(index-1);}});if(prev)prev.addEventListener('click',function(){moveTo(index-1);});if(next)next.addEventListener('click',function(){moveTo(index+1);});viewport.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();var max=Math.max(0,track.scrollWidth-viewport.clientWidth);var style=track.style.transform;var m=style.match(/-?\\d+(?:\\.\\d+)?/);var x=m?Math.abs(parseFloat(m[0])):0;var nx=Math.max(0,Math.min(max,x+e.deltaX));track.style.transform='translate3d('+(-nx)+'px,0,0)';index=Math.round(nx/cardStep());if(progress)progress.style.width=((index+1)/cards.length*100)+'%';}},{passive:false});window.addEventListener('resize',function(){moveTo(index);});moveTo(0);}
+if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target);}});},{threshold:.12});reveal.forEach(function(el){io.observe(el);});}else{reveal.forEach(function(el){el.classList.add('is-visible');});}
+var art=document.getElementById('hero-art'),depths=art?art.querySelectorAll('[data-depth]'):[];
+if(art&&!reduce&&window.matchMedia('(pointer:fine)').matches){
+var px=0,py=0,raf=0;
+art.addEventListener('pointermove',function(e){var r=art.getBoundingClientRect();px=(e.clientX-r.left)/r.width-.5;py=(e.clientY-r.top)/r.height-.5;if(!raf)raf=requestAnimationFrame(function(){depths.forEach(function(el){var d=Number(el.dataset.depth)||1;el.style.setProperty('--mx',(px*d*13)+'px');el.style.setProperty('--my',(py*d*11)+'px');});raf=0;});});
+art.addEventListener('pointerleave',function(){depths.forEach(function(el){el.style.setProperty('--mx','0px');el.style.setProperty('--my','0px');});});
+}
+if(art&&!reduce){var ticking=false;window.addEventListener('scroll',function(){if(ticking)return;ticking=true;requestAnimationFrame(function(){var r=art.getBoundingClientRect(),v=Math.max(-1,Math.min(1,(window.innerHeight-r.top)/(window.innerHeight+r.height)-.5));art.style.setProperty('--scroll-shift',(v*22)+'px');ticking=false;});},{passive:true});}
+var viewport=document.getElementById('carousel-viewport'),track=document.getElementById('project-track'),progress=document.getElementById('carousel-progress'),prev=document.getElementById('prev-project'),next=document.getElementById('next-project');
+if(viewport&&track){
+var cards=Array.prototype.slice.call(track.querySelectorAll('.project-card')),current=0,drag=false,start=0,left=0,moved=false;
+function nearest(){var center=viewport.scrollLeft+viewport.clientWidth*.35,best=0,dist=Infinity;cards.forEach(function(card,i){var d=Math.abs(card.offsetLeft-center);if(d<dist){dist=d;best=i;}});return best;}
+function update(){current=nearest();if(progress)progress.style.width=((current+1)/cards.length*100)+'%';var count=document.querySelector('.work-count strong');if(count)count.textContent=String(current+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');if(prev)prev.disabled=current===0;if(next)next.disabled=current===cards.length-1;}
+function go(i){i=Math.max(0,Math.min(cards.length-1,i));viewport.scrollTo({left:cards[i].offsetLeft-viewport.offsetLeft,behavior:reduce?'auto':'smooth'});}
+viewport.addEventListener('scroll',update,{passive:true});
+if(prev)prev.addEventListener('click',function(){go(nearest()-1);});
+if(next)next.addEventListener('click',function(){go(nearest()+1);});
+viewport.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(nearest()+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(nearest()-1);}});
+viewport.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;drag=true;moved=false;start=e.clientX;left=viewport.scrollLeft;viewport.classList.add('is-dragging');});
+window.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-start;if(Math.abs(dx)>4)moved=true;viewport.scrollLeft=left-dx;});
+window.addEventListener('pointerup',function(){if(!drag)return;drag=false;viewport.classList.remove('is-dragging');if(moved)go(nearest());});
+viewport.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+viewport.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&viewport.matches(':hover')){viewport.scrollLeft+=e.deltaY;}},{passive:true});
+window.addEventListener('resize',update);update();
+}
 var form=document.getElementById('enquiry-form'),message=document.getElementById('form-message');
-if(form){form.addEventListener('submit',function(e){e.preventDefault();if(!form.reportValidity())return;var data=new FormData(form);var lines=[];data.forEach(function(value,key){if(String(value).trim())lines.push(key+': '+String(value).trim());});var contactEmail='';if(!contactEmail){message.textContent='Your details are valid, but enquiry delivery is not configured. Add the studio inbox in the CONTACT_EMAIL setting before accepting submissions.';return;}var subject=encodeURIComponent('FORMWORKS project enquiry');var body=encodeURIComponent(lines.join('\\n'));window.location.href='mailto:'+contactEmail+'?subject='+subject+'&body='+body;message.textContent='Your email app should open with the enquiry prepared.';});}
-function initScene(){var canvas=document.getElementById('form-scene'),fallback=document.getElementById('scene-fallback');if(!canvas||!window.THREE)return;try{var THREE=window.THREE;var renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:window.devicePixelRatio<2});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;var scene=new THREE.Scene();var camera=new THREE.PerspectiveCamera(34,canvas.clientWidth/canvas.clientHeight,.1,100);camera.position.set(0,0,8.8);var group=new THREE.Group();scene.add(group);var metal=new THREE.MeshStandardMaterial({color:0xd7d3ca,metalness:.78,roughness:.27});var copper=new THREE.MeshStandardMaterial({color:0xd77b55,metalness:.68,roughness:.24});var dark=new THREE.MeshStandardMaterial({color:0x34332f,metalness:.85,roughness:.32});function beam(a,b,mat){var mid=new THREE.Vector3().addVectors(a,b).multiplyScalar(.5);var dir=new THREE.Vector3().subVectors(b,a);var mesh=new THREE.Mesh(new THREE.BoxGeometry(.075,.075,dir.length()),mat);mesh.position.copy(mid);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),dir.normalize());group.add(mesh);return mesh;}function frame(w,h,z,rot,mat,offset){var pts=[new THREE.Vector3(-w/2,-h/2,z),new THREE.Vector3(w/2,-h/2,z),new THREE.Vector3(w/2,h/2,z),new THREE.Vector3(-w/2,h/2,z)];var meshes=[];for(var i=0;i<4;i++){var a=pts[i].clone(),b=pts[(i+1)%4].clone();var m=beam(a,b,mat);meshes.push(m);}var g=new THREE.Group();meshes.forEach(function(m){group.remove(m);g.add(m);});g.rotation.set(rot.x,rot.y,rot.z);g.position.set(offset.x,offset.y,offset.z);group.add(g);return g;}var f1=frame(3.5,4.7,0,{x:0,y:.35,z:0},metal,{x:0,y:0,z:0});var f2=frame(2.8,3.9,.15,{x:.45,y:-.48,z:.16},copper,{x:.05,y:0,z:0});var f3=frame(2.1,3.1,-.2,{x:-.42,y:.68,z:-.1},dark,{x:0,y:.02,z:0});var connectors=[];for(var i=0;i<4;i++){var p1=new THREE.Vector3((i===0||i===3)?-1.75:1.75,(i<2)?-2.35:2.35,0);var p2=new THREE.Vector3((i===0||i===3)?-1.12:1.12,(i<2)?-1.55:1.55,.15);connectors.push(beam(p1,p2,copper));}var jointGeo=new THREE.BoxGeometry(.18,.18,.18);var joints=[];[[-1.75,-2.35,0],[1.75,-2.35,0],[1.75,2.35,0],[-1.75,2.35,0]].forEach(function(p,i){var m=new THREE.Mesh(jointGeo,i%2?metal:copper);m.position.set(p[0],p[1],p[2]);group.add(m);joints.push(m);});var ambient=new THREE.AmbientLight(0xffffff,.62);scene.add(ambient);var key=new THREE.DirectionalLight(0xffe3d4,2.6);key.position.set(3,5,6);scene.add(key);var rim=new THREE.PointLight(0xd77b55,12,14);rim.position.set(-4,-2,3);scene.add(rim);var fill=new THREE.PointLight(0x9ea8b3,7,14);fill.position.set(4,1,-4);scene.add(fill);var mouse={x:0,y:0},target={x:0,y:0},scroll=0;window.addEventListener('pointermove',function(e){mouse.x=(e.clientX/window.innerWidth-.5)*2;mouse.y=(e.clientY/window.innerHeight-.5)*2;},{passive:true});window.addEventListener('scroll',function(){scroll=window.scrollY/Math.max(1,window.innerHeight);},{passive:true});var clock=new THREE.Clock();var raf=0;function resize(){var w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}var ro=new ResizeObserver(resize);ro.observe(canvas);function render(){raf=requestAnimationFrame(render);var t=clock.getElapsedTime();target.x+=(mouse.x-target.x)*.035;target.y+=(mouse.y-target.y)*.035;group.rotation.y=.18+target.x*.16;group.rotation.x=target.y*.08;group.rotation.z=0;group.position.y=-scroll*.07;f1.rotation.y=.35;f2.rotation.x=.45;f3.rotation.y=.68;renderer.render(scene,camera);}if(fallback)fallback.style.display='none';canvas.style.opacity='1';render();window.addEventListener('pagehide',function(){cancelAnimationFrame(raf);ro.disconnect();renderer.dispose();},{once:true});}catch(err){canvas.style.display='none';if(fallback)fallback.style.display='block';}}
-window.addEventListener('load',function(){initScene();if(window.gsap&&!reduce){if(window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);gsap.from('.hero-copy > *',{y:24,opacity:0,duration:1.1,stagger:.12,ease:'power3.out',delay:.12});gsap.from('.hero-stage',{opacity:0,y:18,duration:1.4,ease:'power3.out',delay:.25});document.querySelectorAll('.cap-row,.step,.founder').forEach(function(el){gsap.from(el,{y:22,opacity:0,duration:.75,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%'}});});}}); 
+if(form){form.addEventListener('submit',function(e){e.preventDefault();if(!form.reportValidity())return;var data=new FormData(form),lines=[];data.forEach(function(value,key){if(String(value).trim())lines.push(key+': '+String(value).trim());});var contactEmail='';if(!contactEmail){message.textContent='Your details are valid, but enquiry delivery is not configured. Add the studio inbox before accepting submissions.';return;}var subject=encodeURIComponent('FORMWORKS project enquiry'),body=encodeURIComponent(lines.join('\\n'));window.location.href='mailto:'+contactEmail+'?subject='+subject+'&body='+body;message.textContent='Your email app should open with the enquiry prepared.';});}
 })();
 </script>
 </body>
