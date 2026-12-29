@@ -54,38 +54,25 @@ jobs:
           echo "Built files:"
           find dist -maxdepth 2 -type f | sort | head -80
 
-      - name: Restore the previous Formworks favicon only
+      - name: Apply the original transparent Formworks favicon only
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          from zipfile import ZipFile
           import re
-          old_archive = Path("formworks-dec-29-2026-7-15-57-pm.zip")
-          if not old_archive.is_file():
-              raise SystemExit("Previous Formworks archive is missing; refusing to guess a favicon.")
-          with ZipFile(old_archive) as z:
-              candidates = [n for n in z.namelist() if Path(n).name.lower() in {"favicon.svg", "favicon.png", "favicon.ico"}]
-              if not candidates:
-                  raise SystemExit("No previous favicon found in the earlier Formworks archive.")
-              candidates.sort(key=lambda n: (Path(n).suffix.lower() != ".svg", len(Path(n).parts), n.lower()))
-              chosen = candidates[0]
-              data = z.read(chosen)
+          source = Path("formworks-favicon.svg")
+          if not source.is_file():
+              raise SystemExit("Transparent Formworks favicon source is missing.")
           dist = Path("formworks-build/dist")
-          if chosen.lower().endswith(".svg"):
-              svg = data.decode("utf-8")
-              # Remove a full-canvas background rectangle while preserving the logo artwork.
-              svg = re.sub(r'<rect\b(?=[^>]*(?:width=["\'](?:100%|\d+)["\']) )[^>]*/>', '', svg, flags=re.I)
-              target = dist / "favicon.svg"
-              target.write_text(svg, encoding="utf-8")
-              for html in dist.rglob("*.html"):
-                  text = html.read_text(encoding="utf-8")
-                  text = re.sub(r'(<link\b[^>]*rel=["\'](?:icon|shortcut icon)["\'][^>]*href=["\'])[^"\']+(["\'][^>]*>)', r'\g<1>/favicon.svg\g<2>', text, flags=re.I)
-                  html.write_text(text, encoding="utf-8")
-              print(f"Restored previous transparent SVG favicon from {chosen} as /favicon.svg.")
-          else:
-              target = dist / Path(chosen).name
-              target.write_bytes(data)
-              print(f"Restored previous favicon from {chosen} to {target}.")
+          (dist / "favicon.svg").write_bytes(source.read_bytes())
+          for html in dist.rglob("*.html"):
+              text = html.read_text(encoding="utf-8")
+              link = '<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261229-transparent">'
+              if re.search(r'<link\\b[^>]*rel=["\\'](?:icon|shortcut icon)["\\'][^>]*>', text, flags=re.I):
+                  text = re.sub(r'<link\\b[^>]*rel=["\\'](?:icon|shortcut icon)["\\'][^>]*>', link, text, flags=re.I)
+              else:
+                  text = re.sub(r'</head>', link + '\\n</head>', text, count=1, flags=re.I)
+              html.write_text(text, encoding="utf-8")
+          print("Installed the transparent three-facet Formworks favicon and explicitly linked it in the built HTML.")
           PY
 
       - name: Configure Worker to serve the ZIP build and retain enquiry API
