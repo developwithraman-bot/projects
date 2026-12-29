@@ -652,7 +652,7 @@ const frame=ms=>{raf=requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last
   gallery.style.pointerEvents=studyScale>.08?'auto':'none';
   gallery.style.transform=`translate3d(0,${(1-studyScale)*34}px,0) scale(${.965+studyScale*.035})`;
   gallery.style.filter=`blur(${(1-studyScale)*10}px)`;
-  studies.visible=false;
+  // The DOM gallery replaces the former WebGL card meshes.
   const box=$('#studio').getBoundingClientRect(),run=-box.top,m=Math.max(0,Math.min(1,(run+1.5*h)/(2.5*h))),done_=box.bottom<h,sm=T.MathUtils.smoothstep;
   q+=(Math.max(0,Math.min(1,(run-h)/(box.height-3*h)))*3-q)*(calm?1:1-Math.exp(-dt*5));
   const t2=calm?(m<.5?0:1):sm(m,.02,.82),e=t2>0?1:0,z=-q*14,appear=e;
