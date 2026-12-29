@@ -183,10 +183,18 @@ jobs:
               assert(logoPulse > 8, name + ': liquid logo displacement is not animating during intro');
               home.logoDisplacementAtIntro = logoPulse;
 
-              // Sample actual display-synchronised frame intervals while the
-              // WebGL monolith is active, not while the editorial page is static.
-              await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 4.5, behavior: 'instant' }));
-              await page.waitForTimeout(900);
+              // Measure the active renderer path. On accelerated hardware this
+              // samples the WebGL corridor. On SwiftShader it samples the
+              // lightweight Lenis/SVG fallback while scrolling.
+              if (home.canvasCount > 0) {
+                home.rendererMode = 'webgl';
+                await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 4.5, behavior: 'instant' }));
+              } else {
+                home.rendererMode = 'software-fallback';
+                await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 0.72, behavior: 'instant' }));
+                await page.mouse.wheel(0, 640);
+              }
+              await page.waitForTimeout(350);
               const fps = await page.evaluate(async () => {
                 const intervals = [];
                 let previous;
@@ -209,8 +217,8 @@ jobs:
                   frames: intervals.length,
                 };
               });
-              home.fps = fps;
-              assert(fps.averageFps >= 45, name + ': active 3D frame rate fell below the 45 FPS regression floor (' + fps.averageFps + ' FPS)');
+              home.framePacing = fps;
+              assert(fps.averageFps >= 45, name + ': active ' + home.rendererMode + ' frame pacing fell below the 45 FPS regression floor (' + fps.averageFps + ' FPS)');
 
               await page.locator('#plansec').scrollIntoViewIfNeeded();
               await page.waitForTimeout(1800);
@@ -239,7 +247,11 @@ jobs:
                 };
               });
               home.transition = transition;
-              assert.equal(transition.canvasOpacity, '0', name + ': the 3D canvas must be cleared after the portal section');
+              if (home.canvasCount > 0) {
+                assert.equal(transition.canvasOpacity, '0', name + ': the 3D canvas must be cleared after the portal section');
+              } else {
+                assert.equal(transition.canvasOpacity, null, name + ': software fallback must not create a WebGL canvas');
+              }
               assert.equal(transition.intro?.visibility, 'hidden', name + ': intro mask must be fully hidden over the editorial content');
               await page.screenshot({ path: 'qa-output/' + name + '-plans.png', fullPage: false });
 
