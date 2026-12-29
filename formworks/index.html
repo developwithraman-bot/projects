@@ -791,7 +791,7 @@ const loop=t=>{requestAnimationFrame(loop);if(lenis)lenis.raf(t);x+=(tx-x)*.18;y
 
 </script>
 <script>
-(()=>{const b=document.getElementById('sound'),f=document.querySelector('form');let ac,out,wind,windF,held=0,last=scrollY;
+(()=>{const b=document.getElementById('sound');let ac,out,wind,windF,held=0,last=scrollY;
 function build(c){const out=c.createGain();out.gain.value=0;
  const comp=c.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;out.connect(comp).connect(c.destination);
  const gain=(v,to)=>{const g=c.createGain();g.gain.value=v;if(to)g.connect(to);return g};
@@ -826,8 +826,7 @@ b.onclick=()=>{const v=!on();if(!ac){ac=new (window.AudioContext||window.webkitA
 document.addEventListener('pointerover',e=>{const t=e.target.closest('button,summary,a');if(t&&!t.contains(e.relatedTarget))tick()});
 addEventListener('pointerdown',e=>{if(!e.target.closest('button,a,input,textarea,summary,dialog'))held=1});['pointerup','pointercancel','blur'].forEach(n=>addEventListener(n,()=>held=0));
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
-try{const d=JSON.parse(localStorage.getItem('fw-draft')||'{}');for(const k in d)if(f.elements[k]&&k!=='form-name')f.elements[k].value=d[k]}catch(_){}
-f.addEventListener('input',()=>{try{localStorage.setItem('fw-draft',JSON.stringify(Object.fromEntries(new FormData(f))))}catch(_){}})})();
+})();
 
 </script>
 <script>
