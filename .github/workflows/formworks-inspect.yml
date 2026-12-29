@@ -25,35 +25,22 @@ jobs:
           with ZipFile("formworks-dec-29-2026-10-12-10-pm.zip") as z:
               assert z.testzip() is None
               z.extractall("inspect-source")
-          root = Path("inspect-source")
-          def show(path, ranges):
-              p = root / path
+          root=Path("inspect-source")
+          def show(path,ranges):
+              p=root/path
               if not p.exists(): return
-              lines = p.read_text(encoding="utf-8").splitlines()
-              print("\\n===== " + path + " =====")
+              lines=p.read_text(encoding="utf-8").splitlines()
+              print("\\n===== "+path+" =====")
               for lo,hi in ranges:
                   print(f"--- {lo}-{hi} ---")
                   for i in range(lo-1,min(hi,len(lines))):
                       line=lines[i]
-                      if len(line)>1100: line=line[:1100]+" ...[truncated]"
+                      if len(line)>1200: line=line[:1200]+" ...[truncated]"
                       print(f"{i+1}: {line}")
-          show("src/App.tsx",[(179,350),(480,760),(760,1050)])
-          show("src/index.css",[(1,420)])
-          for path in ["src/components/EditorialSections.tsx","src/components/StudioFooter.tsx","src/components/EnquiryModal.tsx","src/lib/monolithEngine.ts"]:
-              p=root/path
-              if not p.exists(): continue
-              lines=p.read_text(encoding="utf-8").splitlines()
-              terms = re.compile(r"discuss|cursor|portal|background|clearColor|scene\.background|color\.set|color\.lerp|introProgress|stage|theme|transition",re.I)
-              hits=[i for i,line in enumerate(lines) if terms.search(line)]
-              print("\\n===== " + path + " relevant matches =====")
-              seen=set()
-              for i in hits:
-                  for j in range(max(0,i-2),min(len(lines),i+3)):
-                      if j in seen: continue
-                      seen.add(j)
-                      line=lines[j]
-                      if len(line)>1000: line=line[:1000]+" ...[truncated]"
-                      print(f"{j+1}: {line}")
+          show("src/index.css",[(420,900),(900,1400)])
+          show("src/components/EditorialSections.tsx",[(1,240)])
+          show("src/components/StudioFooter.tsx",[(1,270)])
+          show("src/lib/monolithEngine.ts",[(1818,1975),(2220,2365)])
           PY
 
 
