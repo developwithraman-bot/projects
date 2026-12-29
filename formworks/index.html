@@ -10,7 +10,7 @@
 <meta name="description" content="A two-person web studio. Raman and Aryaman design and build websites shaped around your brief.">
 <meta property="og:title" content="FORMWORKS | Web design studio"><meta property="og:description" content="Websites with weight, shaped around your brief."><meta property="og:type" content="website"><meta name="theme-color" content="#050505">
 <meta name="claude:search" content="Website of FORMWORKS, a web design studio. An independent web studio: selected work, services, a transparent project process, project configurator and secure enquiry workflow.">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#fff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:inherit;margin:0}
@@ -447,6 +447,17 @@ dialog[data-lenis-prevent]{width:min(44rem,calc(100vw - 2rem));max-height:min(88
 @media(prefers-reduced-motion:reduce){.brand-social,#scroll-progress{transition:none}}
 /* The completed emblem replaces the thin header progress rule. */
 header::after{display:none!important}
+
+/* Formworks type system: architectural display + neutral interface */
+:root{--fw-display:"Space Grotesk",Inter,sans-serif;--fw-body:Inter,system-ui,sans-serif}
+body,button,input,textarea{font-family:var(--fw-body)}
+.wide,.scene :is(h1,h2),#shop h2.wide,#shop h3,.tiles h3,header b{font-family:var(--fw-display);font-stretch:normal}
+.scene :is(h1,h2){letter-spacing:-.055em;font-weight:500}
+#shop h2.wide{letter-spacing:-.045em;font-weight:500}
+#shop h3,.tiles h3{letter-spacing:-.025em}
+#portal-hint{position:fixed;z-index:6;left:50%;bottom:calc(1.4rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:.65rem 1rem;border:1px solid #ffffff30;border-radius:99px;background:#080808b8;color:#e9e8e3;font:500 .68rem/1 var(--fw-body);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .35s}
+body.portal-interact #portal-hint{opacity:.9}
+@media(max-width:600px){#portal-hint{font-size:.58rem;bottom:calc(.8rem + env(safe-area-inset-bottom,0px))}}
 </style></noscript>
 </head>
 <body class="intro">
@@ -456,7 +467,7 @@ header::after{display:none!important}
 <section class="scene"><h2 class="wide">First, we listen</h2><p>Who is it for, and what should they do when they arrive?</p></section>
 <section class="scene"><h2 class="wide">Then we take it apart</h2><p>We test your idea from every side before we design it.</p></section>
 <section class="scene"><h2 class="wide">Two people. One clear team.</h2><p>Raman and Aryaman design your site, then build it themselves.</p></section>
-<section class="scene"><h2 class="wide">Our projects</h2><p>Nine live projects. Take a moment, drag to explore, and select a study to visit.</p></section>
+<section class="scene"><h2 class="wide">Enter the form</h2><p>Move through the space. Grab a floating form, turn it, and change its orbit.</p></section>
 <section class="scene"><h2 class="wide">Bring us the rough idea</h2><p>A few lines is enough to start.</p><button class="talk">Start a project</button></section>
 <div id="where" aria-hidden="true"></div><div id="dot" aria-hidden="true"></div>
 <dialog data-lenis-prevent aria-labelledby="enquiry-title"><form id="enquiry" novalidate>
@@ -668,73 +679,57 @@ const core=new T.Mesh(new T.IcosahedronGeometry(.38,3),new T.MeshBasicMaterial({
 const hc=document.createElement('canvas');hc.width=hc.height=128;{const g=hc.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,255,255,.9)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,128,128)}
 const halo=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(hc),blending:T.AdditiveBlending,depthWrite:false,transparent:true}));mono.add(halo);
 const lamp=new T.PointLight(0xffffff,1.3,14);scene.add(lamp);
-// the studies, as glass slabs in orbit
+// Interactive floating forms replace the project carousel.
 const studies=new T.Group();scene.add(studies);
-const slabs=WORK.map((item,i)=>{
-  const c=document.createElement('canvas');c.width=1024;c.height=640;
-  const g=c.getContext('2d');
-  const tex=new T.CanvasTexture(c);tex.encoding=T.sRGBEncoding;
-  const face=new T.MeshBasicMaterial({map:tex,transparent:false,opacity:1,depthWrite:true});
-  const edge=new T.MeshStandardMaterial({color:0x9d9d9d,metalness:.75,roughness:.38});
-  const m=new T.Mesh(new T.BoxGeometry(2.55,1.58,.07),[edge,edge,edge,edge,face,edge]);
-  const a=i/WORK.length*Math.PI*2;
-  const anchor=shards[6+i%6];
-  const to=new V(Math.sin(a)*4.75,Math.sin(a*2)*.38,Math.cos(a)*4.75);
-  const toQuat=new T.Quaternion().setFromAxisAngle(new V(0,1,0),a);
-  m.position.copy(anchor.c);m.quaternion.copy(toQuat);m.scale.set(.018,.025,.16);studies.add(m);
-  const img=new Image();
-  img.onload=()=>{
-    g.drawImage(img,0,0,1024,640);
-    const shade=g.createLinearGradient(0,330,0,640);
-    shade.addColorStop(0,'rgba(0,0,0,0)');shade.addColorStop(.48,'rgba(0,0,0,.24)');shade.addColorStop(1,'rgba(0,0,0,.78)');
-    g.fillStyle=shade;g.fillRect(0,0,1024,640);
-    g.fillStyle='#ffffff';g.font='600 62px Arial';g.fillText(item.name.toUpperCase(),54,520);
-    g.fillStyle='rgba(255,255,255,.72)';g.font='24px Arial';g.fillText('OPEN STUDY  â',56,574);
-    g.fillStyle='rgba(255,255,255,.55)';g.font='18px Arial';g.fillText(String(i+1).padStart(2,'0')+' / '+String(WORK.length).padStart(2,'0'),950,574);
-    tex.needsUpdate=true;
-  };
-  img.src=item.shot;
-  return{m,tex,face,edge,anchor:anchor.c.clone(),normal:anchor.n.clone(),to,toQuat,hover:1};
-});
+const interactiveForms=[];
+const formMats=[
+  new T.MeshStandardMaterial({color:0xe8e6df,metalness:.72,roughness:.24,envMapIntensity:1.15}),
+  new T.MeshStandardMaterial({color:0x9da9b4,metalness:.82,roughness:.2,envMapIntensity:1.25}),
+  new T.MeshStandardMaterial({color:0xc5a77b,metalness:.68,roughness:.28,envMapIntensity:1.1})
+];
+const formGeos=[
+  new T.IcosahedronGeometry(.72,1),new T.OctahedronGeometry(.82,0),
+  new T.DodecahedronGeometry(.7,0),new T.TorusKnotGeometry(.48,.12,72,8,2,3),
+  new T.TorusGeometry(.58,.1,8,36),new T.IcosahedronGeometry(.62,0),
+  new T.OctahedronGeometry(.66,1),new T.TorusGeometry(.42,.075,6,28)
+];
+for(let i=0;i<formGeos.length;i++){
+  const mesh=new T.Mesh(formGeos[i],formMats[i%formMats.length]);
+  const a=i/formGeos.length*Math.PI*2,rad=2.25+(i%3)*.52;
+  const home=new V(Math.cos(a)*rad,Math.sin(a*1.7)*1.55,Math.sin(a)*rad);
+  mesh.position.copy(home);mesh.scale.setScalar(.001);mesh.userData.home=home.clone();
+  mesh.userData.phase=a;mesh.userData.base=.72+(i%4)*.12;
+  mesh.userData.spin=new V((i%2?.16:-.12),.18+(i%3)*.05,(i%2?-.1:.12));
+  studies.add(mesh);interactiveForms.push(mesh);
+}
+const portalHint=document.createElement('div');portalHint.id='portal-hint';portalHint.textContent='Drag to rotate · Tap a form to isolate';document.body.appendChild(portalHint);
 const studyRaycaster=new T.Raycaster(),studyPointer=new T.Vector2();
-const studyAnchorWorld=new V(),studyNormalWorld=new V(),studyNormalLocal=new V(),studyFront=new V(0,0,1);
-const studyMonoWorldQ=new T.Quaternion(),studyWorldInv=new T.Quaternion(),studyFromQ=new T.Quaternion();
-let studyDrag=false,studyDragX=0,studyDragOffset=0,studyDragVelocity=0,studyDidDrag=false,studyHover=-1,studyScale=0;
+let studyScale=0,studyDrag=false,studyDragX=0,studyDragY=0,studyHover=-1,studySelected=-1;
 const studyPick=e=>{
-  if(!studies.visible)return -1;
   const r=R.domElement.getBoundingClientRect();
   studyPointer.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);
   studyRaycaster.setFromCamera(studyPointer,cam);
-  const hit=studyRaycaster.intersectObjects(slabs.map(s=>s.m),false)[0];
-  return hit?slabs.findIndex(s=>s.m===hit.object):-1;
+  const hits=studyRaycaster.intersectObjects(interactiveForms,false);
+  return hits.length?interactiveForms.indexOf(hits[0].object):-1;
 };
 document.addEventListener('pointerdown',e=>{
   if(!studies.visible||e.target.closest('button,a,input,textarea,summary,dialog'))return;
-  studyDrag=true;studyDragX=e.clientX;studyDidDrag=false;
-  document.body.style.cursor='grabbing';
+  const hit=studyPick(e);
+  if(hit>=0){studySelected=studySelected===hit?-1:hit;studyDrag=true;studyDragX=e.clientX;studyDragY=e.clientY;document.body.style.cursor='grabbing';}
 });
 document.addEventListener('pointermove',e=>{
   if(!studies.visible)return;
   if(studyDrag){
-    const dx=e.clientX-studyDragX;
-    if(Math.abs(dx)>2)studyDidDrag=true;
-    studyDragVelocity=dx/innerWidth*2.4;studyDragOffset+=studyDragVelocity;studyDragX=e.clientX;
-    return;
+    const dx=e.clientX-studyDragX,dy=e.clientY-studyDragY;
+    studies.rotation.y+=dx*.006;studies.rotation.x+=dy*.004;
+    studyDragX=e.clientX;studyDragY=e.clientY;return;
   }
   if(e.target.closest('button,a,input,textarea,summary,dialog'))return;
-  const hit=studyPick(e);
-  if(hit!==studyHover){studyHover=hit;document.body.style.cursor=hit>=0?'pointer':'';}
-  slabs.forEach((s,i)=>s.hover=i===hit?1.055:1);
+  const hit=studyPick(e);studyHover=hit;document.body.style.cursor=hit>=0?'grab':'';
 });
 const stopStudyDrag=()=>{studyDrag=false;document.body.style.cursor='';};
 document.addEventListener('pointerup',stopStudyDrag);
 document.addEventListener('pointercancel',stopStudyDrag);
-document.addEventListener('click',e=>{
-  if(!studies.visible||e.target.closest('button,a,input,textarea,summary,dialog'))return;
-  if(studyDidDrag){studyDidDrag=false;return;}
-  const hit=studyPick(e);
-  if(hit>=0)window.open(WORK[hit].url,'_blank','noopener,noreferrer');
-});
 // one row per chapter: camera distance, height, opening, stone x, studies
 const K=[[13,.2,0,1.5,0],[9,1.4,0,-1.5,0],[12,.3,.6,1.5,0],[14,-.6,1.5,-1.6,0],[15,1.6,.25,0,1],[14,0,0,0,0]];
 // studio journey: a twisting stone corridor with four stations
@@ -827,25 +822,17 @@ const frame=ms=>{raf=requestAnimationFrame(frame);const frameMs=ms-last,dt=Math.
   lamp.position.set(cx*5,cy*4,3.5);halo.scale.setScalar(.4+open*3.2+Math.sin(t*1.8)*.15);halo.material.opacity=Math.min(.8,open);
   const studyTarget=Math.max(0,Math.min(1,st));
   studyScale+=(studyTarget-studyScale)*(calm?1:1-Math.exp(-dt*4.5));
-  studies.visible=studyScale>.002;
-  if(!studyDrag){studyDragOffset+=studyDragVelocity;studyDragVelocity*=Math.pow(.92,dt*60);if(Math.abs(studyDragVelocity)<.00005)studyDragVelocity=0;}
-  studies.rotation.y=p*1.8+studyDragOffset;
-  mono.updateMatrixWorld(true);studies.updateMatrixWorld(true);
-  mono.getWorldQuaternion(studyMonoWorldQ);
-  studies.getWorldQuaternion(studyWorldInv).invert();
-  slabs.forEach((slab,i)=>{
-    const stagger=i*.035,raw=Math.max(0,Math.min(1,(studyScale-stagger)/(1-stagger)));
-    const e=calm?raw:T.MathUtils.smootherstep(raw,0,1);
-    studyAnchorWorld.copy(slab.anchor).applyMatrix4(mono.matrixWorld);
-    studyNormalWorld.copy(slab.normal).applyQuaternion(studyMonoWorldQ).normalize();
-    studyAnchorWorld.addScaledVector(studyNormalWorld,.16);
-    studies.worldToLocal(studyAnchorWorld);
-    studyNormalLocal.copy(studyNormalWorld).applyQuaternion(studyWorldInv).normalize();
-    studyFromQ.setFromUnitVectors(studyFront,studyNormalLocal);
-    slab.m.position.copy(studyAnchorWorld).lerp(slab.to,e);
-    slab.m.quaternion.slerpQuaternions(studyFromQ,slab.toQuat,e);
-    const size=.018+.982*e,depth=.16+.84*e,hover=1+(slab.hover-1)*e;
-    slab.m.scale.set(size*hover,(.025+.975*e)*hover,depth*hover);
+  studies.visible=studyScale>.002;document.body.classList.toggle('portal-interact',studyScale>.08);
+  studies.rotation.y+=(cx*.24-studies.rotation.y)*.018;
+  interactiveForms.forEach((mesh,i)=>{
+    const phase=mesh.userData.phase,home=mesh.userData.home;
+    const spread=studyScale*(studySelected===i?1.42:1);
+    const hover=studyHover===i?1.16:1;
+    const selected=studySelected===i?1.28:1;
+    mesh.position.set(home.x*spread+cx*.12,home.y*spread+cy*.1,home.z*spread);
+    if(!studyDrag){mesh.rotation.x+=mesh.userData.spin.x*.002;mesh.rotation.y+=mesh.userData.spin.y*.002;mesh.rotation.z+=mesh.userData.spin.z*.002;}
+    const target=mesh.userData.base*studyScale*hover*selected;
+    const sc=mesh.scale.x+(target-mesh.scale.x)*.16;mesh.scale.setScalar(Math.max(.001,sc));
   });
   const box=$('#studio').getBoundingClientRect(),run=-box.top,m=Math.max(0,Math.min(1,(run+h)/(2*h))),done_=box.bottom<h,sm=T.MathUtils.smoothstep;
   q+=(Math.max(0,Math.min(1,(run-h)/(box.height-3*h)))*3-q)*(calm?1:1-Math.exp(-dt*5));
@@ -860,7 +847,7 @@ const frame=ms=>{raf=requestAnimationFrame(frame);const frameMs=ms-last,dt=Math.
   }else dust.position.z=0;
   $$('.stage').forEach((el,i)=>soft(el,q-i,done_?0:sm(run,h*.6,h)));
   const low=id=>$(id).getBoundingClientRect().top<h*.5;
-  $('#bar').dataset.n=zp<1?'Formworks':!past?['Arrival','Listen','Open','People','Studies','Begin'][Math.round(p)]:!done_?['Brief','Quote','Screens','Launch'][Math.round(q)]:low('#faq')?'Questions':low('#build')?'Build':'Plans';
+  $('#bar').dataset.n=zp<1?'Formworks':!past?['Arrival','Listen','Open','People','Interact','Begin'][Math.round(p)]:!done_?['Brief','Quote','Screens','Launch'][Math.round(q)]:low('#faq')?'Questions':low('#build')?'Build':'Plans';
   R.toneMappingExposure=done_?.55:1;
   const mid=t2>0&&t2<1;shoot(mid?rtB:rtA);
   U.t.value=mid?t2:0;U.time.value=t;U.v.value=calm?0:Math.min(1,vel+(past?0:Math.pow(Math.sin(Math.PI*(p%1)),2)*.28));
