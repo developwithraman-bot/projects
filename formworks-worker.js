@@ -59,12 +59,11 @@ export default {
       let html = await assetResponse.text();
       const unifyButtons = `<script id="formworks-unified-cta">
 (() => {
-  const labels = /^(open portal|start my project|start the project|start a project)$/i;
-  const clean = el => (el.innerText || el.textContent || '').replace(/\\s+/g, ' ').trim();
-  const candidates = () => [...document.querySelectorAll('button, a[role="button"], [role="button"]')].filter(el => labels.test(clean(el)));
+  const clean = el => (el.innerText || el.textContent || '').replace(/\\s+/g, ' ').trim().toLowerCase();
+  const candidates = () => [...document.querySelectorAll('button, a, [role="button"]')].filter(el => /open portal|start my project|start the project|start a project/i.test(clean(el)));
   const sync = () => {
     const items = candidates();
-    const reference = items.find(el => /^open portal$/i.test(clean(el))) || items.find(el => /^start my project$/i.test(clean(el)));
+    const reference = items.find(el => clean(el).includes('open portal')) || items.find(el => clean(el).includes('start my project'));
     if (!reference) return;
     for (const el of items) {
       if (el === reference) continue;
