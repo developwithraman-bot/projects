@@ -1525,6 +1525,18 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}.story-stage{transition:back
 @media(max-width:760px){#project-dialog{width:calc(100vw - 22px);max-height:calc(100dvh - 22px);border-radius:20px;overflow:auto}#project-dialog[open]{grid-template-columns:1fr;grid-template-rows:minmax(210px,40dvh) auto}.project-dialog-visual{min-height:210px}.project-dialog-visual img{inset:4%;width:92%;height:92%;transform:none;animation:none}.project-dialog-info{padding:28px 24px 24px}#project-dialog-title{font-size:clamp(2.7rem,13vw,4.4rem);margin:16px 0 12px}#project-dialog-description{font-size:13px}.project-dialog-bottom{margin-top:28px}.project-dialog-close{right:12px;top:12px;width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){#project-dialog[open],#project-dialog::backdrop,.project-dialog-visual img{animation:none!important}#track .card .art>img,#track .card .art:before{transition:none!important}}
 </style>
+<style id="formworks-motion-polish">
+html{scroll-behavior:smooth}
+#track .card{will-change:transform,opacity,filter;backface-visibility:hidden;transform-style:preserve-3d;transition:filter .65s cubic-bezier(.2,.7,.2,1)}
+#track .card .art{transform-style:preserve-3d;backface-visibility:hidden}
+#track .card .art img{backface-visibility:hidden}
+#gal{overscroll-behavior:contain}
+a,button{ -webkit-tap-highlight-color:transparent}
+button,a{transition-timing-function:cubic-bezier(.2,.7,.2,1)}
+#project-dialog{will-change:transform,opacity}
+#project-dialog[open]{animation:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#track .card{will-change:auto}}
+</style>
 </head>
 <body>
 <div class="site-cursor" id="site-cursor" aria-hidden="true"></div><div class="site-cursor-ring" id="site-cursor-ring" aria-hidden="true"></div>
@@ -1633,7 +1645,7 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
  panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
  addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
 })();
-const projectData=[{"name":"KASANE","type":"Japanese visual archive","tag":"01 / VISUAL ARCHIVE","url":"https://kasane.ramans.workers.dev","image":"/work-thumbnails/kasane.jpg"},{"name":"KASANE AUDIO","type":"Personal audio experience","tag":"02 / PERSONAL AUDIO","url":"https://kasane-audio.ramans.workers.dev","image":"/work-thumbnails/kasane-audio.jpg"},{"name":"SOLSTICE","type":"The glass observatory","tag":"03 / LIGHT · SPACE · TIME","url":"https://solstice.ramans.workers.dev","image":"/work-thumbnails/solstice.jpg"},{"name":"KOHRA","type":"A tea house in the mist","tag":"04 / TEA · ORIGIN · RITUAL","url":"https://kohra.ramans.workers.dev","image":"/work-thumbnails/kohra.jpg"},{"name":"KYO","type":"Independent image journal","tag":"05 / TOKYO IMAGE CULTURE","url":"https://kyo.ramans.workers.dev","image":"/work-thumbnails/kyo.jpg"},{"name":"AURELLE","type":"Considered fashion storefront","tag":"06 / FASHION · EDITION 01","url":"https://aurelle.ramans.workers.dev","image":"/work-thumbnails/aurelle.jpg"},{"name":"SABLE","type":"Material and light studies","tag":"07 / FORM · LIGHT · MATTER","url":"https://sable.ramans.workers.dev","image":"/work-thumbnails/sable.jpg"},{"name":"PARALLAX","type":"A gravitational lensing study","tag":"08 / DEEP FIELD STUDY","url":"https://parallax.ramans.workers.dev","image":"/work-thumbnails/parallax.jpg"},{"name":"OBSCURA","type":"Monochrome spatial experiment","tag":"09 / VISUAL EXPERIMENT","url":"https://obscura.ramans.workers.dev","image":"/work-thumbnails/obscura.jpg","previewNote":"PREVIEW UNAVAILABLE"}];
+const projectData=[{"name":"KASANE","type":"Japanese visual archive","tag":"01 / VISUAL ARCHIVE","url":"https://kasane.ramans.workers.dev","image":"/work-thumbnails/kasane.jpg"},{"name":"SOLSTICE","type":"The glass observatory","tag":"03 / LIGHT · SPACE · TIME","url":"https://solstice.ramans.workers.dev","image":"/work-thumbnails/solstice.jpg"},{"name":"KOHRA","type":"A tea house in the mist","tag":"04 / TEA · ORIGIN · RITUAL","url":"https://kohra.ramans.workers.dev","image":"/work-thumbnails/kohra.jpg"},{"name":"KYO","type":"Independent image journal","tag":"05 / TOKYO IMAGE CULTURE","url":"https://kyo.ramans.workers.dev","image":"/work-thumbnails/kyo.jpg"},{"name":"AURELLE","type":"Considered fashion storefront","tag":"06 / FASHION · EDITION 01","url":"https://aurelle.ramans.workers.dev","image":"/work-thumbnails/aurelle.jpg"},{"name":"SABLE","type":"Material and light studies","tag":"07 / FORM · LIGHT · MATTER","url":"https://sable.ramans.workers.dev","image":"/work-thumbnails/sable.jpg"},{"name":"PARALLAX","type":"A gravitational lensing study","tag":"08 / DEEP FIELD STUDY","url":"https://parallax.ramans.workers.dev","image":"/work-thumbnails/parallax.jpg"},{"name":"OBSCURA","type":"Monochrome spatial experiment","tag":"09 / VISUAL EXPERIMENT","url":"https://obscura.ramans.workers.dev","image":"/work-thumbnails/obscura.jpg","previewNote":"PREVIEW UNAVAILABLE"}];
 $('track').innerHTML=projectData.map((p,i)=>{
  const index=String(i+1).padStart(2,'0');
  const note=p.previewNote?'<span class="card-preview-note">'+p.previewNote+'</span>':'';
@@ -1928,9 +1940,9 @@ const measureGallery=()=>{
 const galleryTick=(time,delta)=>{
  if(document.hidden||!galleryTotal)return;
  const dt=Math.max(0,Math.min(40,delta||16))/1000;
- const cycleSpeed=still?.032:.095;
+ const cycleSpeed=still?.028:.115;
  galleryState.position=galleryMod(galleryState.position+cycleSpeed*dt+galleryMomentum*dt,galleryTotal);
- galleryMomentum*=Math.exp(-dt*(still?1.8:2.15));
+ galleryMomentum*=Math.exp(-dt*(still?1.65:1.9));
  if(Math.abs(galleryMomentum)<.012)galleryMomentum=0;
  renderGallery();
 };
@@ -1989,9 +2001,22 @@ const projectDialogDescription=$('project-dialog-description');
 const projectDialogKicker=$('project-dialog-kicker');
 const projectDialogIndex=$('project-dialog-index');
 const projectDialogLink=$('project-dialog-link');
-const closeProjectDialog=()=>{if(projectDialog?.open)projectDialog.close();};
-const openProjectDialog=index=>{
+let projectExpandTimeline=null,projectExpandClone=null;
+const cleanupProjectExpand=()=>{
+ if(projectExpandTimeline){projectExpandTimeline.kill();projectExpandTimeline=null;}
+ if(projectExpandClone){projectExpandClone.remove();projectExpandClone=null;}
+ projectDialogImage.style.visibility='';
+ projectDialog.style.opacity='';
+};
+const closeProjectDialog=()=>{
+ if(!projectDialog?.open)return;
+ if(window.gsap){
+  gsap.to(projectDialog,{opacity:0,y:18,scale:.985,duration:.28,ease:'power2.in',onComplete:()=>{projectDialog.close();projectDialog.style.transform='';cleanupProjectExpand();}});
+ }else{projectDialog.close();cleanupProjectExpand();}
+};
+const openProjectDialog=(index,sourceCard)=>{
  const project=projectData[index];if(!project||!projectDialog)return;
+ cleanupProjectExpand();
  projectDialogImage.src=project.image;
  projectDialogImage.alt=project.name+' website screenshot';
  projectDialogTitle.textContent=project.name;
@@ -1999,17 +2024,40 @@ const openProjectDialog=index=>{
  projectDialogKicker.textContent=project.tag;
  projectDialogIndex.textContent=String(index+1).padStart(2,'0')+' / '+String(projectData.length).padStart(2,'0');
  projectDialogLink.href=project.url;
- if(!projectDialog.open)projectDialog.showModal();
+ projectDialog.style.opacity='0';
+ projectDialog.showModal();
+ const from=sourceCard?.querySelector('.art img')?.getBoundingClientRect();
+ const to=projectDialogImage.getBoundingClientRect();
+ if(from&&to&&window.gsap){
+  const clone=sourceCard.querySelector('.art img').cloneNode();
+  projectExpandClone=clone;
+  Object.assign(clone.style,{position:'fixed',left:from.left+'px',top:from.top+'px',width:from.width+'px',height:from.height+'px',margin:'0',objectFit:'cover',objectPosition:'center',borderRadius:'15px',zIndex:'2147483000',pointerEvents:'none',transformOrigin:'top left',willChange:'left,top,width,height,transform,border-radius',boxShadow:'0 24px 80px rgba(0,0,0,.42)'});
+  document.body.appendChild(clone);
+  projectDialogImage.style.visibility='hidden';
+  gsap.set(projectDialog,{opacity:0,y:24,scale:.975});
+  projectExpandTimeline=gsap.timeline({onComplete:()=>{
+   projectDialogImage.style.visibility='';
+   if(projectExpandClone){projectExpandClone.remove();projectExpandClone=null;}
+   gsap.to(projectDialog,{opacity:1,y:0,scale:1,duration:.55,ease:'power3.out'});
+   projectExpandTimeline=null;
+  }});
+  projectExpandTimeline.to(clone,{left:to.left,top:to.top,width:to.width,height:to.height,borderRadius:8,duration:.78,ease:'power3.inOut'},0)
+   .to(clone,{rotationY:-5,rotationX:2,duration:.78,ease:'power3.inOut'},0);
+ }else{
+  projectDialog.style.opacity='1';
+  if(window.gsap)gsap.fromTo(projectDialog,{y:30,scale:.96,opacity:0},{y:0,scale:1,opacity:1,duration:.7,ease:'power3.out'});
+ }
 };
 track.addEventListener('click',event=>{
  const card=event.target.closest('.card');
  if(!card)return;
  if(performance.now()<gallerySuppressUntil){event.preventDefault();return;}
  const index=Number(card.dataset.project);
- if(Number.isInteger(index)&&projectData[index]){event.preventDefault();openProjectDialog(index);}
+ if(Number.isInteger(index)&&projectData[index]){event.preventDefault();openProjectDialog(index,card);}
 });
 projectDialog?.querySelector('.project-dialog-close')?.addEventListener('click',closeProjectDialog);
 projectDialog?.addEventListener('click',event=>{if(event.target===projectDialog)closeProjectDialog();});
+projectDialog?.addEventListener('close',()=>{cleanupProjectExpand();projectDialog.style.opacity='';});
 
 measureGallery();
 window.addEventListener('resize',measureGallery,{passive:true});
