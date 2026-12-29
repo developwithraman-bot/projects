@@ -333,6 +333,9 @@ header [aria-current=true]{background:#ffffff24}
 @media(max-width:600px){#cue{gap:.8rem;font-size:.68rem;bottom:calc(.9rem + env(safe-area-inset-bottom,0px))}#cue>span{display:none}#sound .sound-icon{width:14px;height:14px}}
 
 /* Stable, centered intro controls and deliberate transition timing. */
+body.intro #cue{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+body.intro #sound{display:inline-flex!important}
+
 #cue{
   position:fixed!important;z-index:40!important;left:50%!important;right:auto!important;
   bottom:calc(1.2rem + env(safe-area-inset-bottom,0px))!important;
