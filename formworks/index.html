@@ -498,7 +498,7 @@ const slabs=WORK.map((item,i)=>{
   m.rotation.y=a;studies.add(m);
   const img=new Image();
   img.onload=()=>{
-    g.drawImage(img,0,0,1024,640);
+    g.drawImage(img,0,0,768,480);
     const shade=g.createLinearGradient(0,247,0,480);
     shade.addColorStop(0,'rgba(0,0,0,0)');shade.addColorStop(.48,'rgba(0,0,0,.24)');shade.addColorStop(1,'rgba(0,0,0,.78)');
     g.fillStyle=shade;g.fillRect(0,0,768,480);
