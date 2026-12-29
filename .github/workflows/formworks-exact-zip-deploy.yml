@@ -196,26 +196,26 @@ jobs:
           p = Path("src/lib/monolithEngine.ts")
           s = p.read_text(encoding="utf-8")
           old = """    g.fillStyle = '#0c0c0c';
-          g.fillRect(0, 0, 1024, 640);
+              g.fillRect(0, 0, 1024, 640);
 
-          const tex = new THREE.CanvasTexture(c);"""
+              const tex = new THREE.CanvasTexture(c);"""
           new = """    g.fillStyle = '#0c0c0c';
-          g.fillRect(0, 0, 1024, 640);
+              g.fillRect(0, 0, 1024, 640);
 
-          const tex = new THREE.CanvasTexture(c);
-          const screenshot = new Image();
-          screenshot.decoding = 'async';
-          screenshot.onload = () => {
-            const scale = Math.max(1024 / screenshot.naturalWidth, 640 / screenshot.naturalHeight);
-            const drawWidth = screenshot.naturalWidth * scale;
-            const drawHeight = screenshot.naturalHeight * scale;
-            g.clearRect(0, 0, 1024, 640);
-            g.imageSmoothingEnabled = true;
-            g.imageSmoothingQuality = 'high';
-            g.drawImage(screenshot, (1024 - drawWidth) / 2, (640 - drawHeight) / 2, drawWidth, drawHeight);
-            tex.needsUpdate = true;
-          };
-          screenshot.src = item.shot;"""
+              const tex = new THREE.CanvasTexture(c);
+              const screenshot = new Image();
+              screenshot.decoding = 'async';
+              screenshot.onload = () => {
+                const scale = Math.max(1024 / screenshot.naturalWidth, 640 / screenshot.naturalHeight);
+                const drawWidth = screenshot.naturalWidth * scale;
+                const drawHeight = screenshot.naturalHeight * scale;
+                g.clearRect(0, 0, 1024, 640);
+                g.imageSmoothingEnabled = true;
+                g.imageSmoothingQuality = 'high';
+                g.drawImage(screenshot, (1024 - drawWidth) / 2, (640 - drawHeight) / 2, drawWidth, drawHeight);
+                tex.needsUpdate = true;
+              };
+              screenshot.src = item.shot;"""
           if s.count(old) != 1:
               raise SystemExit(f"Expected one project slab canvas source, found {s.count(old)}")
           s = s.replace(old, new, 1)
