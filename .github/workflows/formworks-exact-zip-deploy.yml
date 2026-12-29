@@ -49,23 +49,20 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          import re
-          roots = [Path("src"), Path(".")]
-          terms = re.compile(r"step\\(|smoothstep\\(|backdrop-filter|backdropFilter|blur\\(|mix-blend|opacity|dark:|light|portal|transition", re.I)
+          terms = ("step(", "smoothstep(", "backdrop-filter", "backdropFilter", "blur(", "mix-blend", "opacity", "dark:", "light", "portal", "transition")
           seen = set()
-          for root in roots:
+          for root in (Path("src"),):
               for p in root.rglob("*"):
                   if not p.is_file() or p.suffix.lower() not in {".ts",".tsx",".js",".jsx",".css",".scss",".html"} or p in seen:
                       continue
                   seen.add(p)
                   try: lines = p.read_text(encoding="utf-8").splitlines()
                   except Exception: continue
-                  hits = [i for i,line in enumerate(lines) if terms.search(line)]
+                  hits = [i for i,line in enumerate(lines) if any(t.lower() in line.lower() for t in terms)]
                   if hits:
-                      print(f"\\n===== {p} ({len(hits)} matching lines) =====")
+                      print(f"\n===== {p} ({len(hits)} matching lines) =====")
                       selected = set()
-                      for i in hits:
-                          selected.update(range(max(0,i-2), min(len(lines),i+3)))
+                      for i in hits: selected.update(range(max(0,i-2), min(len(lines),i+3)))
                       for i in sorted(selected): print(f"{i+1}: {lines[i]}")
           PY
 
