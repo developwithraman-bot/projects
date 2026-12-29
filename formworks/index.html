@@ -508,6 +508,8 @@ const slabs=WORK.map((item,i)=>{
   return{m,tex,face,edge,anchor:anchor.c.clone(),normal:anchor.n.clone(),to,toQuat,hover:1};
 });
 const studyRaycaster=new T.Raycaster(),studyPointer=new T.Vector2();
+const studyAnchorWorld=new V(),studyNormalWorld=new V(),studyNormalLocal=new V(),studyFront=new V(0,0,1);
+const studyMonoWorldQ=new T.Quaternion(),studyWorldInv=new T.Quaternion(),studyFromQ=new T.Quaternion();
 let studyDrag=false,studyDragX=0,studyDragOffset=0,studyDragVelocity=0,studyDidDrag=false,studyHover=-1,studyScale=0;
 const studyPick=e=>{
   if(!studies.visible)return -1;
@@ -636,20 +638,19 @@ const frame=ms=>{raf=requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last
   if(!studyDrag){studyDragOffset+=studyDragVelocity;studyDragVelocity*=Math.pow(.92,dt*60);if(Math.abs(studyDragVelocity)<.00005)studyDragVelocity=0;}
   studies.rotation.y=p*1.8+studyDragOffset;
   mono.updateMatrixWorld(true);studies.updateMatrixWorld(true);
-  const monoWorldQ=mono.getWorldQuaternion(new T.Quaternion());
-  const studyWorldInv=studies.getWorldQuaternion(new T.Quaternion()).invert();
-  const anchorWorld=new V(),normalWorld=new V(),normalLocal=new V(),front=new V(0,0,1),fromQ=new T.Quaternion();
+  mono.getWorldQuaternion(studyMonoWorldQ);
+  studies.getWorldQuaternion(studyWorldInv).invert();
   slabs.forEach((slab,i)=>{
     const stagger=i*.035,raw=Math.max(0,Math.min(1,(studyScale-stagger)/(1-stagger)));
     const e=calm?raw:T.MathUtils.smootherstep(raw,0,1);
-    anchorWorld.copy(slab.anchor).applyMatrix4(mono.matrixWorld);
-    normalWorld.copy(slab.normal).applyQuaternion(monoWorldQ).normalize();
-    anchorWorld.addScaledVector(normalWorld,.16);
-    studies.worldToLocal(anchorWorld);
-    normalLocal.copy(normalWorld).applyQuaternion(studyWorldInv).normalize();
-    fromQ.setFromUnitVectors(front,normalLocal);
-    slab.m.position.copy(anchorWorld).lerp(slab.to,e);
-    slab.m.quaternion.slerpQuaternions(fromQ,slab.toQuat,e);
+    studyAnchorWorld.copy(slab.anchor).applyMatrix4(mono.matrixWorld);
+    studyNormalWorld.copy(slab.normal).applyQuaternion(studyMonoWorldQ).normalize();
+    studyAnchorWorld.addScaledVector(studyNormalWorld,.16);
+    studies.worldToLocal(studyAnchorWorld);
+    studyNormalLocal.copy(studyNormalWorld).applyQuaternion(studyWorldInv).normalize();
+    studyFromQ.setFromUnitVectors(studyFront,studyNormalLocal);
+    slab.m.position.copy(studyAnchorWorld).lerp(slab.to,e);
+    slab.m.quaternion.slerpQuaternions(studyFromQ,slab.toQuat,e);
     const size=.018+.982*e,depth=.16+.84*e,hover=1+(slab.hover-1)*e;
     slab.m.scale.set(size*hover,(.025+.975*e)*hover,depth*hover);
   });
