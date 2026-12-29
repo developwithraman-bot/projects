@@ -44,6 +44,31 @@ jobs:
               print(f"Verified {len(names)} archive entries; extracted original project unchanged.")
           PY
 
+      - name: Inspect portal transition and light-mode blur sources
+        working-directory: formworks-build
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          roots = [Path("src"), Path(".")]
+          terms = re.compile(r"step\\(|smoothstep\\(|backdrop-filter|backdropFilter|blur\\(|mix-blend|opacity|dark:|light|portal|transition", re.I)
+          seen = set()
+          for root in roots:
+              for p in root.rglob("*"):
+                  if not p.is_file() or p.suffix.lower() not in {".ts",".tsx",".js",".jsx",".css",".scss",".html"} or p in seen:
+                      continue
+                  seen.add(p)
+                  try: lines = p.read_text(encoding="utf-8").splitlines()
+                  except Exception: continue
+                  hits = [i for i,line in enumerate(lines) if terms.search(line)]
+                  if hits:
+                      print(f"\\n===== {p} ({len(hits)} matching lines) =====")
+                      selected = set()
+                      for i in hits:
+                          selected.update(range(max(0,i-2), min(len(lines),i+3)))
+                      for i in sorted(selected): print(f"{i+1}: {lines[i]}")
+          PY
+
       - name: Unify the top-bar project CTA with the primary portal button
         working-directory: formworks-build
         run: |
