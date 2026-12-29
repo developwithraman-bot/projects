@@ -51,78 +51,58 @@ jobs:
           from pathlib import Path
           import re
 
-          p = Path("src/App.tsx")
+          p = Path("src/components/SocialLinks.tsx")
           source = p.read_text(encoding="utf-8")
           urls = {
-              "GitHub": "https://github.com/ramanmanoharsingh",
-              "Instagram": "https://www.instagram.com/r.amansingh_/",
-              "LinkedIn": "https://www.linkedin.com/in/raman-manohar-singh-a1a395408/",
-              "X": "https://x.com/raman470",
-              "WhatsApp": "https://wa.me/917595974769",
+              "github": "https://github.com/ramanmanoharsingh",
+              "instagram": "https://www.instagram.com/r.amansingh_/",
+              "linkedin": "https://www.linkedin.com/in/raman-manohar-singh-a1a395408/",
+              "x": "https://x.com/raman470",
+              "whatsapp": "https://wa.me/917595974769",
           }
-          anchor_re = re.compile(r"""(<a\b[^>]*\baria-label=["'](?P<label>GitHub|Instagram|LinkedIn|X|WhatsApp)["'][^>]*>)([\s\S]*?)(</a>)""")
-          found = {name: [] for name in urls}
-          for match in anchor_re.finditer(source):
-              found[match.group("label")].append(match)
 
-          def set_attr(tag, name, value):
-              pattern = re.compile(r"""\b""" + re.escape(name) + r"""=["'][^"']*["']""")
-              replacement = f'{name}="{value}"'
-              if pattern.search(tag):
-                  return pattern.sub(replacement, tag, count=1)
-              return tag[:-1] + f' {replacement}>'
+          start = source.index("export const SOCIAL_CHANNELS")
+          end = source.index("];", start) + 2
+          array_source = source[start:end]
+          entry_re = re.compile(r"""\{\s*id:\s*(['"])(?P<id>whatsapp|instagram|github|linkedin|x)\1[\s\S]*?\}""")
+          entries = {name: [] for name in urls}
+          for match in entry_re.finditer(array_source):
+              entries[match.group("id")].append(match)
 
-          if not found["X"]:
-              print("Social-link source candidates:")
-              for candidate in Path("src").rglob("*"):
-                  if candidate.suffix in (".tsx", ".ts", ".jsx", ".js"):
-                      text = candidate.read_text(encoding="utf-8", errors="replace")
-                      for line_no, line in enumerate(text.splitlines(), 1):
-                          if re.search(r"github|instagram|linkedin|twitter|x\\.com|social|referral", line, re.I):
-                              print(f"{candidate}:{line_no}: {line[:1200]}")
-              raise SystemExit("Could not locate an aria-label X social anchor; inspect the source candidates above.")
-          for name in ("GitHub", "Instagram", "LinkedIn", "X"):
-              if not found[name]:
-                  raise SystemExit(f"Could not locate the existing {name} social anchor in src/App.tsx")
+          for name in urls:
+              if not entries[name]:
+                  raise SystemExit(f"Missing {name} entry in SOCIAL_CHANNELS")
 
           replacements = []
-          for name in ("GitHub", "Instagram", "LinkedIn", "X"):
-              for index, match in enumerate(found[name]):
+          for name, matches in entries.items():
+              for index, match in enumerate(matches):
                   if index:
-                      replacements.append((match.start(), match.end(), ""))
-                  else:
-                      opening = set_attr(match.group(1), "href", urls[name])
-                      replacements.append((match.start(), match.end(), opening + match.group(3) + match.group(4)))
+                      a, b = match.start(), match.end()
+                      if b < len(array_source) and array_source[b] == ",":
+                          b += 1
+                      elif a > 0 and array_source[a - 1] == ",":
+                          a -= 1
+                      replacements.append((a, b, ""))
+                      continue
+                  block = match.group(0)
+                  href_re = re.compile(r"""(href\s*:\s*)(['"])[^'"]*\2""")
+                  if not href_re.search(block):
+                      raise SystemExit(f"Missing href field in {name} entry")
+                  block = href_re.sub(lambda m: m.group(1) + m.group(2) + urls[name] + m.group(2), block, count=1)
+                  replacements.append((match.start(), match.end(), block))
 
-          if found["WhatsApp"]:
-              for index, match in enumerate(found["WhatsApp"]):
-                  if index:
-                      replacements.append((match.start(), match.end(), ""))
-                  else:
-                      opening = set_attr(match.group(1), "href", urls["WhatsApp"])
-                      replacements.append((match.start(), match.end(), opening + match.group(3) + match.group(4)))
-          else:
-              x = found["X"][0]
-              opening = set_attr(x.group(1), "href", urls["WhatsApp"])
-              opening = set_attr(opening, "aria-label", "WhatsApp")
-              opening = set_attr(opening, "target", "_blank")
-              opening = set_attr(opening, "rel", "noopener noreferrer")
-              svg_open = re.search(r'<svg\b[^>]*>', x.group(3))
-              if not svg_open:
-                  raise SystemExit("Could not find the existing social SVG icon wrapper to match WhatsApp styling")
-              icon = (svg_open.group(0)
-                      + '<path d="M20.5 3.5A11.7 11.7 0 0 0 3.6 20.4L2 22l1.7-.4A11.7 11.7 0 1 0 20.5 3.5Z"/><path d="M8.5 8.5c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .7.5.8 1.2 1.5 2 2 .3.2.5.2.7 0l.6-.5c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .5-.5.7-.5.2-1.4.4-2.8-.2-1.5-.7-2.7-1.9-3.4-3.4-.6-1.4-.4-2.3-.2-2.8Z"/></svg>')
-              replacements.append((x.end(), x.end(), opening + icon + "</a>"))
+          for a, b, replacement in sorted(replacements, key=lambda item: item[0], reverse=True):
+              array_source = array_source[:a] + replacement + array_source[b:]
 
-          for start, end, replacement in sorted(replacements, key=lambda item: item[0], reverse=True):
-              source = source[:start] + replacement + source[end:]
+          source = source[:start] + array_source + source[end:]
           p.write_text(source, encoding="utf-8")
 
           for name, url in urls.items():
-              count = source.count(url)
-              if count != 1:
-                  raise SystemExit(f"Expected exactly one {name} URL after patch; found {count}")
-          print("Updated GitHub, Instagram, LinkedIn and X to the portfolio profiles; kept GitHub once and added WhatsApp +91 7595974769.")
+              if len(re.findall(r"""id:\s*['"]""" + re.escape(name) + r"""['"]""", array_source)) != 1:
+                  raise SystemExit(f"Expected exactly one {name} entry after deduplication")
+              if array_source.count(url) != 1:
+                  raise SystemExit(f"Expected exactly one {name} URL after patch")
+          print("Updated portfolio GitHub, Instagram, LinkedIn and X profiles; GitHub appears once; WhatsApp points to +91 7595974769.")
           PY
 
       - name: Unify the top-bar project CTA with the primary portal button
