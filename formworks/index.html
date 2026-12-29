@@ -397,7 +397,22 @@ dialog[data-lenis-prevent]{width:min(44rem,calc(100vw - 2rem));max-height:min(88
 @media(max-width:430px){.service-explorer{grid-template-columns:1fr}.service-card{min-height:14rem}.founder-visual{min-height:17rem}.founder-copy{min-height:29rem}.footer-main{grid-template-columns:1fr 1fr}.footer-bottom{align-items:flex-start;flex-direction:column}.mock-title{font-size:2.7rem}.mock-nav{gap:.55rem}}
 @media(hover:hover) and (pointer:fine){.service-card:hover{background:#141414}.founder-stage:hover .founder-monogram{transform:translateY(-.04em) scale(1.02)}}
 @media(prefers-reduced-motion:reduce){.service-detail{animation:none}.founder-ring,.founder-monogram,.service-glyph,.quality-tabs button b{transition:none}}
-[hidden]{display:none!important}</style>
+[hidden]{display:none!important}/* Package cards: editorial panels, not a repeated list. */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;background:none;border:0;margin-top:3rem}
+.plans article{min-height:25rem;padding:1.55rem;background:linear-gradient(155deg,#202020,#0b0b0b 78%);border:1px solid #ffffff22;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;transition:border-color .3s,transform .35s,background .3s,box-shadow .3s}
+.plans article:hover{background:linear-gradient(155deg,#292724,#0b0b0b 78%);color:#f5f5f5;transform:translateY(-5px);box-shadow:0 24px 55px #0005}
+.plans article.pick{background:linear-gradient(155deg,#29251f,#10100f 78%);color:#f5f5f5;border-color:#c9b39c;box-shadow:inset 0 0 0 1px #c9b39c}
+.plan-card-top{display:flex;align-items:center;justify-content:space-between;color:#888;font-size:.62rem;letter-spacing:.13em}
+.plan-card-top i{font-style:normal;color:#c9b39c;font-size:1.4rem}
+.plans article h3{font-size:clamp(1.8rem,3vw,2.8rem);line-height:1;margin:3.3rem 0 .75rem;letter-spacing:-.05em}
+.plans article>p{color:#aaa;font-size:.85rem;line-height:1.7;min-height:3rem}
+.plans article ul{padding:1rem 0 1.5rem 1.1rem;margin:0;flex:1;color:#d0cdc6;font-size:.8rem;line-height:2}
+.plans article li::marker{color:#c9b39c}
+.plans article button{align-self:flex-start;border:0;border-top:1px solid #ffffff30;border-radius:0;background:none;color:#f0eee8;padding:.9rem 0 0;width:100%;text-align:left;display:flex;justify-content:space-between;font-size:.75rem}
+.plans article button span{color:#c9b39c}
+@media(max-width:850px){.plans{grid-template-columns:1fr 1fr}.plans article:last-child{grid-column:1/-1;min-height:20rem}}
+@media(max-width:560px){.plans{grid-template-columns:1fr}.plans article:last-child{grid-column:auto}.plans article{min-height:22rem}}
+</style>
 <noscript><style>#intro,#track,#cue{display:none}body.intro header{opacity:1;visibility:visible}.scene.scene.scene,.stage.stage.stage{position:static;visibility:visible;opacity:1;transform:none;margin:8vh auto;text-align:center}.stick{position:static;height:auto}#shop #studio{height:auto}</style></noscript>
 </head>
 <body class="intro">
