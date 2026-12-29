@@ -1882,6 +1882,36 @@ button,a{transition-timing-function:cubic-bezier(.2,.7,.2,1)}
 #project-dialog[open]::backdrop{animation:fwDialogBackdrop .48s ease both}
 @media(prefers-reduced-motion:reduce){#project-dialog[open]::backdrop{animation:none!important}}
 </style>
+<style id="formworks-image-only-project-preview">
+#project-dialog{
+ position:fixed!important;inset:0!important;margin:0!important;padding:0!important;
+ width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;
+ border:0!important;border-radius:0!important;overflow:hidden!important;
+ background:transparent!important;box-shadow:none!important;color:transparent!important;
+ display:none!important;place-items:stretch!important;perspective:none!important;
+}
+#project-dialog[open]{display:block!important;animation:none!important}
+#project-dialog::backdrop{background:rgba(3,6,10,.88)!important;backdrop-filter:blur(12px)!important;animation:projectImageBackdropIn .42s ease both}
+#project-dialog #project-dialog-image{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;
+ margin:0!important;object-fit:contain!important;object-position:center!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ transform:none;transform-origin:0 0;animation:none!important;backface-visibility:hidden;
+}
+#project-dialog .project-dialog-close{
+ position:fixed!important;z-index:10!important;right:clamp(16px,3vw,38px)!important;
+ top:clamp(16px,3vw,38px)!important;width:44px!important;height:44px!important;
+ display:grid!important;place-items:center!important;border:1px solid rgba(255,255,255,.42)!important;
+ border-radius:50%!important;background:rgba(8,12,17,.24)!important;color:#fff!important;
+ font-size:25px!important;line-height:1!important;backdrop-filter:blur(12px)!important;
+}
+@keyframes projectImageBackdropIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ #project-dialog::backdrop{animation:none!important}
+ #project-dialog #project-dialog-image{animation:none!important}
+}
+</style>
 </head>
 <body>
 <div class="site-cursor" id="site-cursor" aria-hidden="true"></div><div class="site-cursor-ring" id="site-cursor-ring" aria-hidden="true"></div>
@@ -1953,15 +1983,9 @@ button,a{transition-timing-function:cubic-bezier(.2,.7,.2,1)}
  </div>
 </section>
 
-<dialog id="project-dialog" aria-labelledby="project-dialog-title">
- <button class="project-dialog-close" type="button" aria-label="Close project preview">×</button>
- <div class="project-dialog-visual"><img id="project-dialog-image" alt="" draggable="false"><span class="project-dialog-index" id="project-dialog-index">01 / 08</span></div>
- <div class="project-dialog-info">
-  <span class="project-dialog-kicker" id="project-dialog-kicker">SELECTED STUDY</span>
-  <h2 id="project-dialog-title">Project</h2>
-  <p id="project-dialog-description"></p>
-  <div class="project-dialog-bottom"><span>FORMWORKS / SELECTED WORK</span><a id="project-dialog-link" href="#" target="_blank" rel="noopener noreferrer">EXPLORE LIVE SITE <b>↗</b></a></div>
- </div>
+<dialog id="project-dialog" aria-label="Project image preview">
+ <button class="project-dialog-close" type="button" aria-label="Close image preview">×</button>
+ <img id="project-dialog-image" alt="" draggable="false">
 </dialog>
 <section id="services" class="gray"><div class="section-heading"><span class="section-kicker">03 / THE PRACTICE</span><h2>What we make<span class="brand-period">.</span></h2><p>From the first frame to the final interaction, every layer has a purpose.</p></div><div class="bento">
 <div class="wide"><h3>Design and development</h3><p>One team from first sketch to launch, so nothing gets lost in a handover.</p></div>
@@ -2406,65 +2430,59 @@ gallery.addEventListener('keydown',event=>{
 
 const projectDialog=$('project-dialog');
 const projectDialogImage=$('project-dialog-image');
-const projectDialogTitle=$('project-dialog-title');
-const projectDialogDescription=$('project-dialog-description');
-const projectDialogKicker=$('project-dialog-kicker');
-const projectDialogIndex=$('project-dialog-index');
-const projectDialogLink=$('project-dialog-link');
-const cleanupProjectExpand=()=>{
- projectDialogImage.style.visibility='visible';
- projectDialog.style.opacity='1';
- projectDialog.style.transform='none';
+let projectDialogAnimation=null,projectDialogSource=null,projectDialogClosing=false;
+const reducedProjectMotion=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const projectImageSourceRect=()=>{
+ if(!projectDialogSource?.isConnected)return null;
+ const source=projectDialogSource.querySelector('.art img')||projectDialogSource.querySelector('.art')||projectDialogSource;
+ const rect=source.getBoundingClientRect();
+ return rect.width>0&&rect.height>0?rect:null;
 };
-const closeProjectDialog=()=>{
- if(!projectDialog?.open)return;
- projectDialog.close();
- cleanupProjectExpand();
+const projectImageTransform=(from,to)=>{
+ const sx=from.width/to.width,sy=from.height/to.height;
+ return {transformOrigin:'0 0',transform:'translate3d('+(from.left-to.left)+'px,'+(from.top-to.top)+'px,0) scale('+sx+','+sy+')'};
 };
-let projectDialogAnimation=null;
 const openProjectDialog=(index,sourceCard)=>{
  const project=projectData[index];
- if(!project||!projectDialog||!projectDialogImage||!projectDialogTitle||!projectDialogDescription||!projectDialogKicker||!projectDialogIndex||!projectDialogLink)return;
- projectDialogImage.style.visibility='visible';
+ if(!project||!projectDialog||!projectDialogImage||projectDialog.open)return;
+ projectDialogSource=sourceCard||null;
+ projectDialogClosing=false;
  projectDialogImage.src=project.image;
- projectDialogImage.alt=project.name+' website screenshot';
- projectDialogTitle.textContent=project.name;
- projectDialogDescription.textContent=project.type||'Selected digital experience';
- projectDialogKicker.textContent=project.tag||'SELECTED STUDY';
- projectDialogIndex.textContent=String(index+1).padStart(2,'0')+' / '+String(projectData.length).padStart(2,'0');
- projectDialogLink.href=project.url||'#';
- projectDialog.style.opacity='1';
- projectDialog.style.transform='none';
- try{if(!projectDialog.open)projectDialog.showModal();}
- catch(error){projectDialog.setAttribute('open','');projectDialog.style.zIndex='9999';}
- /* Expand from the selected cover's actual transformed screen bounds. */
- if(projectDialogAnimation){projectDialogAnimation.cancel();projectDialogAnimation=null;}
- if(sourceCard&&typeof projectDialog.animate==='function'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  const from=sourceCard.getBoundingClientRect(),to=projectDialog.getBoundingClientRect();
-  if(from.width>0&&from.height>0&&to.width>0&&to.height>0){
-   const dx=from.left-to.left,dy=from.top-to.top,sx=from.width/to.width,sy=from.height/to.height;
-   projectDialog.style.transformOrigin='0 0';
-   projectDialogAnimation=projectDialog.animate([
-    {transform:'translate3d('+dx+'px,'+dy+'px,0) scale('+sx+','+sy+')',opacity:.82,filter:'blur(5px)'},
-    {transform:'translate3d(0,0,0) scale(1,1)',opacity:1,filter:'blur(0px)'}
-   ],{duration:720,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'});
-   projectDialogAnimation.onfinish=()=>{projectDialogAnimation?.cancel();projectDialogAnimation=null;projectDialog.style.transform='none';projectDialog.style.transformOrigin='';};
-  }
+ projectDialogImage.alt=project.name+' project image';
+ try{projectDialog.showModal();}catch(error){projectDialog.setAttribute('open','');}
+ const from=projectImageSourceRect();
+ const to=projectDialogImage.getBoundingClientRect();
+ if(from&&to.width>0&&to.height>0&&!reducedProjectMotion()&&typeof projectDialogImage.animate==='function'){
+  const start=projectImageTransform(from,to);
+  projectDialogAnimation=projectDialogImage.animate([
+   {...start,opacity:.96,filter:'blur(2px)'},
+   {transform:'translate3d(0,0,0) scale(1,1)',transformOrigin:'0 0',opacity:1,filter:'blur(0px)'}
+  ],{duration:760,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'});
+  projectDialogAnimation.onfinish=()=>{projectDialogAnimation?.cancel();projectDialogAnimation=null;};
  }
  projectDialog.querySelector('.project-dialog-close')?.focus({preventScroll:true});
 };
-gallery.addEventListener('click',event=>{
- const card=event.target.closest('.card[data-project]');
- if(!card||!track.contains(card))return;
- if(performance.now()<gallerySuppressUntil){event.preventDefault();event.stopImmediatePropagation();return;}
- const index=Number(card.dataset.project);
- if(!Number.isInteger(index)||!projectData[index])return;
- event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
- openProjectDialog(index,card);
-},true);
+const closeProjectDialog=()=>{
+ if(!projectDialog?.open||projectDialogClosing)return;
+ projectDialogClosing=true;
+ if(projectDialogAnimation){projectDialogAnimation.cancel();projectDialogAnimation=null;}
+ const to=projectImageSourceRect(),from=projectDialogImage.getBoundingClientRect();
+ const finish=()=>{projectDialog.close();projectDialogClosing=false;projectDialogSource=null;projectDialogImage.style.transform='';projectDialogImage.style.transformOrigin='';};
+ if(to&&from.width>0&&from.height>0&&!reducedProjectMotion()&&typeof projectDialogImage.animate==='function'){
+  const end=projectImageTransform(to,from);
+  const animation=projectDialogImage.animate([
+   {transform:'translate3d(0,0,0) scale(1,1)',transformOrigin:'0 0',opacity:1,filter:'blur(0px)'},
+   {...end,opacity:.96,filter:'blur(2px)'}
+  ],{duration:680,easing:'cubic-bezier(.7,0,.84,0)',fill:'forwards'});
+  animation.onfinish=finish;
+  animation.oncancel=()=>{};
+ }else finish();
+};
 projectDialog?.querySelector('.project-dialog-close')?.addEventListener('click',closeProjectDialog);
 projectDialog?.addEventListener('click',event=>{if(event.target===projectDialog)closeProjectDialog();});
-projectDialog?.addEventListener('close',()=>{cleanupProjectExpand();projectDialog.style.opacity='';});
+projectDialog?.addEventListener('cancel',event=>{event.preventDefault();closeProjectDialog();});
+projectDialog?.addEventListener('close',()=>{projectDialogClosing=false;projectDialogSource=null;projectDialogImage.style.transform='';projectDialogImage.style.transformOrigin='';});
+
 
 measureGallery();
 window.addEventListener('resize',measureGallery,{passive:true});
