@@ -47,7 +47,7 @@ body.intro header,body.intro #where{opacity:0;visibility:hidden}
 #cue button{border:1px solid #ffffff35;border-radius:999px;background:#1119;color:#fff;padding:9px 14px;font-size:11px;backdrop-filter:blur(16px)}#cue button:hover{background:#fff;color:#111}
 #sound{position:fixed;z-index:32;right:clamp(16px,3vw,44px);bottom:calc(18px + env(safe-area-inset-bottom,0px));width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid #ffffff45;border-radius:50%;background:#101010b8;color:#fff;backdrop-filter:blur(16px);transition:opacity .5s,visibility .5s,background .2s,transform .2s}#sound svg{width:18px;height:18px;display:block}#sound:hover{background:#fff;color:#111;transform:scale(1.04)}#sound .wave{display:none}#sound.active .mute{display:none}#sound.active .wave{display:block}
 body.intro #cue,body.intro #sound{opacity:0;visibility:hidden;pointer-events:none}
-#where{position:fixed;z-index:31;left:3vw;bottom:24px;color:#ffffffa6;font-size:10px;letter-spacing:.1em;pointer-events:none}#dot{position:fixed;left:0;top:0;width:26px;height:26px;margin:-13px;border:1px solid #fff;border-radius:50%;z-index:45;pointer-events:none;mix-blend-mode:difference;opacity:0;transition:width .25s,height .25s,margin .25s,background .25s}#dot.hot{width:48px;height:48px;margin:-24px;background:#fff}
+#where{display:none}#dot{position:fixed;left:0;top:0;width:26px;height:26px;margin:-13px;border:1px solid #fff;border-radius:50%;z-index:45;pointer-events:none;mix-blend-mode:difference;opacity:0;transition:width .25s,height .25s,margin .25s,background .25s}#dot.hot{width:48px;height:48px;margin:-24px;background:#fff}
 #bar{display:none}#track{height:860vh;position:relative;z-index:1;pointer-events:none}
 #shop{position:relative;z-index:8;padding:0;background:transparent;color:var(--white);font-size:16px;line-height:1.6;letter-spacing:-.02em;isolation:isolate}
 #shop section{width:100%;margin:0;padding:clamp(78px,11vw,150px) clamp(22px,7vw,108px);scroll-margin-top:90px}#shop section:not(#studio):not(.end){background:var(--paper);color:var(--ink)}#shop section:not(#studio):not(.end)>*{max-width:68rem;margin-left:auto;margin-right:auto}
@@ -135,7 +135,7 @@ const draw=()=>{const z=zp=Math.max(0,Math.min(1,scrollY/len())),W=innerWidth,H=
 draw();el.classList.add('live');addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);el.onclick=()=>scrollTo({top:len(),behavior:calm?'auto':'smooth'})}
 let R;try{R=new T.WebGLRenderer({antialias:true})}catch(e){document.body.classList.add('no3d');document.body.classList.remove('intro');$$('.scene,.stage').forEach(s=>s.classList.add('on'));return}
 R.domElement.addEventListener('webglcontextlost',e=>e.preventDefault());R.domElement.addEventListener('webglcontextrestored',()=>location.reload());
-R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.setClearColor(0x050505);document.body.prepend(R.domElement);
+R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.25:1.6));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.setClearColor(0x050505);document.body.prepend(R.domElement);
 /*MATERIAL-START*/
 function createStoneMaterial(T,renderer,size=512){
   const rand=(x,y,s)=>{const n=Math.sin(x*127.1+y*311.7+s*74.7)*43758.5453;return n-Math.floor(n)};
