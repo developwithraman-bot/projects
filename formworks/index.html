@@ -405,7 +405,7 @@ const introEl=$('#intro'),introHex=[[45,4],[74,28],[80,78],[45,116],[12,80],[18,
 const drawIntro=()=>{const z=zp,W=innerWidth,H=innerHeight,e=z*z*(3-2*z),k=1.35*Math.pow(Math.hypot(W,H)/2/28/1.35,e),x=W/2,y=H/2-40*(1-e);
   const hex='M'+introHex.map(([a,b])=>`${x+(a-46)*k} ${y+(b-60)*k}`).join('L')+'Z';
   $('#veil').setAttribute('d',`M0 0H${W}V${H}H0Z`+hex);$('#plug').setAttribute('d',hex);$('#logo').setAttribute('transform',`translate(${x} ${y}) scale(${k}) translate(-46 -60)`);
-  $('#plug').style.opacity=1-Math.min(1,z*3.5);$('#faces').style.opacity=$('#word').style.opacity=1-Math.min(1,z*4);$('#intro .l').forEach(q=>q.style.opacity=1-e*e);
+  $('#plug').style.opacity=1-Math.min(1,z*3.5);$('#faces').style.opacity=$('#word').style.opacity=1-Math.min(1,z*4);$$('#intro .l').forEach(q=>q.style.opacity=1-e*e);
   introEl.classList.toggle('zoom',z>.001);introEl.classList.toggle('done',z>=.999);document.body.classList.toggle('intro',z<.999)};
 const setIntroTarget=()=>{zpTarget=Math.max(0,Math.min(1,scrollY/introLen()))};
 setIntroTarget();drawIntro();introEl.classList.add('live');addEventListener('scroll',setIntroTarget,{passive:true});addEventListener('resize',()=>{setIntroTarget();drawIntro()});introEl.onclick=()=>scrollTo({top:introLen(),behavior:calm?'auto':'smooth'});
@@ -568,7 +568,7 @@ const soft=(el,d,a)=>{const q=Math.max(0,Math.min(1,(.68-Math.abs(d))/.44)),v=a*
 if(!calm){const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{io.unobserve(e.target);e.target.animate([{opacity:0,transform:'translateY(48px) scale(.97)'},{opacity:1,transform:'none'}],{duration:900,delay:i*90,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})}),{threshold:.15});
     $$('.tiles article,.plans article,.steps li').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
   $$('.tiles article,.plans article,#mock,.steps li,#shop details').forEach(el=>io.observe(el));
-  $('.talk,#brief').forEach(b=>{b.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.18}px ${(e.clientY-r.top-r.height/2)*.3}px`};b.onpointerleave=()=>b.style.translate=''})}
+  $$('.talk,#brief').forEach(b=>{b.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.18}px ${(e.clientY-r.top-r.height/2)*.3}px`};b.onpointerleave=()=>b.style.translate=''})}
 const size=()=>{w=innerWidth;h=innerHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
 // compositor: both worlds are textures, merged by a liquid lens
 const RT=()=>{const t=R.capabilities.isWebGL2?new T.WebGLMultisampleRenderTarget(1,1):new T.WebGLRenderTarget(1,1);t.texture.encoding=T.sRGBEncoding;return t},rtA=RT(),rtB=RT();
