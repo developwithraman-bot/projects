@@ -21,7 +21,7 @@ There is no outbound email notification configured. Review new submissions in Cl
 
 ## Legal and privacy notes
 
-The policy and terms describe the current site and enquiry handling. Enquiry records are retained for up to 12 months after last meaningful contact unless a project or legal requirement needs longer; review and deletion are currently manual. The form may keep a draft in the visitor's browser local storage. Update the legal pages if providers, data flows, retention, legal entity or services change.
+The policy and terms describe the current site and enquiry handling. Enquiry records are retained for up to 12 months after last meaningful contact unless a project or legal requirement needs longer; review and deletion are currently manual. Form values are not intentionally persisted in browser local storage. Update the legal pages if providers, data flows, retention, legal entity or services change.
 
 ## Verification
 
