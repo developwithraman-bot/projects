@@ -1840,11 +1840,11 @@ button,a{transition-timing-function:cubic-bezier(.2,.7,.2,1)}
 
 <style id="formworks-hero-visible-blur-fix">
 .story-stage .story-panel,.story-stage .story-panel[aria-live]{
- position:absolute!important;left:clamp(24px,7vw,112px)!important;right:auto!important;
- top:50%!important;bottom:auto!important;width:min(46vw,620px)!important;
- max-width:620px!important;max-height:none!important;overflow:visible!important;
+ position:absolute!important;left:var(--fw-text-x,29%)!important;right:auto!important;
+ top:var(--fw-text-y,50%)!important;bottom:auto!important;width:var(--fw-text-width,min(42vw,560px))!important;
+ max-width:560px!important;max-height:none!important;overflow:visible!important;
  margin:0!important;padding:0!important;contain:none!important;
- transform:translate3d(0,-50%,0) rotateY(var(--fw-text-ry,0deg)) rotateX(var(--fw-text-rx,0deg))!important;
+ transform:translate3d(-50%,-50%,0) rotateY(var(--fw-text-ry,0deg)) rotateX(var(--fw-text-rx,0deg))!important;
  transform-origin:50% 50%!important;transform-style:preserve-3d!important;
  z-index:30!important;opacity:1!important;visibility:visible!important;
  pointer-events:none!important;transition:none!important;animation:none!important;
@@ -1868,15 +1868,20 @@ button,a{transition-timing-function:cubic-bezier(.2,.7,.2,1)}
 .story-stage .story-panel p{color:rgba(0,0,0,.76)!important}
 @media(max-width:760px){
  .story-stage .story-panel,.story-stage .story-panel[aria-live]{
-  left:24px!important;right:24px!important;top:auto!important;bottom:calc(8vh + env(safe-area-inset-bottom,0px))!important;
-  width:auto!important;max-width:none!important;
-  transform:translate3d(0,0,0) rotateY(var(--fw-text-ry,0deg)) rotateX(var(--fw-text-rx,0deg))!important;
+  left:50%!important;right:auto!important;top:var(--fw-text-y,59%)!important;bottom:auto!important;
+  width:min(86vw,520px)!important;max-width:none!important;
+  transform:translate3d(-50%,-50%,0) rotateY(var(--fw-text-ry,0deg)) rotateX(var(--fw-text-rx,0deg))!important;
  }
  .story-stage .story-panel h1{max-width:10.5ch!important;font-size:clamp(2.8rem,11vw,4.25rem)!important}
 }
 @media(prefers-reduced-motion:reduce){.story-stage .story-panel h1 .story-title-char{filter:none!important}}
 </style>
 
+<style id="formworks-carousel-card-origin">
+#project-dialog[open]{animation:none!important;transform-origin:0 0}
+#project-dialog[open]::backdrop{animation:fwDialogBackdrop .48s ease both}
+@media(prefers-reduced-motion:reduce){#project-dialog[open]::backdrop{animation:none!important}}
+</style>
 </head>
 <body>
 <div class="site-cursor" id="site-cursor" aria-hidden="true"></div><div class="site-cursor-ring" id="site-cursor-ring" aria-hidden="true"></div>
@@ -2068,8 +2073,9 @@ const createStoryParticleField=()=>({
 });
 
 const smoothStory=value=>{const t=storyClamp(value);return t*t*(3-2*t);};
-const storyTextPath=[[8,47],[53,36],[9,63],[53,48],[8,35],[50,61]];
-const storyTextPathMobile=[[7,56],[7,61],[7,54],[7,63],[7,55],[7,61]];
+/* Text deliberately crosses the composition from side to side with safe viewport margins. */
+const storyTextPath=[[29,43],[70,39],[29,62],[70,49],[29,37],[68,60]];
+const storyTextPathMobile=[[50,56],[50,59],[50,57],[50,62],[50,56],[50,60]];
 const sampleStoryTextPosition=(progress,path)=>{
  const p=storyClamp(progress)*(path.length-1),i=Math.min(path.length-2,Math.floor(p)),t=smoothStory(p-i);
  return [path[i][0]+(path[i+1][0]-path[i][0])*t,path[i][1]+(path[i+1][1]-path[i][1])*t];
@@ -2152,7 +2158,7 @@ const renderStoryFrame=()=>{
  const textPosition=sampleStoryTextPosition(c,mobile?storyTextPathMobile:storyTextPath);
  storyPanel.style.setProperty('--fw-text-x',textPosition[0].toFixed(2)+'%');
  storyPanel.style.setProperty('--fw-text-y',textPosition[1].toFixed(2)+'%');
- storyPanel.style.setProperty('--fw-text-width',(textPosition[0]>35?(mobile?86:40)+'vw':(mobile?86:48)+'vw'));
+ storyPanel.style.setProperty('--fw-text-width',(mobile?'86vw':'min(42vw,560px)'));
  storyPanel.style.setProperty('--fw-text-rx',(-pointerY*(mobile?.28:.65)).toFixed(2)+'deg');
  storyPanel.style.setProperty('--fw-text-ry',(pointerX*(mobile?.45:.9)).toFixed(2)+'deg');
  const scaleMarker=$('reference-scale-marker'),scaleReadout=$('reference-scale-readout');
@@ -2415,7 +2421,8 @@ const closeProjectDialog=()=>{
  projectDialog.close();
  cleanupProjectExpand();
 };
-const openProjectDialog=index=>{
+let projectDialogAnimation=null;
+const openProjectDialog=(index,sourceCard)=>{
  const project=projectData[index];
  if(!project||!projectDialog||!projectDialogImage||!projectDialogTitle||!projectDialogDescription||!projectDialogKicker||!projectDialogIndex||!projectDialogLink)return;
  projectDialogImage.style.visibility='visible';
@@ -2430,6 +2437,20 @@ const openProjectDialog=index=>{
  projectDialog.style.transform='none';
  try{if(!projectDialog.open)projectDialog.showModal();}
  catch(error){projectDialog.setAttribute('open','');projectDialog.style.zIndex='9999';}
+ /* Expand from the selected cover's actual transformed screen bounds. */
+ if(projectDialogAnimation){projectDialogAnimation.cancel();projectDialogAnimation=null;}
+ if(sourceCard&&typeof projectDialog.animate==='function'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const from=sourceCard.getBoundingClientRect(),to=projectDialog.getBoundingClientRect();
+  if(from.width>0&&from.height>0&&to.width>0&&to.height>0){
+   const dx=from.left-to.left,dy=from.top-to.top,sx=from.width/to.width,sy=from.height/to.height;
+   projectDialog.style.transformOrigin='0 0';
+   projectDialogAnimation=projectDialog.animate([
+    {transform:'translate3d('+dx+'px,'+dy+'px,0) scale('+sx+','+sy+')',opacity:.82,filter:'blur(5px)'},
+    {transform:'translate3d(0,0,0) scale(1,1)',opacity:1,filter:'blur(0px)'}
+   ],{duration:720,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'});
+   projectDialogAnimation.onfinish=()=>{projectDialogAnimation?.cancel();projectDialogAnimation=null;projectDialog.style.transform='none';projectDialog.style.transformOrigin='';};
+  }
+ }
  projectDialog.querySelector('.project-dialog-close')?.focus({preventScroll:true});
 };
 gallery.addEventListener('click',event=>{
@@ -2439,7 +2460,7 @@ gallery.addEventListener('click',event=>{
  const index=Number(card.dataset.project);
  if(!Number.isInteger(index)||!projectData[index])return;
  event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
- openProjectDialog(index);
+ openProjectDialog(index,card);
 },true);
 projectDialog?.querySelector('.project-dialog-close')?.addEventListener('click',closeProjectDialog);
 projectDialog?.addEventListener('click',event=>{if(event.target===projectDialog)closeProjectDialog();});
