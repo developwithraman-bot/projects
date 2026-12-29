@@ -1,0 +1,244 @@
+SOURCE FILES
+.aistudio/artifacts/brain/34b54a6a-9ddc-432b-83d7-58a09741ff07/.system_generated/logs/media/step_1_media_0.html
+index.html
+src/App.tsx
+src/components/EditorialSections.tsx
+src/components/EnquiryModal.tsx
+src/components/LegalModal.tsx
+src/components/ProjectPreviewModal.tsx
+src/components/ScrollProgressEmblem.tsx
+src/components/SocialLinks.tsx
+src/components/StudioFooter.tsx
+src/components/VrCockpitHud.tsx
+src/data/projects.ts
+src/data/studio.ts
+src/index.css
+src/lib/founderParticles.ts
+src/lib/magnetic.ts
+src/lib/monolithEngine.ts
+src/lib/soundEngine.ts
+src/main.tsx
+vite.config.ts
+\n===== index.html =====
+24:       content="Websites with weight, shaped around your brief."
+25:     />
+26:     <meta name="theme-color" content="#f4f1ea" />
+27:     <script>
+28:       (function () {
+30:           if (localStorage.getItem('formworks-theme') === 'dark') {
+31:             document.documentElement.classList.add('dark');
+32:             var m = document.querySelector('meta[name="theme-color"]');
+33:             if (m) m.setAttribute('content', '#050505');
+34:           }
+39:       rel="icon"
+40:       type="image/svg+xml"
+41:       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='18' y1='18' x2='72' y2='104' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23f5d0fe'/%3E%3Cstop offset='25%25' stop-color='%23ddd6fe'/%3E%3Cstop offset='50%25' stop-color='%2393c5fd'/%3E%3Cstop offset='75%25' stop-color='%23a7f3d0'/%3E%3Cstop offset='100%25' stop-color='%23fde68a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='92' height='120' fill='%23050505'/%3E%3Cpath d='M45 4 74 28 80 78 45 116 12 80 18 30Z' fill='none' stroke='url(%23g)' stroke-width='5.2' stroke-linejoin='round'/%3E%3Cpath d='M18 30 52 46 74 28M52 46 45 116' fill='none' stroke='url(%23g)' stroke-opacity='0.88' stroke-width='4.2' stroke-linejoin='round'/%3E%3C/svg%3E"
+42:     />
+43:     <link rel="preconnect" href="https://fonts.googleapis.com" />
+\n===== src/App.tsx =====
+9: import { VrCockpitHud, type RelicInfo } from './components/VrCockpitHud';
+10: import { STUDIO_PROJECTS, type StudioProject } from './data/projects';
+11: import { HERO_SCENES, PORTAL_STAGES } from './data/studio';
+12: import { initMagneticButtons } from './lib/magnetic';
+13: import { initMonolithEngine, type MonolithController } from './lib/monolithEngine';
+43:   const trackRef = useRef<HTMLDivElement | null>(null);
+44:   const studioRef = useRef<HTMLElement | null>(null);
+45:   const cursorRingRef = useRef<HTMLDivElement | null>(null);
+46:   const sceneElsRef = useRef<(HTMLElement | null)[]>([]);
+47:   const stageElsRef = useRef<(HTMLElement | null)[]>([]);
+62:     introProgress: 0,
+63:     pastHero: false,
+64:     inPortal: false,
+65:     inFounderStage: false,
+66:     activeStageIndex: 0,
+90:       // ignore storage errors
+91:     }
+92:     const metaTheme = document.querySelector('meta[name="theme-color"]');
+93:     if (metaTheme) {
+94:       metaTheme.setAttribute('content', isDark ? '#050505' : '#f4f1ea');
+136:   }, [scrollToSection, scrollToY]);
+137: 
+138:   const scrollToPortalStage = useCallback(
+139:     (stageIndex: number) => {
+140:       const studio = studioRef.current;
+154: 
+155:   const scrollToFounders = useCallback(() => {
+156:     scrollToPortalStage(4.15);
+157:   }, [scrollToPortalStage]);
+158: 
+159:   const scrollToTop = useCallback(() => {
+177:   }, []);
+178: 
+179:   // Initialize Sound, Lenis, Cursor Ring, and Three.js Monolith Engine once
+180:   useEffect(() => {
+181:     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+204:     lenisRef.current = lenis;
+205:     let lenisRaf = 0;
+206:     let cursorVisible = false;
+207:     let isHotDom = false;
+208:     let isTextInput = false;
+213: 
+214:     if (hasFinePointer) {
+215:       document.documentElement.classList.add('fw-custom-cursor');
+216:     }
+217: 
+218:     const onCursorMove = (e: PointerEvent) => {
+219:       if (!hasFinePointer || !cursorRingRef.current) return;
+220:       const el = cursorRingRef.current;
+221:       el.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+222: 
+228: 
+229:       const shouldShow = !isTextInput;
+230:       if (shouldShow !== cursorVisible) {
+231:         cursorVisible = shouldShow;
+232:         el.style.opacity = shouldShow ? '1' : '0';
+233:       }
+234: 
+235:       const bodyCursor = document.body.style.cursor;
+236:       const nextHot = isHotDom || bodyCursor === 'pointer';
+237:       if (nextHot !== lastHotState) {
+238:         lastHotState = nextHot;
+241:     };
+242: 
+243:     const onCursorDown = () => {
+244:       if (hasFinePointer && cursorRingRef.current && !isTextInput) {
+245:         cursorRingRef.current.classList.add('down');
+246:       }
+247:     };
+248: 
+249:     const onCursorUp = () => {
+250:       if (hasFinePointer && cursorRingRef.current) {
+251:         cursorRingRef.current.classList.remove('down');
+252:       }
+253:     };
+254: 
+255:     const onCursorLeave = () => {
+256:       if (hasFinePointer && cursorRingRef.current) {
+257:         cursorVisible = false;
+258:         cursorRingRef.current.style.opacity = '0';
+259:         cursorRingRef.current.classList.remove('down');
+260:       }
+261:     };
+262: 
+263:     if (hasFinePointer) {
+264:       window.addEventListener('pointermove', onCursorMove, { passive: true });
+265:       window.addEventListener('pointerdown', onCursorDown, { passive: true });
+266:       window.addEventListener('pointerup', onCursorUp, { passive: true });
+267:       document.documentElement.addEventListener('mouseleave', onCursorLeave);
+268:     }
+269: 
+271:       lenisRaf = requestAnimationFrame(uiLoop);
+272:       if (lenis) lenis.raf(ms);
+273:       if (hasFinePointer && cursorRingRef.current && cursorVisible) {
+274:         const bodyCursor = document.body.style.cursor;
+275:         const nextHot = isHotDom || bodyCursor === 'pointer';
+276:         const nextGrab = bodyCursor === 'grabbing';
+277:         if (nextHot !== lastHotState) {
+278:           lastHotState = nextHot;
+279:           cursorRingRef.current.classList.toggle('hot', nextHot);
+280:         }
+281:         if (nextGrab !== lastGrabState) {
+282:           lastGrabState = nextGrab;
+283:           cursorRingRef.current.classList.toggle('grab', nextGrab);
+284:         }
+285:       }
+310:             setSelectedProject({ project, index, origin: origin ?? null }),
+311:           onProgress: (info) => {
+312:             sound.setInPortal(info.inPortal);
+313:             setHud({
+314:               label: info.label,
+316:               introProgress: info.introProgress,
+317:               pastHero: info.pastHero,
+318:               inPortal: info.inPortal,
+319:               inFounderStage: info.inFounderStage,
+320:               activeStageIndex: info.activeStageIndex,
+339:       document.removeEventListener('pointerover', onPointerOverUi);
+340:       document.removeEventListener('click', onPointerClickUi);
+341:       window.removeEventListener('pointermove', onCursorMove);
+342:       window.removeEventListener('pointerdown', onCursorDown);
+343:       window.removeEventListener('pointerup', onCursorUp);
+344:       document.documentElement.removeEventListener('mouseleave', onCursorLeave);
+345:       document.documentElement.classList.remove('fw-custom-cursor');
+346:       cleanupMagnetic();
+347:       engine?.dispose();
+353: 
+354:   const showHeader = no3d || hud.introProgress > 0.72;
+355:   const showCue = !no3d && hud.introProgress > 0.85 && (!hud.pastHero || hud.inPortal);
+356:   const introFill = theme === 'dark' ? '#050505' : '#141413';
+357: 
+358:   return (
+359:     <div className="min-h-screen bg-[#f4f1ea] dark:bg-[#050505] text-[#141413] dark:text-[#f3f1ec] relative transition-colors duration-300">
+360:       {/* Isolated WebGL canvas mount — never re-rendered by React state */}
+361:       <div ref={canvasMountRef} aria-hidden="true" />
+364:       <div className="film-grain" aria-hidden="true" />
+365: 
+366:       {/* Subtle Formworks monolith logo cursor replacement (pointer: fine & hover: hover only) */}
+367:       <div ref={cursorRingRef} className="cursor-prism" aria-hidden="true">
+368:         <svg viewBox="0 0 92 120" fill="none">
+369:           <defs>
+370:             <linearGradient
+371:               id="cursor-prism-grad"
+372:               x1="12"
+373:               y1="12"
+377:               spreadMethod="reflect"
+378:             >
+379:               <stop offset="0%" stopColor="var(--prism-1)" />
+380:               <stop offset="25%" stopColor="var(--prism-2)" />
+381:               <stop offset="50%" stopColor="var(--prism-3)" />
+382:               <stop offset="75%" stopColor="var(--prism-4)" />
+383:               <stop offset="100%" stopColor="var(--prism-5)" />
+384:               <animateTransform
+385:                 attributeName="gradientTransform"
+392:           </defs>
+393:           <path
+394:             className="cursor-logo-shadow"
+395:             d="M45 4 74 28 80 78 45 116 12 80 18 30Z"
+396:           />
+397:           <polygon className="cursor-logo-face-top" points="45,4 74,28 52,46 18,30" />
+398:           <path
+399:             className="cursor-logo-wire"
+400:             d="M45 4 74 28 80 78 45 116 12 80 18 30Z"
+401:           />
+402:           <path
+403:             className="cursor-logo-ridge"
+404:             d="M18 30 52 46 74 28M52 46 45 116"
+405:           />
+406:           <path
+407:             className="cursor-logo-prism-frame"
+408:             d="M45 4 74 28 80 78 45 116 12 80 18 30Z"
+409:           />
+410:           <path
+411:             className="cursor-logo-prism-ridge"
+412:             d="M18 30 52 46 74 28M52 46 45 116"
+413:           />
+415:       </div>
+416: 
+417:       {/* Hexagonal SVG zoom-portal intro */}
+418:       {!no3d && (
+419:         <div
+420:           ref={introRootRef}
+421:           onClick={handleIntroClick}
+422:           className="fixed inset-0 z-40 cursor-pointer bg-transparent"
+423:           aria-label="Enter Formworks"
+424:         >
+434:                 spreadMethod="reflect"
+435:               >
+436:                 <stop offset="0%" stopColor="var(--prism-1)" />
+437:                 <stop offset="25%" stopColor="var(--prism-2)" />
+438:                 <stop offset="50%" stopColor="var(--prism-3)" />
+439:                 <stop offset="75%" stopColor="var(--prism-4)" />
+440:                 <stop offset="100%" stopColor="var(--prism-5)" />
+441:                 <animateTransform
+442:                   attributeName="gradientTransform"
+473:           <p
+474:             ref={introWordRef}
+475:             className="absolute inset-x-0 top-[calc(50%+82px)] text-center pointer-events-none px-4"
+476:           >
+477:             <span className="intro-wordmark block font-display font-semibold text-[clamp(1.05rem,2.6vw,1.5rem)] uppercase pl-[0.42em] text-[#141413] dark:text-[#f3f1ec]">
+497:             onClick={scrollToTop}
+498:             aria-label="Formworks home"
+499:             className="inline-flex items-center gap-2 sm:gap-2.5 min-h-[44px] sm:min-h-0 font-display font-bold text-[0.95rem] sm:text-[1.08rem] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[#141413] dark:text-[#f3f1ec] whitespace-nowrap shrink-0 cursor-pointer"
+500:           >
+501:             <ScrollProgressEmblem percent={hud.percent} />
+511:                 type="button"
+INSPECTION OUTPUT CAPPED AT 220 SOURCE LINES
