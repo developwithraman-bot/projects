@@ -1368,6 +1368,17 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}.story-stage{transition:back
 }
 @media(prefers-reduced-motion:reduce){#track .card .art img,#track .card .card-link{transition:none!important}}
 </style>
+/* Higher-specificity reset over legacy card widths and per-index colour swatches. */
+#track .card{width:clamp(224px,22vw,300px)!important;max-width:none!important}
+#track .card:nth-child(n) .art:after{
+ content:"";position:absolute;inset:0;width:100%;height:100%;
+ right:auto;bottom:auto;border-radius:0;opacity:1;pointer-events:none;
+ background:linear-gradient(180deg,rgba(6,10,13,.2),transparent 28%,transparent 65%,rgba(6,10,13,.34))!important;
+}
+@media(max-width:760px){
+ #track .card{width:clamp(218px,76vw,278px)!important;max-width:none!important}
+}
+
 </head>
 <body>
 <div class="site-cursor" id="site-cursor" aria-hidden="true"></div><div class="site-cursor-ring" id="site-cursor-ring" aria-hidden="true"></div>
