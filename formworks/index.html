@@ -577,7 +577,7 @@ const dg=new T.BufferGeometry();dg.setAttribute('position',new T.Float32BufferAt
 const dust=new T.Points(dg,new T.PointsMaterial({color:0xffffff,size:.025,transparent:true,opacity:.45,depthWrite:false}));scene.add(dust);
 const at=new V();
 $$('.scene').forEach((el,k)=>el.classList.add('at'+k));
-const soft=(el,d,a)=>{const q=Math.max(0,Math.min(1,(.68-Math.abs(d))/.44)),v=a*q*q*(3-2*q);el.style.opacity=v;el.style.visibility=v>.002?'visible':'hidden';el.style.transform=`translateY(${calm?0:-d*110}px)`;el.classList.toggle('on',v>.015)};
+const soft=(el,d,a,exit=0)=>{const q=Math.max(0,Math.min(1,(.68-Math.abs(d))/.44)),v=a*q*q*(3-2*q);el.style.opacity=v;el.style.visibility=v>.002?'visible':'hidden';el.style.transform=`translateY(${calm?0:-d*110-exit*105}px)`;el.classList.toggle('on',v>.015)};
 if(!calm){const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{io.unobserve(e.target);e.target.animate([{opacity:0,transform:'translateY(48px) scale(.97)'},{opacity:1,transform:'none'}],{duration:900,delay:i*90,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})}),{threshold:.15});
     $$('.tiles article,.plans article,.steps li').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
   $$('.tiles article,.plans article,#mock,.steps li,#shop details').forEach(el=>io.observe(el));
@@ -619,11 +619,12 @@ const frame=ms=>{raf=requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last
   vel+=((calm?0:Math.min(1,Math.abs(p-prev)/(dt||1)*.5))-vel)*.08;
   if(!calm){cx+=(mx-cx)*.05;cy+=(my-cy)*.05}
   const i=Math.min(4,Math.floor(p)),f=T.MathUtils.smootherstep(p-i,0,1),[d,y,open,x,st]=K[i].map((v,k)=>v+(K[i+1][k]-v)*f);
-  const past=scrollY>max+h*.3,wide=w>760,t=calm?0:ms/1000;
-  scenes.forEach((s,k)=>soft(s,p-k,past?0:Math.max(0,(zp-.75)*4)));
+  const past=scrollY>max+h*.3,portalExit=T.MathUtils.smoothstep(scrollY,max-h*.15,max+h*.45),wide=w>760,t=calm?0:ms/1000;
+  const sceneAlpha=Math.max(0,(zp-.75)*4)*(1-portalExit);
+  scenes.forEach((s,k)=>soft(s,p-k,sceneAlpha,portalExit));
   cam.fov=30+vel*9;cam.updateProjectionMatrix();cam.position.set(cx*1.1,y+cy*.7,d*(wide?1:1.5)+(1-intro)*9);cam.lookAt(0,0,0);
   const c=Math.round(p);if(c!==shown){shown=c;word.material.map=words[c]}
-  const span=2*(cam.position.length()+6)*Math.tan(cam.fov*Math.PI/360)*cam.aspect;word.scale.setScalar(span*.92/4);word.position.x=(c-p)*span*.6;word.material.opacity=past?0:.13*intro*Math.max(0,1-Math.abs(p-c)*1.8);
+  const span=2*(cam.position.length()+6)*Math.tan(cam.fov*Math.PI/360)*cam.aspect;word.scale.setScalar(span*.92/4);word.position.x=(c-p)*span*.6;word.position.y=portalExit*2.8;word.material.opacity=.13*intro*Math.max(0,1-Math.abs(p-c)*1.8)*(1-portalExit);
   dust.rotation.y=t*.015+p*.25;dust.position.y=p*.5;dust.scale.y=1+vel*.5;
   R.domElement.style.clipPath=`inset(${Math.max(0,1-p*2.5)*14}px round ${Math.max(0,1-p*2.5)*28}px)`;
   mono.position.set(wide?x:0,wide?0:.8,0);mono.rotation.y=t*.12+p*1.1;
@@ -659,7 +660,7 @@ const frame=ms=>{raf=requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last
   const t2=calm?(m<.5?0:1):sm(m,.04,.96),e=t2>0?1:0,z=-q*14,appear=e;
   if(t2>0&&t2<1){hall.visible=false;mono.visible=true;shoot(rtA)}
   hall.visible=appear>0;mono.visible=!done_&&!e;
-  if(e){studies.visible=false;word.material.opacity=0;
+  if(e){studies.visible=false;
     at.set(cx*.9,cy*.6,z+(wide?9:13));cam.position.lerp(at,e);cam.lookAt(0,0,z*e);lamp.position.set(cx*4,cy*3,z+3);dust.position.z=z;
     boost+=(hold-boost)*.06;fly+=dt*(calm?0:.8+boost*14);TU.time.value=t;TU.fly.value=fly+q*9;TU.boost.value=boost;
     tunnel.position.z=nodes.position.z=0;cam.fov=58+boost*14+vel*8;cam.updateProjectionMatrix();cam.lookAt(cx*3.2,cy*2,z-2);cam.rotateZ(Math.sin(t*.3)*.02-cx*.04);
