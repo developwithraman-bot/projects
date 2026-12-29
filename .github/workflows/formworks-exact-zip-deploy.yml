@@ -125,21 +125,25 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          import re
-          terms = re.compile(r'audio|sound|wind|portal|AudioContext|Audio\\(|\\.play\\(|\\.pause\\(|muted|volume|touch|pointer', re.I)
-          seen=set()
+          terms = ("audio", "sound", "wind", "portal", "AudioContext", "play()", "pause()", "muted", "volume", "touch", "pointer")
           for p in Path("src").rglob("*"):
-              if not p.is_file() or p.suffix.lower() not in {".tsx",".ts",".jsx",".js",".css"}: continue
-              if any(x in p.parts for x in ("node_modules","dist",".git")): continue
-              try: lines=p.read_text(encoding="utf-8").splitlines()
-              except Exception: continue
-              hits=[i for i,line in enumerate(lines) if terms.search(line)]
+              if not p.is_file() or p.suffix.lower() not in (".tsx", ".ts", ".jsx", ".js", ".css"):
+                  continue
+              if any(part in ("node_modules", "dist", ".git") for part in p.parts):
+                  continue
+              try:
+                  lines = p.read_text(encoding="utf-8").splitlines()
+              except Exception:
+                  continue
+              hits = [i for i, line in enumerate(lines) if any(term.lower() in line.lower() for term in terms)]
               if hits:
-                  print(f"\\n===== {p} =====")
-                  shown=set()
+                  print("\\n===== " + str(p) + " =====")
+                  shown = set()
                   for i in hits:
-                      for j in range(max(0,i-3),min(len(lines),i+5)):
-                          if j not in shown: print(f"{j+1}: {lines[j]}"); shown.add(j)
+                      for j in range(max(0, i - 3), min(len(lines), i + 5)):
+                          if j not in shown:
+                              print(str(j + 1) + ": " + lines[j])
+                              shown.add(j)
           PY
 
       - name: Install dependencies and build original React project
