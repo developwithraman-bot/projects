@@ -1762,6 +1762,46 @@ button,a{transition-timing-function:cubic-bezier(.2,.7,.2,1)}
 @media(prefers-reduced-motion:reduce){.story-title-char{transform:none!important}#project-dialog{animation:none!important}}
 </style>
 
+<style id="formworks-final-interaction-repair">
+.story-stage .story-panel{perspective:1250px!important;transform-style:preserve-3d!important}
+.story-panel h1,.story-stage[data-motion] .story-panel h1{
+ transform:translate3d(0,0,var(--fw-title-depth,42px)) rotateX(var(--fw-title-pitch,0deg)) rotateY(var(--fw-title-yaw,0deg))!important;
+ transform-style:preserve-3d!important;transform-origin:50% 55%!important;
+}
+.story-panel .story-title-char{
+ display:inline-block!important;white-space:pre!important;transform-style:preserve-3d!important;
+ backface-visibility:hidden!important;transform-origin:50% 62%!important;
+ transform:translate3d(0,var(--glyph-wave-y,0px),calc(var(--glyph-z,8px) + var(--glyph-wave-z,0px))) rotateX(var(--glyph-wave-rx,0deg)) rotateY(calc(var(--glyph-yaw,0deg) + var(--glyph-wave-ry,0deg)))!important;
+ will-change:transform;
+}
+#project-dialog{
+ position:fixed!important;inset:0!important;margin:auto!important;z-index:9999!important;
+ width:min(1080px,calc(100vw - 34px))!important;max-width:none!important;
+ max-height:min(780px,calc(100dvh - 34px))!important;overflow:hidden!important;
+ color:#f1f0eb!important;background:#0a1016!important;
+}
+#project-dialog[open]{
+ display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr)!important;
+ opacity:1!important;visibility:visible!important;animation:projectExpand .62s cubic-bezier(.16,1,.3,1) both!important;
+}
+#project-dialog .project-dialog-visual,#project-dialog .project-dialog-info{visibility:visible!important;opacity:1!important;min-width:0!important}
+#project-dialog .project-dialog-visual{display:block!important;min-height:0!important}
+#project-dialog .project-dialog-info{display:flex!important;flex-direction:column!important;justify-content:center!important;color:#f1f0eb!important}
+#project-dialog .project-dialog-kicker,#project-dialog #project-dialog-title,#project-dialog #project-dialog-description{
+ display:block!important;visibility:visible!important;opacity:1!important;color:inherit!important;
+}
+#project-dialog #project-dialog-title{color:#f1f0eb!important}
+#project-dialog #project-dialog-description{color:rgba(236,240,241,.72)!important;min-height:1.7em}
+@media(max-width:760px){
+ #project-dialog{width:calc(100vw - 22px)!important;max-height:calc(100dvh - 22px)!important;overflow:auto!important}
+ #project-dialog[open]{grid-template-columns:1fr!important;grid-template-rows:minmax(210px,40dvh) auto!important}
+ #project-dialog .project-dialog-visual{min-height:210px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .story-panel .story-title-char{transform:translateZ(var(--glyph-z,8px))!important;will-change:auto}
+ #project-dialog[open]{animation:none!important}
+}
+</style>
 </head>
 <body>
 <div class="site-cursor" id="site-cursor" aria-hidden="true"></div><div class="site-cursor-ring" id="site-cursor-ring" aria-hidden="true"></div>
@@ -2046,6 +2086,15 @@ const renderStoryFrame=()=>{
  storyPanel.style.setProperty('--fw-title-depth',(42+Math.sin(c*Math.PI*6)*10+Math.abs(pointerX)*8).toFixed(1)+'px');
  storyPanel.style.setProperty('--fw-title-pitch',(-pointerY*1.35).toFixed(2)+'deg');
  storyPanel.style.setProperty('--fw-title-yaw',(pointerX*2.1).toFixed(2)+'deg');
+ const glyphs=storyPanel.querySelectorAll('.story-title-char');
+ const glyphPhase=c*Math.PI*7.2;
+ glyphs.forEach((glyph,index)=>{
+  const phase=glyphPhase-index*.235;
+  glyph.style.setProperty('--glyph-wave-y',(Math.sin(phase)*2.1).toFixed(2)+'px');
+  glyph.style.setProperty('--glyph-wave-z',(Math.cos(phase)*5.5).toFixed(2)+'px');
+  glyph.style.setProperty('--glyph-wave-rx',(Math.sin(phase)*2.1).toFixed(2)+'deg');
+  glyph.style.setProperty('--glyph-wave-ry',(Math.cos(phase)*3.1+pointerX*1.1).toFixed(2)+'deg');
+ });
  if(storyObjectLabel){
   storyObjectLabel.style.setProperty('--fw-label-x',(pointerX*(mobile?-3:-8)).toFixed(2)+'px');
   storyObjectLabel.style.setProperty('--fw-label-y',(pointerY*(mobile?-2:-5)).toFixed(2)+'px');
@@ -2203,14 +2252,25 @@ const measureGallery=()=>{
  track.style.setProperty('--work-card-width',galleryCardWidth+'px');
  renderGallery();
 };
-const galleryTick=(time,delta)=>{
- if(document.hidden||!galleryTotal||!galleryInView)return;
- const dt=Math.max(0,Math.min(40,delta||16))/1000;
- const cycleSpeed=still?.028:.115;
- galleryState.position=galleryMod(galleryState.position+cycleSpeed*dt+galleryMomentum*dt,galleryTotal);
- galleryMomentum*=Math.exp(-dt*(still?1.65:1.9));
- if(Math.abs(galleryMomentum)<.012)galleryMomentum=0;
- renderGallery();
+let galleryMomentumFrame=0,galleryMomentumLast=0;
+const galleryMomentumTick=now=>{
+ galleryMomentumFrame=0;
+ if(document.hidden||!galleryInView||!galleryTotal){galleryMomentum=0;return;}
+ const dt=Math.max(.001,Math.min(.04,(now-galleryMomentumLast)/1000||1/60));
+ galleryMomentumLast=now;
+ if(Math.abs(galleryMomentum)>.008){
+  galleryState.position=galleryMod(galleryState.position+galleryMomentum*dt,galleryTotal);
+  galleryMomentum*=Math.exp(-dt*5.2);
+  renderGallery();
+ }
+ if(Math.abs(galleryMomentum)>.008)galleryMomentumFrame=requestAnimationFrame(galleryMomentumTick);
+ else galleryMomentum=0;
+};
+const scheduleGalleryMomentum=()=>{
+ if(!galleryMomentumFrame&&galleryInView&&!document.hidden&&Math.abs(galleryMomentum)>.008){
+  galleryMomentumLast=performance.now();
+  galleryMomentumFrame=requestAnimationFrame(galleryMomentumTick);
+ }
 };
 gallery.addEventListener('pointerdown',event=>{
  if(event.button!==undefined&&event.button!==0)return;
@@ -2240,6 +2300,7 @@ const finishGalleryDrag=event=>{
  if(galleryMoved){
   gallerySuppressUntil=performance.now()+360;
   galleryMomentum=Math.max(-1.55,Math.min(1.55,galleryDragVelocity*.48));
+  scheduleGalleryMomentum();
  }
  galleryMoved=false;
 };
@@ -2250,8 +2311,9 @@ gallery.addEventListener('click',event=>{
  if(performance.now()<gallerySuppressUntil){event.preventDefault();event.stopImmediatePropagation();}
 },true);
 const moveGallery=direction=>{
- galleryMomentum+=direction*.95;
+ galleryMomentum=Math.max(-1.55,Math.min(1.55,galleryMomentum+direction*.95));
  renderGallery();
+ scheduleGalleryMomentum();
 };
 $('gallery-prev').addEventListener('click',()=>moveGallery(-1));
 $('gallery-next').addEventListener('click',()=>moveGallery(1));
@@ -2279,45 +2341,41 @@ const closeProjectDialog=()=>{
 };
 const openProjectDialog=index=>{
  const project=projectData[index];
- if(!project||!projectDialog)return;
+ if(!project||!projectDialog||!projectDialogImage||!projectDialogTitle||!projectDialogDescription||!projectDialogKicker||!projectDialogIndex||!projectDialogLink)return;
  projectDialogImage.style.visibility='visible';
  projectDialogImage.src=project.image;
  projectDialogImage.alt=project.name+' website screenshot';
  projectDialogTitle.textContent=project.name;
- projectDialogDescription.textContent=project.type;
- projectDialogKicker.textContent=project.tag;
+ projectDialogDescription.textContent=project.type||'Selected digital experience';
+ projectDialogKicker.textContent=project.tag||'SELECTED STUDY';
  projectDialogIndex.textContent=String(index+1).padStart(2,'0')+' / '+String(projectData.length).padStart(2,'0');
- projectDialogLink.href=project.url;
+ projectDialogLink.href=project.url||'#';
  projectDialog.style.opacity='1';
  projectDialog.style.transform='none';
- if(!projectDialog.open)projectDialog.showModal();
- if(window.gsap&&!still)gsap.fromTo(projectDialog,{y:14,scale:.99},{y:0,scale:1,duration:.32,ease:'power2.out',clearProps:'transform'});
+ try{if(!projectDialog.open)projectDialog.showModal();}
+ catch(error){projectDialog.setAttribute('open','');projectDialog.style.zIndex='9999';}
+ projectDialog.querySelector('.project-dialog-close')?.focus({preventScroll:true});
 };
-track.addEventListener('click',event=>{
- const card=event.target.closest('.card');
+gallery.addEventListener('click',event=>{
+ const card=event.target.closest('.card[data-project]');
  if(!card||!track.contains(card))return;
- if(performance.now()<gallerySuppressUntil){event.preventDefault();event.stopPropagation();return;}
+ if(performance.now()<gallerySuppressUntil){event.preventDefault();event.stopImmediatePropagation();return;}
  const index=Number(card.dataset.project);
- if(Number.isInteger(index)&&projectData[index]){
-  event.preventDefault();event.stopPropagation();openProjectDialog(index);
- }
-});
+ if(!Number.isInteger(index)||!projectData[index])return;
+ event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
+ openProjectDialog(index);
+},true);
 projectDialog?.querySelector('.project-dialog-close')?.addEventListener('click',closeProjectDialog);
 projectDialog?.addEventListener('click',event=>{if(event.target===projectDialog)closeProjectDialog();});
 projectDialog?.addEventListener('close',()=>{cleanupProjectExpand();projectDialog.style.opacity='';});
 
 measureGallery();
 window.addEventListener('resize',measureGallery,{passive:true});
-if('IntersectionObserver'in window){const galleryObserver=new IntersectionObserver(entries=>{galleryInView=!!entries[0]?.isIntersecting;if(galleryInView)renderGallery();else galleryMomentum=0;},{rootMargin:'12% 0px'});galleryObserver.observe(gallery);}else galleryInView=true;
-if(window.gsap)gsap.ticker.add(galleryTick);
-else{
- let lastGalleryFrame=0;
- const fallbackGalleryTick=now=>{
-  galleryTick(now,lastGalleryFrame?now-lastGalleryFrame:16);
-  lastGalleryFrame=now;requestAnimationFrame(fallbackGalleryTick);
- };
- requestAnimationFrame(fallbackGalleryTick);
-}
+if('IntersectionObserver'in window){const galleryObserver=new IntersectionObserver(entries=>{
+ galleryInView=!!entries[0]?.isIntersecting;
+ if(galleryInView){renderGallery();scheduleGalleryMomentum();}
+ else{galleryMomentum=0;if(galleryMomentumFrame){cancelAnimationFrame(galleryMomentumFrame);galleryMomentumFrame=0;}}
+},{rootMargin:'8% 0px'});galleryObserver.observe(gallery);}else galleryInView=true;
 /* Formworks identity: metallic twin geometry, sampled particle meshes and atmospheric camera depth. */
 const creatorStage=$('creators-stage'),creatorCanvas=$('creator-canvas'),creatorCards=[...document.querySelectorAll('.creator-card')];
 const creatorRig={spin:0,depth:0,focus:0,roll:0};
