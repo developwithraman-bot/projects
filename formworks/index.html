@@ -358,19 +358,14 @@ body.intro #sound{display:inline-flex!important}
 }
 @media(max-width:430px){#cue{gap:.72rem!important;font-size:.68rem!important}}
 /* Give the project carousel more room; remove the abrupt opacity reveal. */
-#track{height:1600vh!important}
+#track{height:1040vh!important}
 #shop #studio{scroll-behavior:auto}
 .scene :is(h1,h2) span,.stage .k i{transition-duration:1.25s!important}
 
-/* Controls sit at the extreme bottom-right; the prompt leaves once the journey starts. */
-#cue{left:auto!important;right:max(1.25rem,env(safe-area-inset-right))!important;bottom:max(1.1rem,env(safe-area-inset-bottom))!important;translate:0 0!important;justify-content:flex-end!important;gap:1rem!important}
-#cue>span{opacity:1;transition:opacity .8s cubic-bezier(.16,1,.3,1)}
-body.journey-started #cue>span{opacity:0;pointer-events:none}
+/* Reveal the intro controls only after the logo and wordmark finish. */
 #cue{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .9s cubic-bezier(.16,1,.3,1),visibility 0s linear .9s!important}
 body.intro #cue{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 body:not(.intro) #cue{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transition:opacity .9s cubic-bezier(.16,1,.3,1),visibility 0s!important}
-@media(max-width:760px){#cue{left:auto!important;right:max(1rem,env(safe-area-inset-right))!important;justify-content:flex-end!important;gap:.8rem!important;font-size:.72rem!important}}
-@media(max-width:430px){#cue{gap:.65rem!important;font-size:.68rem!important}}
 </style>
 <noscript><style>#intro,#track,#cue{display:none}body.intro header{opacity:1;visibility:visible}.scene.scene.scene,.stage.stage.stage{position:static;visibility:visible;opacity:1;transform:none;margin:8vh auto;text-align:center}.stick{position:static;height:auto}#shop #studio{height:auto}</style></noscript>
 </head>
@@ -425,7 +420,7 @@ const setIntroTarget=()=>{zpTarget=Math.max(0,Math.min(1,scrollY/introLen()))};
 setIntroTarget();drawIntro();introEl.classList.add('live');addEventListener('scroll',setIntroTarget,{passive:true});addEventListener('resize',()=>{setIntroTarget();drawIntro()});introEl.onclick=()=>scrollTo({top:introLen(),behavior:calm?'auto':'smooth'});
 let R;try{R=new T.WebGLRenderer({antialias:true})}catch(e){document.body.classList.add('no3d');document.body.classList.remove('intro');$$('.scene,.stage').forEach(s=>s.classList.add('on'));return}
 R.domElement.addEventListener('webglcontextlost',e=>e.preventDefault());R.domElement.addEventListener('webglcontextrestored',()=>location.reload());
-R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.1:1.5));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.setClearColor(0x050505);document.body.prepend(R.domElement);
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.setClearColor(0x050505);document.body.prepend(R.domElement);
 /*MATERIAL-START*/
 function createStoneMaterial(T,renderer,size=512){
   const rand=(x,y,s)=>{const n=Math.sin(x*127.1+y*311.7+s*74.7)*43758.5453;return n-Math.floor(n)};
@@ -487,24 +482,24 @@ const lamp=new T.PointLight(0xffffff,1.3,14);scene.add(lamp);
 // the studies, as glass slabs in orbit
 const studies=new T.Group();scene.add(studies);
 const slabs=WORK.map((item,i)=>{
-  const c=document.createElement('canvas');c.width=768;c.height=480;
+  const c=document.createElement('canvas');c.width=1024;c.height=640;
   const g=c.getContext('2d');
   const tex=new T.CanvasTexture(c);tex.encoding=T.sRGBEncoding;
   const face=new T.MeshBasicMaterial({map:tex,transparent:false,opacity:1,depthWrite:true});
   const edge=new T.MeshStandardMaterial({color:0x9d9d9d,metalness:.75,roughness:.38});
-  const m=new T.Mesh(new T.BoxGeometry(2.35,1.45,.07),[edge,edge,edge,edge,face,edge]);
+  const m=new T.Mesh(new T.BoxGeometry(2.55,1.58,.07),[edge,edge,edge,edge,face,edge]);
   const a=i/WORK.length*Math.PI*2;
-  m.position.set(Math.sin(a)*6.1,Math.sin(a*2)*.2,Math.cos(a)*6.1);
+  m.position.set(Math.sin(a)*4.75,Math.sin(a*2)*.38,Math.cos(a)*4.75);
   m.rotation.y=a;studies.add(m);
   const img=new Image();
   img.onload=()=>{
-    g.drawImage(img,0,0,768,480);
-    const shade=g.createLinearGradient(0,247,0,480);
+    g.drawImage(img,0,0,1024,640);
+    const shade=g.createLinearGradient(0,330,0,640);
     shade.addColorStop(0,'rgba(0,0,0,0)');shade.addColorStop(.48,'rgba(0,0,0,.24)');shade.addColorStop(1,'rgba(0,0,0,.78)');
-    g.fillStyle=shade;g.fillRect(0,0,768,480);
-    g.fillStyle='#ffffff';g.font='600 46px Arial';g.fillText(item.name.toUpperCase(),40,390);
-    g.fillStyle='rgba(255,255,255,.72)';g.font='18px Arial';g.fillText('OPEN STUDY  ↗',42,430);
-    g.fillStyle='rgba(255,255,255,.55)';g.font='14px Arial';g.fillText(String(i+1).padStart(2,'0')+' / '+String(WORK.length).padStart(2,'0'),712,430);
+    g.fillStyle=shade;g.fillRect(0,0,1024,640);
+    g.fillStyle='#ffffff';g.font='600 62px Arial';g.fillText(item.name.toUpperCase(),54,520);
+    g.fillStyle='rgba(255,255,255,.72)';g.font='24px Arial';g.fillText('OPEN STUDY  ↗',56,574);
+    g.fillStyle='rgba(255,255,255,.55)';g.font='18px Arial';g.fillText(String(i+1).padStart(2,'0')+' / '+String(WORK.length).padStart(2,'0'),950,574);
     tex.needsUpdate=true;
   };
   img.src=item.shot;
@@ -585,7 +580,7 @@ if(!calm){const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).f
   $$('.talk,#brief').forEach(b=>{b.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.18}px ${(e.clientY-r.top-r.height/2)*.3}px`};b.onpointerleave=()=>b.style.translate=''})}
 const size=()=>{w=innerWidth;h=innerHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
 // compositor: both worlds are textures, merged by a liquid lens
-const RT=()=>{const t=new T.WebGLRenderTarget(1,1,{depthBuffer:false,stencilBuffer:false});t.texture.encoding=T.sRGBEncoding;return t},rtA=RT(),rtB=RT();
+const RT=()=>{const t=R.capabilities.isWebGL2?new T.WebGLMultisampleRenderTarget(1,1):new T.WebGLRenderTarget(1,1);t.texture.encoding=T.sRGBEncoding;return t},rtA=RT(),rtB=RT();
 const U={a:{value:rtA.texture},b:{value:rtB.texture},t:{value:0},v:{value:0},time:{value:0},asp:{value:1}};
 const post=new T.Scene(),pcam=new T.OrthographicCamera(-1,1,1,-1,0,1);
 post.add(new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:U,depthTest:false,depthWrite:false,
@@ -615,7 +610,7 @@ const fit=()=>{const v=R.getDrawingBufferSize(new T.Vector2());rtA.setSize(v.x,v
 const shoot=rt=>{R.setRenderTarget(rt);R.render(scene,cam);R.setRenderTarget(null)};
 const frame=ms=>{raf=requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last)/1000);last=ms;
   zp+=(zpTarget-zp)*(calm?1:1-Math.exp(-dt*4.2));drawIntro();
-  const max=$('#track').offsetHeight-h,goal=Math.max(0,Math.min(1,(scrollY-h*1.6)/(max-h*1.6)))*5;const prev=p;p+=(goal-p)*(calm?1:1-Math.exp(-dt*7.5));
+  const max=$('#track').offsetHeight-h,goal=Math.max(0,Math.min(1,(scrollY-h*1.6)/(max-h*1.6)))*5;const prev=p;p+=(goal-p)*(calm?1:1-Math.exp(-dt*3.6));
   const intro=calm?1:1-Math.pow(1-zp,3);
   vel+=((calm?0:Math.min(1,Math.abs(p-prev)/(dt||1)*.5))-vel)*.08;
   if(!calm){cx+=(mx-cx)*.05;cy+=(my-cy)*.05}
@@ -633,14 +628,14 @@ const frame=ms=>{raf=requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last
     s.m.position.copy(s.c).addScaledVector(s.n,open*(.5+(k%3)*.22)+s.push+(1-intro)*(1.5+(k%5)*.6))});
   core.scale.setScalar(.01+Math.min(1,open*2));
   lamp.position.set(cx*5,cy*4,3.5);halo.scale.setScalar(.4+open*3.2+Math.sin(t*1.8)*.15);halo.material.opacity=Math.min(.8,open);
-  studyScale+=((Math.max(0,Math.min(1,st))>0.015?1:0)-studyScale)*(calm?1:1-Math.exp(-dt*5.5));
+  studyScale+=((Math.max(0,Math.min(1,st))>0.015?1:0)-studyScale)*(calm?1:1-Math.exp(-dt*2.8));
   studies.visible=studyScale>.015;
   if(!studyDrag){studyDragOffset+=studyDragVelocity;studyDragVelocity*=Math.pow(.92,dt*60);if(Math.abs(studyDragVelocity)<.00005)studyDragVelocity=0;}
-  studies.rotation.y=p*1.25+studyDragOffset;
+  studies.rotation.y=p*1.8+studyDragOffset;
   studies.scale.setScalar(.84+studyScale*.16);
-  const box=$('#studio').getBoundingClientRect(),run=-box.top,m=Math.max(0,Math.min(1,(run+1.5*h)/(2.5*h))),done_=box.bottom<h,sm=T.MathUtils.smoothstep;
+  const box=$('#studio').getBoundingClientRect(),run=-box.top,m=Math.max(0,Math.min(1,(run+h)/(2*h))),done_=box.bottom<h,sm=T.MathUtils.smoothstep;
   q+=(Math.max(0,Math.min(1,(run-h)/(box.height-3*h)))*3-q)*(calm?1:1-Math.exp(-dt*5));
-  const t2=calm?(m<.5?0:1):sm(m,.02,.82),e=t2>0?1:0,z=-q*14,appear=e;
+  const t2=calm?(m<.5?0:1):sm(m,.04,.96),e=t2>0?1:0,z=-q*14,appear=e;
   if(t2>0&&t2<1){hall.visible=false;mono.visible=true;shoot(rtA)}
   hall.visible=appear>0;mono.visible=!done_&&!e;
   if(e){studies.visible=false;word.material.opacity=0;
@@ -746,9 +741,6 @@ const map={studio:'studio',build:'build',faq:'faq'},navs=[...document.querySelec
 const mark=()=>navs.forEach(b=>{const r=document.getElementById(map[b.dataset.go]).getBoundingClientRect(),on=r.top<innerHeight*.5&&r.bottom>innerHeight*.5;on?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});
 addEventListener('scroll',mark,{passive:true});mark();
 })();
-</script>
-<script>
-(()=>{const start=()=>{if(scrollY>24)document.body.classList.add('journey-started')};addEventListener('scroll',start,{passive:true});start()})();
 </script>
 </body>
 </html>
