@@ -196,7 +196,11 @@ jobs:
               assert(home.logoFilterPresent && home.logoDisplacementPresent, name + ': original liquid SVG logo filter is missing');
               await page.screenshot({ path: 'qa-output/' + name + '-home.png', fullPage: false });
 
-              await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 0.72, behavior: 'instant' }));
+              const logoSampleProgress = home.canvasCount > 0 ? 0.45 : 0.25;
+              await page.evaluate((progress) => window.scrollTo({
+                top: window.innerHeight * progress,
+                behavior: 'instant',
+              }), logoSampleProgress);
               await page.waitForTimeout(350);
               const logoPulse = await page.evaluate(() => Number(document.querySelector('#root filter#liquid feDisplacementMap')?.getAttribute('scale') || 0));
               assert(logoPulse > 8, name + ': liquid logo displacement is not animating during intro');
