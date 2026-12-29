@@ -331,7 +331,7 @@ nav,header,section,footer{border-color:var(--line)}
 .hero .title p{font-size:clamp(17px,1.5vw,21px);max-width:40ch;color:rgba(241,240,233,.82)}
 .hero .hero-kicker,.hero .cap,.hero .hero-secondary{color:rgba(241,240,233,.76)!important}
 .hero .btn{background:var(--acid)!important;color:var(--ink)!important;border:0!important;border-radius:999px}
-#work{position:relative;height:340vh;min-height:0;padding:0;background:var(--ink)!important;color:var(--paper)!important;display:block;overflow:clip}
+#work{position:relative;height:185vh;min-height:0;padding:0;background:var(--ink)!important;color:var(--paper)!important;display:block;overflow:clip}
 .work-head{position:absolute;z-index:8;top:6vh;left:6vw;right:6vw;display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none}
 .work-head h2{font-size:clamp(46px,7vw,96px);line-height:.92;color:var(--paper)!important}
 .work-head .m,.work-head p{color:rgba(241,240,233,.62)!important}
@@ -646,11 +646,11 @@ footer a{color:#f2f2f0!important}
 .story-meta{position:absolute;z-index:4;top:88px;left:6vw;right:6vw;display:flex;align-items:center;justify-content:space-between;gap:20px;color:rgba(244,244,242,.52);font:9px/1.5 "DM Mono",ui-monospace,monospace;letter-spacing:.18em}
 .story-meta i,.story-object-label i{padding:0 7px;font-style:normal;color:rgba(145,145,145,.7)}
 .story-stage[data-tone="light"] .story-meta{color:rgba(17,17,17,.48)}
-.story-panel{position:absolute;z-index:4;left:7vw;top:47%;width:min(40rem,43vw);transform:translateY(-50%);pointer-events:none}
+.story-panel{position:absolute;z-index:4;left:7vw;top:47%;width:min(44rem,48vw);transform:translateY(-50%);pointer-events:none;contain:layout paint}
 .story-kicker{display:block;margin-bottom:24px;color:rgba(238,238,236,.55);font:10px/1.5 "DM Mono",ui-monospace,monospace;letter-spacing:.2em}
 .story-stage[data-tone="light"] .story-kicker{color:rgba(17,17,17,.48)}
-.story-panel h1{max-width:10ch;margin:0;color:inherit;font-size:clamp(3.2rem,6.6vw,7.2rem);font-weight:500;line-height:.91;letter-spacing:-.075em;text-wrap:balance}
-.story-panel p{max-width:37ch;margin:22px 0 0;color:rgba(238,238,236,.58);font-size:clamp(14px,1.25vw,17px);line-height:1.7}
+.story-panel h1{max-width:12ch;margin:0;color:inherit;font-size:clamp(3rem,5.8vw,6.4rem);font-weight:500;line-height:.94;letter-spacing:-.07em;text-wrap:balance;overflow-wrap:normal}
+.story-panel p{max-width:30ch;margin:16px 0 0;color:rgba(238,238,236,.58);font-size:clamp(13px,1.05vw,15px);line-height:1.55}
 .story-stage[data-tone="light"] .story-panel p{color:rgba(17,17,17,.58)}
 .story-object-label{position:absolute;z-index:4;right:7vw;bottom:15%;color:rgba(238,238,236,.46);font:9px/1.5 "DM Mono",ui-monospace,monospace;letter-spacing:.17em}
 .story-stage[data-tone="light"] .story-object-label{color:rgba(17,17,17,.43)}
@@ -1554,8 +1554,8 @@ button,a{transition-timing-function:cubic-bezier(.2,.7,.2,1)}
   <div class="story-meta"><span>FORMWORKS / DIGITAL STUDIO</span><span>EST. 2026 <i>—</i> INDEPENDENT BY DESIGN</span></div>
   <div class="story-panel" aria-live="polite">
    <span class="story-kicker" id="story-kicker">01 / THE SIGNAL</span>
-   <h1 id="story-title">Every good idea starts somewhere.</h1>
-   <p id="story-copy">A point of view. A need. A reason to make something better. We start by finding what matters.</p>
+   <h1 id="story-title">Make ideas matter.</h1>
+   <p id="story-copy">A clear point of view.</p>
   </div>
   <div class="story-object-label">01 — FIND THE SIGNAL</div>
   
@@ -1664,11 +1664,11 @@ const storyProgress=$('story-progress'),portalProgressFill=$('portal-progress-fi
 const storyKicker=$('story-kicker'),storyTitle=$('story-title'),storyCopy=$('story-copy'),storyObjectLabel=document.querySelector('.story-object-label');
 const storyContent=[
  {kicker:'01 / THE SIGNAL',title:'Every good idea starts somewhere.',copy:'A point of view. A need. A reason to make something better. We start by finding what matters.',object:'01 — FIND THE SIGNAL',tone:'dark',palette:'signal',motion:'left'},
- {kicker:'02 / THE CLARITY',title:'Clarity gives it direction.',copy:'We define the real challenge, the people it serves and the one change that moves it forward.',object:'02 — GIVE THE IDEA DIRECTION',tone:'light',palette:'material',motion:'right'},
- {kicker:'03 / THE IDENTITY',title:'Then the idea takes its own shape.',copy:'A distinct visual language gives the business a character people can recognise and remember.',object:'03 — DEFINE ITS FORM',tone:'dark',palette:'design',motion:'up'},
- {kicker:'04 / THE EXPERIENCE',title:'The shape becomes an experience.',copy:'Pages, content and interaction connect into one path—from first impression to meaningful action.',object:'04 — DESIGN THE JOURNEY',tone:'light',palette:'engine',motion:'depth'},
- {kicker:'05 / THE BUILD',title:'Every detail has a purpose.',copy:'We bring design and engineering together, refining the motion, structure and performance beneath the surface.',object:'05 — BUILD WITH INTENTION',tone:'dark',palette:'experience',motion:'left'},
- {kicker:'06 / THE MOMENTUM',title:'Now it can move forward.',copy:'A clearer presence. A more useful experience. A digital foundation ready for what comes next.',object:'06 — MOVE FORWARD',tone:'light',palette:'form',motion:'right'}
+ {kicker:'02 / THE CLARITY',title:'Find the direction.',copy:'Purpose before pixels.',object:'02 — GIVE THE IDEA DIRECTION',tone:'light',palette:'material',motion:'right'},
+ {kicker:'03 / THE IDENTITY',title:'Give it a form.',copy:'A distinct identity.',object:'03 — DEFINE ITS FORM',tone:'dark',palette:'design',motion:'up'},
+ {kicker:'04 / THE EXPERIENCE',title:'Build the experience.',copy:'Designed to feel effortless.',object:'04 — DESIGN THE JOURNEY',tone:'light',palette:'engine',motion:'depth'},
+ {kicker:'05 / THE BUILD',title:'Made with intent.',copy:'Precise design. Solid engineering.',object:'05 — BUILD WITH INTENTION',tone:'dark',palette:'experience',motion:'left'},
+ {kicker:'06 / THE MOMENTUM',title:'Ready to move.',copy:'Built for what comes next.',object:'06 — MOVE FORWARD',tone:'light',palette:'form',motion:'right'}
 ];
 let storyTransitionTimeline=null;
 const storyChapters=[...document.querySelectorAll('.story-chapter')];
@@ -1687,9 +1687,9 @@ const transitionStoryChapter=chapter=>{
  const gs=window.gsap;
  gs.killTweensOf(storyPanel);
  storyTransitionTimeline=gs.timeline({defaults:{overwrite:true}});
- storyTransitionTimeline.to(storyPanel,{autoAlpha:0,duration:.12,ease:'power1.out'})
+ storyTransitionTimeline.to(storyPanel,{autoAlpha:0,duration:.08,ease:'power1.out'})
   .call(()=>applyStoryChapter(chapter))
-  .to(storyPanel,{autoAlpha:1,duration:.26,ease:'power2.out'},'-=.015');
+  .to(storyPanel,{autoAlpha:1,duration:.18,ease:'power2.out'},'-=.015');
 };
 const storyClamp=value=>Math.max(0,Math.min(1,value));
 let c=0,targetC=0,storyFrame=0,storyLastTime=0,storyInView=false,activeStoryChapter=-1;
