@@ -1060,66 +1060,69 @@ footer a{color:rgba(242,241,238,.65)}
  #work{height:auto!important;min-height:0!important;padding:112px 0 58px!important}
  #gal{position:relative!important;top:auto!important;height:500px!important;min-height:500px!important}
 }
-/* Keep the hero copy crisp, stable and readable at every chapter. */
+/* HERO TYPE — one stable layout across every scroll chapter. */
 .story-panel{
- max-height:none!important;
- transform:translateY(-50%)!important;
- perspective:none!important;
- will-change:auto!important;
+ left:8vw!important;right:auto!important;top:50%!important;
+ width:min(720px,54vw)!important;max-width:none!important;
+ max-height:none!important;overflow:visible!important;
+ contain:none!important;perspective:none!important;
+ transform:translate3d(0,-50%,0)!important;
+ text-align:left!important;will-change:opacity!important;
 }
-.story-panel h1{
- max-width:11ch!important;
- width:auto!important;
+.story-stage[data-motion] .story-panel{
+ left:8vw!important;right:auto!important;top:50%!important;
+ width:min(720px,54vw)!important;max-width:none!important;
+ transform:translate3d(0,-50%,0)!important;text-align:left!important;
+}
+.story-panel h1,.story-stage[data-motion] .story-panel h1{
+ display:block!important;width:100%!important;max-width:11.5ch!important;
+ margin:0!important;
  font-family:"Space Grotesk","Manrope",sans-serif!important;
- font-size:clamp(3rem,6.1vw,6.1rem)!important;
- font-weight:500!important;
- line-height:.98!important;
- letter-spacing:-.055em!important;
- text-transform:none!important;
- text-wrap:pretty!important;
- overflow-wrap:normal!important;
- word-break:normal!important;
- transform:none!important;
- filter:none!important;
- will-change:auto!important;
+ font-size:clamp(3.1rem,5.5vw,5.8rem)!important;
+ font-weight:500!important;line-height:1.04!important;
+ letter-spacing:-.048em!important;text-transform:none!important;
+ text-wrap:balance!important;overflow-wrap:normal!important;word-break:normal!important;
+ transform:none!important;filter:none!important;will-change:auto!important;
 }
 .story-panel .story-kicker,.story-panel p{
- transform:none!important;
- filter:none!important;
- will-change:auto!important;
+ display:block!important;transform:none!important;filter:none!important;will-change:auto!important;
 }
-.story-panel p{
- max-width:31ch!important;
- margin-top:15px!important;
- font-size:clamp(13px,1.05vw,15px)!important;
- line-height:1.55!important;
+.story-panel .story-kicker{margin:0 0 18px!important;line-height:1.5!important}
+.story-panel p,.story-stage[data-motion] .story-panel p{
+ max-width:32ch!important;margin:17px 0 0!important;
+ font-size:clamp(13px,1.05vw,15px)!important;line-height:1.6!important;
 }
-.story-char{
- display:inline!important;
- opacity:1!important;
- filter:none!important;
- transform:none!important;
- transition:none!important;
+.story-panel .story-char{
+ display:inline!important;opacity:1!important;filter:none!important;
+ transform:none!important;transition:none!important;
 }
 @media(max-width:1000px) and (min-width:761px){
- .story-panel{left:5vw!important;width:46vw!important}
- .story-panel h1{font-size:clamp(2.8rem,5.2vw,4.6rem)!important}
+ .story-panel,.story-stage[data-motion] .story-panel{
+  left:5vw!important;width:48vw!important;
+ }
+ .story-panel h1,.story-stage[data-motion] .story-panel h1{
+  font-size:clamp(2.8rem,5.1vw,4.5rem)!important;max-width:11.5ch!important;
+ }
 }
 @media(max-width:760px){
  .story-panel,.story-stage[data-motion] .story-panel{
-  left:24px!important;right:24px!important;top:auto!important;
-  bottom:calc(8vh + env(safe-area-inset-bottom,0px))!important;
+  left:24px!important;right:24px!important;top:auto!important;bottom:calc(8vh + env(safe-area-inset-bottom,0px))!important;
   width:auto!important;max-width:none!important;max-height:none!important;
   transform:none!important;text-align:left!important;
  }
  .story-panel h1,.story-stage[data-motion] .story-panel h1{
-  max-width:12ch!important;font-size:clamp(2.45rem,10.8vw,3.7rem)!important;
-  line-height:.99!important;letter-spacing:-.055em!important;
+  width:100%!important;max-width:12ch!important;
+  font-size:clamp(2.45rem,10.2vw,3.55rem)!important;
+  line-height:1.02!important;letter-spacing:-.05em!important;
  }
  .story-panel p,.story-stage[data-motion] .story-panel p{
-  max-width:32ch!important;margin-top:12px!important;font-size:13px!important;line-height:1.5!important;
+  max-width:31ch!important;margin-top:12px!important;font-size:13px!important;line-height:1.52!important;
  }
  .story-panel .story-kicker{margin-bottom:10px!important}
+}
+@media(max-width:390px){
+ .story-panel,.story-stage[data-motion] .story-panel{left:20px!important;right:20px!important}
+ .story-panel h1,.story-stage[data-motion] .story-panel h1{font-size:clamp(2.35rem,10vw,3rem)!important;max-width:11.5ch!important}
 }
 
 </style>
