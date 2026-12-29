@@ -59,15 +59,32 @@ jobs:
           print("Top-bar Start project now uses the exact primary Enter the portal button styling.")
           PY
 
-      - name: Inspect existing portal audio and mobile handling
+      - name: Improve mobile audio unlock and portal wind sound only
         working-directory: formworks-build
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          for name in ("src/lib/soundEngine.ts",):
-              p = Path(name)
-              print("\\n===== " + name + " (complete) =====")
-              print(p.read_text(encoding="utf-8"))
+          p = Path("src/lib/soundEngine.ts")
+          s = p.read_text(encoding="utf-8")
+          replacements = [
+              ("ctx = new AudioCtx();", "ctx = new AudioCtx({ latencyHint: 'interactive' });"),
+              ("airFilter.Q.value = 1.1;", "airFilter.Q.value = 0.68;"),
+              ("airGain = makeGain(0, master);", "airGain = makeGain(0);\n    const airPan = ctx.createStereoPanner();\n    airPan.pan.value = 0;\n    airGain.connect(airPan).connect(master);\n    airPan.connect(rev);"),
+              ("    airGain.connect(rev);\n", ""),
+              ("if (!ctx || !airGain || !airFilter || !portalGain || !portalFilter || !padFilter) return;", "if (!ctx || !airGain || !airFilter || !airPan || !portalGain || !portalFilter || !padFilter) return;"),
+              ("      const t = ctx.currentTime;\n\n      const baseAir = inPortal ? 0.035 : 0.008;", "      const t = ctx.currentTime;\n      airPan.pan.setTargetAtTime(Math.sin(t * 0.16) * (inPortal ? 0.28 : 0.09), t, 0.85);\n\n      const baseAir = inPortal ? 0.085 : 0.008;"),
+              ("(inPortal ? 480 : 320) + speed * 1450 + (held ? 420 : 0),", "(inPortal ? 620 : 320) + speed * 1100 + (held ? 320 : 0),"),
+              ("portalGain.gain.setTargetAtTime(inPortal ? 0.22 + (held ? 0.1 : 0) : 0, t, 0.45);", "portalGain.gain.setTargetAtTime(inPortal ? 0.16 + (held ? 0.07 : 0) : 0, t, 0.45);"),
+              ("    else if (active) ctx.resume();", "    else if (active) void ctx.resume().catch(() => undefined);"),
+              ("      ctx.resume();\n      master.gain.setTargetAtTime", "      void ctx.resume().catch(() => undefined);\n      master.gain.setTargetAtTime"),
+          ]
+          for old, new in replacements:
+              count = s.count(old)
+              if count != 1:
+                  raise SystemExit(f"Expected one match for {old[:70]!r}, found {count}")
+              s = s.replace(old, new, 1)
+          p.write_text(s, encoding="utf-8")
+          print("Patched only soundEngine.ts: mobile AudioContext resume, wider stereo air, and stronger portal wind.")
           PY
 
       - name: Install dependencies and build original React project
