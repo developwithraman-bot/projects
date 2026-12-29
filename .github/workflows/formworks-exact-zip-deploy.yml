@@ -120,7 +120,9 @@ jobs:
         run: npx --yes wrangler@latest deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.DEVELOPWITHRAMAN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}      - name: Inspect existing portal audio and mobile handling
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Inspect existing portal audio and mobile handling
         working-directory: formworks-build
         run: |
           python3 - <<'PY'
