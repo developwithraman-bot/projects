@@ -489,8 +489,10 @@ const slabs=WORK.map((item,i)=>{
   const edge=new T.MeshStandardMaterial({color:0x9d9d9d,metalness:.75,roughness:.38});
   const m=new T.Mesh(new T.BoxGeometry(2.55,1.58,.07),[edge,edge,edge,edge,face,edge]);
   const a=i/WORK.length*Math.PI*2;
-  m.position.set(Math.sin(a)*4.75,Math.sin(a*2)*.38,Math.cos(a)*4.75);
-  m.rotation.y=a;studies.add(m);
+  const anchor=shards[6+i%6];
+  const to=new V(Math.sin(a)*4.75,Math.sin(a*2)*.38,Math.cos(a)*4.75);
+  const toQuat=new T.Quaternion().setFromAxisAngle(new V(0,1,0),a);
+  m.position.copy(anchor.c);m.quaternion.copy(toQuat);m.scale.set(.018,.025,.16);studies.add(m);
   const img=new Image();
   img.onload=()=>{
     g.drawImage(img,0,0,1024,640);
@@ -503,7 +505,7 @@ const slabs=WORK.map((item,i)=>{
     tex.needsUpdate=true;
   };
   img.src=item.shot;
-  return{m,tex,face,edge};
+  return{m,tex,face,edge,anchor:anchor.c.clone(),normal:anchor.n.clone(),to,toQuat,hover:1};
 });
 const studyRaycaster=new T.Raycaster(),studyPointer=new T.Vector2();
 let studyDrag=false,studyDragX=0,studyDragOffset=0,studyDragVelocity=0,studyDidDrag=false,studyHover=-1,studyScale=0;
@@ -531,7 +533,7 @@ document.addEventListener('pointermove',e=>{
   if(e.target.closest('button,a,input,textarea,summary,dialog'))return;
   const hit=studyPick(e);
   if(hit!==studyHover){studyHover=hit;document.body.style.cursor=hit>=0?'pointer':'';}
-  slabs.forEach((s,i)=>s.m.scale.setScalar(i===hit?1.055:1));
+  slabs.forEach((s,i)=>s.hover=i===hit?1.055:1);
 });
 const stopStudyDrag=()=>{studyDrag=false;document.body.style.cursor='';};
 document.addEventListener('pointerup',stopStudyDrag);
@@ -628,11 +630,29 @@ const frame=ms=>{raf=requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last
     s.m.position.copy(s.c).addScaledVector(s.n,open*(.5+(k%3)*.22)+s.push+(1-intro)*(1.5+(k%5)*.6))});
   core.scale.setScalar(.01+Math.min(1,open*2));
   lamp.position.set(cx*5,cy*4,3.5);halo.scale.setScalar(.4+open*3.2+Math.sin(t*1.8)*.15);halo.material.opacity=Math.min(.8,open);
-  studyScale+=((Math.max(0,Math.min(1,st))>0.015?1:0)-studyScale)*(calm?1:1-Math.exp(-dt*2.8));
-  studies.visible=studyScale>.015;
+  const studyTarget=Math.max(0,Math.min(1,st));
+  studyScale+=(studyTarget-studyScale)*(calm?1:1-Math.exp(-dt*4.5));
+  studies.visible=studyScale>.002;
   if(!studyDrag){studyDragOffset+=studyDragVelocity;studyDragVelocity*=Math.pow(.92,dt*60);if(Math.abs(studyDragVelocity)<.00005)studyDragVelocity=0;}
   studies.rotation.y=p*1.8+studyDragOffset;
-  studies.scale.setScalar(.84+studyScale*.16);
+  mono.updateMatrixWorld(true);studies.updateMatrixWorld(true);
+  const monoWorldQ=mono.getWorldQuaternion(new T.Quaternion());
+  const studyWorldInv=studies.getWorldQuaternion(new T.Quaternion()).invert();
+  const anchorWorld=new V(),normalWorld=new V(),normalLocal=new V(),front=new V(0,0,1),fromQ=new T.Quaternion();
+  slabs.forEach((slab,i)=>{
+    const stagger=i*.035,raw=Math.max(0,Math.min(1,(studyScale-stagger)/(1-stagger)));
+    const e=calm?raw:T.MathUtils.smootherstep(raw,0,1);
+    anchorWorld.copy(slab.anchor).applyMatrix4(mono.matrixWorld);
+    normalWorld.copy(slab.normal).applyQuaternion(monoWorldQ).normalize();
+    anchorWorld.addScaledVector(normalWorld,.16);
+    studies.worldToLocal(anchorWorld);
+    normalLocal.copy(normalWorld).applyQuaternion(studyWorldInv).normalize();
+    fromQ.setFromUnitVectors(front,normalLocal);
+    slab.m.position.copy(anchorWorld).lerp(slab.to,e);
+    slab.m.quaternion.slerpQuaternions(fromQ,slab.toQuat,e);
+    const size=.018+.982*e,depth=.16+.84*e,hover=1+(slab.hover-1)*e;
+    slab.m.scale.set(size*hover,(.025+.975*e)*hover,depth*hover);
+  });
   const box=$('#studio').getBoundingClientRect(),run=-box.top,m=Math.max(0,Math.min(1,(run+h)/(2*h))),done_=box.bottom<h,sm=T.MathUtils.smoothstep;
   q+=(Math.max(0,Math.min(1,(run-h)/(box.height-3*h)))*3-q)*(calm?1:1-Math.exp(-dt*5));
   const t2=calm?(m<.5?0:1):sm(m,.04,.96),e=t2>0?1:0,z=-q*14,appear=e;
