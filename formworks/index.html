@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="/assets/favicon.svg?v=3">
+<link rel="icon" href="/assets/favicon.svg?v=4">
 <link rel="manifest" href="site.webmanifest">
 <!-- After you have a domain, add: <meta property="og:image" content="https://YOUR-DOMAIN/og.png"> -->
 <title>FORMWORKS | Web design studio</title>
@@ -607,9 +607,9 @@ const drawIntro=()=>{const z=zp,W=innerWidth,H=innerHeight,e=z*z*(3-2*z),k=1.35*
   introEl.classList.toggle('zoom',z>.001);introEl.classList.toggle('done',z>=.999);document.body.classList.toggle('intro',z<.999)};
 const setIntroTarget=()=>{zpTarget=Math.max(0,Math.min(1,scrollY/introLen()))};
 setIntroTarget();drawIntro();introEl.classList.add('live');addEventListener('scroll',setIntroTarget,{passive:true});addEventListener('resize',()=>{setIntroTarget();drawIntro()});introEl.onclick=()=>scrollTo({top:introLen(),behavior:calm?'auto':'smooth'});
-let R;try{R=new T.WebGLRenderer({antialias:true})}catch(e){document.body.classList.add('no3d');document.body.classList.remove('intro');$$('.scene,.stage').forEach(s=>s.classList.add('on'));return}
+let R;try{R=new T.WebGLRenderer({antialias:false,powerPreference:'high-performance',stencil:false,depth:true})}catch(e){document.body.classList.add('no3d');document.body.classList.remove('intro');$('.scene,.stage').forEach(s=>s.classList.add('on'));return}
 R.domElement.addEventListener('webglcontextlost',e=>e.preventDefault());R.domElement.addEventListener('webglcontextrestored',()=>location.reload());
-R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.setClearColor(0x050505);document.body.prepend(R.domElement);
+const maxDpr=Math.min(devicePixelRatio,innerWidth<760?1.35:1.6);let renderDpr=maxDpr,slowFrames=0,fastFrames=0;R.setPixelRatio(renderDpr);R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.setClearColor(0x050505);document.body.prepend(R.domElement);
 /*MATERIAL-START*/
 function createStoneMaterial(T,renderer,size=512){
   const rand=(x,y,s)=>{const n=Math.sin(x*127.1+y*311.7+s*74.7)*43758.5453;return n-Math.floor(n)};
@@ -801,7 +801,10 @@ void main(){
  gl_FragColor=vec4(col,1.);}`})));
 const fit=()=>{const v=R.getDrawingBufferSize(new T.Vector2());rtA.setSize(v.x,v.y);rtB.setSize(v.x,v.y);U.asp.value=v.x/v.y};fit();addEventListener('resize',fit);
 const shoot=rt=>{R.setRenderTarget(rt);R.render(scene,cam);R.setRenderTarget(null)};
-const frame=ms=>{raf=requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last)/1000);last=ms;
+const frame=ms=>{raf=requestAnimationFrame(frame);const frameMs=ms-last,dt=Math.min(.05,frameMs/1000);last=ms;
+  if(frameMs>18.5){slowFrames++;fastFrames=0}else if(frameMs<14){fastFrames++;slowFrames=0}else{slowFrames=0;fastFrames=0}
+  if(slowFrames>=24&&renderDpr>.85){renderDpr=Math.max(.85,renderDpr-.15);R.setPixelRatio(renderDpr);R.setSize(w,h,false);fit();slowFrames=0}
+  else if(fastFrames>=180&&renderDpr<maxDpr){renderDpr=Math.min(maxDpr,renderDpr+.1);R.setPixelRatio(renderDpr);R.setSize(w,h,false);fit();fastFrames=0}
   zp+=(zpTarget-zp)*(calm?1:1-Math.exp(-dt*4.2));drawIntro();
   const max=$('#track').offsetHeight-h,goal=Math.max(0,Math.min(1,(scrollY-h*1.6)/(max-h*1.6)))*5;const prev=p;p+=(goal-p)*(calm?1:1-Math.exp(-dt*3.6));
   const intro=calm?1:1-Math.pow(1-zp,3);
