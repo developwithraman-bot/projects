@@ -459,6 +459,19 @@ dialog[data-lenis-prevent]{width:min(44rem,calc(100vw - 2rem));max-height:min(88
 .plans article button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 @media(hover:none){.plans article:active{background:#f5f5f5!important;color:#111!important;transform:scale(1.01)}.plans article:active button{background:#111;color:#fff;border-color:#111}}
 @media(prefers-reduced-motion:reduce){.founder-word-wrap{animation:none}.founder-particles{transition:none}.plans article{transition:none!important}}
+
+/* Formworks scrollbar and footer interaction polish */
+html{scrollbar-width:thin;scrollbar-color:#d4d1ca #111;scrollbar-gutter:stable}
+html::-webkit-scrollbar{width:10px;height:10px}
+html::-webkit-scrollbar-track{background:#111;border-left:1px solid #ffffff12}
+html::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#f4f2ed 0%,#aaa79f 100%);border:3px solid #111;border-radius:999px;min-height:48px}
+html::-webkit-scrollbar-thumb:hover{background:#fff}
+html::-webkit-scrollbar-corner{background:#111}
+.formworks-footer{position:relative;z-index:12;isolation:isolate}
+.formworks-footer .footer-inner{position:relative;z-index:1}
+.formworks-footer a,.formworks-footer button{position:relative;z-index:2;pointer-events:auto;cursor:pointer}
+.legal-accordion[id]{scroll-margin-top:7rem}
+@media(max-width:760px){html::-webkit-scrollbar{width:6px}html::-webkit-scrollbar-thumb{border-width:2px}}
 </style></noscript>
 </head>
 <body class="intro">
@@ -1046,5 +1059,51 @@ addEventListener('scroll',mark,{passive:true});mark();
  addEventListener('pagehide',()=>{if(raf)cancelAnimationFrame(raf);states.forEach(x=>x.resizeObserver?.disconnect())},{once:true});
 })();
 </script>
+
+<script>
+/* Make legal links, legacy hash redirects, and footer navigation deterministic. */
+(()=>{
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scrollToPolicy=target=>{
+    if(!target)return;
+    if(target.matches('details'))target.open=true;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      const y=target.getBoundingClientRect().top+window.scrollY-88;
+      window.scrollTo({top:Math.max(0,y),behavior:reduced?'auto':'smooth'});
+    }));
+  };
+  const resolveHash=()=>{
+    if(!location.hash||location.hash.length<2)return;
+    let id;
+    try{id=decodeURIComponent(location.hash.slice(1))}catch{return}
+    scrollToPolicy(document.getElementById(id));
+  };
+  document.addEventListener('click',event=>{
+    const link=event.target.closest('a[href]');
+    if(!link)return;
+    let url;
+    try{url=new URL(link.href,location.href)}catch{return}
+    if(url.origin!==location.origin||url.pathname!==location.pathname||!url.hash)return;
+    let id;
+    try{id=decodeURIComponent(url.hash.slice(1))}catch{return}
+    const target=document.getElementById(id);
+    if(!target||!target.matches('details'))return;
+    event.preventDefault();
+    const dialog=link.closest('dialog');
+    if(dialog&&dialog.open)dialog.close();
+    if(location.hash!==url.hash)history.pushState(null,'',url.hash);
+    scrollToPolicy(target);
+  });
+  window.addEventListener('hashchange',resolveHash);
+  window.addEventListener('popstate',resolveHash);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',resolveHash,{once:true});
+  else resolveHash();
+  document.getElementById('top')?.addEventListener('click',()=>{
+    history.replaceState(null,'',location.pathname+location.search);
+    window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
+  });
+})();
+</script>
+
 </body>
 </html>
