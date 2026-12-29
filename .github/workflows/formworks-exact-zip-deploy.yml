@@ -64,15 +64,16 @@ jobs:
               raise SystemExit("Transparent Formworks favicon source is missing.")
           dist = Path("formworks-build/dist")
           (dist / "favicon.svg").write_bytes(source.read_bytes())
+          icon_pattern = re.compile(r"<link\\b[^>]*rel=['\\\"](?:icon|shortcut icon)['\\\"][^>]*>", re.I)
           for html in dist.rglob("*.html"):
-              text = html.read_text(encoding="utf-8")
+              page = html.read_text(encoding="utf-8")
               link = '<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261229-transparent">'
-              if re.search(r'<link\\b[^>]*rel=["\\'](?:icon|shortcut icon)["\\'][^>]*>', text, flags=re.I):
-                  text = re.sub(r'<link\\b[^>]*rel=["\\'](?:icon|shortcut icon)["\\'][^>]*>', link, text, flags=re.I)
+              if icon_pattern.search(page):
+                  page = icon_pattern.sub(link, page)
               else:
-                  text = re.sub(r'</head>', link + '\\n</head>', text, count=1, flags=re.I)
-              html.write_text(text, encoding="utf-8")
-          print("Installed the transparent three-facet Formworks favicon and explicitly linked it in the built HTML.")
+                  page = re.sub(r"</head>", link + "\\n</head>", page, count=1, flags=re.I)
+              html.write_text(page, encoding="utf-8")
+          print("Installed transparent Formworks favicon and linked it in built HTML.")
           PY
 
       - name: Configure Worker to serve the ZIP build and retain enquiry API
