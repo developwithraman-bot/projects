@@ -1644,9 +1644,9 @@ const drawStory=(now)=>{
  const pointerResponse=1-Math.exp(-dt*(still?24:16));
  pointerX+=(targetPointerX-pointerX)*pointerResponse;
  pointerY+=(targetPointerY-pointerY)*pointerResponse;
- const particlesMoving=storyParticleField?storyParticleField.update(dt,pointerX,pointerY,storyVelocity,now):false;
  renderStoryFrame();
- if(!still&&storyInView&&(particlesMoving||Math.abs(targetC-c)>.00012||Math.abs(storyVelocity)>.008||Math.abs(targetPointerX-pointerX)>.0015||Math.abs(targetPointerY-pointerY)>.0015))storyFrame=requestAnimationFrame(drawStory);
+ const particlesMoving=storyParticleField?storyParticleField.update(dt,pointerX,pointerY,storyVelocity,now):false;
+ if(!still&&storyInView&&(particlesMoving||(storyParticleField&&storyParticleField.isActive())||Math.abs(targetC-c)>.00012||Math.abs(storyVelocity)>.008||Math.abs(targetPointerX-pointerX)>.0015||Math.abs(targetPointerY-pointerY)>.0015))storyFrame=requestAnimationFrame(drawStory);
 };
 const scheduleStoryFrame=()=>{if(storyInView&&!storyFrame){storyLastTime=0;storyFrame=requestAnimationFrame(drawStory);}};
 const measureStoryProgress=()=>{
