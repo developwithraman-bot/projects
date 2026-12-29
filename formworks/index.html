@@ -1227,6 +1227,18 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}.story-stage{transition:back
  .story-panel{transform:translateY(-50%)!important;will-change:auto}
  .story-panel h1,.story-panel .story-kicker,.story-panel p{transform:none!important}
 }
+</style><style id="formworks-particle-only-title">
+/* The display heading is drawn by the particle field; the semantic text remains in the DOM. */
+.story-panel h1{
+ color:transparent!important;
+ -webkit-text-fill-color:transparent!important;
+ text-shadow:none!important;
+ user-select:none;
+}
+.story-particle-field{z-index:5;mix-blend-mode:normal;opacity:1}
+@media(prefers-reduced-motion:reduce){
+ .story-panel h1{color:inherit!important;-webkit-text-fill-color:currentColor!important}
+}
 </style></head>
 <body>
 <div class="site-cursor" id="site-cursor" aria-hidden="true"></div><div class="site-cursor-ring" id="site-cursor-ring" aria-hidden="true"></div>
@@ -1470,29 +1482,34 @@ const createStoryParticleField=()=>{
   }
   active=true;
  };
- const update=(dt,px,py,velocity,now)=>{
+ const update=(dt,px,py,velocity,now,progress)=>{
   if(!initialized||!targetsReady)return false;
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,width,height);
   const light=storyStage.dataset.tone==='light';
-  const time=now*.001;
+  const scrollEnergy=clamp01(Math.abs(velocity)*.62);
+  const travelPhase=progress*Math.PI*18;
   let unsettled=false;
   for(let i=0;i<particleCount();i++){
    const p=particles[i],depth=.45+(i%9)*.12;
-   const tx=p.tx+px*(5+depth*7)+Math.sin(time*1.15+p.seed)*1.1*depth+velocity*.34;
-   const ty=p.ty+py*(3+depth*5)+Math.cos(time*.9+p.seed)*.75*depth;
-   const ax=(tx-p.x)*31-p.vx*8.2,ay=(ty-p.y)*31-p.vy*8.2;
+   const waveA=Math.sin(travelPhase+p.seed*1.7);
+   const waveB=Math.cos(travelPhase*.73+p.seed*2.3);
+   const displacement=2.5+scrollEnergy*25;
+   const tx=p.tx+px*(5+depth*7)+waveA*displacement*depth;
+   const ty=p.ty+py*(3+depth*5)+waveB*displacement*.58*depth;
+   const ax=(tx-p.x)*36-p.vx*8.6,ay=(ty-p.y)*36-p.vy*8.6;
    p.vx+=ax*dt;p.vy+=ay*dt;
-   const damping=Math.exp(-dt*1.8);
+   const damping=Math.exp(-dt*2.5);
    p.vx*=damping;p.vy*=damping;
    p.x+=p.vx*dt;p.y+=p.vy*dt;
    const speed=Math.hypot(p.vx,p.vy),distance=Math.hypot(tx-p.x,ty-p.y);
-   if(distance>.55||speed>1.2)unsettled=true;
-   const alpha=Math.min(.58,.17+speed*.0032);
+   if(distance>.5||speed>1.05)unsettled=true;
+   const alpha=Math.min(.94,.56+speed*.006);
    ctx.globalAlpha=alpha;
-   ctx.fillStyle=light?(i%3===0?'#9a684d':'#416d7a'):(i%3===0?'#e1b58d':'#8ed1dd');
-   const size=p.size*(1+Math.min(1,speed*.012));
-   ctx.fillRect(p.x-size*.5,p.y-size*.5,size,size);
+   ctx.fillStyle=light?(i%2===0?'#B74725':'#005F78'):(i%2===0?'#FFB17D':'#8AE9F2');
+   const size=p.size*(1+Math.min(1.6,speed*.018));
+   const stretch=1+Math.min(4,speed*.055);
+   ctx.fillRect(p.x-size*stretch*.5,p.y-size*.5,size*stretch,size);
   }
   ctx.globalAlpha=1;
   active=unsettled;
@@ -1593,8 +1610,9 @@ const renderStoryFrame=()=>{
  const chapterSign=chapterIndex%2===0?1:-1;
  const rawChapterArc=Math.sin(chapterPhase*Math.PI);
  const chapterArc=rawChapterArc*rawChapterArc;
- const scrollKick=Math.max(-1.8,Math.min(1.8,storyVelocity));
- const cameraSway=Math.sin(cameraProgress*Math.PI*12);
+ const secondaryCamera=smoothStory((cameraProgress-.16)/.07);
+ const scrollKick=Math.max(-1.2,Math.min(1.2,storyVelocity));
+ const cameraSway=Math.sin(cameraProgress*Math.PI*12)*secondaryCamera;
  storyCamera.position.set(
   cameraPosition[0]+pointerX*(mobile?.13:.46)+chapterSign*chapterArc*(mobile?.2:.66)+scrollKick*(mobile?.018:.055),
   cameraPosition[1]-pointerY*(mobile?.09:.24)+cameraSway*(mobile?.045:.12),
@@ -1606,18 +1624,18 @@ const renderStoryFrame=()=>{
   cameraTarget[2]-travel*(mobile?2.2:2.65)
  );
  storyCameraOffsetEuler.set(
-  cameraSway*(mobile?.012:.028),
-  chapterSign*chapterArc*(mobile?.024:.06),
-  Math.sin(cameraProgress*Math.PI*1.5)*.014+pointerX*.007+chapterSign*chapterArc*(mobile?.035:.07)
+  cameraSway*(mobile?.008:.018),
+  chapterSign*chapterArc*secondaryCamera*(mobile?.018:.045),
+  secondaryCamera*(Math.sin(cameraProgress*Math.PI*1.5)*.01+pointerX*.005+chapterSign*chapterArc*(mobile?.025:.05))
  );
  storyCameraOffsetQuaternion.setFromEuler(storyCameraOffsetEuler);
  storyCamera.quaternion.multiply(storyCameraOffsetQuaternion);
  storyCamera.fov=37+chapterArc*(mobile?1.5:2.5);
  storyCamera.updateProjectionMatrix();
  portalRig.position.set(
-  (mobile?0:1.62)+chapterDrift+chapterSign*chapterArc*.36-pointerX*.22,
-  mobile?1.5+chapterArc*.12:pointerY*.2+Math.sin(cameraProgress*Math.PI*2)*.09+chapterSign*chapterArc*.22,
-  -.55-travel*(mobile?2.7:3.5)-chapterArc*.88
+  (mobile?0:1.62)+chapterDrift+chapterSign*chapterArc*.28*secondaryCamera-pointerX*.18,
+  mobile?1.5+chapterArc*.08:pointerY*.16+Math.sin(cameraProgress*Math.PI*2)*.06+chapterSign*chapterArc*.16*secondaryCamera,
+  -.55-travel*(mobile?2.7:3.5)-chapterArc*.68*secondaryCamera
  );
  portalRig.rotation.set(
   .16+Math.sin(cameraProgress*Math.PI*2.2)*.075+pointerY*.085+cameraSway*.06,
@@ -1650,7 +1668,7 @@ const drawStory=(now)=>{
  pointerX+=(targetPointerX-pointerX)*pointerResponse;
  pointerY+=(targetPointerY-pointerY)*pointerResponse;
  renderStoryFrame();
- const particlesMoving=storyParticleField?storyParticleField.update(dt,pointerX,pointerY,storyVelocity,now):false;
+ const particlesMoving=storyParticleField?storyParticleField.update(dt,pointerX,pointerY,storyVelocity,now,c):false;
  if(!still&&storyInView&&(particlesMoving||(storyParticleField&&storyParticleField.isActive())||Math.abs(targetC-c)>.00012||Math.abs(storyVelocity)>.008||Math.abs(targetPointerX-pointerX)>.0015||Math.abs(targetPointerY-pointerY)>.0015))storyFrame=requestAnimationFrame(drawStory);
 };
 const scheduleStoryFrame=()=>{if(storyInView&&!storyFrame){storyLastTime=performance.now();storyFrame=requestAnimationFrame(drawStory);}};
