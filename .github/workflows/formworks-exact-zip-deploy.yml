@@ -1,0 +1,85 @@
+name: Deploy Formworks from exact ZIP
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "formworks-dec-29-2026-9-36-12-pm.zip"
+      - ".github/workflows/formworks-exact-zip-deploy.yml"
+      - "formworks-worker.js"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: formworks-worker
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Verify and extract the exact supplied archive
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          archive = Path("formworks-dec-29-2026-9-36-12-pm.zip")
+          assert archive.is_file() and archive.stat().st_size > 0, "Exact source ZIP is missing"
+          with ZipFile(archive) as z:
+              bad = z.testzip()
+              assert bad is None, f"ZIP CRC check failed: {bad}"
+              names = set(z.namelist())
+              required = ["package.json", "bun.lock", "index.html", "src/App.tsx", "src/main.tsx", "src/lib/monolithEngine.ts", "wrangler.jsonc"]
+              missing = [x for x in required if x not in names]
+              assert not missing, f"ZIP missing required project files: {missing}"
+              z.extractall("formworks-build")
+              print(f"Verified {len(names)} archive entries; extracted original project unchanged.")
+          PY
+
+      - name: Install dependencies and build original React project
+        working-directory: formworks-build
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+          test -s dist/index.html
+          test -d dist/assets
+          echo "Built files:"
+          find dist -maxdepth 2 -type f | sort | head -80
+
+      - name: Configure Worker to serve the ZIP build and retain enquiry API
+        run: |
+          cp formworks-worker.js formworks-build/worker.js
+          cat > formworks-build/wrangler.jsonc <<'JSON'
+          {
+            "$schema": "node_modules/wrangler/config-schema.json",
+            "name": "formworks",
+            "main": "./worker.js",
+            "compatibility_date": "2026-01-01",
+            "assets": {
+              "directory": "./dist",
+              "binding": "ASSETS",
+              "not_found_handling": "single-page-application"
+            },
+            "d1_databases": [
+              {
+                "binding": "DB",
+                "database_name": "formworks-enquiries",
+                "database_id": "1241f694-9013-4f27-9440-9626a0068a48"
+              }
+            ]
+          }
+          JSON
+
+      - name: Deploy to the existing Formworks Worker
+        working-directory: formworks-build
+        run: npx --yes wrangler@latest deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.DEVELOPWITHRAMAN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
