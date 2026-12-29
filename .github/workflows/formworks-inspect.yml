@@ -1,0 +1,55 @@
+name: Inspect Formworks cursor and portal transitions
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/formworks-inspect.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and inspect exact Formworks source
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import re
+          archive = Path("formworks-dec-29-2026-10-12-10-pm.zip")
+          assert archive.is_file()
+          with ZipFile(archive) as z:
+              assert z.testzip() is None
+              z.extractall("inspect-source")
+          root = Path("inspect-source")
+          print("SOURCE FILES")
+          for p in sorted(root.rglob("*")):
+              if p.is_file() and p.suffix in {".tsx", ".ts", ".css", ".html"}:
+                  print(p.relative_to(root))
+          patterns = [
+              r"Discuss a project", r"discuss a project", r"cursor", r"portal",
+              r"backgroundColor", r"background-color", r"color", r"gsap\.to",
+              r"gsap\.fromTo", r"ScrollTrigger", r"mix-blend-mode"
+          ]
+          for p in sorted(root.rglob("*")):
+              if not p.is_file() or p.suffix not in {".tsx", ".ts", ".css", ".html"}:
+                  continue
+              try: lines = p.read_text(encoding="utf-8").splitlines()
+              except Exception: continue
+              matches = []
+              for i, line in enumerate(lines):
+                  if any(re.search(pattern, line, re.I) for pattern in patterns):
+                      matches.append((i, line))
+              if matches:
+                  print("\\n===== " + str(p.relative_to(root)) + " =====")
+                  for i, line in matches:
+                      lo, hi = max(0, i-2), min(len(lines), i+3)
+                      print(f"--- lines {lo+1}-{hi} ---")
+                      for j in range(lo, hi):
+                          print(f"{j+1}: {lines[j]}")
+          PY
