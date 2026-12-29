@@ -1348,11 +1348,11 @@ let storyTransitionTimeline=null;
 const storyChapters=[...document.querySelectorAll('.story-chapter')];
 const setStoryTitle=value=>{storyTitle.textContent=value;};
 let storyParticleField=null;
-const applyStoryChapter=chapter=>{
+const applyStoryChapter=(chapter,refreshParticles=true)=>{
  storyKicker.textContent=chapter.kicker;setStoryTitle(chapter.title);storyCopy.textContent=chapter.copy;
  if(storyObjectLabel&&chapter.object)storyObjectLabel.textContent=chapter.object;
  storyStage.dataset.tone=chapter.tone;storyStage.dataset.palette=chapter.palette;storyStage.dataset.motion=chapter.motion;
- if(storyParticleField)storyParticleField.setText();
+ if(refreshParticles&&storyParticleField)storyParticleField.setText();
 };
 const transitionStoryChapter=chapter=>{
  if(storyTransitionTimeline){storyTransitionTimeline.kill();storyTransitionTimeline=null;}
@@ -1564,7 +1564,12 @@ const resizeStory=()=>{
 };
 const updateStoryChapter=()=>{
  const next=Math.min(storyContent.length-1,Math.floor(c*storyContent.length));if(next===activeStoryChapter)return;
- activeStoryChapter=next;transitionStoryChapter(storyContent[next]);
+ const isInitialChapter=activeStoryChapter<0;
+ activeStoryChapter=next;
+ if(isInitialChapter){
+  applyStoryChapter(storyContent[next],next!==0);
+  storyPanel.style.opacity='1';
+ }else transitionStoryChapter(storyContent[next]);
  if(portalProgressChapter)portalProgressChapter.textContent=String(next+1).padStart(2,'0')+' / 06';
 };
 const renderStoryFrame=()=>{
@@ -1632,7 +1637,7 @@ const renderStoryFrame=()=>{
 };
 const drawStory=(now)=>{
  storyFrame=0;if(!storyInView||document.hidden)return;
- const dt=Math.min(.05,Math.max(.001,(now-storyLastTime)/1000||1/60));storyLastTime=now;
+ const dt=Math.min(.033,Math.max(.001,(now-storyLastTime)/1000||1/60));storyLastTime=now;
  if(still){c=targetC;storyVelocity=0;}else{
   const previousC=c;
   const response=1-Math.exp(-dt*42);
@@ -1648,7 +1653,7 @@ const drawStory=(now)=>{
  const particlesMoving=storyParticleField?storyParticleField.update(dt,pointerX,pointerY,storyVelocity,now):false;
  if(!still&&storyInView&&(particlesMoving||(storyParticleField&&storyParticleField.isActive())||Math.abs(targetC-c)>.00012||Math.abs(storyVelocity)>.008||Math.abs(targetPointerX-pointerX)>.0015||Math.abs(targetPointerY-pointerY)>.0015))storyFrame=requestAnimationFrame(drawStory);
 };
-const scheduleStoryFrame=()=>{if(storyInView&&!storyFrame){storyLastTime=0;storyFrame=requestAnimationFrame(drawStory);}};
+const scheduleStoryFrame=()=>{if(storyInView&&!storyFrame){storyLastTime=performance.now();storyFrame=requestAnimationFrame(drawStory);}};
 const measureStoryProgress=()=>{
  const rect=storyRoot.getBoundingClientRect(),top=window.scrollY+rect.top,range=Math.max(1,storyRoot.offsetHeight-window.innerHeight);
  targetC=storyClamp((window.scrollY-top)/range);if(still)c=targetC;scheduleStoryFrame();
