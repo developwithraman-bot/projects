@@ -26,3 +26,6 @@ The policy and terms describe the current site and enquiry handling. Enquiry rec
 ## Verification
 
 Before deployment, syntax-check all inline scripts, check duplicate IDs and CSS brace balance, confirm all embedded assets match their source files, and test the Worker routes and D1 insert path. Browser visual QA must be run separately on desktop and mobile.
+
+
+The canonical deployment source is the root Formworks ZIP archive; deploy workflow builds it before publishing.
