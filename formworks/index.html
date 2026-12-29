@@ -1662,6 +1662,9 @@ button,a{transition-timing-function:cubic-bezier(.2,.7,.2,1)}
  perspective:none!important;z-index:8!important;pointer-events:none!important;
  transition:none!important;animation:none!important;will-change:transform,left,top!important;
 }
+.story-stage.no-webgl .story-panel,.story-stage.no-webgl[data-motion] .story-panel{
+ transform:translate3d(0,-50%,0) rotateY(var(--fw-text-ry,0deg)) rotateX(var(--fw-text-rx,0deg))!important;
+}
 .story-panel .story-kicker,.story-panel h1,.story-panel p{
  animation:none!important;transition:none!important;filter:none!important;
  opacity:1!important;visibility:visible!important;translate:none!important;
