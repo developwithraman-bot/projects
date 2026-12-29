@@ -285,6 +285,12 @@ jobs:
           print("Added a continuous cursor-light handoff across the monolith/portal boundary, widened the reflected key light, and bound each gallery slab to its matching project shot.")
           PY
 
+      - name: Inspect intro and light-theme source
+        working-directory: formworks-build
+        run: |
+          grep -n -E 'darkMode|setTheme|localStorage|intro-wordmark|intro-face|introRoot|prefers-color-scheme' src/App.tsx src/index.css
+          grep -n -E 'drawIntro|introRoot|toneMappingExposure|uLightMode|portal' src/lib/monolithEngine.ts | head -100
+
       - name: Install dependencies and build original React project
         working-directory: formworks-build
         run: |
