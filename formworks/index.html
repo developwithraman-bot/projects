@@ -86,7 +86,7 @@ dialog [role=status]{min-height:1.4em;color:#c9c9c4;font-size:.82rem}#priv p{mar
 <noscript><style>#intro,#track,#cue{display:none}body.intro header{opacity:1;visibility:visible}.scene.scene.scene,.stage.stage.stage{position:static;visibility:visible;opacity:1;transform:none;margin:8vh auto;text-align:center}.stick{position:static;height:auto}#shop #studio{height:auto}</style></noscript>
 </head>
 <body class="intro">
-<div id="intro" class="wide"><svg aria-hidden="true"><path id="veil" fill-rule="evenodd"/><path id="plug"/><g id="logo"><g id="faces"><polygon points="45,4 74,28 52,46 18,30"/><polygon points="18,30 52,46 45,116 12,80"/><polygon points="52,46 74,28 80,78 45,116"/></g><path class="l" pathLength="1" d="M45 4 74 28 80 78 45 116 12 80 18 30Z"/><path class="l" pathLength="1" d="M18 30 52 46 74 28M52 46 45 116"/></g></svg><p id="word"><span>Formworks</span><small>Websites with weight</small></p></div>
+<div id="intro" class="wide"><svg aria-hidden="true"><defs><filter id="liquid" x="-35%" y="-35%" width="170%" height="170%"><feTurbulence type="fractalNoise" baseFrequency=".012 .028" numOctaves="2" seed="7" result="fluid"/><feDisplacementMap id="liquidMap" in="SourceGraphic" in2="fluid" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></defs><path id="veil" fill-rule="evenodd"/><path id="plug"/><g id="logo" filter="url(#liquid)"><g id="faces"><polygon points="45,4 74,28 52,46 18,30"/><polygon points="18,30 52,46 45,116 12,80"/><polygon points="52,46 74,28 80,78 45,116"/></g><path class="l" pathLength="1" d="M45 4 74 28 80 78 45 116 12 80 18 30Z"/><path class="l" pathLength="1" d="M18 30 52 46 74 28M52 46 45 116"/></g></svg><p id="word"><span>Formworks</span><small>Websites with weight</small></p></div>
 <header><span class="brand" aria-label="Formworks"><svg viewBox="0 0 92 120" aria-hidden="true"><path d="M45 4 74 28 80 78 45 116 12 80 18 30Z M18 30 52 46 74 28 M52 46 45 116" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg></span><span><button id="plans">Plans</button> <button class="more" data-go="studio">Process</button> <button class="more" data-go="services">Work</button> <button class="talk">Start a project</button></span></header>
 <section class="scene"><h1 class="wide">Formworks</h1><p>A two-person web studio. Your site is shaped around your brief.</p></section>
 <section class="scene"><h2 class="wide">First, we listen</h2><p>Who is it for, and what should they do when they arrive?</p></section>
@@ -95,7 +95,7 @@ dialog [role=status]{min-height:1.4em;color:#c9c9c4;font-size:.82rem}#priv p{mar
 <section class="scene"><h2 class="wide">Selected work</h2><p>A range of digital experiences, each with its own point of view.</p></section>
 <section class="scene"><h2 class="wide">Bring us the rough idea</h2><p>A few lines is enough to start.</p><button class="talk">Start a project</button></section>
 <div id="where" aria-hidden="true"></div><div id="dot" aria-hidden="true"></div><button id="sound" type="button" aria-label="Turn sound on" title="Turn sound on" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="mute" d="m17 9 4 6m0-6-4 6"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7m2.5-9.5a8.5 8.5 0 0 1 0 12"/></svg></button>
-<dialog data-lenis-prevent><form name="enquiry" method="POST" data-netlify="true" netlify-honeypot="company"><input type="hidden" name="form-name" value="enquiry"><input name="company" tabindex="-1" autocomplete="off" aria-hidden="true" hidden><div class="form-head"><h2 class="wide">Your brief</h2><button type="button" id="close" class="icon-close" aria-label="Close enquiry" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><input name="name" placeholder="Your name" aria-label="Your name" required><input name="email" type="email" placeholder="Email" aria-label="Email" required><textarea name="idea" rows="4" placeholder="What are you making?" aria-label="What are you making?" required></textarea><button>Send</button><p role="status"></p></form></dialog>
+<dialog data-lenis-prevent><form name="enquiry"><div class="form-head"><h2 class="wide">Your brief</h2><button type="button" id="close" class="icon-close" aria-label="Close enquiry" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><input name="name" placeholder="Your name" aria-label="Your name" required><input name="email" type="email" placeholder="Email" aria-label="Email" required><textarea name="idea" rows="4" placeholder="What are you making?" aria-label="What are you making?" required></textarea><button>Save draft</button><p role="status"></p></form></dialog>
 <dialog id="priv" data-lenis-prevent aria-label="Privacy"><h2 class="wide">Privacy</h2><p>Your project brief is saved locally in your browser while you type. This Worker-hosted version does not currently send or store enquiries on a Formworks server.</p><p>Please do not submit confidential information until an enquiry destination is connected.</p><p>Fonts and code libraries load from Google Fonts, cdnjs and jsDelivr; those providers may receive your IP address.</p><form method="dialog"><button value="close">Close</button></form></dialog>
 <div id="bar" aria-hidden="true"></div><div id="cue" aria-label="Scroll to explore"><span>Scroll to explore</span><button id="skip">Skip to plans</button></div><div id="track"></div><main id="shop"><section id="studio" aria-label="Inside the studio"><div class="stick"><div class="stage"><h2 class="wide">The brief</h2><p>Tell us who you’re building for and what you need.</p></div><div class="stage"><h2 class="wide">The quote</h2><p>We read your brief, then price your project.</p></div><div class="stage"><h2 class="wide">First screens</h2><p>You see working screens early and tell us what matters.</p></div><div class="stage"><h2 class="wide">Your site</h2><p>Designed and built by the two people you spoke to.</p></div></div></section>
 <section id="team"><h2 class="wide">The studio</h2><p>Two people, each with a clear job.</p><div class="team">
@@ -106,12 +106,11 @@ dialog [role=status]{min-height:1.4em;color:#c9c9c4;font-size:.82rem}#priv p{mar
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=>{
-const ENDPOINT='/'; // Netlify Forms // or a form service URL (sends directly)
+// Enquiry drafts are stored locally; no delivery endpoint is configured.
 const WORK=['Kasane','Solstice','Kohra','Aurelle','Obscura','Kyo'];
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const dlg=$('dialog'),say=m=>$('dialog [role=status]').textContent=m;let auto='';$$('.talk').forEach(b=>b.onclick=()=>{say('');dlg.showModal()});$('#close').onclick=()=>dlg.close();
-$('form').onsubmit=e=>{e.preventDefault();const f=e.target,send=f.querySelector('button:not([type])');if(send.disabled)return;send.disabled=true;say('Sending…');
- fetch(ENDPOINT,{method:'POST',body:new URLSearchParams(new FormData(f)),headers:{'Content-Type':'application/x-www-form-urlencoded'}}).then(r=>{if(!r.ok)throw 0;f.reset();try{localStorage.removeItem('fw-draft')}catch(_){}say('Sent. We’ll reply by email.')}).catch(()=>say('Enquiry delivery is not configured yet. Your draft remains saved in this browser.')).finally(()=>send.disabled=false)};
+$('form').onsubmit=e=>{e.preventDefault();say('Draft saved in this browser. Email delivery is not connected yet.')};
 const PLANS=[['Launch page','One page that explains what you do.',['Story or product page','Enquiry form','Made for phones']],['Business site','Several pages that grow with you.',['Services, work and about','Blog or news','Search basics']],['Web platform','A product people sign in to.',['Accounts and sign in','Dashboard','Payments or bookings']]];
 let plan=0,phone=0;const adds=new Set();
 const chip=(label,on,fn)=>{const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',on);b.onclick=fn;$('#opts').appendChild(b)};
@@ -130,11 +129,11 @@ const scenes=$$('.scene'),T=window.THREE;let zp=0;
 const draw=()=>{const z=zp=Math.max(0,Math.min(1,scrollY/len())),W=innerWidth,H=innerHeight,e=z*z*(3-2*z),k=1.35*Math.pow(Math.hypot(W,H)/2/28/1.35,e),x=W/2,y=H/2-40*(1-e);
   const hex='M'+HEX.map(([a,b])=>`${x+(a-46)*k} ${y+(b-60)*k}`).join('L')+'Z';
   $('#veil').setAttribute('d',`M0 0H${W}V${H}H0Z`+hex);$('#plug').setAttribute('d',hex);$('#logo').setAttribute('transform',`translate(${x} ${y}) scale(${k}) translate(-46 -60)`);
-  $('#plug').style.opacity=1-Math.min(1,z*3.5);$('#faces').style.opacity=$('#word').style.opacity=1-Math.min(1,z*4);$$('#intro .l').forEach(q=>q.style.opacity=1-e*e);
+  $('#plug').style.opacity=1-Math.min(1,z*3.5);$('#faces').style.opacity=$('#word').style.opacity=1-Math.min(1,z*4);$('#liquidMap').setAttribute('scale',String(Math.sin(z*Math.PI)*18));$('#intro .l').forEach(q=>q.style.opacity=1-e*e);
   el.classList.toggle('zoom',z>0);el.classList.toggle('done',z>=1);document.body.classList.toggle('intro',z<1)};
 draw();el.classList.add('live');addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);el.onclick=()=>scrollTo({top:len(),behavior:calm?'auto':'smooth'})}
 let R;try{R=new T.WebGLRenderer({antialias:true})}catch(e){document.body.classList.add('no3d');document.body.classList.remove('intro');$$('.scene,.stage').forEach(s=>s.classList.add('on'));return}
-R.domElement.addEventListener('webglcontextlost',e=>e.preventDefault());R.domElement.addEventListener('webglcontextrestored',()=>location.reload());
+R.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();document.body.classList.add('no3d');document.body.classList.remove('intro');R.domElement.remove();cancelAnimationFrame(raf);$('.scene,.stage').forEach(el=>el.classList.add('on'))});R.domElement.addEventListener('webglcontextrestored',()=>location.reload());
 R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.25:1.6));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.setClearColor(0x050505);document.body.prepend(R.domElement);
 /*MATERIAL-START*/
 function createStoneMaterial(T,renderer,size=512){
@@ -236,7 +235,7 @@ if(!calm){const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).f
     $$('.tiles article,.plans article,.steps li').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
   $$('.tiles article,.plans article,#mock,.steps li,#shop details').forEach(el=>io.observe(el));
   $$('.talk,#brief,#skip').forEach(b=>{b.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.18}px ${(e.clientY-r.top-r.height/2)*.3}px`};b.onpointerleave=()=>b.style.translate=''})}
-const size=()=>{w=innerWidth;h=innerHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
+const size=()=>{w=innerWidth;h=innerHeight;R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.25:1.6));R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
 // compositor: both worlds are textures, merged by a liquid lens
 const RT=()=>{const t=R.capabilities.isWebGL2?new T.WebGLMultisampleRenderTarget(1,1):new T.WebGLRenderTarget(1,1);t.texture.encoding=T.sRGBEncoding;return t},rtA=RT(),rtB=RT();
 const U={a:{value:rtA.texture},b:{value:rtB.texture},t:{value:0},v:{value:0},time:{value:0},asp:{value:1}};
@@ -323,13 +322,7 @@ addEventListener('scroll',upd,{passive:true});upd()})();
 all('.scene :is(h1,h2),#shop h2.wide').forEach(h=>{const t=h.textContent.trim();h.setAttribute('aria-label',t);h.innerHTML=t.split(/\s+/).map((w,i)=>`<span class="k" aria-hidden="true" style="--i:${i}"><i>${w}</i></span>`).join(' ')});
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.4});
 all('#shop section:not(#studio) h2.wide').forEach(h=>io.observe(h));
-if(calm)return;
-const foot=document.querySelector('footer b');
-const tick=()=>{requestAnimationFrame(tick);
-  all('.scene,.stage').forEach(el=>{if(el.style.visibility!=='visible')return;const m=/translateY\((-?[\d.]+)px/.exec(el.style.transform);el.style.setProperty('--py',(m?m[1]*.45:0)+'px')});
-  if(foot){const r=foot.getBoundingClientRect();if(r.top<innerHeight)foot.style.setProperty('--fx',(r.top-innerHeight*.6)*.12+'px')}};
-tick()})();
-
+})();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script>
