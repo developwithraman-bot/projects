@@ -64,14 +64,14 @@ jobs:
               raise SystemExit("Transparent Formworks favicon source is missing.")
           dist = Path("formworks-build/dist")
           (dist / "favicon.svg").write_bytes(source.read_bytes())
-          icon_pattern = re.compile(r"<link\\b[^>]*rel=['\\\"](?:icon|shortcut icon)['\\\"][^>]*>", re.I)
+          icon_pattern = re.compile(r"""<link\b[^>]*rel=["'](?:icon|shortcut icon)["'][^>]*>""", re.I)
           for html in dist.rglob("*.html"):
               page = html.read_text(encoding="utf-8")
               link = '<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261229-transparent">'
               if icon_pattern.search(page):
                   page = icon_pattern.sub(link, page)
               else:
-                  page = re.sub(r"</head>", link + "\\n</head>", page, count=1, flags=re.I)
+                  page = re.sub(r"</head>", link + "\n</head>", page, count=1, flags=re.I)
               html.write_text(page, encoding="utf-8")
           print("Installed transparent Formworks favicon and linked it in built HTML.")
           PY
