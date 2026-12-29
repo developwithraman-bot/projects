@@ -1368,24 +1368,15 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}.story-stage{transition:back
 }
 @media(prefers-reduced-motion:reduce){#track .card .art img,#track .card .card-link{transition:none!important}}
 </style>
-/* Keep actual captured pages visible; legacy concept swatches and overlays are disabled. */
+<style id="formworks-live-selected-work-overrides">
+/* Compact, separated cards. The screenshots—not the legacy art overlays—are the visible surface. */
 #track .card{width:clamp(224px,22vw,300px)!important;max-width:none!important}
-#track .card .art:before,#track .card:nth-child(n) .art:after{display:none!important;content:none!important;opacity:0!important;background:none!important}
-#track .card .art img{z-index:1!important;object-fit:cover!important;opacity:1!important;visibility:visible!important}
+#track .card .art{background:#10161b!important}
+#track .card .art:before,#track .card .art:after{display:none!important;content:none!important;opacity:0!important;background:none!important}
+#track .card .art img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;z-index:1!important;object-fit:cover!important;object-position:center!important;opacity:1!important;visibility:visible!important;filter:none!important;mix-blend-mode:normal!important}
 #track .card .card-kicker,#track .card .card-link{z-index:2!important}
 @media(max-width:760px){#track .card{width:clamp(218px,76vw,278px)!important;max-width:none!important}}
-
-/* Higher-specificity reset over legacy card widths and per-index colour swatches. */
-#track .card{width:clamp(224px,22vw,300px)!important;max-width:none!important}
-#track .card:nth-child(n) .art:after{
- content:"";position:absolute;inset:0;width:100%;height:100%;
- right:auto;bottom:auto;border-radius:0;opacity:1;pointer-events:none;
- background:linear-gradient(180deg,rgba(6,10,13,.2),transparent 28%,transparent 65%,rgba(6,10,13,.34))!important;
-}
-@media(max-width:760px){
- #track .card{width:clamp(218px,76vw,278px)!important;max-width:none!important}
-}
-
+</style>
 </head>
 <body>
 <div class="site-cursor" id="site-cursor" aria-hidden="true"></div><div class="site-cursor-ring" id="site-cursor-ring" aria-hidden="true"></div>
