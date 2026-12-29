@@ -358,7 +358,7 @@ body.intro #sound{display:inline-flex!important}
 }
 @media(max-width:430px){#cue{gap:.72rem!important;font-size:.68rem!important}}
 /* Give the project carousel more room; remove the abrupt opacity reveal. */
-#track{height:1600vh!important}
+#track{height:1040vh!important}
 #shop #studio{scroll-behavior:auto}
 .scene :is(h1,h2) span,.stage .k i{transition-duration:1.25s!important}
 
@@ -506,7 +506,7 @@ const slabs=WORK.map((item,i)=>{
   return{m,tex,face,edge};
 });
 const studyRaycaster=new T.Raycaster(),studyPointer=new T.Vector2();
-let studyDrag=false,studyDragX=0,studyDragOffset=0,studyDragVelocity=0,studyDidDrag=false,studyHover=-1,studyScale=0,studyAutoRotation=0;
+let studyDrag=false,studyDragX=0,studyDragOffset=0,studyDragVelocity=0,studyDidDrag=false,studyHover=-1,studyScale=0;
 const studyPick=e=>{
   if(!studies.visible)return -1;
   const r=R.domElement.getBoundingClientRect();
@@ -543,7 +543,7 @@ document.addEventListener('click',e=>{
   if(hit>=0)window.open(WORK[hit].url,'_blank','noopener,noreferrer');
 });
 // one row per chapter: camera distance, height, opening, stone x, studies
-const K=[[13,.2,0,1.5,0],[9,1.4,0,-1.5,0],[12,.3,.6,1.5,0],[14,-.6,1.5,-1.6,0],[15,1.6,.25,0,1],[14,0,0,0,1]];
+const K=[[13,.2,0,1.5,0],[9,1.4,0,-1.5,0],[12,.3,.6,1.5,0],[14,-.6,1.5,-1.6,0],[15,1.6,.25,0,1],[14,0,0,0,0]];
 // studio journey: a twisting stone corridor with four stations
 const hall=new T.Group();hall.visible=false;scene.add(hall);
 const tinted=g=>{g.setAttribute('uv2',g.attributes.uv);g.setAttribute('color',new T.Float32BufferAttribute(new Float32Array(g.attributes.position.count*3).fill(1),3));return g};
@@ -610,7 +610,7 @@ const fit=()=>{const v=R.getDrawingBufferSize(new T.Vector2());rtA.setSize(v.x,v
 const shoot=rt=>{R.setRenderTarget(rt);R.render(scene,cam);R.setRenderTarget(null)};
 const frame=ms=>{raf=requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last)/1000);last=ms;
   zp+=(zpTarget-zp)*(calm?1:1-Math.exp(-dt*4.2));drawIntro();
-  const max=$('#track').offsetHeight-h,goal=Math.max(0,Math.min(1,(scrollY-h*1.6)/(max-h*1.6)))*5;const prev=p;p+=(goal-p)*(calm?1:1-Math.exp(-dt*7.5));
+  const max=$('#track').offsetHeight-h,goal=Math.max(0,Math.min(1,(scrollY-h*1.6)/(max-h*1.6)))*5;const prev=p;p+=(goal-p)*(calm?1:1-Math.exp(-dt*3.6));
   const intro=calm?1:1-Math.pow(1-zp,3);
   vel+=((calm?0:Math.min(1,Math.abs(p-prev)/(dt||1)*.5))-vel)*.08;
   if(!calm){cx+=(mx-cx)*.05;cy+=(my-cy)*.05}
@@ -628,10 +628,10 @@ const frame=ms=>{raf=requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last
     s.m.position.copy(s.c).addScaledVector(s.n,open*(.5+(k%3)*.22)+s.push+(1-intro)*(1.5+(k%5)*.6))});
   core.scale.setScalar(.01+Math.min(1,open*2));
   lamp.position.set(cx*5,cy*4,3.5);halo.scale.setScalar(.4+open*3.2+Math.sin(t*1.8)*.15);halo.material.opacity=Math.min(.8,open);
-  const studyExit=Math.max(0,Math.min(1,(5-p)/.34));\n  const studyTarget=Math.max(0,Math.min(1,st))*studyExit;\n  studyScale+=(studyTarget-studyScale)*(calm?1:1-Math.exp(-dt*5.5));
+  studyScale+=((Math.max(0,Math.min(1,st))>0.015?1:0)-studyScale)*(calm?1:1-Math.exp(-dt*2.8));
   studies.visible=studyScale>.015;
   if(!studyDrag){studyDragOffset+=studyDragVelocity;studyDragVelocity*=Math.pow(.92,dt*60);if(Math.abs(studyDragVelocity)<.00005)studyDragVelocity=0;}
-  if(!calm&&studyScale>.5&&!studyDrag&&Math.abs(studyDragVelocity)<.0005)studyAutoRotation+=dt*.12;\n  studies.rotation.y=p*1.25+studyDragOffset+studyAutoRotation;
+  studies.rotation.y=p*1.8+studyDragOffset;
   studies.scale.setScalar(.84+studyScale*.16);
   const box=$('#studio').getBoundingClientRect(),run=-box.top,m=Math.max(0,Math.min(1,(run+h)/(2*h))),done_=box.bottom<h,sm=T.MathUtils.smoothstep;
   q+=(Math.max(0,Math.min(1,(run-h)/(box.height-3*h)))*3-q)*(calm?1:1-Math.exp(-dt*5));
