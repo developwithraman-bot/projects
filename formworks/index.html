@@ -358,7 +358,7 @@ body.intro #sound{display:inline-flex!important}
 }
 @media(max-width:430px){#cue{gap:.72rem!important;font-size:.68rem!important}}
 /* Give the project carousel more room; remove the abrupt opacity reveal. */
-#track{height:1240vh!important}
+#track{height:1040vh!important}
 #shop #studio{scroll-behavior:auto}
 .scene :is(h1,h2) span,.stage .k i{transition-duration:1.25s!important}
 
@@ -366,50 +366,6 @@ body.intro #sound{display:inline-flex!important}
 #cue{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .9s cubic-bezier(.16,1,.3,1),visibility 0s linear .9s!important}
 body.intro #cue{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 body:not(.intro) #cue{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transition:opacity .9s cubic-bezier(.16,1,.3,1),visibility 0s!important}
-
-/* Project gallery: image-led horizontal rail, separate from the WebGL scene. */
-#project-gallery{
-  position:fixed;z-index:5;inset:24vh 0 11vh;display:flex;flex-direction:column;
-  opacity:0;visibility:hidden;pointer-events:none;transform:translate3d(0,34px,0) scale(.965);
-  transform-origin:50% 55%;will-change:opacity,transform,filter;color:#fff;
-}
-.gallery-track{
-  display:flex;align-items:center;gap:clamp(1rem,2.2vw,2.2rem);height:100%;
-  overflow-x:auto;overflow-y:hidden;padding:1rem 8vw 1.5rem;
-  scroll-snap-type:x mandatory;scroll-padding-inline:8vw;
-  scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab;
-  -webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;
-}
-.gallery-track::-webkit-scrollbar{display:none}
-.gallery-track.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
-.project-card{
-  flex:0 0 clamp(250px,27vw,410px);height:min(53vh,520px);min-height:260px;
-  display:flex;flex-direction:column;gap:.85rem;padding:.7rem;
-  color:#fff;text-decoration:none;background:linear-gradient(145deg,#242424,#101010);
-  border:1px solid #ffffff2b;border-radius:5px;scroll-snap-align:center;
-  box-shadow:0 22px 70px #0008;transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .35s,box-shadow .35s;
-}
-.project-card:hover{transform:translateY(-8px);border-color:#ffffff85;box-shadow:0 30px 90px #000b}
-.project-card img{display:block;width:100%;height:calc(100% - 3.2rem);min-height:0;object-fit:cover;object-position:center top;background:#171717;border:1px solid #ffffff12}
-.project-meta{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;min-width:0}
-.project-meta strong{font:500 clamp(1rem,1.5vw,1.25rem)/1.1 Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.project-meta span{font:400 .7rem/1 Inter,sans-serif;color:#929292;letter-spacing:.12em;white-space:nowrap}
-.project-card small{font:500 .62rem/1 Inter,sans-serif;letter-spacing:.17em;color:#a9a9a9}
-.gallery-foot{display:flex;justify-content:space-between;padding:0 8vw;color:#a8a8a8;font:500 .62rem/1 Inter,sans-serif;letter-spacing:.18em}
-.gallery-foot i{font-style:normal;font-size:1rem;margin-left:.35rem}
-@media(max-width:760px){
- #project-gallery{inset:25vh 0 10vh}
- .gallery-track{gap:1rem;padding:1rem 9vw 1.2rem;scroll-padding-inline:9vw}
- .project-card{flex-basis:78vw;height:48vh;min-height:240px;padding:.55rem;gap:.7rem}
- .project-meta strong{font-size:1rem}
- .project-meta span{font-size:.62rem}
- .gallery-foot{padding:0 9vw;font-size:.55rem}
-}
-@media(prefers-reduced-motion:reduce){
- #project-gallery,.project-card{transition:none!important}
- .gallery-track{scroll-behavior:auto}
-}
-
 </style>
 <noscript><style>#intro,#track,#cue{display:none}body.intro header{opacity:1;visibility:visible}.scene.scene.scene,.stage.stage.stage{position:static;visibility:visible;opacity:1;transform:none;margin:8vh auto;text-align:center}.stick{position:static;height:auto}#shop #studio{height:auto}</style></noscript>
 </head>
@@ -523,43 +479,69 @@ const core=new T.Mesh(new T.IcosahedronGeometry(.38,3),new T.MeshBasicMaterial({
 const hc=document.createElement('canvas');hc.width=hc.height=128;{const g=hc.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,255,255,.9)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,128,128)}
 const halo=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(hc),blending:T.AdditiveBlending,depthWrite:false,transparent:true}));mono.add(halo);
 const lamp=new T.PointLight(0xffffff,1.3,14);scene.add(lamp);
-// Project previews use native image elements: crisp, accessible, and independent of WebGL texture uploads.
-const gallery=document.createElement('section');
-gallery.id='project-gallery';
-gallery.setAttribute('aria-label','Selected website projects');
-gallery.innerHTML='<div class="gallery-track" role="list"></div><div class="gallery-foot"><span>SELECT A STUDY</span><span>DRAG TO EXPLORE <i>↔</i></span></div>';
-document.body.append(gallery);
-const galleryTrack=gallery.querySelector('.gallery-track');
-WORK.forEach((item,i)=>{
-  const card=document.createElement('a');
-  card.className='project-card';
-  card.href=item.url;card.target='_blank';card.rel='noopener noreferrer';
-  card.setAttribute('role','listitem');
-  card.setAttribute('aria-label','Open '+item.name);
-  const img=document.createElement('img');
-  img.src=item.shot;img.alt=item.name+' website preview';img.decoding='async';
-  const meta=document.createElement('div');meta.className='project-meta';
-  const name=document.createElement('strong');name.textContent=item.name;
-  const index=document.createElement('span');index.textContent=String(i+1).padStart(2,'0')+' / '+String(WORK.length).padStart(2,'0');
-  const open=document.createElement('small');open.textContent='OPEN STUDY ↗';
-  meta.append(name,index);card.append(img,meta,open);galleryTrack.append(card);
+// the studies, as glass slabs in orbit
+const studies=new T.Group();scene.add(studies);
+const slabs=WORK.map((item,i)=>{
+  const c=document.createElement('canvas');c.width=1024;c.height=640;
+  const g=c.getContext('2d');
+  const tex=new T.CanvasTexture(c);tex.encoding=T.sRGBEncoding;
+  const face=new T.MeshBasicMaterial({map:tex,transparent:false,opacity:1,depthWrite:true});
+  const edge=new T.MeshStandardMaterial({color:0x9d9d9d,metalness:.75,roughness:.38});
+  const m=new T.Mesh(new T.BoxGeometry(2.55,1.58,.07),[edge,edge,edge,edge,face,edge]);
+  const a=i/WORK.length*Math.PI*2;
+  m.position.set(Math.sin(a)*4.75,Math.sin(a*2)*.38,Math.cos(a)*4.75);
+  m.rotation.y=a;studies.add(m);
+  const img=new Image();
+  img.onload=()=>{
+    g.drawImage(img,0,0,1024,640);
+    const shade=g.createLinearGradient(0,330,0,640);
+    shade.addColorStop(0,'rgba(0,0,0,0)');shade.addColorStop(.48,'rgba(0,0,0,.24)');shade.addColorStop(1,'rgba(0,0,0,.78)');
+    g.fillStyle=shade;g.fillRect(0,0,1024,640);
+    g.fillStyle='#ffffff';g.font='600 62px Arial';g.fillText(item.name.toUpperCase(),54,520);
+    g.fillStyle='rgba(255,255,255,.72)';g.font='24px Arial';g.fillText('OPEN STUDY  ↗',56,574);
+    g.fillStyle='rgba(255,255,255,.55)';g.font='18px Arial';g.fillText(String(i+1).padStart(2,'0')+' / '+String(WORK.length).padStart(2,'0'),950,574);
+    tex.needsUpdate=true;
+  };
+  img.src=item.shot;
+  return{m,tex,face,edge};
 });
-let galleryDown=false,galleryStart=0,galleryScroll=0,galleryDragged=false;
-galleryTrack.addEventListener('pointerdown',e=>{
-  if(e.pointerType==='mouse'&&e.button!==0)return;
-  galleryDown=true;galleryDragged=false;galleryStart=e.clientX;galleryScroll=galleryTrack.scrollLeft;
-  galleryTrack.classList.add('dragging');galleryTrack.setPointerCapture(e.pointerId);
+const studyRaycaster=new T.Raycaster(),studyPointer=new T.Vector2();
+let studyDrag=false,studyDragX=0,studyDragOffset=0,studyDragVelocity=0,studyDidDrag=false,studyHover=-1,studyScale=0;
+const studyPick=e=>{
+  if(!studies.visible)return -1;
+  const r=R.domElement.getBoundingClientRect();
+  studyPointer.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);
+  studyRaycaster.setFromCamera(studyPointer,cam);
+  const hit=studyRaycaster.intersectObjects(slabs.map(s=>s.m),false)[0];
+  return hit?slabs.findIndex(s=>s.m===hit.object):-1;
+};
+document.addEventListener('pointerdown',e=>{
+  if(!studies.visible||e.target.closest('button,a,input,textarea,summary,dialog'))return;
+  studyDrag=true;studyDragX=e.clientX;studyDidDrag=false;
+  document.body.style.cursor='grabbing';
 });
-galleryTrack.addEventListener('pointermove',e=>{
-  if(!galleryDown)return;
-  const dx=e.clientX-galleryStart;
-  if(Math.abs(dx)>5)galleryDragged=true;
-  if(galleryDragged)galleryTrack.scrollLeft=galleryScroll-dx;
+document.addEventListener('pointermove',e=>{
+  if(!studies.visible)return;
+  if(studyDrag){
+    const dx=e.clientX-studyDragX;
+    if(Math.abs(dx)>2)studyDidDrag=true;
+    studyDragVelocity=dx/innerWidth*2.4;studyDragOffset+=studyDragVelocity;studyDragX=e.clientX;
+    return;
+  }
+  if(e.target.closest('button,a,input,textarea,summary,dialog'))return;
+  const hit=studyPick(e);
+  if(hit!==studyHover){studyHover=hit;document.body.style.cursor=hit>=0?'pointer':'';}
+  slabs.forEach((s,i)=>s.m.scale.setScalar(i===hit?1.055:1));
 });
-const stopGalleryDrag=()=>{galleryDown=false;galleryTrack.classList.remove('dragging')};
-galleryTrack.addEventListener('pointerup',stopGalleryDrag);
-galleryTrack.addEventListener('pointercancel',stopGalleryDrag);
-galleryTrack.addEventListener('click',e=>{if(galleryDragged){e.preventDefault();e.stopPropagation();galleryDragged=false}},true);
+const stopStudyDrag=()=>{studyDrag=false;document.body.style.cursor='';};
+document.addEventListener('pointerup',stopStudyDrag);
+document.addEventListener('pointercancel',stopStudyDrag);
+document.addEventListener('click',e=>{
+  if(!studies.visible||e.target.closest('button,a,input,textarea,summary,dialog'))return;
+  if(studyDidDrag){studyDidDrag=false;return;}
+  const hit=studyPick(e);
+  if(hit>=0)window.open(WORK[hit].url,'_blank','noopener,noreferrer');
+});
 // one row per chapter: camera distance, height, opening, stone x, studies
 const K=[[13,.2,0,1.5,0],[9,1.4,0,-1.5,0],[12,.3,.6,1.5,0],[14,-.6,1.5,-1.6,0],[15,1.6,.25,0,1],[14,0,0,0,0]];
 // studio journey: a twisting stone corridor with four stations
@@ -646,19 +628,17 @@ const frame=ms=>{raf=requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last
     s.m.position.copy(s.c).addScaledVector(s.n,open*(.5+(k%3)*.22)+s.push+(1-intro)*(1.5+(k%5)*.6))});
   core.scale.setScalar(.01+Math.min(1,open*2));
   lamp.position.set(cx*5,cy*4,3.5);halo.scale.setScalar(.4+open*3.2+Math.sin(t*1.8)*.15);halo.material.opacity=Math.min(.8,open);
-  studyScale+=((Math.max(0,Math.min(1,st))>0.015?1:0)-studyScale)*(calm?1:1-Math.exp(-dt*5.2));
-  gallery.style.opacity=studyScale.toFixed(3);
-  gallery.style.visibility=studyScale>.012?'visible':'hidden';
-  gallery.style.pointerEvents=studyScale>.08?'auto':'none';
-  gallery.style.transform=`translate3d(0,${(1-studyScale)*34}px,0) scale(${.965+studyScale*.035})`;
-  gallery.style.filter=`blur(${(1-studyScale)*10}px)`;
-  // The DOM gallery replaces the former WebGL card meshes.
-  const box=$('#studio').getBoundingClientRect(),run=-box.top,m=Math.max(0,Math.min(1,(run+1.5*h)/(2.5*h))),done_=box.bottom<h,sm=T.MathUtils.smoothstep;
+  studyScale+=((Math.max(0,Math.min(1,st))>0.015?1:0)-studyScale)*(calm?1:1-Math.exp(-dt*2.8));
+  studies.visible=studyScale>.015;
+  if(!studyDrag){studyDragOffset+=studyDragVelocity;studyDragVelocity*=Math.pow(.92,dt*60);if(Math.abs(studyDragVelocity)<.00005)studyDragVelocity=0;}
+  studies.rotation.y=p*1.8+studyDragOffset;
+  studies.scale.setScalar(.84+studyScale*.16);
+  const box=$('#studio').getBoundingClientRect(),run=-box.top,m=Math.max(0,Math.min(1,(run+h)/(2*h))),done_=box.bottom<h,sm=T.MathUtils.smoothstep;
   q+=(Math.max(0,Math.min(1,(run-h)/(box.height-3*h)))*3-q)*(calm?1:1-Math.exp(-dt*5));
-  const t2=calm?(m<.5?0:1):sm(m,.02,.82),e=t2>0?1:0,z=-q*14,appear=e;
+  const t2=calm?(m<.5?0:1):sm(m,.04,.96),e=t2>0?1:0,z=-q*14,appear=e;
   if(t2>0&&t2<1){hall.visible=false;mono.visible=true;shoot(rtA)}
   hall.visible=appear>0;mono.visible=!done_&&!e;
-  if(e){word.material.opacity=0;
+  if(e){studies.visible=false;word.material.opacity=0;
     at.set(cx*.9,cy*.6,z+(wide?9:13));cam.position.lerp(at,e);cam.lookAt(0,0,z*e);lamp.position.set(cx*4,cy*3,z+3);dust.position.z=z;
     boost+=(hold-boost)*.06;fly+=dt*(calm?0:.8+boost*14);TU.time.value=t;TU.fly.value=fly+q*9;TU.boost.value=boost;
     tunnel.position.z=nodes.position.z=0;cam.fov=58+boost*14+vel*8;cam.updateProjectionMatrix();cam.lookAt(cx*3.2,cy*2,z-2);cam.rotateZ(Math.sin(t*.3)*.02-cx*.04);
