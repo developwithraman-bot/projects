@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "formworks/**"
+      - "formworks-dec-29-2026-7-15-57-pm.zip"
       - ".github/workflows/formworks-deploy.yml"
   workflow_dispatch:
 
@@ -17,40 +18,66 @@ concurrency:
 
 jobs:
   deploy:
-    name: Deploy Formworks
+    name: Build ZIP source and deploy Formworks
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: formworks
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate source and embedded assets
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Extract the supplied website ZIP
         run: |
+          test -s ../formworks-dec-29-2026-7-15-57-pm.zip
+          rm -rf .zip-source dist
+          mkdir .zip-source
+          unzip -q ../formworks-dec-29-2026-7-15-57-pm.zip -d .zip-source
+          test -s .zip-source/package.json
+          test -s .zip-source/bun.lock
+          test -s .zip-source/src/App.tsx
+          test -s .zip-source/index.html
+
+      - name: Install locked dependencies and build the ZIP project
+        run: |
+          cd .zip-source
+          bun install --frozen-lockfile
+          bun run build
+          test -s dist/index.html
+          test -d dist/assets
+          test -n "$(find dist/assets -maxdepth 1 -type f | head -n 1)"
+          cd ..
+          mkdir dist
+          cp -a .zip-source/dist/. dist/
+
+      - name: Verify the deployed output is the ZIP build
+        run: |
+          test -s dist/index.html
+          grep -q 'assets/' dist/index.html
           node --input-type=module --check < worker.js
           node <<'NODE'
           const fs = require('node:fs');
-          const vm = require('node:vm');
-          const html = fs.readFileSync('index.html', 'utf8');
-          const worker = fs.readFileSync('worker.js', 'utf8');
-          const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)];
-          scripts.forEach((match, index) => new vm.Script(match[1], { filename: `inline-${index}.js` }));
-          const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
-          if (new Set(ids).size !== ids.length) throw new Error('Duplicate HTML IDs found');
-          const required = ['intro','track','studio','team','services','plansec','build','faq','sound','cue','opts','mock','brief','close','top'];
-          for (const id of required) if (!ids.includes(id)) throw new Error(`Missing required element: #${id}`);
-          const embedded = worker.match(/"\/index\.html":\{"type":"text\/html","data":"([^"]+)"\}/);
-          if (!embedded) throw new Error('Worker has no embedded index.html');
-          if (Buffer.from(embedded[1], 'base64').toString('utf8') !== html) throw new Error('Worker HTML is out of sync with index.html');
-          if (!/<button id="sound"[^>]*aria-label="[^"]+"[^>]*aria-pressed="false"/.test(html)) throw new Error('Sound control is missing accessible state');
-          console.log(`Validated ${scripts.length} inline scripts, ${ids.length} IDs and the Worker asset bundle.`);
+          const path = require('node:path');
+          const html = fs.readFileSync('dist/index.html', 'utf8');
+          const refs = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css)(?:\?[^"]*)?)"/g)].map(m => m[1]);
+          if (!refs.length) throw new Error('Built index.html has no generated JS/CSS bundle references');
+          for (const ref of refs) {
+            const clean = ref.split('?')[0].replace(/^\//, '');
+            if (!fs.existsSync(path.join('dist', clean))) throw new Error(`Missing built asset: ${clean}`);
+          }
+          console.log(`ZIP build verified: ${refs.length} generated bundle references.`);
           NODE
-      - name: Deploy to Cloudflare Workers
+
+      - name: Deploy the ZIP build to Cloudflare Workers
         run: npx --yes wrangler@latest deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.DEVELOPWITHRAMAN }}
