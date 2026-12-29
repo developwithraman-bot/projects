@@ -183,7 +183,7 @@ jobs:
                   bodyTransform: getComputedStyle(document.body).transform,
                 };
               });
-              results[name].transition = transition;
+              home.transition = transition;
               await page.screenshot({ path: 'qa-output/' + name + '-plans.png', fullPage: false });
 
               if (name === 'desktop') {
