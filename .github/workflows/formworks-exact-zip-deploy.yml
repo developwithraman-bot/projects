@@ -1,4 +1,5 @@
 name: Deploy Formworks from exact ZIP
+# Restored the referral-links baseline; keep the existing dark-theme default.
 
 on:
   push:
