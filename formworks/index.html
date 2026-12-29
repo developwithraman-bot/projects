@@ -1649,6 +1649,89 @@ button,a{transition-timing-function:cubic-bezier(.2,.7,.2,1)}
 @media(max-width:390px){.story-panel,.story-stage[data-motion] .story-panel{left:20px!important;right:20px!important}.story-panel h1,.story-stage[data-motion] .story-panel h1{font-size:clamp(2.3rem,10vw,3rem)!important}}
 @media(prefers-reduced-motion:reduce){.story-panel .story-kicker,.story-panel h1,.story-panel p{will-change:auto!important}}
 </style>
+
+<style id="formworks-spatial-journey">
+/* Typography is a set of objects in the camera space, not a sequence of entrance animations. */
+.story-panel,.story-stage[data-motion] .story-panel{
+ position:absolute!important;left:var(--fw-text-x,8%)!important;top:var(--fw-text-y,50%)!important;
+ right:auto!important;bottom:auto!important;width:var(--fw-text-width,46vw)!important;
+ max-width:620px!important;max-height:none!important;overflow:visible!important;
+ margin:0!important;padding:0!important;contain:none!important;
+ transform:translate3d(0,-50%,0) rotateY(var(--fw-text-ry,0deg)) rotateX(var(--fw-text-rx,0deg))!important;
+ transform-origin:50% 50%!important;transform-style:preserve-3d!important;
+ perspective:none!important;z-index:8!important;pointer-events:none!important;
+ transition:none!important;animation:none!important;will-change:transform,left,top!important;
+}
+.story-panel .story-kicker,.story-panel h1,.story-panel p{
+ animation:none!important;transition:none!important;filter:none!important;
+ opacity:1!important;visibility:visible!important;translate:none!important;
+}
+.story-panel .story-kicker{transform:translateZ(18px)!important}
+.story-panel h1{transform:translateZ(52px)!important;text-shadow:0 2px 0 rgba(255,255,255,.08),0 16px 42px rgba(0,0,0,.2)!important}
+.story-panel p{transform:translateZ(28px)!important}
+.story-stage[data-tone="light"] .story-panel h1{ text-shadow:0 8px 28px rgba(18,35,42,.12)!important}
+.story-reference-scale{
+ position:absolute;z-index:9;right:5.2%;top:23%;bottom:21%;width:78px;
+ display:flex;flex-direction:column;justify-content:space-between;
+ color:rgba(230,237,235,.66);font:500 7px/1 "DM Mono",monospace;
+ letter-spacing:.16em;pointer-events:none;mix-blend-mode:normal;
+}
+.reference-scale-head,.reference-scale-foot{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+.reference-scale-head{color:rgba(213,231,230,.82)}
+.reference-scale-foot{color:rgba(213,231,230,.48);font-size:6px}
+.reference-scale-track{
+ position:absolute;top:22px;bottom:22px;left:32px;width:1px;
+ background:linear-gradient(180deg,rgba(154,211,216,.06),rgba(154,211,216,.48) 48%,rgba(154,211,216,.08));
+}
+.reference-tick{position:absolute;left:0;top:var(--tick);width:100%;height:1px;background:rgba(208,226,224,.36)}
+.reference-tick i{position:absolute;right:12px;top:-3px;font-style:normal;font-size:6px;color:rgba(221,231,228,.52)}
+.reference-tick:nth-child(odd){width:10px}.reference-tick:nth-child(even){width:6px}
+.reference-scale-marker{position:absolute;left:-4px;top:0;width:9px;height:9px;border:1px solid rgba(224,196,158,.95);border-radius:50%;transform:translateY(-50%);box-shadow:0 0 14px rgba(125,203,213,.5);transition:none}
+.reference-scale-marker i{position:absolute;left:9px;top:3px;width:30px;height:1px;background:linear-gradient(90deg,rgba(224,196,158,.75),transparent)}
+.story-stage[data-tone="light"] .story-reference-scale{color:rgba(31,55,60,.65)}
+.story-stage[data-tone="light"] .reference-scale-head,.story-stage[data-tone="light"] .reference-tick i{color:rgba(31,55,60,.65)}
+.story-stage[data-tone="light"] .reference-tick{background:rgba(31,55,60,.28)}
+.story-stage[data-tone="light"] .reference-scale-track{background:linear-gradient(180deg,rgba(31,55,60,.04),rgba(31,55,60,.38),rgba(31,55,60,.04))}
+.story-stage[data-tone="light"] .reference-scale-marker{border-color:#416d73;box-shadow:0 0 12px rgba(65,109,115,.32)}
+.story-reference-plane{
+ position:absolute;z-index:1;left:18%;right:18%;bottom:-22%;height:42%;pointer-events:none;
+ opacity:.18;transform:perspective(520px) rotateX(68deg);transform-origin:50% 100%;
+ background-image:linear-gradient(rgba(135,191,199,.24) 1px,transparent 1px),linear-gradient(90deg,rgba(135,191,199,.2) 1px,transparent 1px);
+ background-size:100% 34px,42px 100%;
+ mask-image:linear-gradient(180deg,transparent,black 35%,transparent);
+}
+.story-stage[data-tone="light"] .story-reference-plane{
+ background-image:linear-gradient(rgba(39,79,83,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(39,79,83,.17) 1px,transparent 1px)
+}
+@media(max-width:1000px) and (min-width:761px){
+ .story-panel,.story-stage[data-motion] .story-panel{width:var(--fw-text-width,44vw)!important}
+ .story-reference-scale{right:3%;width:64px}
+}
+@media(max-width:760px){
+ .story-panel,.story-stage[data-motion] .story-panel{
+  left:var(--fw-text-x,7%)!important;top:var(--fw-text-y,60%)!important;
+  width:86%!important;max-width:none!important;transform:translate3d(0,-50%,0)!important;
+ }
+ .story-panel .story-kicker{font-size:8px!important;margin-bottom:10px!important}
+ .story-panel h1{max-width:12ch!important;font-size:clamp(2.25rem,9.7vw,3.3rem)!important;line-height:1.02!important}
+ .story-panel p{max-width:30ch!important;font-size:12px!important;line-height:1.5!important;margin-top:10px!important}
+ .story-reference-scale{right:18px;top:17%;bottom:35%;width:48px;opacity:.8}
+ .reference-scale-track{left:18px}
+ .reference-scale-head,.reference-scale-foot{font-size:5px;letter-spacing:.1em}
+ .reference-tick i{right:8px;font-size:5px}
+ .reference-scale-marker i{width:18px}
+ .story-reference-plane{left:5%;right:5%;bottom:-19%;height:35%;opacity:.13}
+ .story-object-label{display:none!important}
+}
+@media(max-width:390px){
+ .story-panel,.story-stage[data-motion] .story-panel{width:86%!important}
+ .story-panel h1{font-size:clamp(2.15rem,9.5vw,2.65rem)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .story-panel,.story-panel *,.reference-scale-marker{transition:none!important;animation:none!important;will-change:auto!important}
+}
+</style>
+
 </head>
 <body>
 <div class="site-cursor" id="site-cursor" aria-hidden="true"></div><div class="site-cursor-ring" id="site-cursor-ring" aria-hidden="true"></div>
@@ -1670,7 +1753,20 @@ button,a{transition-timing-function:cubic-bezier(.2,.7,.2,1)}
    <p id="story-copy">A clear point of view.</p>
   </div>
   <div class="story-object-label">01 — FIND THE SIGNAL</div>
-  
+  <div class="story-reference-scale" aria-hidden="true">
+   <div class="reference-scale-head"><span>FIELD / Z</span><span id="reference-scale-readout">00.0</span></div>
+   <div class="reference-scale-track">
+    <span class="reference-tick" style="--tick:0%"><i>00</i></span>
+    <span class="reference-tick" style="--tick:20%"><i>01</i></span>
+    <span class="reference-tick" style="--tick:40%"><i>02</i></span>
+    <span class="reference-tick" style="--tick:60%"><i>03</i></span>
+    <span class="reference-tick" style="--tick:80%"><i>04</i></span>
+    <span class="reference-tick" style="--tick:100%"><i>05</i></span>
+    <b class="reference-scale-marker" id="reference-scale-marker"><i></i></b>
+   </div>
+   <div class="reference-scale-foot"><span>ORIGIN</span><span>DEPTH</span></div>
+  </div>
+  <div class="story-reference-plane" aria-hidden="true"></div>
   <div class="portal-progress" aria-label="Experience progress">
    <div class="portal-progress-rail" aria-hidden="true"><i id="portal-progress-fill"></i></div>
   </div>
@@ -1793,20 +1889,9 @@ const applyStoryChapter=(chapter,refreshParticles=true)=>{
  if(refreshParticles&&storyParticleField)storyParticleField.setText();
 };
 const transitionStoryChapter=chapter=>{
- if(storyTransitionTimeline){storyTransitionTimeline.kill();storyTransitionTimeline=null;}
- if(storyParticleField)storyParticleField.scatter();
- const textParts=[storyKicker,storyTitle,storyCopy];
- if(still||!window.gsap){applyStoryChapter(chapter);storyPanel.style.opacity='1';return;}
- const gs=window.gsap;
- gs.killTweensOf(textParts);
- const vectors={left:{from:'-76px 0px',out:'34px 0px'},right:{from:'76px 0px',out:'-34px 0px'},up:{from:'0px 48px',out:'0px -24px'},depth:{from:'0px 28px',out:'0px -18px'}};
- const vector=vectors[chapter.motion]||vectors.left;
- storyTransitionTimeline=gs.timeline({defaults:{overwrite:true}});
- storyTransitionTimeline.to(textParts,{autoAlpha:0,filter:'blur(8px)',translate:vector.out,duration:.24,ease:'power2.in',stagger:.025})
-  .call(()=>{applyStoryChapter(chapter);gs.set(textParts,{autoAlpha:0,filter:'blur(12px)',translate:vector.from});})
-  .to(storyKicker,{autoAlpha:1,filter:'blur(0px)',translate:'0px 0px',duration:.54,ease:'power3.out'})
-  .to(storyTitle,{autoAlpha:1,filter:'blur(0px)',translate:'0px 0px',duration:.92,ease:'power4.out'},'-=.34')
-  .to(storyCopy,{autoAlpha:1,filter:'blur(0px)',translate:'0px 0px',duration:.74,ease:'power3.out'},'-=.58');
+ /* Chapter copy changes at its spatial waypoint; movement belongs to the camera path. */
+ applyStoryChapter(chapter,false);
+ storyPanel.style.opacity='1';
 };
 const storyClamp=value=>Math.max(0,Math.min(1,value));
 let c=0,targetC=0,storyFrame=0,storyLastTime=0,storyInView=false,activeStoryChapter=-1;
@@ -1828,6 +1913,12 @@ const createStoryParticleField=()=>({
 });
 
 const smoothStory=value=>{const t=storyClamp(value);return t*t*(3-2*t);};
+const storyTextPath=[[8,47],[53,36],[9,63],[53,48],[8,35],[50,61]];
+const storyTextPathMobile=[[7,56],[7,61],[7,54],[7,63],[7,55],[7,61]];
+const sampleStoryTextPosition=(progress,path)=>{
+ const p=storyClamp(progress)*(path.length-1),i=Math.min(path.length-2,Math.floor(p)),t=smoothStory(p-i);
+ return [path[i][0]+(path[i+1][0]-path[i][0])*t,path[i][1]+(path[i+1][1]-path[i][1])*t];
+};
 const initStory3D=()=>{
  if(!window.THREE||!storyCanvas)return;
  try{
@@ -1902,11 +1993,15 @@ const renderStoryFrame=()=>{
  if(portalProgressFill)portalProgressFill.style.transform='scaleY('+c+')';
  updateStoryChapter();
  const mobile=matchMedia('(max-width:760px)').matches;
- storyPanel.style.setProperty('--fw-panel-x',(pointerX*(mobile?4:15)).toFixed(2)+'px');
- storyPanel.style.setProperty('--fw-panel-y',(pointerY*(mobile?3:9)).toFixed(2)+'px');
- storyPanel.style.setProperty('--fw-panel-z',(28+Math.sin(c*Math.PI*6)*5+Math.abs(pointerX)*8)+'px');
- storyPanel.style.setProperty('--fw-panel-rx',(-pointerY*(mobile?.55:1.25)).toFixed(2)+'deg');
- storyPanel.style.setProperty('--fw-panel-ry',(pointerX*(mobile?.7:1.65)).toFixed(2)+'deg');
+ const textPosition=sampleStoryTextPosition(c,mobile?storyTextPathMobile:storyTextPath);
+ storyPanel.style.setProperty('--fw-text-x',textPosition[0].toFixed(2)+'%');
+ storyPanel.style.setProperty('--fw-text-y',textPosition[1].toFixed(2)+'%');
+ storyPanel.style.setProperty('--fw-text-width',(textPosition[0]>35?(mobile?86:40)+'vw':(mobile?86:48)+'vw'));
+ storyPanel.style.setProperty('--fw-text-rx',(-pointerY*(mobile?.28:.65)).toFixed(2)+'deg');
+ storyPanel.style.setProperty('--fw-text-ry',(pointerX*(mobile?.45:.9)).toFixed(2)+'deg');
+ const scaleMarker=$('reference-scale-marker'),scaleReadout=$('reference-scale-readout');
+ if(scaleMarker)scaleMarker.style.top=(c*100).toFixed(2)+'%';
+ if(scaleReadout)scaleReadout.textContent=(c*5).toFixed(1).padStart(4,'0');
  if(storyObjectLabel){
   storyObjectLabel.style.setProperty('--fw-label-x',(pointerX*(mobile?-3:-8)).toFixed(2)+'px');
   storyObjectLabel.style.setProperty('--fw-label-y',(pointerY*(mobile?-2:-5)).toFixed(2)+'px');
