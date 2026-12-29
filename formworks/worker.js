@@ -23,8 +23,8 @@ export default {
  async fetch(request,env){
   const url=new URL(request.url),method=request.method;
   let path;try{path=decodeURIComponent(url.pathname)}catch{return new Response("Bad request",{status:400})}
-  if(path==="/privacy"||path==="/privacy/")return Response.redirect(url.origin+"/#privacy-policy",302);
-  if(path==="/terms"||path==="/terms/")return Response.redirect(url.origin+"/#terms-of-service",302);
+  if(path==="/privacy"||path==="/privacy/"||path==="/privacy.html")return Response.redirect(url.origin+"/#privacy-policy",302);
+  if(path==="/terms"||path==="/terms/"||path==="/terms.html")return Response.redirect(url.origin+"/#terms-of-service",302);
   if(path==="/api/enquiry"){
    if(method!=="POST")return json({ok:false,error:"Method not allowed."},405);
    const origin=request.headers.get("Origin");if(origin&&new URL(origin).origin!==url.origin)return json({ok:false,error:"Cross-origin request blocked."},403);
