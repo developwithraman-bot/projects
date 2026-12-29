@@ -290,6 +290,10 @@ jobs:
         run: |
           grep -n -E 'darkMode|setTheme|localStorage|intro-wordmark|intro-face|introRoot|prefers-color-scheme' src/App.tsx src/index.css
           grep -n -E 'drawIntro|introRoot|toneMappingExposure|uLightMode|portal' src/lib/monolithEngine.ts | head -100
+          sed -n '45,105p' src/App.tsx
+          sed -n '215,270p' src/index.css
+          sed -n '1630,1695p' src/lib/monolithEngine.ts
+          sed -n '2295,2315p' src/lib/monolithEngine.ts
 
       - name: Install dependencies and build original React project
         working-directory: formworks-build
