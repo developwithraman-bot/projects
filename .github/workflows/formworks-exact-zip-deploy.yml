@@ -87,6 +87,55 @@ jobs:
           print("Patched only soundEngine.ts: mobile AudioContext resume, wider stereo air, and stronger portal wind.")
           PY
 
+      - name: Fix enquiry dialog cursor and soften portal color boundaries
+        working-directory: formworks-build
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          app = Path("src/App.tsx")
+          s = app.read_text(encoding="utf-8")
+          marker = "  // Initialize Sound, Lenis, Cursor Ring, and Three.js Monolith Engine once"
+          effect = """  // Native dialogs render in the browser top layer. Restore the system cursor while the enquiry dialog is open so it cannot be hidden beneath that layer.
+          useEffect(() => {
+            const supportsCustomCursor =
+              window.matchMedia('(pointer: fine) and (hover: hover)').matches &&
+              !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            document.documentElement.classList.toggle(
+              'fw-custom-cursor',
+              supportsCustomCursor && !enquiryOpen,
+            );
+            if (enquiryOpen && cursorRingRef.current) {
+              cursorRingRef.current.style.opacity = '0';
+            }
+          }, [enquiryOpen]);
+
+          """
+          if s.count(marker) != 1:
+              raise SystemExit(f"Expected one App.tsx cursor-engine marker, found {s.count(marker)}")
+          if "Native dialogs render in the browser top layer." not in s:
+              s = s.replace(marker, effect + marker, 1)
+          app.write_text(s, encoding="utf-8")
+
+          engine = Path("src/lib/monolithEngine.ts")
+          s = engine.read_text(encoding="utf-8")
+          replacements = [
+              ("renderer.domElement.style.touchAction = 'pan-y';",
+               "renderer.domElement.style.touchAction = 'pan-y';\n  renderer.domElement.style.transition = 'opacity 360ms cubic-bezier(0.16, 1, 0.3, 1)';"),
+              ("float live = step(0.0001, t) * step(t, 0.9999);",
+               "float live = smoothstep(0.0, 0.08, t) * (1.0 - smoothstep(0.92, 1.0, t));"),
+              ("inside * step(0.0001, t)",
+               "inside * smoothstep(0.0, 0.08, t)"),
+          ]
+          for old, new in replacements:
+              count = s.count(old)
+              if count != 1:
+                  raise SystemExit(f"Expected one portal transition source match for {old!r}, found {count}")
+              s = s.replace(old, new, 1)
+          engine.write_text(s, encoding="utf-8")
+          print("Applied only the enquiry-dialog cursor fallback and eased portal boundary transitions.")
+          PY
+
       - name: Install dependencies and build original React project
         working-directory: formworks-build
         run: |
