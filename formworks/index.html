@@ -2014,7 +2014,7 @@ const initStory3D=()=>{
 const resizeStory=()=>{
  if(!storyRenderer||!storyCamera)return;
  const width=Math.max(1,storyStage.clientWidth),height=Math.max(1,storyStage.clientHeight),mobile=matchMedia('(max-width:760px)').matches;
- storyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1:1.2));storyRenderer.setSize(width,height,false);
+ storyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?.72:1));storyRenderer.setSize(width,height,false);
  storyCamera.aspect=width/height;storyCamera.updateProjectionMatrix();
  if(storyParticleField){storyParticleField.resize();storyParticleField.setText();}
  scheduleStoryFrame();
@@ -2361,7 +2361,7 @@ const createCreatorScene=()=>{
   addEventListener('resize',resize,{passive:true});
   const render=now=>{
    creatorRaf=0;if(!creatorOnScreen||document.hidden)return;
-   if(now-creatorLast<25){creatorRaf=requestAnimationFrame(render);return;}
+   if(now-creatorLast<16){creatorRaf=requestAnimationFrame(render);return;}
    const dt=Math.min(.05,Math.max(.001,(now-creatorLast)/1000||.016));creatorLast=now;
    const ease=1-Math.exp(-dt*3.4);creatorSmoothX+=(creatorPointerX-creatorSmoothX)*ease;creatorSmoothY+=(creatorPointerY-creatorSmoothY)*ease;
    creatorGroups.forEach((item,index)=>{
