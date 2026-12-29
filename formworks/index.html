@@ -1657,7 +1657,7 @@ button,a{transition-timing-function:cubic-bezier(.2,.7,.2,1)}
  right:auto!important;bottom:auto!important;width:var(--fw-text-width,46vw)!important;
  max-width:620px!important;max-height:none!important;overflow:visible!important;
  margin:0!important;padding:0!important;contain:none!important;
- transform:translate3d(0,-50%,0) rotateY(var(--fw-text-ry,0deg)) rotateX(var(--fw-text-rx,0deg))!important;
+ transform:translate3d(-50%,-50%,0) rotateY(var(--fw-text-ry,0deg)) rotateX(var(--fw-text-rx,0deg))!important;
  transform-origin:50% 50%!important;transform-style:preserve-3d!important;
  perspective:none!important;z-index:8!important;pointer-events:none!important;
  transition:none!important;animation:none!important;will-change:transform,left,top!important;
@@ -1896,12 +1896,22 @@ const transitionStoryChapter=chapter=>{
 const storyClamp=value=>Math.max(0,Math.min(1,value));
 let c=0,targetC=0,storyFrame=0,storyLastTime=0,storyInView=false,activeStoryChapter=-1;
 let storyRenderer=null,storyScene=null,storyCamera=null,portalRig=null,portalRings=[],portalDust=null;
-let storyCameraOffsetEuler=null,storyCameraOffsetQuaternion=null;
+let storyCameraOffsetEuler=null,storyCameraOffsetQuaternion=null,storyTextProjected=null;
 let pointerX=0,pointerY=0,targetPointerX=0,targetPointerY=0,storyVelocity=0;
 const cameraPath=[[0,.16,16.4],[-1.12,.68,13.3],[1.32,-.66,10.35],[-1.16,.48,7.55],[.92,.68,4.9],[0,.04,2.6]];
 const lookPath=[[0,0,-1.55],[-.62,.32,-2.02],[.72,-.3,-2.58],[-.58,.22,-3.3],[.48,.38,-4.38],[0,0,-6.15]];
 const driftPath=[[0,0,0],[.52,.16,0],[-.58,-.13,0],[.62,.15,0],[-.46,-.11,0],[0,0,0]];
 const cameraPosition=[0,0,0],cameraTarget=[0,0,0],chapterDriftSample=[0,0,0];
+const storyTextOffsets=[[-2.05,.52],[2.05,.72],[-2.1,-.72],[2.08,.48],[-2.02,.72],[1.98,-.62]];
+const storyTextWorldPath=cameraPath.map((cam,i)=>{
+ const target=lookPath[i],dx=target[0]-cam[0],dy=target[1]-cam[1],dz=target[2]-cam[2],length=Math.hypot(dx,dy,dz)||1;
+ const forward=[dx/length,dy/length,dz/length],right=[-forward[2],0,forward[0]],rightLength=Math.hypot(right[0],right[2])||1;
+ right[0]/=rightLength;right[2]/=rightLength;
+ const up=[right[1]*forward[2]-right[2]*forward[1],right[2]*forward[0]-right[0]*forward[2],right[0]*forward[1]-right[1]*forward[0]];
+ const side=storyTextOffsets[i][0],vertical=storyTextOffsets[i][1],distance=6.8;
+ return [cam[0]+forward[0]*distance+right[0]*side+up[0]*vertical,cam[1]+forward[1]*distance+right[1]*side+up[1]*vertical,cam[2]+forward[2]*distance+right[2]*side+up[2]*vertical];
+});
+const storyTextAnchor=[0,0,0];
 const sampleStoryPath=(path,progress,out)=>{
  const p=storyClamp(progress)*(path.length-1),i=Math.min(path.length-2,Math.floor(p)),t=p-i,t2=t*t,t3=t2*t;
  const p0=path[Math.max(0,i-1)],p1=path[i],p2=path[i+1],p3=path[Math.min(path.length-1,i+2)];
@@ -1925,6 +1935,7 @@ const initStory3D=()=>{
   const T=window.THREE,mobile=matchMedia('(max-width:760px)').matches;
   storyCameraOffsetEuler=new T.Euler();
   storyCameraOffsetQuaternion=new T.Quaternion();
+  storyTextProjected=new T.Vector3();
   storyRenderer=new T.WebGLRenderer({canvas:storyCanvas,alpha:true,antialias:false,powerPreference:'high-performance',stencil:false});
   storyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1:1.2));storyRenderer.setSize(storyStage.clientWidth,storyStage.clientHeight,false);
   storyRenderer.outputEncoding=T.sRGBEncoding;storyRenderer.toneMapping=T.ACESFilmicToneMapping;storyRenderer.toneMappingExposure=1.18;
@@ -2039,6 +2050,17 @@ const renderStoryFrame=()=>{
  storyCamera.quaternion.multiply(storyCameraOffsetQuaternion);
  storyCamera.fov=37+chapterArc*(mobile?1.5:2.5);
  storyCamera.updateProjectionMatrix();
+ if(!mobile&&storyTextProjected){
+  sampleStoryPath(storyTextWorldPath,c,storyTextAnchor);
+  storyTextProjected.set(storyTextAnchor[0],storyTextAnchor[1],storyTextAnchor[2]);
+  storyCamera.updateMatrixWorld(true);
+  storyTextProjected.project(storyCamera);
+  const projectedX=(storyTextProjected.x*.5+.5)*storyStage.clientWidth;
+  const projectedY=(-storyTextProjected.y*.5+.5)*storyStage.clientHeight;
+  storyPanel.style.setProperty('--fw-text-x',projectedX.toFixed(2)+'px');
+  storyPanel.style.setProperty('--fw-text-y',projectedY.toFixed(2)+'px');
+  storyPanel.style.setProperty('--fw-text-width',(storyTextOffsets[Math.min(5,Math.floor(c*6))][0]>0?'40vw':'48vw'));
+ }
  portalRig.position.set(
   (mobile?0:1.62)+chapterDrift+chapterSign*chapterArc*.28*secondaryCamera-pointerX*.18,
   mobile?1.5+chapterArc*.08:pointerY*.16+Math.sin(cameraProgress*Math.PI*2)*.06+chapterSign*chapterArc*.16*secondaryCamera,
