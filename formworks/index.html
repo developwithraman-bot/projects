@@ -1902,15 +1902,15 @@ const storyProgress=$('story-progress'),portalProgressFill=$('portal-progress-fi
 const storyKicker=$('story-kicker'),storyTitle=$('story-title'),storyCopy=$('story-copy'),storyObjectLabel=document.querySelector('.story-object-label');
 const storyContent=[
   {kicker:'01 / THE SIGNAL',title:'Find the signal.',copy:'Strategy before surface. A sharper point of view for what you want to make.',object:'01 — FIND THE SIGNAL',tone:'dark',palette:'signal',motion:'left'},
-  {kicker:'02 / THE DIRECTION',title:'Give it a language.',copy:'A clear identity, shaped around what makes the idea distinct.',object:'02 — DEFINE THE DIRECTION',tone:'light',palette:'material',motion:'right'},
+  {kicker:'02 / THE DIRECTION',title:'Give it a language.',copy:'A clear identity, shaped around what makes the idea distinct.',object:'02 — DEFINE THE DIRECTION',tone:'dark',palette:'material',motion:'right'},
   {kicker:'03 / THE IDENTITY',title:'Make it unmistakable.',copy:'Art direction and digital expression with a character of their own.',object:'03 — MAKE IT DISTINCT',tone:'dark',palette:'design',motion:'up'},
-  {kicker:'04 / THE EXPERIENCE',title:'Make every interaction count.',copy:'Interfaces and motion that reveal, respond and reward attention.',object:'04 — DESIGN THE EXPERIENCE',tone:'light',palette:'engine',motion:'depth'},
+  {kicker:'04 / THE EXPERIENCE',title:'Make every interaction count.',copy:'Interfaces and motion that reveal, respond and reward attention.',object:'04 — DESIGN THE EXPERIENCE',tone:'dark',palette:'engine',motion:'depth'},
   {kicker:'05 / THE ENGINEERING',title:'Build beyond the surface.',copy:'Careful engineering beneath every expressive detail.',object:'05 — ENGINEER THE DETAIL',tone:'dark',palette:'experience',motion:'left'},
-  {kicker:'06 / THE NEXT',title:'Make what comes next.',copy:'A digital foundation designed to evolve with your ambition.',object:'06 — MOVE FORWARD',tone:'light',palette:'form',motion:'right'}
+  {kicker:'06 / THE NEXT',title:'Make what comes next.',copy:'A digital foundation designed to evolve with your ambition.',object:'06 — MOVE FORWARD',tone:'dark',palette:'form',motion:'right'}
 ];
 let storyTransitionTimeline=null;
 const storyChapters=[...document.querySelectorAll('.story-chapter')];
-const setStoryTitle=value=>{storyTitle.textContent=value;};
+const setStoryTitle=value=>{storyTitle.setAttribute('aria-label',value);const f=document.createDocumentFragment();Array.from(value).forEach((ch,i)=>{const g=document.createElement('span');g.className='story-title-char';g.textContent=ch;g.style.setProperty('--glyph-z',(8+Math.sin(i*.73)*7+Math.cos(i*.29)*3).toFixed(1)+'px');g.style.setProperty('--glyph-yaw',(Math.sin(i*.41)*1.6).toFixed(2)+'deg');f.appendChild(g);});storyTitle.replaceChildren(f);};
 let storyParticleField=null;
 const applyStoryChapter=(chapter,refreshParticles=true)=>{
  storyKicker.textContent=chapter.kicker;setStoryTitle(chapter.title);storyCopy.textContent=chapter.copy;
@@ -1967,7 +1967,7 @@ const initStory3D=()=>{
   storyCameraOffsetQuaternion=new T.Quaternion();
   storyTextProjected=new T.Vector3();
   storyRenderer=new T.WebGLRenderer({canvas:storyCanvas,alpha:true,antialias:false,powerPreference:'high-performance',stencil:false});
-  storyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1:1.2));storyRenderer.setSize(storyStage.clientWidth,storyStage.clientHeight,false);
+  storyRenderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?.72:1));storyRenderer.setSize(storyStage.clientWidth,storyStage.clientHeight,false);
   storyRenderer.outputEncoding=T.sRGBEncoding;storyRenderer.toneMapping=T.ACESFilmicToneMapping;storyRenderer.toneMappingExposure=1.18;
   storyScene=new T.Scene();storyScene.fog=new T.FogExp2(0x101923,.035);
   storyCamera=new T.PerspectiveCamera(37,storyStage.clientWidth/storyStage.clientHeight,.1,180);storyCamera.position.set(0,.1,13);
@@ -2043,6 +2043,9 @@ const renderStoryFrame=()=>{
  const scaleMarker=$('reference-scale-marker'),scaleReadout=$('reference-scale-readout');
  if(scaleMarker)scaleMarker.style.top=(c*100).toFixed(2)+'%';
  if(scaleReadout)scaleReadout.textContent=(c*5).toFixed(1).padStart(4,'0');
+ storyPanel.style.setProperty('--fw-title-depth',(42+Math.sin(c*Math.PI*6)*10+Math.abs(pointerX)*8).toFixed(1)+'px');
+ storyPanel.style.setProperty('--fw-title-pitch',(-pointerY*1.35).toFixed(2)+'deg');
+ storyPanel.style.setProperty('--fw-title-yaw',(pointerX*2.1).toFixed(2)+'deg');
  if(storyObjectLabel){
   storyObjectLabel.style.setProperty('--fw-label-x',(pointerX*(mobile?-3:-8)).toFixed(2)+'px');
   storyObjectLabel.style.setProperty('--fw-label-y',(pointerY*(mobile?-2:-5)).toFixed(2)+'px');
@@ -2158,7 +2161,7 @@ if(storyInView){renderStoryFrame();scheduleStoryFrame();}
 const gallery=$('gal'),track=$('track'),cards=[...track.children],galleryState={position:0};
 let galleryCardWidth=300,galleryGap=58,galleryStep=358,galleryTotal=0,galleryMomentum=0;
 let galleryDragging=false,galleryPointerId=null,galleryLastX=0,galleryLastTime=0,galleryMoved=false,gallerySuppressUntil=0,galleryDragVelocity=0;
-let galleryMeasureReady=false,lastGalleryActive=-1;
+let galleryMeasureReady=false,lastGalleryActive=-1,galleryInView=false;
 const galleryMod=(value,modulus)=>((value%modulus)+modulus)%modulus;
 const wrapGalleryOffset=(value,count)=>((value+count/2)%count+count)%count-count/2;
 const renderGallery=()=>{
@@ -2174,11 +2177,10 @@ const renderGallery=()=>{
   const roll=-Math.sign(offset)*Math.min(3.5,distance*.8);
   const scale=Math.max(mobile?.68:.7,1-Math.min(distance,4)*(mobile?.07:.065));
   const opacity=Math.max(.26,1-Math.min(distance,4)*(mobile?.15:.13));
-  const blur=Math.min(1.2,distance*.24);
   gsap.set(card,{
    xPercent:-50,yPercent:-50,x,y,z,rotationY:yaw,rotationZ:roll,
    rotationX:Math.min(2.4,distance*.5),scale,autoAlpha:opacity,
-   filter:'blur('+blur.toFixed(2)+'px)',zIndex:100-Math.round(distance*9),
+   filter:'none',zIndex:100-Math.round(distance*9),
    transformPerspective:mobile?1050:1480,force3D:true
   });
  });
@@ -2202,7 +2204,7 @@ const measureGallery=()=>{
  renderGallery();
 };
 const galleryTick=(time,delta)=>{
- if(document.hidden||!galleryTotal)return;
+ if(document.hidden||!galleryTotal||!galleryInView)return;
  const dt=Math.max(0,Math.min(40,delta||16))/1000;
  const cycleSpeed=still?.028:.115;
  galleryState.position=galleryMod(galleryState.position+cycleSpeed*dt+galleryMomentum*dt,galleryTotal);
@@ -2306,6 +2308,7 @@ projectDialog?.addEventListener('close',()=>{cleanupProjectExpand();projectDialo
 
 measureGallery();
 window.addEventListener('resize',measureGallery,{passive:true});
+if('IntersectionObserver'in window){const galleryObserver=new IntersectionObserver(entries=>{galleryInView=!!entries[0]?.isIntersecting;if(galleryInView)renderGallery();else galleryMomentum=0;},{rootMargin:'12% 0px'});galleryObserver.observe(gallery);}else galleryInView=true;
 if(window.gsap)gsap.ticker.add(galleryTick);
 else{
  let lastGalleryFrame=0;
