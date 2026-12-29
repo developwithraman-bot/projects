@@ -447,7 +447,7 @@ const slabs=WORK.map((item,i)=>{
   return{m,tex,face,edge};
 });
 const studyRaycaster=new T.Raycaster(),studyPointer=new T.Vector2();
-let studyDrag=false,studyDragX=0,studyDragOffset=0,studyDidDrag=false,studyHover=-1;
+let studyDrag=false,studyDragX=0,studyDragOffset=0,studyDragVelocity=0,studyDidDrag=false,studyHover=-1;
 const studyPick=e=>{
   if(!studies.visible)return -1;
   const r=R.domElement.getBoundingClientRect();
@@ -466,7 +466,7 @@ document.addEventListener('pointermove',e=>{
   if(studyDrag){
     const dx=e.clientX-studyDragX;
     if(Math.abs(dx)>2)studyDidDrag=true;
-    studyDragOffset+=dx/innerWidth*2.4;studyDragX=e.clientX;
+    studyDragVelocity=dx/innerWidth*2.4;studyDragOffset+=studyDragVelocity;studyDragX=e.clientX;
     return;
   }
   if(e.target.closest('button,a,input,textarea,summary,dialog'))return;
@@ -568,7 +568,7 @@ const frame=ms=>{raf=requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last
     s.m.position.copy(s.c).addScaledVector(s.n,open*(.5+(k%3)*.22)+s.push+(1-intro)*(1.5+(k%5)*.6))});
   core.scale.setScalar(.01+Math.min(1,open*2));
   lamp.position.set(cx*5,cy*4,3.5);halo.scale.setScalar(.4+open*3.2+Math.sin(t*1.8)*.15);halo.material.opacity=Math.min(.8,open);
-  studies.visible=st>.01;studies.rotation.y=p*1.8+t*.08+studyDragOffset;studies.scale.setScalar(.6+st*.4);
+  studies.visible=st>.01;if(!studyDrag){studyDragOffset+=studyDragVelocity;studyDragVelocity*=Math.pow(.92,dt*60);if(Math.abs(studyDragVelocity)<.00005)studyDragVelocity=0;}studies.rotation.y=p*1.8+t*.08+studyDragOffset;studies.scale.setScalar(.6+st*.4);
   const box=$('#studio').getBoundingClientRect(),run=-box.top,m=Math.max(0,Math.min(1,(run+h)/(2*h))),done_=box.bottom<h,sm=T.MathUtils.smoothstep;
   q+=(Math.max(0,Math.min(1,(run-h)/(box.height-3*h)))*3-q)*(calm?1:1-Math.exp(-dt*5));
   const t2=calm?(m<.5?0:1):sm(m,.04,.96),e=t2>0?1:0,z=-q*14,appear=e;
