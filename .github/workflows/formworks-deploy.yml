@@ -36,19 +36,33 @@ jobs:
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
 
-      - name: Extract the supplied website ZIP
+      - name: Extract and validate the supplied website ZIP
         run: |
           test -s ../formworks-dec-29-2026-7-15-57-pm.zip
           rm -rf .zip-source dist
           mkdir .zip-source
-          unzip -t ../formworks-dec-29-2026-7-15-57-pm.zip
-          unzip -o -q ../formworks-dec-29-2026-7-15-57-pm.zip -d .zip-source
-          echo 'Extracted root entries:'
-          find .zip-source -maxdepth 2 -type f -printf '%P %s bytes\\n' | head -30
-          test -s .zip-source/package.json || (echo 'package.json missing'; exit 1)
-          test -s .zip-source/bun.lock || (echo 'bun.lock missing'; exit 1)
-          test -s .zip-source/src/App.tsx || (echo 'src/App.tsx missing'; exit 1)
-          test -s .zip-source/index.html || (echo 'index.html missing'; exit 1)
+          python3 <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, BadZipFile
+
+          archive = Path("../formworks-dec-29-2026-7-15-57-pm.zip")
+          target = Path(".zip-source")
+          try:
+              with ZipFile(archive) as package:
+                  bad_member = package.testzip()
+                  if bad_member:
+                      raise SystemExit(f"ZIP CRC verification failed: {bad_member}")
+                  names = set(package.namelist())
+                  package.extractall(target)
+          except BadZipFile as error:
+              raise SystemExit(f"Invalid website ZIP: {error}")
+
+          required = ("package.json", "bun.lock", "src/App.tsx", "src/lib/monolithEngine.ts", "index.html")
+          missing = [name for name in required if name not in names or not (target / name).is_file() or (target / name).stat().st_size == 0]
+          if missing:
+              raise SystemExit("ZIP is missing required source files: " + ", ".join(missing))
+          print(f"ZIP verified and extracted: {len(names)} entries; all {len(required)} required files present.")
+          PY
 
       - name: Install locked dependencies and build the ZIP project
         run: |
