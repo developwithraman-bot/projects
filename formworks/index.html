@@ -1868,7 +1868,7 @@ const renderGallery=()=>{
 const measureGallery=()=>{
  const width=gallery.clientWidth,phase=galleryTotal?galleryMod(galleryState.position,galleryTotal)/galleryTotal:0;
  const mobile=innerWidth<760;
- galleryGap=mobile?34:58;
+ galleryGap=mobile?6:32;
  galleryCardWidth=mobile?Math.min(246,Math.max(218,width*.67)):Math.min(314,Math.max(260,width*.235));
  galleryStep=galleryCardWidth+galleryGap;
  galleryTotal=cards.length;
