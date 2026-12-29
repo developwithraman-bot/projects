@@ -285,7 +285,7 @@ footer .link{border:0;background:none;padding:0;text-decoration:underline;backdr
 form button:disabled{opacity:.6;cursor:default}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important}}
 @media(max-width:760px){body.intro #sound{display:none}}
-.no3d #intro,.no3d #track,.no3d #cue,.no3d #where{display:none}
+.no3d #where{display:none}
 .no3d header{opacity:1;visibility:visible}
 .no3d .scene.scene.scene.scene{position:static;visibility:visible;opacity:1!important;transform:none!important;max-width:40rem;margin:0 auto;padding:16vh 6vw 0;text-align:center}
 .no3d #shop #studio{height:auto;margin-top:12vh}
@@ -623,7 +623,26 @@ const drawIntro=()=>{const z=zp,W=innerWidth,H=innerHeight,e=z*z*(3-2*z),k=1.35*
   introEl.classList.toggle('zoom',z>.001);introEl.classList.toggle('done',z>=.999);document.body.classList.toggle('intro',z<.999)};
 const setIntroTarget=()=>{const y=Math.max(0,scrollY);zpTarget=Math.max(0,Math.min(1,y/introLen()));document.body.classList.toggle('journey-started',y>12)};
 setIntroTarget();drawIntro();introEl.classList.add('live');addEventListener('scroll',setIntroTarget,{passive:true});addEventListener('resize',()=>{setIntroTarget();drawIntro()});introEl.onclick=()=>scrollTo({top:introLen(),behavior:calm?'auto':'smooth'});
-let R;try{R=new T.WebGLRenderer({antialias:true})}catch(e){document.body.classList.add('no3d');document.body.classList.remove('intro');$$('.scene,.stage').forEach(s=>s.classList.add('on'));return}
+let R;try{R=new T.WebGLRenderer({antialias:true})}catch(e){
+  document.body.classList.add('no3d');
+  $('.scene,.stage').forEach(s=>s.classList.add('on'));
+  let fallbackRaf=0,lastFallback=performance.now();
+  const fallbackFrame=now=>{
+    const dt=Math.min(.05,(now-lastFallback)/1000);lastFallback=now;
+    zp+=(zpTarget-zp)*(calm?1:1-Math.exp(-dt*4.2));
+    drawIntro();
+    if(Math.abs(zpTarget-zp)>.001)fallbackRaf=requestAnimationFrame(fallbackFrame);
+    else fallbackRaf=0;
+  };
+  const startFallback=()=>{
+    if(fallbackRaf)return;
+    lastFallback=performance.now();
+    fallbackRaf=requestAnimationFrame(fallbackFrame);
+  };
+  startFallback();
+  addEventListener('scroll',startFallback,{passive:true});
+  return
+}
 R.domElement.addEventListener('webglcontextlost',e=>e.preventDefault());R.domElement.addEventListener('webglcontextrestored',()=>location.reload());
 R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.setClearColor(0x050505);document.body.prepend(R.domElement);
 /*MATERIAL-START*/
