@@ -142,6 +142,8 @@ jobs:
               await page.waitForTimeout(3500);
               const home = await page.evaluate(() => ({
                 title: document.title,
+                logoFilterPresent: !!document.querySelector('#root filter#liquid feTurbulence'),
+                logoDisplacementPresent: !!document.querySelector('#root filter#liquid feDisplacementMap'),
                 rootTextLength: document.querySelector('#root')?.innerText?.trim().length || 0,
                 canvasCount: document.querySelectorAll('#root canvas').length,
                 sceneCount: document.querySelectorAll('.scene-layer').length,
@@ -155,7 +157,43 @@ jobs:
               assert(home.rootTextLength > 200, name + ': React root is empty or incomplete');
               assert(home.plans && home.faq, name + ': editorial content missing');
               assert(home.documentWidth <= home.viewportWidth + 1, name + ': horizontal overflow detected');
+              assert(home.logoFilterPresent && home.logoDisplacementPresent, name + ': original liquid SVG logo filter is missing');
               await page.screenshot({ path: 'qa-output/' + name + '-home.png', fullPage: false });
+
+              await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 0.72, behavior: 'instant' }));
+              await page.waitForTimeout(350);
+              const logoPulse = await page.evaluate(() => Number(document.querySelector('#root filter#liquid feDisplacementMap')?.getAttribute('scale') || 0));
+              assert(logoPulse > 8, name + ': liquid logo displacement is not animating during intro');
+              home.logoDisplacementAtIntro = logoPulse;
+
+              // Sample actual display-synchronised frame intervals while the
+              // WebGL monolith is active, not while the editorial page is static.
+              await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 4.5, behavior: 'instant' }));
+              await page.waitForTimeout(900);
+              const fps = await page.evaluate(async () => {
+                const intervals = [];
+                let previous;
+                await new Promise((resolve) => {
+                  const sample = (time) => {
+                    if (previous !== undefined) intervals.push(time - previous);
+                    previous = time;
+                    if (intervals.length < 90) requestAnimationFrame(sample);
+                    else resolve();
+                  };
+                  requestAnimationFrame(sample);
+                });
+                const sorted = [...intervals].sort((a, b) => a - b);
+                const averageMs = intervals.reduce((sum, value) => sum + value, 0) / Math.max(1, intervals.length);
+                const p95 = sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.95))] || 0;
+                return {
+                  averageFps: Number((1000 / averageMs).toFixed(1)),
+                  averageFrameMs: Number(averageMs.toFixed(2)),
+                  p95FrameMs: Number(p95.toFixed(2)),
+                  frames: intervals.length,
+                };
+              });
+              home.fps = fps;
+              assert(fps.averageFps >= 45, name + ': active 3D frame rate fell below the 45 FPS regression floor (' + fps.averageFps + ' FPS)');
 
               await page.locator('#plansec').scrollIntoViewIfNeeded();
               await page.waitForTimeout(1800);
