@@ -44,29 +44,26 @@ jobs:
               print(f"Verified {len(names)} archive entries; extracted original project unchanged.")
           PY
 
-      - name: Diagnose monolith lighting and Field Study 02 gallery assets
+      - name: Diagnose source lighting controls and study image mapping
         working-directory: formworks-build
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          for name in ["src/lib/monolithEngine.ts", "src/App.tsx"]:
-              p = Path(name)
-              lines = p.read_text(encoding="utf-8").splitlines()
-              print(f"\\n===== {name} ({len(lines)} lines) =====")
-              if name.endswith("monolithEngine.ts"):
+          for name in ["src/data/projects.ts", "src/lib/monolithEngine.ts"]:
+              p=Path(name); lines=p.read_text(encoding="utf-8").splitlines()
+              print(f"===== {name} =====")
+              if name.endswith("projects.ts"):
                   for i,line in enumerate(lines,1): print(f"{i}: {line}")
               else:
-                  keys = ("Field Study 02", "field-study-02", "fieldStudy02", "gallery", "carousel", "monolith", "uLightMode", "setTheme")
-                  indices = [i for i,line in enumerate(lines) if any(k.lower() in line.lower() for k in keys)]
-                  chosen=set()
-                  for i in indices: chosen.update(range(max(0,i-8),min(len(lines),i+12)))
-                  for i in sorted(chosen): print(f"{i+1}: {lines[i]}")
-          print("\\n===== public/src asset candidates =====")
+                  spans=[(500,620),(900,1040),(1720,1888),(2275,2365)]
+                  for lo,hi in spans:
+                      print(f"--- lines {lo}-{hi} ---")
+                      for i in range(lo-1,min(hi,len(lines))): print(f"{i+1}: {lines[i]}")
+          print("===== project image files =====")
           for root in [Path("public"),Path("src")]:
-              if root.exists():
-                  for p in root.rglob("*"):
-                      if p.is_file() and any(k in p.name.lower() for k in ("field","study","02")):
-                          print(f"{p} {p.stat().st_size} bytes")
+              for p in root.rglob("*"):
+                  if p.is_file() and p.suffix.lower() in {".png",".jpg",".jpeg",".webp",".avif"}:
+                      print(f"{p} {p.stat().st_size}")
           PY
 
       - name: Unify the top-bar project CTA with the primary portal button
