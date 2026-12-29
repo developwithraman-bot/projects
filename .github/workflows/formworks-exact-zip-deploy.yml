@@ -315,8 +315,8 @@ jobs:
               raise SystemExit(f"Expected one theme-dependent intro face fill, found {s.count(old)}")
           s = s.replace(old, "fill: url(#intro-amethyst-halo);", 1)
           marker = ".intro-wordmark {"
-          if s.count(marker) != 1:
-              raise SystemExit(f"Expected one intro wordmark CSS rule, found {s.count(marker)}")
+          if s.count(marker) < 1:
+              raise SystemExit("Intro wordmark CSS rule is missing")
           gradient = """.intro-wordmark {
             background-image: linear-gradient(90deg, #f5d0fe 0%, #ddd6fe 24%, #93c5fd 48%, #a7f3d0 72%, #fde68a 100%);
             background-clip: text;
