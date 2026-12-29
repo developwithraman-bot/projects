@@ -21,26 +21,19 @@ jobs:
           python3 - <<'PY' | tee /tmp/formworks-inspection.log
           from pathlib import Path
           from zipfile import ZipFile
-          import re
           with ZipFile("formworks-dec-29-2026-10-12-10-pm.zip") as z:
               assert z.testzip() is None
               z.extractall("inspect-source")
           root=Path("inspect-source")
-          def show(path,ranges):
-              p=root/path
-              if not p.exists(): return
-              lines=p.read_text(encoding="utf-8").splitlines()
-              print("\\n===== "+path+" =====")
-              for lo,hi in ranges:
-                  print(f"--- {lo}-{hi} ---")
-                  for i in range(lo-1,min(hi,len(lines))):
-                      line=lines[i]
-                      if len(line)>1200: line=line[:1200]+" ...[truncated]"
-                      print(f"{i+1}: {line}")
-          show("src/index.css",[(420,900),(900,1400)])
-          show("src/components/EditorialSections.tsx",[(1,240)])
-          show("src/components/StudioFooter.tsx",[(1,270)])
-          show("src/lib/monolithEngine.ts",[(1818,1975),(2220,2365)])
+          p=root/"src/lib/monolithEngine.ts"
+          lines=p.read_text(encoding="utf-8").splitlines()
+          print("===== monolithEngine.ts transition and renderer setup =====")
+          for lo,hi in [(220,250),(1240,1315),(1600,1640),(1935,1968),(2218,2248)]:
+              print(f"--- {lo}-{hi} ---")
+              for i in range(lo-1,min(hi,len(lines))):
+                  line=lines[i]
+                  if len(line)>1200: line=line[:1200]+" ...[truncated]"
+                  print(f"{i+1}: {line}")
           PY
 
 
