@@ -60,13 +60,13 @@ jobs:
               "X": "https://x.com/raman470",
               "WhatsApp": "https://wa.me/917595974769",
           }
-          anchor_re = re.compile(r'(<a\\b[^>]*\\baria-label=["\\'](?P<label>GitHub|Instagram|LinkedIn|X|WhatsApp)["\\'][^>]*>)([\\s\\S]*?)(</a>)')
+          anchor_re = re.compile(r"""(<a\b[^>]*\baria-label=["'](?P<label>GitHub|Instagram|LinkedIn|X|WhatsApp)["'][^>]*>)([\s\S]*?)(</a>)""")
           found = {name: [] for name in urls}
           for match in anchor_re.finditer(source):
               found[match.group("label")].append(match)
 
           def set_attr(tag, name, value):
-              pattern = re.compile(r'\\b' + re.escape(name) + r'=["\\'][^"\\']*["\\']')
+              pattern = re.compile(r"""\b""" + re.escape(name) + r"""=["'][^"']*["']""")
               replacement = f'{name}="{value}"'
               if pattern.search(tag):
                   return pattern.sub(replacement, tag, count=1)
@@ -78,17 +78,15 @@ jobs:
               if not found[name]:
                   raise SystemExit(f"Could not locate the existing {name} social anchor in src/App.tsx")
 
-          # Keep exactly one anchor per portfolio profile, updating its destination.
           replacements = []
           for name in ("GitHub", "Instagram", "LinkedIn", "X"):
               for index, match in enumerate(found[name]):
                   if index:
                       replacements.append((match.start(), match.end(), ""))
-                      continue
-                  opening = set_attr(match.group(1), "href", urls[name])
-                  replacements.append((match.start(), match.end(), opening + match.group(3) + match.group(4)))
+                  else:
+                      opening = set_attr(match.group(1), "href", urls[name])
+                      replacements.append((match.start(), match.end(), opening + match.group(3) + match.group(4)))
 
-          # Add a WhatsApp icon beside X, or update the existing WhatsApp anchor.
           if found["WhatsApp"]:
               for index, match in enumerate(found["WhatsApp"]):
                   if index:
@@ -102,25 +100,22 @@ jobs:
               opening = set_attr(opening, "aria-label", "WhatsApp")
               opening = set_attr(opening, "target", "_blank")
               opening = set_attr(opening, "rel", "noopener noreferrer")
-              body = x.group(3)
-              svg_open = re.search(r'<svg\\b[^>]*>', body)
+              svg_open = re.search(r'<svg\b[^>]*>', x.group(3))
               if not svg_open:
                   raise SystemExit("Could not find the existing social SVG icon wrapper to match WhatsApp styling")
               icon = (svg_open.group(0)
                       + '<path d="M20.5 3.5A11.7 11.7 0 0 0 3.6 20.4L2 22l1.7-.4A11.7 11.7 0 1 0 20.5 3.5Z"/><path d="M8.5 8.5c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .7.5.8 1.2 1.5 2 2 .3.2.5.2.7 0l.6-.5c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .5-.5.7-.5.2-1.4.4-2.8-.2-1.5-.7-2.7-1.9-3.4-3.4-.6-1.4-.4-2.3-.2-2.8Z"/></svg>')
-              whatsapp = opening + icon + "</a>"
-              replacements.append((x.end(), x.end(), whatsapp))
+              replacements.append((x.end(), x.end(), opening + icon + "</a>"))
 
           for start, end, replacement in sorted(replacements, key=lambda item: item[0], reverse=True):
               source = source[:start] + replacement + source[end:]
           p.write_text(source, encoding="utf-8")
 
-          # Guard against accidental duplicate profile links or a missing WhatsApp contact.
           for name, url in urls.items():
               count = source.count(url)
               if count != 1:
                   raise SystemExit(f"Expected exactly one {name} URL after patch; found {count}")
-          print("Updated the four portfolio profiles, kept GitHub exactly once, and added WhatsApp: +91 7595974769.")
+          print("Updated GitHub, Instagram, LinkedIn and X to the portfolio profiles; kept GitHub once and added WhatsApp +91 7595974769.")
           PY
 
       - name: Unify the top-bar project CTA with the primary portal button
