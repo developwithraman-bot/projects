@@ -1039,6 +1039,89 @@ footer a{color:rgba(242,241,238,.65)}
 }
 @media(prefers-reduced-motion:reduce){.story-transition-wipe{display:none!important}.portal-progress-value{transition:none!important}}
 
+
+/* FORMworks scroll + typography correction */
+#work{
+ position:relative!important;
+ height:auto!important;
+ min-height:0!important;
+ padding:clamp(112px,13vh,156px) 0 clamp(64px,8vh,96px)!important;
+ overflow:visible!important;
+}
+#gal{
+ position:relative!important;
+ top:auto!important;
+ height:clamp(440px,54vw,660px)!important;
+ min-height:440px!important;
+ overflow:hidden!important;
+}
+#track{position:absolute!important;inset:0!important}
+@media(max-width:760px){
+ #work{height:auto!important;min-height:0!important;padding:112px 0 58px!important}
+ #gal{position:relative!important;top:auto!important;height:500px!important;min-height:500px!important}
+}
+/* Keep the hero copy crisp, stable and readable at every chapter. */
+.story-panel{
+ max-height:none!important;
+ transform:translateY(-50%)!important;
+ perspective:none!important;
+ will-change:auto!important;
+}
+.story-panel h1{
+ max-width:11ch!important;
+ width:auto!important;
+ font-family:"Space Grotesk","Manrope",sans-serif!important;
+ font-size:clamp(3rem,6.1vw,6.1rem)!important;
+ font-weight:500!important;
+ line-height:.98!important;
+ letter-spacing:-.055em!important;
+ text-transform:none!important;
+ text-wrap:pretty!important;
+ overflow-wrap:normal!important;
+ word-break:normal!important;
+ transform:none!important;
+ filter:none!important;
+ will-change:auto!important;
+}
+.story-panel .story-kicker,.story-panel p{
+ transform:none!important;
+ filter:none!important;
+ will-change:auto!important;
+}
+.story-panel p{
+ max-width:31ch!important;
+ margin-top:15px!important;
+ font-size:clamp(13px,1.05vw,15px)!important;
+ line-height:1.55!important;
+}
+.story-char{
+ display:inline!important;
+ opacity:1!important;
+ filter:none!important;
+ transform:none!important;
+ transition:none!important;
+}
+@media(max-width:1000px) and (min-width:761px){
+ .story-panel{left:5vw!important;width:46vw!important}
+ .story-panel h1{font-size:clamp(2.8rem,5.2vw,4.6rem)!important}
+}
+@media(max-width:760px){
+ .story-panel,.story-stage[data-motion] .story-panel{
+  left:24px!important;right:24px!important;top:auto!important;
+  bottom:calc(8vh + env(safe-area-inset-bottom,0px))!important;
+  width:auto!important;max-width:none!important;max-height:none!important;
+  transform:none!important;text-align:left!important;
+ }
+ .story-panel h1,.story-stage[data-motion] .story-panel h1{
+  max-width:12ch!important;font-size:clamp(2.45rem,10.8vw,3.7rem)!important;
+  line-height:.99!important;letter-spacing:-.055em!important;
+ }
+ .story-panel p,.story-stage[data-motion] .story-panel p{
+  max-width:32ch!important;margin-top:12px!important;font-size:13px!important;line-height:1.5!important;
+ }
+ .story-panel .story-kicker{margin-bottom:10px!important}
+}
+
 </style>
 <style id="formworks-final-nav-logo">
 #site-nav .brand-lockup{gap:12px;min-width:0;flex-shrink:0}
@@ -1579,7 +1662,7 @@ button,a{transition-timing-function:cubic-bezier(.2,.7,.2,1)}
 <section id="work">
  <div class="work-head">
   <div><span class="work-kicker">02 / THE SELECTED STUDIES</span><h2>Selected work<span class="work-period">.</span></h2></div>
-  <p class="m">Nine live projects. One continuous orbit.<br><span>3D coverflow · Drag to explore</span></p>
+  <p class="m">Eight selected projects.<br><span>Drag to explore</span></p>
  </div>
  <div id="gal" tabindex="0" role="region" aria-label="Endless carousel of live website screenshots">
   <div class="gallery-energy" aria-hidden="true"></div>
