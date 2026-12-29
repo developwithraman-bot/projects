@@ -44,28 +44,6 @@ jobs:
               print(f"Verified {len(names)} archive entries; extracted original project unchanged.")
           PY
 
-      - name: Inspect portal transition and light-mode blur sources
-        working-directory: formworks-build
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          terms = ("step(", "smoothstep(", "backdrop-filter", "backdropFilter", "blur(", "mix-blend", "opacity", "dark:", "light", "portal", "transition")
-          seen = set()
-          for root in (Path("src"),):
-              for p in root.rglob("*"):
-                  if not p.is_file() or p.suffix.lower() not in {".ts",".tsx",".js",".jsx",".css",".scss",".html"} or p in seen:
-                      continue
-                  seen.add(p)
-                  try: lines = p.read_text(encoding="utf-8").splitlines()
-                  except Exception: continue
-                  hits = [i for i,line in enumerate(lines) if any(t.lower() in line.lower() for t in terms)]
-                  if hits:
-                      print(f"\n===== {p} ({len(hits)} matching lines) =====")
-                      selected = set()
-                      for i in hits: selected.update(range(max(0,i-2), min(len(lines),i+3)))
-                      for i in sorted(selected): print(f"{i+1}: {lines[i]}")
-          PY
-
       - name: Unify the top-bar project CTA with the primary portal button
         working-directory: formworks-build
         run: |
@@ -156,6 +134,43 @@ jobs:
               s = s.replace(old, new, 1)
           engine.write_text(s, encoding="utf-8")
           print("Applied only the enquiry-dialog cursor fallback and eased portal boundary transitions.")
+          PY
+
+      - name: Stabilize portal post-processing and refine light glass blur
+        working-directory: formworks-build
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          engine = Path("src/lib/monolithEngine.ts")
+          s = engine.read_text(encoding="utf-8")
+          replacements = [
+              ("const needsPost = midTransition || exitFade > 0.002 || postV > 0.06;",
+               "const needsPost = midTransition || exitFade > 0.002 || postV > 0.002;"),
+              ("col *= 1.0 - (uLightMode > 0.5 ? 0.05 : 0.24) * dot(c, c);",
+               "col *= 1.0 - (uLightMode > 0.5 ? 0.05 : 0.24) * dot(c, c) * smoothstep(0.015, 0.18, v);"),
+          ]
+          for old, new in replacements:
+              count = s.count(old)
+              if count != 1:
+                  raise SystemExit(f"Expected one post-processing match for {old!r}, found {count}")
+              s = s.replace(old, new, 1)
+          engine.write_text(s, encoding="utf-8")
+
+          app = Path("src/App.tsx")
+          s = app.read_text(encoding="utf-8")
+          replacements = [
+              ("bg-[#faf8f4]/90 dark:bg-[#0c0c0c]/92 backdrop-blur-md",
+               "bg-[#faf8f4]/72 dark:bg-[#0c0c0c]/92 backdrop-blur-xl backdrop-saturate-150"),
+              ("bg-[#faf8f4]/92 dark:bg-[#0c0c0c]/92 backdrop-blur-md",
+               "bg-[#faf8f4]/74 dark:bg-[#0c0c0c]/92 backdrop-blur-xl backdrop-saturate-150"),
+          ]
+          for old, new in replacements:
+              count = s.count(old)
+              if count != 1:
+                  raise SystemExit(f"Expected one light-mode glass surface for {old!r}, found {count}")
+              s = s.replace(old, new, 1)
+          app.write_text(s, encoding="utf-8")
+          print("Smoothed portal post-processing activation and replaced opaque light surfaces with warm translucent glass.")
           PY
 
       - name: Install dependencies and build original React project
