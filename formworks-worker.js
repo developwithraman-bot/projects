@@ -1,5 +1,5 @@
 const RATE = new Map();
-// Formworks enquiry endpoint remains unchanged; portal audio inspection only.
+// Formworks enquiry endpoint remains unchanged; mobile audio inspection only.
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status,
   headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
