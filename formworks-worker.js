@@ -54,41 +54,6 @@ export default {
       }
     }
 
-    const assetResponse = await env.ASSETS.fetch(request);
-    const contentType = assetResponse.headers.get("Content-Type") || "";
-    if (request.method === "GET" && contentType.includes("text/html")) {
-      let html = await assetResponse.text();
-      const unifyButtons = `<script id="formworks-unified-cta">
-(() => {
-  const clean = el => (el.innerText || el.textContent || '').replace(/\\s+/g, ' ').trim().toLowerCase();
-  const candidates = () => [...document.querySelectorAll('button, a, [role="button"]')].filter(el => /open portal|start my project|start the project|start a project/i.test(clean(el)));
-  const sync = () => {
-    const items = candidates();
-    const reference = items.find(el => clean(el).includes('open portal')) || items.find(el => clean(el).includes('start my project'));
-    if (!reference) return;
-    for (const el of items) {
-      if (el === reference) continue;
-      el.className = reference.className;
-      const style = reference.getAttribute('style') || '';
-      if (style) el.setAttribute('style', style);
-      else el.removeAttribute('style');
-    }
-  };
-  const start = () => {
-    sync();
-    new MutationObserver(sync).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
-  };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
-  else start();
-})();
-</script>`;
-      if (!html.includes("formworks-unified-cta")) html = html.replace("</body>", unifyButtons + "\\n</body>");
-      const headers = new Headers(assetResponse.headers);
-      headers.delete("Content-Length");
-      headers.delete("Content-Encoding");
-      headers.delete("ETag");
-      return new Response(html, { status: assetResponse.status, statusText: assetResponse.statusText, headers });
-    }
-    return assetResponse;
+    return env.ASSETS.fetch(request);
   }
 };
