@@ -382,71 +382,54 @@ dialog[data-lenis-prevent]{width:min(44rem,calc(100vw - 2rem));max-height:min(88
 @media(prefers-reduced-motion:reduce){.form-progress i b{transition:none}}
 </style>
 <noscript><style>#intro,#track,#cue{display:none}body.intro header{opacity:1;visibility:visible}.scene.scene.scene,.stage.stage.stage{position:static;visibility:visible;opacity:1;transform:none;margin:8vh auto;text-align:center}.stick{position:static;height:auto}#shop #studio{height:auto}
-/* Compact editorial rows replace static card grids. */
-.workflow-grid,.standards-grid{display:none!important}
-.workflow-list,.standards-list{list-style:none;padding:0;margin:2.2rem 0 0;border-top:1px solid var(--line);background:none;border-inline:0}
-.workflow-list li{display:grid;grid-template-columns:minmax(8rem,.7fr) minmax(0,1.6fr) minmax(10rem,.75fr);align-items:center;gap:1.5rem;padding:1.15rem 0;border-bottom:1px solid var(--line)}
-.workflow-list li>span,.workflow-list small,.standards-list>li>span{font-size:.65rem;letter-spacing:.14em;color:#969696;text-transform:uppercase}
-.workflow-list h3,.standards-list h3{font:500 clamp(1.1rem,1.8vw,1.45rem)/1.2 Archivo,sans-serif;margin:0 0 .3rem}
-.workflow-list p,.standards-list p{font-size:.84rem;line-height:1.55;color:#aaa;margin:0;max-width:44rem}
-.workflow-list small{text-align:right;line-height:1.5}
-.standards-list li{display:grid;grid-template-columns:4rem minmax(0,1fr);gap:1rem;align-items:start;padding:1.15rem 0;border-bottom:1px solid var(--line)}
-.team{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,5vw,5rem);margin-top:2.2rem}
-.team article{padding:0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;backdrop-filter:none;padding-top:1.4rem}
-.team .person-mark{border:1px solid #ffffff35;border-radius:50%;background:none}
-.tiles article{padding:1.15rem 0;transition:none}
-.tiles article:hover{padding-inline:0}
-.tiles .tile-arrow{display:none}
-.tiles article>div{display:contents}
-.site-footer{display:block!important;justify-items:stretch!important;text-align:left!important;gap:0!important;position:relative;width:calc(100% + 12vw);margin:clamp(3rem,6vw,6rem) -6vw 0;padding:clamp(3.4rem,7vw,7rem) clamp(1.3rem,6vw,6rem) max(1.5rem,env(safe-area-inset-bottom,0px));background:#050505;color:#f3f1ec;border-top:1px solid #ffffff29}
-.footer-inner{width:min(100%,92rem);margin:0 auto}
-.footer-lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(16rem,.7fr);align-items:end;gap:3rem;padding-bottom:clamp(3rem,7vw,6.5rem)}
-.footer-eyebrow,.footer-label{display:block;color:#969696;font:500 .64rem/1.4 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase}
-.footer-wordmark{display:inline-flex;align-items:flex-start;gap:.3rem;margin-top:1rem;color:#f3f1ec;text-decoration:none;font:600 clamp(3.25rem,11vw,9.5rem)/.8 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.075em}
-.footer-wordmark span{font:400 .7rem Inter,sans-serif;letter-spacing:0;margin-top:.15rem}
-.footer-action p{color:#aaa;margin:0 0 1.2rem;font-size:.9rem}
-.footer-cta{display:inline-flex;align-items:center;gap:1.4rem;padding:.85rem 1.25rem;border:1px solid #f3f1ec;border-radius:999px;background:#f3f1ec;color:#050505;font:600 .82rem Inter,sans-serif;text-decoration:none}
-.footer-grid{display:grid;grid-template-columns:.8fr 1.6fr .8fr;gap:2.2rem;padding:2rem 0 2.5rem;border-top:1px solid #ffffff29;border-bottom:1px solid #ffffff29}
-.footer-col{display:flex;flex-direction:column;align-items:flex-start;gap:.7rem;min-width:0}
-.footer-label{margin-bottom:.5rem}
-.footer-col>a,.footer-social-links>a,.footer-social-links button{display:inline-flex;align-items:center;gap:.4rem;border:0;padding:0;background:none;color:#c9c9c9;font:400 .84rem Inter,sans-serif;text-align:left;text-decoration:none;cursor:pointer;transition:color .2s}
-.footer-col>a:hover,.footer-social-links>a:hover,.footer-social-links button:hover{color:#fff}
-.footer-social-links{display:flex;flex-wrap:wrap;gap:.65rem 1.25rem}
-.footer-social-links span{color:#888;font-size:.72rem}
-.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.2rem;color:#858585;font:500 .63rem Inter,sans-serif;letter-spacing:.13em}
-.footer-bottom button{border:0;border-radius:0;padding:0;background:none;color:#aaa;font:inherit;letter-spacing:inherit}
-.footer-bottom button:hover{color:#fff}
-@media(max-width:760px){
- .workflow-list li{grid-template-columns:1fr;gap:.45rem;padding:1rem 0}
- .workflow-list small{text-align:left;padding-left:0}
- .standards-list li{grid-template-columns:2.3rem 1fr}
- .team{grid-template-columns:1fr;gap:1.5rem}
- .footer-lead{grid-template-columns:1fr;gap:2.3rem}
- .footer-wordmark{font-size:clamp(3.3rem,16vw,7rem)}
- .footer-grid{grid-template-columns:1fr 1fr;gap:2rem 1.25rem}
- .footer-col:nth-child(2){grid-column:1/-1;grid-row:2}
- .footer-col:nth-child(3){grid-column:2;grid-row:1}
+/* Original Formworks footer: full bleed, icon-only social destinations. */
+.legal-section{padding-top:clamp(4rem,8vw,7rem);padding-bottom:clamp(4rem,8vw,7rem);border-top:1px solid #ffffff1c}
+.legal-accordions{margin-top:2.4rem;border-top:1px solid #ffffff30}
+.legal-accordion{border:0!important;border-bottom:1px solid #ffffff30!important;padding:0!important;margin:0!important;background:transparent!important}
+.legal-accordion>summary{display:flex;align-items:center;justify-content:flex-start;gap:clamp(1rem,4vw,3rem);padding:1.35rem 0!important;list-style:none;font:500 clamp(1.1rem,2.4vw,1.65rem)/1.25 Archivo,sans-serif;cursor:pointer}
+.legal-accordion>summary::-webkit-details-marker{display:none}
+.legal-accordion>summary>span{flex:0 0 9rem;color:#999;font:500 .64rem/1.3 Inter,sans-serif;letter-spacing:.14em}
+.legal-accordion>summary::after{content:"+";margin-left:auto;font:300 1.6rem/1 Inter,sans-serif;color:#aaa}
+.legal-accordion[open]>summary::after{content:"−"}
+.legal-copy{max-width:68rem;padding:0 0 2.4rem 0;color:#bdbbb6;font:400 .9rem/1.75 Inter,sans-serif}
+.legal-copy .updated{margin:0 0 1.6rem;padding-bottom:.8rem;border-bottom:1px solid #ffffff24;color:#929292;font-size:.72rem}
+.legal-copy h2{margin:2rem 0 .55rem;padding-top:.6rem;border-top:1px solid #ffffff1c;font:600 1rem/1.4 Archivo,sans-serif;letter-spacing:0;text-align:left}
+.legal-copy p,.legal-copy li{max-width:72ch;color:#bdbbb6;font:400 .86rem/1.75 Inter,sans-serif;text-align:left}
+.legal-copy p{margin:.55rem 0 .9rem}
+.legal-copy ul{padding-left:1.15rem;margin:.65rem 0 1rem}
+.legal-copy li{padding:.16rem 0}
+.legal-copy .note{margin:1.5rem 0;padding:.75rem 1rem;border-left:1px solid #f3f1ec;border-radius:0;background:#ffffff08;color:#c4c4c4;font-size:.82rem}
+.legal-copy a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.formworks-footer{position:relative;width:calc(100% + 12vw);margin:clamp(4rem,8vw,7rem) -6vw 0;padding:clamp(2.4rem,5vw,4.5rem) 6vw 1.5rem;background:#050505;color:#f4f2ed;border-top:1px solid #ffffff29}
+.formworks-footer .footer-inner{max-width:90rem;margin:0 auto}
+.formworks-footer .footer-top{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;padding-bottom:2.5rem}
+.formworks-footer .footer-brand{display:flex;flex-direction:column;align-items:flex-start;gap:.85rem}
+.formworks-footer .footer-wordmark{color:#f4f2ed;text-decoration:none;font:600 clamp(2.7rem,7vw,5.7rem)/.9 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.065em}
+.formworks-footer .footer-brand>span,.formworks-footer .footer-label{color:#969696;font:500 .62rem/1.4 Inter,sans-serif;letter-spacing:.15em}
+.formworks-footer .footer-social-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:.9rem}
+.social-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.footer-socials{display:flex;align-items:center;gap:.65rem}
+.footer-social{width:2.65rem;height:2.65rem;display:grid;place-items:center;border-radius:50%;color:#fff;text-decoration:none;transition:transform .2s,filter .2s}
+.footer-social svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.footer-social:hover{transform:translateY(-3px);filter:brightness(1.12)}
+.footer-social.github{background:#24292f}
+.footer-social.instagram{background:linear-gradient(135deg,#feda75 0%,#fa7e1e 34%,#d62976 67%,#4f5bd5 100%)}
+.footer-social.linkedin{background:#0a66c2}
+.footer-social.x-twitter{background:#111;border:1px solid #ffffff45}
+.formworks-footer .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.15rem;border-top:1px solid #ffffff24;color:#858585;font:500 .62rem/1.5 Inter,sans-serif;letter-spacing:.1em}
+.formworks-footer .footer-bottom nav{display:flex;gap:1rem;flex-wrap:wrap}
+.formworks-footer .footer-bottom a{color:#bdbbb6;text-decoration:none;letter-spacing:0;font:400 .76rem Inter,sans-serif}
+.formworks-footer .footer-bottom a:hover{color:#fff}
+.formworks-footer .footer-bottom button{border:0;padding:0;background:none;color:#aaa;font:500 .65rem Inter,sans-serif;letter-spacing:inherit}
+.formworks-footer .footer-bottom button:hover{color:#fff}
+@media(max-width:650px){
+ .legal-accordion>summary{gap:.75rem}
+ .legal-accordion>summary>span{flex-basis:6.3rem;font-size:.58rem}
+ .formworks-footer .footer-top{align-items:flex-start;flex-direction:column;gap:2rem}
+ .formworks-footer .footer-social-wrap{align-items:flex-start}
+ .formworks-footer .footer-bottom{align-items:flex-start;flex-direction:column;gap:.8rem}
 }
-@media(max-width:420px){.footer-grid{grid-template-columns:1fr}.footer-col:nth-child(2),.footer-col:nth-child(3){grid-column:auto;grid-row:auto}.footer-bottom{align-items:flex-start;flex-direction:column}}
-@media(prefers-reduced-motion:reduce){.footer-cta,.footer-col>a,.footer-social-links>a{transition:none}}
-
-.footer-social-links.brand-socials{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
-.brand-social{display:grid;place-items:center;width:2.45rem;height:2.45rem;padding:0!important;border:1px solid #ffffff24!important;border-radius:50%;background:#111!important;transition:transform .2s,border-color .2s}
-.brand-social:hover{transform:translateY(-2px);border-color:#ffffff70!important}
-.social-icon{display:block;width:1.28rem;height:1.28rem}
-.brand-social.wp .social-icon,.brand-social.instagram .social-icon,.brand-social.x-twitter .social-icon,.brand-social.linkedin .social-icon{width:1.65rem;height:1.65rem}
-.brand-socials button{display:grid;place-items:center;width:2.45rem;height:2.45rem;padding:0!important;border:1px solid #ffffff24!important;border-radius:50%;background:transparent!important;color:#c9c9c9!important}
-.brand-socials .copy-icon{width:1.1rem;height:1.1rem}
-#scroll-progress{position:fixed;z-index:12;right:max(16px,3vw);top:calc(5.1rem + env(safe-area-inset-top,0px));width:30px;height:40px;padding:5px 6px;border:1px solid #ffffff2b;border-radius:9px;background:#101010c9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:.82;transition:opacity .25s}
-#scroll-progress:hover{opacity:1}
-#scroll-progress svg{display:block;width:100%;height:100%;overflow:visible}
-#scroll-progress .progress-outline{fill:none;stroke:#f3f1ec;stroke-width:2.3;stroke-linejoin:round}
-#scroll-progress .progress-inner{fill:#f3f1ec;stroke:none}
-#scroll-progress .progress-detail{fill:none;stroke:#f3f1ec;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-@media(max-width:760px){#scroll-progress{right:10px;top:auto;bottom:calc(4rem + env(safe-area-inset-bottom,0px));width:27px;height:36px;opacity:.7}}
-@media(prefers-reduced-motion:reduce){.brand-social,#scroll-progress{transition:none}}
-/* The completed emblem replaces the thin header progress rule. */
-header::after{display:none!important}
+@media(prefers-reduced-motion:reduce){.footer-social{transition:none}}
 </style></noscript>
 </head>
 <body class="intro">
@@ -473,16 +456,10 @@ header::after{display:none!important}
 <label>Tell us a little more <textarea name="details" rows="4" minlength="12" maxlength="4000" placeholder="The goal, audience, references, must-haves or the problem you want solved…" required></textarea></label>
 <div class="form-actions"><span>PROJECT DETAILS</span><button type="button" id="form-next" class="primary">Continue <b aria-hidden="true">→</b></button></div></section>
 <section class="form-step" data-step="2" hidden><div class="form-pair"><label>Your name<input name="name" autocomplete="name" maxlength="100" placeholder="Name" required></label><label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label></div>
-<label class="consent"><input type="checkbox" name="consent" value="yes" required><span>I agree that Formworks can use these details to respond to this request. I have read the <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+<label class="consent"><input type="checkbox" name="consent" value="yes" required><span>I agree that Formworks can use these details to respond to this request. I have read the <a href="#privacy-policy">Privacy Policy</a>.</span></label>
 <div class="form-actions"><button type="button" id="form-back" class="text-button">← Back</button><button type="submit" class="primary" id="form-send">Send enquiry <b aria-hidden="true">↗</b></button></div></section>
 <p class="form-status" role="status" aria-live="polite"></p></form></dialog>
-<div id="bar" aria-hidden="true"></div><div id="scroll-progress" role="progressbar" aria-label="Page progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Page progress: 0%">
-<svg viewBox="0 0 92 120" aria-hidden="true" focusable="false">
-<defs><clipPath id="progress-fill-clip"><rect id="progress-fill" x="0" y="120" width="92" height="0"/></clipPath></defs>
-<path class="progress-inner" clip-path="url(#progress-fill-clip)" d="M45 4 74 28 80 78 45 116 12 80 18 30Z"/>
-<path class="progress-outline" d="M45 4 74 28 80 78 45 116 12 80 18 30Z"/>
-<path class="progress-detail" d="M18 30 52 46 74 28M52 46 45 116"/>
-</svg></div><div id="cue"><span>Scroll to begin</span><button id="skip" type="button">Skip to plans</button><button id="sound" type="button" aria-label="Toggle sound" aria-pressed="false"><svg class="sound-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v4h3l4 3V5L6 8H3Z"/><path class="sound-wave" d="M13 7a4 4 0 0 1 0 6M15 4a8 8 0 0 1 0 12"/></svg><span class="sound-label">Sound off</span></button></div><div id="track"></div><main id="shop">
+<div id="bar" aria-hidden="true"></div><div id="cue"><span>Scroll to begin</span><button id="skip" type="button">Skip to plans</button><button id="sound" type="button" aria-label="Toggle sound" aria-pressed="false"><svg class="sound-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v4h3l4 3V5L6 8H3Z"/><path class="sound-wave" d="M13 7a4 4 0 0 1 0 6M15 4a8 8 0 0 1 0 12"/></svg><span class="sound-label">Sound off</span></button></div><div id="track"></div><main id="shop">
 <section id="studio" aria-label="How Formworks works"><div class="stick">
 
 <div class="stage stage-1"><span class="stage-kicker">01 — DISCOVERY</span><h2 class="wide">The brief.</h2><p>Send the essentials: your goal, audience, must-haves and constraints.</p></div>
@@ -491,13 +468,12 @@ header::after{display:none!important}
 <div class="stage stage-4"><span class="stage-kicker">04 — DELIVERY</span><h2 class="wide">Your site.</h2><p>We test the agreed scope, launch the site and hand over the access and notes included in your quote.</p></div>
 
 </div></section>
-<section id="workflow" class="editorial-section workflow-section"><div class="section-top"><span>02 / FROM BRIEF TO LAUNCH</span><span>THE WORK, IN ORDER</span></div><div class="section-heading-row"><h2 class="wide">A clear route<br>from idea to live.</h2><p>Each stage has a decision point. You know what is happening, what we need from you and what comes next.</p></div><ol class="workflow-list">
-<li><span>01 / INTAKE</span><div><h3>Send the brief</h3><p>Tell us about the project, audience, features and constraints.</p></div><small>CONFIRMATION + REFERENCE</small></li>
-<li><span>02 / SCOPING</span><div><h3>Review and quote</h3><p>We assess fit and outline scope, deliverables, price and schedule.</p></div><small>WRITTEN PROPOSAL</small></li>
-<li><span>03 / DESIGN</span><div><h3>Set the direction</h3><p>We establish the visual system and collect feedback at the agreed review point.</p></div><small>APPROVED DIRECTION</small></li>
-<li><span>04 / BUILD &amp; QA</span><div><h3>Make it work</h3><p>We build the agreed features and test responsive layouts and key journeys.</p></div><small>PREVIEW + REVIEW</small></li>
-<li><span>05 / LAUNCH</span><div><h3>Go live</h3><p>We deploy and hand over the access and documentation in the agreed scope.</p></div><small>LIVE SITE + HANDOVER</small></li>
-</ol></section><section id="team" class="editorial-section team-section">
+<section id="workflow" class="editorial-section workflow-section"><div class="section-top"><span>02 / FROM BRIEF TO LAUNCH</span><span>THE WORK, IN ORDER</span></div><div class="section-heading-row"><h2 class="wide">A clear route<br>from idea to live.</h2><p>Each stage has a decision point. You know what is happening, what we need from you and what comes next.</p></div><div class="workflow-grid">
+<article><span>01 / INTAKE</span><h3>Send the brief</h3><p>Tell us about the project, audience, features and constraints.</p><small>YOU RECEIVE · A confirmation and reference number.</small></article>
+<article><span>02 / SCOPING</span><h3>Review and quote</h3><p>We assess fit, ask follow-up questions and outline scope, deliverables, price and schedule.</p><small>YOU APPROVE · The written proposal before work begins.</small></article>
+<article><span>03 / DESIGN</span><h3>Set the direction</h3><p>We establish the visual system and key screens, then collect feedback at the agreed review point.</p><small>YOU PROVIDE · Consolidated feedback and content.</small></article>
+<article><span>04 / BUILD & QA</span><h3>Make it work</h3><p>We build the agreed features, check responsive layouts and test the main user journeys.</p><small>YOU REVIEW · A preview build where applicable.</small></article>
+<article><span>05 / LAUNCH</span><h3>Go live</h3><p>After approval and final payment under the quote, we deploy and hand over the agreed access and documentation.</p><small>YOU RECEIVE · A live site and the agreed handover.</small></article></div></section><section id="team" class="editorial-section team-section">
 <div class="section-top"><span>03 / THE PEOPLE</span><span>ONE SMALL TEAM</span></div>
 <div class="team-intro"><h2 class="wide">Two people.<br><span>Clear ownership.</span></h2><p>Two people, each with a clear job.</p></div>
 <div class="team">
@@ -515,12 +491,8 @@ header::after{display:none!important}
 <article><span class="tile-no">05</span><div><h3>Blog</h3><p>A place to publish what you know.</p></div><span class="tile-arrow" aria-hidden="true">↗</span></article>
 <article><span class="tile-no">06</span><div><h3>Made for phones</h3><p>Designed for the small screen too.</p></div><span class="tile-arrow" aria-hidden="true">↗</span></article>
 </div></section>
-<section id="standards" class="editorial-section standards-section"><div class="section-top"><span>05 / BUILD STANDARDS</span><span>THE BASELINE</span></div><div class="section-heading-row"><h2 class="wide">Made to work<br>after launch.</h2><p>Every project is scoped individually. These are the quality checks we plan around, with feature-specific work confirmed in your proposal.</p></div><ul class="standards-list">
-<li><span>01</span><div><h3>Responsive and accessible</h3><p>Layouts, keyboard focus and reduced-motion support across screen sizes.</p></div></li>
-<li><span>02</span><div><h3>Performance aware</h3><p>Assets, loading behaviour and interaction costs tuned to the project.</p></div></li>
-<li><span>03</span><div><h3>Search-ready structure</h3><p>Semantic content, page metadata and crawlable page structure.</p></div></li>
-<li><span>04</span><div><h3>Tested and handed over</h3><p>Primary journeys checked, with access and operating notes agreed in scope.</p></div></li>
-</ul></section><section id="plansec" class="editorial-section plans-section">
+<section id="standards" class="editorial-section standards-section"><div class="section-top"><span>05 / BUILD STANDARDS</span><span>THE BASELINE</span></div><div class="section-heading-row"><h2 class="wide">Made to work<br>after launch.</h2><p>Every project is scoped individually. These are the quality checks we plan around, with feature-specific work confirmed in your proposal.</p></div><div class="standards-grid">
+<article><b>01</b><h3>Responsive by default</h3><p>Layouts checked for touch, narrow screens and desktop widths.</p></article><article><b>02</b><h3>Performance aware</h3><p>Asset sizing, loading behaviour and motion tuned to the project.</p></article><article><b>03</b><h3>Accessible foundations</h3><p>Semantic structure, keyboard focus and reduced-motion support.</p></article><article><b>04</b><h3>Search-ready structure</h3><p>Page titles, descriptions, share metadata and crawlable content.</p></article><article><b>05</b><h3>Tested journeys</h3><p>Primary links, forms and agreed interactions checked before launch.</p></article><article><b>06</b><h3>Clear handover</h3><p>Access, operating notes and maintenance boundaries documented as agreed.</p></article></div></section><section id="plansec" class="editorial-section plans-section">
 <div class="section-top"><span>06 / STARTING POINTS</span><span>SCOPED TO YOUR PROJECT</span></div>
 <div class="section-heading-row"><h2 class="wide">Choose your<br>starting point.</h2><p>Each one is quoted to your brief. No fixed packages pretending every project is the same.</p></div><div class="plans"></div></section>
 <section id="build" class="editorial-section build-section">
@@ -537,36 +509,72 @@ header::after{display:none!important}
 </div></div></section>
 <section class="end editorial-end"><div class="section-top"><span>09 / NEXT STEP</span><span>FORMWORKS — 2027</span></div><p class="end-kicker">HAVE SOMETHING IN MIND?</p><h2 class="wide">Let's make<br>it work.</h2><div class="end-bottom"><p>Raman and Aryaman reply to you themselves.</p><button class="talk primary" type="button">Start a project <span aria-hidden="true">↗</span></button></div></section>
 
-<footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-lead">
-      <div class="footer-brand-wrap">
-        <span class="footer-eyebrow">INDEPENDENT WEB STUDIO / INDIA</span>
-        <a class="footer-wordmark" href="/" aria-label="Formworks home">FORMWORKS<span>®</span></a>
-      </div>
-      <div class="footer-action">
-        <p>Have a brief? Start with the essentials.</p>
-        <button class="talk footer-cta" type="button">Start a project <span aria-hidden="true">↗</span></button>
-      </div>
-    </div>
-    <div class="footer-grid">
-      <div class="footer-col"><span class="footer-label">EXPLORE</span><a href="#workflow">The process</a><a href="#services">Capabilities</a><a href="#plansec">Starting points</a><a href="#faq">Questions</a></div>
-      <div class="footer-col"><span class="footer-label">SHARE THE STUDIO</span><div class="footer-social-links brand-socials" aria-label="Social platforms">
 
-<a class="brand-social wp" href="https://wordpress.com/" target="_blank" rel="noopener noreferrer" aria-label="WordPress" title="WordPress">
-<svg class="social-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#21759b"/><text x="16" y="23" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-size="23" font-style="italic" font-weight="700">W</text></svg></a>
-<a class="brand-social instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
-<svg class="social-icon" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="instagram-gradient" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#feda75"/><stop offset=".38" stop-color="#fa7e1e"/><stop offset=".68" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="url(#instagram-gradient)"/><rect x="7" y="7" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="2.1"/><circle cx="16" cy="16" r="4.3" fill="none" stroke="#fff" stroke-width="2.1"/><circle cx="22.2" cy="9.9" r="1.4" fill="#fff"/></svg></a>
-<a class="brand-social x-twitter" href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X, formerly Twitter" title="X / Twitter">
-<svg class="social-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#111"/><path d="M8 7h5.2l4.4 5.9L22.8 7H25l-6.4 7.4L26 25h-5.2l-4.8-6.5L10.4 25H8.1l6.8-8L8 7Zm4.1 2 9.7 14h1.5l-9.7-14h-1.5Z" fill="#fff"/></svg></a>
-<a class="brand-social linkedin" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-<svg class="social-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="5" fill="#0a66c2"/><path fill="#fff" d="M9 12h3.4v11H9zm1.7-5.2a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM15 12h3.2v1.5h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.3 4.3 5.2V23h-3.4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V23H15z"/></svg></a>
-<button type="button" data-copy-site aria-label="Copy website link" title="Copy website link"><svg class="social-icon copy-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="10" y="6" width="16" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M21 26v2H7V10h2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
-</div></div>
-      <div class="footer-col"><span class="footer-label">STUDIO / LEGAL</span><a href="https://github.com/developwithraman-bot/projects" target="_blank" rel="noopener noreferrer">GitHub projects <span>↗</span></a><a href="/privacy">Privacy policy</a><a href="/terms">Terms of service</a></div>
+<section id="legal" class="editorial-section legal-section">
+ <div class="section-top"><span>10 / STUDIO POLICIES</span><span>THE DETAILS</span></div>
+ <div class="section-heading-row"><h2 class="wide">A little<br>fine print.</h2><p>How we handle enquiries, information and project work. Both policies live here, within the Formworks site.</p></div>
+ <div class="legal-accordions">
+  <details id="privacy-policy" class="legal-accordion"><summary><span>01 / PRIVACY</span><b>Privacy policy</b></summary><div class="legal-copy"><p class="updated">Effective date: 29 December 2026 · Last updated: 29 December 2026</p>
+<p>This policy explains how Formworks handles information when you visit this website or send an enquiry. Formworks is an independent web studio operated by Raman Manohar Singh and Aryaman Jalan.</p>
+<div class="note">In short: we collect only the information you choose to submit, use it to respond to your request and manage a project, and do not sell your personal information.</div>
+<h2>1. Information we collect</h2><p><strong>Information you submit.</strong> When you use the enquiry form, we may collect your name, email address, business or project name, project type, selected features, indicative budget, desired timeline and the project description you provide. If you select “Privacy or data request”, we use the details to identify and respond to that request.</p><p><strong>Technical information.</strong> Our hosting and security provider, Cloudflare, processes connection information such as IP address, request headers and device/browser information to deliver and protect the website. The Formworks enquiry database does not store your IP address.</p><p><strong>Form drafts.</strong> The site does not intentionally save enquiry form values to local storage or another persistent browser store. Values remain in the open form session and are cleared when you reset or leave the page.</p>
+<h2>2. How we use information</h2><ul><li>To review and respond to project enquiries and privacy requests.</li><li>To prepare a scope, estimate, proposal or project communication when requested.</li><li>To deliver, support and administer an agreed project.</li><li>To protect the form and website from spam, abuse and security incidents.</li><li>To meet applicable legal obligations and resolve disputes.</li></ul>
+<h2>3. Legal grounds and your choice</h2><p>We process enquiry details because you ask us to take steps towards a potential project, because processing is needed to perform an agreed service, where we have a legitimate interest in operating and securing the studio, or where you have given consent. You can choose not to submit the form; required fields are needed for us to respond.</p>
+<h2>4. Where information is stored and who processes it</h2><p>Enquiry submissions are sent to a Formworks Cloudflare Worker and stored in a Cloudflare D1 database. The database’s primary location is configured in the Asia-Pacific region. Cloudflare may process technical and service data in other locations as part of its infrastructure and under its own terms and privacy documentation.</p><p>This website also loads selected third-party resources: Google Fonts for typefaces, Three.js from cdnjs, and Lenis from jsDelivr. Those providers may receive standard request data, including your IP address, when your browser requests their resources. Their own privacy policies apply to that processing.</p><p>We do not intentionally use advertising pixels or sell enquiry information. The enquiry form does not collect payment-card details. If a future project uses a third-party payment, booking, analytics or account service, that service will have its own terms and privacy policy.</p>
+<h2>5. Retention</h2><p>We aim to retain enquiry records only for as long as needed to respond and manage the relationship, generally no longer than 12 months after the last meaningful contact unless a project remains active, a legal obligation requires longer retention, or a dispute needs to be resolved. Records are reviewed and deleted manually; this is not an automatic expiry timer. Browser drafts remain under your control through your browser settings.</p>
+<h2>6. Security</h2><p>We use HTTPS, server-side input validation, a honeypot field and basic submission throttling. No internet transmission or storage system can be guaranteed completely secure. Please do not include passwords, payment details, government identifiers or other highly sensitive information in the enquiry form.</p>
+<h2>7. Your choices and requests</h2><p>Depending on applicable law, you may ask us to access, correct or delete information you submitted, withdraw consent where consent is the basis for processing, or raise a concern about how information is used. Use the <a href="/?intent=privacy">privacy request form</a> and select “Privacy or data request”. We may need to verify that the request relates to you before acting on it.</p>
+<h2>8. Children</h2><p>This website and studio enquiry process are intended for people seeking professional or business web services. Please do not submit another person’s personal information without authority. If you believe a child’s personal information has been submitted, contact us through the privacy request form.</p>
+<h2>9. Changes to this policy</h2><p>We may update this policy when the website, services or applicable requirements change. The effective date at the top shows when the current version took effect.</p>
+<h2>10. Contact</h2><p>For privacy questions, access, correction or deletion requests, use the <a href="/?intent=privacy">privacy request form</a>. Please include enough context for us to locate the original enquiry, but do not include sensitive credentials or identity documents unless we specifically request a safe verification method.</p>
+<div class="note">This policy is written for the current Formworks website and its present enquiry workflow. It is not legal advice. If the studio’s legal structure, providers, data flows or services change, this policy should be reviewed and updated.</div></div></details>
+  <details id="terms-of-service" class="legal-accordion"><summary><span>02 / TERMS</span><b>Terms of service</b></summary><div class="legal-copy"><p class="updated">Effective date: 29 December 2026 · Last updated: 29 December 2026</p>
+<p>These terms apply to your use of the Formworks website and to enquiries about services offered by the independent web studio operated by Raman Manohar Singh and Aryaman Jalan (“Formworks”, “we” or “us”).</p><div class="note">Sending an enquiry does not create a contract, reserve a project slot or require either party to proceed. A project begins only after its written scope and commercial terms are accepted by both sides.</div>
+<h2>1. Website use</h2><p>You may use this website to learn about the studio and submit genuine enquiries. You must not misuse the website, attempt unauthorised access, interfere with its operation, submit malicious code, or provide information that infringes another person’s rights.</p>
+<h2>2. Services and project scope</h2><p>Formworks may provide website strategy, visual design, interface development, responsive implementation, interactive experiences, e-commerce or booking integrations, content structures and related technical services. The exact services, deliverables, exclusions, milestones and acceptance criteria will be described in a written proposal or agreement for each project.</p><p>Descriptions on this website are illustrative, not a promise that every feature is included in every project. A configurator selection or enquiry is a request for discussion, not a final specification or purchase.</p>
+<h2>3. Proposals and acceptance</h2><p>We review an enquiry and may ask for further information. Any estimate or proposal is subject to the assumptions and validity period stated in it. No work is required to begin until both parties accept the written scope, price, payment schedule and relevant project conditions.</p>
+<h2>4. Fees and payment</h2><p>Fees, taxes, payment milestones, due dates and any third-party costs will be stated in the accepted proposal. Unless the proposal says otherwise, work may be paused if an invoice is overdue. Third-party subscriptions, hosting, domains, payment gateway charges, stock assets and other external costs are not included unless expressly listed.</p>
+<h2>5. Client responsibilities</h2><p>You are responsible for providing accurate project information, timely feedback, approvals, lawful text and media, and access to systems needed for the work. You must have the rights and permissions required for all materials you supply. Delays in receiving content, access or decisions may affect delivery dates.</p>
+<h2>6. Revisions and changes</h2><p>The accepted proposal will define included review rounds and feedback windows. Requests that materially change the agreed scope, functionality, content volume or direction may require a revised quote and schedule. We will seek approval before undertaking chargeable out-of-scope work.</p>
+<h2>7. Delivery, review and launch</h2><p>We will work towards the milestones in the accepted proposal. You are responsible for reviewing deliverables and reporting material issues within the review period stated in that proposal. Launch, domain configuration, migration, training, maintenance and post-launch support are included only to the extent expressly described in the agreed scope.</p>
+<h2>8. Intellectual property</h2><p>Unless the accepted proposal states otherwise, after all amounts due for a project have been paid, we assign or license to you the agreed final, custom deliverables for your business use. Formworks retains ownership of pre-existing tools, reusable components, methods, know-how and general-purpose code. Third-party software, fonts, libraries, plugins and assets remain subject to their own licences. We will not publish confidential project material or use your brand in a public case study without your permission.</p>
+<h2>9. Third-party services</h2><p>A project may rely on providers for hosting, domains, email, payments, analytics, booking, authentication or other integrations. Those services are governed by their own terms, availability and security practices. Unless expressly agreed, Formworks does not control third-party outages, policy changes, fees or account decisions.</p>
+<h2>10. Warranties and outcomes</h2><p>We will use reasonable care and skill in performing the agreed services. We do not guarantee particular search rankings, sales, leads, conversion rates, uninterrupted availability or compatibility with every device, browser, plugin or future platform change. Any specific service level, warranty or maintenance commitment must appear in the accepted proposal.</p>
+<h2>11. Cancellation and suspension</h2><p>Either party may request cancellation in writing. Fees for completed work, committed third-party costs and any cancellation terms in the accepted proposal remain payable. Any refund, transfer of work-in-progress or handover on cancellation will be handled under that proposal and applicable law. We may suspend work where continued performance would be unlawful, unsafe or materially affected by non-payment or lack of required client input.</p>
+<h2>12. Liability</h2><p>To the extent permitted by law, neither party is liable to the other for indirect or consequential loss, loss of anticipated profit, or loss of business opportunity arising from a project. To the extent permitted by law, Formworks’ total liability for a claim relating to a project will not exceed the fees actually paid to Formworks for the specific project giving rise to the claim. Nothing in these terms excludes liability that cannot legally be excluded.</p>
+<h2>13. Privacy</h2><p>Information submitted through this website is handled under our <a href="#privacy-policy">Privacy Policy</a>. Please do not submit passwords, payment-card details or highly sensitive personal information through the enquiry form.</p>
+<h2>14. Changes to these terms</h2><p>We may update these website terms from time to time. The terms applicable to a specific project are the version and project conditions accepted by both parties for that project, subject to applicable law.</p>
+<h2>15. Governing law</h2><p>These terms are governed by the laws of India. Subject to any mandatory legal requirements, disputes will be subject to the jurisdiction of the competent courts in India.</p>
+<h2>16. Contact</h2><p>For questions about these terms or a proposed project, use the <a href="/?intent=project">project enquiry form</a>. For data and privacy requests, use the <a href="/?intent=privacy">privacy request form</a>.</p>
+<div class="note">These terms are a practical website baseline, not a substitute for a negotiated services agreement or legal advice. Have them reviewed for the studio’s actual legal structure, tax treatment and operating arrangements before relying on them for high-value contracts.</div></div></details>
+ </div>
+</section>
+<footer class="formworks-footer">
+ <div class="footer-inner">
+  <div class="footer-top">
+   <div class="footer-brand"><a class="footer-wordmark" href="/" aria-label="Formworks home">FORMWORKS</a><span>INDEPENDENT WEB STUDIO · INDIA</span></div>
+   <div class="footer-social-wrap"><span class="footer-label">ELSEWHERE</span>
+    <svg class="social-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+     <symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+     <symbol id="i-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zM17.5 6.5h.01"/></symbol>
+     <symbol id="i-in" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></symbol>
+     <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4l11.7 16H20L8.3 4H4zM4 20l6.8-7.2M20 4l-6.8 7.2"/></symbol>
+    </svg>
+    <div class="footer-socials" aria-label="Raman's social profiles">
+     <a class="footer-social github" href="https://github.com/ramanmanoharsingh" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gh"/></svg></a>
+     <a class="footer-social instagram" href="https://www.instagram.com/r.amansingh_" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg></a>
+     <a class="footer-social linkedin" href="https://www.linkedin.com/in/raman-manohar-singh-a1a395408/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-in"/></svg></a>
+     <a class="footer-social x-twitter" href="https://x.com/raman470" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg></a>
     </div>
-    <div class="footer-bottom"><span>© 2026 FORMWORKS</span><span>RAMAN + ARYAMAN · INDIA</span><button id="top" type="button">Back to top ↑</button></div>
+   </div>
   </div>
+  <div class="footer-bottom">
+   <span>© 2026 FORMWORKS</span>
+   <nav aria-label="Footer legal links"><a href="#privacy-policy">Privacy policy</a><a href="#terms-of-service">Terms of service</a></nav>
+   <span>DESIGNED AND BUILT BY RAMAN + ARYAMAN</span>
+   <button id="top" type="button">Back to top ↑</button>
+  </div>
+ </div>
 </footer>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -892,7 +900,7 @@ tick()})();
 <script>
 (()=>{const $=q=>document.querySelector(q),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,dot=$('#dot'),head=$('header'),where=$('#where');
 $('#top').onclick=()=>scrollTo({top:0,behavior:calm?'auto':'smooth'});
-const prog=()=>{const max=document.documentElement.scrollHeight-innerHeight,f=max>0?Math.min(1,scrollY/max):0;const pct=Math.round(f*100),fill=document.getElementById('progress-fill'),mark=document.getElementById('scroll-progress');if(fill){fill.setAttribute('y',String(120*(1-f)));fill.setAttribute('height',String(120*f))}if(mark){mark.setAttribute('aria-valuenow',String(pct));mark.title='Page progress: '+pct+'%'}const s=($('#bar').dataset.n||'')+'  '+pct+'%';if(where.textContent!==s)where.textContent=s};
+const prog=()=>{const max=document.documentElement.scrollHeight-innerHeight,f=max>0?Math.min(1,scrollY/max):0;head.style.setProperty('--f',f);const s=($('#bar').dataset.n||'')+'  '+Math.round(f*100)+'%';if(where.textContent!==s)where.textContent=s};
 let x=0,y=0,tx=0,ty=0;const lenis=!calm&&window.Lenis?new Lenis({lerp:.09}):null;
 if(matchMedia('(pointer:fine)').matches&&!calm)addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;dot.style.opacity=1;dot.classList.toggle('hot',!!e.target.closest('button,summary,a'))},{passive:true});
 const loop=t=>{requestAnimationFrame(loop);if(lenis)lenis.raf(t);x+=(tx-x)*.18;y+=(ty-y)*.18;dot.style.transform=`translate(${x}px,${y}px)`;prog()};requestAnimationFrame(loop)})();
@@ -939,13 +947,6 @@ document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspe
 </script>
 <script>
 (()=>{
-const copy=document.querySelector('[data-copy-site]');
-if(copy)copy.addEventListener('click',async()=>{
- const label=copy.innerHTML;
- try{await navigator.clipboard.writeText('https://formworks.ramans.workers.dev');copy.textContent='Link copied';}
- catch{copy.textContent='Copy unavailable';}
- setTimeout(()=>copy.innerHTML=label,1800);
-});
 const map={studio:'studio',build:'build',faq:'faq'},navs=[...document.querySelectorAll('header [data-go]')];
 const mark=()=>navs.forEach(b=>{const r=document.getElementById(map[b.dataset.go]).getBoundingClientRect(),on=r.top<innerHeight*.5&&r.bottom>innerHeight*.5;on?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});
 addEventListener('scroll',mark,{passive:true});mark();
