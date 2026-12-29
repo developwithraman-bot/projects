@@ -1623,6 +1623,32 @@ button,a{transition-timing-function:cubic-bezier(.2,.7,.2,1)}
 #project-dialog[open]{animation:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#track .card{will-change:auto}}
 </style>
+<style id="formworks-final-hero-work-fix">
+#work{position:relative!important;display:block!important;height:auto!important;min-height:0!important;max-height:none!important;padding:clamp(112px,13vh,156px) 0 64px!important;overflow:visible!important}
+#work .work-head{position:relative!important;top:auto!important;left:auto!important;right:auto!important;display:flex!important;align-items:flex-end!important;justify-content:space-between!important;margin:0 auto 4px!important;pointer-events:auto!important}
+#work #gal{position:relative!important;top:auto!important;isolation:isolate!important;width:100%!important;height:clamp(450px,49vw,560px)!important;min-height:430px!important;margin:0 auto!important;overflow:hidden!important;perspective:1480px!important;perspective-origin:50% 47%!important}
+#work #track{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+#work .gallery-rail{position:relative!important;z-index:2!important}
+.story-panel{left:8vw!important;right:auto!important;top:50%!important;bottom:auto!important;width:min(680px,50vw)!important;max-width:none!important;max-height:none!important;overflow:visible!important;contain:none!important;perspective:none!important;transform:translate3d(var(--fw-panel-x,0px),calc(-50% + var(--fw-panel-y,0px)),0)!important;text-align:left!important;transition:none!important;will-change:opacity!important}
+.story-stage[data-motion] .story-panel{left:8vw!important;right:auto!important;top:50%!important;bottom:auto!important;width:min(680px,50vw)!important;max-width:none!important;transform:translate3d(var(--fw-panel-x,0px),calc(-50% + var(--fw-panel-y,0px)),0)!important;text-align:left!important}
+.story-panel .story-kicker,.story-panel h1,.story-panel p{animation:none!important;transition:none!important;transform:none!important;filter:none!important;will-change:opacity,translate,filter!important}
+.story-panel .story-kicker{display:block!important;margin:0 0 18px!important;line-height:1.5!important;font-size:9px!important;letter-spacing:.2em!important}
+.story-panel h1,.story-stage[data-motion] .story-panel h1{display:block!important;width:100%!important;max-width:11.5ch!important;margin:0!important;font-family:"Space Grotesk","Manrope",sans-serif!important;font-size:clamp(3.1rem,5.5vw,5.8rem)!important;font-weight:500!important;line-height:1.04!important;letter-spacing:-.052em!important;text-transform:none!important;text-wrap:balance!important;overflow-wrap:normal!important;word-break:normal!important}
+.story-panel p,.story-stage[data-motion] .story-panel p{display:block!important;max-width:32ch!important;margin:17px 0 0!important;font-size:clamp(13px,1.05vw,15px)!important;line-height:1.6!important}
+@media(max-width:1000px) and (min-width:761px){.story-panel,.story-stage[data-motion] .story-panel{left:5vw!important;width:48vw!important}.story-panel h1,.story-stage[data-motion] .story-panel h1{font-size:clamp(2.8rem,5.1vw,4.5rem)!important}}
+@media(max-width:760px){
+ #work{padding:104px 0 54px!important}
+ #work .work-head{display:block!important;padding:0 22px!important;margin-bottom:4px!important}
+ #work .work-head>p{text-align:left!important;margin-top:14px!important}
+ #work #gal{height:438px!important;min-height:410px!important;perspective:1050px!important}
+ .story-panel,.story-stage[data-motion] .story-panel{left:24px!important;right:24px!important;top:auto!important;bottom:calc(8vh + env(safe-area-inset-bottom,0px))!important;width:auto!important;max-width:none!important;max-height:none!important;transform:translate3d(var(--fw-panel-x,0px),var(--fw-panel-y,0px),0)!important;text-align:left!important}
+ .story-panel h1,.story-stage[data-motion] .story-panel h1{width:100%!important;max-width:12ch!important;font-size:clamp(2.4rem,10.2vw,3.55rem)!important;line-height:1.03!important;letter-spacing:-.05em!important}
+ .story-panel p,.story-stage[data-motion] .story-panel p{max-width:31ch!important;margin-top:12px!important;font-size:13px!important;line-height:1.52!important}
+ .story-panel .story-kicker{margin-bottom:10px!important}
+}
+@media(max-width:390px){.story-panel,.story-stage[data-motion] .story-panel{left:20px!important;right:20px!important}.story-panel h1,.story-stage[data-motion] .story-panel h1{font-size:clamp(2.3rem,10vw,3rem)!important}}
+@media(prefers-reduced-motion:reduce){.story-panel .story-kicker,.story-panel h1,.story-panel p{will-change:auto!important}}
+</style>
 </head>
 <body>
 <div class="site-cursor" id="site-cursor" aria-hidden="true"></div><div class="site-cursor-ring" id="site-cursor-ring" aria-hidden="true"></div>
@@ -1675,7 +1701,7 @@ button,a{transition-timing-function:cubic-bezier(.2,.7,.2,1)}
   <div class="gallery-vignette" aria-hidden="true"></div>
  </div>
  <div class="gallery-rail">
-  <div class="gallery-index"><span id="gallery-current">01</span><i></i><span>09</span><small>SELECTED LIVE PROJECTS</small></div>
+  <div class="gallery-index"><span id="gallery-current">01</span><i></i><span>08</span><small>SELECTED LIVE PROJECTS</small></div>
   <div class="gallery-controls"><button data-magnetic type="button" id="gallery-prev" aria-label="Previous project">←</button><button data-magnetic type="button" id="gallery-next" aria-label="Next project">→</button></div>
   <p>INFINITE 3D LOOP / DRAG TO ROTATE</p>
  </div>
@@ -1683,7 +1709,7 @@ button,a{transition-timing-function:cubic-bezier(.2,.7,.2,1)}
 
 <dialog id="project-dialog" aria-labelledby="project-dialog-title">
  <button class="project-dialog-close" type="button" aria-label="Close project preview">×</button>
- <div class="project-dialog-visual"><img id="project-dialog-image" alt="" draggable="false"><span class="project-dialog-index" id="project-dialog-index">01 / 09</span></div>
+ <div class="project-dialog-visual"><img id="project-dialog-image" alt="" draggable="false"><span class="project-dialog-index" id="project-dialog-index">01 / 08</span></div>
  <div class="project-dialog-info">
   <span class="project-dialog-kicker" id="project-dialog-kicker">SELECTED STUDY</span>
   <h2 id="project-dialog-title">Project</h2>
@@ -1731,7 +1757,7 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
  panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
  addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
 })();
-const projectData=[{"name":"KASANE","type":"Japanese visual archive","tag":"01 / VISUAL ARCHIVE","url":"https://kasane.ramans.workers.dev","image":"/work-thumbnails/kasane.jpg"},{"name":"SOLSTICE","type":"The glass observatory","tag":"03 / LIGHT · SPACE · TIME","url":"https://solstice.ramans.workers.dev","image":"/work-thumbnails/solstice.jpg"},{"name":"KOHRA","type":"A tea house in the mist","tag":"04 / TEA · ORIGIN · RITUAL","url":"https://kohra.ramans.workers.dev","image":"/work-thumbnails/kohra.jpg"},{"name":"KYO","type":"Independent image journal","tag":"05 / TOKYO IMAGE CULTURE","url":"https://kyo.ramans.workers.dev","image":"/work-thumbnails/kyo.jpg"},{"name":"AURELLE","type":"Considered fashion storefront","tag":"06 / FASHION · EDITION 01","url":"https://aurelle.ramans.workers.dev","image":"/work-thumbnails/aurelle.jpg"},{"name":"SABLE","type":"Material and light studies","tag":"07 / FORM · LIGHT · MATTER","url":"https://sable.ramans.workers.dev","image":"/work-thumbnails/sable.jpg"},{"name":"PARALLAX","type":"A gravitational lensing study","tag":"08 / DEEP FIELD STUDY","url":"https://parallax.ramans.workers.dev","image":"/work-thumbnails/parallax.jpg"},{"name":"OBSCURA","type":"Monochrome spatial experiment","tag":"09 / VISUAL EXPERIMENT","url":"https://obscura.ramans.workers.dev","image":"/work-thumbnails/obscura.jpg","previewNote":"PREVIEW UNAVAILABLE"}];
+const projectData=[{"name":"KASANE","type":"Japanese visual archive","tag":"01 / VISUAL ARCHIVE","url":"https://kasane.ramans.workers.dev","image":"/work-thumbnails/kasane.jpg"},{"name":"SOLSTICE","type":"The glass observatory","tag":"02 / LIGHT · SPACE · TIME","url":"https://solstice.ramans.workers.dev","image":"/work-thumbnails/solstice.jpg"},{"name":"KOHRA","type":"A tea house in the mist","tag":"03 / TEA · ORIGIN · RITUAL","url":"https://kohra.ramans.workers.dev","image":"/work-thumbnails/kohra.jpg"},{"name":"KYO","type":"Independent image journal","tag":"04 / TOKYO IMAGE CULTURE","url":"https://kyo.ramans.workers.dev","image":"/work-thumbnails/kyo.jpg"},{"name":"AURELLE","type":"Considered fashion storefront","tag":"05 / FASHION · EDITION 01","url":"https://aurelle.ramans.workers.dev","image":"/work-thumbnails/aurelle.jpg"},{"name":"SABLE","type":"Material and light studies","tag":"06 / FORM · LIGHT · MATTER","url":"https://sable.ramans.workers.dev","image":"/work-thumbnails/sable.jpg"},{"name":"PARALLAX","type":"A gravitational lensing study","tag":"07 / DEEP FIELD STUDY","url":"https://parallax.ramans.workers.dev","image":"/work-thumbnails/parallax.jpg"},{"name":"OBSCURA","type":"Monochrome spatial experiment","tag":"08 / VISUAL EXPERIMENT","url":"https://obscura.ramans.workers.dev","image":"/work-thumbnails/obscura.jpg","previewNote":"PREVIEW UNAVAILABLE"}];
 $('track').innerHTML=projectData.map((p,i)=>{
  const index=String(i+1).padStart(2,'0');
  const note=p.previewNote?'<span class="card-preview-note">'+p.previewNote+'</span>':'';
@@ -1749,12 +1775,12 @@ const storyRoot=$('top'),storyStage=$('story-stage'),storyCanvas=$('story-canvas
 const storyProgress=$('story-progress'),portalProgressFill=$('portal-progress-fill'),portalProgressChapter=$('portal-progress-chapter'),storyTransitionWipe=$('story-transition-wipe'),storyPanel=$('story-stage').querySelector('.story-panel');
 const storyKicker=$('story-kicker'),storyTitle=$('story-title'),storyCopy=$('story-copy'),storyObjectLabel=document.querySelector('.story-object-label');
 const storyContent=[
- {kicker:'01 / THE SIGNAL',title:'Every good idea starts somewhere.',copy:'A point of view. A need. A reason to make something better. We start by finding what matters.',object:'01 — FIND THE SIGNAL',tone:'dark',palette:'signal',motion:'left'},
- {kicker:'02 / THE CLARITY',title:'Find the direction.',copy:'Purpose before pixels.',object:'02 — GIVE THE IDEA DIRECTION',tone:'light',palette:'material',motion:'right'},
- {kicker:'03 / THE IDENTITY',title:'Give it a form.',copy:'A distinct identity.',object:'03 — DEFINE ITS FORM',tone:'dark',palette:'design',motion:'up'},
- {kicker:'04 / THE EXPERIENCE',title:'Build the experience.',copy:'Designed to feel effortless.',object:'04 — DESIGN THE JOURNEY',tone:'light',palette:'engine',motion:'depth'},
- {kicker:'05 / THE BUILD',title:'Made with intent.',copy:'Precise design. Solid engineering.',object:'05 — BUILD WITH INTENTION',tone:'dark',palette:'experience',motion:'left'},
- {kicker:'06 / THE MOMENTUM',title:'Ready to move.',copy:'Built for what comes next.',object:'06 — MOVE FORWARD',tone:'light',palette:'form',motion:'right'}
+  {kicker:'01 / THE SIGNAL',title:'Find the signal.',copy:'Strategy before surface. A sharper point of view for what you want to make.',object:'01 — FIND THE SIGNAL',tone:'dark',palette:'signal',motion:'left'},
+  {kicker:'02 / THE DIRECTION',title:'Give it a language.',copy:'A clear identity, shaped around what makes the idea distinct.',object:'02 — DEFINE THE DIRECTION',tone:'light',palette:'material',motion:'right'},
+  {kicker:'03 / THE IDENTITY',title:'Make it unmistakable.',copy:'Art direction and digital expression with a character of their own.',object:'03 — MAKE IT DISTINCT',tone:'dark',palette:'design',motion:'up'},
+  {kicker:'04 / THE EXPERIENCE',title:'Make every interaction count.',copy:'Interfaces and motion that reveal, respond and reward attention.',object:'04 — DESIGN THE EXPERIENCE',tone:'light',palette:'engine',motion:'depth'},
+  {kicker:'05 / THE ENGINEERING',title:'Build beyond the surface.',copy:'Careful engineering beneath every expressive detail.',object:'05 — ENGINEER THE DETAIL',tone:'dark',palette:'experience',motion:'left'},
+  {kicker:'06 / THE NEXT',title:'Make what comes next.',copy:'A digital foundation designed to evolve with your ambition.',object:'06 — MOVE FORWARD',tone:'light',palette:'form',motion:'right'}
 ];
 let storyTransitionTimeline=null;
 const storyChapters=[...document.querySelectorAll('.story-chapter')];
@@ -1769,13 +1795,18 @@ const applyStoryChapter=(chapter,refreshParticles=true)=>{
 const transitionStoryChapter=chapter=>{
  if(storyTransitionTimeline){storyTransitionTimeline.kill();storyTransitionTimeline=null;}
  if(storyParticleField)storyParticleField.scatter();
+ const textParts=[storyKicker,storyTitle,storyCopy];
  if(still||!window.gsap){applyStoryChapter(chapter);storyPanel.style.opacity='1';return;}
  const gs=window.gsap;
- gs.killTweensOf(storyPanel);
+ gs.killTweensOf(textParts);
+ const vectors={left:{from:'-76px 0px',out:'34px 0px'},right:{from:'76px 0px',out:'-34px 0px'},up:{from:'0px 48px',out:'0px -24px'},depth:{from:'0px 28px',out:'0px -18px'}};
+ const vector=vectors[chapter.motion]||vectors.left;
  storyTransitionTimeline=gs.timeline({defaults:{overwrite:true}});
- storyTransitionTimeline.to(storyPanel,{autoAlpha:0,duration:.08,ease:'power1.out'})
-  .call(()=>applyStoryChapter(chapter))
-  .to(storyPanel,{autoAlpha:1,duration:.18,ease:'power2.out'},'-=.015');
+ storyTransitionTimeline.to(textParts,{autoAlpha:0,filter:'blur(8px)',translate:vector.out,duration:.24,ease:'power2.in',stagger:.025})
+  .call(()=>{applyStoryChapter(chapter);gs.set(textParts,{autoAlpha:0,filter:'blur(12px)',translate:vector.from});})
+  .to(storyKicker,{autoAlpha:1,filter:'blur(0px)',translate:'0px 0px',duration:.54,ease:'power3.out'})
+  .to(storyTitle,{autoAlpha:1,filter:'blur(0px)',translate:'0px 0px',duration:.92,ease:'power4.out'},'-=.34')
+  .to(storyCopy,{autoAlpha:1,filter:'blur(0px)',translate:'0px 0px',duration:.74,ease:'power3.out'},'-=.58');
 };
 const storyClamp=value=>Math.max(0,Math.min(1,value));
 let c=0,targetC=0,storyFrame=0,storyLastTime=0,storyInView=false,activeStoryChapter=-1;
