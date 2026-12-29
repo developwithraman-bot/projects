@@ -658,7 +658,7 @@ const frame=ms=>{raf=requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last
   const t2=calm?(m<.5?0:1):sm(m,.02,.82),e=t2>0?1:0,z=-q*14,appear=e;
   if(t2>0&&t2<1){hall.visible=false;mono.visible=true;shoot(rtA)}
   hall.visible=appear>0;mono.visible=!done_&&!e;
-  if(e){studies.visible=false;word.material.opacity=0;
+  if(e){word.material.opacity=0;
     at.set(cx*.9,cy*.6,z+(wide?9:13));cam.position.lerp(at,e);cam.lookAt(0,0,z*e);lamp.position.set(cx*4,cy*3,z+3);dust.position.z=z;
     boost+=(hold-boost)*.06;fly+=dt*(calm?0:.8+boost*14);TU.time.value=t;TU.fly.value=fly+q*9;TU.boost.value=boost;
     tunnel.position.z=nodes.position.z=0;cam.fov=58+boost*14+vel*8;cam.updateProjectionMatrix();cam.lookAt(cx*3.2,cy*2,z-2);cam.rotateZ(Math.sin(t*.3)*.02-cx*.04);
