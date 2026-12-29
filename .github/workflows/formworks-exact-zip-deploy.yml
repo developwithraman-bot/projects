@@ -301,10 +301,11 @@ jobs:
           if s.count(old) != 1:
               raise SystemExit(f"Expected one theme initializer, found {s.count(old)}")
           s = s.replace(old, new, 1)
-          old = 'text-[#141413] dark:text-[#f3f1ec]'
+          old = 'className="intro-wordmark block font-display font-semibold text-[clamp(1.05rem,2.6vw,1.5rem)] uppercase pl-[0.42em] text-[#141413] dark:text-[#f3f1ec]"'
+          new = 'className="intro-wordmark block font-display font-semibold text-[clamp(1.05rem,2.6vw,1.5rem)] uppercase pl-[0.42em] text-transparent"'
           if s.count(old) != 1:
-              raise SystemExit(f"Expected one theme-switched intro wordmark color, found {s.count(old)}")
-          s = s.replace(old, 'text-transparent', 1)
+              raise SystemExit(f"Expected one intro wordmark class, found {s.count(old)}")
+          s = s.replace(old, new, 1)
           app.write_text(s, encoding="utf-8")
 
           css = Path("src/index.css")
