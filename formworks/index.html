@@ -1239,7 +1239,40 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}.story-stage{transition:back
 @media(prefers-reduced-motion:reduce){
  .story-panel h1{color:inherit!important;-webkit-text-fill-color:currentColor!important}
 }
-</style></head>
+</style>
+<style id="formworks-kasane-depth-type">
+/* Replace particle typography with a single solid, spatially-lit 3D heading. */
+.story-panel{perspective:1100px;transform-style:preserve-3d}
+.story-panel h1{
+ color:#f0eee8!important;
+ -webkit-text-fill-color:#f0eee8!important;
+ opacity:1!important;
+ user-select:text;
+ position:relative;
+ transform:translate3d(0,0,58px) rotateX(0deg) rotateY(0deg);
+ transform-style:preserve-3d;
+ text-shadow:
+  0 1px 0 rgba(255,255,255,.28),
+  0 2px 0 rgba(15,23,29,.72),
+  0 4px 0 rgba(15,23,29,.58),
+  0 7px 14px rgba(0,0,0,.34),
+  0 18px 42px rgba(0,0,0,.28);
+ filter:drop-shadow(0 12px 24px rgba(0,0,0,.16));
+ will-change:transform;
+}
+.story-stage[data-tone="light"] .story-panel h1{
+ color:#17242c!important;-webkit-text-fill-color:#17242c!important;
+ text-shadow:0 1px 0 rgba(255,255,255,.45),0 2px 0 rgba(255,255,255,.24),0 5px 12px rgba(12,24,32,.2),0 16px 34px rgba(12,24,32,.16);
+}
+.story-panel .story-kicker,.story-panel p{transform:translateZ(25px)}
+.story-particle-field{display:none!important}
+@media(max-width:760px){
+ .story-panel h1{transform:translate3d(0,0,32px);text-shadow:0 1px 0 rgba(255,255,255,.2),0 2px 0 rgba(15,23,29,.58),0 5px 12px rgba(0,0,0,.32),0 12px 26px rgba(0,0,0,.22)}
+ .story-panel .story-kicker,.story-panel p{transform:translateZ(14px)}
+}
+@media(prefers-reduced-motion:reduce){.story-panel h1{transform:none!important;filter:none}}
+</style>
+</head>
 <body>
 <div class="site-cursor" id="site-cursor" aria-hidden="true"></div><div class="site-cursor-ring" id="site-cursor-ring" aria-hidden="true"></div>
 <div class="site-progress" id="site-progress" aria-hidden="true"><span id="site-progress-fill"></span></div>
@@ -1392,133 +1425,10 @@ const sampleStoryPath=(path,progress,out)=>{
  for(let k=0;k<3;k++)out[k]=.5*((2*p1[k])+(-p0[k]+p2[k])*t+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*t2+(-p0[k]+3*p1[k]-3*p2[k]+p3[k])*t3);
  return out;
 };
-const createStoryParticleField=()=>{
- const canvas=document.createElement('canvas');
- canvas.className='story-particle-field';
- canvas.setAttribute('aria-hidden','true');
- storyStage.appendChild(canvas);
- const ctx=canvas.getContext('2d',{alpha:true,desynchronized:true});
- const mask=document.createElement('canvas'),maskCtx=mask.getContext('2d',{willReadFrequently:true});
- const mobile=()=>matchMedia('(max-width:760px)').matches;
- const particleCount=()=>mobile()?260:480;
- let width=1,height=1,dpr=1,initialized=false,active=false,targetsReady=false;
- let particles=Array.from({length:480},(_,i)=>({x:0,y:0,tx:0,ty:0,vx:0,vy:0,size:.7+(i%7)*.12,seed:(i*2.399963)%6.283}));
- const clamp01=n=>Math.max(0,Math.min(1,n));
- const resize=()=>{
-  const rect=storyStage.getBoundingClientRect();
-  width=Math.max(1,rect.width);height=Math.max(1,rect.height);
-  dpr=Math.min(devicePixelRatio||1,mobile()?1:1.35);
-  canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
-  canvas.style.width=width+'px';canvas.style.height=height+'px';
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  active=initialized;
- };
- const setText=()=>{
-  if(!ctx)return;
-  const stageRect=storyStage.getBoundingClientRect(),titleRect=storyTitle.getBoundingClientRect();
-  const pad=mobile()?24:38,maskWidth=Math.max(2,titleRect.width+pad*2),maskHeight=Math.max(2,titleRect.height+pad*2);
-  mask.width=Math.ceil(maskWidth*dpr);mask.height=Math.ceil(maskHeight*dpr);
-  maskCtx.setTransform(dpr,0,0,dpr,0,0);
-  maskCtx.clearRect(0,0,maskWidth,maskHeight);
-  const style=getComputedStyle(storyTitle);
-  maskCtx.font=style.font;
-  maskCtx.textBaseline='alphabetic';
-  maskCtx.fillStyle='#fff';
-  const node=storyTitle.firstChild;
-  if(node&&node.nodeType===Node.TEXT_NODE){
-   const range=document.createRange(),raw=node.textContent||'',display=style.textTransform==='uppercase'?raw.toLocaleUpperCase():raw;
-   const fontSize=parseFloat(style.fontSize)||50;
-   for(let i=0;i<raw.length;i++){
-    range.setStart(node,i);range.setEnd(node,i+1);
-    const rect=range.getBoundingClientRect();
-    if(!rect.width||!rect.height)continue;
-    const ch=display[i]||raw[i];
-    if(!ch||/\s/.test(ch))continue;
-    const x=rect.left-titleRect.left+pad;
-    const y=rect.top-titleRect.top+pad+fontSize*.82;
-    maskCtx.fillText(ch,x,y);
-   }
-  }else{
-   const text=(storyTitle.textContent||'').toLocaleUpperCase();
-   maskCtx.fillText(text,pad,pad+parseFloat(style.fontSize)*.82);
-  }
-  let pixels=[];
-  try{
-   const data=maskCtx.getImageData(0,0,mask.width,mask.height).data;
-   const step=Math.max(2,Math.round(2.6*dpr));
-   for(let y=1;y<mask.height;y+=step){
-    for(let x=1;x<mask.width;x+=step){
-     if(data[(y*mask.width+x)*4+3]>95){
-      pixels.push({
-       x:titleRect.left-stageRect.left-pad+x/dpr,
-       y:titleRect.top-stageRect.top-pad+y/dpr
-      });
-     }
-    }
-   }
-  }catch(error){pixels=[];}
-  if(!pixels.length)return;
-  const count=particleCount();
-  for(let i=0;i<count;i++){
-   const p=particles[i],target=pixels[Math.floor((i+.5)*pixels.length/count)%pixels.length];
-   p.tx=target.x;p.ty=target.y;
-   if(!initialized){
-    p.x=p.tx+(Math.random()-.5)*5;p.y=p.ty+(Math.random()-.5)*5;p.vx=0;p.vy=0;
-   }else{
-    p.vx+=(Math.random()-.5)*9;p.vy+=(Math.random()-.5)*9;
-   }
-  }
-  initialized=true;targetsReady=true;active=true;
- };
- const scatter=()=>{
-  if(!initialized||!targetsReady)return;
-  const titleRect=storyTitle.getBoundingClientRect(),stageRect=storyStage.getBoundingClientRect();
-  const cx=titleRect.left-stageRect.left+titleRect.width*.5,cy=titleRect.top-stageRect.top+titleRect.height*.5;
-  for(let i=0;i<particleCount();i++){
-   const p=particles[i],dx=p.x-cx,dy=p.y-cy,len=Math.max(1,Math.hypot(dx,dy));
-   const impulse=36+(i%11)*8;
-   p.vx+=(dx/len)*impulse+(Math.random()-.5)*34;
-   p.vy+=(dy/len)*impulse+(Math.random()-.5)*34;
-  }
-  active=true;
- };
- const update=(dt,px,py,velocity,now,progress)=>{
-  if(!initialized||!targetsReady)return false;
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  ctx.clearRect(0,0,width,height);
-  const light=storyStage.dataset.tone==='light';
-  const scrollEnergy=clamp01(Math.abs(velocity)*.62);
-  const travelPhase=progress*Math.PI*18;
-  let unsettled=false;
-  for(let i=0;i<particleCount();i++){
-   const p=particles[i],depth=.45+(i%9)*.12;
-   const waveA=Math.sin(travelPhase+p.seed*1.7);
-   const waveB=Math.cos(travelPhase*.73+p.seed*2.3);
-   const displacement=2.5+scrollEnergy*25;
-   const tx=p.tx+px*(5+depth*7)+waveA*displacement*depth;
-   const ty=p.ty+py*(3+depth*5)+waveB*displacement*.58*depth;
-   const ax=(tx-p.x)*36-p.vx*8.6,ay=(ty-p.y)*36-p.vy*8.6;
-   p.vx+=ax*dt;p.vy+=ay*dt;
-   const damping=Math.exp(-dt*2.5);
-   p.vx*=damping;p.vy*=damping;
-   p.x+=p.vx*dt;p.y+=p.vy*dt;
-   const speed=Math.hypot(p.vx,p.vy),distance=Math.hypot(tx-p.x,ty-p.y);
-   if(distance>.5||speed>1.05)unsettled=true;
-   const alpha=Math.min(.94,.56+speed*.006);
-   ctx.globalAlpha=alpha;
-   ctx.fillStyle=light?(i%2===0?'#B74725':'#005F78'):(i%2===0?'#FFB17D':'#8AE9F2');
-   const size=p.size*(1+Math.min(1.6,speed*.018));
-   const stretch=1+Math.min(4,speed*.055);
-   ctx.fillRect(p.x-size*stretch*.5,p.y-size*.5,size*stretch,size);
-  }
-  ctx.globalAlpha=1;
-  active=unsettled;
-  return active;
- };
- resize();
- return {resize,setText,scatter,update,isActive:()=>active};
-};
-storyParticleField=createStoryParticleField();
+const createStoryParticleField=()=>({
+ resize(){},setText(){},scatter(){},update(){return false;},isActive(){return false;}
+});
+
 const smoothStory=value=>{const t=storyClamp(value);return t*t*(3-2*t);};
 const initStory3D=()=>{
  if(!window.THREE||!storyCanvas)return;
