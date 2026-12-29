@@ -254,10 +254,24 @@ header::after{content:"";position:absolute;left:1.6rem;right:1.6rem;bottom:-1px;
 .tiles h3{font:400 clamp(1.4rem,3vw,2.4rem) Archivo,sans-serif;font-stretch:125%}
 .tiles article::after,.plans article::after{display:none}
 footer a{color:inherit;font-size:.85rem}
-#sound{font-size:.8rem}
-@media(max-width:760px){#sound{display:none}
+/* Quiet, text-only controls: no pill, border or glass surface. */
+#cue{gap:1.35rem;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));}
+#cue button,#sound{
+  appearance:none;border:0;border-radius:0;padding:0;background:transparent;
+  color:inherit;backdrop-filter:none;box-shadow:none;font:inherit;
+  letter-spacing:.015em;opacity:.78;transition:opacity .2s;
 }
-#sound{position:fixed;z-index:11;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));font-size:.8rem;display:block}
+#cue button:hover,#sound:hover{opacity:1;background:transparent;color:inherit}
+#skip{text-decoration:none}
+#skip:hover{text-decoration:underline;text-underline-offset:4px}
+#sound{display:inline-flex;align-items:center;gap:.42rem}
+.sound-icon{width:16px;height:16px;display:block;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+#sound[aria-pressed="true"] .sound-icon{opacity:1}
+#sound[aria-pressed="false"] .sound-wave{opacity:.28}
+@media(max-width:760px){
+  #cue{left:1rem;right:1rem;translate:0 0;justify-content:center;gap:1rem;font-size:.75rem}
+  #sound{display:inline-flex}
+}
 
 /* audit fixes */
 body.intro header,body.intro #where{opacity:0;visibility:hidden}
