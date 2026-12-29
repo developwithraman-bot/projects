@@ -20,7 +20,7 @@ jobs:
   deploy:
     name: Build ZIP source and deploy Formworks
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     defaults:
       run:
         working-directory: formworks
@@ -77,8 +77,129 @@ jobs:
           console.log(`ZIP build verified: ${refs.length} generated bundle references.`);
           NODE
 
+      - name: Type-check the full React source
+        run: |
+          cd .zip-source
+          bun run lint
+
       - name: Deploy the ZIP build to Cloudflare Workers
         run: npx --yes wrangler@latest deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.DEVELOPWITHRAMAN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Install Playwright Chromium for live browser QA
+        run: |
+          npm install --prefix /tmp/formworks-qa playwright
+          /tmp/formworks-qa/node_modules/.bin/playwright install --with-deps chromium
+
+      - name: Test the deployed website on desktop and mobile
+        run: |
+          mkdir -p .qa-output
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs');
+          const { chromium } = require('/tmp/formworks-qa/node_modules/playwright');
+
+          (async () => {
+            const browser = await chromium.launch({
+              headless: true,
+              args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'],
+            });
+            const results = {};
+            const failures = [];
+            let submittedPayload = null;
+
+            async function inspectViewport(name, viewport, mobile = false) {
+              const page = await browser.newPage({ viewport, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: 1 });
+              page.on('pageerror', (error) => failures.push(name + ' pageerror: ' + error.message));
+              page.on('requestfailed', (request) => {
+                if (request.url().startsWith('https://formworks.ramans.workers.dev/')) {
+                  failures.push(name + ' request failed: ' + request.url() + ' — ' + request.failure()?.errorText);
+                }
+              });
+              page.on('response', (response) => {
+                if (response.url().startsWith('https://formworks.ramans.workers.dev/') && response.status() >= 400) {
+                  failures.push(name + ' HTTP ' + response.status() + ': ' + response.url());
+                }
+              });
+              await page.route('**/api/enquiry', async (route) => {
+                submittedPayload = route.request().postDataJSON();
+                await route.fulfill({
+                  status: 201,
+                  contentType: 'application/json',
+                  body: JSON.stringify({ ok: true, reference: 'FW-QA12345', message: 'Your enquiry has been received.' }),
+                });
+              });
+
+              const response = await page.goto('https://formworks.ramans.workers.dev/', { waitUntil: 'networkidle', timeout: 60000 });
+              assert(response && response.status() === 200, name + ': homepage must return HTTP 200');
+              await page.waitForTimeout(3500);
+              const home = await page.evaluate(() => ({
+                title: document.title,
+                rootTextLength: document.querySelector('#root')?.innerText?.trim().length || 0,
+                canvasCount: document.querySelectorAll('#root canvas').length,
+                sceneCount: document.querySelectorAll('.scene-layer').length,
+                stageCount: document.querySelectorAll('.stage-layer').length,
+                plans: !!document.querySelector('#plansec'),
+                faq: !!document.querySelector('#faq'),
+                viewportWidth: window.innerWidth,
+                documentWidth: document.documentElement.scrollWidth,
+                documentHeight: document.documentElement.scrollHeight,
+              }));
+              assert(home.rootTextLength > 200, name + ': React root is empty or incomplete');
+              assert(home.plans && home.faq, name + ': editorial content missing');
+              assert(home.documentWidth <= home.viewportWidth + 1, name + ': horizontal overflow detected');
+              await page.screenshot({ path: '.qa-output/' + name + '-home.png', fullPage: false });
+
+              await page.locator('#plansec').scrollIntoViewIfNeeded();
+              await page.waitForTimeout(1200);
+              await page.screenshot({ path: '.qa-output/' + name + '-plans.png', fullPage: false });
+
+              if (name === 'desktop') {
+                await page.getByRole('button', { name: /Build this/i }).first().click();
+                const dialog = page.locator('dialog.studio-dialog');
+                await dialog.waitFor({ state: 'visible', timeout: 5000 });
+                await dialog.locator('textarea').fill('A complete browser QA enquiry with enough detail to pass validation.');
+                await dialog.getByRole('button', { name: /Continue/i }).click();
+                await dialog.locator('input[autocomplete="name"]').fill('Formworks QA');
+                await dialog.locator('input[autocomplete="email"]').fill('qa@example.com');
+                await dialog.locator('input[type="checkbox"]').check();
+                await dialog.getByRole('button', { name: /Send enquiry/i }).click();
+                await dialog.getByText(/Your enquiry has been received and saved/i).waitFor({ state: 'visible', timeout: 10000 });
+                assert(submittedPayload && submittedPayload.project_type === 'launch_page', 'Enquiry form must map Launch page to launch_page');
+                assert(submittedPayload.consent === true, 'Enquiry form must send explicit consent');
+                assert(submittedPayload.started_at > 0, 'Enquiry form must send the anti-spam start timestamp');
+                results.enquiry = { submitted: true, project_type: submittedPayload.project_type, reference: 'FW-QA12345' };
+                await dialog.getByRole('button', { name: 'Done' }).click();
+                await page.waitForTimeout(250);
+              }
+
+              results[name] = home;
+              await page.close();
+            }
+
+            try {
+              await inspectViewport('desktop', { width: 1440, height: 960 });
+              await inspectViewport('mobile', { width: 390, height: 844 }, true);
+              results.failures = failures;
+              fs.writeFileSync('.qa-output/results.json', JSON.stringify(results, null, 2));
+              assert.equal(failures.length, 0, failures.join('\\n'));
+              console.log(JSON.stringify(results, null, 2));
+            } finally {
+              await browser.close();
+            }
+          })().catch((error) => {
+            console.error(error);
+            process.exitCode = 1;
+          });
+          NODE
+
+      - name: Upload browser screenshots and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: formworks-browser-qa
+          path: formworks/.qa-output/
+          if-no-files-found: ignore
+          retention-days: 7
