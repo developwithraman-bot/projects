@@ -1377,6 +1377,116 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}.story-stage{transition:back
 #track .card .card-kicker,#track .card .card-link{z-index:2!important}
 @media(max-width:760px){#track .card{width:clamp(218px,76vw,278px)!important;max-width:none!important}}
 </style>
+<style id="formworks-selected-work-3d">
+/* 3D coverflow: compact front card, angled depth previews, no card collisions. */
+#work{overflow:hidden!important}
+#work .work-head{margin-bottom:0!important}
+#gal{
+ position:relative!important;isolation:isolate!important;width:100%!important;
+ height:clamp(450px,49vw,560px)!important;min-height:430px!important;
+ margin:0 auto!important;overflow:hidden!important;
+ perspective:1480px!important;perspective-origin:50% 47%!important;
+ transform-style:preserve-3d!important;touch-action:pan-y!important;
+ cursor:grab!important;user-select:none!important;-webkit-user-select:none!important;
+}
+#gal.is-dragging{cursor:grabbing!important}
+#track{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ padding:0!important;margin:0!important;pointer-events:none!important;
+ transform-style:preserve-3d!important;perspective:1480px!important;
+}
+#track .card{
+ position:absolute!important;left:50%!important;top:50%!important;
+ display:block!important;width:var(--work-card-width,300px)!important;max-width:none!important;
+ margin:0!important;padding:0!important;pointer-events:auto!important;
+ text-decoration:none!important;color:#171a1d!important;background:transparent!important;
+ border:0!important;border-radius:0!important;outline:none!important;
+ transform-style:preserve-3d!important;backface-visibility:hidden!important;
+ transform-origin:50% 52%!important;will-change:transform,opacity,filter!important;
+ transition:none!important;filter:none!important;isolation:isolate!important;
+}
+#track .card:after{display:none!important;content:none!important}
+#track .card .art{
+ position:relative!important;display:block!important;width:100%!important;
+ height:auto!important;aspect-ratio:16/10!important;margin:0!important;padding:0!important;
+ overflow:hidden!important;border:1px solid rgba(20,28,31,.18)!important;
+ border-radius:3px!important;background:#080a0d!important;
+ transform:translateZ(18px)!important;transform-style:preserve-3d!important;
+ box-shadow:0 28px 78px rgba(8,12,18,.25),inset 0 1px 0 rgba(255,255,255,.25)!important;
+}
+#track .card .art:before,#track .card .art:after{
+ display:none!important;content:none!important;opacity:0!important;background:none!important;
+}
+#track .card .art img{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;max-width:none!important;
+ object-fit:cover!important;object-position:center!important;
+ opacity:1!important;visibility:visible!important;filter:none!important;
+ transform:none!important;transition:transform .65s cubic-bezier(.2,.8,.2,1)!important;
+}
+#track .card:hover .art img,#track .card:focus-visible .art img{transform:scale(1.035)!important}
+#track .card .card-kicker{
+ position:absolute!important;z-index:3!important;left:14px!important;top:13px!important;
+ display:block!important;color:rgba(255,255,255,.94)!important;
+ font:7px/1.3 var(--form-mono,monospace)!important;letter-spacing:.14em!important;
+ text-transform:uppercase!important;text-shadow:0 1px 9px rgba(0,0,0,.58)!important;
+}
+#track .card .card-link{
+ position:absolute!important;z-index:3!important;right:13px!important;bottom:12px!important;
+ display:flex!important;align-items:center!important;gap:9px!important;
+ color:#fff!important;font:7px/1 var(--form-mono,monospace)!important;
+ letter-spacing:.12em!important;text-shadow:0 1px 9px rgba(0,0,0,.58)!important;
+ opacity:.9!important;transition:opacity .2s,transform .2s!important;
+}
+#track .card .card-link b{font-size:12px!important;font-weight:400!important}
+#track .card:hover .card-link,#track .card:focus-visible .card-link{opacity:1!important;transform:translate(2px,-1px)!important}
+#track .card .card-preview-note{
+ position:absolute!important;z-index:4!important;left:13px!important;bottom:12px!important;
+ color:rgba(255,255,255,.85)!important;font:6px/1 var(--form-mono,monospace)!important;
+ letter-spacing:.12em!important;text-shadow:0 1px 8px rgba(0,0,0,.7)!important;
+}
+#track .card .card-caption{
+ display:flex!important;align-items:baseline!important;justify-content:space-between!important;
+ gap:12px!important;padding:14px 2px 0!important;transform:translateZ(14px)!important;
+}
+#track .card h3{
+ margin:0!important;color:#171a1d!important;
+ font:500 15px/1.1 var(--form-display,sans-serif)!important;
+ letter-spacing:-.035em!important;white-space:nowrap!important;transform:none!important;
+}
+#track .card .card-caption p{
+ margin:0!important;color:#777e80!important;
+ font:7px/1.25 var(--form-mono,monospace)!important;
+ letter-spacing:.09em!important;text-align:right!important;text-transform:uppercase!important;
+ transform:none!important;
+}
+#track .card:focus-visible .art{outline:2px solid #a6755f!important;outline-offset:6px!important}
+.gallery-orbit,.gallery-energy,.gallery-vignette{display:none!important}
+.gallery-rail{position:relative!important;z-index:5!important;max-width:none!important;padding:0 6vw!important;margin:0 auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important}
+.gallery-index{min-width:0!important;gap:10px!important}
+.gallery-index i{width:68px!important;height:1px!important;background:#c2c4be!important;position:relative!important;overflow:hidden!important}
+.gallery-index i:after{content:""!important;display:block!important;width:100%!important;height:1px!important;background:#9f725e!important;transform:scaleX(var(--gallery-progress,0))!important;transform-origin:left center!important}
+.gallery-controls{gap:8px!important}
+.gallery-controls button{width:40px!important;height:40px!important;border-radius:50%!important;border:1px solid rgba(29,29,31,.22)!important;background:transparent!important;color:#1d1d1f!important;font-size:17px!important}
+.gallery-controls button:hover{background:#1d1d1f!important;color:#fff!important}
+.gallery-rail>p{margin:0!important;color:#858b8d!important;font:7px/1 var(--form-mono,monospace)!important;letter-spacing:.14em!important}
+@media(max-width:760px){
+ #gal{height:438px!important;min-height:410px!important;perspective:1050px!important;perspective-origin:50% 46%!important}
+ #track{perspective:1050px!important}
+ #track .card .card-kicker{left:10px!important;top:10px!important;font-size:6px!important}
+ #track .card .card-link{right:10px!important;bottom:10px!important;font-size:6px!important}
+ #track .card .card-caption{padding-top:10px!important;gap:7px!important}
+ #track .card h3{font-size:13px!important}
+ #track .card .card-caption p{font-size:6px!important;letter-spacing:.05em!important}
+ .gallery-rail{padding:0 6vw!important;gap:10px!important;flex-wrap:wrap!important}
+ .gallery-index{gap:7px!important}.gallery-index i{width:36px!important}
+ .gallery-controls button{width:34px!important;height:34px!important}
+ .gallery-rail>p{display:block!important;flex-basis:100%!important;font-size:6px!important;text-align:left!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #track .card .art img,#track .card .card-link{transition:none!important}
+}
+</style>
 </head>
 <body>
 <div class="site-cursor" id="site-cursor" aria-hidden="true"></div><div class="site-cursor-ring" id="site-cursor-ring" aria-hidden="true"></div>
@@ -1419,7 +1529,7 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}.story-stage{transition:back
 <section id="work">
  <div class="work-head">
   <div><span class="work-kicker">02 / THE SELECTED STUDIES</span><h2>Selected work<span class="work-period">.</span></h2></div>
-  <p class="m">A collection of live digital work.<br><span>Endless loop · Drag or swipe</span></p>
+  <p class="m">Nine live projects. One continuous orbit.<br><span>3D coverflow · Drag to explore</span></p>
  </div>
  <div id="gal" tabindex="0" role="region" aria-label="Endless carousel of live website screenshots">
   <div class="gallery-energy" aria-hidden="true"></div>
@@ -1429,9 +1539,9 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}.story-stage{transition:back
   <div class="gallery-vignette" aria-hidden="true"></div>
  </div>
  <div class="gallery-rail">
-  <div class="gallery-index"><span id="gallery-current">01</span><i></i><span>08</span><small>LIVE WEBSITE CAPTURES</small></div>
+  <div class="gallery-index"><span id="gallery-current">01</span><i></i><span>09</span><small>SELECTED LIVE PROJECTS</small></div>
   <div class="gallery-controls"><button data-magnetic type="button" id="gallery-prev" aria-label="Previous project">←</button><button data-magnetic type="button" id="gallery-next" aria-label="Next project">→</button></div>
-  <p>CONTINUOUS LOOP / DRAG TO EXPLORE</p>
+  <p>INFINITE 3D LOOP / DRAG TO ROTATE</p>
  </div>
 </section>
 <section id="services" class="gray"><div class="section-heading"><span class="section-kicker">03 / THE PRACTICE</span><h2>What we make<span class="brand-period">.</span></h2><p>From the first frame to the final interaction, every layer has a purpose.</p></div><div class="bento">
@@ -1474,13 +1584,18 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
  panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
  addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
 })();
-const projectData=[{"name":"KASANE","type":"Interactive visual archive","tag":"VISUAL ARCHIVE","url":"https://kasane.ramans.workers.dev","image":"/work-thumbnails/kasane.jpg"},{"name":"KASANE AUDIO","type":"Interactive product experience","tag":"PERSONAL AUDIO","url":"https://kasane-audio.ramans.workers.dev","image":"/work-thumbnails/kasane-audio.jpg"},{"name":"KYO","type":"Independent image journal","tag":"IMAGE CULTURE","url":"https://kyo.ramans.workers.dev","image":"/work-thumbnails/kyo.jpg"},{"name":"SOLSTICE","type":"Interactive glass observatory","tag":"LIGHT / SPACE / TIME","url":"https://solstice.ramans.workers.dev","image":"/work-thumbnails/solstice.jpg"},{"name":"AURELLE","type":"Considered fashion storefront","tag":"FASHION / EDITION 01","url":"https://aurelle.ramans.workers.dev","image":"/work-thumbnails/aurelle.jpg"},{"name":"MORROW","type":"Contemporary wardrobe","tag":"FASHION / COLLECTION 01","url":"https://morrow.ramans.workers.dev","image":"/work-thumbnails/morrow.jpg"},{"name":"ORNATE","type":"Kolkata fashion studio","tag":"FASHION / KOLKATA","url":"https://ornate.ramans.workers.dev","image":"/work-thumbnails/ornate.jpg"},{"name":"STUDIO SHUBHRA","type":"Photography studio","tag":"PHOTOGRAPHY / SHYAMNAGAR","url":"https://shubhra-studio.ramans.workers.dev","image":"/work-thumbnails/shubhra-studio.jpg"}];
+const projectData=[{"name":"KASANE","type":"Japanese visual archive","tag":"01 / VISUAL ARCHIVE","url":"https://kasane.ramans.workers.dev","image":"/work-thumbnails/kasane.jpg"},{"name":"KASANE AUDIO","type":"Personal audio experience","tag":"02 / PERSONAL AUDIO","url":"https://kasane-audio.ramans.workers.dev","image":"/work-thumbnails/kasane-audio.jpg"},{"name":"SOLSTICE","type":"The glass observatory","tag":"03 / LIGHT · SPACE · TIME","url":"https://solstice.ramans.workers.dev","image":"/work-thumbnails/solstice.jpg"},{"name":"KOHRA","type":"A tea house in the mist","tag":"04 / TEA · ORIGIN · RITUAL","url":"https://kohra.ramans.workers.dev","image":"/work-thumbnails/kohra.jpg"},{"name":"KYO","type":"Independent image journal","tag":"05 / TOKYO IMAGE CULTURE","url":"https://kyo.ramans.workers.dev","image":"/work-thumbnails/kyo.jpg"},{"name":"AURELLE","type":"Considered fashion storefront","tag":"06 / FASHION · EDITION 01","url":"https://aurelle.ramans.workers.dev","image":"/work-thumbnails/aurelle.jpg"},{"name":"SABLE","type":"Material and light studies","tag":"07 / FORM · LIGHT · MATTER","url":"https://sable.ramans.workers.dev","image":"/work-thumbnails/sable.jpg"},{"name":"PARALLAX","type":"A gravitational lensing study","tag":"08 / DEEP FIELD STUDY","url":"https://parallax.ramans.workers.dev","image":"/work-thumbnails/parallax.jpg"},{"name":"OBSCURA","type":"Monochrome spatial experiment","tag":"09 / VISUAL EXPERIMENT","url":"https://obscura.ramans.workers.dev","image":"/work-thumbnails/obscura.jpg","previewNote":"PREVIEW UNAVAILABLE"}];
 $('track').innerHTML=projectData.map((p,i)=>{
- const n=String(i+1).padStart(2,'0');
+ const index=String(i+1).padStart(2,'0');
+ const note=p.previewNote?'<span class="card-preview-note">'+p.previewNote+'</span>':'';
  return '<a class="card" href="'+p.url+'" target="_blank" rel="noopener noreferrer" aria-label="Open '+p.name+' website in a new tab" data-project="'+i+'">'+
-  '<div class="art"><img src="'+p.image+'" alt="'+p.name+' website screenshot" loading="eager" decoding="async" draggable="false">'+
-  '<span class="card-kicker">'+n+' / '+p.tag+'</span><span class="card-link">OPEN LIVE SITE <b>↗</b></span></div>'+
-  '<div class="card-caption"><h3>'+p.name+'</h3><p>'+p.type+'</p></div></a>';
+  '<div class="art">'+
+   '<img src="'+p.image+'" alt="'+p.name+' website screenshot" loading="eager" decoding="async" draggable="false">'+
+   '<span class="card-kicker">'+p.tag+'</span>'+note+
+   '<span class="card-link">OPEN LIVE SITE <b>↗</b></span>'+
+  '</div>'+
+  '<div class="card-caption"><h3>'+p.name+'</h3><p>'+p.type+'</p></div>'+
+ '</a>';
 }).join('');
 /* PHASE 2 — one reversible scroll-progress driver and a plain cube */
 const storyRoot=$('top'),storyStage=$('story-stage'),storyCanvas=$('story-canvas');
@@ -1714,77 +1829,102 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){measureSt
 measureStoryProgress();
 if(storyInView){renderStoryFrame();scheduleStoryFrame();}
 
-/* Endless horizontal project belt. Auto-motion never pauses while hovering or dragging. */
+/* Infinite 3D coverflow — continuous auto orbit + additive drag/inertia. */
 const gallery=$('gal'),track=$('track'),cards=[...track.children],galleryState={position:0};
-let galleryCardWidth=0,galleryGap=28,galleryStep=0,galleryTotal=0,galleryMomentum=0;
-let galleryDragging=false,galleryPointerId=null,galleryStartX=0,galleryLastX=0,galleryLastTime=0,galleryMoved=false,gallerySuppressUntil=0;
+let galleryCardWidth=300,galleryGap=58,galleryStep=358,galleryTotal=0,galleryMomentum=0;
+let galleryDragging=false,galleryPointerId=null,galleryLastX=0,galleryLastTime=0,galleryMoved=false,gallerySuppressUntil=0,galleryDragVelocity=0;
 let galleryMeasureReady=false,lastGalleryActive=-1;
 const galleryMod=(value,modulus)=>((value%modulus)+modulus)%modulus;
+const wrapGalleryOffset=(value,count)=>((value+count/2)%count+count)%count-count/2;
 const renderGallery=()=>{
  if(!galleryTotal)return;
- const leftInset=Math.max(18,Math.min(62,gallery.clientWidth*.05)),centerX=gallery.clientWidth*.5;
- let nearest=0,nearestDistance=Infinity;
+ const mobile=innerWidth<760;
  cards.forEach((card,index)=>{
-  const x=galleryMod(index*galleryStep-galleryState.position+galleryTotal,galleryTotal)+leftInset;
-  card.style.setProperty('--loop-x',x.toFixed(2)+'px');
-  const distance=Math.abs(x+galleryCardWidth*.5-centerX);
-  if(distance<nearestDistance){nearestDistance=distance;nearest=index;}
+  const offset=wrapGalleryOffset(index-galleryState.position,cards.length);
+  const distance=Math.abs(offset);
+  const x=offset*galleryStep;
+  const y=distance*(mobile?8:11)+Math.sin(offset*.72)*3;
+  const z=(mobile?24:38)-distance*(mobile?82:98)-Math.min(distance*distance,12)*(mobile?5:8);
+  const yaw=-Math.sign(offset)*Math.min(mobile?29:34,distance*(mobile?22:24));
+  const roll=-Math.sign(offset)*Math.min(3.5,distance*.8);
+  const scale=Math.max(mobile?.68:.7,1-Math.min(distance,4)*(mobile?.07:.065));
+  const opacity=Math.max(.26,1-Math.min(distance,4)*(mobile?.15:.13));
+  const blur=Math.min(1.2,distance*.24);
+  gsap.set(card,{
+   xPercent:-50,yPercent:-50,x,y,z,rotationY:yaw,rotationZ:roll,
+   rotationX:Math.min(2.4,distance*.5),scale,autoAlpha:opacity,
+   filter:'blur('+blur.toFixed(2)+'px)',zIndex:100-Math.round(distance*9),
+   transformPerspective:mobile?1050:1480,force3D:true
+  });
  });
- if(nearest!==lastGalleryActive){
-  lastGalleryActive=nearest;
+ const active=((Math.round(galleryState.position)%cards.length)+cards.length)%cards.length;
+ if(active!==lastGalleryActive){
+  lastGalleryActive=active;
   const current=$('gallery-current'),progress=document.querySelector('.gallery-index i');
-  if(current)current.textContent=String(nearest+1).padStart(2,'0');
-  if(progress)progress.style.setProperty('--gallery-progress',String((nearest+1)/cards.length));
+  if(current)current.textContent=String(active+1).padStart(2,'0');
+  if(progress)progress.style.setProperty('--gallery-progress',String((active+1)/cards.length));
  }
 };
 const measureGallery=()=>{
  const width=gallery.clientWidth,phase=galleryTotal?galleryMod(galleryState.position,galleryTotal)/galleryTotal:0;
- galleryGap=width<760?17:28;
- galleryCardWidth=width<760?Math.min(278,Math.max(218,width*.76)):Math.min(300,Math.max(224,width*.22));
- galleryStep=galleryCardWidth+galleryGap;galleryTotal=galleryStep*cards.length;
- const leftInset=Math.max(18,Math.min(62,width*.05)),desiredX=width*.5-galleryCardWidth*.5-leftInset;
- galleryState.position=galleryMeasureReady?phase*galleryTotal:galleryTotal-desiredX;
- galleryMeasureReady=true;track.style.setProperty('--work-card-width',galleryCardWidth+'px');
- galleryState.position=galleryMod(galleryState.position,galleryTotal);renderGallery();
+ const mobile=innerWidth<760;
+ galleryGap=mobile?34:58;
+ galleryCardWidth=mobile?Math.min(246,Math.max(218,width*.67)):Math.min(314,Math.max(260,width*.235));
+ galleryStep=galleryCardWidth+galleryGap;
+ galleryTotal=cards.length;
+ galleryMeasureReady=true;
+ track.style.setProperty('--work-card-width',galleryCardWidth+'px');
+ renderGallery();
 };
 const galleryTick=(time,delta)=>{
  if(document.hidden||!galleryTotal)return;
- const dt=Math.max(0,Math.min(48,delta||16)),cycleSpeed=still?8:23;
- galleryState.position=galleryMod(galleryState.position+(cycleSpeed/1000)*dt+galleryMomentum*dt,galleryTotal);
- galleryMomentum*=Math.exp(-dt*(still?.012:.006));
- if(Math.abs(galleryMomentum)<.0007)galleryMomentum=0;
+ const dt=Math.max(0,Math.min(40,delta||16))/1000;
+ const cycleSpeed=still?.038:.12;
+ galleryState.position=galleryMod(galleryState.position+cycleSpeed*dt+galleryMomentum*dt,galleryTotal);
+ galleryMomentum*=Math.exp(-dt*(still?1.8:2.15));
+ if(Math.abs(galleryMomentum)<.012)galleryMomentum=0;
  renderGallery();
 };
 gallery.addEventListener('pointerdown',event=>{
  if(event.button!==undefined&&event.button!==0)return;
+ if(event.target.closest('button'))return;
  galleryDragging=true;galleryPointerId=event.pointerId;
- galleryStartX=galleryLastX=event.clientX;galleryLastTime=performance.now();
- galleryMoved=false;galleryMomentum=0;gallery.classList.add('is-dragging');
+ galleryLastX=event.clientX;galleryLastTime=performance.now();
+ galleryMoved=false;galleryDragVelocity=0;galleryMomentum=0;
+ gallery.classList.add('is-dragging');
 });
 gallery.addEventListener('pointermove',event=>{
  if(!galleryDragging||event.pointerId!==galleryPointerId)return;
  const now=performance.now(),dx=event.clientX-galleryLastX,dt=Math.max(1,now-galleryLastTime);
- if(Math.abs(event.clientX-galleryStartX)>5){
-  galleryMoved=true;
-  if(!gallery.hasPointerCapture(event.pointerId)){try{gallery.setPointerCapture(event.pointerId);}catch(error){}}
+ if(Math.abs(dx)>0.1){
+  if(Math.abs(dx)>5||galleryMoved){
+   if(!galleryMoved){galleryMoved=true;gallerySuppressUntil=now+360;}
+   if(!gallery.hasPointerCapture(event.pointerId)){try{gallery.setPointerCapture(event.pointerId);}catch(error){}}
+   galleryState.position=galleryMod(galleryState.position-dx/galleryStep,galleryTotal);
+   galleryDragVelocity=-(dx/dt)*1000/galleryStep;
+   renderGallery();
+  }
  }
- if(galleryMoved&&galleryTotal){galleryState.position=galleryMod(galleryState.position-dx,galleryTotal);galleryMomentum=-(dx/dt)*.22;renderGallery();}
  galleryLastX=event.clientX;galleryLastTime=now;
 },{passive:true});
 const finishGalleryDrag=event=>{
  if(!galleryDragging||event.pointerId!==galleryPointerId)return;
  galleryDragging=false;galleryPointerId=null;gallery.classList.remove('is-dragging');
- if(galleryMoved)gallerySuppressUntil=performance.now()+280;
+ if(galleryMoved){
+  gallerySuppressUntil=performance.now()+360;
+  galleryMomentum=Math.max(-1.55,Math.min(1.55,galleryDragVelocity*.48));
+ }
  galleryMoved=false;
 };
 gallery.addEventListener('pointerup',finishGalleryDrag);
 gallery.addEventListener('pointercancel',finishGalleryDrag);
 gallery.addEventListener('lostpointercapture',()=>{galleryDragging=false;galleryPointerId=null;gallery.classList.remove('is-dragging');});
-gallery.addEventListener('click',event=>{if(performance.now()<gallerySuppressUntil){event.preventDefault();event.stopImmediatePropagation();}},true);
+gallery.addEventListener('click',event=>{
+ if(performance.now()<gallerySuppressUntil){event.preventDefault();event.stopImmediatePropagation();}
+},true);
 const moveGallery=direction=>{
- if(!galleryTotal)return;
- galleryMomentum+=direction*.055;
- galleryState.position=galleryMod(galleryState.position+direction*galleryStep*.72,galleryTotal);renderGallery();
+ galleryMomentum+=direction*.95;
+ renderGallery();
 };
 $('gallery-prev').addEventListener('click',()=>moveGallery(-1));
 $('gallery-next').addEventListener('click',()=>moveGallery(1));
@@ -1797,7 +1937,10 @@ window.addEventListener('resize',measureGallery,{passive:true});
 if(window.gsap)gsap.ticker.add(galleryTick);
 else{
  let lastGalleryFrame=0;
- const fallbackGalleryTick=now=>{galleryTick(now,lastGalleryFrame?now-lastGalleryFrame:16);lastGalleryFrame=now;requestAnimationFrame(fallbackGalleryTick);};
+ const fallbackGalleryTick=now=>{
+  galleryTick(now,lastGalleryFrame?now-lastGalleryFrame:16);
+  lastGalleryFrame=now;requestAnimationFrame(fallbackGalleryTick);
+ };
  requestAnimationFrame(fallbackGalleryTick);
 }
 /* Formworks identity: metallic twin geometry, sampled particle meshes and atmospheric camera depth. */
@@ -1878,7 +2021,7 @@ if(window.gsap&&window.ScrollTrigger&&!still){
  gsap.from('.creator-card',{y:70,rotateX:9,autoAlpha:0,stagger:.13,duration:1.05,ease:'power3.out',scrollTrigger:{trigger:'.creator-grid',start:'top 82%'}});
  gsap.from('.creator-mark',{scale:.72,autoAlpha:0,stagger:.12,duration:1.1,ease:'power4.out',scrollTrigger:{trigger:'.creator-grid',start:'top 78%'}});
  gsap.from('.work-head',{y:58,autoAlpha:0,filter:'blur(12px)',duration:1,ease:'power3.out',scrollTrigger:{trigger:'.work-head',start:'top 82%'}});
- gsap.from('#gal .gallery-index',{y:8,autoAlpha:0,duration:.7,ease:'power2.out',scrollTrigger:{trigger:'#gal',start:'top 82%'}});
+
  gsap.from('.section-heading > *',{y:48,autoAlpha:0,filter:'blur(10px)',stagger:.1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#services',start:'top 75%'}});
  gsap.from('.bento > *',{y:56,rotateX:5,autoAlpha:0,stagger:.09,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.bento',start:'top 78%'}});
  gsap.from('#process > *',{y:44,autoAlpha:0,filter:'blur(9px)',stagger:.1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#process',start:'top 78%'}});
