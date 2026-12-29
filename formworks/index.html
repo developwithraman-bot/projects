@@ -430,6 +430,35 @@ dialog[data-lenis-prevent]{width:min(44rem,calc(100vw - 2rem));max-height:min(88
  .formworks-footer .footer-bottom{align-items:flex-start;flex-direction:column;gap:.8rem}
 }
 @media(prefers-reduced-motion:reduce){.footer-social{transition:none}}
+
+/* Founder names resolve from drifting particles instead of profile cards. */
+.team{display:block!important;margin-top:clamp(2.5rem,6vw,5rem)}
+.founder-sequence{display:grid;gap:clamp(2.5rem,7vw,6rem)}
+.founder-stage{display:grid;grid-template-columns:minmax(12rem,.34fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,5vw,5rem);padding:clamp(1.8rem,3.8vw,3.5rem) 0;border-top:1px solid #ffffff28;min-width:0}
+.founder-stage:last-child{border-bottom:1px solid #ffffff28}
+.founder-stage-reverse .founder-stage-meta{order:2}.founder-stage-reverse .founder-word-wrap{order:1}
+.founder-stage-meta{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;position:relative;z-index:1}
+.founder-stage-meta>span{font:500 .62rem/1.4 Inter,sans-serif;letter-spacing:.15em;color:#919191}
+.founder-stage-meta>b{margin-top:.9rem;font:500 clamp(1.35rem,2.4vw,2rem)/1.1 Archivo,sans-serif;color:#f4f2ed}
+.founder-stage-meta>strong{font:500 .82rem/1.4 Inter,sans-serif;color:#d0d0d0}
+.founder-stage-meta>p{max-width:19rem;margin-top:.55rem;color:#a9a9a9;font:400 .82rem/1.65 Inter,sans-serif}
+.founder-word-wrap{height:clamp(7.5rem,19vw,15rem);min-width:0;position:relative;display:grid;place-items:center;overflow:visible;animation:founder-drift 8s ease-in-out infinite}
+.founder-stage-reverse .founder-word-wrap{animation-delay:-3.5s}
+.founder-word-fallback{width:100%;text-align:center;font:600 clamp(2rem,6.4vw,6.2rem)/.95 Archivo,sans-serif;letter-spacing:-.065em;color:#f4f2ed;overflow-wrap:anywhere}
+.founder-particles{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .65s ease;pointer-events:none}
+.founder-word-wrap.is-ready .founder-particles{opacity:1}
+.founder-word-wrap.is-ready .founder-word-fallback{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes founder-drift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-8px,0)}}
+@media(max-width:760px){.founder-stage{grid-template-columns:1fr;gap:1rem;padding:1.8rem 0}.founder-stage-reverse .founder-stage-meta,.founder-stage-reverse .founder-word-wrap{order:initial}.founder-stage-meta{display:grid;grid-template-columns:1fr 1fr;align-items:start}.founder-stage-meta>b,.founder-stage-meta>strong,.founder-stage-meta>p{grid-column:1/-1}.founder-word-wrap{height:clamp(6.5rem,25vw,10rem)}.founder-word-fallback{font-size:clamp(2.1rem,8vw,4rem)}}
+/* Every starting point stays neutral until hovered or keyboard-focused. */
+.plans article,.plans article:hover,.plans .pick,.plans .pick:hover{background:#1c1c1cb8!important;color:#f5f5f5!important;border:1px solid #ffffff22;transform:none;box-shadow:none;position:relative;z-index:0;transition:background .24s ease,color .24s ease,border-color .24s ease,transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease}
+.plans article:hover,.plans article:focus-within{background:#f5f5f5!important;color:#111!important;border-color:#f5f5f5!important;transform:translateY(-4px) scale(1.018);box-shadow:0 18px 42px #0006;z-index:2}
+.plans article h3,.plans article p,.plans article li{color:inherit!important}
+.plans article button{border:1px solid #f5f5f5;background:transparent;color:#f5f5f5;transition:background .24s ease,color .24s ease,border-color .24s ease}
+.plans article:hover button,.plans article:focus-within button{background:#111;color:#f5f5f5;border-color:#111}
+.plans article button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(hover:none){.plans article:active{background:#f5f5f5!important;color:#111!important;transform:scale(1.01)}.plans article:active button{background:#111;color:#fff;border-color:#111}}
+@media(prefers-reduced-motion:reduce){.founder-word-wrap{animation:none}.founder-particles{transition:none}.plans article{transition:none!important}}
 </style></noscript>
 </head>
 <body class="intro">
@@ -476,9 +505,15 @@ dialog[data-lenis-prevent]{width:min(44rem,calc(100vw - 2rem));max-height:min(88
 <article><span>05 / LAUNCH</span><h3>Go live</h3><p>After approval and final payment under the quote, we deploy and hand over the agreed access and documentation.</p><small>YOU RECEIVE · A live site and the agreed handover.</small></article></div></section><section id="team" class="editorial-section team-section">
 <div class="section-top"><span>03 / THE PEOPLE</span><span>ONE SMALL TEAM</span></div>
 <div class="team-intro"><h2 class="wide">Two people.<br><span>Clear ownership.</span></h2><p>Two people, each with a clear job.</p></div>
-<div class="team">
-<article class="team-person"><div class="person-mark" aria-hidden="true">AJ</div><div class="person-meta"><span>01 / GROWTH</span><span>FORMWORKS</span></div><h3>Aryaman Jalan</h3><p class="role">Marketing and referrals head</p><p>Leads how people find Formworks and looks after referrals.</p></article>
-<article class="team-person"><div class="person-mark" aria-hidden="true">RS</div><div class="person-meta"><span>02 / ENGINEERING</span><span>FORMWORKS</span></div><h3>Raman Manohar Singh</h3><p class="role">Tech head</p><p>Leads the technical side of every build.</p></article>
+<div class="founder-sequence" aria-label="The two founders of Formworks">
+ <div class="founder-stage">
+  <div class="founder-stage-meta"><span>01 / GROWTH</span><span>FORMWORKS</span><b>Aryaman Jalan</b><strong>Marketing and referrals head</strong><p>Leads how people find Formworks and looks after referrals.</p></div>
+  <div class="founder-word-wrap"><h3 class="founder-word-fallback">ARYAMAN JALAN</h3><canvas class="founder-particles" data-founder-word="ARYAMAN JALAN" aria-hidden="true"></canvas></div>
+ </div>
+ <div class="founder-stage founder-stage-reverse">
+  <div class="founder-stage-meta"><span>02 / ENGINEERING</span><span>FORMWORKS</span><b>Raman Manohar Singh</b><strong>Tech head</strong><p>Leads the technical side of every build.</p></div>
+  <div class="founder-word-wrap"><h3 class="founder-word-fallback">RAMAN MANOHAR SINGH</h3><canvas class="founder-particles" data-founder-word="RAMAN MANOHAR SINGH" aria-hidden="true"></canvas></div>
+ </div>
 </div></section>
 <section id="services" class="editorial-section services-section">
 <div class="section-top"><span>04 / CAPABILITIES</span><span>BUILT AROUND THE BRIEF</span></div>
@@ -601,7 +636,7 @@ const build=()=>{const had=$('#opts').contains(document.activeElement)&&document
  ['Online store','Bookings','Sign in','Blog','Payments','3D story'].forEach(n=>chip(n,adds.has(n),()=>{adds.has(n)?adds.delete(n):adds.add(n);build()}));
  chip('Phone preview',!!phone,()=>{phone^=1;build()});$('#mock').style.width=phone?'15rem':'100%';
  $('#mock').innerHTML=`<div>yourname.com</div><div class="big wide">Your headline</div>`+[...PLANS[plan][2],...adds].map(n=>`<div>${n}</div>`).join('');$('#sum').textContent=summary()+' Quoted per project.';
- $$('.plans article').forEach((a,i)=>a.classList.toggle('pick',i===plan));if(had)$$('#opts button').find(b=>b.textContent===had)?.focus({preventScroll:true})};
+ $('.plans article').forEach((a,i)=>{const button=a.querySelector('button');if(button)button.setAttribute('aria-pressed',String(i===plan));});if(had)$$('#opts button').find(b=>b.textContent===had)?.focus({preventScroll:true})};
 $('.plans').innerHTML=PLANS.map(([n,d,l])=>`<article><h3 class="wide">${n}</h3><p>${d}</p><ul>${l.map(q=>`<li>${q}</li>`).join('')}</ul><button>Build this</button></article>`).join('');
 $$('.plans button').forEach((b,i)=>b.onclick=()=>{plan=i;build();$('#opts').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})});
 $('#brief').onclick=()=>{dlg.showModal();say('');const t=$('textarea');if(!t.value.trim()||t.value===auto){t.value=auto=summary();t.dispatchEvent(new Event('input',{bubbles:true}))}};
@@ -950,6 +985,65 @@ document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspe
 const map={studio:'studio',build:'build',faq:'faq'},navs=[...document.querySelectorAll('header [data-go]')];
 const mark=()=>navs.forEach(b=>{const r=document.getElementById(map[b.dataset.go]).getBoundingClientRect(),on=r.top<innerHeight*.5&&r.bottom>innerHeight*.5;on?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});
 addEventListener('scroll',mark,{passive:true});mark();
+})();
+</script>
+<script>
+(()=> {
+ const canvases=[...document.querySelectorAll('.founder-particles')];
+ if(!canvases.length)return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const fine=matchMedia('(pointer:fine)').matches;
+ const states=canvases.map(canvas=>{
+  const wrap=canvas.closest('.founder-word-wrap');
+  const state={canvas,wrap,particles:[],width:0,height:0,active:true,mouse:null};
+  const sample=()=>{
+   const rect=wrap.getBoundingClientRect(),width=Math.max(1,Math.round(rect.width)),height=Math.max(1,Math.round(rect.height));
+   if(!width||!height)return;
+   state.width=width;state.height=height;
+   const dpr=Math.min(window.devicePixelRatio||1,1.5);
+   canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+   const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;
+   ctx.setTransform(dpr,0,0,dpr,0,0);
+   const source=document.createElement('canvas');source.width=width;source.height=height;
+   const paint=source.getContext('2d',{willReadFrequently:true});if(!paint)return;
+   const word=canvas.dataset.founderWord||'',fontSize=Math.min(height*.69,118);
+   paint.font='700 '+fontSize+'px Archivo, sans-serif';
+   const sx=Math.min(1,(width-26)/Math.max(1,paint.measureText(word).width));
+   paint.translate(width/2,height/2+fontSize*.32);paint.scale(sx,1);
+   paint.textAlign='center';paint.textBaseline='alphabetic';paint.fillStyle='#fff';paint.fillText(word,0,0);
+   const pixels=paint.getImageData(0,0,width,height).data,step=width<500?4:5,particles=[];
+   let seed=0;
+   for(let y=0;y<height;y+=step)for(let x=0;x<width;x+=step){
+    const alpha=pixels[(y*width+x)*4+3];
+    if(alpha>120){seed++;const hash=Math.sin(seed*127.1+word.length*311.7)*43758.5453,phase=(hash-Math.floor(hash))*Math.PI*2;particles.push({x:x+Math.sin(phase)*.7,y:y+Math.cos(phase)*.7,phase,alpha:alpha/255,size:.75+(seed%4)*.18})}
+   }
+   state.particles=particles;wrap.classList.toggle('is-ready',particles.length>40);
+  };
+  if(fine){canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();state.mouse={x:e.clientX-r.left,y:e.clientY-r.top}},{passive:true});canvas.addEventListener('pointerleave',()=>state.mouse=null,{passive:true})}
+  state.sample=sample;sample();
+  if(typeof ResizeObserver!=='undefined'){state.resizeObserver=new ResizeObserver(sample);state.resizeObserver.observe(wrap)}
+  return state;
+ }).filter(Boolean);
+ if(!states.length)return;
+ if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{const state=states.find(x=>x.wrap===entry.target);if(state)state.active=entry.isIntersecting}),{rootMargin:'100px'});states.forEach(x=>observer.observe(x.wrap))}
+ let raf=0;
+ const render=now=>{
+  raf=0;states.forEach(state=>{
+   if(!state.active||!state.particles.length)return;
+   const ctx=state.canvas.getContext('2d');if(!ctx)return;
+   const dpr=state.canvas.width/Math.max(1,state.width);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,state.width,state.height);
+   const t=reduced?0:now*.00032,mouse=state.mouse;
+   for(const p of state.particles){
+    let x=p.x,y=p.y;
+    if(!reduced){x+=Math.sin(t*1.7+p.phase)*1.15;y+=Math.cos(t*1.25+p.phase*1.3)*1.45;if(mouse){const dx=mouse.x-p.x,dy=mouse.y-p.y,dist=Math.hypot(dx,dy),pull=Math.max(0,1-dist/105)*.055;x+=dx*pull;y+=dy*pull}}
+    const alpha=Math.min(1,p.alpha*(.72+.22*Math.sin(t*2+p.phase)));
+    ctx.fillStyle='rgba(244,242,237,'+alpha.toFixed(3)+')';ctx.beginPath();ctx.arc(x,y,p.size,0,Math.PI*2);ctx.fill();
+   }
+  });
+  if(!reduced)raf=requestAnimationFrame(render);
+ };
+ if(reduced)render(0);else raf=requestAnimationFrame(render);
+ addEventListener('pagehide',()=>{if(raf)cancelAnimationFrame(raf);states.forEach(x=>x.resizeObserver?.disconnect())},{once:true});
 })();
 </script>
 </body>
