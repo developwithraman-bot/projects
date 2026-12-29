@@ -54,7 +54,13 @@ a{color:inherit;text-underline-offset:4px}
 .not-found h1{font-size:clamp(4rem,14vw,10rem);margin:.8rem 0}
 .not-found p{color:#aaa}
 .not-found a{display:inline-flex;margin-top:1.3rem;padding:.8rem 1.1rem;background:#f3f1ec;color:#050505;border-radius:99px;text-decoration:none;font-size:.82rem;font-weight:600}
-</style></head><body id="top" class="legal-page">
+</style></head><body id="top" class="legal-page"><div id="scroll-progress" role="progressbar" aria-label="Page progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Page progress: 0%">
+<svg viewBox="0 0 92 120" aria-hidden="true" focusable="false">
+<defs><clipPath id="progress-fill-clip"><rect id="progress-fill" x="0" y="120" width="92" height="0"/></clipPath></defs>
+<path class="progress-inner" clip-path="url(#progress-fill-clip)" d="M45 4 74 28 80 78 45 116 12 80 18 30Z"/>
+<path class="progress-outline" d="M45 4 74 28 80 78 45 116 12 80 18 30Z"/>
+<path class="progress-detail" d="M18 30 52 46 74 28M52 46 45 116"/>
+</svg></div>
 <header class="site-header"><a class="site-brand" href="/" aria-label="Formworks home"><span class="brand-mark" aria-hidden="true">FW</span><strong>FORMWORKS</strong></a><nav aria-label="Primary navigation"><a href="/">Studio</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a class="header-cta" href="/?intent=project">Start a project ↗</a></nav></header>
 <main class="legal-content not-found"><span class="code">404 / PAGE NOT FOUND</span><h1>Nothing<br>here.</h1><p>This page doesn’t exist or may have moved.</p><a href="/">Return to Formworks ↗</a></main>
 <footer class="site-footer"><div class="footer-inner">
@@ -73,4 +79,4 @@ a{color:inherit;text-underline-offset:4px}
 <button type="button" data-copy-site>Copy link <span>↗</span></button></div></div>
 <div class="footer-col"><span class="footer-label">STUDIO / LEGAL</span><a href="https://github.com/developwithraman-bot/projects" target="_blank" rel="noopener noreferrer">GitHub projects <span>↗</span></a><a href="/privacy">Privacy policy</a><a href="/terms">Terms of service</a></div></div>
 <div class="footer-bottom"><span>© 2026 FORMWORKS</span><span>RAMAN + ARYAMAN · INDIA</span><a href="#top">Back to top ↑</a></div></div></footer>
-</body></html>
+<script>(()=>{const fill=document.getElementById('progress-fill'),mark=document.getElementById('scroll-progress');const update=()=>{const max=document.documentElement.scrollHeight-innerHeight,f=max>0?Math.min(1,scrollY/max):0,p=Math.round(f*100);if(fill){fill.setAttribute('y',String(120*(1-f)));fill.setAttribute('height',String(120*f))}if(mark){mark.setAttribute('aria-valuenow',String(p));mark.title='Page progress: '+p+'%'}};addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update()})();</script></body></html>
