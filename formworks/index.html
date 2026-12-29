@@ -1368,6 +1368,13 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}.story-stage{transition:back
 }
 @media(prefers-reduced-motion:reduce){#track .card .art img,#track .card .card-link{transition:none!important}}
 </style>
+/* Keep actual captured pages visible; legacy concept swatches and overlays are disabled. */
+#track .card{width:clamp(224px,22vw,300px)!important;max-width:none!important}
+#track .card .art:before,#track .card:nth-child(n) .art:after{display:none!important;content:none!important;opacity:0!important;background:none!important}
+#track .card .art img{z-index:1!important;object-fit:cover!important;opacity:1!important;visibility:visible!important}
+#track .card .card-kicker,#track .card .card-link{z-index:2!important}
+@media(max-width:760px){#track .card{width:clamp(218px,76vw,278px)!important;max-width:none!important}}
+
 /* Higher-specificity reset over legacy card widths and per-index colour swatches. */
 #track .card{width:clamp(224px,22vw,300px)!important;max-width:none!important}
 #track .card:nth-child(n) .art:after{
