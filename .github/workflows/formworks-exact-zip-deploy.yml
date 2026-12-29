@@ -73,7 +73,14 @@ jobs:
               return tag[:-1] + f' {replacement}>'
 
           if not found["X"]:
-              raise SystemExit("Could not locate the existing X social anchor in src/App.tsx")
+              print("Social-link source candidates:")
+              for candidate in Path("src").rglob("*"):
+                  if candidate.suffix in (".tsx", ".ts", ".jsx", ".js"):
+                      text = candidate.read_text(encoding="utf-8", errors="replace")
+                      for line_no, line in enumerate(text.splitlines(), 1):
+                          if re.search(r"github|instagram|linkedin|twitter|x\\.com|social|referral", line, re.I):
+                              print(f"{candidate}:{line_no}: {line[:1200]}")
+              raise SystemExit("Could not locate an aria-label X social anchor; inspect the source candidates above.")
           for name in ("GitHub", "Instagram", "LinkedIn", "X"):
               if not found[name]:
                   raise SystemExit(f"Could not locate the existing {name} social anchor in src/App.tsx")
