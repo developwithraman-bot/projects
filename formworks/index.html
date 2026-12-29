@@ -381,7 +381,55 @@ dialog[data-lenis-prevent]{width:min(44rem,calc(100vw - 2rem));max-height:min(88
 @media(max-width:600px){.team-intro,.section-heading-row{grid-template-columns:1fr;gap:1rem}.workflow-grid,.standards-grid{grid-template-columns:1fr}.workflow-grid article{min-height:0}.workflow-grid h3{margin:1.5rem 0 .5rem}.workflow-grid small{padding-top:1.3rem}.section-top{font-size:.58rem}.feature-checks,#enquiry .form-pair{grid-template-columns:1fr}dialog[data-lenis-prevent]{padding:1.1rem}}
 @media(prefers-reduced-motion:reduce){.form-progress i b{transition:none}}
 </style>
-<noscript><style>#intro,#track,#cue{display:none}body.intro header{opacity:1;visibility:visible}.scene.scene.scene,.stage.stage.stage{position:static;visibility:visible;opacity:1;transform:none;margin:8vh auto;text-align:center}.stick{position:static;height:auto}#shop #studio{height:auto}</style></noscript>
+<noscript><style>#intro,#track,#cue{display:none}body.intro header{opacity:1;visibility:visible}.scene.scene.scene,.stage.stage.stage{position:static;visibility:visible;opacity:1;transform:none;margin:8vh auto;text-align:center}.stick{position:static;height:auto}#shop #studio{height:auto}
+/* Compact editorial rows replace static card grids. */
+.workflow-grid,.standards-grid{display:none!important}
+.workflow-list,.standards-list{list-style:none;padding:0;margin:2.2rem 0 0;border-top:1px solid var(--line);background:none;border-inline:0}
+.workflow-list li{display:grid;grid-template-columns:minmax(8rem,.7fr) minmax(0,1.6fr) minmax(10rem,.75fr);align-items:center;gap:1.5rem;padding:1.15rem 0;border-bottom:1px solid var(--line)}
+.workflow-list li>span,.workflow-list small,.standards-list>li>span{font-size:.65rem;letter-spacing:.14em;color:#969696;text-transform:uppercase}
+.workflow-list h3,.standards-list h3{font:500 clamp(1.1rem,1.8vw,1.45rem)/1.2 Archivo,sans-serif;margin:0 0 .3rem}
+.workflow-list p,.standards-list p{font-size:.84rem;line-height:1.55;color:#aaa;margin:0;max-width:44rem}
+.workflow-list small{text-align:right;line-height:1.5}
+.standards-list li{display:grid;grid-template-columns:4rem minmax(0,1fr);gap:1rem;align-items:start;padding:1.15rem 0;border-bottom:1px solid var(--line)}
+.team{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,5vw,5rem);margin-top:2.2rem}
+.team article{padding:0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;backdrop-filter:none;padding-top:1.4rem}
+.team .person-mark{border:1px solid #ffffff35;border-radius:50%;background:none}
+.tiles article{padding:1.15rem 0;transition:none}
+.tiles article:hover{padding-inline:0}
+.tiles .tile-arrow{display:none}
+.tiles article>div{display:contents}
+.site-footer{display:block!important;justify-items:stretch!important;text-align:left!important;gap:0!important;position:relative;width:calc(100% + 12vw);margin:clamp(3rem,6vw,6rem) -6vw 0;padding:clamp(3.4rem,7vw,7rem) clamp(1.3rem,6vw,6rem) max(1.5rem,env(safe-area-inset-bottom,0px));background:#050505;color:#f3f1ec;border-top:1px solid #ffffff29}
+.footer-inner{width:min(100%,92rem);margin:0 auto}
+.footer-lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(16rem,.7fr);align-items:end;gap:3rem;padding-bottom:clamp(3rem,7vw,6.5rem)}
+.footer-eyebrow,.footer-label{display:block;color:#969696;font:500 .64rem/1.4 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.footer-wordmark{display:inline-flex;align-items:flex-start;gap:.3rem;margin-top:1rem;color:#f3f1ec;text-decoration:none;font:600 clamp(3.25rem,11vw,9.5rem)/.8 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.075em}
+.footer-wordmark span{font:400 .7rem Inter,sans-serif;letter-spacing:0;margin-top:.15rem}
+.footer-action p{color:#aaa;margin:0 0 1.2rem;font-size:.9rem}
+.footer-cta{display:inline-flex;align-items:center;gap:1.4rem;padding:.85rem 1.25rem;border:1px solid #f3f1ec;border-radius:999px;background:#f3f1ec;color:#050505;font:600 .82rem Inter,sans-serif;text-decoration:none}
+.footer-grid{display:grid;grid-template-columns:.8fr 1.6fr .8fr;gap:2.2rem;padding:2rem 0 2.5rem;border-top:1px solid #ffffff29;border-bottom:1px solid #ffffff29}
+.footer-col{display:flex;flex-direction:column;align-items:flex-start;gap:.7rem;min-width:0}
+.footer-label{margin-bottom:.5rem}
+.footer-col>a,.footer-social-links>a,.footer-social-links button{display:inline-flex;align-items:center;gap:.4rem;border:0;padding:0;background:none;color:#c9c9c9;font:400 .84rem Inter,sans-serif;text-align:left;text-decoration:none;cursor:pointer;transition:color .2s}
+.footer-col>a:hover,.footer-social-links>a:hover,.footer-social-links button:hover{color:#fff}
+.footer-social-links{display:flex;flex-wrap:wrap;gap:.65rem 1.25rem}
+.footer-social-links span{color:#888;font-size:.72rem}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.2rem;color:#858585;font:500 .63rem Inter,sans-serif;letter-spacing:.13em}
+.footer-bottom button{border:0;border-radius:0;padding:0;background:none;color:#aaa;font:inherit;letter-spacing:inherit}
+.footer-bottom button:hover{color:#fff}
+@media(max-width:760px){
+ .workflow-list li{grid-template-columns:1fr;gap:.45rem;padding:1rem 0}
+ .workflow-list small{text-align:left;padding-left:0}
+ .standards-list li{grid-template-columns:2.3rem 1fr}
+ .team{grid-template-columns:1fr;gap:1.5rem}
+ .footer-lead{grid-template-columns:1fr;gap:2.3rem}
+ .footer-wordmark{font-size:clamp(3.3rem,16vw,7rem)}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:2rem 1.25rem}
+ .footer-col:nth-child(2){grid-column:1/-1;grid-row:2}
+ .footer-col:nth-child(3){grid-column:2;grid-row:1}
+}
+@media(max-width:420px){.footer-grid{grid-template-columns:1fr}.footer-col:nth-child(2),.footer-col:nth-child(3){grid-column:auto;grid-row:auto}.footer-bottom{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.footer-cta,.footer-col>a,.footer-social-links>a{transition:none}}
+</style></noscript>
 </head>
 <body class="intro">
 <div id="intro" class="wide"><svg aria-hidden="true"><path id="veil" fill-rule="evenodd"/><path id="plug"/><g id="logo"><g id="faces"><polygon points="45,4 74,28 52,46 18,30"/><polygon points="18,30 52,46 45,116 12,80"/><polygon points="52,46 74,28 80,78 45,116"/></g><path class="l" pathLength="1" d="M45 4 74 28 80 78 45 116 12 80 18 30Z"/><path class="l" pathLength="1" d="M18 30 52 46 74 28M52 46 45 116"/></g></svg><p id="word"><span>Formworks</span><small>Websites with weight</small></p></div>
@@ -419,12 +467,13 @@ dialog[data-lenis-prevent]{width:min(44rem,calc(100vw - 2rem));max-height:min(88
 <div class="stage stage-4"><span class="stage-kicker">04 — DELIVERY</span><h2 class="wide">Your site.</h2><p>We test the agreed scope, launch the site and hand over the access and notes included in your quote.</p></div>
 
 </div></section>
-<section id="workflow" class="editorial-section workflow-section"><div class="section-top"><span>02 / FROM BRIEF TO LAUNCH</span><span>THE WORK, IN ORDER</span></div><div class="section-heading-row"><h2 class="wide">A clear route<br>from idea to live.</h2><p>Each stage has a decision point. You know what is happening, what we need from you and what comes next.</p></div><div class="workflow-grid">
-<article><span>01 / INTAKE</span><h3>Send the brief</h3><p>Tell us about the project, audience, features and constraints.</p><small>YOU RECEIVE · A confirmation and reference number.</small></article>
-<article><span>02 / SCOPING</span><h3>Review and quote</h3><p>We assess fit, ask follow-up questions and outline scope, deliverables, price and schedule.</p><small>YOU APPROVE · The written proposal before work begins.</small></article>
-<article><span>03 / DESIGN</span><h3>Set the direction</h3><p>We establish the visual system and key screens, then collect feedback at the agreed review point.</p><small>YOU PROVIDE · Consolidated feedback and content.</small></article>
-<article><span>04 / BUILD & QA</span><h3>Make it work</h3><p>We build the agreed features, check responsive layouts and test the main user journeys.</p><small>YOU REVIEW · A preview build where applicable.</small></article>
-<article><span>05 / LAUNCH</span><h3>Go live</h3><p>After approval and final payment under the quote, we deploy and hand over the agreed access and documentation.</p><small>YOU RECEIVE · A live site and the agreed handover.</small></article></div></section><section id="team" class="editorial-section team-section">
+<section id="workflow" class="editorial-section workflow-section"><div class="section-top"><span>02 / FROM BRIEF TO LAUNCH</span><span>THE WORK, IN ORDER</span></div><div class="section-heading-row"><h2 class="wide">A clear route<br>from idea to live.</h2><p>Each stage has a decision point. You know what is happening, what we need from you and what comes next.</p></div><ol class="workflow-list">
+<li><span>01 / INTAKE</span><div><h3>Send the brief</h3><p>Tell us about the project, audience, features and constraints.</p></div><small>CONFIRMATION + REFERENCE</small></li>
+<li><span>02 / SCOPING</span><div><h3>Review and quote</h3><p>We assess fit and outline scope, deliverables, price and schedule.</p></div><small>WRITTEN PROPOSAL</small></li>
+<li><span>03 / DESIGN</span><div><h3>Set the direction</h3><p>We establish the visual system and collect feedback at the agreed review point.</p></div><small>APPROVED DIRECTION</small></li>
+<li><span>04 / BUILD &amp; QA</span><div><h3>Make it work</h3><p>We build the agreed features and test responsive layouts and key journeys.</p></div><small>PREVIEW + REVIEW</small></li>
+<li><span>05 / LAUNCH</span><div><h3>Go live</h3><p>We deploy and hand over the access and documentation in the agreed scope.</p></div><small>LIVE SITE + HANDOVER</small></li>
+</ol></section><section id="team" class="editorial-section team-section">
 <div class="section-top"><span>03 / THE PEOPLE</span><span>ONE SMALL TEAM</span></div>
 <div class="team-intro"><h2 class="wide">Two people.<br><span>Clear ownership.</span></h2><p>Two people, each with a clear job.</p></div>
 <div class="team">
@@ -441,9 +490,13 @@ dialog[data-lenis-prevent]{width:min(44rem,calc(100vw - 2rem));max-height:min(88
 <article><span class="tile-no">04</span><div><h3>Sign in</h3><p>A private area for your members.</p></div><span class="tile-arrow" aria-hidden="true">↗</span></article>
 <article><span class="tile-no">05</span><div><h3>Blog</h3><p>A place to publish what you know.</p></div><span class="tile-arrow" aria-hidden="true">↗</span></article>
 <article><span class="tile-no">06</span><div><h3>Made for phones</h3><p>Designed for the small screen too.</p></div><span class="tile-arrow" aria-hidden="true">↗</span></article>
-</div><div class="social" aria-label="Formworks on social media"><p>Follow the studio</p><ul id="social"></ul></div></section>
-<section id="standards" class="editorial-section standards-section"><div class="section-top"><span>05 / BUILD STANDARDS</span><span>THE BASELINE</span></div><div class="section-heading-row"><h2 class="wide">Made to work<br>after launch.</h2><p>Every project is scoped individually. These are the quality checks we plan around, with feature-specific work confirmed in your proposal.</p></div><div class="standards-grid">
-<article><b>01</b><h3>Responsive by default</h3><p>Layouts checked for touch, narrow screens and desktop widths.</p></article><article><b>02</b><h3>Performance aware</h3><p>Asset sizing, loading behaviour and motion tuned to the project.</p></article><article><b>03</b><h3>Accessible foundations</h3><p>Semantic structure, keyboard focus and reduced-motion support.</p></article><article><b>04</b><h3>Search-ready structure</h3><p>Page titles, descriptions, share metadata and crawlable content.</p></article><article><b>05</b><h3>Tested journeys</h3><p>Primary links, forms and agreed interactions checked before launch.</p></article><article><b>06</b><h3>Clear handover</h3><p>Access, operating notes and maintenance boundaries documented as agreed.</p></article></div></section><section id="plansec" class="editorial-section plans-section">
+</div></section>
+<section id="standards" class="editorial-section standards-section"><div class="section-top"><span>05 / BUILD STANDARDS</span><span>THE BASELINE</span></div><div class="section-heading-row"><h2 class="wide">Made to work<br>after launch.</h2><p>Every project is scoped individually. These are the quality checks we plan around, with feature-specific work confirmed in your proposal.</p></div><ul class="standards-list">
+<li><span>01</span><div><h3>Responsive and accessible</h3><p>Layouts, keyboard focus and reduced-motion support across screen sizes.</p></div></li>
+<li><span>02</span><div><h3>Performance aware</h3><p>Assets, loading behaviour and interaction costs tuned to the project.</p></div></li>
+<li><span>03</span><div><h3>Search-ready structure</h3><p>Semantic content, page metadata and crawlable page structure.</p></div></li>
+<li><span>04</span><div><h3>Tested and handed over</h3><p>Primary journeys checked, with access and operating notes agreed in scope.</p></div></li>
+</ul></section><section id="plansec" class="editorial-section plans-section">
 <div class="section-top"><span>06 / STARTING POINTS</span><span>SCOPED TO YOUR PROJECT</span></div>
 <div class="section-heading-row"><h2 class="wide">Choose your<br>starting point.</h2><p>Each one is quoted to your brief. No fixed packages pretending every project is the same.</p></div><div class="plans"></div></section>
 <section id="build" class="editorial-section build-section">
@@ -459,7 +512,36 @@ dialog[data-lenis-prevent]{width:min(44rem,calc(100vw - 2rem));max-height:min(88
 <details><summary><span>03</span>When do I see something?<b aria-hidden="true">+</b></summary><p>You see working screens early and tell us what matters.</p></details>
 </div></div></section>
 <section class="end editorial-end"><div class="section-top"><span>09 / NEXT STEP</span><span>FORMWORKS — 2027</span></div><p class="end-kicker">HAVE SOMETHING IN MIND?</p><h2 class="wide">Let's make<br>it work.</h2><div class="end-bottom"><p>Raman and Aryaman reply to you themselves.</p><button class="talk primary" type="button">Start a project <span aria-hidden="true">↗</span></button></div></section>
-<footer><b>Formworks</b><span>Designed and built by Raman and Aryaman</span><div class="footer-links"><a href="/privacy">Privacy policy</a><a href="/terms">Terms of service</a><button id="top" type="button">Back to top ↑</button></div><small>Independent web studio · India</small></footer>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-lead">
+      <div class="footer-brand-wrap">
+        <span class="footer-eyebrow">INDEPENDENT WEB STUDIO / INDIA</span>
+        <a class="footer-wordmark" href="/" aria-label="Formworks home">FORMWORKS<span>®</span></a>
+      </div>
+      <div class="footer-action">
+        <p>Have a brief? Start with the essentials.</p>
+        <button class="talk footer-cta" type="button">Start a project <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col"><span class="footer-label">EXPLORE</span><a href="#workflow">The process</a><a href="#services">Capabilities</a><a href="#plansec">Starting points</a><a href="#faq">Questions</a></div>
+      <div class="footer-col"><span class="footer-label">SHARE THE STUDIO</span><div class="footer-social-links">
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fformworks.ramans.workers.dev" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
+        <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fformworks.ramans.workers.dev&amp;text=Formworks%20%E2%80%94%20Independent%20web%20studio" target="_blank" rel="noopener noreferrer">X <span>↗</span></a>
+        <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fformworks.ramans.workers.dev" target="_blank" rel="noopener noreferrer">Facebook <span>↗</span></a>
+        <a href="https://api.whatsapp.com/send?text=Formworks%20%E2%80%94%20https%3A%2F%2Fformworks.ramans.workers.dev" target="_blank" rel="noopener noreferrer">WhatsApp <span>↗</span></a>
+        <a href="https://t.me/share/url?url=https%3A%2F%2Fformworks.ramans.workers.dev&amp;text=Formworks%20%E2%80%94%20Independent%20web%20studio" target="_blank" rel="noopener noreferrer">Telegram <span>↗</span></a>
+        <a href="https://www.reddit.com/submit?url=https%3A%2F%2Fformworks.ramans.workers.dev&amp;title=Formworks%20%E2%80%94%20Independent%20web%20studio" target="_blank" rel="noopener noreferrer">Reddit <span>↗</span></a>
+        <a href="https://pinterest.com/pin/create/button/?url=https%3A%2F%2Fformworks.ramans.workers.dev" target="_blank" rel="noopener noreferrer">Pinterest <span>↗</span></a>
+        <button type="button" data-copy-site>Copy link <span>↗</span></button>
+      </div></div>
+      <div class="footer-col"><span class="footer-label">STUDIO / LEGAL</span><a href="https://github.com/developwithraman-bot/projects" target="_blank" rel="noopener noreferrer">GitHub projects <span>↗</span></a><a href="/privacy">Privacy policy</a><a href="/terms">Terms of service</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 FORMWORKS</span><span>RAMAN + ARYAMAN · INDIA</span><button id="top" type="button">Back to top ↑</button></div>
+  </div>
+</footer>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -831,14 +913,13 @@ document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspe
 </script>
 <script>
 (()=>{
-// Add your profile links here. A name without a link shows as "soon" and is not clickable.
-const SOCIAL={Instagram:'',LinkedIn:'',X:''};
-const list=document.getElementById('social'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-for(const [name,url] of Object.entries(SOCIAL)){const li=document.createElement('li'),el=document.createElement(url?'a':'span');el.className='tilt';el.textContent=name;
- if(url){el.href=url;el.target='_blank';el.rel='noopener'}else{const s=document.createElement('small');s.textContent='soon';el.append(s)}li.append(el);list.append(li)}
-if(!calm&&matchMedia('(pointer:fine)').matches)document.querySelectorAll('.tilt').forEach(el=>{
- el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(700px) rotateX(${-y*7}deg) rotateY(${x*9}deg)`;el.style.setProperty('--x',(x+.5)*100+'%');el.style.setProperty('--y',(y+.5)*100+'%')});
- el.addEventListener('pointerleave',()=>el.style.transform='')});
+const copy=document.querySelector('[data-copy-site]');
+if(copy)copy.addEventListener('click',async()=>{
+ const label=copy.innerHTML;
+ try{await navigator.clipboard.writeText('https://formworks.ramans.workers.dev');copy.textContent='Link copied';}
+ catch{copy.textContent='Copy unavailable';}
+ setTimeout(()=>copy.innerHTML=label,1800);
+});
 const map={studio:'studio',build:'build',faq:'faq'},navs=[...document.querySelectorAll('header [data-go]')];
 const mark=()=>navs.forEach(b=>{const r=document.getElementById(map[b.dataset.go]).getBoundingClientRect(),on=r.top<innerHeight*.5&&r.bottom>innerHeight*.5;on?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});
 addEventListener('scroll',mark,{passive:true});mark();
