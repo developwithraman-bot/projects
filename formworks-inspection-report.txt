@@ -1,1004 +1,156 @@
-\n===== src/index.css =====
---- 420-900 ---
-420: .plan-card:focus-within .plan-list li {
-421:   color: #e4e1da;
-422: }
-423: .dark .plan-card:hover .plan-list li,
-424: .dark .plan-card:focus-within .plan-list li {
-425:   color: #161614;
-426: }
-427: 
-428: .plan-card:hover .plan-list .plan-dash,
-429: .plan-card:focus-within .plan-list .plan-dash {
-430:   color: #8d8a82;
-431: }
-432: .dark .plan-card:hover .plan-list .plan-dash,
-433: .dark .plan-card:focus-within .plan-list .plan-dash {
-434:   color: #77746e;
-435: }
-436: 
-437: .plan-card:hover .plan-cta,
-438: .plan-card:focus-within .plan-cta {
-439:   background-color: #f4f1ea;
-440:   color: #141413;
-441:   border-color: #f4f1ea;
-442: }
-443: .dark .plan-card:hover .plan-cta,
-444: .dark .plan-card:focus-within .plan-cta {
-445:   background-color: #050505;
-446:   color: #f3f1ec;
-447:   border-color: #050505;
-448: }
-449: 
-450: .plan-card:hover .plan-cta:hover,
-451: .plan-card:focus-within .plan-cta:hover {
-452:   background-color: #ffffff;
-453: }
-454: .dark .plan-card:hover .plan-cta:hover,
-455: .dark .plan-card:focus-within .plan-cta:hover {
-456:   background-color: #202020;
-457: }
-458: 
-459: @media (hover: none) {
-460:   .plans-grid:hover .plan-card:not(:hover):not(:focus-within) {
-461:     opacity: 1;
-462:     transform: none;
-463:   }
-464: 
-465:   .plan-card:hover {
-466:     transform: none;
-467:     background-color: #ffffff;
-468:     color: #141413;
-469:     border-color: rgba(17, 17, 16, 0.12);
-470:     box-shadow: none;
-471:   }
-472: 
-473:   .dark .plan-card:hover {
-474:     background-color: #0b0b0b;
-475:     color: #f3f1ec;
-476:     border-color: rgba(243, 241, 236, 0.14);
-477:   }
-478: }
-479: 
-480: @media (max-width: 640px) {
-481:   .plan-card {
-482:     padding: 1.5rem;
-483:     min-height: 0;
-484:   }
-485: }
-486: 
-487: @media (prefers-reduced-motion: reduce) {
-488:   .plan-card,
-489:   .plans-grid:hover .plan-card:not(:hover):not(:focus-within) {
-490:     transform: none;
-491:     transition-duration: 0.01ms;
-492:   }
-493: }
-494: 
-495: /* Native dialog styling */
-496: dialog.studio-dialog {
-497:   margin: auto;
-498:   width: min(44rem, calc(100vw - 2rem));
-499:   max-height: min(90svh, 56rem);
-500:   overflow: auto;
-501:   padding: clamp(1.4rem, 3.5vw, 2.5rem);
-502:   border: 1px solid rgba(17, 17, 16, 0.16);
-503:   border-radius: 20px;
-504:   background-color: #faf8f4;
-505:   color: var(--ink);
-506:   box-shadow: 0 32px 120px rgba(17, 17, 16, 0.24);
-507: }
-508: 
-509: .dark dialog.studio-dialog {
-510:   border-color: rgba(243, 241, 236, 0.18);
-511:   background-color: #0d0d0d;
-512:   box-shadow: 0 32px 120px rgba(0, 0, 0, 0.85);
-513: }
-514: 
-515: dialog.studio-dialog::backdrop {
-516:   background-color: rgba(17, 17, 16, 0.48);
-517: }
-518: 
-519: .dark dialog.studio-dialog::backdrop {
-520:   background-color: rgba(0, 0, 0, 0.78);
-521: }
-522: 
-523: html:has(dialog[open]) {
-524:   overflow: hidden;
-525: }
-526: 
-527: /* Subtle Formworks monolith logo cursor replacement (pointer: fine & hover: hover only) */
-528: @media (pointer: fine) and (hover: hover) {
-529:   html.fw-custom-cursor,
-530:   html.fw-custom-cursor * {
-531:     cursor: none !important;
-532:   }
-533: 
-534:   html.fw-custom-cursor input,
-535:   html.fw-custom-cursor textarea,
-536:   html.fw-custom-cursor select {
-537:     cursor: text !important;
-538:   }
-539: }
-540: 
-541: .cursor-prism {
-542:   position: fixed;
-543:   left: 0;
-544:   top: 0;
-545:   width: 16px;
-546:   height: 21px;
-547:   margin-left: -8px;
-548:   margin-top: -1px;
-549:   z-index: 9999;
-550:   pointer-events: none;
-551:   opacity: 0;
-552:   will-change: transform;
-553: }
-554: 
-555: .cursor-prism svg {
-556:   display: block;
-557:   width: 100%;
-558:   height: 100%;
-559:   overflow: visible;
-560:   transform-origin: 8px 1px;
-561:   transform: rotate(-10deg) scale(1);
-562:   transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
-563: }
-564: 
-565: .cursor-prism .cursor-logo-shadow {
-566:   fill: rgba(244, 241, 234, 0.72);
-567:   stroke: rgba(244, 241, 234, 0.75);
-568:   stroke-width: 7;
-569:   stroke-linejoin: round;
-570: }
-571: 
-572: .dark .cursor-prism .cursor-logo-shadow {
-573:   fill: rgba(6, 6, 6, 0.52);
-574:   stroke: rgba(5, 5, 5, 0.5);
-575: }
-576: 
-577: .cursor-prism .cursor-logo-face-top {
-578:   fill: rgba(20, 20, 19, 0);
-579:   transition: fill 0.16s ease;
-580: }
-581: 
-582: .dark .cursor-prism .cursor-logo-face-top {
-583:   fill: rgba(243, 241, 236, 0);
-584: }
-585: 
-586: .cursor-prism .cursor-logo-wire {
-587:   fill: none;
-588:   stroke: rgba(20, 20, 19, 0.9);
-589:   stroke-width: 4.8;
-590:   stroke-linejoin: round;
-591:   stroke-linecap: round;
-592:   transition: opacity 0.14s ease;
-593: }
-594: 
-595: .dark .cursor-prism .cursor-logo-wire {
-596:   stroke: rgba(243, 241, 236, 0.88);
-597: }
-598: 
-599: .cursor-prism .cursor-logo-ridge {
-600:   fill: none;
-601:   stroke: rgba(20, 20, 19, 0.38);
-602:   stroke-width: 3.6;
-603:   stroke-linejoin: round;
-604:   stroke-linecap: round;
-605:   transition: opacity 0.14s ease;
-606: }
-607: 
-608: .dark .cursor-prism .cursor-logo-ridge {
-609:   stroke: rgba(243, 241, 236, 0.34);
-610: }
-611: 
-612: .cursor-prism .cursor-logo-prism-frame,
-613: .cursor-prism .cursor-logo-prism-ridge {
-614:   fill: none;
-615:   stroke: url(#cursor-prism-grad);
-616:   stroke-linejoin: round;
-617:   stroke-linecap: round;
-618:   opacity: 0;
-619:   transition: opacity 0.14s ease;
-620: }
-621: 
-622: .cursor-prism .cursor-logo-prism-frame {
-623:   stroke-width: 5.2;
-624: }
-625: 
-626: .cursor-prism .cursor-logo-prism-ridge {
-627:   stroke-width: 3.8;
-628: }
-629: 
-630: .cursor-prism.hot svg {
-631:   transform: rotate(0deg) scale(1.12);
-632: }
-633: 
-634: .cursor-prism.hot .cursor-logo-face-top {
-635:   fill: rgba(20, 20, 19, 0.1);
-636: }
-637: 
-638: .dark .cursor-prism.hot .cursor-logo-face-top {
-639:   fill: rgba(243, 241, 236, 0.14);
-640: }
-641: 
-642: .cursor-prism.hot .cursor-logo-wire,
-643: .cursor-prism.hot .cursor-logo-ridge {
-644:   opacity: 0;
-645: }
-646: 
-647: .cursor-prism.hot .cursor-logo-prism-frame {
-648:   opacity: 0.94;
-649: }
-650: 
-651: .cursor-prism.hot .cursor-logo-prism-ridge {
-652:   opacity: 0.72;
-653: }
-654: 
-655: .cursor-prism.down svg,
-656: .cursor-prism.grab svg {
-657:   transform: rotate(-6deg) scale(0.9);
-658: }
-659: 
-660: /* FAQ smooth accordion */
-661: .faq-item summary {
-662:   list-style: none;
-663: }
-664: .faq-item summary::-webkit-details-marker {
-665:   display: none;
-666: }
-667: .faq-item[open] .faq-plus {
-668:   transform: rotate(45deg);
-669: }
-670: 
-671: /* Stage editorial reveal helper — GPU-composited and isolated for 60fps mobile scrolling */
-672: .scene-layer,
-673: .stage-layer {
-674:   position: fixed;
-675:   pointer-events: none;
-676:   visibility: hidden;
-677:   contain: layout style;
-678:   will-change: transform, opacity;
-679: }
-680: 
-681: @keyframes textFocusBlur {
-682:   from {
-683:     opacity: 0;
-684:     filter: blur(10px);
-685:     transform: translateY(10px);
-686:   }
-687:   to {
-688:     opacity: 1;
-689:     filter: blur(0);
-690:     transform: translateY(0);
-691:   }
-692: }
-693: 
-694: .focus-reveal {
-695:   animation: textFocusBlur 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
-696: }
-697: 
-698: @keyframes projectBackdropIn {
-699:   from {
-700:     opacity: 0;
-701:   }
-702:   to {
-703:     opacity: 1;
-704:   }
-705: }
-706: 
-707: @keyframes projectBackdropOut {
-708:   from {
-709:     opacity: 1;
-710:   }
-711:   to {
-712:     opacity: 0;
-713:   }
-714: }
-715: 
-716: @keyframes projectModalExpandIn {
-717:   0% {
-718:     opacity: 0;
-719:     transform: translate3d(var(--ox, 0px), var(--oy, 28px), 0) scale(0.76);
-720:     filter: blur(10px);
-721:   }
-722:   65% {
-723:     opacity: 1;
-724:     filter: blur(0);
-725:   }
-726:   100% {
-727:     opacity: 1;
-728:     transform: translate3d(0, 0, 0) scale(1);
-729:     filter: blur(0);
-730:   }
-731: }
-732: 
-733: @keyframes projectModalShrinkOut {
-734:   from {
-735:     opacity: 1;
-736:     transform: translate3d(0, 0, 0) scale(1);
-737:     filter: blur(0);
-738:   }
-739:   to {
-740:     opacity: 0;
-741:     transform: translate3d(var(--ox, 0px), var(--oy, 24px), 0) scale(0.8);
-742:     filter: blur(8px);
-743:   }
-744: }
-745: 
-746: @keyframes projectLiveDrift {
-747:   0% {
-748:     transform: scale(1.04) translate3d(-1.6%, 1.1%, 0);
-749:   }
-750:   50% {
-751:     transform: scale(1.1) translate3d(1.8%, -1.5%, 0);
-752:   }
-753:   100% {
-754:     transform: scale(1.05) translate3d(-1.1%, 0.7%, 0);
-755:   }
-756: }
-757: 
-758: @keyframes projectSlideSwap {
-759:   from {
-760:     opacity: 0;
-761:     transform: scale(1.08) translate3d(var(--swap-x, 20px), 0, 0);
-762:     filter: blur(6px);
-763:   }
-764:   to {
-765:     opacity: 1;
-766:     transform: scale(1.04) translate3d(0, 0, 0);
-767:     filter: blur(0);
-768:   }
-769: }
-770: 
-771: @keyframes projectSheenSweep {
-772:   0% {
-773:     transform: translate3d(-110%, 0, 0) skewX(-18deg);
-774:   }
-775:   100% {
-776:     transform: translate3d(220%, 0, 0) skewX(-18deg);
-777:   }
-778: }
-779: 
-780: @keyframes projectFrameFloat {
-781:   0%,
-782:   100% {
-783:     transform: translate3d(0, 0, 0);
-784:   }
-785:   50% {
-786:     transform: translate3d(0, -4px, 0);
-787:   }
-788: }
-789: 
-790: .project-backdrop-in {
-791:   animation: projectBackdropIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-792: }
-793: 
-794: .project-backdrop-out {
-795:   animation: projectBackdropOut 0.28s cubic-bezier(0.4, 0, 1, 1) forwards;
-796: }
-797: 
-798: .project-modal-in {
-799:   animation: projectModalExpandIn 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-800: }
-801: 
-802: .project-modal-out {
-803:   animation: projectModalShrinkOut 0.28s cubic-bezier(0.4, 0, 1, 1) forwards;
-804: }
-805: 
-806: .project-frame-float {
-807:   animation: projectFrameFloat 6.5s ease-in-out infinite;
-808: }
-809: 
-810: .project-live-drift {
-811:   animation:
-812:     projectSlideSwap 0.42s cubic-bezier(0.16, 1, 0.3, 1) 1 both,
-813:     projectLiveDrift 16s ease-in-out 0.42s infinite alternate;
-814: }
-815: 
-816: .project-sheen {
-817:   background: linear-gradient(
-818:     90deg,
-819:     rgba(243, 241, 236, 0) 0%,
-820:     rgba(243, 241, 236, 0.08) 50%,
-821:     rgba(243, 241, 236, 0) 100%
-822:   );
-823:   animation: projectSheenSweep 7s ease-in-out infinite;
-824: }
-825: 
-826: @media (prefers-reduced-motion: reduce) {
-827:   .focus-reveal,
-828:   .project-backdrop-in,
-829:   .project-backdrop-out,
-830:   .project-modal-in,
-831:   .project-modal-out,
-832:   .project-frame-float,
-833:   .project-live-drift,
-834:   .project-sheen {
-835:     animation: none;
-836:     filter: none;
-837:     transform: none;
-838:   }
-839: }
-840: 
-841: .scene-layer.on button,
-842: .scene-layer.on a,
-843: .stage-layer.on button,
-844: .stage-layer.on a {
-845:   pointer-events: auto;
-846: }
---- 900-1400 ---
-\n===== src/components/EditorialSections.tsx =====
---- 1-240 ---
-1: import { FAQ_ITEMS, PLANS } from '../data/studio';
-2: import type { LegalDoc } from './LegalModal';
-3: import { StudioFooter } from './StudioFooter';
-4: 
-5: interface EditorialSectionsProps {
-6:   theme: 'dark' | 'light';
-7:   onToggleTheme: () => void;
-8:   onStartProject: (prefillDetails?: string, prefillType?: string) => void;
-9:   onJumpTo: (id: string) => void;
-10:   onJumpToFounders: () => void;
-11:   onBackToTop: () => void;
-12:   onOpenLegal: (doc: LegalDoc) => void;
-13: }
-14: 
-15: export function EditorialSections({
-16:   theme,
-17:   onToggleTheme,
-18:   onStartProject,
-19:   onJumpTo,
-20:   onJumpToFounders,
-21:   onBackToTop,
-22:   onOpenLegal,
-23: }: EditorialSectionsProps) {
-24:   const handleSelectPlan = (planId: string, planName: string) => {
-25:     const mappedType =
-26:       planId === 'launch'
-27:         ? 'Launch page'
-28:         : planId === 'business'
-29:           ? 'Business website'
-30:           : 'Web platform / product';
-31:     onStartProject(`${planName} starting point.`, mappedType);
-32:   };
-33: 
-34:   return (
-35:     <div className="relative z-10 bg-[#f4f1ea] dark:bg-[#050505] transition-colors duration-300">
-36:       {/* Starting points — unified obsidian/ivory rest state, hover enlarges & inverts */}
-37:       <section
-38:         id="plansec"
-39:         className="px-[clamp(1.25rem,5vw,5rem)] py-[clamp(5.5rem,10vw,9.5rem)]"
-40:       >
-41:         <div className="max-w-[76rem] mx-auto">
-42:           <div className="flex items-center justify-between gap-4 pb-4 border-b border-black/12 dark:border-white/14 text-[0.7rem] font-mono-index tracking-[0.14em] text-[#636058] dark:text-[#9b9891] uppercase">
-43:             <span>01 / Starting points</span>
-44:             <span className="hidden sm:inline">Hover to preview · Scoped per brief</span>
-45:           </div>
-46: 
-47:           <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-6 lg:gap-12 items-end mt-12 mb-14">
-48:             <h2 className="font-display font-bold text-[clamp(2.15rem,4.6vw,4.15rem)] leading-[0.96] tracking-[-0.025em] text-[#141413] dark:text-[#f3f1ec] text-balance">
-49:               Choose your starting point.
-50:             </h2>
-51:             <p className="text-[0.98rem] leading-[1.68] text-[#525049] dark:text-[#a6a39c] max-w-[38ch]">
-52:               Select a starting point to open your brief directly. No duplicate forms, no fixed packages pretending every project is the same.
-53:             </p>
-54:           </div>
-55: 
-56:           <div className="plans-grid">
-57:             {PLANS.map((plan, idx) => {
-58:               const idxColor =
-59:                 idx === 0
-60:                   ? 'text-[#0284c7] dark:text-[#7DD3FC]'
-61:                   : idx === 1
-62:                     ? 'text-[#6d28d9] dark:text-[#C4B5FD]'
-63:                     : 'text-[#059669] dark:text-[#6EE7B7]';
-64:               return (
-65:               <article key={plan.id} className="plan-card min-h-[26rem]">
-66:                 <div className="flex items-center justify-between gap-3 mb-7 text-[0.72rem] font-mono-index tracking-[0.12em] uppercase">
-67:                   <span className="plan-meta">
-68:                     <span className={`plan-idx ${idxColor} transition-colors`}>
-69:                       {plan.index}
-70:                     </span>{' '}
-71:                     / {plan.tagline}
-72:                   </span>
-73:                 </div>
-74: 
-75:                 <h3 className="font-display font-bold text-[clamp(1.45rem,2.2vw,1.9rem)] leading-[1.06] tracking-[-0.02em]">
-76:                   {plan.name}
-77:                 </h3>
-78:                 <p className="plan-desc mt-3 text-[0.94rem] leading-[1.6]">
-79:                   {plan.description}
-80:                 </p>
-81: 
-82:                 <div className="plan-divider h-px w-full my-6" />
-83: 
-84:                 <ul className="plan-list grid gap-2.5 flex-1 mb-8 text-[0.9rem]">
-85:                   {plan.features.map((feat) => (
-86:                     <li key={feat} className="flex items-baseline gap-2.5">
-87:                       <span aria-hidden="true" className="plan-dash font-mono-index text-[0.75rem]">
-88:                         —
-89:                       </span>
-90:                       <span>{feat}</span>
-91:                     </li>
-92:                   ))}
-93:                 </ul>
-94: 
-95:                 <div className="flex items-center justify-between gap-4 pt-1">
-96:                   <span className="plan-meta text-[0.76rem] font-mono-index">
-97:                     {plan.typicalScope}
-98:                   </span>
-99:                   <button
-100:                     type="button"
-101:                     onClick={() => handleSelectPlan(plan.id, plan.name)}
-102:                     className="plan-cta min-h-[44px] sm:min-h-0 px-5 py-2.5 rounded-full text-[0.84rem] font-medium whitespace-nowrap shrink-0 cursor-pointer"
-103:                   >
-104:                     Build this ↗
-105:                   </button>
-106:                 </div>
-107:               </article>
-108:               );
-109:             })}
-110:           </div>
-111:         </div>
-112:       </section>
-113: 
-114:       {/* Essential FAQ — 3 concise answers */}
-115:       <section
-116:         id="faq"
-117:         className="px-[clamp(1.25rem,5vw,5rem)] py-[clamp(4.5rem,8vw,7.5rem)]"
-118:       >
-119:         <div className="max-w-[76rem] mx-auto">
-120:           <div className="flex items-center justify-between gap-4 pb-4 border-b border-black/12 dark:border-white/14 text-[0.7rem] font-mono-index tracking-[0.14em] text-[#636058] dark:text-[#9b9891] uppercase">
-121:             <span>02 / Essentials</span>
-122:             <span className="hidden sm:inline">Direct answers</span>
-123:           </div>
-124: 
-125:           <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-12 mt-12 items-start">
-126:             <h2 className="font-display font-bold text-[clamp(2.15rem,4.4vw,3.9rem)] leading-[0.96] tracking-[-0.025em] text-[#141413] dark:text-[#f3f1ec] text-balance">
-127:               Good to know.
-128:             </h2>
-129: 
-130:             <div className="border-t border-black/12 dark:border-white/14">
-131:               {FAQ_ITEMS.map((item) => (
-132:                 <details
-133:                   key={item.index}
-134:                   className="faq-item border-b border-black/12 dark:border-white/14 py-4 sm:py-5 group"
-135:                 >
-136:                   <summary className="flex items-center justify-between gap-4 min-h-[44px] cursor-pointer">
-137:                     <span className="flex items-baseline gap-4">
-138:                       <span className="font-mono-index text-[0.72rem] text-[#6f6d65] dark:text-[#78756e]">
-139:                         {item.index}
-140:                       </span>
-141:                       <span className="font-display font-semibold text-[1.15rem] sm:text-[1.28rem] tracking-[-0.015em] text-[#141413] dark:text-[#f3f1ec]">
-142:                         {item.question}
-143:                       </span>
-144:                     </span>
-145:                     <span
-146:                       aria-hidden="true"
-147:                       className="faq-plus font-mono-index text-[1.25rem] text-[#636058] dark:text-[#9b9891] group-hover:text-[#141413] dark:group-hover:text-[#f3f1ec] group-open:text-[#141413] dark:group-open:text-[#f3f1ec] transition-all duration-200 shrink-0"
-148:                     >
-149:                       +
-150:                     </span>
-151:                   </summary>
-152:                   <p className="mt-3 pl-9 text-[0.94rem] leading-[1.65] text-[#525049] dark:text-[#a6a39c] max-w-[56ch]">
-153:                     {item.answer}
-154:                   </p>
-155:                 </details>
-156:               ))}
-157:             </div>
-158:           </div>
-159:         </div>
-160:       </section>
-161: 
-162:       {/* Closing CTA */}
-163:       <section className="px-[clamp(1.25rem,5vw,5rem)] py-[clamp(5.5rem,10vw,9rem)]">
-164:         <div className="max-w-[76rem] mx-auto text-center">
-165:           <div className="flex items-center justify-between gap-4 pb-4 border-b border-black/12 dark:border-white/14 text-[0.7rem] font-mono-index tracking-[0.14em] text-[#636058] dark:text-[#9b9891] uppercase mb-14">
-166:             <span>03 / Next step</span>
-167:             <span>Formworks · 2026</span>
-168:           </div>
-169: 
-170:           <p className="font-mono-index text-[0.74rem] tracking-[0.16em] text-[#6f6d65] dark:text-[#8d8a82] uppercase mb-5">
-171:             Have something in mind?
-172:           </p>
-173:           <h2 className="font-display font-bold text-[clamp(2.35rem,7.2vw,6.2rem)] leading-[0.94] tracking-[-0.03em] text-[#141413] dark:text-[#f3f1ec] text-balance">
-174:             Let&apos;s make it work.
-175:           </h2>
-176:           <div className="w-20 h-px prism-hairline mx-auto mt-6 opacity-75" aria-hidden="true" />
-177:           <p className="mt-5 text-[1.02rem] text-[#525049] dark:text-[#a6a39c] max-w-[38ch] mx-auto">
-178:             <span className="prism-name font-medium">Raman and Aryaman</span> reply to you themselves.
-179:           </p>
-180:           <div className="mt-10">
-181:             <button
-182:               type="button"
-183:               data-magnetic
-184:               onClick={() => onStartProject()}
-185:               className="min-h-[48px] inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-[#141413] dark:bg-[#f3f1ec] text-[#f4f1ea] dark:text-[#050505] text-[0.92rem] font-medium hover:bg-black dark:hover:bg-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-186:             >
-187:               <span>Start a project</span>
-188:               <span aria-hidden="true">↗</span>
-189:             </button>
-190:           </div>
-191:         </div>
-192:       </section>
-193: 
-194:       <StudioFooter
-195:         theme={theme}
-196:         onToggleTheme={onToggleTheme}
-197:         onStartProject={() => onStartProject()}
-198:         onJumpTo={onJumpTo}
-199:         onJumpToFounders={onJumpToFounders}
-200:         onBackToTop={onBackToTop}
-201:         onOpenLegal={onOpenLegal}
-202:       />
-203:     </div>
-204:   );
-205: }
-\n===== src/components/StudioFooter.tsx =====
---- 1-270 ---
-1: import { useState } from 'react';
-2: import type { LegalDoc } from './LegalModal';
-3: import { SocialLinks, WhatsAppOutlineIcon } from './SocialLinks';
-4: 
-5: interface StudioFooterProps {
-6:   theme: 'dark' | 'light';
-7:   onToggleTheme: () => void;
-8:   onStartProject: () => void;
-9:   onJumpTo: (id: string) => void;
-10:   onJumpToFounders: () => void;
-11:   onBackToTop: () => void;
-12:   onOpenLegal: (doc: LegalDoc) => void;
-13: }
-14: 
-15: export function StudioFooter({
-16:   theme,
-17:   onToggleTheme,
-18:   onStartProject,
-19:   onJumpTo,
-20:   onJumpToFounders,
-21:   onBackToTop,
-22:   onOpenLegal,
-23: }: StudioFooterProps) {
-24:   const [copyLabel, setCopyLabel] = useState<'idle' | 'copied' | 'error'>('idle');
-25: 
-26:   const handleCopy = async () => {
-27:     try {
-28:       await navigator.clipboard.writeText('https://formworks.ramans.workers.dev');
-29:       setCopyLabel('copied');
-30:     } catch {
-31:       setCopyLabel('error');
-32:     }
-33:     setTimeout(() => setCopyLabel('idle'), 1800);
-34:   };
-35: 
-36:   return (
-37:     <footer className="relative z-10 bg-[#f4f1ea] dark:bg-[#050505] text-[#141413] dark:text-[#f3f1ec] border-t border-black/12 dark:border-white/12 px-[clamp(1.25rem,5vw,5rem)] pt-16 pb-[max(2.5rem,env(safe-area-inset-bottom,0px))] md:pt-24 transition-colors duration-300">
-38:       <div className="max-w-[76rem] mx-auto">
-39:         <div className="grid grid-cols-1 md:grid-cols-[1.4fr_0.8fr_0.8fr_1fr] gap-12 md:gap-10 pb-16">
-40:           {/* Brand column */}
-41:           <div className="flex flex-col items-start gap-4">
-42:             <button
-43:               type="button"
-44:               onClick={onBackToTop}
-45:               aria-label="Formworks home"
-46:               className="inline-flex items-center gap-2.5 font-display font-bold text-[1.05rem] uppercase tracking-[0.18em] text-[#141413] dark:text-[#f3f1ec] hover:opacity-80 transition-opacity cursor-pointer"
-47:             >
-48:               <svg
-49:                 viewBox="0 0 92 120"
-50:                 aria-hidden="true"
-51:                 className="w-[16px] h-[20px] shrink-0"
-52:               >
-53:                 <defs>
-54:                   <linearGradient
-55:                     id="fw-footer-prism"
-56:                     x1="18"
-57:                     y1="18"
-58:                     x2="72"
-59:                     y2="104"
-60:                     gradientUnits="userSpaceOnUse"
-61:                     spreadMethod="reflect"
-62:                   >
-63:                     <stop offset="0%" stopColor="var(--prism-1)" />
-64:                     <stop offset="25%" stopColor="var(--prism-2)" />
-65:                     <stop offset="50%" stopColor="var(--prism-3)" />
-66:                     <stop offset="75%" stopColor="var(--prism-4)" />
-67:                     <stop offset="100%" stopColor="var(--prism-5)" />
-68:                     <animateTransform
-69:                       attributeName="gradientTransform"
-70:                       type="translate"
-71:                       values="-36 0; 36 0; -36 0"
-72:                       dur="7.5s"
-73:                       repeatCount="indefinite"
-74:                     />
-75:                   </linearGradient>
-76:                 </defs>
-77:                 <path
-78:                   fill="none"
-79:                   stroke="url(#fw-footer-prism)"
-80:                   strokeWidth="5.5"
-81:                   strokeLinejoin="round"
-82:                   d="M45 4 74 28 80 78 45 116 12 80 18 30Z"
-83:                 />
-84:                 <path
-85:                   fill="none"
-86:                   stroke="url(#fw-footer-prism)"
-87:                   opacity="0.86"
-88:                   strokeWidth="4.5"
-89:                   strokeLinejoin="round"
-90:                   strokeLinecap="round"
-91:                   d="M18 30 52 46 74 28M52 46 45 116"
-92:                 />
-93:               </svg>
-94:               <span>Formworks</span>
-95:             </button>
-96: 
-97:             <p className="text-[0.9rem] leading-[1.6] text-[#5c5951] dark:text-[#9b9891] max-w-[30ch]">
-98:               Independent two-person web studio crafting custom websites and interactive builds.
-99:             </p>
-100: 
-101:             <button
-102:               type="button"
-103:               onClick={onStartProject}
-104:               className="mt-2 min-h-[44px] sm:min-h-0 inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-black/22 dark:border-white/22 text-[0.82rem] font-medium text-[#141413] dark:text-[#f3f1ec] hover:bg-[#141413] hover:text-[#f4f1ea] hover:border-[#141413] dark:hover:bg-[#f3f1ec] dark:hover:text-[#050505] dark:hover:border-[#f3f1ec] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-105:             >
-106:               <span>Start a project</span>
-107:               <span aria-hidden="true">↗</span>
-108:             </button>
-109:           </div>
-110: 
-111:           {/* Navigation */}
-112:           <div className="flex flex-col items-start gap-1.5 sm:gap-3">
-113:             <span className="font-mono-index text-[0.68rem] tracking-[0.14em] text-[#6f6d65] dark:text-[#78756e] uppercase mb-1">
-114:               Navigation
-115:             </span>
-116:             <button
-117:               type="button"
-118:               onClick={() => onJumpTo('studio')}
-119:               className="min-h-[44px] sm:min-h-0 inline-flex items-center text-[0.88rem] text-[#525049] dark:text-[#b4b1aa] hover:text-[#141413] dark:hover:text-[#f3f1ec] transition-colors cursor-pointer"
-120:             >
-121:               The portal
-122:             </button>
-123:             <button
-124:               type="button"
-125:               onClick={onJumpToFounders}
-126:               className="min-h-[44px] sm:min-h-0 inline-flex items-center text-[0.88rem] text-[#525049] dark:text-[#b4b1aa] hover:text-[#141413] dark:hover:text-[#f3f1ec] transition-colors cursor-pointer"
-127:             >
-128:               Founders
-129:             </button>
-130:             <button
-131:               type="button"
-132:               onClick={() => onJumpTo('plansec')}
-133:               className="min-h-[44px] sm:min-h-0 inline-flex items-center text-[0.88rem] text-[#525049] dark:text-[#b4b1aa] hover:text-[#141413] dark:hover:text-[#f3f1ec] transition-colors cursor-pointer"
-134:             >
-135:               Starting points
-136:             </button>
-137:             <button
-138:               type="button"
-139:               onClick={() => onJumpTo('faq')}
-140:               className="min-h-[44px] sm:min-h-0 inline-flex items-center text-[0.88rem] text-[#525049] dark:text-[#b4b1aa] hover:text-[#141413] dark:hover:text-[#f3f1ec] transition-colors cursor-pointer"
-141:             >
-142:               Questions
-143:             </button>
-144:           </div>
-145: 
-146:           {/* Connect */}
-147:           <div className="flex flex-col items-start gap-3">
-148:             <span className="font-mono-index text-[0.68rem] tracking-[0.14em] text-[#6f6d65] dark:text-[#78756e] uppercase mb-1">
-149:               Connect
-150:             </span>
-151:             <SocialLinks variant="footer" />
-152:           </div>
-153: 
-154:           {/* Contact */}
-155:           <div className="flex flex-col items-start gap-1.5 sm:gap-3">
-156:             <span className="font-mono-index text-[0.68rem] tracking-[0.14em] text-[#6f6d65] dark:text-[#78756e] uppercase mb-1">
-157:               Direct contact
-158:             </span>
-159:             <a
-160:               href="mailto:developwithraman@gmail.com"
-161:               className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-2 text-[0.88rem] text-[#141413] dark:text-[#f3f1ec] hover:opacity-80 transition-opacity break-all"
-162:             >
-163:               <svg
-164:                 width="15"
-165:                 height="15"
-166:                 viewBox="0 0 24 24"
-167:                 fill="none"
-168:                 strokeWidth="1.65"
-169:                 strokeLinecap="round"
-170:                 strokeLinejoin="round"
-171:                 aria-hidden="true"
-172:                 className="shrink-0 stroke-[#d97706] dark:stroke-[#FBBF24]"
-173:               >
-174:                 <rect x="3" y="5" width="18" height="14" rx="2.5" />
-175:                 <path d="m3.5 7 8.5 6 8.5-6" />
-176:               </svg>
-177:               <span>developwithraman@gmail.com</span>
-178:             </a>
-179:             <a
-180:               href="https://wa.me/?text=Hi%20Formworks%2C%20we%20would%20like%20to%20discuss%20a%20website%20project."
-181:               target="_blank"
-182:               rel="noopener noreferrer"
-183:               className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-2 text-[0.86rem] text-[#3b3934] dark:text-[#d6d3cc] hover:text-[#141413] dark:hover:text-[#f3f1ec] transition-colors"
-184:             >
-185:               <WhatsAppOutlineIcon size={15} />
-186:               <span>Chat on WhatsApp</span>
-187:             </a>
-188:             <button
-189:               type="button"
-190:               onClick={handleCopy}
-191:               className="min-h-[44px] sm:min-h-0 inline-flex items-center text-[0.82rem] text-[#636058] dark:text-[#9b9891] hover:text-[#141413] dark:hover:text-[#f3f1ec] underline underline-offset-4 decoration-black/20 dark:decoration-white/20 hover:decoration-[#141413] dark:hover:decoration-[#f3f1ec] transition-colors cursor-pointer"
-192:             >
-193:               {copyLabel === 'copied'
-194:                 ? 'Studio link copied'
-195:                 : copyLabel === 'error'
-196:                   ? 'Copy unavailable'
-197:                   : 'Copy studio link'}
-198:             </button>
-199:           </div>
-200:         </div>
-201: 
-202:         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-6 border-t border-black/12 dark:border-white/12 text-[0.72rem] font-mono-index tracking-[0.08em] text-[#6f6d65] dark:text-[#78756e]">
-203:           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-204:             <span>© 2026 Formworks</span>
-205:             <span>
-206:               <span className="prism-name">Raman Manohar Singh &amp; Aryaman Jalan</span> · India
-207:             </span>
-208:           </div>
-209:           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-210:             <button
-211:               type="button"
-212:               onClick={onToggleTheme}
-213:               className="min-h-[40px] sm:min-h-0 inline-flex items-center text-[#525049] dark:text-[#9b9891] hover:text-[#141413] dark:hover:text-[#f3f1ec] transition-colors cursor-pointer"
-214:             >
-215:               {theme === 'dark' ? 'Light mode' : 'Dark mode'}
-216:             </button>
-217:             <button
-218:               type="button"
-219:               onClick={() => onOpenLegal('privacy')}
-220:               className="min-h-[40px] sm:min-h-0 inline-flex items-center text-[#525049] dark:text-[#9b9891] hover:text-[#141413] dark:hover:text-[#f3f1ec] transition-colors cursor-pointer"
-221:             >
-222:               Privacy Policy
-223:             </button>
-224:             <button
-225:               type="button"
-226:               onClick={() => onOpenLegal('terms')}
-227:               className="min-h-[40px] sm:min-h-0 inline-flex items-center text-[#525049] dark:text-[#9b9891] hover:text-[#141413] dark:hover:text-[#f3f1ec] transition-colors cursor-pointer"
-228:             >
-229:               Terms of Service
-230:             </button>
-231:             <button
-232:               type="button"
-233:               onClick={onBackToTop}
-234:               className="min-h-[40px] sm:min-h-0 inline-flex items-center text-[#525049] dark:text-[#a6a39c] hover:text-[#141413] dark:hover:text-[#f3f1ec] transition-colors cursor-pointer"
-235:             >
-236:               Back to top ↑
-237:             </button>
-238:           </div>
-239:         </div>
-240:       </div>
-241:     </footer>
-242:   );
-243: }
-\n===== src/lib/monolithEngine.ts =====
---- 1818-1975 ---
-1818:       lastClipPathStr = nextClip;
-1819:       renderer.domElement.style.clipPath = nextClip;
-1820:     }
-1821: 
-1822:     // Single continuous curved portal: computed zero-reflow from cached metrics
-1823:     const studioTopRel = cachedStudioTop - sy;
-1824:     const run = -studioTopRel;
-1825:     const studioBottom = studioTopRel + cachedStudioH;
-1826:     const mixRaw = Math.max(0, Math.min(1, (run + height) / (2 * height)));
-1827:     const corridorDone = studioBottom < height * 0.16;
-1828:     const portalSpan = Math.max(1, cachedStudioH - 1.55 * height);
-1829:     const qGoal = Math.max(0, Math.min(1, (run - height) / portalSpan)) * 5;
-1830:     q += (qGoal - q) * (calm ? 1 : 1 - Math.exp(-dt * qRate));
-1831: 
-1832:     const t2 = calm ? (mixRaw < 0.5 ? 0 : 1) : THREE.MathUtils.smoothstep(mixRaw, 0.04, 0.96);
-1833:     const inCorridor = t2 > 0;
-1834:     const midTransition = t2 > 0 && t2 < 1 && !corridorDone;
-1835:     const showMonoWorld = !corridorDone && (!inCorridor || midTransition);
-1836: 
-1837:     mono.visible = showMonoWorld;
-1838:     hall.visible = false;
-1839:     wordPlane.visible = showMonoWorld && introEase > 0.005;
-1840: 
-1841:     if (showMonoWorld) {
-1842:       mono.position.set(wide ? monoX : 0, wide ? 0 : 0.72, 0);
-1843:       mono.scale.setScalar(wide ? 1.14 : 1.06);
-1844:       mono.rotation.y = t * 0.11 + p * 1.1;
-1845: 
-1846:       for (let k = 0; k < shards.length; k++) {
-1847:         const s = shards[k];
-1848:         _at.copy(s.center);
-1849:         mono.localToWorld(_at).project(camera);
-1850:         const near = calm ? 0 : Math.max(0, 1 - Math.hypot((_at.x - mx) * camera.aspect, _at.y - my) * 3.1);
-1851:         s.push += (near * 0.34 - s.push) * 0.1;
-1852:         const baseCrack = 0.055;
-1853:         s.mesh.position
-1854:           .copy(s.center)
-1855:           .addScaledVector(
-1856:             s.normal,
-1857:             baseCrack + open * (0.5 + (k % 3) * 0.22) + s.push + (1 - introEase) * (1.45 + (k % 5) * 0.55),
-1858:           );
-1859:       }
-1860: 
-1861:       const fractureGlow = THREE.MathUtils.smoothstep(open, 0.22, 0.82);
-1862:       core.scale.setScalar(0.76 + Math.min(0.45, open * 0.55) + Math.sin(t * 1.9) * 0.02);
-1863:       seamMat.opacity = Math.min(0.76, 0.26 + open * 0.46 + Math.sin(t * 1.6) * 0.04);
-1864:       keyLamp.position.set(cx * 5, cy * 4, 3.5);
-1865:       keyLamp.intensity = 1.4 + open * 0.85;
-1866:       halo.visible = fractureGlow > 0.01;
-1867:       if (halo.visible) {
-1868:         halo.scale.setScalar(0.55 + fractureGlow * (0.85 + open * 0.55) + Math.sin(t * 1.7) * 0.04);
-1869:         (halo.material as THREE.SpriteMaterial).opacity = Math.min(0.28, fractureGlow * (0.14 + open * 0.14));
-1870:       }
-1871: 
-1872:       lightRaysGroup.visible = fractureGlow > 0.01;
-1873:       if (lightRaysGroup.visible) {
-1874:         const pointerNearMono = calm ? 0 : Math.max(0, 1 - Math.hypot(cx * 0.75, cy * 0.75) * 0.55);
-1875:         for (let i = 0; i < lightRays.length; i++) {
-1876:           const ray = lightRays[i];
-1877:           const breathe = 0.5 + 0.5 * Math.sin(t * 1.15 + ray.phase);
-1878:           const energy = fractureGlow * (0.14 + breathe * 0.08 + open * 0.2 + pointerNearMono * 0.06);
-1879:           ray.mat.uniforms.uTime.value = t;
-1880:           ray.mat.uniforms.uOpacity.value = Math.min(0.38, energy * (1 - portalExit * 0.85));
-1881:           const lenScale = ray.baseLen * (0.72 + open * 0.55 + breathe * 0.06);
-1882:           const thickScale = ray.baseThick * (0.88 + open * 0.3 + pointerNearMono * 0.06);
-1883:           ray.mesh.scale.set(lenScale, thickScale, thickScale);
-1884:           ray.mesh.rotation.z = ray.roll + Math.sin(t * 0.22 + ray.phase) * 0.025;
-1885:         }
-1886:       }
-1887: 
-1888:       // Orbiting project slabs (skip work when studies are collapsed)
-1889:       const studyTarget = Math.max(0, Math.min(1, st));
-1890:       studyScale += (studyTarget - studyScale) * (calm ? 1 : 1 - Math.exp(-dt * (touchModeActive ? 6.4 : 4.6)));
-1891:       studies.visible = studyScale > 0.004;
-1892:       if (studies.visible) {
-1893:         if (!studyDrag) {
-1894:           studyDragOffset += studyDragVelocity;
-1895:           studyDragVelocity *= Math.exp(-dt * 4.8);
-1896:           if (Math.abs(studyDragVelocity) < 0.00015) studyDragVelocity = 0;
-1897:         }
-1898:         if (!calm) {
-1899:           const orbitSpeed = studyDrag ? 0 : studyHover >= 0 ? 0.04 : 0.16;
-1900:           autoOrbitAngle += dt * orbitSpeed;
-1901:         }
-1902:         studies.rotation.y = p * 1.8 + studyDragOffset + autoOrbitAngle;
-1903:         mono.updateMatrixWorld(true);
-1904:         studies.updateMatrixWorld(true);
-1905:         mono.getWorldQuaternion(_studyMonoWorldQ);
-1906:         studies.getWorldQuaternion(_studyWorldInv).invert();
-1907: 
-1908:         for (let idx = 0; idx < slabs.length; idx++) {
-1909:           const slab = slabs[idx];
-1910:           slab.hover += (slab.targetHover - slab.hover) * (calm ? 1 : 1 - Math.exp(-dt * 12));
-1911:           const stagger = idx * 0.032;
-1912:           const raw = Math.max(0, Math.min(1, (studyScale - stagger) / (1 - stagger)));
-1913:           const e = calm ? raw : THREE.MathUtils.smootherstep(raw, 0, 1);
-1914: 
-1915:           _studyAnchorWorld.copy(slab.anchor).applyMatrix4(mono.matrixWorld);
-1916:           _studyNormalWorld.copy(slab.normal).applyQuaternion(_studyMonoWorldQ).normalize();
-1917:           _studyAnchorWorld.addScaledVector(_studyNormalWorld, 0.16);
-1918:           studies.worldToLocal(_studyAnchorWorld);
-1919:           _studyNormalLocal.copy(_studyNormalWorld).applyQuaternion(_studyWorldInv).normalize();
-1920:           _studyFromQ.setFromUnitVectors(_studyFront, _studyNormalLocal);
-1921: 
-1922:           slab.mesh.position.copy(_studyAnchorWorld).lerp(slab.to, e);
-1923:           slab.mesh.quaternion.slerpQuaternions(_studyFromQ, slab.toQuat, e);
-1924:           if (!calm) {
-1925:             slab.mesh.position.y += Math.sin(t * 1.05 + idx * 0.85) * 0.16 * e;
-1926:             slab.mesh.rotateX(Math.sin(t * 0.72 + idx * 1.15) * 0.045 * e);
-1927:             slab.mesh.rotateZ(Math.cos(t * 0.58 + idx * 0.92) * 0.028 * e);
-1928:           }
-1929:           const breath = calm ? 1 : 1 + Math.sin(t * 0.9 + idx * 1.2) * 0.022 * e;
-1930:           const sx = 0.018 + 0.982 * e;
-1931:           const sy = 0.025 + 0.975 * e;
-1932:           const sz = 0.16 + 0.84 * e;
-1933:           const hScale = (1 + (slab.hover - 1) * e) * breath;
-1934:           slab.mesh.scale.set(sx * hScale, sy * hScale, sz * hScale);
+===== monolithEngine.ts transition and renderer setup =====
+--- 220-250 ---
+220:       powerPreference: 'high-performance',
+221:     });
+222:   } catch {
+223:     callbacks.onWebGLUnavailable();
+224:     return {
+225:       dispose: () => undefined,
+226:       setTheme: () => undefined,
+227:     };
+228:   }
+229: 
+230:   renderer.setPixelRatio(activePixelRatio);
+231:   renderer.outputColorSpace = THREE.SRGBColorSpace;
+232:   renderer.toneMapping = THREE.ACESFilmicToneMapping;
+233:   renderer.toneMappingExposure = 0.96;
+234:   renderer.setClearColor(0x050505, 1);
+235:   renderer.domElement.style.position = 'fixed';
+236:   renderer.domElement.style.inset = '0';
+237:   renderer.domElement.style.width = '100%';
+238:   renderer.domElement.style.height = '100%';
+239:   renderer.domElement.style.display = 'block';
+240:   renderer.domElement.style.zIndex = '0';
+241:   renderer.domElement.style.touchAction = 'pan-y';
+242:   mountEl.appendChild(renderer.domElement);
+243: 
+244:   const onContextLost = (e: Event) => e.preventDefault();
+245:   const onContextRestored = () => {
+246:     renderer.setSize(window.innerWidth, window.innerHeight);
+247:   };
+248:   renderer.domElement.addEventListener('webglcontextlost', onContextLost);
+249:   renderer.domElement.addEventListener('webglcontextrestored', onContextRestored);
+250: 
+--- 1240-1315 ---
+1240:     time: { value: 0 },
+1241:     asp: { value: 1 },
+1242:     exitFade: { value: 0 },
+1243:     uLightMode: { value: 0 },
+1244:     uBgColor: { value: new THREE.Color(0x050505) },
+1245:   };
+1246:   const postScene = new THREE.Scene();
+1247:   const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+1248:   const postMat = new THREE.ShaderMaterial({
+1249:     uniforms: postUniforms,
+1250:     depthTest: false,
+1251:     depthWrite: false,
+1252:     vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+1253:     fragmentShader: `
+1254:       uniform sampler2D a, b;
+1255:       uniform float t, v, time, asp, exitFade, uLightMode;
+1256:       uniform vec3 uBgColor;
+1257:       varying vec2 u;
+1258:       float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+1259:       float n(vec2 p){
+1260:         vec2 i = floor(p), f = fract(p);
+1261:         f = f * f * (3.0 - 2.0 * f);
+1262:         return mix(mix(h(i), h(i + vec2(1.0, 0.0)), f.x), mix(h(i + vec2(0.0, 1.0)), h(i + vec2(1.0, 1.0)), f.x), f.y);
+1263:       }
+1264:       vec3 split(sampler2D s, vec2 p, vec2 d){
+1265:         return vec3(texture2D(s, p + d).r, texture2D(s, p).g, texture2D(s, p - d).b);
+1266:       }
+1267:       void main(){
+1268:         vec2 c = u - 0.5;
+1269:         vec2 q = c * vec2(asp, 1.0);
+1270:         float r = length(q);
+1271:         float R = length(vec2(asp, 1.0)) * 0.5;
+1272:         vec2 dir = q / max(r, 0.001) / vec2(asp, 1.0);
+1273:         float w = n(q * 3.0 + time * 0.25) * 0.65 + n(q * 7.0 - time * 0.35) * 0.35 - 0.5;
+1274:         float front = mix(-0.3, R + 0.3, t);
+1275:         float d = r + w * 0.28 - front;
+1276:         float live = step(0.0001, t) * step(t, 0.9999);
+1277:         float ring = exp(-d * d * 90.0) * live;
+1278:         float inside = 1.0 - smoothstep(-0.012, 0.012, d);
+1279:         vec2 bend = dir * ring * 0.09;
+1280:         vec2 drag = c * v * 0.007;
+1281:         vec2 uvA = 0.5 + c * (1.0 - 0.12 * t) - bend;
+1282:         vec2 uvB = 0.5 + c * (0.84 + 0.16 * t) + bend;
+1283:         vec3 A = split(a, uvA, drag + bend * 0.05);
+1284:         vec3 B = split(b, uvB, drag + bend * 0.05);
+1285:         vec3 col = mix(A * (1.0 - 0.45 * smoothstep(0.25, 0.0, d) * live), B, inside * step(0.0001, t));
+1286:         vec3 ringCol = mix(vec3(0.95, 0.94, 0.92), vec3(0.55, 0.42, 0.85), uLightMode);
+1287:         col += ringCol * ring * ring * 0.28;
+1288: 
+1289:         // Soft cinematic aperture vignette close on portal exit into #plansec
+1290:         float irisRadius = mix(R + 0.45, 0.0, exitFade * exitFade);
+1291:         float irisEdge = smoothstep(irisRadius + 0.38, irisRadius - 0.12, r);
+1292:         col = mix(uBgColor, col, irisEdge);
+1293:         col *= 1.0 - (uLightMode > 0.5 ? 0.05 : 0.24) * dot(c, c);
+1294:         gl_FragColor = vec4(col, 1.0);
+1295:       }
+1296:     `,
+1297:   });
+1298:   postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat));
+1299: 
+1300:   // State
+1301:   let width = window.innerWidth;
+1302:   let height = window.innerHeight;
+1303:   let zp = 0;
+1304:   let zpTarget = 0;
+1305:   let p = 0;
+1306:   let q = 0;
+1307:   let mx = 0;
+1308:   let my = 0;
+1309:   let cx = 0;
+1310:   let cy = 0;
+1311:   let vel = 0;
+1312:   let shownWord = -1;
+1313:   let hold = 0;
+1314:   let boost = 0;
+1315:   let fly = 0;
+--- 1600-1640 ---
+1600: 
+1601:   window.addEventListener('resize', onResize);
+1602:   window.addEventListener('scroll', onScroll, { passive: true });
+1603:   window.addEventListener('pointermove', onPointerMove, { passive: true });
+1604:   window.addEventListener('pointerdown', onPointerDown);
+1605:   window.addEventListener('pointerup', onPointerUp);
+1606:   window.addEventListener('pointercancel', onPointerUp);
+1607:   window.addEventListener('blur', onPointerUp);
+1608:   window.addEventListener('click', onClick);
+1609: 
+1610:   let cachedIntroRoot: HTMLElement | null = null;
+1611:   let cachedIntroLines: SVGElement[] = [];
+1612:   let introLastHidden = false;
+1613:   let lastClipPathStr = '';
+1614:   let lastCanvasOpacityStr = '';
+1615:   const sceneHiddenFlags: boolean[] = [];
+1616:   const stageHiddenFlags: boolean[] = [];
+1617: 
+1618:   const drawIntro = (refs: MonolithRefs) => {
+1619:     if (!refs.introRoot || !refs.introVeil || !refs.introPlug || !refs.introLogo) return;
+1620:     const z = zp;
+1621:     if (z >= 0.995) {
+1622:       if (!introLastHidden) {
+1623:         introLastHidden = true;
+1624:         refs.introRoot.style.opacity = '0';
+1625:         refs.introRoot.style.visibility = 'hidden';
+1626:         refs.introRoot.style.pointerEvents = 'none';
+1627:       }
+1628:       return;
+1629:     }
+1630:     introLastHidden = false;
+1631:     if (refs.introRoot !== cachedIntroRoot) {
+1632:       cachedIntroRoot = refs.introRoot;
+1633:       cachedIntroLines = Array.from(refs.introRoot.querySelectorAll<SVGElement>('.intro-line'));
+1634:     }
+1635:     const W = width;
+1636:     const H = height;
+1637:     const ease = z * z * (3 - 2 * z);
+1638:     const scale = 1.35 * Math.pow(Math.hypot(W, H) / 2 / 28 / 1.35, ease);
+1639:     const x = W / 2;
+1640:     const y = H / 2 - 42 * (1 - ease);
+--- 1935-1968 ---
 1935:         }
 1936:       }
 1937:     } else {
@@ -1033,14 +185,9 @@
 1966:       exitFade = THREE.MathUtils.smoothstep(q, 4.74, 5.0);
 1967: 
 1968:       let camU: number;
-1969:       if (q <= 3) {
-1970:         camU = 0.055 + (q / 3) * (STATION_US[3] - 0.09 - 0.055);
-1971:       } else if (q <= 3.9) {
-1972:         const bendProgress = THREE.MathUtils.smootherstep(q, 3.0, 3.9);
-1973:         camU = THREE.MathUtils.lerp(STATION_US[3] - 0.09, SANCTUARY_U - 0.135, bendProgress);
-1974:       } else {
-1975:         camU = THREE.MathUtils.lerp(SANCTUARY_U - 0.135, SANCTUARY_U - 0.038, zoomIn);
---- 2220-2365 ---
+--- 2218-2248 ---
+2218: 
+2219:     // Zero GPU burn when scrolled completely past the portal into Plans / FAQ / Footer
 2220:     if (!corridorDone) {
 2221:       const postV = calm
 2222:         ? 0
@@ -1070,120 +217,3 @@
 2246:     const inFounderStage = inCorridor && !corridorDone && q > 3.25 && q < 4.92;
 2247:     const activeStageIndex = Math.max(0, Math.min(4, Math.round(q)));
 2248: 
-2249:     const pct = Math.round(Math.min(1, Math.max(0, sy / cachedMaxScroll)) * 100);
-2250:     const label =
-2251:       zp < 0.99
-2252:         ? 'Formworks'
-2253:         : !pastHero
-2254:           ? CHAPTER_LABELS[Math.round(p)] || 'Formworks'
-2255:           : !corridorDone
-2256:             ? STAGE_LABELS[activeStageIndex] || 'Portal'
-2257:             : 'Formworks';
-2258: 
-2259:     const inPortal = inCorridor && !corridorDone;
-2260:     const key = `${label}-${pct}-${zp > 0.98}-${pastHero}-${inPortal}-${inFounderStage}-${activeStageIndex}-${studyHover}`;
-2261:     if (key !== lastProgressStr) {
-2262:       lastProgressStr = key;
-2263:       callbacks.onProgress({
-2264:         label,
-2265:         percent: pct,
-2266:         introProgress: zp,
-2267:         pastHero,
-2268:         inPortal,
-2269:         inFounderStage,
-2270:         activeStageIndex,
-2271:         activeProjectIndex: studyHover,
-2272:       });
-2273:     }
-2274: 
-2275:     scheduleNext(() => tick(performance.now()));
-2276:   };
-2277: 
-2278:   const setTheme = (theme: 'dark' | 'light') => {
-2279:     if (disposed) return;
-2280:     const isLight = theme === 'light';
-2281:     const bgHex = isLight ? 0xf4f1ea : 0x050505;
-2282:     const fgHex = isLight ? 0x181816 : 0xf3f1ec;
-2283:     const blend = isLight ? THREE.NormalBlending : THREE.AdditiveBlending;
-2284: 
-2285:     renderer.setClearColor(bgHex, 1);
-2286:     renderer.toneMappingExposure = isLight ? 1.1 : 0.96;
-2287:     if (scene.fog instanceof THREE.Fog) {
-2288:       scene.fog.color.setHex(bgHex);
-2289:     }
-2290: 
-2291:     rimLight.color.setHex(isLight ? 0xf8fafc : 0xeef2ff);
-2292:     rimLight.intensity = isLight ? 2.05 : 1.45;
-2293:     keyLamp.color.setHex(isLight ? 0xffffff : 0xf6f3ee);
-2294: 
-2295:     seamMat.color.setHex(isLight ? 0x262522 : 0xf3f1ec);
-2296:     seamMat.blending = blend;
-2297:     seamMat.needsUpdate = true;
-2298: 
-2299:     (core.material as THREE.MeshBasicMaterial).color.setHex(isLight ? 0xe9d5ff : 0xf7f5f0);
-2300: 
-2301:     const haloMat = halo.material as THREE.SpriteMaterial;
-2302:     haloMat.blending = blend;
-2303:     haloMat.color.setHex(isLight ? 0xc4b5fd : 0xffffff);
-2304:     haloMat.needsUpdate = true;
-2305: 
-2306:     for (let i = 0; i < lightRays.length; i++) {
-2307:       const m = lightRays[i].mat;
-2308:       m.blending = blend;
-2309:       m.uniforms.uLightMode.value = isLight ? 1 : 0;
-2310:       m.needsUpdate = true;
-2311:     }
-2312: 
-2313:     for (let i = 0; i < stationLeaks.length; i++) {
-2314:       const leak = stationLeaks[i];
-2315:       const hm = leak.halo.material as THREE.SpriteMaterial;
-2316:       hm.blending = blend;
-2317:       hm.color.setHex(isLight ? 0xc4b5fd : 0xffffff);
-2318:       hm.needsUpdate = true;
-2319:       for (let j = 0; j < leak.rays.length; j++) {
-2320:         const rm = leak.rays[j].mat;
-2321:         rm.blending = blend;
-2322:         rm.uniforms.uLightMode.value = isLight ? 1 : 0;
-2323:         rm.needsUpdate = true;
-2324:       }
-2325:     }
-2326: 
-2327:     wireMat.color.setHex(fgHex);
-2328:     panelLineMat.color.setHex(fgHex);
-2329:     ringMat.color.setHex(fgHex);
-2330:     for (let i = 0; i < gatewayGates.length; i++) {
-2331:       (gatewayGates[i].mesh.material as THREE.LineBasicMaterial).color.setHex(fgHex);
-2332:     }
-2333: 
-2334:     const tMeshMat = tunnelMesh.material as THREE.ShaderMaterial;
-2335:     const tPtsMat = tunnelPoints.material as THREE.ShaderMaterial;
-2336:     tunnelUniforms.uLightMode.value = isLight ? 1 : 0;
-2337:     tMeshMat.blending = blend;
-2338:     tPtsMat.blending = blend;
-2339:     tMeshMat.needsUpdate = true;
-2340:     tPtsMat.needsUpdate = true;
-2341: 
-2342:     relicObsidianMat.color.setHex(isLight ? 0x242320 : 0x141416);
-2343:     for (let i = 0; i < portalRelics.length; i++) {
-2344:       const spec = RELIC_SPECS[i];
-2345:       const cHex = isLight ? spec.lightAccent : spec.accent;
-2346:       (portalRelics[i].lines.material as THREE.LineBasicMaterial).color.set(cHex);
-2347:       (portalRelics[i].ring.material as THREE.LineBasicMaterial).color.set(cHex);
-2348:     }
-2349: 
-2350:     founderUniforms.uLightMode.value = isLight ? 1 : 0;
-2351:     founderMat.blending = blend;
-2352:     founderMat.needsUpdate = true;
-2353: 
-2354:     (wordPlane.material as THREE.MeshBasicMaterial).color.setHex(fgHex);
-2355:     dustMat.color.setHex(fgHex);
-2356:     dustMat.opacity = isLight ? 0.24 : 0.42;
-2357: 
-2358:     postUniforms.uLightMode.value = isLight ? 1 : 0;
-2359:     postUniforms.uBgColor.value.setHex(bgHex);
-2360:   };
-2361: 
-2362:   setTheme(initialTheme);
-2363:   scheduleNext(() => tick(performance.now()));
-2364: 
-2365:   return {
