@@ -308,6 +308,11 @@ header [aria-current=true]{background:#ffffff24}
 
 /* Keep the hero typeface optically stable while its words reveal. */
 .scene .k i,.stage .k i{font-stretch:125%!important;}
+
+/* Reveal the scroll cue and ambient audio control only after the opening logo has completed. */
+#cue,#sound{opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+body.intro #cue,body.intro #sound{opacity:0;visibility:hidden;pointer-events:none}
+#sound{transition:opacity .55s ease,visibility .55s ease}
 </style>
 <noscript><style>#intro,#track,#cue{display:none}body.intro header{opacity:1;visibility:visible}.scene.scene.scene,.stage.stage.stage{position:static;visibility:visible;opacity:1;transform:none;margin:8vh auto;text-align:center}.stick{position:static;height:auto}#shop #studio{height:auto}</style></noscript>
 </head>
@@ -540,7 +545,7 @@ addEventListener('pagehide',e=>{if(e.persisted)return;cancelAnimationFrame(raf);
 (()=>{const q=x=>document.querySelector(x),to=id=>document.getElementById(id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{to(b.dataset.go)}));
 q('#skip').onclick=()=>q('#plans').click();
-const upd=()=>{q('#cue').classList.toggle('off',scrollY>60)};
+const revealEnd=()=>innerHeight*1.6;const upd=()=>{const ready=!document.body.classList.contains('intro'),past=scrollY>revealEnd()+80;q('#cue').classList.toggle('off',!ready||past)};
 addEventListener('scroll',upd,{passive:true});upd()})();
 
 </script>
