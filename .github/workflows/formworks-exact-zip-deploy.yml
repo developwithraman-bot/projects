@@ -44,28 +44,6 @@ jobs:
               print(f"Verified {len(names)} archive entries; extracted original project unchanged.")
           PY
 
-      - name: Diagnose source lighting controls and study image mapping
-        working-directory: formworks-build
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          for name in ["src/data/projects.ts", "src/lib/monolithEngine.ts"]:
-              p=Path(name); lines=p.read_text(encoding="utf-8").splitlines()
-              print(f"===== {name} =====")
-              if name.endswith("projects.ts"):
-                  for i,line in enumerate(lines,1): print(f"{i}: {line}")
-              else:
-                  spans=[(500,620),(900,1040),(1720,1888),(2275,2365)]
-                  for lo,hi in spans:
-                      print(f"--- lines {lo}-{hi} ---")
-                      for i in range(lo-1,min(hi,len(lines))): print(f"{i+1}: {lines[i]}")
-          print("===== project image files =====")
-          for root in [Path("public"),Path("src")]:
-              for p in root.rglob("*"):
-                  if p.is_file() and p.suffix.lower() in {".png",".jpg",".jpeg",".webp",".avif"}:
-                      print(f"{p} {p.stat().st_size}")
-          PY
-
       - name: Unify the top-bar project CTA with the primary portal button
         working-directory: formworks-build
         run: |
@@ -193,6 +171,56 @@ jobs:
               s = s.replace(old, new, 1)
           app.write_text(s, encoding="utf-8")
           print("Smoothed portal post-processing activation and replaced opaque light surfaces with warm translucent glass.")
+          PY
+
+      - name: Smooth monolith lighting handoff and use exact study screenshots
+        working-directory: formworks-build
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("src/lib/monolithEngine.ts")
+          s = p.read_text(encoding="utf-8")
+          replacements = [
+              ("const _camLook = new THREE.Vector3();", "const _camLook = new THREE.Vector3();\nconst _keyLampMonoTarget = new THREE.Vector3();\nconst _keyLampPortalTarget = new THREE.Vector3();"),
+              ("new THREE.PointLight(0xf6f3ee, 1.5, 18)", "new THREE.PointLight(0xf6f3ee, 1.5, 28, 1.7)"),
+              ("keyLamp.position.set(cx * 5, cy * 4, 3.5);\n      keyLamp.intensity = 1.4 + open * 0.85;", "_keyLampMonoTarget.set(cx * 5, cy * 4, 3.5);\n      keyLamp.position.copy(_keyLampMonoTarget);\n      keyLamp.intensity = 1.65 + open * 0.72;"),
+              ("keyLamp.position.copy(camera.position).addScaledVector(_camTan, 4);", "_keyLampPortalTarget.copy(camera.position).addScaledVector(_camTan, 4);\n      keyLamp.position.lerpVectors(_keyLampMonoTarget, _keyLampPortalTarget, t2);\n      keyLamp.intensity = THREE.MathUtils.lerp(1.65 + open * 0.72, 1.35, t2);"),
+          ]
+          for old, new in replacements:
+              count = s.count(old)
+              if count != 1:
+                  raise SystemExit(f"Expected one monolith lighting match for {old!r}; found {count}")
+              s = s.replace(old, new, 1)
+          p.write_text(s, encoding="utf-8")
+
+          p = Path("src/lib/monolithEngine.ts")
+          s = p.read_text(encoding="utf-8")
+          old = """    g.fillStyle = '#0c0c0c';
+          g.fillRect(0, 0, 1024, 640);
+
+          const tex = new THREE.CanvasTexture(c);"""
+          new = """    g.fillStyle = '#0c0c0c';
+          g.fillRect(0, 0, 1024, 640);
+
+          const tex = new THREE.CanvasTexture(c);
+          const screenshot = new Image();
+          screenshot.decoding = 'async';
+          screenshot.onload = () => {
+            const scale = Math.max(1024 / screenshot.naturalWidth, 640 / screenshot.naturalHeight);
+            const drawWidth = screenshot.naturalWidth * scale;
+            const drawHeight = screenshot.naturalHeight * scale;
+            g.clearRect(0, 0, 1024, 640);
+            g.imageSmoothingEnabled = true;
+            g.imageSmoothingQuality = 'high';
+            g.drawImage(screenshot, (1024 - drawWidth) / 2, (640 - drawHeight) / 2, drawWidth, drawHeight);
+            tex.needsUpdate = true;
+          };
+          screenshot.src = item.shot;"""
+          if s.count(old) != 1:
+              raise SystemExit(f"Expected one project slab canvas source, found {s.count(old)}")
+          s = s.replace(old, new, 1)
+          p.write_text(s, encoding="utf-8")
+          print("Added a continuous cursor-light handoff across the monolith/portal boundary, widened the reflected key light, and bound each gallery slab to its matching project shot.")
           PY
 
       - name: Install dependencies and build original React project
