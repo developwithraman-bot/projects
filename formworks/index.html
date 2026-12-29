@@ -1902,7 +1902,7 @@ const cameraPath=[[0,.16,16.4],[-1.12,.68,13.3],[1.32,-.66,10.35],[-1.16,.48,7.5
 const lookPath=[[0,0,-1.55],[-.62,.32,-2.02],[.72,-.3,-2.58],[-.58,.22,-3.3],[.48,.38,-4.38],[0,0,-6.15]];
 const driftPath=[[0,0,0],[.52,.16,0],[-.58,-.13,0],[.62,.15,0],[-.46,-.11,0],[0,0,0]];
 const cameraPosition=[0,0,0],cameraTarget=[0,0,0],chapterDriftSample=[0,0,0];
-const storyTextOffsets=[[-2.05,.52],[2.05,.72],[-2.1,-.72],[2.08,.48],[-2.02,.72],[1.98,-.62]];
+const storyTextOffsets=[[-1.12,.52],[1.08,.72],[-1.16,-.72],[1.12,.48],[-1.08,.72],[1.06,-.62]];
 const storyTextWorldPath=cameraPath.map((cam,i)=>{
  const target=lookPath[i],dx=target[0]-cam[0],dy=target[1]-cam[1],dz=target[2]-cam[2],length=Math.hypot(dx,dy,dz)||1;
  const forward=[dx/length,dy/length,dz/length],right=[-forward[2],0,forward[0]],rightLength=Math.hypot(right[0],right[2])||1;
@@ -2059,7 +2059,7 @@ const renderStoryFrame=()=>{
   const projectedY=(-storyTextProjected.y*.5+.5)*storyStage.clientHeight;
   storyPanel.style.setProperty('--fw-text-x',projectedX.toFixed(2)+'px');
   storyPanel.style.setProperty('--fw-text-y',projectedY.toFixed(2)+'px');
-  storyPanel.style.setProperty('--fw-text-width',(storyTextOffsets[Math.min(5,Math.floor(c*6))][0]>0?'40vw':'48vw'));
+  storyPanel.style.setProperty('--fw-text-width',(storyTextOffsets[Math.min(5,Math.floor(c*6))][0]>0?'40vw':'43vw'));
  }
  portalRig.position.set(
   (mobile?0:1.62)+chapterDrift+chapterSign*chapterArc*.28*secondaryCamera-pointerX*.18,
