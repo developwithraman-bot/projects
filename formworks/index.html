@@ -1195,11 +1195,11 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}.story-stage{transition:back
 .story-panel .story-kicker,.story-panel h1,.story-panel p{will-change:auto!important;transition:none!important;animation:none!important;transform:none!important;filter:none!important}
 .story-kicker{margin-bottom:18px;line-height:1.5}.story-panel h1{max-width:11ch;font-size:clamp(2.65rem,4.8vw,5.05rem);line-height:.97;letter-spacing:-.067em;font-weight:500;text-wrap:balance;overflow-wrap:normal}
 .story-panel p{max-width:34ch;margin-top:18px;font-size:clamp(14px,1.12vw,16px);line-height:1.65;letter-spacing:-.01em}.story-object-label{right:7vw;bottom:13%;max-width:24ch;text-align:right}
-.story-chapter{height:76svh;min-height:540px}.story-transition-wipe{pointer-events:none}#work,#services,#creators,#process,#contact{scroll-margin-top:0}
+.story-chapter{height:62svh;min-height:460px}.story-transition-wipe{pointer-events:none}#work,#services,#creators,#process,#contact{scroll-margin-top:0}
 @media(max-width:1000px) and (min-width:761px){.story-panel{left:5vw;width:39vw;max-height:66svh}.story-panel h1{font-size:clamp(2.45rem,4.65vw,4.35rem)}.story-panel p{max-width:31ch;font-size:14px}.story-object-label{right:5vw}}
 @media(max-width:760px){.story-stage{min-height:580px}.story-meta{top:76px;left:24px;right:24px}.story-panel{left:24px;right:24px;top:auto;bottom:calc(7.5vh + env(safe-area-inset-bottom,0px));width:auto;max-height:42svh;transform:none}
 .story-kicker{margin-bottom:10px;font-size:9px;letter-spacing:.16em}.story-panel h1{max-width:14ch;font-size:clamp(2.2rem,9.3vw,3.35rem);line-height:.96;letter-spacing:-.06em}.story-panel p{max-width:34ch;margin-top:11px;font-size:13px;line-height:1.5}
-.story-object-label{display:none}.story-scroll-hint{right:24px;bottom:3.1%;font-size:7px;letter-spacing:.1em}.portal-progress{left:auto;right:22px;top:88px;width:58px;transform:none;opacity:.72}.portal-progress small{font-size:5px}.story-chapter{height:78svh;min-height:500px}
+.story-object-label{display:none}.story-scroll-hint{right:24px;bottom:3.1%;font-size:7px;letter-spacing:.1em}.portal-progress{left:auto;right:22px;top:88px;width:58px;transform:none;opacity:.72}.portal-progress small{font-size:5px}.story-chapter{height:64svh;min-height:440px}
 .story-stage:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(8,8,8,0) 24%,rgba(8,8,8,.88) 100%)}
 .story-stage[data-tone="light"]:after{background:linear-gradient(180deg,rgba(244,244,242,0) 24%,rgba(244,244,242,.94) 100%)}}
 @media(max-width:390px){.story-panel{bottom:calc(7vh + env(safe-area-inset-bottom,0px));max-height:44svh}.story-panel h1{font-size:clamp(2.05rem,9.1vw,2.55rem)}.story-panel p{font-size:12px;line-height:1.46}}
@@ -1343,6 +1343,16 @@ const storyClamp=value=>Math.max(0,Math.min(1,value));
 let c=0,targetC=0,storyFrame=0,storyLastTime=0,storyInView=false,activeStoryChapter=-1;
 let storyRenderer=null,storyScene=null,storyCamera=null,portalRig=null,portalRings=[],portalDust=null;
 let pointerX=0,pointerY=0,targetPointerX=0,targetPointerY=0,storyVelocity=0;
+const cameraPath=[[0,.16,16.4],[-1.12,.68,13.3],[1.32,-.66,10.35],[-1.16,.48,7.55],[.92,.68,4.9],[0,.04,2.6]];
+const lookPath=[[0,0,-1.55],[-.62,.32,-2.02],[.72,-.3,-2.58],[-.58,.22,-3.3],[.48,.38,-4.38],[0,0,-6.15]];
+const driftPath=[[0,0,0],[.52,.16,0],[-.58,-.13,0],[.62,.15,0],[-.46,-.11,0],[0,0,0]];
+const cameraPosition=[0,0,0],cameraTarget=[0,0,0],chapterDriftSample=[0,0,0];
+const sampleStoryPath=(path,progress,out)=>{
+ const p=storyClamp(progress)*(path.length-1),i=Math.min(path.length-2,Math.floor(p)),t=p-i,t2=t*t,t3=t2*t;
+ const p0=path[Math.max(0,i-1)],p1=path[i],p2=path[i+1],p3=path[Math.min(path.length-1,i+2)];
+ for(let k=0;k<3;k++)out[k]=.5*((2*p1[k])+(-p0[k]+p2[k])*t+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*t2+(-p0[k]+3*p1[k]-3*p2[k]+p3[k])*t3);
+ return out;
+};
 const initStory3D=()=>{
  if(!window.THREE||!storyCanvas)return;
  try{
@@ -1409,22 +1419,18 @@ const renderStoryFrame=()=>{
  updateStoryChapter();
  if(!storyRenderer||!storyScene||!storyCamera)return;
  const mobile=matchMedia('(max-width:760px)').matches;
- const cameraProgress=storyClamp(c+Math.max(-.075,Math.min(.075,storyVelocity*.026)));
+ const cameraProgress=storyClamp(c+Math.max(-.03,Math.min(.03,storyVelocity*.012)));
  const chapterPhase=(cameraProgress*6)%1,chapterIndex=Math.min(5,Math.floor(cameraProgress*6));
  const travel=storyClamp((cameraProgress-.68)/.32);
- const cameraPath=[[0,.16,16.4],[-1.35,.92,13.4],[1.62,-1.02,10.25],[-1.72,.82,7.25],[1.3,1.02,4.55],[0,.06,2.55]];
- const lookPath=[[0,0,-1.55],[-.78,.42,-2.05],[.98,-.54,-2.62],[-.95,.28,-3.32],[.78,.48,-4.35],[0,0,-6.25]];
- const driftPath=[[0,0,0],[.58,.2,0],[-.68,-.18,0],[.76,.18,0],[-.52,-.15,0],[0,0,0]];
- const samplePath=(path,progress)=>{
-  const p=storyClamp(progress)*(path.length-1),i=Math.min(path.length-2,Math.floor(p)),t=p-i,t2=t*t,t3=t2*t;
-  const p0=path[Math.max(0,i-1)],p1=path[i],p2=path[i+1],p3=path[Math.min(path.length-1,i+2)];
-  return p1.map((v,k)=>.5*((2*v)+(-p0[k]+p2[k])*t+(2*p0[k]-5*v+4*p2[k]-p3[k])*t2+(-p0[k]+3*v-3*p2[k]+p3[k])*t3));
- };
- const cameraPosition=samplePath(cameraPath,cameraProgress),cameraTarget=samplePath(lookPath,cameraProgress),chapterDrift=samplePath(driftPath,cameraProgress)[0];
+ sampleStoryPath(cameraPath,cameraProgress,cameraPosition);
+ sampleStoryPath(lookPath,cameraProgress,cameraTarget);
+ sampleStoryPath(driftPath,cameraProgress,chapterDriftSample);
+ const chapterDrift=chapterDriftSample[0];
  const chapterSign=chapterIndex%2===0?1:-1;
- const chapterArc=Math.sin(chapterPhase*Math.PI);
- const scrollKick=Math.max(-2.4,Math.min(2.4,storyVelocity));
- const cameraSway=Math.sin(chapterPhase*Math.PI*2)*chapterSign;
+ const rawChapterArc=Math.sin(chapterPhase*Math.PI);
+ const chapterArc=rawChapterArc*rawChapterArc;
+ const scrollKick=Math.max(-2.2,Math.min(2.2,storyVelocity));
+ const cameraSway=Math.sin(chapterPhase*Math.PI*2);
  storyCamera.position.set(
   cameraPosition[0]+pointerX*(mobile?.13:.46)+chapterSign*chapterArc*(mobile?.2:.66)+scrollKick*(mobile?.045:.18),
   cameraPosition[1]-pointerY*(mobile?.09:.24)+cameraSway*(mobile?.06:.2),
@@ -1435,12 +1441,9 @@ const renderStoryFrame=()=>{
   cameraTarget[1]+pointerY*(mobile?.12:.28)-cameraSway*.11,
   cameraTarget[2]-travel*(mobile?2.2:2.65)
  );
- const baseRotation=storyCamera.rotation.clone();
- storyCamera.rotation.set(
-  baseRotation.x+cameraSway*(mobile?.018:.045),
-  baseRotation.y+chapterSign*chapterArc*(mobile?.035:.085),
-  Math.sin(cameraProgress*Math.PI*1.5)*.018+pointerX*.009+chapterSign*chapterArc*(mobile?.055:.105)+scrollKick*.028
- );
+ storyCamera.rotation.x+=cameraSway*(mobile?.014:.035);
+ storyCamera.rotation.y+=chapterSign*chapterArc*(mobile?.028:.072);
+ storyCamera.rotation.z+=Math.sin(cameraProgress*Math.PI*1.5)*.018+pointerX*.009+chapterSign*chapterArc*(mobile?.045:.09)+scrollKick*.022;
  storyCamera.fov=37+chapterArc*(mobile?2:3.6)+Math.abs(scrollKick)*(mobile?1.5:2.7);
  storyCamera.updateProjectionMatrix();
  portalRig.position.set(
@@ -1466,17 +1469,20 @@ const renderStoryFrame=()=>{
 };
 const drawStory=(now)=>{
  storyFrame=0;if(!storyInView||document.hidden)return;
- const dt=Math.min(.033,Math.max(.001,(now-storyLastTime)/1000||1/60));storyLastTime=now;
+ const dt=Math.min(.05,Math.max(.001,(now-storyLastTime)/1000||1/60));storyLastTime=now;
  if(still){c=targetC;storyVelocity=0;}else{
-  const omega=26,delta=targetC-c;
-  storyVelocity+=(omega*omega*delta-2*omega*storyVelocity)*dt;
-  c=storyClamp(c+storyVelocity*dt);
-  if(Math.abs(targetC-c)<.00035&&Math.abs(storyVelocity)<.003){c=targetC;storyVelocity=0;}
+  const previousC=c;
+  const response=1-Math.exp(-dt*42);
+  c=storyClamp(c+(targetC-c)*response);
+  const measuredVelocity=(c-previousC)/dt;
+  storyVelocity+=(measuredVelocity-storyVelocity)*(1-Math.exp(-dt*16));
+  if(Math.abs(targetC-c)<.00012&&Math.abs(storyVelocity)<.008){c=targetC;storyVelocity=0;}
  }
- pointerX+=(targetPointerX-pointerX)*(1-Math.exp(-dt*(still?20:9.5)));
- pointerY+=(targetPointerY-pointerY)*(1-Math.exp(-dt*(still?20:9.5)));
+ const pointerResponse=1-Math.exp(-dt*(still?24:16));
+ pointerX+=(targetPointerX-pointerX)*pointerResponse;
+ pointerY+=(targetPointerY-pointerY)*pointerResponse;
  renderStoryFrame();
- if(!still&&storyInView&&(Math.abs(targetC-c)>.00035||Math.abs(storyVelocity)>.003||Math.abs(targetPointerX-pointerX)>.002||Math.abs(targetPointerY-pointerY)>.002))storyFrame=requestAnimationFrame(drawStory);
+ if(!still&&storyInView&&(Math.abs(targetC-c)>.00012||Math.abs(storyVelocity)>.008||Math.abs(targetPointerX-pointerX)>.0015||Math.abs(targetPointerY-pointerY)>.0015))storyFrame=requestAnimationFrame(drawStory);
 };
 const scheduleStoryFrame=()=>{if(storyInView&&!storyFrame){storyLastTime=0;storyFrame=requestAnimationFrame(drawStory);}};
 const measureStoryProgress=()=>{
