@@ -44,6 +44,27 @@ jobs:
               print(f"Verified {len(names)} archive entries; extracted original project unchanged.")
           PY
 
+      - name: Inspect Formworks CTA button implementations
+        working-directory: formworks-build
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          needles = re.compile(r'open portal|start (?:my )?project|start the project', re.I)
+          for root in (Path('src'), Path('.')):
+              if not root.exists(): continue
+              for p in root.rglob('*'):
+                  if p.is_file() and p.suffix.lower() in {'.tsx','.ts','.jsx','.js','.html','.css'}:
+                      try: lines = p.read_text(encoding='utf-8').splitlines()
+                      except Exception: continue
+                      hits = [i for i,line in enumerate(lines) if needles.search(line)]
+                      if hits:
+                          print(f'\\n===== {p} =====')
+                          for i in hits:
+                              for j in range(max(0,i-5), min(len(lines),i+7)):
+                                  print(f'{j+1}: {lines[j]}')
+          PY
+
       - name: Install dependencies and build original React project
         working-directory: formworks-build
         run: |
