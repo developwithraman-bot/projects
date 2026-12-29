@@ -285,15 +285,65 @@ jobs:
           print("Added a continuous cursor-light handoff across the monolith/portal boundary, widened the reflected key light, and bound each gallery slab to its matching project shot.")
           PY
 
-      - name: Inspect intro and light-theme source
+      - name: Unify logo reveal across themes and correct light-mode transition
         working-directory: formworks-build
         run: |
-          grep -n -E 'darkMode|setTheme|localStorage|intro-wordmark|intro-face|introRoot|prefers-color-scheme' src/App.tsx src/index.css
-          grep -n -E 'drawIntro|introRoot|toneMappingExposure|uLightMode|portal' src/lib/monolithEngine.ts | head -100
-          sed -n '45,105p' src/App.tsx
-          sed -n '215,270p' src/index.css
-          sed -n '1630,1695p' src/lib/monolithEngine.ts
-          sed -n '2295,2315p' src/lib/monolithEngine.ts
+          python3 - <<'PY'
+          from pathlib import Path
+
+          app = Path("src/App.tsx")
+          s = app.read_text(encoding="utf-8")
+          old = "return localStorage.getItem('formworks-theme') === 'dark' ? 'dark' : 'light';"
+          new = """const storedTheme = localStorage.getItem('formworks-theme');
+                const initialTheme = storedTheme === 'light' ? 'light' : 'dark';
+                document.documentElement.classList.toggle('dark', initialTheme === 'dark');
+                return initialTheme;"""
+          if s.count(old) != 1:
+              raise SystemExit(f"Expected one theme initializer, found {s.count(old)}")
+          s = s.replace(old, new, 1)
+          old = 'text-[#141413] dark:text-[#f3f1ec]'
+          if s.count(old) != 1:
+              raise SystemExit(f"Expected one theme-switched intro wordmark color, found {s.count(old)}")
+          s = s.replace(old, 'text-transparent', 1)
+          app.write_text(s, encoding="utf-8")
+
+          css = Path("src/index.css")
+          s = css.read_text(encoding="utf-8")
+          old = "fill: var(--ink);"
+          if s.count(old) != 1:
+              raise SystemExit(f"Expected one theme-dependent intro face fill, found {s.count(old)}")
+          s = s.replace(old, "fill: url(#intro-amethyst-halo);", 1)
+          marker = ".intro-wordmark {"
+          if s.count(marker) != 1:
+              raise SystemExit(f"Expected one intro wordmark CSS rule, found {s.count(marker)}")
+          gradient = """.intro-wordmark {
+            background-image: linear-gradient(90deg, #f5d0fe 0%, #ddd6fe 24%, #93c5fd 48%, #a7f3d0 72%, #fde68a 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;"""
+          s = s.replace(marker, gradient, 1)
+          css.write_text(s, encoding="utf-8")
+
+          engine = Path("src/lib/monolithEngine.ts")
+          s = engine.read_text(encoding="utf-8")
+          old = "const W = width;\n    const H = height;"
+          new = """const introBounds = refs.introRoot.getBoundingClientRect();
+            const W = Math.max(1, introBounds.width || width);
+            const H = Math.max(1, introBounds.height || height);"""
+          if s.count(old) != 1:
+              raise SystemExit(f"Expected one intro viewport geometry block, found {s.count(old)}")
+          s = s.replace(old, new, 1)
+          old = "inside * smoothstep(0.0, 0.08, t)"
+          if s.count(old) != 1:
+              raise SystemExit(f"Expected one portal entry blend, found {s.count(old)}")
+          s = s.replace(old, "inside * smoothstep(0.0, 0.22, t)", 1)
+          old = "renderer.toneMappingExposure = isLight ? 1.1 : 0.96;"
+          if s.count(old) != 1:
+              raise SystemExit(f"Expected one theme exposure setting, found {s.count(old)}")
+          s = s.replace(old, "renderer.toneMappingExposure = isLight ? 1.0 : 0.96;", 1)
+          engine.write_text(s, encoding="utf-8")
+          print("Dark is now the first-visit default; saved light preference remains available. Logo face and wordmark use one theme-independent reveal treatment. Mobile intro geometry uses its actual overlay bounds, and the light portal blend/exposure are softened.")
+          PY
 
       - name: Install dependencies and build original React project
         working-directory: formworks-build
