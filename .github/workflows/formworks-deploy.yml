@@ -64,6 +64,25 @@ jobs:
           print(f"ZIP verified and extracted: {len(names)} entries; all {len(required)} required files present.")
           PY
 
+      - name: Inspect canonical ZIP source for portal redesign
+        run: |
+          python3 <<'PY'
+          from pathlib import Path
+          root=Path(".zip-source")
+          print("ZIP SOURCE FILES:")
+          for p in sorted((root/"src").rglob("*")):
+              if p.is_file() and p.suffix in (".tsx",".ts",".jsx",".js",".css"):
+                  print(p, p.stat().st_size)
+          for name in ("src/App.tsx","src/lib/monolithEngine.ts","src/index.css","src/App.css"):
+              p=root/name
+              if p.exists():
+                  data=p.read_text(errors="replace")
+                  print("\\n===== "+name+" ("+str(len(data))+" chars) =====")
+                  for term in ("portal","project","shard","float","logo","font"):
+                      pos=data.lower().find(term)
+                      if pos>=0: print("\\n--- "+term+" ---\\n"+data[max(0,pos-220):pos+650])
+          PY
+
       - name: Install locked dependencies and build the ZIP project
         run: |
           cd .zip-source
