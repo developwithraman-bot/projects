@@ -54,6 +54,21 @@ a{color:inherit;text-underline-offset:4px}
 .not-found h1{font-size:clamp(4rem,14vw,10rem);margin:.8rem 0}
 .not-found p{color:#aaa}
 .not-found a{display:inline-flex;margin-top:1.3rem;padding:.8rem 1.1rem;background:#f3f1ec;color:#050505;border-radius:99px;text-decoration:none;font-size:.82rem;font-weight:600}
+
+.footer-social-links.brand-socials{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.brand-social{display:grid;place-items:center;width:2.45rem;height:2.45rem;padding:0!important;border:1px solid #ffffff24!important;border-radius:50%;background:#111!important;transition:transform .2s,border-color .2s}
+.brand-social:hover{transform:translateY(-2px);border-color:#ffffff70!important}
+.social-icon{display:block;width:1.28rem;height:1.28rem}
+.brand-social.wp .social-icon,.brand-social.instagram .social-icon,.brand-social.x-twitter .social-icon,.brand-social.linkedin .social-icon{width:1.65rem;height:1.65rem}
+.brand-socials button{display:grid;place-items:center;width:2.45rem;height:2.45rem;padding:0!important;border:1px solid #ffffff24!important;border-radius:50%;background:transparent!important;color:#c9c9c9!important}
+.brand-socials .copy-icon{width:1.1rem;height:1.1rem}
+#scroll-progress{position:fixed;z-index:12;right:max(16px,3vw);top:calc(5.1rem + env(safe-area-inset-top,0px));width:30px;height:40px;padding:5px 6px;border:1px solid #ffffff2b;border-radius:9px;background:#101010c9;backdrop-filter:blur(14px);opacity:.82;transition:opacity .25s}
+#scroll-progress:hover{opacity:1}
+#scroll-progress svg{display:block;width:100%;height:100%;overflow:visible}
+#scroll-progress .progress-outline{fill:none;stroke:#f3f1ec;stroke-width:2.3;stroke-linejoin:round}
+#scroll-progress .progress-inner{fill:#f3f1ec;stroke:none}
+#scroll-progress .progress-detail{fill:none;stroke:#f3f1ec;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+@media(max-width:760px){#scroll-progress{right:10px;top:auto;bottom:calc(4rem + env(safe-area-inset-bottom,0px));width:27px;height:36px;opacity:.7}}
 </style></head><body id="top" class="legal-page"><div id="scroll-progress" role="progressbar" aria-label="Page progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Page progress: 0%">
 <svg viewBox="0 0 92 120" aria-hidden="true" focusable="false">
 <defs><clipPath id="progress-fill-clip"><rect id="progress-fill" x="0" y="120" width="92" height="0"/></clipPath></defs>
@@ -68,15 +83,13 @@ a{color:inherit;text-underline-offset:4px}
 <div class="footer-action"><p>Have a brief? Start with the essentials.</p><a class="footer-cta" href="/?intent=project">Start a project <span aria-hidden="true">↗</span></a></div></div>
 <div class="footer-grid">
 <div class="footer-col"><span class="footer-label">EXPLORE</span><a href="/">Studio home</a><a href="/#workflow">The process</a><a href="/#services">Capabilities</a><a href="/#faq">Questions</a></div>
-<div class="footer-col"><span class="footer-label">SHARE THE STUDIO</span><div class="footer-social-links">
-<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fformworks.ramans.workers.dev" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
-<a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fformworks.ramans.workers.dev&amp;text=Formworks%20%E2%80%94%20Independent%20web%20studio" target="_blank" rel="noopener noreferrer">X <span>↗</span></a>
-<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fformworks.ramans.workers.dev" target="_blank" rel="noopener noreferrer">Facebook <span>↗</span></a>
-<a href="https://api.whatsapp.com/send?text=Formworks%20%E2%80%94%20https%3A%2F%2Fformworks.ramans.workers.dev" target="_blank" rel="noopener noreferrer">WhatsApp <span>↗</span></a>
-<a href="https://t.me/share/url?url=https%3A%2F%2Fformworks.ramans.workers.dev&amp;text=Formworks%20%E2%80%94%20Independent%20web%20studio" target="_blank" rel="noopener noreferrer">Telegram <span>↗</span></a>
-<a href="https://www.reddit.com/submit?url=https%3A%2F%2Fformworks.ramans.workers.dev&amp;title=Formworks%20%E2%80%94%20Independent%20web%20studio" target="_blank" rel="noopener noreferrer">Reddit <span>↗</span></a>
-<a href="https://pinterest.com/pin/create/button/?url=https%3A%2F%2Fformworks.ramans.workers.dev" target="_blank" rel="noopener noreferrer">Pinterest <span>↗</span></a>
-<button type="button" data-copy-site>Copy link <span>↗</span></button></div></div>
+<div class="footer-col"><span class="footer-label">SHARE THE STUDIO</span><div class="footer-social-links brand-socials" aria-label="Social platforms">
+<a class="brand-social wp" href="https://wordpress.com/" target="_blank" rel="noopener noreferrer" aria-label="WordPress" title="WordPress"><svg class="social-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#21759b"/><text x="16" y="23" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-size="23" font-style="italic" font-weight="700">W</text></svg></a>
+<a class="brand-social instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg class="social-icon" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="instagram-gradient" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#feda75"/><stop offset=".38" stop-color="#fa7e1e"/><stop offset=".68" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="url(#instagram-gradient)"/><rect x="7" y="7" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="2.1"/><circle cx="16" cy="16" r="4.3" fill="none" stroke="#fff" stroke-width="2.1"/><circle cx="22.2" cy="9.9" r="1.4" fill="#fff"/></svg></a>
+<a class="brand-social x-twitter" href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X, formerly Twitter" title="X / Twitter"><svg class="social-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#111"/><path d="M8 7h5.2l4.4 5.9L22.8 7H25l-6.4 7.4L26 25h-5.2l-4.8-6.5L10.4 25H8.1l6.8-8L8 7Zm4.1 2 9.7 14h1.5l-9.7-14h-1.5Z" fill="#fff"/></svg></a>
+<a class="brand-social linkedin" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg class="social-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="5" fill="#0a66c2"/><path fill="#fff" d="M9 12h3.4v11H9zm1.7-5.2a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM15 12h3.2v1.5h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.3 4.3 5.2V23h-3.4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V23H15z"/></svg></a>
+<button type="button" data-copy-site aria-label="Copy website link" title="Copy website link"><svg class="social-icon copy-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="10" y="6" width="16" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M21 26v2H7V10h2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
+</div></div>
 <div class="footer-col"><span class="footer-label">STUDIO / LEGAL</span><a href="https://github.com/developwithraman-bot/projects" target="_blank" rel="noopener noreferrer">GitHub projects <span>↗</span></a><a href="/privacy">Privacy policy</a><a href="/terms">Terms of service</a></div></div>
 <div class="footer-bottom"><span>© 2026 FORMWORKS</span><span>RAMAN + ARYAMAN · INDIA</span><a href="#top">Back to top ↑</a></div></div></footer>
-<script>(()=>{const fill=document.getElementById('progress-fill'),mark=document.getElementById('scroll-progress');const update=()=>{const max=document.documentElement.scrollHeight-innerHeight,f=max>0?Math.min(1,scrollY/max):0,p=Math.round(f*100);if(fill){fill.setAttribute('y',String(120*(1-f)));fill.setAttribute('height',String(120*f))}if(mark){mark.setAttribute('aria-valuenow',String(p));mark.title='Page progress: '+p+'%'}};addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update()})();</script></body></html>
+<script>(()=>{const fill=document.getElementById('progress-fill'),mark=document.getElementById('scroll-progress'),copy=document.querySelector('[data-copy-site]');const update=()=>{const max=document.documentElement.scrollHeight-innerHeight,f=max>0?Math.min(1,scrollY/max):0,p=Math.round(f*100);if(fill){fill.setAttribute('y',String(120*(1-f)));fill.setAttribute('height',String(120*f))}if(mark){mark.setAttribute('aria-valuenow',String(p));mark.title='Page progress: '+p+'%'}};if(copy)copy.addEventListener('click',async()=>{const original=copy.innerHTML;try{await navigator.clipboard.writeText('https://formworks.ramans.workers.dev');copy.textContent='Copied';}catch{copy.textContent='Copy unavailable';}setTimeout(()=>copy.innerHTML=original,1800)});addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update()})();</script></body></html>
