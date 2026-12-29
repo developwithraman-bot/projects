@@ -1195,11 +1195,11 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}.story-stage{transition:back
 .story-panel .story-kicker,.story-panel h1,.story-panel p{will-change:auto!important;transition:none!important;animation:none!important;transform:none!important;filter:none!important}
 .story-kicker{margin-bottom:18px;line-height:1.5}.story-panel h1{max-width:11ch;font-size:clamp(2.65rem,4.8vw,5.05rem);line-height:.97;letter-spacing:-.067em;font-weight:500;text-wrap:balance;overflow-wrap:normal}
 .story-panel p{max-width:34ch;margin-top:18px;font-size:clamp(14px,1.12vw,16px);line-height:1.65;letter-spacing:-.01em}.story-object-label{right:7vw;bottom:13%;max-width:24ch;text-align:right}
-.story-chapter{height:150svh;min-height:820px}.story-transition-wipe{pointer-events:none}#work,#services,#creators,#process,#contact{scroll-margin-top:0}
+.story-chapter{height:100svh;min-height:620px}.story-transition-wipe{pointer-events:none}#work,#services,#creators,#process,#contact{scroll-margin-top:0}
 @media(max-width:1000px) and (min-width:761px){.story-panel{left:5vw;width:39vw;max-height:66svh}.story-panel h1{font-size:clamp(2.45rem,4.65vw,4.35rem)}.story-panel p{max-width:31ch;font-size:14px}.story-object-label{right:5vw}}
 @media(max-width:760px){.story-stage{min-height:580px}.story-meta{top:76px;left:24px;right:24px}.story-panel{left:24px;right:24px;top:auto;bottom:calc(7.5vh + env(safe-area-inset-bottom,0px));width:auto;max-height:42svh;transform:none}
 .story-kicker{margin-bottom:10px;font-size:9px;letter-spacing:.16em}.story-panel h1{max-width:14ch;font-size:clamp(2.2rem,9.3vw,3.35rem);line-height:.96;letter-spacing:-.06em}.story-panel p{max-width:34ch;margin-top:11px;font-size:13px;line-height:1.5}
-.story-object-label{display:none}.story-scroll-hint{right:24px;bottom:3.1%;font-size:7px;letter-spacing:.1em}.portal-progress{left:auto;right:22px;top:88px;width:58px;transform:none;opacity:.72}.portal-progress small{font-size:5px}.story-chapter{height:145svh;min-height:740px}
+.story-object-label{display:none}.story-scroll-hint{right:24px;bottom:3.1%;font-size:7px;letter-spacing:.1em}.portal-progress{left:auto;right:22px;top:88px;width:58px;transform:none;opacity:.72}.portal-progress small{font-size:5px}.story-chapter{height:96svh;min-height:600px}
 .story-stage:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(8,8,8,0) 24%,rgba(8,8,8,.88) 100%)}
 .story-stage[data-tone="light"]:after{background:linear-gradient(180deg,rgba(244,244,242,0) 24%,rgba(244,244,242,.94) 100%)}}
 @media(max-width:390px){.story-panel{bottom:calc(7vh + env(safe-area-inset-bottom,0px));max-height:44svh}.story-panel h1{font-size:clamp(2.05rem,9.1vw,2.55rem)}.story-panel p{font-size:12px;line-height:1.46}}
@@ -1409,32 +1409,60 @@ const renderStoryFrame=()=>{
  updateStoryChapter();
  if(!storyRenderer||!storyScene||!storyCamera)return;
  const mobile=matchMedia('(max-width:760px)').matches,chapterPhase=(c*6)%1,chapterIndex=Math.min(5,Math.floor(c*6)),travel=storyClamp((c-.76)/.24);
- const cameraPath=[[0,.12,14.8],[.12,.18,12.8],[.28,.2,10.6],[.52,.08,8.3],[.32,-.05,6.4],[0,0,5.2]];
- const lookPath=[[0,0,-1.45],[.04,.04,-1.65],[.10,.05,-1.9],[.14,-.02,-2.25],[.08,.02,-2.9],[0,0,-4.3]];
- const driftPath=[[0,0,0],[.12,.03,0],[.23,0,0],[.16,-.02,0],[.05,0,0],[0,0,0]];
+ const cameraPath=[[0,.12,15.2],[-1.05,.62,12.6],[1.18,-.52,10.15],[-1.28,.24,8.15],[.98,.58,6.25],[0,.02,4.65]];
+ const lookPath=[[0,0,-1.45],[-.5,.24,-1.78],[.52,-.22,-2.05],[-.54,.08,-2.58],[.42,.2,-3.2],[0,0,-4.55]];
+ const driftPath=[[0,0,0],[.48,.16,0],[-.54,-.14,0],[.58,.13,0],[-.42,-.12,0],[0,0,0]];
  const samplePath=(path,progress)=>{
   const p=storyClamp(progress)*(path.length-1),i=Math.min(path.length-2,Math.floor(p)),t=p-i,t2=t*t,t3=t2*t;
   const p0=path[Math.max(0,i-1)],p1=path[i],p2=path[i+1],p3=path[Math.min(path.length-1,i+2)];
   return p1.map((v,k)=>.5*((2*v)+(-p0[k]+p2[k])*t+(2*p0[k]-5*v+4*p2[k]-p3[k])*t2+(-p0[k]+3*v-3*p2[k]+p3[k])*t3));
  };
  const cameraPosition=samplePath(cameraPath,c),cameraTarget=samplePath(lookPath,c),chapterDrift=samplePath(driftPath,c)[0];
- storyCamera.position.set(cameraPosition[0]+pointerX*(mobile?.08:.3),cameraPosition[1]-pointerY*(mobile?.05:.16),cameraPosition[2]+(mobile?1.8:0));
- storyCamera.lookAt(cameraTarget[0]+pointerX*(mobile?.1:.26),cameraTarget[1]+pointerY*(mobile?.08:.2),cameraTarget[2]-travel*1.8);
- storyCamera.rotation.z=Math.sin(c*Math.PI*1.5)*.012+pointerX*.006;
- portalRig.position.set((mobile?0:1.62)+chapterDrift-pointerX*.16,mobile?1.45:pointerY*.16+Math.sin(c*Math.PI*2)*.06,-.55-travel*2.2);
- portalRig.rotation.set(.14+Math.sin(c*Math.PI*2.2)*.055+pointerY*.06,c*1.08+pointerX*.16,Math.sin(c*Math.PI*1.7)*.04+chapterDrift*.018);
- const portalBreath=1+Math.sin(c*Math.PI*1.5)*.022;
+ const chapterSign=chapterIndex%2===0?1:-1;
+ const chapterArc=Math.sin(chapterPhase*Math.PI);
+ const scrollKick=Math.max(-1.6,Math.min(1.6,storyVelocity));
+ const cameraSway=Math.sin(chapterPhase*Math.PI*2)*chapterSign;
+ storyCamera.position.set(
+  cameraPosition[0]+pointerX*(mobile?.08:.32)+chapterSign*chapterArc*(mobile?.12:.42)+scrollKick*(mobile?.025:.095),
+  cameraPosition[1]-pointerY*(mobile?.05:.16)+cameraSway*(mobile?.035:.12),
+  cameraPosition[2]+(mobile?1.8:0)-chapterArc*(mobile?.12:.48)-Math.abs(scrollKick)*.09
+ );
+ storyCamera.lookAt(
+  cameraTarget[0]+pointerX*(mobile?.1:.26)+chapterSign*chapterArc*(mobile?.08:.2),
+  cameraTarget[1]+pointerY*(mobile?.08:.2)-cameraSway*.05,
+  cameraTarget[2]-travel*1.8
+ );
+ storyCamera.rotation.z=Math.sin(c*Math.PI*1.5)*.012+pointerX*.006+chapterSign*chapterArc*.042+scrollKick*.018;
+ storyCamera.rotation.y+=chapterSign*chapterArc*(mobile?.018:.055);
+ storyCamera.rotation.x+=cameraSway*(mobile?.006:.018);
+ storyCamera.fov=37+chapterArc*(mobile?1.2:2.3)+Math.abs(scrollKick)*1.15;
+ storyCamera.updateProjectionMatrix();
+ portalRig.position.set(
+  (mobile?0:1.62)+chapterDrift+chapterSign*chapterArc*.22-pointerX*.16,
+  mobile?1.45+chapterArc*.08:pointerY*.16+Math.sin(c*Math.PI*2)*.06+chapterSign*chapterArc*.14,
+  -.55-travel*2.2-chapterArc*.48-Math.abs(scrollKick)*.1
+ );
+ portalRig.rotation.set(
+  .14+Math.sin(c*Math.PI*2.2)*.055+pointerY*.06+cameraSway*.035,
+  c*1.75+pointerX*.16+chapterSign*chapterArc*.18,
+  Math.sin(c*Math.PI*1.7)*.04+chapterDrift*.018+chapterSign*chapterArc*.075
+ );
+ const portalBreath=1+Math.sin(c*Math.PI*1.5)*.022+chapterArc*.055;
  portalRig.scale.setScalar((mobile?.82:1)*(portalBreath+travel*.58));
  portalRig.children.forEach((child,index)=>{if(child.isMesh&&child.material&&child.material.emissiveIntensity!==undefined)child.material.emissiveIntensity=.28+Math.sin(c*5+index*.37)*.16;});
- portalRings.forEach((ring,index)=>{ring.rotation.z=(index%2?1:-1)*(c*1.2+index*.12);});
- if(portalDust){portalDust.rotation.z=-c*.12;portalDust.position.z=travel*1.4;}
- storyScene.fog.density=.032+travel*.012;storyRenderer.render(storyScene,storyCamera);
+ portalRings.forEach((ring,index)=>{
+  const spin=index%2?1:-1;
+  ring.rotation.z=spin*(c*1.85+index*.12+chapterArc*.12*chapterSign);
+ });
+ if(portalDust){portalDust.rotation.z=-c*.2+chapterArc*.035*chapterSign;portalDust.position.z=travel*1.4-chapterArc*.24;}
+ storyScene.fog.density=.03+chapterArc*.009+Math.abs(scrollKick)*.002+travel*.012;
+ storyRenderer.render(storyScene,storyCamera);
 };
 const drawStory=(now)=>{
  storyFrame=0;if(!storyInView||document.hidden)return;
  const dt=Math.min(.033,Math.max(.001,(now-storyLastTime)/1000||1/60));storyLastTime=now;
  if(still){c=targetC;storyVelocity=0;}else{
-  const omega=9.2,delta=targetC-c;
+  const omega=17,delta=targetC-c;
   storyVelocity+=(omega*omega*delta-2*omega*storyVelocity)*dt;
   c=storyClamp(c+storyVelocity*dt);
   if(Math.abs(targetC-c)<.00035&&Math.abs(storyVelocity)<.003){c=targetC;storyVelocity=0;}
