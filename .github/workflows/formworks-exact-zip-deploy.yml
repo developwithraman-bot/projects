@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "formworks-dec-29-2026-9-36-12-pm.zip"
+      - "formworks-dec-29-2026-10-12-10-pm.zip"
       - "formworks-dec-29-2026-7-15-57-pm.zip"
       - ".github/workflows/formworks-exact-zip-deploy.yml"
       - "formworks-worker.js"
@@ -31,7 +31,7 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           from zipfile import ZipFile
-          archive = Path("formworks-dec-29-2026-9-36-12-pm.zip")
+          archive = Path("formworks-dec-29-2026-10-12-10-pm.zip")
           assert archive.is_file() and archive.stat().st_size > 0, "Exact source ZIP is missing"
           with ZipFile(archive) as z:
               bad = z.testzip()
