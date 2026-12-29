@@ -1829,9 +1829,18 @@ button,a{transition-timing-function:cubic-bezier(.2,.7,.2,1)}
 
 <style id="formworks-visibility-and-motion-repair">
 /* Hero: readable black typography requires a genuinely light canvas. */
-.story-stage,.story-stage[data-tone="dark"],.story-stage[data-tone="light"],.story-stage[data-palette]{
- background:#f2f0e9!important;color:#111!important;transition:none!important;
+.story-stage,.story-stage[data-tone="dark"],.story-stage[data-tone="light"]{
+ color:#111!important;transition:none!important;
 }
+/* Restore the six original chapter identities as colour-led, light surfaces.
+   Each surface keeps strong contrast with the requested black hero typography. */
+.story-stage[data-palette="signal"]{background:#b9d8dc!important;color:#111!important}
+.story-stage[data-palette="material"]{background:#e8e0d3!important;color:#111!important}
+.story-stage[data-palette="design"]{background:#b8d4df!important;color:#111!important}
+.story-stage[data-palette="engine"]{background:#dce4df!important;color:#111!important}
+.story-stage[data-palette="experience"]{background:#d9c8d8!important;color:#111!important}
+.story-stage[data-palette="form"]{background:#e8d7c2!important;color:#111!important}
+.story-stage:not([data-palette]){background:#b9d8dc!important;color:#111!important}
 .story-stage #story-canvas{background:transparent!important}
 .story-stage .story-panel,.story-stage .story-panel h1,
 .story-stage .story-panel p,.story-stage .story-kicker,
