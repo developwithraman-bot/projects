@@ -120,4 +120,87 @@ jobs:
         run: npx --yes wrangler@latest deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.DEVELOPWITHRAMAN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}      - name: Inspect existing portal audio and mobile handling
+        working-directory: formworks-build
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          terms = re.compile(r'audio|sound|wind|portal|AudioContext|Audio\\(|\\.play\\(|\\.pause\\(|muted|volume|touch|pointer', re.I)
+          seen=set()
+          for p in Path("src").rglob("*"):
+              if not p.is_file() or p.suffix.lower() not in {".tsx",".ts",".jsx",".js",".css"}: continue
+              if any(x in p.parts for x in ("node_modules","dist",".git")): continue
+              try: lines=p.read_text(encoding="utf-8").splitlines()
+              except Exception: continue
+              hits=[i for i,line in enumerate(lines) if terms.search(line)]
+              if hits:
+                  print(f"\\n===== {p} =====")
+                  shown=set()
+                  for i in hits:
+                      for j in range(max(0,i-3),min(len(lines),i+5)):
+                          if j not in shown: print(f"{j+1}: {lines[j]}"); shown.add(j)
+          PY
+
+      - name: Install dependencies and build original React project
+        working-directory: formworks-build
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+          test -s dist/index.html
+          test -d dist/assets
+          echo "Built files:"
+          find dist -maxdepth 2 -type f | sort | head -80
+
+      - name: Apply the original transparent Formworks favicon only
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          source = Path("formworks-favicon.svg")
+          if not source.is_file():
+              raise SystemExit("Transparent Formworks favicon source is missing.")
+          dist = Path("formworks-build/dist")
+          (dist / "favicon.svg").write_bytes(source.read_bytes())
+          icon_pattern = re.compile(r"""<link\b[^>]*rel=["'](?:icon|shortcut icon)["'][^>]*>""", re.I)
+          for html in dist.rglob("*.html"):
+              page = html.read_text(encoding="utf-8")
+              link = '<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261229-transparent">'
+              if icon_pattern.search(page):
+                  page = icon_pattern.sub(link, page)
+              else:
+                  page = re.sub(r"</head>", link + "\n</head>", page, count=1, flags=re.I)
+              html.write_text(page, encoding="utf-8")
+          print("Installed transparent Formworks favicon and linked it in built HTML.")
+          PY
+
+      - name: Configure Worker to serve the ZIP build and retain enquiry API
+        run: |
+          cp formworks-worker.js formworks-build/worker.js
+          cat > formworks-build/wrangler.jsonc <<'JSON'
+          {
+            "$schema": "node_modules/wrangler/config-schema.json",
+            "name": "formworks",
+            "main": "./worker.js",
+            "compatibility_date": "2026-01-01",
+            "assets": {
+              "directory": "./dist",
+              "binding": "ASSETS",
+              "not_found_handling": "single-page-application"
+            },
+            "d1_databases": [
+              {
+                "binding": "DB",
+                "database_name": "formworks-enquiries",
+                "database_id": "1241f694-9013-4f27-9440-9626a0068a48"
+              }
+            ]
+          }
+          JSON
+
+      - name: Deploy to the existing Formworks Worker
+        working-directory: formworks-build
+        run: npx --yes wrangler@latest deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.DEVELOPWITHRAMAN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
