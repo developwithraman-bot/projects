@@ -1,5 +1,5 @@
 const RATE = new Map();
-// Header CTA presentation is normalized in the build pipeline.
+// Formworks enquiry endpoint remains unchanged; header CTA is normalized at build time.
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status,
   headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
