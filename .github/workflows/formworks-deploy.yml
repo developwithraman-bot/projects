@@ -95,7 +95,7 @@ jobs:
 
       - name: Test the deployed website on desktop and mobile
         run: |
-          mkdir -p .qa-output
+          mkdir -p qa-output
           node <<'NODE'
           const assert = require('node:assert/strict');
           const fs = require('node:fs');
@@ -123,6 +123,11 @@ jobs:
                   failures.push(name + ' HTTP ' + response.status() + ': ' + response.url());
                 }
               });
+              const invalidApi = await page.request.post('https://formworks.ramans.workers.dev/api/enquiry', { data: {} });
+              assert.equal(invalidApi.status(), 400, name + ': live enquiry API must reject an invalid payload cleanly');
+              const invalidBody = await invalidApi.json();
+              assert.equal(invalidBody.ok, false, name + ': invalid API payload must not report success');
+
               await page.route('**/api/enquiry', async (route) => {
                 submittedPayload = route.request().postDataJSON();
                 await route.fulfill({
@@ -150,11 +155,11 @@ jobs:
               assert(home.rootTextLength > 200, name + ': React root is empty or incomplete');
               assert(home.plans && home.faq, name + ': editorial content missing');
               assert(home.documentWidth <= home.viewportWidth + 1, name + ': horizontal overflow detected');
-              await page.screenshot({ path: '.qa-output/' + name + '-home.png', fullPage: false });
+              await page.screenshot({ path: 'qa-output/' + name + '-home.png', fullPage: false });
 
               await page.locator('#plansec').scrollIntoViewIfNeeded();
               await page.waitForTimeout(1200);
-              await page.screenshot({ path: '.qa-output/' + name + '-plans.png', fullPage: false });
+              await page.screenshot({ path: 'qa-output/' + name + '-plans.png', fullPage: false });
 
               if (name === 'desktop') {
                 await page.getByRole('button', { name: /Build this/i }).first().click();
@@ -183,7 +188,7 @@ jobs:
               await inspectViewport('desktop', { width: 1440, height: 960 });
               await inspectViewport('mobile', { width: 390, height: 844 }, true);
               results.failures = failures;
-              fs.writeFileSync('.qa-output/results.json', JSON.stringify(results, null, 2));
+              fs.writeFileSync('qa-output/results.json', JSON.stringify(results, null, 2));
               assert.equal(failures.length, 0, failures.join('\\n'));
               console.log(JSON.stringify(results, null, 2));
             } finally {
@@ -200,6 +205,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: formworks-browser-qa
-          path: formworks/.qa-output/
+          path: formworks/qa-output/
           if-no-files-found: ignore
           retention-days: 7
