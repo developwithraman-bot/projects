@@ -184,6 +184,8 @@ jobs:
                 };
               });
               home.transition = transition;
+              assert.equal(transition.canvasOpacity, '0', name + ': the 3D canvas must be cleared after the portal section');
+              assert.equal(transition.intro?.visibility, 'hidden', name + ': intro mask must be fully hidden over the editorial content');
               await page.screenshot({ path: 'qa-output/' + name + '-plans.png', fullPage: false });
 
               if (name === 'desktop') {
