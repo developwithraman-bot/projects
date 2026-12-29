@@ -361,6 +361,11 @@ body.intro #sound{display:inline-flex!important}
 #track{height:1040vh!important}
 #shop #studio{scroll-behavior:auto}
 .scene :is(h1,h2) span,.stage .k i{transition-duration:1.25s!important}
+
+/* Reveal the intro controls only after the logo and wordmark finish. */
+#cue{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .9s cubic-bezier(.16,1,.3,1),visibility 0s linear .9s!important}
+body.intro #cue{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+body:not(.intro) #cue{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transition:opacity .9s cubic-bezier(.16,1,.3,1),visibility 0s!important}
 </style>
 <noscript><style>#intro,#track,#cue{display:none}body.intro header{opacity:1;visibility:visible}.scene.scene.scene,.stage.stage.stage{position:static;visibility:visible;opacity:1;transform:none;margin:8vh auto;text-align:center}.stick{position:static;height:auto}#shop #studio{height:auto}</style></noscript>
 </head>
@@ -656,8 +661,7 @@ addEventListener('pagehide',e=>{if(e.persisted)return;cancelAnimationFrame(raf);
 (()=>{const q=x=>document.querySelector(x),to=id=>document.getElementById(id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{to(b.dataset.go)}));
 q('#skip').onclick=()=>q('#plans').click();
-const upd=()=>{q('#cue').classList.toggle('off',scrollY>innerHeight*1.48)};
-addEventListener('scroll',upd,{passive:true});upd()})();
+/* Cue visibility is tied to the completed logo/wordmark reveal in CSS. */})();
 
 </script>
 <script>
