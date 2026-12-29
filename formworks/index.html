@@ -1837,6 +1837,46 @@ button,a{transition-timing-function:cubic-bezier(.2,.7,.2,1)}
 }
 </style>
 
+
+<style id="formworks-hero-visible-blur-fix">
+.story-stage .story-panel,.story-stage .story-panel[aria-live]{
+ position:absolute!important;left:clamp(24px,7vw,112px)!important;right:auto!important;
+ top:50%!important;bottom:auto!important;width:min(46vw,620px)!important;
+ max-width:620px!important;max-height:none!important;overflow:visible!important;
+ margin:0!important;padding:0!important;contain:none!important;
+ transform:translate3d(0,-50%,0) rotateY(var(--fw-text-ry,0deg)) rotateX(var(--fw-text-rx,0deg))!important;
+ transform-origin:50% 50%!important;transform-style:preserve-3d!important;
+ z-index:30!important;opacity:1!important;visibility:visible!important;
+ pointer-events:none!important;transition:none!important;animation:none!important;
+}
+.story-stage #story-canvas{z-index:1!important}
+.story-stage .story-particle-field{z-index:5!important}
+.story-stage .story-meta,.story-stage .story-object-label,.story-stage .story-reference-scale{z-index:12!important}
+.story-stage .story-panel .story-kicker,.story-stage .story-panel h1,.story-stage .story-panel p{
+ display:block!important;opacity:1!important;visibility:visible!important;
+}
+.story-stage .story-panel h1{
+ position:relative!important;width:100%!important;max-width:12ch!important;
+ color:#050505!important;font-weight:700!important;
+ text-shadow:0 1px 0 rgba(255,255,255,.5),0 8px 24px rgba(0,0,0,.09)!important;
+}
+.story-stage .story-panel h1 .story-title-char{
+ display:inline-block!important;color:#050505!important;opacity:1!important;visibility:visible!important;
+ filter:blur(var(--glyph-blur,0.35px))!important;
+ transform-style:preserve-3d!important;backface-visibility:visible!important;
+}
+.story-stage .story-panel p{color:rgba(0,0,0,.76)!important}
+@media(max-width:760px){
+ .story-stage .story-panel,.story-stage .story-panel[aria-live]{
+  left:24px!important;right:24px!important;top:auto!important;bottom:calc(8vh + env(safe-area-inset-bottom,0px))!important;
+  width:auto!important;max-width:none!important;
+  transform:translate3d(0,0,0) rotateY(var(--fw-text-ry,0deg)) rotateX(var(--fw-text-rx,0deg))!important;
+ }
+ .story-stage .story-panel h1{max-width:10.5ch!important;font-size:clamp(2.8rem,11vw,4.25rem)!important}
+}
+@media(prefers-reduced-motion:reduce){.story-stage .story-panel h1 .story-title-char{filter:none!important}}
+</style>
+
 </head>
 <body>
 <div class="site-cursor" id="site-cursor" aria-hidden="true"></div><div class="site-cursor-ring" id="site-cursor-ring" aria-hidden="true"></div>
@@ -2129,6 +2169,7 @@ const renderStoryFrame=()=>{
   glyph.style.setProperty('--glyph-wave-z',(Math.cos(phase)*5.5).toFixed(2)+'px');
   glyph.style.setProperty('--glyph-wave-rx',(Math.sin(phase)*2.1).toFixed(2)+'deg');
   glyph.style.setProperty('--glyph-wave-ry',(Math.cos(phase)*3.1+pointerX*1.1).toFixed(2)+'deg');
+  glyph.style.setProperty('--glyph-blur',(0.08+Math.abs(Math.sin(phase*.72))*1.05+Math.min(0.65,Math.abs(storyVelocity)*.18)).toFixed(2)+'px');
  });
  if(storyObjectLabel){
   storyObjectLabel.style.setProperty('--fw-label-x',(pointerX*(mobile?-3:-8)).toFixed(2)+'px');
