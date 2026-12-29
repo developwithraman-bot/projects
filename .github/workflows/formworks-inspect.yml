@@ -55,8 +55,6 @@ jobs:
                           print(f"{j+1}: {lines[j]}")
           PY
 
-          tee /tmp/formworks-inspection.log < /dev/null >/dev/null
-          cat /tmp/formworks-inspection.log 2>/dev/null || true
 
       - name: Commit read-only inspection report for retrieval
         run: |
