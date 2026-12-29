@@ -41,11 +41,14 @@ jobs:
           test -s ../formworks-dec-29-2026-7-15-57-pm.zip
           rm -rf .zip-source dist
           mkdir .zip-source
-          unzip -q ../formworks-dec-29-2026-7-15-57-pm.zip -d .zip-source
-          test -s .zip-source/package.json
-          test -s .zip-source/bun.lock
-          test -s .zip-source/src/App.tsx
-          test -s .zip-source/index.html
+          unzip -t ../formworks-dec-29-2026-7-15-57-pm.zip
+          unzip -o -q ../formworks-dec-29-2026-7-15-57-pm.zip -d .zip-source
+          echo 'Extracted root entries:'
+          find .zip-source -maxdepth 2 -type f -printf '%P %s bytes\\n' | head -30
+          test -s .zip-source/package.json || (echo 'package.json missing'; exit 1)
+          test -s .zip-source/bun.lock || (echo 'bun.lock missing'; exit 1)
+          test -s .zip-source/src/App.tsx || (echo 'src/App.tsx missing'; exit 1)
+          test -s .zip-source/index.html || (echo 'index.html missing'; exit 1)
 
       - name: Install locked dependencies and build the ZIP project
         run: |
