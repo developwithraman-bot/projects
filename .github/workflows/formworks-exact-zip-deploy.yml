@@ -552,6 +552,76 @@ jobs:
           echo "Built files:"
           find dist -maxdepth 2 -type f | sort | head -80
 
+      - name: Force-remove chooser from the rendered site
+        working-directory: formworks-build
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          html = Path("dist/index.html")
+          if not html.exists():
+              raise SystemExit("Built dist/index.html is missing.")
+          data = html.read_text(encoding="utf-8")
+          script = r"""
+          <style id="formworks-remove-entry-chooser">
+            :where(section,article,div,main):has(*):not(body):not(html) {}
+          </style>
+          <script id="formworks-remove-entry-chooser-script">
+          (() => {
+            const normalize = value => (value || '').replace(/\\s+/g, ' ').trim().toLowerCase();
+            const labels = ['our projects', 'our ideology', 'our plan'];
+            const removeChooser = () => {
+              const candidates = Array.from(document.querySelectorAll('section, article, main, div'))
+                .filter(el => {
+                  const t = normalize(el.innerText || el.textContent);
+                  return t.includes('choose where to enter') &&
+                    labels.every(label => t.includes(label)) &&
+                    el !== document.body && el !== document.documentElement;
+                })
+                .sort((a, b) => (a.innerText || '').length - (b.innerText || '').length);
+              if (candidates.length) {
+                candidates[0].remove();
+                return true;
+              }
+              // Fallback: remove the nearest section-like wrapper around the chooser heading.
+              const heading = Array.from(document.querySelectorAll('h1,h2,h3,h4,p,div,span'))
+                .find(el => normalize(el.textContent).includes('choose where to enter'));
+              if (heading) {
+                const section = heading.closest('section, article');
+                if (section) { section.remove(); return true; }
+              }
+              return false;
+            };
+            let scheduled = false;
+            const run = () => {
+              scheduled = false;
+              removeChooser();
+            };
+            const observer = new MutationObserver(() => {
+              if (!scheduled) {
+                scheduled = true;
+                requestAnimationFrame(run);
+              }
+            });
+            const start = () => {
+              removeChooser();
+              observer.observe(document.documentElement, { childList: true, subtree: true });
+            };
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+            else start();
+          })();
+          </script>
+          """
+          if "formworks-remove-entry-chooser-script" not in data:
+              if "</body>" in data:
+                  data = data.replace("</body>", script + "\\n</body>", 1)
+              else:
+                  data += script
+          html.write_text(data, encoding="utf-8")
+          print("Injected rendered-DOM chooser removal into dist/index.html")
+          PY
+
       - name: Apply the original transparent Formworks favicon only
         run: |
           python3 - <<'PY'
