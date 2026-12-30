@@ -437,10 +437,10 @@ jobs:
           from pathlib import Path
           css = Path('src/index.css')
           source = css.read_text(encoding='utf-8')
-          rule = '\n/* Editorial type for navigation and section labels */\n.font-mono-index { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif; font-variant-numeric: normal; letter-spacing: 0.015em; }\n'
+          rule = '\n/* Editorial type for navigation and section labels */\n.font-mono-index { font-family: "Space Grotesk", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif; font-variant-numeric: normal; letter-spacing: 0.015em; }\n'
           if 'Editorial type for navigation and section labels' not in source:
               css.write_text(source + rule, encoding='utf-8')
-          print('Applied Plus Jakarta Sans to all font-mono-index uses.')
+          print('Applied the existing body font to all font-mono-index uses.')
           PY
 
       - name: Add the three-route entry story and refine navigation typography
