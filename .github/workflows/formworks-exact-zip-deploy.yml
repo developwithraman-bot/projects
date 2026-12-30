@@ -319,7 +319,7 @@ jobs:
           }
           """
           if "html:not(.dark) .intro-face" not in s:
-              s += "\\n" + light_face_rule
+              s += "\n" + light_face_rule
           marker = ".intro-wordmark {"
           if s.count(marker) < 1:
               raise SystemExit("Intro wordmark CSS rule is missing")
