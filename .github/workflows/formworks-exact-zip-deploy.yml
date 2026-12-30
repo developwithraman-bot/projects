@@ -475,41 +475,6 @@ jobs:
           if "const chooseJourney = useCallback" not in s:
               s = s.replace(callback_marker, callback + callback_marker, 1)
 
-          nav_start = -1
-          nav_end = -1
-          cursor = 0
-          labels = ("Work", "Portal", "Founders", "Plans", "Questions")
-          while True:
-              candidate = s.find("<nav", cursor)
-              if candidate < 0:
-                  break
-              close = s.find("</nav>", candidate)
-              if close < 0:
-                  break
-              block = s[candidate:close]
-              if all(label in block for label in labels):
-                  nav_start, nav_end = candidate, close + len("</nav>")
-                  break
-              cursor = candidate + 4
-          if nav_start < 0:
-              raise SystemExit("Could not find the navigation containing Work, Portal, Founders, Plans and Questions")
-          block = s[nav_start:nav_end]
-          class_marker = 'className="'
-          class_pos = block.find(class_marker)
-          if class_pos < 0:
-              raise SystemExit("Primary navigation class attribute is missing")
-          class_start = class_pos + len(class_marker)
-          class_end = block.find('"', class_start)
-          if class_end < 0:
-              raise SystemExit("Primary navigation class attribute is incomplete")
-          classes = block[class_start:class_end].split()
-          classes = [name for name in classes if name not in ("uppercase", "tracking-[0.12em]")]
-          classes = ["font-navigation" if name == "font-mono-index" else name for name in classes]
-          classes = ["text-[0.8rem]" if name == "text-[0.74rem]" else name for name in classes]
-          if "font-navigation" not in classes:
-              classes.append("font-navigation")
-          block = block[:class_start] + " ".join(classes) + block[class_end:]
-          s = s[:nav_start] + block + s[nav_end:]
 
           section_marker = "      {/* Main editorial and 3D corridor content */}"
           journey = """      {/* The monolith resolves into three deliberate routes through Formworks. */}
@@ -554,15 +519,6 @@ jobs:
           s = css.read_text(encoding="utf-8")
           if ".font-navigation {" not in s:
               s += """
-
-          /* Humanist navigation face: reserve the mono face for indices and technical readouts. */
-          .font-navigation {
-            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-            font-weight: 500;
-            letter-spacing: 0.012em;
-            text-transform: none;
-            font-variant-numeric: normal;
-          }
 
           /* Three-way journey gate — same obsidian / warm-white Formworks system. */
           .fw-journey {
@@ -708,7 +664,7 @@ jobs:
           }
           """
           css.write_text(s, encoding="utf-8")
-          print("Added the post-monolith three-route gate and replaced the five nav labels' monospaced face with the site's existing humanist sans.")
+          print("Added the post-monolith three-route gate; the existing Plus Jakarta Sans override handles navigation and compact labels.")
           PY
 
       - name: Install dependencies and build original React project
