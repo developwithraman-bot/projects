@@ -352,6 +352,65 @@ jobs:
           print("Dark is now the first-visit default; saved light preference remains available. Logo face and wordmark use one theme-independent reveal treatment. Mobile intro geometry uses its actual overlay bounds, and the light portal blend/exposure are softened.")
           PY
 
+      - name: Match monochrome logo fill and warm light-mode portal surfaces
+        working-directory: formworks-build
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          css = Path("src/index.css")
+          s = css.read_text(encoding="utf-8")
+          if "html:not(.dark) .intro-face" not in s:
+              raise SystemExit("Expected the existing light-mode logo face rule")
+          s = s.replace(
+              "fill: url(#intro-amethyst-halo);",
+              "fill: #686868;",
+              1,
+          )
+          s = s.replace(
+              "html:not(.dark) .intro-face {\n            fill: #171717;",
+              "html:not(.dark) .intro-face {\n            fill: #171717;",
+              1,
+          )
+          if "html:not(.dark) .intro-face {\n            fill: #171717;" not in s:
+              raise SystemExit("Expected the existing light-mode logo face override")
+          css.write_text(s, encoding="utf-8")
+
+          app = Path("src/App.tsx")
+          s = app.read_text(encoding="utf-8")
+          count = s.count("#faf8f4")
+          if count < 1:
+              raise SystemExit("Expected warm-neutral light theme surfaces in App.tsx")
+          s = s.replace("#faf8f4", "#f3f0e8")
+          app.write_text(s, encoding="utf-8")
+
+          css = Path("src/index.css")
+          s = css.read_text(encoding="utf-8")
+          s = s.replace("#faf8f4", "#f3f0e8")
+          if "html:not(.dark) body" in s:
+              pass
+          else:
+              s += "\nhtml:not(.dark) body { background-color: #f3f0e8; }\n"
+          css.write_text(s, encoding="utf-8")
+
+          engine = Path("src/lib/monolithEngine.ts")
+          s = engine.read_text(encoding="utf-8")
+          old = "renderer.toneMappingExposure = isLight ? 1.0 : 0.96;"
+          if s.count(old) != 1:
+              raise SystemExit(f"Expected one theme-dependent exposure setting, found {s.count(old)}")
+          s = s.replace(old, "renderer.toneMappingExposure = 1.0;", 1)
+          old = "renderer.domElement.style.touchAction = 'pan-y';"
+          if s.count(old) != 1:
+              raise SystemExit(f"Expected one renderer canvas setup, found {s.count(old)}")
+          s = s.replace(
+              old,
+              old + "\n  renderer.domElement.style.backgroundColor = '#f3f0e8';",
+              1,
+          )
+          engine.write_text(s, encoding="utf-8")
+          print("Logo interiors are now grayscale in both themes (dark #686868, light #171717); light UI surfaces use warm off-white #f3f0e8 and renderer exposure is held constant through portal transitions.")
+          PY
+
       - name: Install dependencies and build original React project
         working-directory: formworks-build
         run: |
