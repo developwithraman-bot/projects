@@ -411,6 +411,25 @@ jobs:
           print("Logo interiors are now grayscale in both themes (dark #686868, light #171717); light UI surfaces use warm off-white #f3f0e8 and renderer exposure is held constant through portal transitions.")
           PY
 
+      - name: Diagnose startup theme and portal shader color paths
+        working-directory: formworks-build
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ["src/App.tsx", "src/lib/monolithEngine.ts", "src/index.css"]:
+              p = Path(name)
+              lines = p.read_text(encoding="utf-8").splitlines()
+              print(f"\\n===== {name}: theme/portal context =====")
+              needles = ("theme", "isLight", "uLightMode", "portal", "toneMappingExposure", "background", "setTheme", "localStorage", "classList")
+              hits = [i for i, line in enumerate(lines) if any(n.lower() in line.lower() for n in needles)]
+              shown = set()
+              for i in hits:
+                  for j in range(max(0, i-2), min(len(lines), i+3)):
+                      if j not in shown:
+                          print(f"{j+1}: {lines[j]}")
+                          shown.add(j)
+          PY
+
       - name: Install dependencies and build original React project
         working-directory: formworks-build
         run: |
