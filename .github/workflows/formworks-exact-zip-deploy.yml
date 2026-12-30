@@ -53,8 +53,8 @@ jobs:
           import re
           files = [p for p in Path("src").rglob("*") if p.is_file() and p.suffix.lower() in {".tsx", ".ts", ".jsx", ".js", ".html"}]
           rules = [
-              (re.compile(r"websites with great[^<\\n.!?]{0,100}", re.I), "Websites shaped around your business", "hero"),
-              (re.compile(r"build to move[^<\\n.!?]{0,100}", re.I), "A clearer way forward", "portal"),
+              (re.compile(r"websites with weight", re.I), "Designed to fit.", "hero"),
+              (re.compile(r"built to move", re.I), "Made with purpose.", "portal"),
           ]
           for pattern, replacement, name in rules:
               matches = []
