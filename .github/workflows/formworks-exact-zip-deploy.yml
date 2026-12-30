@@ -443,6 +443,244 @@ jobs:
           print('Applied Plus Jakarta Sans to all font-mono-index uses.')
           PY
 
+      - name: Add the three-route entry story and refine navigation typography
+        working-directory: formworks-build
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          app = Path("src/App.tsx")
+          s = app.read_text(encoding="utf-8")
+          callback_marker = "  const handleToggleSound = useCallback(() => {"
+          callback = """  // Three distinct routes after the monolith: replay the complete project sequence,
+          // enter the original VR corridor, or move directly to the plans.
+          const chooseJourney = useCallback(
+            (path: 'projects' | 'ideology' | 'plan') => {
+              if (path === 'projects') {
+                scrollToY(window.innerHeight * 1.48, 3.2);
+                return;
+              }
+              if (path === 'ideology') {
+                scrollToPortalStage(0);
+                return;
+              }
+              scrollToSection('plansec');
+            },
+            [scrollToPortalStage, scrollToSection, scrollToY],
+          );
+
+          """
+          if s.count(callback_marker) != 1:
+              raise SystemExit(f"Expected one journey callback insertion point, found {s.count(callback_marker)}")
+          if "const chooseJourney = useCallback" not in s:
+              s = s.replace(callback_marker, callback + callback_marker, 1)
+
+          nav_old = 'className="hidden md:flex items-center gap-6 font-mono-index text-[0.74rem] uppercase tracking-[0.12em] text-[#b8b5ae]"'
+          nav_new = 'className="hidden md:flex items-center gap-6 font-navigation text-[0.8rem] text-[#b8b5ae]"'
+          if s.count(nav_old) != 1:
+              raise SystemExit(f"Expected one primary navigation font class, found {s.count(nav_old)}")
+          s = s.replace(nav_old, nav_new, 1)
+
+          section_marker = "      {/* Main editorial and 3D corridor content */}"
+          journey = """      {/* The monolith resolves into three deliberate routes through Formworks. */}
+          <section id="entry-paths" className="fw-journey relative z-10" aria-label="Choose a direction">
+            <div className="fw-journey__inner">
+              <div className="fw-journey__intro">
+                <span className="fw-journey__eyebrow">FORMWORKS / THREE DIRECTIONS</span>
+                <h2 className="fw-journey__heading">Choose where to enter.</h2>
+                <p>One studio. Three ways to understand it.</p>
+              </div>
+              <div className="fw-journey__grid">
+                <button type="button" className="fw-journey__choice" onClick={() => chooseJourney('projects')} aria-label="Explore our projects through the full monolith sequence">
+                  <span className="fw-journey__meta">01 / THE WORK</span>
+                  <span className="fw-journey__title">OUR PROJECTS</span>
+                  <span className="fw-journey__copy">Return to the monolith. Follow the complete sequence into the work and its studies.</span>
+                  <span className="fw-journey__arrow" aria-hidden="true">↗</span>
+                </button>
+                <button type="button" className="fw-journey__choice" onClick={() => chooseJourney('ideology')} aria-label="Enter the original Formworks ideology portal">
+                  <span className="fw-journey__meta">02 / THE THINKING</span>
+                  <span className="fw-journey__title">OUR IDEOLOGY</span>
+                  <span className="fw-journey__copy">Enter the original portal and move through the ideas behind how we work.</span>
+                  <span className="fw-journey__arrow" aria-hidden="true">↗</span>
+                </button>
+                <button type="button" className="fw-journey__choice" onClick={() => chooseJourney('plan')} aria-label="Go directly to Formworks plans">
+                  <span className="fw-journey__meta">03 / THE PLAN</span>
+                  <span className="fw-journey__title">OUR PLAN</span>
+                  <span className="fw-journey__copy">Skip the passage and go straight to the ways we can build together.</span>
+                  <span className="fw-journey__arrow" aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          """
+          if s.count(section_marker) != 1:
+              raise SystemExit(f"Expected one main-content insertion point, found {s.count(section_marker)}")
+          if 'id="entry-paths"' not in s:
+              s = s.replace(section_marker, journey + section_marker, 1)
+          app.write_text(s, encoding="utf-8")
+
+          css = Path("src/index.css")
+          s = css.read_text(encoding="utf-8")
+          if ".font-navigation {" not in s:
+              s += """
+
+          /* Humanist navigation face: reserve the mono face for indices and technical readouts. */
+          .font-navigation {
+            font-family: "Space Grotesk", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 500;
+            letter-spacing: 0.012em;
+            text-transform: none;
+            font-variant-numeric: normal;
+          }
+
+          /* Three-way journey gate — same obsidian / warm-white Formworks system. */
+          .fw-journey {
+            min-height: 100svh;
+            display: grid;
+            align-items: center;
+            padding: clamp(4.5rem, 9vw, 8rem) clamp(1.25rem, 5vw, 5rem);
+            background: var(--bg);
+            border-top: 1px solid var(--line);
+          }
+          .fw-journey__inner {
+            width: min(100%, 76rem);
+            margin-inline: auto;
+          }
+          .fw-journey__intro {
+            margin-bottom: clamp(2.25rem, 5vw, 4rem);
+          }
+          .fw-journey__eyebrow,
+          .fw-journey__meta {
+            display: block;
+            color: var(--muted);
+            font-family: "Space Grotesk", "DM Sans", sans-serif;
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+          }
+          .fw-journey__heading {
+            margin-top: 0.9rem;
+            color: var(--ink);
+            font-family: "Barlow Condensed", -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: clamp(2.7rem, 6vw, 5.25rem);
+            font-weight: 600;
+            letter-spacing: 0.005em;
+            line-height: 0.94;
+            text-transform: uppercase;
+          }
+          .fw-journey__intro p {
+            margin-top: 0.9rem;
+            color: var(--muted);
+            font-family: "Space Grotesk", "DM Sans", sans-serif;
+            font-size: 0.9rem;
+          }
+          .fw-journey__grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(0.75rem, 1.5vw, 1.5rem);
+          }
+          .fw-journey__choice {
+            position: relative;
+            display: flex;
+            min-height: clamp(17rem, 27vw, 23rem);
+            flex-direction: column;
+            align-items: flex-start;
+            overflow: hidden;
+            padding: clamp(1.25rem, 2.6vw, 2rem);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            background: linear-gradient(145deg, rgba(243, 241, 236, 0.045), rgba(243, 241, 236, 0.012));
+            color: var(--ink);
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.32s ease, background-color 0.32s ease;
+          }
+          .fw-journey__choice::before {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(340px circle at 50% 110%, rgba(243, 241, 236, 0.11), transparent 70%);
+            content: "";
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+          }
+          .fw-journey__choice:hover,
+          .fw-journey__choice:focus-visible {
+            transform: translateY(-5px);
+            border-color: var(--line-strong);
+            background-color: rgba(243, 241, 236, 0.035);
+          }
+          .fw-journey__choice:hover::before,
+          .fw-journey__choice:focus-visible::before {
+            opacity: 1;
+          }
+          .fw-journey__title {
+            position: relative;
+            margin-top: auto;
+            color: var(--ink);
+            font-family: "Barlow Condensed", -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: clamp(2rem, 3.5vw, 3.35rem);
+            font-weight: 600;
+            letter-spacing: 0.005em;
+            line-height: 0.9;
+            text-transform: uppercase;
+          }
+          .fw-journey__copy {
+            position: relative;
+            max-width: 23rem;
+            margin-top: 1rem;
+            color: var(--muted);
+            font-family: "Space Grotesk", "DM Sans", sans-serif;
+            font-size: 0.88rem;
+            line-height: 1.55;
+          }
+          .fw-journey__arrow {
+            position: absolute;
+            top: 1.1rem;
+            right: 1.35rem;
+            color: var(--muted);
+            font-size: 1.1rem;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
+          }
+          .fw-journey__choice:hover .fw-journey__arrow,
+          .fw-journey__choice:focus-visible .fw-journey__arrow {
+            transform: translate(3px, -3px);
+            color: var(--ink);
+          }
+          @media (max-width: 760px) {
+            .fw-journey {
+              min-height: auto;
+              padding-top: 6rem;
+              padding-bottom: 6rem;
+            }
+            .fw-journey__grid {
+              grid-template-columns: 1fr;
+            }
+            .fw-journey__choice {
+              min-height: 15rem;
+            }
+            .fw-journey__title {
+              font-size: clamp(2.2rem, 10vw, 3.25rem);
+            }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .fw-journey__choice,
+            .fw-journey__choice::before,
+            .fw-journey__arrow {
+              transition: none;
+            }
+            .fw-journey__choice:hover,
+            .fw-journey__choice:focus-visible {
+              transform: none;
+            }
+          }
+          """
+          css.write_text(s, encoding="utf-8")
+          print("Added the post-monolith three-route gate and replaced the five nav labels' monospaced face with the site's existing humanist sans.")
+          PY
+
       - name: Install dependencies and build original React project
         working-directory: formworks-build
         run: |
