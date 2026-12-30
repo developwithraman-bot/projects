@@ -569,7 +569,7 @@ jobs:
           </style>
           <script id="formworks-remove-entry-chooser-script">
           (() => {
-            const normalize = value => String(value || '').replaceAll('\\n', ' ').replaceAll('\\r', ' ').trim().toLowerCase();
+            const normalize = value => String(value || '').trim().toLowerCase();
             const labels = ['our projects', 'our ideology', 'our plan'];
             const removeChooser = () => {
               const candidates = Array.from(document.querySelectorAll('section, article, main, div'))
@@ -615,7 +615,7 @@ jobs:
           """
           if "formworks-remove-entry-chooser-script" not in data:
               if "</body>" in data:
-              data = data.replace("</body>", script + "\n</body>", 1)
+                data = data.replace("</body>", script + "\n</body>", 1)
               else:
                   data += script
           html.write_text(data, encoding="utf-8")
