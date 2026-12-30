@@ -532,7 +532,7 @@ jobs:
 
           /* Humanist navigation face: reserve the mono face for indices and technical readouts. */
           .font-navigation {
-            font-family: "Space Grotesk", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
             font-weight: 500;
             letter-spacing: 0.012em;
             text-transform: none;
