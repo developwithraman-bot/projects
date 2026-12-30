@@ -372,7 +372,7 @@ jobs:
               "html:not(.dark) .intro-face {\n            fill: #171717;",
               1,
           )
-          if "html:not(.dark) .intro-face {\n            fill: #171717;" not in s:
+          if "html:not(.dark) .intro-face" not in s:
               raise SystemExit("Expected the existing light-mode logo face override")
           css.write_text(s, encoding="utf-8")
 
