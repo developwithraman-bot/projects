@@ -45,6 +45,35 @@ jobs:
               print(f"Verified {len(names)} archive entries; extracted original project unchanged.")
           PY
 
+      - name: Replace awkward hero and portal copy
+        working-directory: formworks-build
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          files = [p for p in Path("src").rglob("*") if p.is_file() and p.suffix.lower() in {".tsx", ".ts", ".jsx", ".js", ".html", ".json"}]
+          rules = [
+              (re.compile(r"websites with great[^<\\n.!?]{0,100}", re.I), "Websites shaped around your business", "hero"),
+              (re.compile(r"build to move[^<\\n.!?]{0,100}", re.I), "A clearer way forward", "portal"),
+          ]
+          found = {name: [] for _, _, name in rules}
+          for path in files:
+              source = path.read_text(encoding="utf-8")
+              updated = source
+              for pattern, replacement, name in rules:
+                  for match in pattern.finditer(updated):
+                      found[name].append((path.as_posix(), match.group(0)))
+                  updated = pattern.sub(replacement, updated)
+              if updated != source:
+                  path.write_text(updated, encoding="utf-8")
+          for name, matches in found.items():
+              if len(matches) != 1:
+                  raise SystemExit(f"Expected exactly one {name} phrase, found {len(matches)}: {matches}")
+              replacement = next(rule[1] for rule in rules if rule[2] == name)
+              print(f"Updated {name}: {matches[0][1]!r} -> {replacement!r} in {matches[0][0]}")
+          PY
+
       - name: Set Formworks referral and social links to the portfolio profiles
         working-directory: formworks-build
         run: |
