@@ -475,11 +475,13 @@ jobs:
           if "const chooseJourney = useCallback" not in s:
               s = s.replace(callback_marker, callback + callback_marker, 1)
 
-          nav_old = 'className="hidden md:flex items-center gap-6 font-mono-index text-[0.74rem] uppercase tracking-[0.12em] text-[#b8b5ae]"'
-          nav_new = 'className="hidden md:flex items-center gap-6 font-navigation text-[0.8rem] text-[#b8b5ae]"'
-          if s.count(nav_old) != 1:
-              raise SystemExit(f"Expected one primary navigation font class, found {s.count(nav_old)}")
-          s = s.replace(nav_old, nav_new, 1)
+          import re
+          nav_pattern = re.compile(r'(<nav\\s+aria-label="Primary"\\s+className=")([^"]*)(">)')
+          nav_match = nav_pattern.search(s)
+          if not nav_match:
+              raise SystemExit("Could not locate the primary navigation for typography replacement")
+          nav_classes = "hidden md:flex items-center gap-6 font-navigation text-[0.8rem] text-[#b8b5ae]"
+          s = s[:nav_match.start(2)] + nav_classes + s[nav_match.end(2):]
 
           section_marker = "      {/* Main editorial and 3D corridor content */}"
           journey = """      {/* The monolith resolves into three deliberate routes through Formworks. */}
