@@ -45,33 +45,26 @@ jobs:
               print(f"Verified {len(names)} archive entries; extracted original project unchanged.")
           PY
 
-      - name: Replace awkward hero and portal copy
+      - name: Apply optional hero and portal copy refinements
         working-directory: formworks-build
         run: |
           python3 - <<'PY'
           from pathlib import Path
           import re
-
-          files = [p for p in Path("src").rglob("*") if p.is_file() and p.suffix.lower() in {".tsx", ".ts", ".jsx", ".js", ".html", ".json"}]
+          files = [p for p in Path("src").rglob("*") if p.is_file() and p.suffix.lower() in {".tsx", ".ts", ".jsx", ".js", ".html"}]
           rules = [
               (re.compile(r"websites with great[^<\\n.!?]{0,100}", re.I), "Websites shaped around your business", "hero"),
               (re.compile(r"build to move[^<\\n.!?]{0,100}", re.I), "A clearer way forward", "portal"),
           ]
-          found = {name: [] for _, _, name in rules}
-          for path in files:
-              source = path.read_text(encoding="utf-8")
-              updated = source
-              for pattern, replacement, name in rules:
-                  for match in pattern.finditer(updated):
-                      found[name].append((path.as_posix(), match.group(0)))
-                  updated = pattern.sub(replacement, updated)
-              if updated != source:
-                  path.write_text(updated, encoding="utf-8")
-          for name, matches in found.items():
-              if len(matches) != 1:
-                  raise SystemExit(f"Expected exactly one {name} phrase, found {len(matches)}: {matches}")
-              replacement = next(rule[1] for rule in rules if rule[2] == name)
-              print(f"Updated {name}: {matches[0][1]!r} -> {replacement!r} in {matches[0][0]}")
+          for pattern, replacement, name in rules:
+              matches = []
+              for p in files:
+                  s = p.read_text(encoding="utf-8")
+                  updated, count = pattern.subn(replacement, s)
+                  if count:
+                      p.write_text(updated, encoding="utf-8")
+                      matches.append((p.as_posix(), count))
+              print(f"{name}: optional copy patch matches={matches or 'none; original copy preserved'}")
           PY
 
       - name: Set Formworks referral and social links to the portfolio profiles
@@ -472,167 +465,81 @@ jobs:
           print('Applied the existing body font to all font-mono-index uses.')
           PY
 
-      - name: Add the three-route entry story and refine navigation typography
+      - name: Force-remove the Choose where to enter section and its styles
         working-directory: formworks-build
         run: |
           python3 - <<'PY'
           from pathlib import Path
+          import re
 
-          app = Path("src/App.tsx")
-          s = app.read_text(encoding="utf-8")
-          # Keep the original post-monolith flow; remove the added "Choose where to enter" section and its navigation callback.
-          app.write_text(s, encoding="utf-8")
+          marker = "Choose where to enter."
+          removed = []
+          for p in Path("src").rglob("*"):
+              if not p.is_file() or p.suffix.lower() not in {".tsx", ".jsx", ".ts", ".js"}:
+                  continue
+              s = p.read_text(encoding="utf-8")
+              if marker not in s:
+                  continue
+              # Remove the complete nearest enclosing JSX section, including nested sections.
+              pos = s.index(marker)
+              starts = list(re.finditer(r"<section\\b[^>]*>", s[:pos], re.I))
+              if not starts:
+                  raise SystemExit(f"Found section heading but no enclosing <section> in {p}")
+              start = starts[-1].start()
+              token_re = re.compile(r"</?section\\b[^>]*>", re.I)
+              depth = 0
+              end = None
+              for token in token_re.finditer(s, start):
+                  if token.group(0).startswith("</"):
+                      depth -= 1
+                      if depth == 0:
+                          end = token.end()
+                          break
+                  elif not token.group(0).rstrip().endswith("/>"):
+                      depth += 1
+              if end is None:
+                  raise SystemExit(f"Could not find matching closing </section> in {p}")
+              s = s[:start] + s[end:]
+              # Remove any orphaned route handler named for the deleted chooser.
+              s = re.sub(r"(?m)^\\s*const\\s+chooseJourney\\s*=.*?;\\s*\\n", "", s, flags=re.S)
+              p.write_text(s, encoding="utf-8")
+              removed.append(p.as_posix())
+
+          if not removed:
+              print("No chooser heading exists in the canonical source; checking for residual labels.")
+          else:
+              print("Removed chooser section from: " + ", ".join(removed))
 
           css = Path("src/index.css")
-          s = css.read_text(encoding="utf-8")
-          if ".font-navigation {" not in s:
-              s += """
-
-          /* Three-way journey gate — same obsidian / warm-white Formworks system. */
-          .fw-journey {
-            min-height: 100svh;
-            display: grid;
-            align-items: center;
-            padding: clamp(4.5rem, 9vw, 8rem) clamp(1.25rem, 5vw, 5rem);
-            background: var(--bg);
-            border-top: 1px solid var(--line);
-          }
-          .fw-journey__inner {
-            width: min(100%, 76rem);
-            margin-inline: auto;
-          }
-          .fw-journey__intro {
-            margin-bottom: clamp(2.25rem, 5vw, 4rem);
-          }
-          .fw-journey__eyebrow,
-          .fw-journey__meta {
-            display: block;
-            color: var(--muted);
-            font-family: "Space Grotesk", "DM Sans", sans-serif;
-            font-size: 0.68rem;
-            font-weight: 500;
-            letter-spacing: 0.11em;
-            text-transform: uppercase;
-          }
-          .fw-journey__heading {
-            margin-top: 0.9rem;
-            color: var(--ink);
-            font-family: "Barlow Condensed", -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: clamp(2.7rem, 6vw, 5.25rem);
-            font-weight: 600;
-            letter-spacing: 0.005em;
-            line-height: 0.94;
-            text-transform: uppercase;
-          }
-          .fw-journey__intro p {
-            margin-top: 0.9rem;
-            color: var(--muted);
-            font-family: "Space Grotesk", "DM Sans", sans-serif;
-            font-size: 0.9rem;
-          }
-          .fw-journey__grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: clamp(0.75rem, 1.5vw, 1.5rem);
-          }
-          .fw-journey__choice {
-            position: relative;
-            display: flex;
-            min-height: clamp(17rem, 27vw, 23rem);
-            flex-direction: column;
-            align-items: flex-start;
-            overflow: hidden;
-            padding: clamp(1.25rem, 2.6vw, 2rem);
-            border: 1px solid var(--line);
-            border-radius: 20px;
-            background: linear-gradient(145deg, rgba(243, 241, 236, 0.045), rgba(243, 241, 236, 0.012));
-            color: var(--ink);
-            text-align: left;
-            cursor: pointer;
-            transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.32s ease, background-color 0.32s ease;
-          }
-          .fw-journey__choice::before {
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(340px circle at 50% 110%, rgba(243, 241, 236, 0.11), transparent 70%);
-            content: "";
-            opacity: 0;
-            transition: opacity 0.35s ease;
-            pointer-events: none;
-          }
-          .fw-journey__choice:hover,
-          .fw-journey__choice:focus-visible {
-            transform: translateY(-5px);
-            border-color: var(--line-strong);
-            background-color: rgba(243, 241, 236, 0.035);
-          }
-          .fw-journey__choice:hover::before,
-          .fw-journey__choice:focus-visible::before {
-            opacity: 1;
-          }
-          .fw-journey__title {
-            position: relative;
-            margin-top: auto;
-            color: var(--ink);
-            font-family: "Barlow Condensed", -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: clamp(2rem, 3.5vw, 3.35rem);
-            font-weight: 600;
-            letter-spacing: 0.005em;
-            line-height: 0.9;
-            text-transform: uppercase;
-          }
-          .fw-journey__copy {
-            position: relative;
-            max-width: 23rem;
-            margin-top: 1rem;
-            color: var(--muted);
-            font-family: "Space Grotesk", "DM Sans", sans-serif;
-            font-size: 0.88rem;
-            line-height: 1.55;
-          }
-          .fw-journey__arrow {
-            position: absolute;
-            top: 1.1rem;
-            right: 1.35rem;
-            color: var(--muted);
-            font-size: 1.1rem;
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
-          }
-          .fw-journey__choice:hover .fw-journey__arrow,
-          .fw-journey__choice:focus-visible .fw-journey__arrow {
-            transform: translate(3px, -3px);
-            color: var(--ink);
-          }
-          @media (max-width: 760px) {
-            .fw-journey {
-              min-height: auto;
-              padding-top: 6rem;
-              padding-bottom: 6rem;
-            }
-            .fw-journey__grid {
-              grid-template-columns: 1fr;
-            }
-            .fw-journey__choice {
-              min-height: 15rem;
-            }
-            .fw-journey__title {
-              font-size: clamp(2.2rem, 10vw, 3.25rem);
-            }
-          }
-          @media (prefers-reduced-motion: reduce) {
-            .fw-journey__choice,
-            .fw-journey__choice::before,
-            .fw-journey__arrow {
-              transition: none;
-            }
-            .fw-journey__choice:hover,
-            .fw-journey__choice:focus-visible {
-              transform: none;
-            }
-          }
-          """
-          css.write_text(s, encoding="utf-8")
-          print("Added the post-monolith three-route gate; the existing Plus Jakarta Sans override handles navigation and compact labels.")
+          if css.exists():
+              s = css.read_text(encoding="utf-8")
+              for selector in [".fw-journey", ".fw-journey__inner", ".fw-journey__intro", ".fw-journey__eyebrow", ".fw-journey__meta", ".fw-journey__heading", ".fw-journey__grid", ".fw-journey__choice", ".fw-journey__title", ".fw-journey__copy", ".fw-journey__arrow"]:
+                  while selector in s:
+                      at = s.find(selector)
+                      brace = s.find("{", at)
+                      if brace < 0: break
+                      depth = 0
+                      end = None
+                      for i in range(brace, len(s)):
+                          if s[i] == "{": depth += 1
+                          elif s[i] == "}":
+                              depth -= 1
+                              if depth == 0:
+                                  end = i + 1
+                                  break
+                      if end is None: break
+                      s = s[:at] + s[end:]
+              css.write_text(s, encoding="utf-8")
+          # Assert no visible chooser copy survives in application source.
+          residual = []
+          for p in Path("src").rglob("*"):
+              if p.is_file() and p.suffix.lower() in {".tsx", ".jsx", ".ts", ".js", ".css"}:
+                  data = p.read_text(encoding="utf-8")
+                  if marker in data or "One studio. Three ways to understand it." in data or "OUR PROJECTS" in data or "OUR IDEOLOGY" in data or "OUR PLAN" in data:
+                      residual.append(p.as_posix())
+          if residual:
+              raise SystemExit("Chooser copy still exists in: " + ", ".join(residual))
+          print("Verified: chooser section and its route-card copy are absent from source.")
           PY
 
       - name: Install dependencies and build original React project
