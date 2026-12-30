@@ -314,6 +314,12 @@ jobs:
           if s.count(old) != 1:
               raise SystemExit(f"Expected one theme-dependent intro face fill, found {s.count(old)}")
           s = s.replace(old, "fill: url(#intro-amethyst-halo);", 1)
+          light_face_rule = """html:not(.dark) .intro-face {
+            fill: #171717;
+          }
+          """
+          if "html:not(.dark) .intro-face" not in s:
+              s += "\\n" + light_face_rule
           marker = ".intro-wordmark {"
           if s.count(marker) < 1:
               raise SystemExit("Intro wordmark CSS rule is missing")
