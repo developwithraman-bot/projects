@@ -480,68 +480,7 @@ jobs:
 
           app = Path("src/App.tsx")
           s = app.read_text(encoding="utf-8")
-          callback_marker = "  const handleToggleSound = useCallback(() => {"
-          callback = """  // Three distinct routes after the monolith: replay the complete project sequence,
-          // enter the original VR corridor, or move directly to the plans.
-          const chooseJourney = useCallback(
-            (path: 'projects' | 'ideology' | 'plan') => {
-              if (path === 'projects') {
-                scrollToY(window.innerHeight * 1.48, 3.2);
-                return;
-              }
-              if (path === 'ideology') {
-                scrollToPortalStage(0);
-                return;
-              }
-              scrollToSection('plansec');
-            },
-            [scrollToPortalStage, scrollToSection, scrollToY],
-          );
-
-          """
-          if s.count(callback_marker) != 1:
-              raise SystemExit(f"Expected one journey callback insertion point, found {s.count(callback_marker)}")
-          if "const chooseJourney = useCallback" not in s:
-              s = s.replace(callback_marker, callback + callback_marker, 1)
-
-
-          section_marker = "      {/* Main editorial and 3D corridor content */}"
-          journey = """      {/* The monolith resolves into three deliberate routes through Formworks. */}
-          <section id="entry-paths" className="fw-journey relative z-10" aria-label="Choose a direction">
-            <div className="fw-journey__inner">
-              <div className="fw-journey__intro">
-                <span className="fw-journey__eyebrow">FORMWORKS / THREE DIRECTIONS</span>
-                <h2 className="fw-journey__heading">Choose where to enter.</h2>
-                <p>One studio. Three ways to understand it.</p>
-              </div>
-              <div className="fw-journey__grid">
-                <button type="button" className="fw-journey__choice" onClick={() => chooseJourney('projects')} aria-label="Explore our projects through the full monolith sequence">
-                  <span className="fw-journey__meta">01 / THE WORK</span>
-                  <span className="fw-journey__title">OUR PROJECTS</span>
-                  <span className="fw-journey__copy">Return to the monolith. Follow the complete sequence into the work and its studies.</span>
-                  <span className="fw-journey__arrow" aria-hidden="true">↗</span>
-                </button>
-                <button type="button" className="fw-journey__choice" onClick={() => chooseJourney('ideology')} aria-label="Enter the original Formworks ideology portal">
-                  <span className="fw-journey__meta">02 / THE THINKING</span>
-                  <span className="fw-journey__title">OUR IDEOLOGY</span>
-                  <span className="fw-journey__copy">Enter the original portal and move through the ideas behind how we work.</span>
-                  <span className="fw-journey__arrow" aria-hidden="true">↗</span>
-                </button>
-                <button type="button" className="fw-journey__choice" onClick={() => chooseJourney('plan')} aria-label="Go directly to Formworks plans">
-                  <span className="fw-journey__meta">03 / THE PLAN</span>
-                  <span className="fw-journey__title">OUR PLAN</span>
-                  <span className="fw-journey__copy">Skip the passage and go straight to the ways we can build together.</span>
-                  <span className="fw-journey__arrow" aria-hidden="true">↗</span>
-                </button>
-              </div>
-            </div>
-          </section>
-
-          """
-          if s.count(section_marker) != 1:
-              raise SystemExit(f"Expected one main-content insertion point, found {s.count(section_marker)}")
-          if 'id="entry-paths"' not in s:
-              s = s.replace(section_marker, journey + section_marker, 1)
+          # Keep the original post-monolith flow; remove the added "Choose where to enter" section and its navigation callback.
           app.write_text(s, encoding="utf-8")
 
           css = Path("src/index.css")
