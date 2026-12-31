@@ -4,6 +4,25 @@ import re
 
 root = Path(sys.argv[1])
 
+# Temporary source inspection: report the real bottom control markup before placement.
+seen = 0
+for source_path in (root / "src").rglob("*"):
+    if source_path.suffix.lower() not in {".tsx", ".ts", ".jsx", ".js", ".css"}:
+        continue
+    try:
+        source_lines = source_path.read_text(encoding="utf-8").splitlines()
+    except (UnicodeDecodeError, OSError):
+        continue
+    for line_no, source_line in enumerate(source_lines, 1):
+        if re.search(r"theme|dark|light|moon|sun|toggle|bottom-|right-|fixed", source_line, re.I):
+            print(f"[control-source] {source_path.relative_to(root)}:{line_no}: {source_line[:420]}")
+            seen += 1
+            if seen >= 90:
+                break
+    if seen >= 90:
+        break
+print(f"[control-source] inspected {seen} candidate source lines")
+
 def replace(path, old, new, label):
     p = root / path
     source = p.read_text(encoding="utf-8")
