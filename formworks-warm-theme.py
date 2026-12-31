@@ -92,7 +92,7 @@ import re
 index_file = root / "index.html"
 index_source = index_file.read_text(encoding="utf-8")
 new_icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050505'/%3E%3Cpath d='M17 49V15h32v8H26v7h19v8H26v11Z' fill='%23ff5548'/%3E%3C/svg%3E"
-pattern = r'(<link\\s+rel="icon".*?href=")[^"]+("\\s*/?>)'
+pattern = r'(<link\s+rel="icon".*?href=")[^"]+("\s*/?>)'
 updated, count = re.subn(pattern, lambda m: m.group(1) + new_icon + m.group(2), index_source, count=1, flags=re.S)
 if count != 1:
     raise SystemExit("Expected exactly one active Formworks favicon in index.html")
