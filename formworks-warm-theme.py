@@ -19,23 +19,23 @@ replace("src/index.css", """--prism-1: #563a86;
   --prism-2: #7e57b8;
   --prism-3: #a8569c;
   --prism-4: #5f62b8;
-  --prism-5: #7a746a;""", """--prism-1: #7f2025;
-  --prism-2: #c82f32;
-  --prism-3: #f04e35;
-  --prism-4: #ff9f2e;
-  --prism-5: #ffe08a;""", "light prism palette")
+  --prism-5: #7a746a;""", """--prism-1: #89511b;
+  --prism-2: #d88a20;
+  --prism-3: #e99a2e;
+  --prism-4: #f2b943;
+  --prism-5: #ffe4a0;""", "light prism palette")
 replace("src/index.css", """--prism-1: #9a78d6;
   --prism-2: #b99cf0;
   --prism-3: #e2a8e4;
   --prism-4: #a9b4f2;
-  --prism-5: #d9d3c7;""", """--prism-1: #8c202b;
-  --prism-2: #e93d37;
-  --prism-3: #ff6540;
-  --prism-4: #ffb23f;
-  --prism-5: #ffe8a4;""", "dark prism palette")
+  --prism-5: #d9d3c7;""", """--prism-1: #9a5a1d;
+  --prism-2: #e9a032;
+  --prism-3: #f3a533;
+  --prism-4: #ffc75b;
+  --prism-5: #ffeab4;""", "dark prism palette")
 replace("src/index.css", "/* Iconic 5-stop washed halo rainbow — live seamless shimmer anchored strictly to key lockups */", "/* Warm red-to-amber live accent, anchored to key lockups. */", "prism description")
-replace("src/motion.css", "--brand: #7e57b8;\n  --brand-deep: #563a86;", "--brand: #c82f32;\n  --brand-deep: #7f2025;", "light brand")
-replace("src/motion.css", "--brand: #b99cf0;\n  --brand-deep: #9a78d6;", "--brand: #e93d37;\n  --brand-deep: #8c202b;", "dark brand")
+replace("src/motion.css", "--brand: #7e57b8;\n  --brand-deep: #563a86;", "--brand: #d88a20;\n  --brand-deep: #89511b;", "light brand")
+replace("src/motion.css", "--brand: #b99cf0;\n  --brand-deep: #9a78d6;", "--brand: #e9a032;\n  --brand-deep: #9a5a1d;", "dark brand")
 motion = root / "src/motion.css"
 s = motion.read_text(encoding="utf-8")
 motion = root / "src/motion.css"
@@ -44,24 +44,24 @@ start = "/* Washed live accent: one slow drift through the spectrum."
 new_wash = """/* Persistent founder-spectrum accent: deep red, vermilion, ember, amber and gold. */
 @property --warm-drift { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
 :root {
-  --brand: #c82f32;
-  --brand-deep: #7f2025;
-  --prism-1: #7f2025;
-  --prism-2: #c82f32;
-  --prism-3: #f04e35;
-  --prism-4: #ff9f2e;
-  --prism-5: #ffe08a;
-  --warm-ember-wash: linear-gradient(112deg, #7f2025 0%, #c82f32 24%, #f04e35 48%, #ff9f2e 74%, #ffe08a 100%);
+  --brand: #d88a20;
+  --brand-deep: #89511b;
+  --prism-1: #89511b;
+  --prism-2: #d88a20;
+  --prism-3: #e99a2e;
+  --prism-4: #f2b943;
+  --prism-5: #ffe4a0;
+  --warm-ember-wash: linear-gradient(112deg, #89511b 0%, #d88a20 24%, #e99a2e 48%, #f2b943 74%, #ffe4a0 100%);
 }
 :root.dark, .dark {
-  --brand: #e93d37;
-  --brand-deep: #8c202b;
-  --prism-1: #8c202b;
-  --prism-2: #e93d37;
-  --prism-3: #ff6540;
-  --prism-4: #ffb23f;
-  --prism-5: #ffe8a4;
-  --warm-ember-wash: linear-gradient(112deg, #8c202b 0%, #e93d37 24%, #ff6540 48%, #ffb23f 74%, #ffe8a4 100%);
+  --brand: #e9a032;
+  --brand-deep: #9a5a1d;
+  --prism-1: #9a5a1d;
+  --prism-2: #e9a032;
+  --prism-3: #f3a533;
+  --prism-4: #ffc75b;
+  --prism-5: #ffeab4;
+  --warm-ember-wash: linear-gradient(112deg, #9a5a1d 0%, #e9a032 24%, #f3a533 48%, #ffc75b 74%, #ffeab4 100%);
 }
 @media (prefers-reduced-motion: reduce) {
   :root { animation: none; }
@@ -94,7 +94,7 @@ if start in s:
 elif "Persistent washed ember spectrum" not in s:
     raise SystemExit("Expected live spectrum animation not found in src/motion.css")
 motion.write_text(s, encoding="utf-8")
-replace("src/lib/portalTransition.ts", "dark: ['#9a78d6', '#b99cf0', '#e2a8e4', '#a9b4f2', '#d9d3c7'],\n  light: ['#563a86', '#7e57b8', '#a8569c', '#5f62b8', '#7a746a'],", "dark: ['#8c202b', '#e93d37', '#ff6540', '#ffb23f', '#ffe8a4'],\n  light: ['#7f2025', '#c82f32', '#f04e35', '#ff9f2e', '#ffe08a'],", "portal transition palette")
+replace("src/lib/portalTransition.ts", "dark: ['#9a78d6', '#b99cf0', '#e2a8e4', '#a9b4f2', '#d9d3c7'],\n  light: ['#563a86', '#7e57b8', '#a8569c', '#5f62b8', '#7a746a'],", "dark: ['#9a5a1d', '#e9a032', '#f3a533', '#ffc75b', '#ffeab4'],\n  light: ['#89511b', '#d88a20', '#e99a2e', '#f2b943', '#ffe4a0'],", "portal transition palette")
 replace("src/lib/portalTransition.ts", "// Subtle washed live rainbow gradient drifting along the hexagonal aperture lines", "// Warm red-to-amber live accent drifting along the hexagonal aperture lines", "portal transition description")
 replace("src/lib/monolithEngine.ts", "// Washed high-tint live rainbow spectral halo pairs blended over neutral ivory", "// Warm red, ember, orange and golden-yellow volumetric halo pairs", "volumetric halo description")
 replace("src/lib/soundEngine.ts", "  toggle: () => boolean;\n", "  start: () => Promise<boolean>;\n  toggle: () => boolean;\n", "sound engine explicit start API")
@@ -103,11 +103,11 @@ replace("src/lib/monolithEngine.ts", """    [0xb99cf0, 0xe2a8e4],
     [0xa9b4f2, 0x9a78d6],
     [0xe2a8e4, 0xa9b4f2],
     [0xb99cf0, 0xd9d3c7],
-    [0x9a78d6, 0xa9b4f2],""", """    [0xff5548, 0xff783e],
-    [0xff783e, 0xffad42],
-    [0xff6942, 0xff9f3d],
-    [0xd83b2d, 0xff8a36],
-    [0xff9a3c, 0xffd166],""", "3D halo palette")
+    [0x9a78d6, 0xa9b4f2],""", """    [0xe9962b, 0xf1a334],
+    [0xf1a334, 0xffc35c],
+    [0xe99a2e, 0xf5b23c],
+    [0xb66b1d, 0xe99127],
+    [0xf5b23c, 0xffd878],""", "3D halo palette")
 
 app = root / "src/App.tsx"
 app_source = app.read_text(encoding="utf-8")
@@ -257,7 +257,7 @@ app.write_text(app_source, encoding="utf-8")
 import re
 index_file = root / "index.html"
 index_source = index_file.read_text(encoding="utf-8")
-new_icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='18' y1='18' x2='72' y2='104' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23a92827'/%3E%3Cstop offset='25%25' stop-color='%23e84435'/%3E%3Cstop offset='50%25' stop-color='%23ff6848'/%3E%3Cstop offset='75%25' stop-color='%23ff914c'/%3E%3Cstop offset='100%25' stop-color='%23f5ca79'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M45 4 74 28 80 78 45 116 12 80 18 30Z' fill='none' stroke='url(%23g)' stroke-width='5.2' stroke-linejoin='round'/%3E%3Cpath d='M18 30 52 46 74 28M52 46 45 116' fill='none' stroke='url(%23g)' stroke-opacity='0.88' stroke-width='4.2' stroke-linejoin='round'/%3E%3C/svg%3E"
+new_icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='18' y1='18' x2='72' y2='104' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%238a4d18'/%3E%3Cstop offset='25%25' stop-color='%23d98a20'/%3E%3Cstop offset='50%25' stop-color='%23e99a2e'/%3E%3Cstop offset='75%25' stop-color='%23f5b94a'/%3E%3Cstop offset='100%25' stop-color='%23ffe2a0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M45 4 74 28 80 78 45 116 12 80 18 30Z' fill='none' stroke='url(%23g)' stroke-width='5.2' stroke-linejoin='round'/%3E%3Cpath d='M18 30 52 46 74 28M52 46 45 116' fill='none' stroke='url(%23g)' stroke-opacity='0.88' stroke-width='4.2' stroke-linejoin='round'/%3E%3C/svg%3E"
 pattern = r'(<link\s+rel="icon".*?href=")[^"]+("\s*/?>)'
 updated, count = re.subn(pattern, lambda m: m.group(1) + new_icon + m.group(2), index_source, count=1, flags=re.S)
 if count != 1:
