@@ -37,33 +37,45 @@ replace("src/motion.css", "--brand: #7e57b8;\n  --brand-deep: #563a86;", "--bran
 replace("src/motion.css", "--brand: #b99cf0;\n  --brand-deep: #9a78d6;", "--brand: #ff5548;\n  --brand-deep: #a92827;", "dark brand")
 motion = root / "src/motion.css"
 s = motion.read_text(encoding="utf-8")
+motion = root / "src/motion.css"
+s = motion.read_text(encoding="utf-8")
 start = "/* Washed live accent: one slow drift through the spectrum."
-if start in s:
-    s = s[:s.index(start)] + """/* Warm live accent: a restrained red → ember → orange → golden-yellow cycle. */
-@property --brand { syntax: '<color>'; inherits: true; initial-value: #d83b2d; }
-:root, :root.dark, .dark { --prism-2: var(--brand); }
-:root { animation: fwWarmWash 9s steps(10) infinite; animation-timing-function: steps(10); }
-:root.dark { animation-name: fwWarmWashDark; }
-@keyframes fwWarmWash {
-  0%, 100% { --brand: #d83b2d; }
-  20% { --brand: #e94a2f; }
-  40% { --brand: #f06432; }
-  60% { --brand: #ff8a36; }
-  80% { --brand: #ffc247; }
+new_wash = """/* Persistent washed ember spectrum: every warm tone is present together. */
+@property --warm-drift { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+:root {
+  --brand: #e94b32;
+  --brand-deep: #9f241f;
+  --prism-1: #9f241f;
+  --prism-2: #d83b2d;
+  --prism-3: #ef5935;
+  --prism-4: #f58a3d;
+  --prism-5: #f3c36b;
+  --warm-ember-wash: linear-gradient(118deg, #9f241f 0%, #d83b2d 22%, #ef5935 48%, #f58a3d 72%, #f3c36b 100%);
+  animation: fwEmberDrift 18s ease-in-out infinite alternate;
 }
-@keyframes fwWarmWashDark {
-  0%, 100% { --brand: #ff5548; }
-  20% { --brand: #ff6942; }
-  40% { --brand: #ff8240; }
-  60% { --brand: #ff9f3d; }
-  80% { --brand: #ffd166; }
+:root.dark, .dark {
+  --brand: #ff624d;
+  --brand-deep: #a92827;
+  --prism-1: #a92827;
+  --prism-2: #e84435;
+  --prism-3: #ff6848;
+  --prism-4: #ff914c;
+  --prism-5: #f5ca79;
+  --warm-ember-wash: linear-gradient(118deg, #a92827 0%, #e84435 22%, #ff6848 48%, #ff914c 72%, #f5ca79 100%);
+}
+@keyframes fwEmberDrift {
+  from { --warm-drift: 0deg; }
+  to { --warm-drift: 18deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { animation: none; }
 }
 """
-    motion.write_text(s, encoding="utf-8")
-elif "fwWarmWashDark" not in s:
+if start in s:
+    s = s[:s.index(start)] + new_wash
+elif "Persistent washed ember spectrum" not in s:
     raise SystemExit("Expected live spectrum animation not found in src/motion.css")
-else:
-    print("already applied: live warm accent animation")
+motion.write_text(s, encoding="utf-8")
 replace("src/lib/portalTransition.ts", "dark: ['#9a78d6', '#b99cf0', '#e2a8e4', '#a9b4f2', '#d9d3c7'],\n  light: ['#563a86', '#7e57b8', '#a8569c', '#5f62b8', '#7a746a'],", "dark: ['#a92827', '#ff5548', '#ff783e', '#ffad42', '#ffd166'],\n  light: ['#8f211d', '#d83b2d', '#f06432', '#ff9a3c', '#ffc857'],", "portal transition palette")
 replace("src/lib/portalTransition.ts", "// Subtle washed live rainbow gradient drifting along the hexagonal aperture lines", "// Warm red-to-amber live accent drifting along the hexagonal aperture lines", "portal transition description")
 replace("src/lib/monolithEngine.ts", "// Washed high-tint live rainbow spectral halo pairs blended over neutral ivory", "// Warm red, ember, orange and golden-yellow volumetric halo pairs", "volumetric halo description")
