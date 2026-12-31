@@ -35,7 +35,6 @@ replace("src/index.css", """--prism-1: #9a78d6;
 replace("src/index.css", "/* Iconic 5-stop washed halo rainbow — live seamless shimmer anchored strictly to key lockups */", "/* Warm red-to-amber live accent, anchored to key lockups. */", "prism description")
 replace("src/motion.css", "--brand: #7e57b8;\n  --brand-deep: #563a86;", "--brand: #d83b2d;\n  --brand-deep: #8f211d;", "light brand")
 replace("src/motion.css", "--brand: #b99cf0;\n  --brand-deep: #9a78d6;", "--brand: #ff5548;\n  --brand-deep: #a92827;", "dark brand")
-
 motion = root / "src/motion.css"
 s = motion.read_text(encoding="utf-8")
 start = "/* Washed live accent: one slow drift through the spectrum."
@@ -65,7 +64,6 @@ elif "fwWarmWashDark" not in s:
     raise SystemExit("Expected live spectrum animation not found in src/motion.css")
 else:
     print("already applied: live warm accent animation")
-
 replace("src/lib/portalTransition.ts", "dark: ['#9a78d6', '#b99cf0', '#e2a8e4', '#a9b4f2', '#d9d3c7'],\n  light: ['#563a86', '#7e57b8', '#a8569c', '#5f62b8', '#7a746a'],", "dark: ['#a92827', '#ff5548', '#ff783e', '#ffad42', '#ffd166'],\n  light: ['#8f211d', '#d83b2d', '#f06432', '#ff9a3c', '#ffc857'],", "portal transition palette")
 replace("src/lib/portalTransition.ts", "// Subtle washed live rainbow gradient drifting along the hexagonal aperture lines", "// Warm red-to-amber live accent drifting along the hexagonal aperture lines", "portal transition description")
 replace("src/lib/monolithEngine.ts", "// Washed high-tint live rainbow spectral halo pairs blended over neutral ivory", "// Warm red, ember, orange and golden-yellow volumetric halo pairs", "volumetric halo description")
@@ -78,3 +76,16 @@ replace("src/lib/monolithEngine.ts", """    [0xb99cf0, 0xe2a8e4],
     [0xff6942, 0xff9f3d],
     [0xd83b2d, 0xff8a36],
     [0xff9a3c, 0xffd166],""", "3D halo palette")
+import re
+index_file = root / "index.html"
+index_source = index_file.read_text(encoding="utf-8")
+new_icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050505'/%3E%3Cpath d='M17 49V15h32v8H26v7h19v8H26v11Z' fill='%23ff5548'/%3E%3C/svg%3E"
+pattern = r'(<link\\s+rel="icon".*?href=")[^"]+("\\s*/?>)'
+updated, count = re.subn(pattern, lambda m: m.group(1) + new_icon + m.group(2), index_source, count=1, flags=re.S)
+if count != 1:
+    raise SystemExit("Expected exactly one active Formworks favicon in index.html")
+if updated != index_source:
+    index_file.write_text(updated, encoding="utf-8")
+    print("applied: minimal F favicon")
+else:
+    print("already applied: minimal F favicon")
