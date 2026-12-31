@@ -135,7 +135,9 @@ else:
 
 css_path = root / "src/index.css"
 css_source = css_path.read_text(encoding="utf-8")
-begin = css_source.find("/* Iconic 5-stop washed halo rainbow")
+begin = css_source.find("/* Warm red-to-amber live accent")
+if begin < 0:
+    begin = css_source.find("/* Iconic 5-stop washed halo rainbow")
 end = css_source.find("@media (prefers-reduced-motion: reduce)", begin)
 if begin < 0 or end < 0:
     raise SystemExit("Could not locate the live accent CSS block")
