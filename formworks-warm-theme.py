@@ -90,6 +90,18 @@ replace("src/lib/monolithEngine.ts", """    [0xb99cf0, 0xe2a8e4],
     [0xd83b2d, 0xff8a36],
     [0xff9a3c, 0xffd166],""", "3D halo palette")
 
+# Inspect soundscape wiring and logo-reveal entry points in the extracted canonical app.
+for source_path in sorted((root / "src").rglob("*")):
+    if source_path.is_file() and source_path.suffix.lower() in {".ts", ".tsx", ".js", ".jsx"}:
+        try:
+            data = source_path.read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):
+            continue
+        if re.search(r"soundscape|soundRef|handleToggleSound|setHeld|setInPortal|logoReveal|logo.*reveal|reveal.*logo|onLogo", data, re.I):
+            print(f"[audio-source] FILE {source_path.relative_to(root)}")
+            for n, line in enumerate(data.splitlines(), 1):
+                if re.search(r"sound|audio|logo|reveal|setHeld|setInPortal|pointerdown|keydown|click|isOn|toggle", line, re.I):
+                    print(f"[audio-source] {source_path.relative_to(root)}:{n}: {line[:480]}")
 app = root / "src/App.tsx"
 app_source = app.read_text(encoding="utf-8")
 
