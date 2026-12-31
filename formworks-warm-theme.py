@@ -88,10 +88,42 @@ replace("src/lib/monolithEngine.ts", """    [0xb99cf0, 0xe2a8e4],
     [0xff6942, 0xff9f3d],
     [0xd83b2d, 0xff8a36],
     [0xff9a3c, 0xffd166],""", "3D halo palette")
+
+app = root / "src/App.tsx"
+app_source = app.read_text(encoding="utf-8")
+sound_start = app_source.find('        <button\\n          type="button"\\n          onClick={handleToggleSound}')
+if sound_start >= 0:
+    sound_end = app_source.find('        </button>', sound_start) + len('        </button>\\n')
+    if sound_end <= len('        </button>'):
+        raise SystemExit("Could not locate the end of the cue sound toggle")
+    app_source = app_source[:sound_start] + app_source[sound_end:]
+persistent_marker = "      {/* Discreet bottom-right theme switcher once scrolled past the 3D cue */}"
+persistent_control = """      {/* Persistent ambient sound control — independent of cue visibility and theme. */}
+      <button
+        type="button"
+        onClick={handleToggleSound}
+        aria-pressed={soundOn}
+        aria-label="Toggle ambient sound"
+        className="fixed z-30 left-[max(12px,3vw)] bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] min-h-[44px] sm:min-h-[34px] inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#d83b2d]/25 dark:border-[#ff914c]/30 bg-[#faf8f4]/94 dark:bg-[#0c0c0c]/94 backdrop-blur-md text-[#141413] dark:text-[#f3f1ec] font-mono-index text-[0.68rem] uppercase tracking-[0.1em] hover:border-[#ef5935] dark:hover:border-[#ffad42] transition-colors cursor-pointer"
+      >
+        <svg viewBox="0 0 20 20" aria-hidden="true" className="w-3.5 h-3.5 fill-none stroke-current stroke-[1.5]" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M3 8v4h3l4 3V5L6 8H3Z" />
+          <path d="M13 7a4 4 0 0 0 0 6M15 4a8 8 0 0 0 0 12" stroke={soundOn ? (theme === 'dark' ? '#ffad42' : '#d83b2d') : 'currentColor'} opacity={soundOn ? 1 : 0.38} />
+        </svg>
+        <span className={soundOn ? 'text-[#d83b2d] dark:text-[#ffad42]' : ''}>{soundOn ? 'Sound on' : 'Sound off'}</span>
+      </button>
+
+"""
+if persistent_control not in app_source:
+    if persistent_marker not in app_source:
+        raise SystemExit("Theme switcher insertion point missing")
+    app_source = app_source.replace(persistent_marker, persistent_control + persistent_marker, 1)
+app.write_text(app_source, encoding="utf-8")
+
 import re
 index_file = root / "index.html"
 index_source = index_file.read_text(encoding="utf-8")
-new_icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M17 49V15h32v8H26v7h19v8H26v11Z' fill='%23f5a044'/%3E%3C/svg%3E"
+new_icon = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 120"%3E%3Cdefs%3E%3ClinearGradient id="g" x1="18" y1="18" x2="72" y2="104" gradientUnits="userSpaceOnUse"%3E%3Cstop offset="0%25" stop-color="%23a92827"/%3E%3Cstop offset="25%25" stop-color="%23e84435"/%3E%3Cstop offset="50%25" stop-color="%23ff6848"/%3E%3Cstop offset="75%25" stop-color="%23ff914c"/%3E%3Cstop offset="100%25" stop-color="%23f5ca79"/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d="M45 4 74 28 80 78 45 116 12 80 18 30Z" fill="none" stroke="url(%23g)" stroke-width="5.2" stroke-linejoin="round"/%3E%3Cpath d="M18 30 52 46 74 28M52 46 45 116" fill="none" stroke="url(%23g)" stroke-opacity="0.88" stroke-width="4.2" stroke-linejoin="round"/%3E%3C/svg%3E'
 pattern = r'(<link\s+rel="icon".*?href=")[^"]+("\s*/?>)'
 updated, count = re.subn(pattern, lambda m: m.group(1) + new_icon + m.group(2), index_source, count=1, flags=re.S)
 if count != 1:
