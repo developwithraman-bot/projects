@@ -91,12 +91,9 @@ replace("src/lib/monolithEngine.ts", """    [0xb99cf0, 0xe2a8e4],
 
 app = root / "src/App.tsx"
 app_source = app.read_text(encoding="utf-8")
-sound_start = app_source.find('        <button\\n          type="button"\\n          onClick={handleToggleSound}')
-if sound_start >= 0:
-    sound_end = app_source.find('        </button>', sound_start) + len('        </button>\\n')
-    if sound_end <= len('        </button>'):
-        raise SystemExit("Could not locate the end of the cue sound toggle")
-    app_source = app_source[:sound_start] + app_source[sound_end:]
+app_source, removed = re.subn(r'        <button\\s+type="button"\\s+onClick={handleToggleSound}.*?        </button>\\n', "", app_source, count=1, flags=re.S)
+if removed:
+    print("removed cue-bound sound toggle")
 persistent_marker = "      {/* Discreet bottom-right theme switcher once scrolled past the 3D cue */}"
 persistent_control = """      {/* Persistent ambient sound control — independent of cue visibility and theme. */}
       <button
@@ -130,9 +127,9 @@ if count != 1:
     raise SystemExit("Expected exactly one active Formworks favicon in index.html")
 if updated != index_source:
     index_file.write_text(updated, encoding="utf-8")
-    print("applied: minimal F favicon")
+    print("applied: transparent original monolith favicon with warm gradient")
 else:
-    print("already applied: minimal F favicon")
+    print("already applied: transparent original monolith favicon")
 
 
 css_path = root / "src/index.css"
