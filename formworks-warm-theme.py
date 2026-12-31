@@ -16,6 +16,18 @@ for rel in ("src/index.css", "src/motion.css", "src/App.tsx"):
             print(f"[button-inspect] {rel}:{n}: {line[:520]}")
     print(f"[button-inspect] END {rel}")
 
+for rel, ranges in {
+    "src/motion.css": [(1, 125), (235, 255)],
+    "src/index.css": [(1, 110)],
+}.items():
+    p = root / rel
+    rows = p.read_text(encoding="utf-8").splitlines()
+    for start, end in ranges:
+        print(f"[button-css] BEGIN {rel}:{start}-{min(end, len(rows))}")
+        for i in range(start - 1, min(end, len(rows))):
+            print(f"[button-css] {rel}:{i+1}: {rows[i]}")
+        print(f"[button-css] END {rel}:{start}-{end}")
+
 def replace(path, old, new, label):
     p = root / path
     source = p.read_text(encoding="utf-8")
