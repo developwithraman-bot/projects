@@ -92,7 +92,7 @@ replace("src/lib/monolithEngine.ts", """    [0xb99cf0, 0xe2a8e4],
 
 app = root / "src/App.tsx"
 app_source = app.read_text(encoding="utf-8")
-app_source, removed = re.subn(r'        <button\\s+type="button"\\s+onClick={handleToggleSound}.*?        </button>\\n', "", app_source, count=1, flags=re.S)
+app_source, removed = re.subn(r'        <button\s+type="button"\s+onClick={handleToggleSound}.*?        </button>\n', "", app_source, count=1, flags=re.S)
 if removed:
     print("removed cue-bound sound toggle")
 persistent_marker = "      {/* Discreet bottom-right theme switcher once scrolled past the 3D cue */}"
