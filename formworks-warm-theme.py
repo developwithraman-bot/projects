@@ -102,11 +102,11 @@ persistent_control = """      {/* Persistent ambient sound control — independe
         onClick={handleToggleSound}
         aria-pressed={soundOn}
         aria-label={soundOn ? "Turn ambient sound off" : "Turn ambient sound on"} title={soundOn ? "Sound on" : "Sound off"}
-        className="fixed z-40 right-[calc(max(12px,3vw)+42px)] bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] w-[34px] h-[34px] inline-flex items-center justify-center text-[#d83b2d] dark:text-[#ffad42] hover:text-[#ff6848] dark:hover:text-[#ffd166] transition-colors cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-current"
+        className="fixed z-40 right-[calc(max(12px,3vw)+44px)] bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] w-9 h-9 inline-flex items-center justify-center text-[#d83b2d] dark:text-[#ffad42] hover:text-[#ff6848] dark:hover:text-[#ffd166] transition-colors cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-current"
       >
-        <svg viewBox="0 0 20 20" aria-hidden="true" className="w-5 h-5 fill-none stroke-current stroke-[1.5]" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M3 8v4h3l4 3V5L6 8H3Z" />
-          <path d="M13 7a4 4 0 0 0 0 6M15 4a8 8 0 0 0 0 12" stroke={soundOn ? (theme === 'dark' ? '#ffad42' : '#d83b2d') : 'currentColor'} opacity={soundOn ? 1 : 0.38} />
+        <svg viewBox="0 0 24 24" aria-hidden="true" className="w-[18px] h-[18px] fill-none stroke-current stroke-[1.55]" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+          <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" opacity={soundOn ? 1 : 0.32} />
         </svg>
       </button>
 
