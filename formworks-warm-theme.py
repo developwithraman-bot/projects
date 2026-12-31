@@ -4,6 +4,18 @@ import re
 
 root = Path(sys.argv[1])
 
+# Inspect original button treatment before adding the upgraded mesh/amber motion.
+for rel in ("src/index.css", "src/motion.css", "src/App.tsx"):
+    p = root / rel
+    if not p.exists():
+        continue
+    rows = p.read_text(encoding="utf-8").splitlines()
+    print(f"[button-inspect] BEGIN {rel}")
+    for n, line in enumerate(rows, 1):
+        if re.search(r"fw-btn|button|keyframes|prism-name|amber|mesh|outline", line, re.I):
+            print(f"[button-inspect] {rel}:{n}: {line[:520]}")
+    print(f"[button-inspect] END {rel}")
+
 def replace(path, old, new, label):
     p = root / path
     source = p.read_text(encoding="utf-8")
