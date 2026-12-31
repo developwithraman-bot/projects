@@ -95,7 +95,7 @@ app_source = app.read_text(encoding="utf-8")
 app_source, removed = re.subn(r'        <button\s+type="button"\s+onClick={handleToggleSound}.*?        </button>\n', "", app_source, count=1, flags=re.S)
 if removed:
     print("removed cue-bound sound toggle")
-persistent_marker = "      {/* Discreet bottom-right theme switcher once scrolled past the 3D cue */}"
+persistent_marker = '      <div ref={canvasMountRef} aria-hidden="true" />'
 persistent_control = """      {/* Persistent ambient sound control — independent of cue visibility and theme. */}
       <button
         type="button"
@@ -115,7 +115,7 @@ persistent_control = """      {/* Persistent ambient sound control — independe
 if persistent_control not in app_source:
     if persistent_marker not in app_source:
         raise SystemExit("Theme switcher insertion point missing")
-    app_source = app_source.replace(persistent_marker, persistent_control + persistent_marker, 1)
+    app_source = app_source.replace(persistent_marker, persistent_marker + "\\n\\n" + persistent_control, 1)
 app.write_text(app_source, encoding="utf-8")
 
 import re
