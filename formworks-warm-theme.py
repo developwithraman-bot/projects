@@ -22,6 +22,13 @@ for source_path in (root / "src").rglob("*"):
     if seen >= 90:
         break
 print(f"[control-source] inspected {seen} candidate source lines")
+app_inspect = root / "src/App.tsx"
+if app_inspect.exists():
+    app_lines = app_inspect.read_text(encoding="utf-8").splitlines()
+    print("[control-source] BEGIN APP BOTTOM-CONTROLS")
+    for line_no in range(max(0, len(app_lines) - 320), len(app_lines)):
+        print(f"[app-bottom] {line_no + 1}: {app_lines[line_no]}")
+    print("[control-source] END APP BOTTOM-CONTROLS")
 
 def replace(path, old, new, label):
     p = root / path
