@@ -101,14 +101,13 @@ persistent_control = """      {/* Persistent ambient sound control — independe
         type="button"
         onClick={handleToggleSound}
         aria-pressed={soundOn}
-        aria-label="Toggle ambient sound"
-        className="fixed z-30 left-[max(12px,3vw)] bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] min-h-[44px] sm:min-h-[34px] inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#d83b2d]/25 dark:border-[#ff914c]/30 bg-[#faf8f4]/94 dark:bg-[#0c0c0c]/94 backdrop-blur-md text-[#141413] dark:text-[#f3f1ec] font-mono-index text-[0.68rem] uppercase tracking-[0.1em] hover:border-[#ef5935] dark:hover:border-[#ffad42] transition-colors cursor-pointer"
+        aria-label={soundOn ? "Turn ambient sound off" : "Turn ambient sound on"} title={soundOn ? "Sound on" : "Sound off"}
+        className="fixed z-40 right-[max(10px,2vw)] bottom-[calc(0.9rem+env(safe-area-inset-bottom,0px))] w-10 h-10 sm:w-9 sm:h-9 inline-flex items-center justify-center text-[#d83b2d] dark:text-[#ffad42] hover:text-[#ff6848] dark:hover:text-[#ffd166] transition-colors cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-current"
       >
-        <svg viewBox="0 0 20 20" aria-hidden="true" className="w-3.5 h-3.5 fill-none stroke-current stroke-[1.5]" strokeLinecap="round" strokeLinejoin="round">
+        <svg viewBox="0 0 20 20" aria-hidden="true" className="w-5 h-5 fill-none stroke-current stroke-[1.5]" strokeLinecap="round" strokeLinejoin="round">
           <path d="M3 8v4h3l4 3V5L6 8H3Z" />
           <path d="M13 7a4 4 0 0 0 0 6M15 4a8 8 0 0 0 0 12" stroke={soundOn ? (theme === 'dark' ? '#ffad42' : '#d83b2d') : 'currentColor'} opacity={soundOn ? 1 : 0.38} />
         </svg>
-        <span className={soundOn ? 'text-[#d83b2d] dark:text-[#ffad42]' : ''}>{soundOn ? 'Sound on' : 'Sound off'}</span>
       </button>
 
 """
