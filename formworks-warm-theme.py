@@ -115,7 +115,7 @@ persistent_control = """      {/* Persistent ambient sound control — independe
 if persistent_control not in app_source:
     if persistent_marker not in app_source:
         raise SystemExit("Theme switcher insertion point missing")
-    app_source = app_source.replace(persistent_marker, persistent_marker + "\\n\\n" + persistent_control, 1)
+    app_source = app_source.replace(persistent_marker, persistent_marker + "\n\n" + persistent_control, 1)
 app.write_text(app_source, encoding="utf-8")
 
 import re
