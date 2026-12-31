@@ -102,7 +102,7 @@ persistent_control = """      {/* Persistent ambient sound control — independe
         onClick={handleToggleSound}
         aria-pressed={soundOn}
         aria-label={soundOn ? "Turn ambient sound off" : "Turn ambient sound on"} title={soundOn ? "Sound on" : "Sound off"}
-        className="fixed z-40 right-[max(10px,2vw)] bottom-[calc(0.9rem+env(safe-area-inset-bottom,0px))] w-10 h-10 sm:w-9 sm:h-9 inline-flex items-center justify-center text-[#d83b2d] dark:text-[#ffad42] hover:text-[#ff6848] dark:hover:text-[#ffd166] transition-colors cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-current"
+        className="fixed z-40 right-[calc(max(12px,3vw)+42px)] bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] w-[34px] h-[34px] inline-flex items-center justify-center text-[#d83b2d] dark:text-[#ffad42] hover:text-[#ff6848] dark:hover:text-[#ffd166] transition-colors cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-current"
       >
         <svg viewBox="0 0 20 20" aria-hidden="true" className="w-5 h-5 fill-none stroke-current stroke-[1.5]" strokeLinecap="round" strokeLinejoin="round">
           <path d="M3 8v4h3l4 3V5L6 8H3Z" />
