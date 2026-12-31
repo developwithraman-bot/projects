@@ -95,6 +95,20 @@ app_source = app.read_text(encoding="utf-8")
 app_source, removed = re.subn(r'        <button\s+type="button"\s+onClick={handleToggleSound}.*?        </button>\n', "", app_source, count=1, flags=re.S)
 if removed:
     print("removed cue-bound sound toggle")
+# Keep the theme switch immediately left of the sound control; sound is the rightmost item.
+theme_pattern = re.compile(r'<button\\b(?:(?!</button>).)*?</button>', re.S | re.I)
+theme_matches = list(theme_pattern.finditer(app_source))
+theme_updated = False
+for match in reversed(theme_matches):
+    block = match.group(0)
+    if re.search(r'(aria-label|title)=["\'][^"\']*(theme|dark|light)', block, re.I):
+        revised = re.sub(r'right-\\[[^\\]]+\\]', 'right-[calc(max(12px,3vw)+44px)]', block, count=1)
+        if revised != block:
+            app_source = app_source[:match.start()] + revised + app_source[match.end():]
+            theme_updated = True
+        break
+if not theme_updated and not any(re.search(r'(aria-label|title)=["\'][^"\']*(theme|dark|light)', m.group(0), re.I) for m in theme_matches):
+    raise SystemExit("Could not identify the dark-mode toggle to position it left of sound")
 persistent_marker = '      <div ref={canvasMountRef} aria-hidden="true" />'
 persistent_control = """      {/* Persistent ambient sound control — independent of cue visibility and theme. */}
       <button
@@ -102,7 +116,7 @@ persistent_control = """      {/* Persistent ambient sound control — independe
         onClick={handleToggleSound}
         aria-pressed={soundOn}
         aria-label={soundOn ? "Turn ambient sound off" : "Turn ambient sound on"} title={soundOn ? "Sound on" : "Sound off"}
-        className="fixed z-40 right-[calc(max(12px,3vw)+44px)] bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] w-9 h-9 inline-flex items-center justify-center text-[#d83b2d] dark:text-[#ffad42] hover:text-[#ff6848] dark:hover:text-[#ffd166] transition-colors cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-current"
+        className="fixed z-40 right-[max(12px,3vw)] bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] w-9 h-9 inline-flex items-center justify-center text-[#d83b2d] dark:text-[#ffad42] hover:text-[#ff6848] dark:hover:text-[#ffd166] transition-colors cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-current"
       >
         <svg viewBox="0 0 24 24" aria-hidden="true" className="w-[18px] h-[18px] fill-none stroke-current stroke-[1.55]" strokeLinecap="round" strokeLinejoin="round">
           <path d="M11 5 6 9H3v6h3l5 4V5Z" />
