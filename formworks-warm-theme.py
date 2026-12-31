@@ -80,6 +80,8 @@ motion.write_text(s, encoding="utf-8")
 replace("src/lib/portalTransition.ts", "dark: ['#9a78d6', '#b99cf0', '#e2a8e4', '#a9b4f2', '#d9d3c7'],\n  light: ['#563a86', '#7e57b8', '#a8569c', '#5f62b8', '#7a746a'],", "dark: ['#a92827', '#ff5548', '#ff783e', '#ffad42', '#ffd166'],\n  light: ['#8f211d', '#d83b2d', '#f06432', '#ff9a3c', '#ffc857'],", "portal transition palette")
 replace("src/lib/portalTransition.ts", "// Subtle washed live rainbow gradient drifting along the hexagonal aperture lines", "// Warm red-to-amber live accent drifting along the hexagonal aperture lines", "portal transition description")
 replace("src/lib/monolithEngine.ts", "// Washed high-tint live rainbow spectral halo pairs blended over neutral ivory", "// Warm red, ember, orange and golden-yellow volumetric halo pairs", "volumetric halo description")
+replace("src/lib/soundEngine.ts", "  toggle: () => boolean;\n", "  start: () => Promise<boolean>;\n  toggle: () => boolean;\n", "sound engine explicit start API")
+replace("src/lib/soundEngine.ts", """  return {\n    toggle: () => {""", """  return {\n    start: async () => {\n      active = true;\n      if (!ctx) init();\n      if (!ctx || !master) {\n        active = false;\n        return false;\n      }\n      const audioContext = ctx;\n      const output = master;\n      try {\n        if (audioContext.state !== 'running') await audioContext.resume();\n        if (audioContext.state !== 'running') throw new Error('AudioContext did not resume');\n        if (active) {\n          output.gain.cancelScheduledValues(audioContext.currentTime);\n          output.gain.setTargetAtTime(0.52, audioContext.currentTime, 0.32);\n        }\n        return active;\n      } catch {\n        active = false;\n        output.gain.cancelScheduledValues(audioContext.currentTime);\n        output.gain.setTargetAtTime(0, audioContext.currentTime, 0.08);\n        return false;\n      }\n    },\n    toggle: () => {""", "idempotent browser-gesture audio start")
 replace("src/lib/monolithEngine.ts", """    [0xb99cf0, 0xe2a8e4],
     [0xa9b4f2, 0x9a78d6],
     [0xe2a8e4, 0xa9b4f2],
@@ -90,35 +92,87 @@ replace("src/lib/monolithEngine.ts", """    [0xb99cf0, 0xe2a8e4],
     [0xd83b2d, 0xff8a36],
     [0xff9a3c, 0xffd166],""", "3D halo palette")
 
-# Inspect soundscape wiring and logo-reveal entry points in the extracted canonical app.
-for source_path in sorted((root / "src").rglob("*")):
-    if source_path.is_file() and source_path.suffix.lower() in {".ts", ".tsx", ".js", ".jsx"}:
-        try:
-            data = source_path.read_text(encoding="utf-8")
-        except (UnicodeDecodeError, OSError):
-            continue
-        if re.search(r"soundscape|soundRef|handleToggleSound|setHeld|setInPortal|logoReveal|logo.*reveal|reveal.*logo|onLogo", data, re.I):
-            print(f"[audio-source] FILE {source_path.relative_to(root)}")
-            for n, line in enumerate(data.splitlines(), 1):
-                if re.search(r"sound|audio|logo|reveal|setHeld|setInPortal|pointerdown|keydown|click|isOn|toggle", line, re.I):
-                    print(f"[audio-source] {source_path.relative_to(root)}:{n}: {line[:480]}")
-# Focused audio startup / logo transition inspection.
-for rel, start, end in [
-    ("src/lib/soundEngine.ts", 1, 440),
-    ("src/App.tsx", 360, 425),
-    ("src/App.tsx", 640, 730),
-    ("src/lib/monolithEngine.ts", 2985, 3055),
-]:
-    p = root / rel
-    if p.exists():
-        rows = p.read_text(encoding="utf-8").splitlines()
-        print(f"[audio-detail] BEGIN {rel}:{start}-{min(end, len(rows))}")
-        for i in range(start - 1, min(end, len(rows))):
-            print(f"[audio-detail] {rel}:{i+1}: {rows[i]}")
-        print(f"[audio-detail] END {rel}")
-
 app = root / "src/App.tsx"
 app_source = app.read_text(encoding="utf-8")
+
+# AudioContext autoplay policy: keep the default switch armed, then actually start
+# the existing sound engine on the first trusted user gesture.
+if "const soundBootstrappedRef" not in app_source:
+    ref_anchor = "const soundRef = useRef<SoundEngine | null>(null);"
+    if ref_anchor not in app_source:
+        raise SystemExit("Sound engine ref was not found in App.tsx")
+    app_source = app_source.replace(
+        ref_anchor,
+        ref_anchor + "\n  const soundBootstrappedRef = useRef(false);\n  const logoRevealSoundPlayedRef = useRef(false);",
+        1,
+    )
+
+handle_anchor = """  const handleToggleSound = useCallback(() => {
+    if (!soundRef.current) return;
+    const next = soundRef.current.toggle();"""
+handle_new = """  const handleToggleSound = useCallback(() => {
+    if (!soundRef.current) return;
+    soundBootstrappedRef.current = true;
+    const next = soundRef.current.toggle();"""
+if handle_anchor in app_source:
+    app_source = app_source.replace(handle_anchor, handle_new, 1)
+elif handle_new not in app_source:
+    raise SystemExit("Could not patch the sound toggle handler")
+
+init_anchor = """    const sound = createSoundEngine();
+    soundRef.current = sound;
+
+    const onPointerOverUi"""
+init_new = """    const sound = createSoundEngine();
+    soundRef.current = sound;
+
+    const onFirstAudioGesture = (event: Event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      // The sound button handles its own first activation; do not start and
+      // immediately toggle it back off during the same pointer sequence.
+      if (target?.closest('[data-sound-toggle]')) return;
+      if (soundBootstrappedRef.current) return;
+      soundBootstrappedRef.current = true;
+      void sound.start().then((started) => {
+        setSoundOn(started && sound.isOn());
+      });
+    };
+    window.addEventListener('pointerdown', onFirstAudioGesture, { passive: true });
+    window.addEventListener('touchstart', onFirstAudioGesture, { passive: true });
+    window.addEventListener('keydown', onFirstAudioGesture);
+    window.addEventListener('wheel', onFirstAudioGesture, { passive: true });
+
+    const onPointerOverUi"""
+if init_anchor in app_source:
+    app_source = app_source.replace(init_anchor, init_new, 1)
+elif "const onFirstAudioGesture" not in app_source:
+    raise SystemExit("Sound engine initialization point not found")
+
+cleanup_anchor = "      sound.dispose();"
+cleanup_new = """      window.removeEventListener('pointerdown', onFirstAudioGesture);
+      window.removeEventListener('touchstart', onFirstAudioGesture);
+      window.removeEventListener('keydown', onFirstAudioGesture);
+      window.removeEventListener('wheel', onFirstAudioGesture);
+      sound.dispose();"""
+if cleanup_anchor in app_source:
+    app_source = app_source.replace(cleanup_anchor, cleanup_new, 1)
+elif "window.removeEventListener('pointerdown', onFirstAudioGesture);" not in app_source:
+    raise SystemExit("Sound engine cleanup point not found")
+
+reveal_anchor = "            sound.setInPortal(info.inPortal);"
+reveal_new = """            sound.setInPortal(info.inPortal);
+            if (info.introProgress < 0.08) {
+              logoRevealSoundPlayedRef.current = false;
+            } else if (info.introProgress > 0.72 && !logoRevealSoundPlayedRef.current && sound.isOn()) {
+              logoRevealSoundPlayedRef.current = true;
+              // Reuse the existing layered iris swoosh / sub impact timed to the logo zoom.
+              sound.portalWarp('hub');
+            }"""
+if reveal_anchor in app_source:
+    app_source = app_source.replace(reveal_anchor, reveal_new, 1)
+elif "logoRevealSoundPlayedRef.current = true;" not in app_source:
+    raise SystemExit("Logo reveal progress callback not found")
+
 
 def get_button(source, handler, scope_start=0):
     handler_marker = f"onClick={{{handler}}}"
@@ -139,6 +193,8 @@ dynamic_start = app_source.find(dynamic_marker)
 if dynamic_start < 0:
     raise SystemExit("Could not find the existing bottom-right status/toggles group")
 sound_start, sound_end, sound_button = get_button(app_source, "handleToggleSound", dynamic_start)
+if 'data-sound-toggle' not in sound_button:
+    sound_button = sound_button.replace('type="button"', 'type="button" data-sound-toggle="true"', 1)
 theme_start, theme_end, theme_button = get_button(app_source, "toggleTheme", sound_end)
 if sound_start > theme_start:
     raise SystemExit("Unexpected bottom control order; refusing an unsafe reorder")
