@@ -133,3 +133,39 @@ if updated != index_source:
     print("applied: minimal F favicon")
 else:
     print("already applied: minimal F favicon")
+
+
+css_path = root / "src/index.css"
+css_source = css_path.read_text(encoding="utf-8")
+begin = css_source.find("/* Iconic 5-stop washed halo rainbow")
+end = css_source.find("@media (prefers-reduced-motion: reduce)", begin)
+if begin < 0 or end < 0:
+    raise SystemExit("Could not locate the live accent CSS block")
+warm_css = """/* Persistent warm live accent: red, ember, orange and gold remain visible together. */
+@keyframes prismLiveFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+.prism-name {
+  background-image: linear-gradient(105deg, #8f211d 0%, #d83b2d 23%, #ef5935 48%, #f58a3d 72%, #f3c36b 100%);
+  background-size: 180% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: prismLiveFlow 11s ease-in-out infinite alternate;
+}
+.dark .prism-name {
+  background-image: linear-gradient(105deg, #a92827 0%, #e84435 23%, #ff6848 48%, #ff914c 72%, #f5ca79 100%);
+}
+.prism-hairline {
+  background-image: linear-gradient(90deg, rgba(159,36,31,.2), rgba(216,59,45,.62), rgba(239,89,53,.72), rgba(245,138,61,.66), rgba(243,195,107,.4));
+  background-size: 180% 100%;
+  animation: prismLiveFlow 13s ease-in-out infinite alternate;
+}
+.dark .prism-hairline {
+  background-image: linear-gradient(90deg, rgba(169,40,39,.72), rgba(232,68,53,.82), rgba(255,104,72,.9), rgba(255,145,76,.84), rgba(245,202,121,.7));
+}
+"""
+css_source = css_source[:begin] + warm_css + css_source[end:]
+css_path.write_text(css_source, encoding="utf-8")
+print("applied: warm live gradients in both themes")
