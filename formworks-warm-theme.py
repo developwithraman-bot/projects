@@ -67,81 +67,27 @@ new_wash = """/* Persistent founder-spectrum accent: deep red, vermilion, ember,
   :root { animation: none; }
 }
 
-/* Futuristic mesh button surface with a continuously travelling amber outline.
-   Its five stops exactly match the founders' animated prism-name treatment. */
-@property --fw-button-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-@keyframes fwButtonAmberOrbit {
-  to { --fw-button-angle: 360deg; }
-}
-@keyframes fwButtonMeshDrift {
-  0% { background-position: 0% 35%, 100% 65%, 0% 50%, 0 0, 0 0; }
-  100% { background-position: 100% 65%, 0% 35%, 100% 50%, 18px 0, 0 18px; }
-}
+/* ---------- Buttons: red pours up from the base ---------- */
 .fw-btn {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border-color: transparent !important;
-  background-image:
-    radial-gradient(ellipse at 16% 12%, rgba(255, 224, 138, 0.18), transparent 44%),
-    radial-gradient(ellipse at 86% 88%, rgba(240, 78, 53, 0.17), transparent 43%),
-    linear-gradient(115deg, transparent 20%, rgba(255, 159, 46, 0.14) 48%, transparent 76%),
-    repeating-linear-gradient(90deg, rgba(255, 224, 138, 0.075) 0 1px, transparent 1px 9px),
-    repeating-linear-gradient(0deg, rgba(255, 159, 46, 0.04) 0 1px, transparent 1px 9px) !important;
-  background-size: 180% 180%, 180% 180%, 220% 100%, 100% 100%, 100% 100% !important;
+  background-image: linear-gradient(var(--brand), var(--brand));
   background-repeat: no-repeat;
-  animation: fwButtonMeshDrift 12s ease-in-out infinite alternate;
+  background-position: bottom;
+  background-size: 100% 0%;
   transition:
-    color 0.25s ease,
+    background-size 0.45s var(--ease-pour),
+    color 0.25s ease 0.08s,
     border-color 0.25s ease,
-    box-shadow 0.35s ease,
-    scale 0.2s var(--ease-set);
-}
-.fw-btn::after {
-  content: "";
-  position: absolute;
-  inset: -1.5px;
-  padding: 1.5px;
-  border-radius: inherit;
-  background: conic-gradient(
-    from var(--fw-button-angle),
-    var(--prism-1) 0deg,
-    var(--prism-2) 82deg,
-    var(--prism-3) 158deg,
-    var(--prism-4) 242deg,
-    var(--prism-5) 300deg,
-    var(--prism-4) 326deg,
-    var(--prism-2) 348deg,
-    var(--prism-1) 360deg
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0.76;
-  animation: fwButtonAmberOrbit 8s linear infinite;
-  pointer-events: none;
+    box-shadow 0.3s ease,
+    scale 0.2s var(--ease-set) !important;
 }
 .fw-btn:hover,
 .fw-btn:focus-visible {
-  background-size: 220% 220%, 220% 220%, 260% 100%, 100% 100%, 100% 100% !important;
+  background-size: 100% 101%;
   color: var(--on-brand) !important;
-  border-color: transparent !important;
-  box-shadow:
-    0 0 0 1px rgba(255, 178, 63, 0.26),
-    0 0 18px rgba(255, 159, 46, 0.14),
-    0 14px 34px rgba(17, 17, 16, 0.2);
+  border-color: var(--brand) !important;
 }
-.fw-btn:hover::after,
-.fw-btn:focus-visible::after {
-  opacity: 1;
-  animation-duration: 3.2s;
-  filter: drop-shadow(0 0 3px rgba(255, 178, 63, 0.58));
-}
-.fw-btn:active { scale: 0.975; }
-@media (prefers-reduced-motion: reduce) {
-  .fw-btn { animation: none !important; }
-  .fw-btn::after { animation: none !important; }
-}
+.plan-card .plan-cta.fw-btn:hover { background-color: var(--brand); }
+.fw-btn:active { scale: 0.97; }
 """
 if start in s:
     s = s[:s.index(start)] + new_wash
