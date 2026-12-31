@@ -102,6 +102,21 @@ for source_path in sorted((root / "src").rglob("*")):
             for n, line in enumerate(data.splitlines(), 1):
                 if re.search(r"sound|audio|logo|reveal|setHeld|setInPortal|pointerdown|keydown|click|isOn|toggle", line, re.I):
                     print(f"[audio-source] {source_path.relative_to(root)}:{n}: {line[:480]}")
+# Focused audio startup / logo transition inspection.
+for rel, start, end in [
+    ("src/lib/soundEngine.ts", 1, 440),
+    ("src/App.tsx", 360, 425),
+    ("src/App.tsx", 640, 730),
+    ("src/lib/monolithEngine.ts", 2985, 3055),
+]:
+    p = root / rel
+    if p.exists():
+        rows = p.read_text(encoding="utf-8").splitlines()
+        print(f"[audio-detail] BEGIN {rel}:{start}-{min(end, len(rows))}")
+        for i in range(start - 1, min(end, len(rows))):
+            print(f"[audio-detail] {rel}:{i+1}: {rows[i]}")
+        print(f"[audio-detail] END {rel}")
+
 app = root / "src/App.tsx"
 app_source = app.read_text(encoding="utf-8")
 
