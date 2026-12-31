@@ -6,6 +6,7 @@ on:
     paths:
       - "formworks-redesign.zip"
       - "formworks-worker.js"
+      - "formworks-warm-theme.py"
       - ".github/workflows/formworks-redesign-deploy.yml"
   workflow_dispatch:
 
@@ -42,6 +43,9 @@ jobs:
               z.extractall("formworks-build")
               print(f"Verified {len(names)} entries; extracted the exact GitHub archive unchanged.")
           PY
+
+      - name: Apply the approved warm red-orange-yellow visual theme
+        run: python3 formworks-warm-theme.py formworks-build
 
       - name: Install locked dependencies and build the original project
         working-directory: formworks-build
