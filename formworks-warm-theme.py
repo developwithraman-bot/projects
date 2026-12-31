@@ -4,32 +4,6 @@ import re
 
 root = Path(sys.argv[1])
 
-# Temporary source inspection: report the real bottom control markup before placement.
-seen = 0
-for source_path in (root / "src").rglob("*"):
-    if source_path.suffix.lower() not in {".tsx", ".ts", ".jsx", ".js", ".css"}:
-        continue
-    try:
-        source_lines = source_path.read_text(encoding="utf-8").splitlines()
-    except (UnicodeDecodeError, OSError):
-        continue
-    for line_no, source_line in enumerate(source_lines, 1):
-        if re.search(r"theme|dark|light|moon|sun|toggle|bottom-|right-|fixed", source_line, re.I):
-            print(f"[control-source] {source_path.relative_to(root)}:{line_no}: {source_line[:420]}")
-            seen += 1
-            if seen >= 90:
-                break
-    if seen >= 90:
-        break
-print(f"[control-source] inspected {seen} candidate source lines")
-app_inspect = root / "src/App.tsx"
-if app_inspect.exists():
-    app_lines = app_inspect.read_text(encoding="utf-8").splitlines()
-    print("[control-source] BEGIN APP BOTTOM-CONTROLS")
-    for line_no in range(max(0, len(app_lines) - 320), len(app_lines)):
-        print(f"[app-bottom] {line_no + 1}: {app_lines[line_no]}")
-    print("[control-source] END APP BOTTOM-CONTROLS")
-
 def replace(path, old, new, label):
     p = root / path
     source = p.read_text(encoding="utf-8")
@@ -118,43 +92,66 @@ replace("src/lib/monolithEngine.ts", """    [0xb99cf0, 0xe2a8e4],
 
 app = root / "src/App.tsx"
 app_source = app.read_text(encoding="utf-8")
-app_source, removed = re.subn(r'        <button\s+type="button"\s+onClick={handleToggleSound}.*?        </button>\n', "", app_source, count=1, flags=re.S)
-if removed:
-    print("removed cue-bound sound toggle")
-# Keep the theme switch immediately left of the sound control; sound is the rightmost item.
-theme_pattern = re.compile(r'<button\\b(?:(?!</button>).)*?</button>', re.S | re.I)
-theme_matches = list(theme_pattern.finditer(app_source))
-theme_updated = False
-for match in reversed(theme_matches):
-    block = match.group(0)
-    if re.search(r'(aria-label|title)=["\'][^"\']*(theme|dark|light)', block, re.I):
-        revised = re.sub(r'right-\\[[^\\]]+\\]', 'right-[calc(max(12px,3vw)+44px)]', block, count=1)
-        if revised != block:
-            app_source = app_source[:match.start()] + revised + app_source[match.end():]
-            theme_updated = True
-        break
-if not theme_updated:
-    print("theme control selector not exposed; keep its original position and place sound at the far-right edge")
-persistent_marker = '      <div ref={canvasMountRef} aria-hidden="true" />'
-persistent_control = """      {/* Persistent ambient sound control — independent of cue visibility and theme. */}
-      <button
-        type="button"
-        onClick={handleToggleSound}
-        aria-pressed={soundOn}
-        aria-label={soundOn ? "Turn ambient sound off" : "Turn ambient sound on"} title={soundOn ? "Sound on" : "Sound off"}
-        className="fixed z-40 right-[max(12px,3vw)] bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] w-9 h-9 inline-flex items-center justify-center text-[#d83b2d] dark:text-[#ffad42] hover:text-[#ff6848] dark:hover:text-[#ffd166] transition-colors cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-current"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true" className="w-[18px] h-[18px] fill-none stroke-current stroke-[1.55]" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M11 5 6 9H3v6h3l5 4V5Z" />
-          <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" opacity={soundOn ? 1 : 0.32} />
-        </svg>
-      </button>
 
-"""
-if persistent_control not in app_source:
-    if persistent_marker not in app_source:
-        raise SystemExit("Theme switcher insertion point missing")
-    app_source = app_source.replace(persistent_marker, persistent_marker + "\n\n" + persistent_control, 1)
+def get_button(source, handler, scope_start=0):
+    handler_marker = f"onClick={{{handler}}}"
+    handler_pos = source.find(handler_marker, scope_start)
+    if handler_pos < 0:
+        raise SystemExit(f"Could not find {handler} button in the expected control group")
+    button_start = source.rfind("<button", scope_start, handler_pos)
+    button_end = source.find("</button>", handler_pos)
+    if button_start < 0 or button_end < 0:
+        raise SystemExit(f"Could not isolate the {handler} button")
+    button_end += len("</button>")
+    return button_start, button_end, source[button_start:button_end]
+
+# 1) In the cue/status rail, keep both controls in its existing flex group.
+# The theme switch must come first so the sound toggle sits immediately to its right.
+dynamic_marker = "{/* Dynamic unboxed bottom-right status & toggles"
+dynamic_start = app_source.find(dynamic_marker)
+if dynamic_start < 0:
+    raise SystemExit("Could not find the existing bottom-right status/toggles group")
+sound_start, sound_end, sound_button = get_button(app_source, "handleToggleSound", dynamic_start)
+theme_start, theme_end, theme_button = get_button(app_source, "toggleTheme", sound_end)
+if sound_start > theme_start:
+    raise SystemExit("Unexpected bottom control order; refusing an unsafe reorder")
+app_source = app_source[:sound_start] + theme_button + "\n        " + sound_button + app_source[theme_end:]
+print("paired cue/status controls: theme toggle immediately left of sound toggle")
+
+# 2) When the cue/status rail is hidden, render the same two controls in one shared
+# fixed flex wrapper. This replaces the old standalone theme button and avoids
+# overlapping independently-positioned fixed elements.
+secondary_marker = "{/* Discreet unboxed bottom-right theme switcher once scrolled into Plans */}"
+route_marker = "{/* Route-scoped scroll tracks matching reference proportions */}"
+secondary_start = app_source.find(secondary_marker)
+secondary_end = app_source.find(route_marker, secondary_start)
+if secondary_start < 0 or secondary_end < 0:
+    raise SystemExit("Could not find the alternate bottom-right theme switcher block")
+secondary_block = app_source[secondary_start:secondary_end]
+_, _, alternate_theme_button = get_button(secondary_block, "toggleTheme")
+alternate_theme_button = re.sub(
+    r'focus-reveal fixed z-30 right-\[[^"]+\] bottom-\[[^"]+\] ',
+    '',
+    alternate_theme_button,
+    count=1
+)
+# Reuse the exact sound button markup from the primary control group.
+sound_button_inline = re.sub(
+    r'\s+',
+    ' ',
+    sound_button
+).strip()
+alternate_controls = f"""
+      {{/* Paired bottom-right sound and theme controls when the cue rail is hidden */}}
+      {{!showCue && showHeader && (
+        <div className="focus-reveal fixed z-30 right-[max(14px,3vw)] bottom-[calc(0.95rem+env(safe-area-inset-bottom,0px))] flex items-center gap-3.5 whitespace-nowrap font-mono-index text-[0.68rem] uppercase tracking-[0.09em]">
+          {alternate_theme_button}
+          {sound_button_inline}
+        </div>
+      )}}
+
+      """
+app_source = app_source[:secondary_start] + alternate_controls + app_source[secondary_end:]
 app.write_text(app_source, encoding="utf-8")
 
 import re
