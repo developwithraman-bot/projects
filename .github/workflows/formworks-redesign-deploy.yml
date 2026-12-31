@@ -1,0 +1,99 @@
+name: Deploy Formworks from GitHub redesign ZIP
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "formworks-redesign.zip"
+      - "formworks-worker.js"
+      - ".github/workflows/formworks-redesign-deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: formworks-worker
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Verify and extract the exact GitHub archive
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          archive = Path("formworks-redesign.zip")
+          assert archive.is_file() and archive.stat().st_size > 0, "GitHub source archive is missing"
+          with ZipFile(archive) as z:
+              bad = z.testzip()
+              assert bad is None, f"ZIP CRC check failed: {bad}"
+              names = set(z.namelist())
+              required = ["package.json", "bun.lock", "index.html", "src/App.tsx", "src/main.tsx", "wrangler.jsonc"]
+              missing = [name for name in required if name not in names]
+              assert not missing, f"ZIP missing required files: {missing}"
+              z.extractall("formworks-build")
+              print(f"Verified {len(names)} entries; extracted the exact GitHub archive unchanged.")
+          PY
+
+      - name: Install locked dependencies and build the original project
+        working-directory: formworks-build
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+          test -s dist/index.html
+          test -d dist/assets
+          bun run lint
+
+      - name: Preserve the existing enquiry API and D1 binding
+        run: |
+          cp formworks-worker.js formworks-build/worker.js
+          cat > formworks-build/wrangler.jsonc <<'JSON'
+          {
+            "$schema": "node_modules/wrangler/config-schema.json",
+            "name": "formworks",
+            "main": "./worker.js",
+            "compatibility_date": "2026-01-01",
+            "assets": {
+              "directory": "./dist",
+              "binding": "ASSETS",
+              "not_found_handling": "single-page-application"
+            },
+            "d1_databases": [
+              {
+                "binding": "DB",
+                "database_name": "formworks-enquiries",
+                "database_id": "1241f694-9013-4f27-9440-9626a0068a48"
+              }
+            ]
+          }
+          JSON
+          node --input-type=module --check < formworks-build/worker.js
+
+      - name: Deploy the exact ZIP build to the existing Worker
+        working-directory: formworks-build
+        run: npx --yes wrangler@latest deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.DEVELOPWITHRAMAN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Verify live deployment
+        run: |
+          set -e
+          for attempt in $(seq 1 12); do
+            code=$(curl -sS -o /tmp/formworks-live.html -w "%{http_code}" https://formworks.ramans.workers.dev/)
+            if [ "$code" = "200" ] && grep -qi '<html' /tmp/formworks-live.html; then
+              echo "Live site returned HTTP 200 and HTML."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Live verification failed; last HTTP status: $code"
+          exit 1
