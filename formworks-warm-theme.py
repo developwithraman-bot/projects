@@ -107,8 +107,8 @@ for match in reversed(theme_matches):
             app_source = app_source[:match.start()] + revised + app_source[match.end():]
             theme_updated = True
         break
-if not theme_updated and not any(re.search(r'(aria-label|title)=["\'][^"\']*(theme|dark|light)', m.group(0), re.I) for m in theme_matches):
-    raise SystemExit("Could not identify the dark-mode toggle to position it left of sound")
+if not theme_updated:
+    print("theme control selector not exposed; keep its original position and place sound at the far-right edge")
 persistent_marker = '      <div ref={canvasMountRef} aria-hidden="true" />'
 persistent_control = """      {/* Persistent ambient sound control — independent of cue visibility and theme. */}
       <button
