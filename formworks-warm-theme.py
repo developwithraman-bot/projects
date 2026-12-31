@@ -4,30 +4,6 @@ import re
 
 root = Path(sys.argv[1])
 
-# Inspect original button treatment before adding the upgraded mesh/amber motion.
-for rel in ("src/index.css", "src/motion.css", "src/App.tsx"):
-    p = root / rel
-    if not p.exists():
-        continue
-    rows = p.read_text(encoding="utf-8").splitlines()
-    print(f"[button-inspect] BEGIN {rel}")
-    for n, line in enumerate(rows, 1):
-        if re.search(r"fw-btn|button|keyframes|prism-name|amber|mesh|outline", line, re.I):
-            print(f"[button-inspect] {rel}:{n}: {line[:520]}")
-    print(f"[button-inspect] END {rel}")
-
-for rel, ranges in {
-    "src/motion.css": [(1, 125), (235, 255)],
-    "src/index.css": [(1, 110)],
-}.items():
-    p = root / rel
-    rows = p.read_text(encoding="utf-8").splitlines()
-    for start, end in ranges:
-        print(f"[button-css] BEGIN {rel}:{start}-{min(end, len(rows))}")
-        for i in range(start - 1, min(end, len(rows))):
-            print(f"[button-css] {rel}:{i+1}: {rows[i]}")
-        print(f"[button-css] END {rel}:{start}-{end}")
-
 def replace(path, old, new, label):
     p = root / path
     source = p.read_text(encoding="utf-8")
@@ -43,57 +19,128 @@ replace("src/index.css", """--prism-1: #563a86;
   --prism-2: #7e57b8;
   --prism-3: #a8569c;
   --prism-4: #5f62b8;
-  --prism-5: #7a746a;""", """--prism-1: #8f211d;
-  --prism-2: #d83b2d;
-  --prism-3: #f06432;
-  --prism-4: #ff9a3c;
-  --prism-5: #ffc857;""", "light prism palette")
+  --prism-5: #7a746a;""", """--prism-1: #7f2025;
+  --prism-2: #c82f32;
+  --prism-3: #f04e35;
+  --prism-4: #ff9f2e;
+  --prism-5: #ffe08a;""", "light prism palette")
 replace("src/index.css", """--prism-1: #9a78d6;
   --prism-2: #b99cf0;
   --prism-3: #e2a8e4;
   --prism-4: #a9b4f2;
-  --prism-5: #d9d3c7;""", """--prism-1: #a92827;
-  --prism-2: #ff5548;
-  --prism-3: #ff783e;
-  --prism-4: #ffad42;
-  --prism-5: #ffd166;""", "dark prism palette")
+  --prism-5: #d9d3c7;""", """--prism-1: #8c202b;
+  --prism-2: #e93d37;
+  --prism-3: #ff6540;
+  --prism-4: #ffb23f;
+  --prism-5: #ffe8a4;""", "dark prism palette")
 replace("src/index.css", "/* Iconic 5-stop washed halo rainbow — live seamless shimmer anchored strictly to key lockups */", "/* Warm red-to-amber live accent, anchored to key lockups. */", "prism description")
-replace("src/motion.css", "--brand: #7e57b8;\n  --brand-deep: #563a86;", "--brand: #d83b2d;\n  --brand-deep: #8f211d;", "light brand")
-replace("src/motion.css", "--brand: #b99cf0;\n  --brand-deep: #9a78d6;", "--brand: #ff5548;\n  --brand-deep: #a92827;", "dark brand")
+replace("src/motion.css", "--brand: #7e57b8;\n  --brand-deep: #563a86;", "--brand: #c82f32;\n  --brand-deep: #7f2025;", "light brand")
+replace("src/motion.css", "--brand: #b99cf0;\n  --brand-deep: #9a78d6;", "--brand: #e93d37;\n  --brand-deep: #8c202b;", "dark brand")
 motion = root / "src/motion.css"
 s = motion.read_text(encoding="utf-8")
 motion = root / "src/motion.css"
 s = motion.read_text(encoding="utf-8")
 start = "/* Washed live accent: one slow drift through the spectrum."
-new_wash = """/* Persistent washed ember spectrum: every warm tone is present together. */
+new_wash = """/* Persistent founder-spectrum accent: deep red, vermilion, ember, amber and gold. */
 @property --warm-drift { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
 :root {
-  --brand: #e94b32;
-  --brand-deep: #9f241f;
-  --prism-1: #9f241f;
-  --prism-2: #d83b2d;
-  --prism-3: #ef5935;
-  --prism-4: #f58a3d;
-  --prism-5: #f3c36b;
-  --warm-ember-wash: linear-gradient(118deg, #9f241f 0%, #d83b2d 22%, #ef5935 48%, #f58a3d 72%, #f3c36b 100%);
-  animation: fwEmberDrift 18s ease-in-out infinite alternate;
+  --brand: #c82f32;
+  --brand-deep: #7f2025;
+  --prism-1: #7f2025;
+  --prism-2: #c82f32;
+  --prism-3: #f04e35;
+  --prism-4: #ff9f2e;
+  --prism-5: #ffe08a;
+  --warm-ember-wash: linear-gradient(112deg, #7f2025 0%, #c82f32 24%, #f04e35 48%, #ff9f2e 74%, #ffe08a 100%);
 }
 :root.dark, .dark {
-  --brand: #ff624d;
-  --brand-deep: #a92827;
-  --prism-1: #a92827;
-  --prism-2: #e84435;
-  --prism-3: #ff6848;
-  --prism-4: #ff914c;
-  --prism-5: #f5ca79;
-  --warm-ember-wash: linear-gradient(118deg, #a92827 0%, #e84435 22%, #ff6848 48%, #ff914c 72%, #f5ca79 100%);
-}
-@keyframes fwEmberDrift {
-  from { --warm-drift: 0deg; }
-  to { --warm-drift: 18deg; }
+  --brand: #e93d37;
+  --brand-deep: #8c202b;
+  --prism-1: #8c202b;
+  --prism-2: #e93d37;
+  --prism-3: #ff6540;
+  --prism-4: #ffb23f;
+  --prism-5: #ffe8a4;
+  --warm-ember-wash: linear-gradient(112deg, #8c202b 0%, #e93d37 24%, #ff6540 48%, #ffb23f 74%, #ffe8a4 100%);
 }
 @media (prefers-reduced-motion: reduce) {
   :root { animation: none; }
+}
+
+/* Futuristic mesh button surface with a continuously travelling amber outline.
+   Its five stops exactly match the founders' animated prism-name treatment. */
+@property --fw-button-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes fwButtonAmberOrbit {
+  to { --fw-button-angle: 360deg; }
+}
+@keyframes fwButtonMeshDrift {
+  0% { background-position: 0% 35%, 100% 65%, 0% 50%, 0 0, 0 0; }
+  100% { background-position: 100% 65%, 0% 35%, 100% 50%, 18px 0, 0 18px; }
+}
+.fw-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: transparent !important;
+  background-image:
+    radial-gradient(ellipse at 16% 12%, rgba(255, 224, 138, 0.18), transparent 44%),
+    radial-gradient(ellipse at 86% 88%, rgba(240, 78, 53, 0.17), transparent 43%),
+    linear-gradient(115deg, transparent 20%, rgba(255, 159, 46, 0.14) 48%, transparent 76%),
+    repeating-linear-gradient(90deg, rgba(255, 224, 138, 0.075) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(0deg, rgba(255, 159, 46, 0.04) 0 1px, transparent 1px 9px) !important;
+  background-size: 180% 180%, 180% 180%, 220% 100%, 100% 100%, 100% 100% !important;
+  background-repeat: no-repeat;
+  animation: fwButtonMeshDrift 12s ease-in-out infinite alternate;
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.35s ease,
+    scale 0.2s var(--ease-set);
+}
+.fw-btn::after {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--fw-button-angle),
+    var(--prism-1) 0deg,
+    var(--prism-2) 82deg,
+    var(--prism-3) 158deg,
+    var(--prism-4) 242deg,
+    var(--prism-5) 300deg,
+    var(--prism-4) 326deg,
+    var(--prism-2) 348deg,
+    var(--prism-1) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.76;
+  animation: fwButtonAmberOrbit 8s linear infinite;
+  pointer-events: none;
+}
+.fw-btn:hover,
+.fw-btn:focus-visible {
+  background-size: 220% 220%, 220% 220%, 260% 100%, 100% 100%, 100% 100% !important;
+  color: var(--on-brand) !important;
+  border-color: transparent !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 178, 63, 0.26),
+    0 0 18px rgba(255, 159, 46, 0.14),
+    0 14px 34px rgba(17, 17, 16, 0.2);
+}
+.fw-btn:hover::after,
+.fw-btn:focus-visible::after {
+  opacity: 1;
+  animation-duration: 3.2s;
+  filter: drop-shadow(0 0 3px rgba(255, 178, 63, 0.58));
+}
+.fw-btn:active { scale: 0.975; }
+@media (prefers-reduced-motion: reduce) {
+  .fw-btn { animation: none !important; }
+  .fw-btn::after { animation: none !important; }
 }
 """
 if start in s:
@@ -101,7 +148,7 @@ if start in s:
 elif "Persistent washed ember spectrum" not in s:
     raise SystemExit("Expected live spectrum animation not found in src/motion.css")
 motion.write_text(s, encoding="utf-8")
-replace("src/lib/portalTransition.ts", "dark: ['#9a78d6', '#b99cf0', '#e2a8e4', '#a9b4f2', '#d9d3c7'],\n  light: ['#563a86', '#7e57b8', '#a8569c', '#5f62b8', '#7a746a'],", "dark: ['#a92827', '#ff5548', '#ff783e', '#ffad42', '#ffd166'],\n  light: ['#8f211d', '#d83b2d', '#f06432', '#ff9a3c', '#ffc857'],", "portal transition palette")
+replace("src/lib/portalTransition.ts", "dark: ['#9a78d6', '#b99cf0', '#e2a8e4', '#a9b4f2', '#d9d3c7'],\n  light: ['#563a86', '#7e57b8', '#a8569c', '#5f62b8', '#7a746a'],", "dark: ['#8c202b', '#e93d37', '#ff6540', '#ffb23f', '#ffe8a4'],\n  light: ['#7f2025', '#c82f32', '#f04e35', '#ff9f2e', '#ffe08a'],", "portal transition palette")
 replace("src/lib/portalTransition.ts", "// Subtle washed live rainbow gradient drifting along the hexagonal aperture lines", "// Warm red-to-amber live accent drifting along the hexagonal aperture lines", "portal transition description")
 replace("src/lib/monolithEngine.ts", "// Washed high-tint live rainbow spectral halo pairs blended over neutral ivory", "// Warm red, ember, orange and golden-yellow volumetric halo pairs", "volumetric halo description")
 replace("src/lib/soundEngine.ts", "  toggle: () => boolean;\n", "  start: () => Promise<boolean>;\n  toggle: () => boolean;\n", "sound engine explicit start API")
@@ -284,29 +331,23 @@ if begin < 0:
 end = css_source.find("@media (prefers-reduced-motion: reduce)", begin)
 if begin < 0 or end < 0:
     raise SystemExit("Could not locate the live accent CSS block")
-warm_css = """/* Persistent warm live accent: red, ember, orange and gold remain visible together. */
+warm_css = """/* Founder-name spectrum reused throughout the site: red -> vermilion -> ember -> amber -> gold. */
 @keyframes prismLiveFlow {
   0% { background-position: 0% 50%; }
   100% { background-position: 100% 50%; }
 }
 .prism-name {
-  background-image: linear-gradient(105deg, #8f211d 0%, #d83b2d 23%, #ef5935 48%, #f58a3d 72%, #f3c36b 100%);
+  background-image: linear-gradient(105deg, var(--prism-1) 0%, var(--prism-2) 23%, var(--prism-3) 48%, var(--prism-4) 73%, var(--prism-5) 100%);
   background-size: 180% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   animation: prismLiveFlow 11s ease-in-out infinite alternate;
 }
-.dark .prism-name {
-  background-image: linear-gradient(105deg, #a92827 0%, #e84435 23%, #ff6848 48%, #ff914c 72%, #f5ca79 100%);
-}
 .prism-hairline {
-  background-image: linear-gradient(90deg, rgba(159,36,31,.2), rgba(216,59,45,.62), rgba(239,89,53,.72), rgba(245,138,61,.66), rgba(243,195,107,.4));
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--prism-1) 28%, transparent), var(--prism-2), var(--prism-3), var(--prism-4), color-mix(in srgb, var(--prism-5) 72%, transparent));
   background-size: 180% 100%;
   animation: prismLiveFlow 13s ease-in-out infinite alternate;
-}
-.dark .prism-hairline {
-  background-image: linear-gradient(90deg, rgba(169,40,39,.72), rgba(232,68,53,.82), rgba(255,104,72,.9), rgba(255,145,76,.84), rgba(245,202,121,.7));
 }
 """
 css_source = css_source[:begin] + warm_css + css_source[end:]
